@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+
+        <title>alleyinteractive/wp-command-palette - Packagist.org</title>
+        <meta name="description" content="Admin-wide command palette for easy access to setting pages." />
+        <meta name="author" content="Jordi Boggiano" />
+            <link rel="canonical" href="https://packagist.org/packages/alleyinteractive/wp-command-palette" />
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <link rel="shortcut icon" href="/favicon.ico?v=1797022409" />
+
+        <link rel="stylesheet" href="/build/app.css?v=1797022409" />
+        
+            <link rel="alternate" type="application/rss+xml" title="New Releases - alleyinteractive/wp-command-palette" href="https://packagist.org/feeds/package.alleyinteractive/wp-command-palette.rss" />
+    <link rel="alternate" type="application/rss+xml" title="New Releases - alleyinteractive" href="https://packagist.org/feeds/vendor.alleyinteractive.rss" />
+            <link rel="alternate" type="application/rss+xml" title="Newly Submitted Packages - Packagist.org" href="https://packagist.org/feeds/packages.rss" />
+        <link rel="alternate" type="application/rss+xml" title="New Releases - Packagist.org" href="https://packagist.org/feeds/releases.rss" />
+        
+
+        <link rel="search" type="application/opensearchdescription+xml" href="/search.osd?v=1797022409" title="Packagist.org" />
+
+        <script nonce="9cUzLXFs7Sg9Gb9AbsyhMw==">
+            var onloadRecaptchaCallback = function() {
+                document.querySelectorAll('.recaptcha-protected').forEach((el) => {
+                    el.closest('form').querySelectorAll('button, input[type="submit"]').forEach((submit) => {
+                        grecaptcha.render(submit, {
+                            'sitekey' : '6LfKiPoUAAAAAGlKWkhEEx7X8muIVYy6oA0GNdX0',
+                            'callback' : function (token) {
+                                submit.form.submit();
+                            }
+                        });
+                    })
+                });
+            };
+        </script>
+        
+            <link rel="stylesheet" href="/css/github/markdown.css?v=1797022409">
+        </head>
+    <body>
+    <section class="wrap">
+        <header class="navbar-wrapper fixed-top">
+                        <nav class="container">
+                <div class="navbar navbar-expand-md" role="navigation">                        <h1 class="navbar-brand"><a href="/">Packagist</a> <em class="d-none d-lg-inline">The PHP Package Repository</em></h1>                    <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navigation" aria-controls="main-navigation" aria-expanded="false">
+                        <span class="visually-hidden">Toggle navigation</span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="main-navigation">
+                        <ul class="nav navbar-nav">
+                            <li>
+                                <a href="/explore/">Browse</a>
+                            </li>
+                            <li>
+                                <a href="/about">About Packagist.org</a>
+                            </li>
+                            <li>
+                                <a href="/packages/submit">Submit</a>
+                            </li>                            <li>
+                                <a href="/register/">Create account</a>
+                            </li>
+                            <li class="nav-user">
+                                <section class="nav-user-signin">
+                                    <a href="/login/">Sign in</a>
+
+                                    <section class="signin-box">
+                                        <form action="/login/" method="POST" id="nav_login">
+                                            <div class="input-group">
+                                                <span class="input-group-text"><span class="icon-user"></span></span>
+                                                <input class="form-control" type="text" id="_username" name="_username" placeholder="Username / Email">
+                                            </div>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><span class="icon-lock"></span></span>
+                                                <input class="form-control" type="password" id="_password" name="_password" placeholder="Password">
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="_remember_me" name="_remember_me" value="on" checked="checked" />
+                                                <label class="form-check-label" for="_remember_me">Remember me</label>
+                                            </div>
+                                            <div class="signin-box-buttons">
+                                                <a href="/login/github" class="float-end btn btn-github"><span class="icon-github"></span>Use Github</a>
+                                                <button type="submit" class="btn btn-primary" id="_submit_mini" name="_submit">Log in</button>
+                                            </div>
+                                        </form>
+
+                                        <div class="signin-box-register">
+                                            <a href="/register/">No account yet? Create one now!</a>
+                                        </div>
+                                    </section>
+                                </section>
+                            </li>                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <section class="wrapper wrapper-search">
+    <div class="container ">
+        <form name="search_query" method="get" action="/search/" id="search-form" autocomplete="off">
+            <div class="sortable row">
+                <div class="col-12 js-search-field-wrapper col-lg-9">
+                    <input type="search" id="search_query_query" name="query" required="required" autocomplete="off" placeholder="Search packages..." tabindex="1" class=" form-control" value="" />
+                </div>
+            </div>
+        </form>    </div>
+</section>
+
+
+                
+        
+        <section class="wrapper">
+            <section class="container content" role="main">
+                                    <div id="search-container" class="d-none">
+                        <div class="row">
+                            <div class="search-list col-lg-9"></div>
+
+                            <div class="search-facets col-lg-3">
+                                <div class="search-facets-active-filters-wrapper" style="display:none">
+                                    <div class="search-facets-active-filters-header">
+                                        <span>Active filters</span>
+                                        <div class="search-facets-clear-all"></div>
+                                    </div>
+                                    <div class="search-facets-active-filters"></div>
+                                </div>
+                                <div class="search-facets-type"></div>
+                                <div class="search-facets-tags"></div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-9">
+                                <div id="powered-by">
+                                    Search by <a href="https://www.algolia.com/"><img src="/img/sponsors/algolia-logo-light.svg?v=1797022409"></a>
+                                </div>
+                                <div id="pagination-container">
+                                    <div class="pagination-mount"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="row" id="view-package-page">
+        <div class="col-12 package">
+            <div class="package-header">
+                <div class="row align-items-end g-2">
+                    <div class="col-12 col-md">
+                        <h2 class="title">
+                                                        <span><a href="/packages/alleyinteractive/">alleyinteractive<span class="d-none"> </span>/</a><span class="d-none"> </span>wp-command-palette</span>
+                        </h2>
+                    </div>
+                                            <div class="col-12 col-md-auto package-maintainers">
+                            <p class="maintainers"><a href="/users/srtfisher/" title="srtfisher"><img width="40" height="40" alt="srtfisher" src="https://www.gravatar.com/avatar/338d27065b1074f2d66d049d742f22996dd137eef6f91bc8f75350ceee1e8ef2?s=40&amp;d=identicon" srcset="https://www.gravatar.com/avatar/338d27065b1074f2d66d049d742f22996dd137eef6f91bc8f75350ceee1e8ef2?s=80&amp;d=identicon 2x"></a></p>
+                        </div>
+                                    </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-9">
+                    <p class="requireme">
+                        <i class="bi bi-terminal"></i>
+                        <input type="text" readonly="readonly" style="--requireme-length: 52" value="composer require alleyinteractive/wp-command-palette" />
+                        <button type="button" class="requireme-copy" aria-label="Copy to clipboard">
+                            <i class="bi bi-clipboard"></i>
+                            <i class="bi bi-check2"></i>
+                            <span class="requireme-copy-label">Copied to clipboard</span>
+                        </button>
+                    </p>
+
+                    
+                    
+                                            <div class="alert alert-danger">
+                            This package is <strong>abandoned</strong> and no longer maintained.
+                                                            No replacement package was suggested.
+                                                                                    </div>
+                                        
+                    
+                    <p class="description">Admin-wide command palette for easy access to setting pages.</p>
+
+                                    </div>
+
+                <div class="col-lg-3">
+                    
+                                            <div class="package-aside facts">
+                            <div class="package-downloads-chart js-downloads-chart"></div>
+                        </div>
+                                    </div>
+            </div>
+
+            <div class="row package-facts">
+                <div class="col-12 col-md-6 col-lg">
+                    <div class="package-aside details">
+                        <h5>Package info</h5>
+                        <p class="canonical">
+                            <a href="https://github.com/alleyinteractive/wp-command-palette" title="Canonical Repository URL">github.com/alleyinteractive/wp-command-palette</a>
+                        </p>
+
+                                                                                                                                                                                                                            <p><span>Language:</span>TypeScript</p>
+                                                                            <p><span>Type:</span>wordpress-plugin</p>
+                                                                        <p class="purl"><span title="PURL / Package-URL">pkg:composer/alleyinteractive/wp-command-palette</span></p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg">
+                    <div class="package-aside facts">
+                        <h5>Security</h5>
+                                                    <p>
+                                <span>
+                                    <a href="/packages/alleyinteractive/wp-command-palette/advisories" rel="nofollow">Advisories</a>:
+                                </span>
+                                0
+                            </p>
+                                                                        <p>
+                            <a rel="nofollow noopener external noindex ugc" href="https://intel.aikido.dev/packages/packagist/alleyinteractive/wp-command-palette">
+                                Aikido package health analysis
+                            </a>
+                        </p>
+                        <p>
+                            <a href="/transparency-log?package=alleyinteractive/wp-command-palette" rel="nofollow noindex">Transparency log</a>
+                        </p>
+                                            </div>
+                </div>
+
+                
+                <div class="col-12 col-md-6 col-lg">
+                    <div class="package-aside facts">
+                        <h5>Statistics</h5>
+                        <p>
+                            <span>
+                                <a href="/packages/alleyinteractive/wp-command-palette/stats" rel="nofollow">Installs</a>:
+                            </span>
+                            483&#8201;679                        </p>
+                                                    <p>
+                                <span>
+                                    <a href="/packages/alleyinteractive/wp-command-palette/dependents?order_by=downloads" rel="nofollow">Dependents</a>:
+                                </span>
+                                0
+                            </p>
+                                                                            <p>
+                                <span>
+                                    <a href="/packages/alleyinteractive/wp-command-palette/suggesters" rel="nofollow">Suggesters</a>:
+                                </span>
+                                0
+                            </p>
+                                                                            <p>
+                                <span>
+                                    <a href="https://github.com/alleyinteractive/wp-command-palette/stargazers">Stars</a>:
+                                </span>
+                                2
+                            </p>
+                                                                    </div>
+                </div>
+            </div>
+
+                            <div class="row versions-section">
+                    <div class="version-details col-lg-9">
+                                                    
+
+<div class="title">
+    <span class="version-number">v0.1.1</span>
+
+    <span class="release-date">
+        <time class="js-date" datetime="2024-07-23T02:38:06Z" title="Release Date (can be forged)">2024-07-23 02:38 UTC</time>
+    </span>
+    </div>
+
+<div class="clearfix package-links">
+            <div class="row">
+                            <div class="clearfix d-none d-md-block d-lg-none"></div>                <div class="clearfix d-none d-lg-block"></div>                <div class="requires col-md-6 col-lg-4 ">
+                    <p class="link-type">Requires</p>
+                                            <ul><li>php: ^8.1</li></ul>
+                                    </div>
+                                                            <div class="devRequires col-md-6 col-lg-4 ">
+                    <p class="link-type">Requires (Dev)</p>
+                                            <ul><li><a href="/packages/alleyinteractive/alley-coding-standards">alleyinteractive/alley-coding-standards</a>: ^2.0</li><li><a href="/packages/mantle-framework/testkit">mantle-framework/testkit</a>: ^1.0</li><li><a href="/packages/szepeviktor/phpstan-wordpress">szepeviktor/phpstan-wordpress</a>: ^1.1</li></ul>
+                                    </div>
+                            <div class="clearfix d-none d-md-block d-lg-none"></div>                                <div class="suggests col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Suggests</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                                            <div class="clearfix d-none d-lg-block"></div>                <div class="provides col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Provides</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                            <div class="clearfix d-none d-md-block d-lg-none"></div>                                <div class="conflicts col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Conflicts</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                                                            <div class="replaces col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Replaces</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                    </div>
+    </div>
+
+<div class="metadata">
+    <p class="license"><i class="bi bi-c-circle" title="License"></i> GPL-2.0-or-later <span class="source-reference"><i class="bi bi-bookmark-fill" title="Source Reference"></i> 07bfd575c87ca856abd28b2b4825f5cbc788302c</span></p>
+
+            <i class="bi bi-person-fill" title="Authors"></i>
+        <ul class="authors">
+                            <li>Sean Fisher                        <span class="d-none d-md-inline">&lt;sean<span style="display:none">.woop</span>@alley.com&gt;</span></li>
+                    </ul>
+    
+            <p class="tags">
+            <i class="bi bi-tag-fill" title="Tags"></i>
+            <a rel="nofollow noindex" href="https://packagist.org/search/?tags=alleyinteractive">alleyinteractive</a><a rel="nofollow noindex" href="https://packagist.org/search/?tags=wp-command-palette">wp-command-palette</a></p>
+    
+    <p class="publish-time"><i class="bi bi-clock-fill"></i> Published on Packagist: <time class="js-date" datetime="2024-07-23T02:38:11Z">2024-07-23 02:38 UTC</time></p>
+</div>
+
+                                            </div>
+                    <div class="col-lg-3">
+                        <div class="package-aside versions-wrapper">
+            <div class="versions-filter">
+            <div class="versions-filter-field">
+                <input type="search" class="form-control form-control-sm" placeholder="Filter, e.g. ^2.1 || ^3.0@dev" aria-label="Filter versions by constraint" autocomplete="off" spellcheck="false" data-url="/packages/alleyinteractive/wp-command-palette/versions.json">
+                <a class="versions-filter-help" href="https://getcomposer.org/doc/articles/versions.md#writing-version-constraints" target="_blank" rel="noopener" title="How to write version constraints" aria-label="How to write version constraints"><i class="bi bi-question-circle"></i></a>
+            </div>
+            <div class="versions-filter-hint d-none"></div>
+        </div>
+        <ul class="versions">
+                                                        
+            <li class="details-toggler version" data-version-id="dev-develop" data-load-more="/versions/8307272.json">
+                <a class="version-number" rel="nofollow noindex" href="#dev-develop" >dev-develop</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version open" data-version-id="v0.1.1" data-load-more="/versions/8326431.json">
+                <a class="version-number" rel="nofollow noindex" href="#v0.1.1" >v0.1.1</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="v0.1.0" data-load-more="/versions/8307271.json">
+                <a class="version-number" rel="nofollow noindex" href="#v0.1.0" >v0.1.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="dev-dependabot/github_actions/actions/upload-artifact-6" data-load-more="/versions/9604412.json">
+                <a class="version-number" rel="nofollow noindex" href="#dev-dependabot/github_actions/actions/upload-artifact-6" >dev-dependabot/github_actions/actions/upload-artifact-6</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="dev-dependabot/npm_and_yarn/dompurify-3.3.1" data-load-more="/versions/9598732.json">
+                <a class="version-number" rel="nofollow noindex" href="#dev-dependabot/npm_and_yarn/dompurify-3.3.1" >dev-dependabot/npm_and_yarn/dompurify-3.3.1</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="dev-dependabot/npm_and_yarn/react-19.2.3" data-load-more="/versions/9598731.json">
+                <a class="version-number" rel="nofollow noindex" href="#dev-dependabot/npm_and_yarn/react-19.2.3" >dev-dependabot/npm_and_yarn/react-19.2.3</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="dev-dependabot/npm_and_yarn/react-dom-19.2.3" data-load-more="/versions/9598728.json">
+                <a class="version-number" rel="nofollow noindex" href="#dev-dependabot/npm_and_yarn/react-dom-19.2.3" >dev-dependabot/npm_and_yarn/react-dom-19.2.3</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="dev-dependabot/npm_and_yarn/ts-jest-29.4.6" data-load-more="/versions/9579118.json">
+                <a class="version-number" rel="nofollow noindex" href="#dev-dependabot/npm_and_yarn/ts-jest-29.4.6" >dev-dependabot/npm_and_yarn/ts-jest-29.4.6</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="dev-dependabot/npm_and_yarn/alleyinteractive/build-tool-0.3.0" data-load-more="/versions/9473676.json">
+                <a class="version-number" rel="nofollow noindex" href="#dev-dependabot/npm_and_yarn/alleyinteractive/build-tool-0.3.0" >dev-dependabot/npm_and_yarn/alleyinteractive/build-tool-0.3.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="dev-develop-built" data-load-more="/versions/8307273.json">
+                <a class="version-number" rel="nofollow noindex" href="#dev-develop-built" >dev-develop-built</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version last" data-version-id="dev-feature/rename" data-load-more="/versions/8307293.json">
+                <a class="version-number" rel="nofollow noindex" href="#dev-feature/rename" >dev-feature/rename</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+            </ul>
+</div>
+
+    <div class="last-update">
+                    <p class="auto-update-success">This package is auto-updated.</p>
+                <p>Last update: <time class="js-date" datetime="2026-01-15T15:22:46Z">2026-01-15 15:22:46 UTC</time> </p>
+            </div>
+                    </div>
+                </div>
+            
+                            <hr class="clearfix">
+                <div class="readme markdown-body">
+                    <h1>README</h1>
+                    <a id="user-content-wp-command-palette" class="anchor" href="#user-content-wp-command-palette" rel="nofollow noindex noopener external ugc"></a>
+<p>Contributors: alleyinteractive</p>
+<p>Tags: alleyinteractive, wp-command-palette</p>
+<p>Stable tag: 0.1.1</p>
+<p>Requires at least: 6.5</p>
+<p>Tested up to: 6.8</p>
+<p>Requires PHP: 8.1</p>
+<p>License: GPL v2 or later</p>
+<p><a href="https://github.com/alleyinteractive/wp-command-palette/actions/workflows/all-pr-tests.yml" rel="nofollow noindex noopener external ugc"><img src="https://github.com/alleyinteractive/wp-command-palette/actions/workflows/all-pr-tests.yml/badge.svg?branch&#61;develop" alt="All Pull Request Tests" /></a></p>
+<p class="markdown-alert-title">Important</p><p><a href="https://github.com/WordPress/gutenberg/pull/71335" rel="nofollow noindex noopener external ugc">With WordPress 6.9</a>, this plugin will no longer be necessarry as core has re-implemented the admin menu search feature. This plugin will eventually be archived once all dependent projects at Alley no longer require it.</p>
+
+<p>Extend the WordPress Command Palette with all the available admin menu items.</p>
+<h2 class="heading-element">Installation</h2><a id="user-content-installation" class="anchor" href="#user-content-installation" rel="nofollow noindex noopener external ugc"></a>
+<p>You can install the package via Composer:</p>
+<pre>composer require alleyinteractive/wp-command-palette</pre>
+<h2 class="heading-element">Usage</h2><a id="user-content-usage" class="anchor" href="#user-content-usage" rel="nofollow noindex noopener external ugc"></a>
+<p>Activate the plugin in WordPress and use it like so:</p>
+<p><a target="_blank" href="https://github.com/alleyinteractive/wp-command-palette/blob/HEAD/./assets/screenshot.png" rel="nofollow noindex noopener external ugc"><img src="https://rawcdn.githack.com/alleyinteractive/wp-command-palette/HEAD/./assets/screenshot.png" alt="Screenshot of plugin" /></a></p>
+<p>When activated, the plugin will read all the available WordPress admin menu/bar
+items and allow you to easily search for them in the
+<a href="https://make.wordpress.org/core/2023/07/17/introducing-the-wordpress-command-palette-api/" rel="nofollow noindex noopener external ugc">WordPress Command Palette</a>. You can open the command palette
+by pressing <code>cmd &#43; k</code> or <code>ctrl &#43; k</code> on Windows. The plugin requires WordPress 6.4 or higher.</p>
+<p>At some point in the future Gutenberg
+<a href="https://github.com/WordPress/gutenberg/pull/54515" rel="nofollow noindex noopener external ugc">will be adding</a>
+site-wide command palette support. This plugin will be updated to support that
+when it is available.</p>
+<h2 class="heading-element">Testing</h2><a id="user-content-testing" class="anchor" href="#user-content-testing" rel="nofollow noindex noopener external ugc"></a>
+<p>Run <code>npm run lint</code> to run ESLint against all JavaScript files. Linting will also
+happen when running development or production builds.</p>
+<p>Run <code>composer test</code> to run tests against the PHP code in the plugin.</p>
+<h2 class="heading-element">Releasing the Plugin</h2><a id="user-content-releasing-the-plugin" class="anchor" href="#user-content-releasing-the-plugin" rel="nofollow noindex noopener external ugc"></a>
+<p>The plugin uses a <a href="https://github.com/alleyinteractive/wp-command-palette/blob/HEAD/./.github/workflows/built-release.yml" rel="nofollow noindex noopener external ugc">built release workflow</a>
+to compile and tag releases. Whenever a new version is detected in the root
+<code>composer.json</code> file or in the plugin&#039;s headers, the workflow will automatically
+build the plugin and tag it with a new version. The built tag will contain all
+the required front-end assets the plugin may require. This works well for
+publishing to WordPress.org or for submodule-ing.</p>
+<p>When you are ready to release a new version of the plugin, you can run
+<code>npm run release</code> to start the process of setting up a new release.</p>
+<h2 class="heading-element">Changelog</h2><a id="user-content-changelog" class="anchor" href="#user-content-changelog" rel="nofollow noindex noopener external ugc"></a>
+<p>Please see <a href="https://github.com/alleyinteractive/wp-command-palette/blob/HEAD/CHANGELOG.md" rel="nofollow noindex noopener external ugc">CHANGELOG</a> for more information on what has changed recently.</p>
+<h2 class="heading-element">Credits</h2><a id="user-content-credits" class="anchor" href="#user-content-credits" rel="nofollow noindex noopener external ugc"></a>
+<p>This project is actively maintained by <a href="https://github.com/alleyinteractive" rel="nofollow noindex noopener external ugc">Alley
+Interactive</a>. Like what you see? <a href="https://alley.com/careers/" rel="nofollow noindex noopener external ugc">Come work
+with us</a>.</p>
+<ul>
+<li><a href="https://github.com/srtfisher" rel="nofollow noindex noopener external ugc">Sean Fisher</a></li>
+<li><a href="https://github.com/alleyinteractive/wp-command-palette/blob/HEAD/../../contributors" rel="nofollow noindex noopener external ugc">All Contributors</a></li>
+</ul>
+<h2 class="heading-element">License</h2><a id="user-content-license" class="anchor" href="#user-content-license" rel="nofollow noindex noopener external ugc"></a>
+<p>The GNU General Public License (GPL) license. Please see <a href="https://github.com/alleyinteractive/wp-command-palette/blob/HEAD/LICENSE" rel="nofollow noindex noopener external ugc">License File</a> for more information.</p>
+
+                </div>
+                    </div>
+    </div>
+    
+                </section>
+        </section>
+    </section>
+
+        <footer class="wrapper-footer">
+            <nav class="container">
+                <div class="row">
+                    <div class="col-8 col-md-9 col-lg-10">
+                        <div class="row">
+                            <ul class="col-6 col-md-3">
+                                <li><a href="/about">About Packagist.org</a></li>
+                                <li><a href="/feeds/" rel="nofollow">Atom/RSS Feeds</a></li>
+                            </ul>
+
+                            <ul class="col-6 col-md-3">
+                                <li><a href="/statistics" rel="nofollow">Statistics</a></li>
+                                <li><a href="/explore/">Browse Packages</a></li>
+                            </ul>
+
+                            <ul class="col-6 col-md-3">
+                                <li><a href="/apidoc">API</a></li>
+                                <li><a href="/mirrors">Mirrors</a></li>
+                            </ul>
+
+                            <ul class="col-6 col-md-3">
+                                <li><a href="https://status.packagist.org/">Status</a></li>
+                                <li><a href="https://p.datadoghq.com/sb/x98w56x71erzshui-4a54c45f82bacc991e83302548934b6a">Dashboard</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-4 col-md-3 col-lg-2">
+                        <ul class="social">
+                            <li><a href="http://github.com/composer/packagist" title="GitHub"><span class="icon-github"></span></a></li>
+                            <li><a href="/contact" title="Contact"><span class="icon-mail"></span></a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="row sponsor">
+                    <p class="col-12 col-lg-6"><a class="short" href="https://packagist.com/"><img alt="Private Packagist" src="/img/sponsors/private-packagist.svg?v=1797022409" /></a> provides maintenance and hosting</p>
+                    <p class="col-12 col-lg-6"><a class="long" href="https://bunny.net/"><img alt="Bunny.net" src="/img/sponsors/bunny-net.svg?v=1797022409" /></a> provides bandwidth and CDN</p>
+                    <p class="col-12 col-lg-6"><a class="short" href="https://www.aikido.dev/"><img alt="Aikido" src="/img/sponsors/aikido.svg?v=1797022409" /></a> provides malware detection</p>
+                    <p class="col-12 text-center"><a href="/sponsor/">Sponsor Packagist &amp; Composer</a></p>
+                </div>
+            </nav>
+        </footer>
+
+        <div class="notifications-container toast-container position-fixed top-0 start-50 translate-middle-x p-3"></div>
+
+        <script nonce="9cUzLXFs7Sg9Gb9AbsyhMw==">
+                        var algoliaConfig = {"app_id":"M58222SH95","search_key":"0cdb98d788b15a422a65e7f2fcecff5b","index_name":"packagist"};
+                    </script>
+        
+        <script nonce="9cUzLXFs7Sg9Gb9AbsyhMw==" src="/build/app.js?v=1797022409"></script>
+
+                    <script nonce="9cUzLXFs7Sg9Gb9AbsyhMw==" src="/build/package_downloads.js?v=1797022409"></script>
+        <script nonce="9cUzLXFs7Sg9Gb9AbsyhMw==">
+            (function () {
+                var statsUrl = "\/packages\/alleyinteractive\/wp-command-palette\/stats\/all.json";
+                initPackageDownloads('.js-downloads-chart', statsUrl + '?average=weekly&from=2025-12-12', "%count% installs\/day (weekly avg.)");
+            }());
+        </script>
+        </body>
+</html>

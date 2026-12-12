@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+
+        <title>2amigos/yii2-chartjs-widget - Packagist.org</title>
+        <meta name="description" content="ChartJs widget for Yii2." />
+        <meta name="author" content="Jordi Boggiano" />
+            <link rel="canonical" href="https://packagist.org/packages/2amigos/yii2-chartjs-widget" />
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <link rel="shortcut icon" href="/favicon.ico?v=1797022409" />
+
+        <link rel="stylesheet" href="/build/app.css?v=1797022409" />
+        
+            <link rel="alternate" type="application/rss+xml" title="New Releases - 2amigos/yii2-chartjs-widget" href="https://packagist.org/feeds/package.2amigos/yii2-chartjs-widget.rss" />
+    <link rel="alternate" type="application/rss+xml" title="New Releases - 2amigos" href="https://packagist.org/feeds/vendor.2amigos.rss" />
+            <link rel="alternate" type="application/rss+xml" title="Newly Submitted Packages - Packagist.org" href="https://packagist.org/feeds/packages.rss" />
+        <link rel="alternate" type="application/rss+xml" title="New Releases - Packagist.org" href="https://packagist.org/feeds/releases.rss" />
+        
+
+        <link rel="search" type="application/opensearchdescription+xml" href="/search.osd?v=1797022409" title="Packagist.org" />
+
+        <script nonce="ldXu4b8SW+kDmsx/iNnJAA==">
+            var onloadRecaptchaCallback = function() {
+                document.querySelectorAll('.recaptcha-protected').forEach((el) => {
+                    el.closest('form').querySelectorAll('button, input[type="submit"]').forEach((submit) => {
+                        grecaptcha.render(submit, {
+                            'sitekey' : '6LfKiPoUAAAAAGlKWkhEEx7X8muIVYy6oA0GNdX0',
+                            'callback' : function (token) {
+                                submit.form.submit();
+                            }
+                        });
+                    })
+                });
+            };
+        </script>
+        
+            <link rel="stylesheet" href="/css/github/markdown.css?v=1797022409">
+        </head>
+    <body>
+    <section class="wrap">
+        <header class="navbar-wrapper fixed-top">
+                        <nav class="container">
+                <div class="navbar navbar-expand-md" role="navigation">                        <h1 class="navbar-brand"><a href="/">Packagist</a> <em class="d-none d-lg-inline">The PHP Package Repository</em></h1>                    <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navigation" aria-controls="main-navigation" aria-expanded="false">
+                        <span class="visually-hidden">Toggle navigation</span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="main-navigation">
+                        <ul class="nav navbar-nav">
+                            <li>
+                                <a href="/explore/">Browse</a>
+                            </li>
+                            <li>
+                                <a href="/about">About Packagist.org</a>
+                            </li>
+                            <li>
+                                <a href="/packages/submit">Submit</a>
+                            </li>                            <li>
+                                <a href="/register/">Create account</a>
+                            </li>
+                            <li class="nav-user">
+                                <section class="nav-user-signin">
+                                    <a href="/login/">Sign in</a>
+
+                                    <section class="signin-box">
+                                        <form action="/login/" method="POST" id="nav_login">
+                                            <div class="input-group">
+                                                <span class="input-group-text"><span class="icon-user"></span></span>
+                                                <input class="form-control" type="text" id="_username" name="_username" placeholder="Username / Email">
+                                            </div>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><span class="icon-lock"></span></span>
+                                                <input class="form-control" type="password" id="_password" name="_password" placeholder="Password">
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="_remember_me" name="_remember_me" value="on" checked="checked" />
+                                                <label class="form-check-label" for="_remember_me">Remember me</label>
+                                            </div>
+                                            <div class="signin-box-buttons">
+                                                <a href="/login/github" class="float-end btn btn-github"><span class="icon-github"></span>Use Github</a>
+                                                <button type="submit" class="btn btn-primary" id="_submit_mini" name="_submit">Log in</button>
+                                            </div>
+                                        </form>
+
+                                        <div class="signin-box-register">
+                                            <a href="/register/">No account yet? Create one now!</a>
+                                        </div>
+                                    </section>
+                                </section>
+                            </li>                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <section class="wrapper wrapper-search">
+    <div class="container ">
+        <form name="search_query" method="get" action="/search/" id="search-form" autocomplete="off">
+            <div class="sortable row">
+                <div class="col-12 js-search-field-wrapper col-lg-9">
+                    <input type="search" id="search_query_query" name="query" required="required" autocomplete="off" placeholder="Search packages..." tabindex="1" class=" form-control" value="" />
+                </div>
+            </div>
+        </form>    </div>
+</section>
+
+
+                
+        
+        <section class="wrapper">
+            <section class="container content" role="main">
+                                    <div id="search-container" class="d-none">
+                        <div class="row">
+                            <div class="search-list col-lg-9"></div>
+
+                            <div class="search-facets col-lg-3">
+                                <div class="search-facets-active-filters-wrapper" style="display:none">
+                                    <div class="search-facets-active-filters-header">
+                                        <span>Active filters</span>
+                                        <div class="search-facets-clear-all"></div>
+                                    </div>
+                                    <div class="search-facets-active-filters"></div>
+                                </div>
+                                <div class="search-facets-type"></div>
+                                <div class="search-facets-tags"></div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-9">
+                                <div id="powered-by">
+                                    Search by <a href="https://www.algolia.com/"><img src="/img/sponsors/algolia-logo-light.svg?v=1797022409"></a>
+                                </div>
+                                <div id="pagination-container">
+                                    <div class="pagination-mount"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="row" id="view-package-page">
+        <div class="col-12 package">
+            <div class="package-header">
+                <div class="row align-items-end g-2">
+                    <div class="col-12 col-md">
+                        <h2 class="title">
+                                                        <span><a href="/packages/2amigos/">2amigos<span class="d-none"> </span>/</a><span class="d-none"> </span>yii2-chartjs-widget</span>
+                        </h2>
+                    </div>
+                                            <div class="col-12 col-md-auto package-maintainers">
+                            <p class="maintainers"><a href="/users/tonydspaniard/" title="tonydspaniard"><img width="40" height="40" alt="tonydspaniard" src="https://www.gravatar.com/avatar/c9de1efeed9addf953c85ec233a8fbd19f116b6cb29a0f1e2da71025e6e283dc?s=40&amp;d=identicon" srcset="https://www.gravatar.com/avatar/c9de1efeed9addf953c85ec233a8fbd19f116b6cb29a0f1e2da71025e6e283dc?s=80&amp;d=identicon 2x"></a></p>
+                        </div>
+                                    </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-9">
+                    <p class="requireme">
+                        <i class="bi bi-terminal"></i>
+                        <input type="text" readonly="readonly" style="--requireme-length: 44" value="composer require 2amigos/yii2-chartjs-widget" />
+                        <button type="button" class="requireme-copy" aria-label="Copy to clipboard">
+                            <i class="bi bi-clipboard"></i>
+                            <i class="bi bi-check2"></i>
+                            <span class="requireme-copy-label">Copied to clipboard</span>
+                        </button>
+                    </p>
+
+                    
+                    
+                                            <div class="alert alert-danger">
+                            This package is <strong>abandoned</strong> and no longer maintained.
+                                                            No replacement package was suggested.
+                                                                                    </div>
+                                        
+                    
+                    <p class="description">ChartJs widget for Yii2.</p>
+
+                                    </div>
+
+                <div class="col-lg-3">
+                    
+                                            <div class="package-aside facts">
+                            <div class="package-downloads-chart js-downloads-chart"></div>
+                        </div>
+                                    </div>
+            </div>
+
+            <div class="row package-facts">
+                <div class="col-12 col-md-6 col-lg">
+                    <div class="package-aside details">
+                        <h5>Package info</h5>
+                        <p class="canonical">
+                            <a href="https://github.com/2amigos/yii2-chartjs-widget" title="Canonical Repository URL">github.com/2amigos/yii2-chartjs-widget</a>
+                        </p>
+
+                                                    <p><a rel="nofollow noopener external noindex ugc" href="http://yiiwheels.com/extension/chartjs-widget">Homepage</a></p>
+                                                                                                                                                                                                                                                    <p><span>Type:</span>yii2-extension</p>
+                                                                        <p class="purl"><span title="PURL / Package-URL">pkg:composer/2amigos/yii2-chartjs-widget</span></p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg">
+                    <div class="package-aside facts">
+                        <h5>Security</h5>
+                                                    <p>
+                                <span>
+                                    <a href="/packages/2amigos/yii2-chartjs-widget/advisories" rel="nofollow">Advisories</a>:
+                                </span>
+                                0
+                            </p>
+                                                                        <p>
+                            <a rel="nofollow noopener external noindex ugc" href="https://intel.aikido.dev/packages/packagist/2amigos/yii2-chartjs-widget">
+                                Aikido package health analysis
+                            </a>
+                        </p>
+                        <p>
+                            <a href="/transparency-log?package=2amigos/yii2-chartjs-widget" rel="nofollow noindex">Transparency log</a>
+                        </p>
+                                            </div>
+                </div>
+
+                
+                <div class="col-12 col-md-6 col-lg">
+                    <div class="package-aside facts">
+                        <h5>Statistics</h5>
+                        <p>
+                            <span>
+                                <a href="/packages/2amigos/yii2-chartjs-widget/stats" rel="nofollow">Installs</a>:
+                            </span>
+                            1&#8201;618&#8201;114                        </p>
+                                                    <p>
+                                <span>
+                                    <a href="/packages/2amigos/yii2-chartjs-widget/dependents?order_by=downloads" rel="nofollow">Dependents</a>:
+                                </span>
+                                31
+                            </p>
+                                                                            <p>
+                                <span>
+                                    <a href="/packages/2amigos/yii2-chartjs-widget/suggesters" rel="nofollow">Suggesters</a>:
+                                </span>
+                                0
+                            </p>
+                                                                            <p>
+                                <span>
+                                    <a href="https://github.com/2amigos/yii2-chartjs-widget/stargazers">Stars</a>:
+                                </span>
+                                105
+                            </p>
+                                                                            <p>
+                                <span>
+                                    <a rel="nofollow noopener external noindex ugc" href="https://github.com/2amigos/yii2-chartjs-widget/issues">Open Issues</a>:
+                                </span>
+                                15
+                            </p>
+                                            </div>
+                </div>
+            </div>
+
+                            <div class="row versions-section">
+                    <div class="version-details col-lg-9">
+                                                    
+
+<div class="title">
+    <span class="version-number">3.0.1</span>
+
+    <span class="release-date">
+        <time class="js-date" datetime="2020-02-05T12:29:41Z" title="Release Date (can be forged)">2020-02-05 12:29 UTC</time>
+    </span>
+    </div>
+
+<div class="clearfix package-links">
+            <div class="row">
+                            <div class="clearfix d-none d-md-block d-lg-none"></div>                <div class="clearfix d-none d-lg-block"></div>                <div class="requires col-md-6 col-lg-4 ">
+                    <p class="link-type">Requires</p>
+                                            <ul><li>php: &gt;=7.3</li><li><a href="/packages/nnnick/chartjs">nnnick/chartjs</a>: ^2.9</li><li><a href="/packages/yiisoft/yii2">yiisoft/yii2</a>: ^2.0</li></ul>
+                                    </div>
+                                                            <div class="devRequires col-md-6 col-lg-4 ">
+                    <p class="link-type">Requires (Dev)</p>
+                                            <ul><li><a href="/packages/friendsofphp/php-cs-fixer">friendsofphp/php-cs-fixer</a>: ^2.16</li><li><a href="/packages/phpunit/phpunit">phpunit/phpunit</a>: ^8.5</li><li><a href="/packages/roave/security-advisories">roave/security-advisories</a>: dev-master</li></ul>
+                                    </div>
+                            <div class="clearfix d-none d-md-block d-lg-none"></div>                                <div class="suggests col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Suggests</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                                            <div class="clearfix d-none d-lg-block"></div>                <div class="provides col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Provides</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                            <div class="clearfix d-none d-md-block d-lg-none"></div>                                <div class="conflicts col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Conflicts</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                                                            <div class="replaces col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Replaces</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                    </div>
+    </div>
+
+<div class="metadata">
+    <p class="license"><i class="bi bi-c-circle" title="License"></i> BSD-3-Clause <span class="source-reference"><i class="bi bi-bookmark-fill" title="Source Reference"></i> 639745d0dcaa3fc019c7d43e2fb7092e202da29a</span></p>
+
+            <i class="bi bi-person-fill" title="Authors"></i>
+        <ul class="authors">
+                            <li><a rel="nofollow noopener external noindex ugc" href="http://2amigos.us">2amigOS! Consulting Group</a>                        <span class="d-none d-md-inline">&lt;hola<span style="display:none">.woop</span>@2amigos.us&gt;</span></li>
+                    </ul>
+    
+            <p class="tags">
+            <i class="bi bi-tag-fill" title="Tags"></i>
+            <a rel="nofollow noindex" href="https://packagist.org/search/?tags=extension">extension</a><a rel="nofollow noindex" href="https://packagist.org/search/?tags=yii">yii</a><a rel="nofollow noindex" href="https://packagist.org/search/?tags=widget">widget</a><a rel="nofollow noindex" href="https://packagist.org/search/?tags=yii2">yii2</a><a rel="nofollow noindex" href="https://packagist.org/search/?tags=chartjs">chartjs</a><a rel="nofollow noindex" href="https://packagist.org/search/?tags=yii%202">yii 2</a><a rel="nofollow noindex" href="https://packagist.org/search/?tags=2amigos">2amigos</a></p>
+    
+    <p class="publish-time"><i class="bi bi-clock-fill"></i> Published on Packagist: <time class="js-date" datetime="2020-02-05T12:31:13Z">2020-02-05 12:31 UTC</time></p>
+</div>
+
+                                            </div>
+                    <div class="col-lg-3">
+                        <div class="package-aside versions-wrapper">
+            <div class="versions-filter">
+            <div class="versions-filter-field">
+                <input type="search" class="form-control form-control-sm" placeholder="Filter, e.g. ^2.1 || ^3.0@dev" aria-label="Filter versions by constraint" autocomplete="off" spellcheck="false" data-url="/packages/2amigos/yii2-chartjs-widget/versions.json">
+                <a class="versions-filter-help" href="https://getcomposer.org/doc/articles/versions.md#writing-version-constraints" target="_blank" rel="noopener" title="How to write version constraints" aria-label="How to write version constraints"><i class="bi bi-question-circle"></i></a>
+            </div>
+            <div class="versions-filter-hint d-none"></div>
+        </div>
+        <ul class="versions">
+                                                        
+            <li class="details-toggler version open" data-version-id="3.0.1" data-load-more="/versions/3588140.json">
+                <a class="version-number" rel="nofollow noindex" href="#3.0.1" >3.0.1</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="3.0.0" data-load-more="/versions/3588025.json">
+                <a class="version-number" rel="nofollow noindex" href="#3.0.0" >3.0.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.1.3" data-load-more="/versions/2903070.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.1.3" >2.1.3</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.1.2" data-load-more="/versions/1519196.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.1.2" >2.1.2</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.1.1" data-load-more="/versions/1519193.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.1.1" >2.1.1</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.1.0" data-load-more="/versions/1519192.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.1.0" >2.1.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.0.2" data-load-more="/versions/1439288.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.0.2" >2.0.2</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.0.1" data-load-more="/versions/895594.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.0.1" >2.0.1</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.0.0" data-load-more="/versions/360287.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.0.0" >2.0.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="dev-master" data-load-more="/versions/4180214.json">
+                <a class="version-number" rel="nofollow noindex" href="#dev-master" >dev-master                        / 1.0.x-dev
+                    </a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="1.0.0" data-load-more="/versions/320896.json">
+                <a class="version-number" rel="nofollow noindex" href="#1.0.0" >1.0.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="0.1.0" data-load-more="/versions/161289.json">
+                <a class="version-number" rel="nofollow noindex" href="#0.1.0" >0.1.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version last" data-version-id="dev-analysis-zdebPb" data-load-more="/versions/1519194.json">
+                <a class="version-number" rel="nofollow noindex" href="#dev-analysis-zdebPb" >dev-analysis-zdebPb</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+            </ul>
+</div>
+
+    <div class="last-update">
+                    <p class="auto-update-success">This package is auto-updated.</p>
+                <p>Last update: <time class="js-date" datetime="2023-08-24T12:11:51Z">2023-08-24 12:11:51 UTC</time> </p>
+            </div>
+                    </div>
+                </div>
+            
+                            <hr class="clearfix">
+                <div class="readme markdown-body">
+                    <h1>README</h1>
+                    
+<p><a href="https://github.com/2amigos/yii2-chartjs-widget/tags" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/5983bb05aaee2d4b77901ed75c5d45402b0573022307a6e3ed5bc0567f2a127d/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f7461672f32616d69676f732f796969322d63686172746a732d7769646765742e7376673f7374796c653d666c61742d737175617265266c6162656c3d72656c65617365" alt="Latest Version"></a>
+<a href="https://github.com/2amigos/yii2-chartjs-widget/blob/HEAD/LICENSE.md" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/df290e113c007c48f56a71b2062773bc9237119d54f503c959226f90f7d8d54f/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4253442d627269676874677265656e2e7376673f7374796c653d666c61742d737175617265" alt="Software License"></a>
+<a href="https://travis-ci.org/2amigos/yii2-chartjs-widget" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/5680b4f6d9a15a0c4036de24a7515e40c4ccf80a1a87d1893428d25550315378/68747470733a2f2f696d672e736869656c64732e696f2f7472617669732f32616d69676f732f796969322d63686172746a732d7769646765742f6d61737465722e7376673f7374796c653d666c61742d737175617265" alt="Build Status"></a>
+<a href="https://scrutinizer-ci.com/g/2amigos/yii2-chartjs-widget/code-structure" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/f78c1d3c375f29726779ebb6a2ee5068f983e40b678427ab038b1820a626dbcd/68747470733a2f2f696d672e736869656c64732e696f2f7363727574696e697a65722f636f7665726167652f672f32616d69676f732f796969322d63686172746a732d7769646765742e7376673f7374796c653d666c61742d737175617265" alt="Coverage Status"></a>
+<a href="https://scrutinizer-ci.com/g/2amigos/yii2-chartjs-widget" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/0c6e21ae8faae75fe9e3eec659daed1fa392604e6eb04b978936803b24ed6198/68747470733a2f2f696d672e736869656c64732e696f2f7363727574696e697a65722f672f32616d69676f732f796969322d63686172746a732d7769646765742e7376673f7374796c653d666c61742d737175617265" alt="Quality Score"></a>
+<a href="https://packagist.org/packages/2amigos/yii2-chartjs-widget" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/7266f464d558c56fd734a0fc8f8ebf833c313333845765eb68ce555a1e482815/68747470733a2f2f706f7365722e707567782e6f72672f32616d69676f732f796969322d63686172746a732d7769646765742f646f776e6c6f616473" alt="Total Downloads"></a>
+<a href="https://styleci.io/repos/16515084" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/38d368dd5249b5d1468a5da32d1cb818ed0c8fb10b00263a3c5244cfad4c34cc/68747470733a2f2f7374796c6563692e696f2f7265706f732f31363531353038342f736869656c643f6272616e63683d6d6173746572" alt="StyleCI"></a></p>
+<p>Renders a <a href="http://www.chartjs.org/docs/" rel="nofollow noindex noopener external ugc">ChartJs plugin</a> widget</p>
+<h2><a id="user-content-installation" class="anchor" href="#user-content-installation" rel="nofollow noindex noopener external ugc"></a>Installation</h2>
+<p>The preferred way to install this extension is through <a href="http://getcomposer.org/download/" rel="nofollow noindex noopener external ugc">composer</a>. This requires the
+composer-asset-plugin, which is also a dependency for yii2 &ndash; so if you have yii2 installed, you are most likely already
+set.</p>
+<p>Either run</p>
+<pre class="notranslate"><code>composer require 2amigos/yii2-chartjs-widget:~2.0
+</code></pre>
+<p>or add</p>
+<pre><span class="pl-ent">"2amigos/yii2-chartjs-widget"</span> : <span class="pl-s"><span class="pl-pds">"</span>~2.0<span class="pl-pds">"</span></span></pre>
+<p>to the require section of your application's <code>composer.json</code> file.</p>
+<h2><a id="user-content-usage" class="anchor" href="#user-content-usage" rel="nofollow noindex noopener external ugc"></a>Usage</h2>
+<p>The following types are supported:</p>
+<ul>
+<li>Line</li>
+<li>Bar</li>
+<li>Radar</li>
+<li>Polar</li>
+<li>Pie</li>
+<li>Doughnut</li>
+<li>Bubble</li>
+<li>Scatter</li>
+<li>Area</li>
+<li>Mixed</li>
+</ul>
+<p>The following example is using the <code>Line</code> type of chart. Please, check <a href="http://www.chartjs.org/docs/" rel="nofollow noindex noopener external ugc">ChartJs plugin</a>
+documentation for the different types supported by the plugin.</p>
+<pre class="notranslate"><code>use dosamigos\chartjs\ChartJs;
+
+&lt;?= ChartJs::widget([
+    'type' =&gt; 'line',
+    'options' =&gt; [
+        'height' =&gt; 400,
+        'width' =&gt; 400
+    ],
+    'data' =&gt; [
+        'labels' =&gt; ["January", "February", "March", "April", "May", "June", "July"],
+        'datasets' =&gt; [
+            [
+                'label' =&gt; "My First dataset",
+                'backgroundColor' =&gt; "rgba(179,181,198,0.2)",
+                'borderColor' =&gt; "rgba(179,181,198,1)",
+                'pointBackgroundColor' =&gt; "rgba(179,181,198,1)",
+                'pointBorderColor' =&gt; "#fff",
+                'pointHoverBackgroundColor' =&gt; "#fff",
+                'pointHoverBorderColor' =&gt; "rgba(179,181,198,1)",
+                'data' =&gt; [65, 59, 90, 81, 56, 55, 40]
+            ],
+            [
+                'label' =&gt; "My Second dataset",
+                'backgroundColor' =&gt; "rgba(255,99,132,0.2)",
+                'borderColor' =&gt; "rgba(255,99,132,1)",
+                'pointBackgroundColor' =&gt; "rgba(255,99,132,1)",
+                'pointBorderColor' =&gt; "#fff",
+                'pointHoverBackgroundColor' =&gt; "#fff",
+                'pointHoverBorderColor' =&gt; "rgba(255,99,132,1)",
+                'data' =&gt; [28, 48, 40, 19, 96, 27, 100]
+            ]
+        ]
+    ]
+]);
+?&gt;
+</code></pre>
+<p>Plugins usage example (displaying percentages on the Pie Chart):</p>
+<pre class="notranslate"><code>echo ChartJs::widget([
+    'type' =&gt; 'pie',
+    'id' =&gt; 'structurePie',
+    'options' =&gt; [
+        'height' =&gt; 200,
+        'width' =&gt; 400,
+    ],
+    'data' =&gt; [
+        'radius' =&gt;  "90%",
+        'labels' =&gt; ['Label 1', 'Label 2', 'Label 3'], // Your labels
+        'datasets' =&gt; [
+            [
+                'data' =&gt; ['35.6', '17.5', '46.9'], // Your dataset
+                'label' =&gt; '',
+                'backgroundColor' =&gt; [
+                        '#ADC3FF',
+                        '#FF9A9A',
+                    'rgba(190, 124, 145, 0.8)'
+                ],
+                'borderColor' =&gt;  [
+                        '#fff',
+                        '#fff',
+                        '#fff'
+                ],
+                'borderWidth' =&gt; 1,
+                'hoverBorderColor'=&gt;["#999","#999","#999"],                
+            ]
+        ]
+    ],
+    'clientOptions' =&gt; [
+        'legend' =&gt; [
+            'display' =&gt; false,
+            'position' =&gt; 'bottom',
+            'labels' =&gt; [
+                'fontSize' =&gt; 14,
+                'fontColor' =&gt; "#425062",
+            ]
+        ],
+        'tooltips' =&gt; [
+            'enabled' =&gt; true,
+            'intersect' =&gt; true
+        ],
+        'hover' =&gt; [
+            'mode' =&gt; false
+        ],
+        'maintainAspectRatio' =&gt; false,
+
+    ],
+    'plugins' =&gt;
+        new \yii\web\JsExpression('
+        [{
+            afterDatasetsDraw: function(chart, easing) {
+                var ctx = chart.ctx;
+                chart.data.datasets.forEach(function (dataset, i) {
+                    var meta = chart.getDatasetMeta(i);
+                    if (!meta.hidden) {
+                        meta.data.forEach(function(element, index) {
+                            // Draw the text in black, with the specified font
+                            ctx.fillStyle = 'rgb(0, 0, 0)';
+
+                            var fontSize = 16;
+                            var fontStyle = 'normal';
+                            var fontFamily = 'Helvetica';
+                            ctx.font = Chart.helpers.fontString(fontSize, fontStyle, fontFamily);
+
+                            // Just naively convert to string for now
+                            var dataString = dataset.data[index].toString()+'%';
+
+                            // Make sure alignment settings are correct
+                            ctx.textAlign = 'center';
+                            ctx.textBaseline = 'middle';
+
+                            var padding = 5;
+                            var position = element.tooltipPosition();
+                            ctx.fillText(dataString, position.x, position.y - (fontSize / 2) - padding);
+                        });
+                    }
+                });
+            }
+        }]')
+])
+</code></pre>
+<h2><a id="user-content-further-information" class="anchor" href="#user-content-further-information" rel="nofollow noindex noopener external ugc"></a>Further Information</h2>
+<p>ChartJs has lots of configuration options. For further information, please check the
+<a href="http://www.chartjs.org/docs/" rel="nofollow noindex noopener external ugc">ChartJs plugin</a> website.</p>
+<h2><a id="user-content-contributing" class="anchor" href="#user-content-contributing" rel="nofollow noindex noopener external ugc"></a>Contributing</h2>
+<p>Please see <a href="https://github.com/2amigos/yii2-chartjs-widget/blob/HEAD/CONTRIBUTING.md" rel="nofollow noindex noopener external ugc">CONTRIBUTING</a> for details.</p>
+<h2><a id="user-content-credits" class="anchor" href="#user-content-credits" rel="nofollow noindex noopener external ugc"></a>Credits</h2>
+<ul>
+<li><a href="https://github.com/tonydspaniard" rel="nofollow noindex noopener external ugc">Antonio Ramirez</a></li>
+<li><a href="https://github.com/2amigos/yii2-chartjs-widget/blob/HEAD/../../contributors" rel="nofollow noindex noopener external ugc">All Contributors</a></li>
+</ul>
+<h2><a id="user-content-license" class="anchor" href="#user-content-license" rel="nofollow noindex noopener external ugc"></a>License</h2>
+<p>The BSD License (BSD). Please see <a href="https://github.com/2amigos/yii2-chartjs-widget/blob/HEAD/LICENSE.md" rel="nofollow noindex noopener external ugc">License File</a> for more information.</p>
+<blockquote>
+<p><a href="http://www.2amigos.us" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/3b8bc39612ba769c77e53b60d0d3746367819645bbddf4751585c20feefd551d/687474703a2f2f7777772e67726176617461722e636f6d2f6176617461722f35353336333339346437323934356666376564333132353536656330343165302e706e67" alt="2amigOS!"></a><br>
+<i>Custom Software | Web &amp; Mobile Software Development</i><br>
+<a href="https://2amigos.us" rel="nofollow noindex noopener external ugc">www.2amigos.us</a></p>
+</blockquote>
+
+                </div>
+                    </div>
+    </div>
+    
+                </section>
+        </section>
+    </section>
+
+        <footer class="wrapper-footer">
+            <nav class="container">
+                <div class="row">
+                    <div class="col-8 col-md-9 col-lg-10">
+                        <div class="row">
+                            <ul class="col-6 col-md-3">
+                                <li><a href="/about">About Packagist.org</a></li>
+                                <li><a href="/feeds/" rel="nofollow">Atom/RSS Feeds</a></li>
+                            </ul>
+
+                            <ul class="col-6 col-md-3">
+                                <li><a href="/statistics" rel="nofollow">Statistics</a></li>
+                                <li><a href="/explore/">Browse Packages</a></li>
+                            </ul>
+
+                            <ul class="col-6 col-md-3">
+                                <li><a href="/apidoc">API</a></li>
+                                <li><a href="/mirrors">Mirrors</a></li>
+                            </ul>
+
+                            <ul class="col-6 col-md-3">
+                                <li><a href="https://status.packagist.org/">Status</a></li>
+                                <li><a href="https://p.datadoghq.com/sb/x98w56x71erzshui-4a54c45f82bacc991e83302548934b6a">Dashboard</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-4 col-md-3 col-lg-2">
+                        <ul class="social">
+                            <li><a href="http://github.com/composer/packagist" title="GitHub"><span class="icon-github"></span></a></li>
+                            <li><a href="/contact" title="Contact"><span class="icon-mail"></span></a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="row sponsor">
+                    <p class="col-12 col-lg-6"><a class="short" href="https://packagist.com/"><img alt="Private Packagist" src="/img/sponsors/private-packagist.svg?v=1797022409" /></a> provides maintenance and hosting</p>
+                    <p class="col-12 col-lg-6"><a class="long" href="https://bunny.net/"><img alt="Bunny.net" src="/img/sponsors/bunny-net.svg?v=1797022409" /></a> provides bandwidth and CDN</p>
+                    <p class="col-12 col-lg-6"><a class="short" href="https://www.aikido.dev/"><img alt="Aikido" src="/img/sponsors/aikido.svg?v=1797022409" /></a> provides malware detection</p>
+                    <p class="col-12 text-center"><a href="/sponsor/">Sponsor Packagist &amp; Composer</a></p>
+                </div>
+            </nav>
+        </footer>
+
+        <div class="notifications-container toast-container position-fixed top-0 start-50 translate-middle-x p-3"></div>
+
+        <script nonce="ldXu4b8SW+kDmsx/iNnJAA==">
+                        var algoliaConfig = {"app_id":"M58222SH95","search_key":"0cdb98d788b15a422a65e7f2fcecff5b","index_name":"packagist"};
+                    </script>
+        
+        <script nonce="ldXu4b8SW+kDmsx/iNnJAA==" src="/build/app.js?v=1797022409"></script>
+
+                    <script nonce="ldXu4b8SW+kDmsx/iNnJAA==" src="/build/package_downloads.js?v=1797022409"></script>
+        <script nonce="ldXu4b8SW+kDmsx/iNnJAA==">
+            (function () {
+                var statsUrl = "\/packages\/2amigos\/yii2-chartjs-widget\/stats\/all.json";
+                initPackageDownloads('.js-downloads-chart', statsUrl + '?average=weekly&from=2025-12-12', "%count% installs\/day (weekly avg.)");
+            }());
+        </script>
+        </body>
+</html>

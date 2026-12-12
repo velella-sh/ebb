@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+
+        <title>10up/wp-minions - Packagist.org</title>
+        <meta name="description" content="Job Queue for WordPress" />
+        <meta name="author" content="Jordi Boggiano" />
+            <link rel="canonical" href="https://packagist.org/packages/10up/wp-minions" />
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <link rel="shortcut icon" href="/favicon.ico?v=1797022409" />
+
+        <link rel="stylesheet" href="/build/app.css?v=1797022409" />
+        
+            <link rel="alternate" type="application/rss+xml" title="New Releases - 10up/wp-minions" href="https://packagist.org/feeds/package.10up/wp-minions.rss" />
+    <link rel="alternate" type="application/rss+xml" title="New Releases - 10up" href="https://packagist.org/feeds/vendor.10up.rss" />
+            <link rel="alternate" type="application/rss+xml" title="Newly Submitted Packages - Packagist.org" href="https://packagist.org/feeds/packages.rss" />
+        <link rel="alternate" type="application/rss+xml" title="New Releases - Packagist.org" href="https://packagist.org/feeds/releases.rss" />
+        
+
+        <link rel="search" type="application/opensearchdescription+xml" href="/search.osd?v=1797022409" title="Packagist.org" />
+
+        <script nonce="JBqWwrQCTwq5COoDMXNSdg==">
+            var onloadRecaptchaCallback = function() {
+                document.querySelectorAll('.recaptcha-protected').forEach((el) => {
+                    el.closest('form').querySelectorAll('button, input[type="submit"]').forEach((submit) => {
+                        grecaptcha.render(submit, {
+                            'sitekey' : '6LfKiPoUAAAAAGlKWkhEEx7X8muIVYy6oA0GNdX0',
+                            'callback' : function (token) {
+                                submit.form.submit();
+                            }
+                        });
+                    })
+                });
+            };
+        </script>
+        
+            <link rel="stylesheet" href="/css/github/markdown.css?v=1797022409">
+        </head>
+    <body>
+    <section class="wrap">
+        <header class="navbar-wrapper fixed-top">
+                        <nav class="container">
+                <div class="navbar navbar-expand-md" role="navigation">                        <h1 class="navbar-brand"><a href="/">Packagist</a> <em class="d-none d-lg-inline">The PHP Package Repository</em></h1>                    <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navigation" aria-controls="main-navigation" aria-expanded="false">
+                        <span class="visually-hidden">Toggle navigation</span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="main-navigation">
+                        <ul class="nav navbar-nav">
+                            <li>
+                                <a href="/explore/">Browse</a>
+                            </li>
+                            <li>
+                                <a href="/about">About Packagist.org</a>
+                            </li>
+                            <li>
+                                <a href="/packages/submit">Submit</a>
+                            </li>                            <li>
+                                <a href="/register/">Create account</a>
+                            </li>
+                            <li class="nav-user">
+                                <section class="nav-user-signin">
+                                    <a href="/login/">Sign in</a>
+
+                                    <section class="signin-box">
+                                        <form action="/login/" method="POST" id="nav_login">
+                                            <div class="input-group">
+                                                <span class="input-group-text"><span class="icon-user"></span></span>
+                                                <input class="form-control" type="text" id="_username" name="_username" placeholder="Username / Email">
+                                            </div>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><span class="icon-lock"></span></span>
+                                                <input class="form-control" type="password" id="_password" name="_password" placeholder="Password">
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="_remember_me" name="_remember_me" value="on" checked="checked" />
+                                                <label class="form-check-label" for="_remember_me">Remember me</label>
+                                            </div>
+                                            <div class="signin-box-buttons">
+                                                <a href="/login/github" class="float-end btn btn-github"><span class="icon-github"></span>Use Github</a>
+                                                <button type="submit" class="btn btn-primary" id="_submit_mini" name="_submit">Log in</button>
+                                            </div>
+                                        </form>
+
+                                        <div class="signin-box-register">
+                                            <a href="/register/">No account yet? Create one now!</a>
+                                        </div>
+                                    </section>
+                                </section>
+                            </li>                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <section class="wrapper wrapper-search">
+    <div class="container ">
+        <form name="search_query" method="get" action="/search/" id="search-form" autocomplete="off">
+            <div class="sortable row">
+                <div class="col-12 js-search-field-wrapper col-lg-9">
+                    <input type="search" id="search_query_query" name="query" required="required" autocomplete="off" placeholder="Search packages..." tabindex="1" class=" form-control" value="" />
+                </div>
+            </div>
+        </form>    </div>
+</section>
+
+
+                
+        
+        <section class="wrapper">
+            <section class="container content" role="main">
+                                    <div id="search-container" class="d-none">
+                        <div class="row">
+                            <div class="search-list col-lg-9"></div>
+
+                            <div class="search-facets col-lg-3">
+                                <div class="search-facets-active-filters-wrapper" style="display:none">
+                                    <div class="search-facets-active-filters-header">
+                                        <span>Active filters</span>
+                                        <div class="search-facets-clear-all"></div>
+                                    </div>
+                                    <div class="search-facets-active-filters"></div>
+                                </div>
+                                <div class="search-facets-type"></div>
+                                <div class="search-facets-tags"></div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-9">
+                                <div id="powered-by">
+                                    Search by <a href="https://www.algolia.com/"><img src="/img/sponsors/algolia-logo-light.svg?v=1797022409"></a>
+                                </div>
+                                <div id="pagination-container">
+                                    <div class="pagination-mount"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="row" id="view-package-page">
+        <div class="col-12 package">
+            <div class="package-header">
+                <div class="row align-items-end g-2">
+                    <div class="col-12 col-md">
+                        <h2 class="title">
+                                                        <span><a href="/packages/10up/">10up<span class="d-none"> </span>/</a><span class="d-none"> </span>wp-minions</span>
+                        </h2>
+                    </div>
+                                            <div class="col-12 col-md-auto package-maintainers">
+                            <p class="maintainers"><a href="/users/10up/" title="10up"><img width="40" height="40" alt="10up" src="https://www.gravatar.com/avatar/13d0d2b957968272e2e4913c55c576046a73941b1d787c558b29531cb086537d?s=40&amp;d=identicon" srcset="https://www.gravatar.com/avatar/13d0d2b957968272e2e4913c55c576046a73941b1d787c558b29531cb086537d?s=80&amp;d=identicon 2x"></a><a href="/users/cmmarslender/" title="cmmarslender"><img width="40" height="40" alt="cmmarslender" src="https://www.gravatar.com/avatar/f68fbe09c5420ee0676953baff55817859648785c94582adddae43a41833548c?s=40&amp;d=identicon" srcset="https://www.gravatar.com/avatar/f68fbe09c5420ee0676953baff55817859648785c94582adddae43a41833548c?s=80&amp;d=identicon 2x"></a></p>
+                        </div>
+                                    </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-9">
+                    <p class="requireme">
+                        <i class="bi bi-terminal"></i>
+                        <input type="text" readonly="readonly" style="--requireme-length: 32" value="composer require 10up/wp-minions" />
+                        <button type="button" class="requireme-copy" aria-label="Copy to clipboard">
+                            <i class="bi bi-clipboard"></i>
+                            <i class="bi bi-check2"></i>
+                            <span class="requireme-copy-label">Copied to clipboard</span>
+                        </button>
+                    </p>
+
+                    
+                    
+                                            <div class="alert alert-danger">
+                            This package is <strong>abandoned</strong> and no longer maintained.
+                                                            No replacement package was suggested.
+                                                                                    </div>
+                                        
+                    
+                    <p class="description">Job Queue for WordPress</p>
+
+                                    </div>
+
+                <div class="col-lg-3">
+                    
+                                            <div class="package-aside facts">
+                            <div class="package-downloads-chart js-downloads-chart"></div>
+                        </div>
+                                    </div>
+            </div>
+
+            <div class="row package-facts">
+                <div class="col-12 col-md-6 col-lg">
+                    <div class="package-aside details">
+                        <h5>Package info</h5>
+                        <p class="canonical">
+                            <a href="https://github.com/10up/WP-Minions" title="Canonical Repository URL">github.com/10up/WP-Minions</a>
+                        </p>
+
+                                                                                                                                                                                                                                                    <p><span>Type:</span>wordpress-plugin</p>
+                                                                        <p class="purl"><span title="PURL / Package-URL">pkg:composer/10up/wp-minions</span></p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg">
+                    <div class="package-aside facts">
+                        <h5>Security</h5>
+                                                    <p>
+                                <span>
+                                    <a href="/packages/10up/wp-minions/advisories" rel="nofollow">Advisories</a>:
+                                </span>
+                                0
+                            </p>
+                                                                        <p>
+                            <a rel="nofollow noopener external noindex ugc" href="https://intel.aikido.dev/packages/packagist/10up/wp-minions">
+                                Aikido package health analysis
+                            </a>
+                        </p>
+                        <p>
+                            <a href="/transparency-log?package=10up/wp-minions" rel="nofollow noindex">Transparency log</a>
+                        </p>
+                                            </div>
+                </div>
+
+                
+                <div class="col-12 col-md-6 col-lg">
+                    <div class="package-aside facts">
+                        <h5>Statistics</h5>
+                        <p>
+                            <span>
+                                <a href="/packages/10up/wp-minions/stats" rel="nofollow">Installs</a>:
+                            </span>
+                            191&#8201;831                        </p>
+                                                    <p>
+                                <span>
+                                    <a href="/packages/10up/wp-minions/dependents?order_by=downloads" rel="nofollow">Dependents</a>:
+                                </span>
+                                0
+                            </p>
+                                                                            <p>
+                                <span>
+                                    <a href="/packages/10up/wp-minions/suggesters" rel="nofollow">Suggesters</a>:
+                                </span>
+                                0
+                            </p>
+                                                                            <p>
+                                <span>
+                                    <a href="https://github.com/10up/WP-Minions/stargazers">Stars</a>:
+                                </span>
+                                230
+                            </p>
+                                                                            <p>
+                                <span>
+                                    <a rel="nofollow noopener external noindex ugc" href="https://github.com/10up/WP-Minions/issues">Open Issues</a>:
+                                </span>
+                                11
+                            </p>
+                                            </div>
+                </div>
+            </div>
+
+                            <div class="row versions-section">
+                    <div class="version-details col-lg-9">
+                                                    
+
+<div class="title">
+    <span class="version-number">4.1.0</span>
+
+    <span class="release-date">
+        <time class="js-date" datetime="2018-11-05T20:41:24Z" title="Release Date (can be forged)">2018-11-05 20:41 UTC</time>
+    </span>
+    </div>
+
+<div class="clearfix package-links">
+            <div class="row">
+                            <div class="clearfix d-none d-md-block d-lg-none"></div>                <div class="clearfix d-none d-lg-block"></div>                <div class="requires col-md-6 col-lg-4 ">
+                    <p class="link-type">Requires</p>
+                                            <ul><li><a href="/packages/composer/installers">composer/installers</a>: ~1.0</li><li><a href="/packages/php-amqplib/php-amqplib">php-amqplib/php-amqplib</a>: 2.8.0</li></ul>
+                                    </div>
+                                                            <div class="devRequires col-md-6 col-lg-4 ">
+                    <p class="link-type">Requires (Dev)</p>
+                                            <ul><li><a href="/packages/mockery/mockery">mockery/mockery</a>: ~0.9.0</li><li><a href="/packages/phpunit/phpunit">phpunit/phpunit</a>: ~3.7</li></ul>
+                                    </div>
+                            <div class="clearfix d-none d-md-block d-lg-none"></div>                                <div class="suggests col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Suggests</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                                            <div class="clearfix d-none d-lg-block"></div>                <div class="provides col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Provides</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                            <div class="clearfix d-none d-md-block d-lg-none"></div>                                <div class="conflicts col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Conflicts</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                                                            <div class="replaces col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Replaces</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                    </div>
+    </div>
+
+<div class="metadata">
+    <p class="license"><i class="bi bi-c-circle" title="License"></i> GPL-2.0-or-later <span class="source-reference"><i class="bi bi-bookmark-fill" title="Source Reference"></i> 0f8bd01339efb78cea8ae54b7639ba7ef2722565</span></p>
+
+            <i class="bi bi-person-fill" title="Authors"></i>
+        <ul class="authors">
+                            <li><a rel="nofollow noopener external noindex ugc" href="http://10up.com">10up</a></li>
+                            <li><a rel="nofollow noopener external noindex ugc" href="https://chrismarslender.com/">Chris Marslender</a>                        <span class="d-none d-md-inline">&lt;chrismarslender<span style="display:none">.woop</span>@gmail.com&gt;</span></li>
+                            <li>Darshan Sawardekar</li>
+                    </ul>
+    
+    
+    <p class="publish-time"><i class="bi bi-clock-fill"></i> Published on Packagist: <time class="js-date" datetime="2018-11-05T20:41:46Z">2018-11-05 20:41 UTC</time></p>
+</div>
+
+                                            </div>
+                    <div class="col-lg-3">
+                        <div class="package-aside versions-wrapper">
+            <div class="versions-filter">
+            <div class="versions-filter-field">
+                <input type="search" class="form-control form-control-sm" placeholder="Filter, e.g. ^2.1 || ^3.0@dev" aria-label="Filter versions by constraint" autocomplete="off" spellcheck="false" data-url="/packages/10up/wp-minions/versions.json">
+                <a class="versions-filter-help" href="https://getcomposer.org/doc/articles/versions.md#writing-version-constraints" target="_blank" rel="noopener" title="How to write version constraints" aria-label="How to write version constraints"><i class="bi bi-question-circle"></i></a>
+            </div>
+            <div class="versions-filter-hint d-none"></div>
+        </div>
+        <ul class="versions">
+                                                        
+            <li class="details-toggler version" data-version-id="dev-develop" data-load-more="/versions/5233462.json">
+                <a class="version-number" rel="nofollow noindex" href="#dev-develop" >dev-develop</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version open" data-version-id="4.1.0" data-load-more="/versions/2561169.json">
+                <a class="version-number" rel="nofollow noindex" href="#4.1.0" >4.1.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="4.0.0" data-load-more="/versions/2315242.json">
+                <a class="version-number" rel="nofollow noindex" href="#4.0.0" >4.0.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="3.0.0" data-load-more="/versions/1911659.json">
+                <a class="version-number" rel="nofollow noindex" href="#3.0.0" >3.0.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.1.0" data-load-more="/versions/1911658.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.1.0" >2.1.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.0.1" data-load-more="/versions/1911657.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.0.1" >2.0.1</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.0.0" data-load-more="/versions/1911656.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.0.0" >2.0.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="1.0.0" data-load-more="/versions/1911655.json">
+                <a class="version-number" rel="nofollow noindex" href="#1.0.0" >1.0.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="dev-master" data-load-more="/versions/4124943.json">
+                <a class="version-number" rel="nofollow noindex" href="#dev-master" >dev-master</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version last" data-version-id="dev-fix/thrown-exception" data-load-more="/versions/1970557.json">
+                <a class="version-number" rel="nofollow noindex" href="#dev-fix/thrown-exception" >dev-fix/thrown-exception</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+            </ul>
+</div>
+
+    <div class="last-update">
+                    <p class="auto-update-success">This package is auto-updated.</p>
+                <p>Last update: <time class="js-date" datetime="2026-11-11T08:30:44Z">2026-11-11 08:30:44 UTC</time> </p>
+            </div>
+                    </div>
+                </div>
+            
+                            <hr class="clearfix">
+                <div class="readme markdown-body">
+                    <h1>README</h1>
+                    <a id="user-content-wp-minions" class="anchor" href="#user-content-wp-minions" rel="nofollow noindex noopener external ugc"></a>
+<blockquote>
+<p>Provides a framework for using job queues with <a href="http://wordpress.org/" rel="nofollow noindex noopener external ugc">WordPress</a> for asynchronous task running.
+Provides an integration with <a href="http://gearman.org/" rel="nofollow noindex noopener external ugc">Gearman</a> and <a href="https://www.rabbitmq.com" rel="nofollow noindex noopener external ugc">RabbitMQ</a> out of the box.</p>
+</blockquote>
+<p><a href="#user-content-support-level" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/b2faf2637d1752af8a612d3be538a737a6f779c04d01c97e6945b4f755211e93/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f737570706f72742d61726368697665642d7265642e737667" alt="Support Level"></a> <a href="https://travis-ci.org/10up/WP-Minions" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/cda2f3849392e3744173538979ef3427a854421b165dc797e875f413357dc621/68747470733a2f2f7472617669732d63692e6f72672f313075702f57502d4d696e696f6e732e7376673f6272616e63683d6d6173746572" alt="Build Status"></a> <a href="https://github.com/10up/WP-Minions/releases/latest" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/d38812f27858ce0523ec35a5ad38f9c8c6bbd3fc7fe50915d69f39ef929701e0/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f72656c656173652f313075702f57502d4d696e696f6e732e737667" alt="Release Version"></a> <a href="https://github.com/10up/WP-Minions/blob/master/LICENSE.md" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/30dcb8f65d84693e6fee0cbe6031b2eeb51eaca1115dc22f4724d06fbc4dc15a/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f6c6963656e73652f313075702f57502d4d696e696f6e732e737667" alt="GPLv2 License"></a></p>
+<p class="markdown-alert-title">Caution</p><p>As of 12 April 2024, this project is archived and no longer being actively maintained.</p>
+
+<h2 class="heading-element">Background &amp; Purpose</h2><a id="user-content-background--purpose" class="anchor" href="#user-content-background--purpose" rel="nofollow noindex noopener external ugc"></a>
+<p>As WordPress becomes a more popular publishing platform for increasingly large publishers, with complex workflows, the need for increasingly complex and resource-intensive tasks has only increased. Things like generating reports, expensive API calls, syncing users to mail providers, or even ingesting content from feeds all take a lot of time or a lot of memory (or both), and commonly can't finish within common limitations of web servers, because things like timeouts and memory limits get in the way.</p>
+<p>WP Minions provides a few helper functions that allow you to add tasks to a queue, and specify an action that should be called to trigger the task, just hook a callback into the action using <code>add_action()</code></p>
+<p>During configuration, a number of minions (workers) are specified. As minions are free, they will take the next task from the queue, call the action, and any callbacks hooked into the action will be run.</p>
+<p>In the situation of needing more ram or higher timeouts, a separate server to process the tasks is ideal - Just set up WordPress on that server like the standard web servers, and up the resources. Make sure not to send any production traffic to the server, and it will exclusively handle tasks from the queue.</p>
+<h2 class="heading-element">Installation</h2><a id="user-content-installation" class="anchor" href="#user-content-installation" rel="nofollow noindex noopener external ugc"></a>
+<ol>
+<li>
+<p>Install the plugin in WordPress. If desired, you can <a href="http://github.com/10up/WP-Minions/archive/master.zip" rel="nofollow noindex noopener external ugc">download a zip</a> and install via the WordPress plugin installer.</p>
+</li>
+<li>
+<p>Create a symlink at the site root (the same directory as <code>wp-settings.php</code>) that points to the <code>wp-minions-runner.php</code> file in the plugin (or copy the file, but a symlink will ensure it is updated if the plugin is updated)</p>
+</li>
+<li>
+<p>Define a unique salt in <code>wp-config.php</code> so that multiple installs don't conflict.</p>
+</li>
+</ol>
+<pre>define( <span class="pl-s">'WP_ASYNC_TASK_SALT'</span>, <span class="pl-s">'my-unique-salt-1'</span> );</pre>
+<p><strong>Note:</strong> If you are using multisite, you'll also have to add the following to your <code>wp-config.php</code> file, <em>after</em> the block with the multisite definitions. This is due to the fact that multisite relies on <code>HTTP_HOST</code> to detect the site/blog it is running under. You'll also want to make sure you are actually defining <code>DOMAIN_CURRENT_SITE</code> in the multisite configuration.</p>
+<pre><span class="pl-k">if</span> ( ! isset( <span class="pl-s1"><span class="pl-c1">$</span><span class="pl-c1">_SERVER</span></span>[<span class="pl-s">'HTTP_HOST'</span>] ) &amp;&amp; defined( <span class="pl-s">'DOING_ASYNC'</span> ) &amp;&amp; <span class="pl-c1">DOING_ASYNC</span> ) {
+  <span class="pl-s1"><span class="pl-c1">$</span><span class="pl-c1">_SERVER</span></span>[<span class="pl-s">'HTTP_HOST'</span>] = <span class="pl-c1">DOMAIN_CURRENT_SITE</span>;
+}</pre>
+<ol>
+<li>Next, you'll need to choose your job queue system. Gearman and RabbitMQ are supported out of the box.</li>
+</ol>
+<h3 class="heading-element">Gearman</h3><a id="user-content-gearman" class="anchor" href="#user-content-gearman" rel="nofollow noindex noopener external ugc"></a>
+<p>There are a few parts to get this all running. First, the Gearman backend needs to be setup - this part will vary depending on your OS. Once that is complete, we can install the WordPress plugin, and set the configuration options for WordPress.</p>
+<h4 class="heading-element">Backend Setup - CentOS 6.x</h4><a id="user-content-backend-setup---centos-6x" class="anchor" href="#user-content-backend-setup---centos-6x" rel="nofollow noindex noopener external ugc"></a>
+<ol>
+<li>You'll need the <a href="https://fedoraproject.org/wiki/EPEL" rel="nofollow noindex noopener external ugc">EPEL</a> repo for gearman, and the <a href="http://rpms.famillecollet.com/" rel="nofollow noindex noopener external ugc">REMI</a> repo for some of the php packages. Make sure to enable the appropriate remi repo for the version of php you are using.
+<ul>
+<li><code>wget http://dl.fedoraproject.org/pub/epel/6/i386/epel-release-6-8.noarch.rpm &amp;&amp; rpm -Uvh epel-release-6*.rpm</code></li>
+<li><code>wget http://rpms.famillecollet.com/enterprise/remi-release-6.rpm &amp;&amp; rpm -Uvh remi-release-6*.rpm</code></li>
+<li><code>rm *.rpm</code></li>
+</ul>
+</li>
+<li>Make sure that remi is enabled, as well as any specific version of php you may want in <code>/etc/yum.repos.d/remi.repo</code></li>
+<li><code>yum install gearmand php-pecl-gearman python-pip</code></li>
+<li><code>easy_install supervisor</code></li>
+<li><code>chkconfig supervisord on &amp;&amp; chkconfig gearmand on</code></li>
+<li>If everything is running on one server, I would recommend limiting connections to localhost only. If not, you'll want to set up firewall rules to only allow certain clients to connect on the Gearman port (Default 4730)</li>
+</ol>
+<ul>
+<li>edit <code>/etc/sysconfig/gearmand</code> - set <code>OPTIONS="--listen=localhost"</code></li>
+</ul>
+<ol>
+<li><code>service gearmand start</code></li>
+</ol>
+<h4 class="heading-element">Backend Setup - CentOS 7.x</h4><a id="user-content-backend-setup---centos-7x" class="anchor" href="#user-content-backend-setup---centos-7x" rel="nofollow noindex noopener external ugc"></a>
+<ol>
+<li>You'll need the <a href="https://fedoraproject.org/wiki/EPEL" rel="nofollow noindex noopener external ugc">EPEL</a> repo for gearman, and the <a href="http://rpms.famillecollet.com/" rel="nofollow noindex noopener external ugc">REMI</a> repo for some of the php packages.
+<ul>
+<li><code>yum install https://dl.fedoraproject.org/pub/epel/epel-release-latest-7.noarch.rpm</code></li>
+<li><code>yum install http://rpms.famillecollet.com/enterprise/remi-release-7.rpm</code></li>
+</ul>
+</li>
+<li><code>yum install gearmand php-pecl-gearman --enablerepo=remi-php&lt;php version on your system&gt;</code>. For example, if you are using php 7.2 your command would look like this <code>yum install gearmand php-pecl-gearman --enablerepo=remi-php72</code></li>
+<li>Optionally, install supervisord if you prefer it
+<ul>
+<li><code>yum install python-pip</code></li>
+<li><code>easy_install supervisor</code></li>
+</ul>
+</li>
+<li>If everything is running on one server, I would recommend limiting connections to localhost only. If not, you'll want to set up firewall rules to only allow certain clients to connect on the Gearman port (Default 4730)
+<ul>
+<li>edit <code>/etc/sysconfig/gearmand</code> - set <code>OPTIONS="--listen=localhost"</code></li>
+</ul>
+</li>
+<li><code>systemctl enable gearmand</code></li>
+<li><code>systemctl start gearmand</code></li>
+</ol>
+<h4 class="heading-element">Backend Setup - Ubuntu</h4><a id="user-content-backend-setup---ubuntu" class="anchor" href="#user-content-backend-setup---ubuntu" rel="nofollow noindex noopener external ugc"></a>
+<p>As you go through this, you may need to install additional packages, if you do not have them already, such as php-pear or a php*-dev package</p>
+<ol>
+<li><code>apt-get update</code></li>
+<li><code>apt-get install gearman python-pip libgearman-dev supervisor</code></li>
+<li><code>pecl install gearman</code></li>
+<li>Once pecl install is complete, it will tell you to place something like <code>extension=gearman.so</code> into your php.ini file - Do this.</li>
+<li><code>update-rc.d gearman-job-server defaults &amp;&amp; update-rc.d supervisor defaults</code></li>
+<li>If everything is running on one server, I would recommend limiting connections to localhost only. If not, you'll want to set up firewall rules to only allow certain clients to connect on the Gearman port (Default 4730)</li>
+</ol>
+<ul>
+<li>edit <code>/etc/default/gearman-job-server</code> - set <code>PARAMS="--listen=localhost"</code></li>
+</ul>
+<ol>
+<li><code>service gearman-job-server restart</code></li>
+</ol>
+<h4 class="heading-element">Supervisor Configuration</h4><a id="user-content-supervisor-configuration" class="anchor" href="#user-content-supervisor-configuration" rel="nofollow noindex noopener external ugc"></a>
+<p>Filling in values in <code>&lt;brackets&gt;</code> as required, add the following config to either <code>/etc/supervisord.conf</code> (CentOS) or <code>/etc/supervisor/supervisord.conf</code> (Ubuntu)</p>
+<pre>[program:my_wp_minions_workers]
+command=/usr/bin/env php <span class="pl-k">&lt;</span>path_to_wordpress<span class="pl-k">&gt;</span>/wp-minions-runner.php
+process_name=%(program_name)s-%(process_num)02d
+numprocs=<span class="pl-k">&lt;</span>number_of_minions<span class="pl-k">&gt;</span>
+directory=<span class="pl-k">&lt;</span>path_to_temp_directory<span class="pl-k">&gt;</span>
+autostart=true
+autorestart=true
+killasgroup=true
+user=<span class="pl-k">&lt;</span>user<span class="pl-k">&gt;</span></pre>
+<ul>
+<li>path_to_wordpress: Absolute path to the root of your WordPress install, ex: <code>/var/www/html/wordpress</code></li>
+<li>number_of_minions: How many minions should be spawned (How many jobs can be running at once).</li>
+<li>path_to_temp_directory: probably should just be the same as path_to_wordpress.</li>
+<li>user: The system user to run the processes under, probably apache (CentOS), nginx (CentOS), or www-data (Ubuntu).</li>
+<li>You can optionally change the "my_wp_minions_workers" text to something more descriptive, if you'd like.</li>
+</ul>
+<p>After updating the supervisor configuration, restart the service (CentOS or Ubuntu)</p>
+<pre class="notranslate"><code>systemctl restart supervisord
+</code></pre>
+<pre class="notranslate"><code>service supervisor restart
+</code></pre>
+<h4 class="heading-element">Systemd Configuration (CentOS 7.x)</h4><a id="user-content-systemd-configuration-centos-7x" class="anchor" href="#user-content-systemd-configuration-centos-7x" rel="nofollow noindex noopener external ugc"></a>
+<p>Filling in values in <code>&lt;brackets&gt;</code> as required, add the following to /etc/systemd/system/<a href="mailto:wp-minions-runner@.service" rel="nofollow noindex noopener external ugc">wp-minions-runner@.service</a></p>
+<pre class="notranslate"><code>[Unit]
+Description=WP-Minions Runner %i
+After=network.target
+
+[Service]
+PIDFile=/var/run/wp-minions-runner.%i.pid
+User=&lt;user&gt;
+Type=simple
+ExecStart=/usr/bin/env php &lt;path_to_wordpress&gt;/wp-minions-runner.php
+Restart=always
+
+[Install]
+WantedBy=multi-user.target
+</code></pre>
+<ul>
+<li>path_to_wordpress: Absolute path to the root of your WordPress install, ex: <code>/var/www/html/wordpress</code></li>
+<li>user: The system user to run the processes under, probably apache (CentOS), nginx (CentOS), or www-data (Ubuntu).</li>
+</ul>
+<p>Reload systemd:</p>
+<p><code>systemctl daemon-reload</code></p>
+<p>Enable and start as many runners as you'd like to have running:</p>
+<pre class="notranslate"><code>systemctl enable wp-minions-runner@{1..n}
+systemctl start wp-minions-runner@{1..n}
+</code></pre>
+<p>Where 'n' is the number of processes you want.</p>
+<h4 class="heading-element">WordPress Configuration</h4><a id="user-content-wordpress-configuration" class="anchor" href="#user-content-wordpress-configuration" rel="nofollow noindex noopener external ugc"></a>
+<p>Define the <code>WP_MINIONS_BACKEND</code> constant in your <code>wp-config.php</code>.  Valid values are <code>gearman</code> or <code>rabbitmq</code>.  If left blank, it will default to a cron client.</p>
+<pre class="notranslate"><code>define( 'WP_MINIONS_BACKEND', 'gearman' );
+</code></pre>
+<p>If your job queue service not running locally or uses a non-standard port, you'll need define your servers in <code>wp-config.php</code></p>
+<pre class="notranslate"><code># Gearman config
+global $gearman_servers;
+$gearman_servers = array(
+  '127.0.0.1:4730',
+);
+</code></pre>
+<pre class="notranslate"><code># RabbitMQ config
+global $rabbitmq_server;
+$rabbitmq_server = array(
+  'host'     =&gt; '127.0.0.1',
+  'port'     =&gt; 5672,
+  'username' =&gt; 'guest',
+  'password' =&gt; 'guest',
+);
+
+Note: On RabbitMQ the guest/guest account is the default administrator account, RabbitMQ will only allow connections connections on that account from localhost. Connections to any non-loopback address will be denied. See the RabbitMQ manual on [user management](https://www.rabbitmq.com/rabbitmqctl.8.html#User_Management) and [Access Control](https://www.rabbitmq.com/rabbitmqctl.8.html#Access_Control) for information on adding users and allowing them access to RabbitMQ resources.
+
+## MySQL Persistent Queue (Recommended)
+
+By default, gearman will store the job queue in memory. If for whatever reason the gearman service goes away, so does the queue. For persistence, you can optionally use a MySQL database for the job queue:
+
+#### CentOS
+
+Edit the gearman config at ```/etc/sysconfig/gearmand```, adding the following to the OPTIONS line (or creating the line, if it doesn't exist yet), inserting database credentials as necessary:
+```sh
+OPTIONS="-q MySQL --mysql-host=localhost --mysql-port=3306 --mysql-user=&lt;user&gt; --mysql-password=&lt;password&gt; --mysql-db=gearman --mysql-table=gearman_queue"
+</code></pre>
+<h4 class="heading-element">Ubuntu</h4><a id="user-content-ubuntu" class="anchor" href="#user-content-ubuntu" rel="nofollow noindex noopener external ugc"></a>
+<p>Edit the gearman config at <code>/etc/default/gearman-job-server</code>, adding the following to the PARAMS line (or creating the line, if it doesn't exist yet), inserting database credentials as necessary:</p>
+<pre>PARAMS=<span class="pl-s"><span class="pl-pds">"</span>-q MySQL --mysql-host=localhost --mysql-port=3306 --mysql-user=&lt;user&gt; --mysql-password=&lt;password&gt; --mysql-db=gearman --mysql-table=gearman_queue<span class="pl-pds">"</span></span></pre>
+<p>Note: For some setups, the above will not work as <code>/etc/default/gearman-job-server</code> does not get read.  If you don't see the persistent queue setup then:</p>
+<ol>
+<li>Create a <code>gearman</code> db in mysql (the database must be present in the database, but when gearmand is initialized the first time it will create the table).</li>
+<li>Create a file in <code>/etc/gearmand.conf</code></li>
+<li>In the file paste the configuration all on one line:</li>
+</ol>
+<pre>-q MySQL --mysql-host=localhost --mysql-port=3306 --mysql-user=<span class="pl-k">&lt;</span>user<span class="pl-k">&gt;</span> --mysql-password=<span class="pl-k">&lt;</span>password<span class="pl-k">&gt;</span> --mysql-db=gearman --mysql-table=gearman_queue</pre>
+<p>Then restart the gearman-job-server: <code>sudo service gearman-job-server restart</code>.</p>
+<h2 class="heading-element">Verification</h2><a id="user-content-verification" class="anchor" href="#user-content-verification" rel="nofollow noindex noopener external ugc"></a>
+<p>Once everything is installed, you can quickly make sure your job queue is accepting jobs with the <code>test-client.php</code> and <code>test-worker.php</code> files located in the <code>system-tests/YOURQUEUE</code> directory. The worker is configured to reverse any text passed to it. In the client file, we pass "Hello World" to the worker.</p>
+<p>In one window, run <code>php test-worker.php</code> - You'll now have one worker process running, waiting for jobs.</p>
+<p>In another window, run <code>php test-client.php "Hello World"</code> - You should see "dlroW olleH" printed on your screen.</p>
+<p><code>ctrl-c</code> will stop the worker once you are done testing.</p>
+<h2 class="heading-element">Usage</h2><a id="user-content-usage" class="anchor" href="#user-content-usage" rel="nofollow noindex noopener external ugc"></a>
+<p>Once configured and activated, you'll have access to <code>wp_async_task_add()</code>. If you are at all familiar with <code>wp_schedule_single_event()</code>, the way <code>wp_async_task_add()</code> works should be very familiar to you.</p>
+<p>The function takes up to three arguments, the first of which is required:</p>
+<ol>
+<li><code>$hook</code>: This is the name of the action hook to execute when the job runs. Your callback function should hook into this with <code>add_action( $hook, $callback )</code></li>
+<li><code>$args</code>: This is optional, and defaults to an empty array. You can pass an array of arbitrary data to this, and it will be passed to your callback function.</li>
+<li><code>$priority</code>: This is optional, and defaults to "normal". Other valid options are "high" or "low". High priority jobs will be run before normal priority jobs, even if they normal priority job has been in the queue longer.</li>
+</ol>
+<p>Set an option in the database, when a worker becomes available:</p>
+<pre><span class="pl-c">// Add a task, that will call the "myplugin_update_option" action when it is run</span>
+wp_async_task_add( <span class="pl-s">'myplugin_update_option'</span>, <span class="pl-en">array</span>( <span class="pl-s">'mykey'</span> =&gt; <span class="pl-s">'myvalue'</span> ) );
+
+<span class="pl-k">function</span> <span class="pl-en">myplugin_update_option_callback</span>( <span class="pl-s1"><span class="pl-c1">$</span>args</span> ) {
+	<span class="pl-c">// In reality, you are probably doing a lot of resource intensive work here</span>
+	update_option( <span class="pl-s">'my-option-name'</span>, <span class="pl-s1"><span class="pl-c1">$</span>args</span>[<span class="pl-s">'mykey'</span>] );
+}
+
+<span class="pl-c">// Add the action that links the task and the callback.</span>
+<span class="pl-c">// Notice the hook below is the same as the hook provided to wp_async_task_add.</span>
+add_action( <span class="pl-s">'myplugin_update_option'</span>, <span class="pl-s">'myplugin_update_option_callback'</span> );</pre>
+<p>Once a worker is free, and runs the above task, you'd have an option called "my-option-name" in the options table, with a value of "myvalue", since "myvalue" was passed in via the <code>$args</code></p>
+<h2 class="heading-element">Customization</h2><a id="user-content-customization" class="anchor" href="#user-content-customization" rel="nofollow noindex noopener external ugc"></a>
+<p>The following constants can be used to customize the behaviour of WP Minions.</p>
+<ol>
+<li>
+<p><code>WP_MINIONS_JOBS_PER_WORKER</code> - The number of jobs to execute per Worker,
+default is 1. Running multiple jobs per worker will reduce the number
+workers spawned, and can significantly boost performance. However too
+large a value will cause issues if you have memory leaks. Use with
+caution.</p>
+</li>
+<li>
+<p><code>WP_MINIONS_CLIENT_CLASS</code> - You can also alter the Client class used to
+send jobs to your job queue. It should match the interface of
+<code>\WpMinions\Client</code>.</p>
+</li>
+<li>
+<p><code>WP_MINIONS_WORKER_CLASS</code> - Similarly you can alter the Worker class used
+to execute jobs. It should match the interface of <code>\WpMinions\Worker</code>.</p>
+</li>
+</ol>
+<h2 class="heading-element">Issues</h2><a id="user-content-issues" class="anchor" href="#user-content-issues" rel="nofollow noindex noopener external ugc"></a>
+<p>If you identify any errors or have an idea for improving the plugin, please <a href="https://github.com/10up/WP-Minions/issues" rel="nofollow noindex noopener external ugc">open an issue</a>. We're excited to see what the community thinks of this project, and we would love your input!</p>
+<h2 class="heading-element">Support Level</h2><a id="user-content-support-level" class="anchor" href="#user-content-support-level" rel="nofollow noindex noopener external ugc"></a>
+<p><strong>Archived:</strong> This project is no longer maintained by 10up. We are no longer responding to Issues or Pull Requests unless they relate to security concerns. We encourage interested developers to fork this project and make it their own!</p>
+<h2 class="heading-element">Like what you see?</h2><a id="user-content-like-what-you-see" class="anchor" href="#user-content-like-what-you-see" rel="nofollow noindex noopener external ugc"></a>
+<p align="center">
+<a href="http://10up.com/contact/" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/72d8ff6db8cec4ad0080a4d910e96efc679f8ed061feda829d6be184c0bbbda4/68747470733a2f2f313075702e636f6d2f75706c6f6164732f323031362f31302f313075702d4769746875622d42616e6e65722e706e67" width="850" alt="68747470733a2f2f313075702e636f6d2f75706c6f6164732f323031362f31302f313075702d4769746875622d42616e6e65722e706e67"></a>
+</p>
+
+                </div>
+                    </div>
+    </div>
+    
+                </section>
+        </section>
+    </section>
+
+        <footer class="wrapper-footer">
+            <nav class="container">
+                <div class="row">
+                    <div class="col-8 col-md-9 col-lg-10">
+                        <div class="row">
+                            <ul class="col-6 col-md-3">
+                                <li><a href="/about">About Packagist.org</a></li>
+                                <li><a href="/feeds/" rel="nofollow">Atom/RSS Feeds</a></li>
+                            </ul>
+
+                            <ul class="col-6 col-md-3">
+                                <li><a href="/statistics" rel="nofollow">Statistics</a></li>
+                                <li><a href="/explore/">Browse Packages</a></li>
+                            </ul>
+
+                            <ul class="col-6 col-md-3">
+                                <li><a href="/apidoc">API</a></li>
+                                <li><a href="/mirrors">Mirrors</a></li>
+                            </ul>
+
+                            <ul class="col-6 col-md-3">
+                                <li><a href="https://status.packagist.org/">Status</a></li>
+                                <li><a href="https://p.datadoghq.com/sb/x98w56x71erzshui-4a54c45f82bacc991e83302548934b6a">Dashboard</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-4 col-md-3 col-lg-2">
+                        <ul class="social">
+                            <li><a href="http://github.com/composer/packagist" title="GitHub"><span class="icon-github"></span></a></li>
+                            <li><a href="/contact" title="Contact"><span class="icon-mail"></span></a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="row sponsor">
+                    <p class="col-12 col-lg-6"><a class="short" href="https://packagist.com/"><img alt="Private Packagist" src="/img/sponsors/private-packagist.svg?v=1797022409" /></a> provides maintenance and hosting</p>
+                    <p class="col-12 col-lg-6"><a class="long" href="https://bunny.net/"><img alt="Bunny.net" src="/img/sponsors/bunny-net.svg?v=1797022409" /></a> provides bandwidth and CDN</p>
+                    <p class="col-12 col-lg-6"><a class="short" href="https://www.aikido.dev/"><img alt="Aikido" src="/img/sponsors/aikido.svg?v=1797022409" /></a> provides malware detection</p>
+                    <p class="col-12 text-center"><a href="/sponsor/">Sponsor Packagist &amp; Composer</a></p>
+                </div>
+            </nav>
+        </footer>
+
+        <div class="notifications-container toast-container position-fixed top-0 start-50 translate-middle-x p-3"></div>
+
+        <script nonce="JBqWwrQCTwq5COoDMXNSdg==">
+                        var algoliaConfig = {"app_id":"M58222SH95","search_key":"0cdb98d788b15a422a65e7f2fcecff5b","index_name":"packagist"};
+                    </script>
+        
+        <script nonce="JBqWwrQCTwq5COoDMXNSdg==" src="/build/app.js?v=1797022409"></script>
+
+                    <script nonce="JBqWwrQCTwq5COoDMXNSdg==" src="/build/package_downloads.js?v=1797022409"></script>
+        <script nonce="JBqWwrQCTwq5COoDMXNSdg==">
+            (function () {
+                var statsUrl = "\/packages\/10up\/wp-minions\/stats\/all.json";
+                initPackageDownloads('.js-downloads-chart', statsUrl + '?average=weekly&from=2025-12-12', "%count% installs\/day (weekly avg.)");
+            }());
+        </script>
+        </body>
+</html>

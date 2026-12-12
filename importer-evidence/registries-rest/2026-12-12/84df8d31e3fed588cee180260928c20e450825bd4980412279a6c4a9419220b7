@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+
+        <title>24slides/laravel-saml2 - Packagist.org</title>
+        <meta name="description" content="SAML2 Service Provider integration for Laravel applications, based on OneLogin toolkit" />
+        <meta name="author" content="Jordi Boggiano" />
+            <link rel="canonical" href="https://packagist.org/packages/24slides/laravel-saml2" />
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <link rel="shortcut icon" href="/favicon.ico?v=1797022409" />
+
+        <link rel="stylesheet" href="/build/app.css?v=1797022409" />
+        
+            <link rel="alternate" type="application/rss+xml" title="New Releases - 24slides/laravel-saml2" href="https://packagist.org/feeds/package.24slides/laravel-saml2.rss" />
+    <link rel="alternate" type="application/rss+xml" title="New Releases - 24slides" href="https://packagist.org/feeds/vendor.24slides.rss" />
+            <link rel="alternate" type="application/rss+xml" title="Newly Submitted Packages - Packagist.org" href="https://packagist.org/feeds/packages.rss" />
+        <link rel="alternate" type="application/rss+xml" title="New Releases - Packagist.org" href="https://packagist.org/feeds/releases.rss" />
+        
+
+        <link rel="search" type="application/opensearchdescription+xml" href="/search.osd?v=1797022409" title="Packagist.org" />
+
+        <script nonce="M0sXBN5XqgMnsHMyNtOdYA==">
+            var onloadRecaptchaCallback = function() {
+                document.querySelectorAll('.recaptcha-protected').forEach((el) => {
+                    el.closest('form').querySelectorAll('button, input[type="submit"]').forEach((submit) => {
+                        grecaptcha.render(submit, {
+                            'sitekey' : '6LfKiPoUAAAAAGlKWkhEEx7X8muIVYy6oA0GNdX0',
+                            'callback' : function (token) {
+                                submit.form.submit();
+                            }
+                        });
+                    })
+                });
+            };
+        </script>
+        
+            <link rel="stylesheet" href="/css/github/markdown.css?v=1797022409">
+        </head>
+    <body>
+    <section class="wrap">
+        <header class="navbar-wrapper fixed-top">
+                        <nav class="container">
+                <div class="navbar navbar-expand-md" role="navigation">                        <h1 class="navbar-brand"><a href="/">Packagist</a> <em class="d-none d-lg-inline">The PHP Package Repository</em></h1>                    <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navigation" aria-controls="main-navigation" aria-expanded="false">
+                        <span class="visually-hidden">Toggle navigation</span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="main-navigation">
+                        <ul class="nav navbar-nav">
+                            <li>
+                                <a href="/explore/">Browse</a>
+                            </li>
+                            <li>
+                                <a href="/about">About Packagist.org</a>
+                            </li>
+                            <li>
+                                <a href="/packages/submit">Submit</a>
+                            </li>                            <li>
+                                <a href="/register/">Create account</a>
+                            </li>
+                            <li class="nav-user">
+                                <section class="nav-user-signin">
+                                    <a href="/login/">Sign in</a>
+
+                                    <section class="signin-box">
+                                        <form action="/login/" method="POST" id="nav_login">
+                                            <div class="input-group">
+                                                <span class="input-group-text"><span class="icon-user"></span></span>
+                                                <input class="form-control" type="text" id="_username" name="_username" placeholder="Username / Email">
+                                            </div>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><span class="icon-lock"></span></span>
+                                                <input class="form-control" type="password" id="_password" name="_password" placeholder="Password">
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="_remember_me" name="_remember_me" value="on" checked="checked" />
+                                                <label class="form-check-label" for="_remember_me">Remember me</label>
+                                            </div>
+                                            <div class="signin-box-buttons">
+                                                <a href="/login/github" class="float-end btn btn-github"><span class="icon-github"></span>Use Github</a>
+                                                <button type="submit" class="btn btn-primary" id="_submit_mini" name="_submit">Log in</button>
+                                            </div>
+                                        </form>
+
+                                        <div class="signin-box-register">
+                                            <a href="/register/">No account yet? Create one now!</a>
+                                        </div>
+                                    </section>
+                                </section>
+                            </li>                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <section class="wrapper wrapper-search">
+    <div class="container ">
+        <form name="search_query" method="get" action="/search/" id="search-form" autocomplete="off">
+            <div class="sortable row">
+                <div class="col-12 js-search-field-wrapper col-lg-9">
+                    <input type="search" id="search_query_query" name="query" required="required" autocomplete="off" placeholder="Search packages..." tabindex="1" class=" form-control" value="" />
+                </div>
+            </div>
+        </form>    </div>
+</section>
+
+
+                
+        
+        <section class="wrapper">
+            <section class="container content" role="main">
+                                    <div id="search-container" class="d-none">
+                        <div class="row">
+                            <div class="search-list col-lg-9"></div>
+
+                            <div class="search-facets col-lg-3">
+                                <div class="search-facets-active-filters-wrapper" style="display:none">
+                                    <div class="search-facets-active-filters-header">
+                                        <span>Active filters</span>
+                                        <div class="search-facets-clear-all"></div>
+                                    </div>
+                                    <div class="search-facets-active-filters"></div>
+                                </div>
+                                <div class="search-facets-type"></div>
+                                <div class="search-facets-tags"></div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-9">
+                                <div id="powered-by">
+                                    Search by <a href="https://www.algolia.com/"><img src="/img/sponsors/algolia-logo-light.svg?v=1797022409"></a>
+                                </div>
+                                <div id="pagination-container">
+                                    <div class="pagination-mount"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="row" id="view-package-page">
+        <div class="col-12 package">
+            <div class="package-header">
+                <div class="row align-items-end g-2">
+                    <div class="col-12 col-md">
+                        <h2 class="title">
+                                                        <span><a href="/packages/24slides/">24slides<span class="d-none"> </span>/</a><span class="d-none"> </span>laravel-saml2</span>
+                        </h2>
+                    </div>
+                                            <div class="col-12 col-md-auto package-maintainers">
+                            <p class="maintainers"><a href="/users/scaler-tech/" title="scaler-tech"><img width="40" height="40" alt="scaler-tech" src="https://www.gravatar.com/avatar/ba1bb38989827a8ea99a9549351c462615046a47ee9aee3bff262a7737130950?s=40&amp;d=identicon" srcset="https://www.gravatar.com/avatar/ba1bb38989827a8ea99a9549351c462615046a47ee9aee3bff262a7737130950?s=80&amp;d=identicon 2x"></a></p>
+                        </div>
+                                    </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-9">
+                    <p class="requireme">
+                        <i class="bi bi-terminal"></i>
+                        <input type="text" readonly="readonly" style="--requireme-length: 39" value="composer require 24slides/laravel-saml2" />
+                        <button type="button" class="requireme-copy" aria-label="Copy to clipboard">
+                            <i class="bi bi-clipboard"></i>
+                            <i class="bi bi-check2"></i>
+                            <span class="requireme-copy-label">Copied to clipboard</span>
+                        </button>
+                    </p>
+
+                    
+                    
+                                            <div class="alert alert-danger">
+                            This package is <strong>abandoned</strong> and no longer maintained.
+                                                                                                The author suggests using the <a href="/packages/scaler-tech/laravel-saml2">scaler-tech/laravel-saml2</a> package instead.
+                                                                                    </div>
+                                        
+                    
+                    <p class="description">SAML2 Service Provider integration for Laravel applications, based on OneLogin toolkit</p>
+
+                                    </div>
+
+                <div class="col-lg-3">
+                    
+                                            <div class="package-aside facts">
+                            <div class="package-downloads-chart js-downloads-chart"></div>
+                        </div>
+                                    </div>
+            </div>
+
+            <div class="row package-facts">
+                <div class="col-12 col-md-6 col-lg">
+                    <div class="package-aside details">
+                        <h5>Package info</h5>
+                        <p class="canonical">
+                            <a href="https://github.com/scaler-tech/laravel-saml2" title="Canonical Repository URL">github.com/scaler-tech/laravel-saml2</a>
+                        </p>
+
+                                                                                                                                                                                                                                                                        <p class="purl"><span title="PURL / Package-URL">pkg:composer/24slides/laravel-saml2</span></p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg">
+                    <div class="package-aside facts">
+                        <h5>Security</h5>
+                                                    <p>
+                                <span>
+                                    <a href="/packages/24slides/laravel-saml2/advisories" rel="nofollow">Advisories</a>:
+                                </span>
+                                0
+                            </p>
+                                                                        <p>
+                            <a rel="nofollow noopener external noindex ugc" href="https://intel.aikido.dev/packages/packagist/24slides/laravel-saml2">
+                                Aikido package health analysis
+                            </a>
+                        </p>
+                        <p>
+                            <a href="/transparency-log?package=24slides/laravel-saml2" rel="nofollow noindex">Transparency log</a>
+                        </p>
+                                            </div>
+                </div>
+
+                
+                <div class="col-12 col-md-6 col-lg">
+                    <div class="package-aside facts">
+                        <h5>Statistics</h5>
+                        <p>
+                            <span>
+                                <a href="/packages/24slides/laravel-saml2/stats" rel="nofollow">Installs</a>:
+                            </span>
+                            3&#8201;546&#8201;065                        </p>
+                                                    <p>
+                                <span>
+                                    <a href="/packages/24slides/laravel-saml2/dependents?order_by=downloads" rel="nofollow">Dependents</a>:
+                                </span>
+                                0
+                            </p>
+                                                                            <p>
+                                <span>
+                                    <a href="/packages/24slides/laravel-saml2/suggesters" rel="nofollow">Suggesters</a>:
+                                </span>
+                                0
+                            </p>
+                                                                            <p>
+                                <span>
+                                    <a href="https://github.com/scaler-tech/laravel-saml2/stargazers">Stars</a>:
+                                </span>
+                                273
+                            </p>
+                                                                            <p>
+                                <span>
+                                    <a rel="nofollow noopener external noindex ugc" href="https://github.com/scaler-tech/laravel-saml2/issues">Open Issues</a>:
+                                </span>
+                                62
+                            </p>
+                                            </div>
+                </div>
+            </div>
+
+                            <div class="row versions-section">
+                    <div class="version-details col-lg-9">
+                                                    
+
+<div class="title">
+    <span class="version-number">2.5.2</span>
+
+    <span class="release-date">
+        <time class="js-date" datetime="2026-02-15T17:02:55Z" title="Release Date (can be forged)">2026-02-15 17:02 UTC</time>
+    </span>
+    </div>
+
+<div class="clearfix package-links">
+            <div class="row">
+                            <div class="clearfix d-none d-md-block d-lg-none"></div>                <div class="clearfix d-none d-lg-block"></div>                <div class="requires col-md-6 col-lg-4 ">
+                    <p class="link-type">Requires</p>
+                                            <ul><li>php: &gt;=7.1</li><li><a href="/providers/ext-openssl">ext-openssl</a>: *</li><li><a href="/packages/illuminate/console">illuminate/console</a>: ^5.5 || ^6.0 || ^7.0 || ^8.0 || ^9.0 || ^10.0 || ^11.0 || ^12.0</li><li><a href="/packages/illuminate/database">illuminate/database</a>: ^5.5 || ^6.0 || ^7.0 || ^8.0 || ^9.0 || ^10.0 || ^11.0 || ^12.0</li><li><a href="/packages/illuminate/support">illuminate/support</a>: ^5.5 || ^6.0 || ^7.0 || ^8.0 || ^9.0 || ^10.0 || ^11.0 || ^12.0</li><li><a href="/packages/onelogin/php-saml">onelogin/php-saml</a>: ^3.0 || ^4.0</li></ul>
+                                    </div>
+                                                            <div class="devRequires col-md-6 col-lg-4 ">
+                    <p class="link-type">Requires (Dev)</p>
+                                            <ul><li><a href="/packages/mockery/mockery">mockery/mockery</a>: ^0.9.9</li><li><a href="/packages/phpunit/phpunit">phpunit/phpunit</a>: ^7.5 || ^8.5 || ^9.0</li><li><a href="/packages/squizlabs/php_codesniffer">squizlabs/php_codesniffer</a>: ^2.3</li></ul>
+                                    </div>
+                            <div class="clearfix d-none d-md-block d-lg-none"></div>                                <div class="suggests col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Suggests</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                                            <div class="clearfix d-none d-lg-block"></div>                <div class="provides col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Provides</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                            <div class="clearfix d-none d-md-block d-lg-none"></div>                                <div class="conflicts col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Conflicts</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                                                            <div class="replaces col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Replaces</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                    </div>
+    </div>
+
+<div class="metadata">
+    <p class="license"><i class="bi bi-c-circle" title="License"></i> MIT <span class="source-reference"><i class="bi bi-bookmark-fill" title="Source Reference"></i> d105b12995008ad6d1b40fe239f881ae47dbb553</span></p>
+
+            <i class="bi bi-person-fill" title="Authors"></i>
+        <ul class="authors">
+                            <li>Scaler Tech</li>
+                            <li>Artem Brezhnev                        <span class="d-none d-md-inline">&lt;brezzhnev<span style="display:none">.woop</span>@gmail.com&gt;</span></li>
+                    </ul>
+    
+            <p class="tags">
+            <i class="bi bi-tag-fill" title="Tags"></i>
+            <a rel="nofollow noindex" href="https://packagist.org/search/?tags=SSO">SSO</a><a rel="nofollow noindex" href="https://packagist.org/search/?tags=laravel">laravel</a><a rel="nofollow noindex" href="https://packagist.org/search/?tags=saml">saml</a><a rel="nofollow noindex" href="https://packagist.org/search/?tags=SAML2">SAML2</a><a rel="nofollow noindex" href="https://packagist.org/search/?tags=onelogin">onelogin</a></p>
+    
+    <p class="publish-time"><i class="bi bi-clock-fill"></i> Published on Packagist: <time class="js-date" datetime="2026-03-20T12:39:20Z">2026-03-20 12:39 UTC</time></p>
+</div>
+
+                                            </div>
+                    <div class="col-lg-3">
+                        <div class="package-aside versions-wrapper">
+            <div class="versions-filter">
+            <div class="versions-filter-field">
+                <input type="search" class="form-control form-control-sm" placeholder="Filter, e.g. ^2.1 || ^3.0@dev" aria-label="Filter versions by constraint" autocomplete="off" spellcheck="false" data-url="/packages/24slides/laravel-saml2/versions.json">
+                <a class="versions-filter-help" href="https://getcomposer.org/doc/articles/versions.md#writing-version-constraints" target="_blank" rel="noopener" title="How to write version constraints" aria-label="How to write version constraints"><i class="bi bi-question-circle"></i></a>
+            </div>
+            <div class="versions-filter-hint d-none"></div>
+        </div>
+        <ul class="versions">
+                                                        
+            <li class="details-toggler version" data-version-id="dev-master" data-load-more="/versions/4028708.json">
+                <a class="version-number" rel="nofollow noindex" href="#dev-master" >dev-master</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="3.x-dev" data-load-more="/versions/6559012.json">
+                <a class="version-number" rel="nofollow noindex" href="#3.x-dev" >3.x-dev</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.5.x-dev" data-load-more="/versions/9899720.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.5.x-dev" >2.5.x-dev</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version open" data-version-id="2.5.2" data-load-more="/versions/9899716.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.5.2" >2.5.2</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.5.1" data-load-more="/versions/9899715.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.5.1" >2.5.1</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.5.0" data-load-more="/versions/9899714.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.5.0" >2.5.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.4.2" data-load-more="/versions/8902478.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.4.2" >2.4.2</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.4.1" data-load-more="/versions/8796156.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.4.1" >2.4.1</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.4.0" data-load-more="/versions/8082877.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.4.0" >2.4.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.3.0" data-load-more="/versions/7710359.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.3.0" >2.3.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.2.1" data-load-more="/versions/7555022.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.2.1" >2.2.1</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.2.0" data-load-more="/versions/6973362.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.2.0" >2.2.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.1.0" data-load-more="/versions/6947355.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.1.0" >2.1.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.0.11" data-load-more="/versions/6559061.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.0.11" >2.0.11</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.0.10" data-load-more="/versions/6159698.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.0.10" >2.0.10</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.0.9" data-load-more="/versions/5066780.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.0.9" >2.0.9</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.0.8" data-load-more="/versions/4993720.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.0.8" >2.0.8</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.0.7" data-load-more="/versions/4594007.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.0.7" >2.0.7</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.0.6" data-load-more="/versions/4575287.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.0.6" >2.0.6</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.0.5" data-load-more="/versions/4574113.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.0.5" >2.0.5</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.0.4" data-load-more="/versions/4572777.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.0.4" >2.0.4</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.0.3" data-load-more="/versions/4147022.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.0.3" >2.0.3</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.0.2" data-load-more="/versions/3721417.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.0.2" >2.0.2</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.0.1" data-load-more="/versions/3307767.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.0.1" >2.0.1</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="2.0.0" data-load-more="/versions/3060857.json">
+                <a class="version-number" rel="nofollow noindex" href="#2.0.0" >2.0.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="1.2.0" data-load-more="/versions/3048552.json">
+                <a class="version-number" rel="nofollow noindex" href="#1.2.0" >1.2.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="1.1.4" data-load-more="/versions/2803992.json">
+                <a class="version-number" rel="nofollow noindex" href="#1.1.4" >1.1.4</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="1.1.3" data-load-more="/versions/2793265.json">
+                <a class="version-number" rel="nofollow noindex" href="#1.1.3" >1.1.3</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="1.1.2" data-load-more="/versions/2768116.json">
+                <a class="version-number" rel="nofollow noindex" href="#1.1.2" >1.1.2</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="1.1.1" data-load-more="/versions/2765241.json">
+                <a class="version-number" rel="nofollow noindex" href="#1.1.1" >1.1.1</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="1.1.0" data-load-more="/versions/2765240.json">
+                <a class="version-number" rel="nofollow noindex" href="#1.1.0" >1.1.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="1.0.0" data-load-more="/versions/2765239.json">
+                <a class="version-number" rel="nofollow noindex" href="#1.0.0" >1.0.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="0.11.1" data-load-more="/versions/2765238.json">
+                <a class="version-number" rel="nofollow noindex" href="#0.11.1" >0.11.1</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="0.11.0" data-load-more="/versions/2765237.json">
+                <a class="version-number" rel="nofollow noindex" href="#0.11.0" >0.11.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="0.10.0" data-load-more="/versions/2765236.json">
+                <a class="version-number" rel="nofollow noindex" href="#0.10.0" >0.10.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="0.9.0" data-load-more="/versions/2765235.json">
+                <a class="version-number" rel="nofollow noindex" href="#0.9.0" >0.9.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="0.8.1" data-load-more="/versions/2765234.json">
+                <a class="version-number" rel="nofollow noindex" href="#0.8.1" >0.8.1</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="0.8.0" data-load-more="/versions/2765233.json">
+                <a class="version-number" rel="nofollow noindex" href="#0.8.0" >0.8.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="0.7.1" data-load-more="/versions/2765232.json">
+                <a class="version-number" rel="nofollow noindex" href="#0.7.1" >0.7.1</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="0.7.0" data-load-more="/versions/2765231.json">
+                <a class="version-number" rel="nofollow noindex" href="#0.7.0" >0.7.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="0.6.0" data-load-more="/versions/2765230.json">
+                <a class="version-number" rel="nofollow noindex" href="#0.6.0" >0.6.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="0.5.1" data-load-more="/versions/2765229.json">
+                <a class="version-number" rel="nofollow noindex" href="#0.5.1" >0.5.1</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="0.5.0" data-load-more="/versions/2765228.json">
+                <a class="version-number" rel="nofollow noindex" href="#0.5.0" >0.5.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="0.0.2" data-load-more="/versions/2765227.json">
+                <a class="version-number" rel="nofollow noindex" href="#0.0.2" >0.0.2</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="0.0.1" data-load-more="/versions/2765226.json">
+                <a class="version-number" rel="nofollow noindex" href="#0.0.1" >0.0.1</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version version-soft-deleted" data-version-id="dev-update-to-laravel-13-support" data-load-more="/versions/9899859.json?cacheBust=1">
+                <a class="version-number" rel="nofollow noindex" href="#dev-update-to-laravel-13-support" data-bs-toggle="tooltip" data-bs-placement="top" title="No longer found in upstream repository" data-bs-container="body">dev-update-to-laravel-13-support</a>
+
+                
+                
+                
+                                                                            <span class="action-alert deletion-alert" data-bs-toggle="tooltip" data-bs-placement="top" title="No longer found in upstream repository" data-bs-container="body">
+                        <i class="bi bi-trash-fill"></i>
+                    </span>
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="dev-2.5.x-add-l13-support" data-load-more="/versions/9899761.json">
+                <a class="version-number" rel="nofollow noindex" href="#dev-2.5.x-add-l13-support" >dev-2.5.x-add-l13-support</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="dev-backup/master-before-bak-sync-2026-03-20" data-load-more="/versions/9899719.json">
+                <a class="version-number" rel="nofollow noindex" href="#dev-backup/master-before-bak-sync-2026-03-20" >dev-backup/master-before-bak-sync-2026-03-20</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="dev-add-tenant-uuid-to-error-detail" data-load-more="/versions/7555019.json">
+                <a class="version-number" rel="nofollow noindex" href="#dev-add-tenant-uuid-to-error-detail" >dev-add-tenant-uuid-to-error-detail</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version last" data-version-id="dev-aguinaldotupy/master" data-load-more="/versions/4147021.json">
+                <a class="version-number" rel="nofollow noindex" href="#dev-aguinaldotupy/master" >dev-aguinaldotupy/master</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+            </ul>
+</div>
+
+    <div class="last-update">
+                    <p class="auto-update-success">This package is auto-updated.</p>
+                <p>Last update: <time class="js-date" datetime="2026-03-20T13:17:48Z">2026-03-20 13:17:48 UTC</time> </p>
+            </div>
+                    </div>
+                </div>
+            
+                            <hr class="clearfix">
+                <div class="readme markdown-body">
+                    <h1>README</h1>
+                    <a id="user-content-laravel-saml-service-provider" class="anchor" href="#user-content-laravel-saml-service-provider" rel="nofollow noindex noopener external ugc"></a>
+<blockquote>
+<p>This repository is maintained by <a href="https://github.com/scaler-tech" rel="nofollow noindex noopener external ugc">Scaler Tech</a> at <a href="https://github.com/scaler-tech/laravel-saml2" rel="nofollow noindex noopener external ugc">scaler-tech/laravel-saml2</a>.<br />
+The package namespace remains <code>Slides\Saml2</code> for backwards compatibility.</p>
+</blockquote>
+<p>An integration to add SSO to your service via SAML2 protocol based on <a href="https://github.com/onelogin/php-saml" rel="nofollow noindex noopener external ugc">OneLogin</a> toolkit.</p>
+<p>This package turns your application into Service Provider with the support of multiple Identity Providers.</p>
+<h2 class="heading-element">Requirements</h2><a id="user-content-requirements" class="anchor" href="#user-content-requirements" rel="nofollow noindex noopener external ugc"></a>
+<ul>
+<li>Laravel and PHP version support depends on the package version (see Versioning Policy below)</li>
+</ul>
+<h2 class="heading-element">Getting Started</h2><a id="user-content-getting-started" class="anchor" href="#user-content-getting-started" rel="nofollow noindex noopener external ugc"></a>
+<h3 class="heading-element">Migrating From Archived <code>24slides/laravel-saml2</code></h3><a id="user-content-migrating-from-archived-24slideslaravel-saml2" class="anchor" href="#user-content-migrating-from-archived-24slideslaravel-saml2" rel="nofollow noindex noopener external ugc"></a>
+<details>
+<summary>Show migration steps</summary>
+<p><code>scaler-tech/laravel-saml2</code> in the <code>2.5.x</code> line is fully compatible with the archived original package for existing integrations.</p>
+<p>If your <code>composer.json</code> currently contains:</p>
+<pre>{
+  <span class="pl-ent">&#34;require&#34;</span>: {
+    <span class="pl-ent">&#34;24slides/laravel-saml2&#34;</span>: <span class="pl-s"><span class="pl-pds">&#34;</span>^2.0<span class="pl-pds">&#34;</span></span>
+  }
+}</pre>
+<p>Switch it to:</p>
+<pre>{
+  <span class="pl-ent">&#34;require&#34;</span>: {
+    <span class="pl-ent">&#34;scaler-tech/laravel-saml2&#34;</span>: <span class="pl-s"><span class="pl-pds">&#34;</span>^2.5<span class="pl-pds">&#34;</span></span>
+  }
+}</pre>
+<p>Then update dependencies:</p>
+<pre>composer update scaler-tech/laravel-saml2 --with-all-dependencies</pre>
+</details>
+<h3 class="heading-element">Versioning Policy</h3><a id="user-content-versioning-policy" class="anchor" href="#user-content-versioning-policy" rel="nofollow noindex noopener external ugc"></a>
+<ul>
+<li><code>2.x</code> is legacy-supported and does not introduce breaking changes.</li>
+<li><code>2.5.x</code> supports PHP <code>7.0</code> through <code>8.5</code>.</li>
+<li><code>2.5.x</code> supports Laravel <code>5.5</code> through <code>12.x</code>.</li>
+<li>Versions greater than <code>2.7.x</code> require PHP <code>8.2</code> or newer.</li>
+<li>Versions greater than <code>2.7.x</code> support Laravel <code>9.x</code> through <code>13.x</code>.</li>
+<li>It is safe to migrate within <code>2.x</code> as long as your PHP and Laravel versions are supported.</li>
+<li><code>3.x</code> is currently in development and will include breaking changes, so it will not be backwards compatible with the older package line.</li>
+</ul>
+<h3 class="heading-element">Installing</h3><a id="user-content-installing" class="anchor" href="#user-content-installing" rel="nofollow noindex noopener external ugc"></a>
+<h5 class="heading-element">Step 1. Install dependency</h5><a id="user-content-step-1-install-dependency" class="anchor" href="#user-content-step-1-install-dependency" rel="nofollow noindex noopener external ugc"></a>
+<pre class="notranslate"><code>composer require scaler-tech/laravel-saml2
+</code></pre>
+<p>If you are using Laravel 5.5 and higher, the service provider will be automatically registered.</p>
+<p>For older versions, you have to add the service provider and alias to your <code>config/app.php</code>:</p>
+<pre><span class="pl-s">&#039;<span class="pl-s">providers</span>&#039;</span> &#61;&gt; [
+    ...
+    <span class="pl-v">Slides</span>\<span class="pl-v">Saml2</span>\ServiceProvider::class,
+]
+
+<span class="pl-s">&#039;<span class="pl-s">alias</span>&#039;</span> &#61;&gt; [
+    ...
+    <span class="pl-s">&#039;<span class="pl-s">Saml2</span>&#039;</span> &#61;&gt; <span class="pl-v">Slides</span>\<span class="pl-v">Saml2</span>\<span class="pl-v">Facades</span>\Auth::class,
+]</pre>
+<h5 class="heading-element">Step 2. Publish the configuration file.</h5><a id="user-content-step-2-publish-the-configuration-file" class="anchor" href="#user-content-step-2-publish-the-configuration-file" rel="nofollow noindex noopener external ugc"></a>
+<pre class="notranslate"><code>php artisan vendor:publish --provider&#61;&#34;Slides\Saml2\ServiceProvider&#34;
+</code></pre>
+<h5 class="heading-element">Step 3. Run migrations</h5><a id="user-content-step-3-run-migrations" class="anchor" href="#user-content-step-3-run-migrations" rel="nofollow noindex noopener external ugc"></a>
+<pre class="notranslate"><code>php artisan migrate
+</code></pre>
+<h3 class="heading-element">Configuring</h3><a id="user-content-configuring" class="anchor" href="#user-content-configuring" rel="nofollow noindex noopener external ugc"></a>
+<p>Once you publish <code>saml2.php</code> to <code>app/config</code>, you need to configure your SP. Most of options are inherited from <a href="https://github.com/onelogin/php-saml" rel="nofollow noindex noopener external ugc">OneLogin Toolkit</a>, so you can check documentation there.</p>
+<h4 class="heading-element">Identity Providers (IdPs)</h4><a id="user-content-identity-providers-idps" class="anchor" href="#user-content-identity-providers-idps" rel="nofollow noindex noopener external ugc"></a>
+<p>To distinguish between identity providers there is an entity called Tenant that represent each IdP.</p>
+<p>When request comes to an application, the middleware parses UUID and resolves the Tenant.</p>
+<p>You can easily manage tenants using the following console commands:</p>
+<ul>
+<li><code>artisan saml2:create-tenant</code></li>
+<li><code>artisan saml2:update-tenant</code></li>
+<li><code>artisan saml2:delete-tenant</code></li>
+<li><code>artisan saml2:restore-tenant</code></li>
+<li><code>artisan saml2:list-tenants</code></li>
+<li><code>artisan saml2:tenant-credentials</code></li>
+</ul>
+<blockquote>
+<p>To learn their options, run a command with <code>-h</code> parameter.
+<code>saml2:update-tenant</code> keeps existing <code>name_id_format</code> unless <code>--nameIdFormat</code> is explicitly provided.</p>
+</blockquote>
+<p>Each Tenant has the following attributes:</p>
+<ul>
+<li><strong>UUID</strong> — a unique identifier that allows to resolve a tenannt and configure SP correspondingly</li>
+<li><strong>Key</strong> — a custom key to use for application needs</li>
+<li><strong>Entity ID</strong> — <a href="https://spaces.at.internet2.edu/display/InCFederation/Entity&#43;IDs" rel="nofollow noindex noopener external ugc">Identity Provider Entity ID</a></li>
+<li><strong>Login URL</strong> — Identity Provider Single Sign On URL</li>
+<li><strong>Logout URL</strong> — Identity Provider Logout URL</li>
+<li><strong>x509 certificate</strong> — The certificate provided by Identity Provider in <strong>base64</strong> format</li>
+<li><strong>Metadata</strong> — Custom parameters for your application needs</li>
+</ul>
+<h4 class="heading-element">Default routes</h4><a id="user-content-default-routes" class="anchor" href="#user-content-default-routes" rel="nofollow noindex noopener external ugc"></a>
+<p>The following routes are registered by default:</p>
+<ul>
+<li><code>GET saml2/{uuid}/login</code></li>
+<li><code>GET saml2/{uuid}/logout</code></li>
+<li><code>GET saml2/{uuid}/metadata</code></li>
+<li><code>POST saml2/{uuid}/acs</code></li>
+<li><code>GET|POST saml2/{uuid}/sls</code></li>
+</ul>
+<p>You may disable them by setting <code>saml2.useRoutes</code> to <code>false</code>.</p>
+<blockquote>
+<p><code>/saml2</code> prefix can be changed via <code>saml2.routesPrefix</code> config parameter.</p>
+</blockquote>
+<h2 class="heading-element">Usage</h2><a id="user-content-usage" class="anchor" href="#user-content-usage" rel="nofollow noindex noopener external ugc"></a>
+<h3 class="heading-element">Authentication events</h3><a id="user-content-authentication-events" class="anchor" href="#user-content-authentication-events" rel="nofollow noindex noopener external ugc"></a>
+<p>The simplest way to handle SAML authentication is to add listeners on <code>Slides\Saml2\SignedIn</code> and <code>Slides\Saml2\SignedOut</code> events.</p>
+<pre>Event::<span class="pl-en">listen</span>(\<span class="pl-v">Slides</span>\<span class="pl-v">Saml2</span>\<span class="pl-v">Events</span>\SignedIn::class, <span class="pl-k">function</span> (<span class="pl-smi">\<span class="pl-v">Slides</span>\<span class="pl-v">Saml2</span>\<span class="pl-v">Events</span>\<span class="pl-smi">SignedIn</span></span> <span class="pl-s1"><span class="pl-c1">$</span>event</span>) {
+    <span class="pl-s1"><span class="pl-c1">$</span>messageId</span> &#61; <span class="pl-s1"><span class="pl-c1">$</span>event</span>-&gt;<span class="pl-en">getAuth</span>()-&gt;<span class="pl-en">getLastMessageId</span>();
+    
+    <span class="pl-c">// your own code preventing reuse of a $messageId to stop replay attacks</span>
+    <span class="pl-s1"><span class="pl-c1">$</span>samlUser</span> &#61; <span class="pl-s1"><span class="pl-c1">$</span>event</span>-&gt;<span class="pl-en">getSaml2User</span>();
+    
+    <span class="pl-s1"><span class="pl-c1">$</span>userData</span> &#61; [
+        <span class="pl-s">&#039;<span class="pl-s">id</span>&#039;</span> &#61;&gt; <span class="pl-s1"><span class="pl-c1">$</span>samlUser</span>-&gt;<span class="pl-en">getUserId</span>(),
+        <span class="pl-s">&#039;<span class="pl-s">attributes</span>&#039;</span> &#61;&gt; <span class="pl-s1"><span class="pl-c1">$</span>samlUser</span>-&gt;<span class="pl-en">getAttributes</span>(),
+        <span class="pl-s">&#039;<span class="pl-s">assertion</span>&#039;</span> &#61;&gt; <span class="pl-s1"><span class="pl-c1">$</span>samlUser</span>-&gt;<span class="pl-en">getRawSamlAssertion</span>()
+    ];
+    
+    <span class="pl-s1"><span class="pl-c1">$</span>user</span> &#61; <span class="pl-c">// find user by ID or attribute</span>
+    
+    <span class="pl-c">// Login a user.</span>
+    Auth::<span class="pl-en">login</span>(<span class="pl-s1"><span class="pl-c1">$</span>user</span>);
+});</pre>
+<h3 class="heading-element">Middleware</h3><a id="user-content-middleware" class="anchor" href="#user-content-middleware" rel="nofollow noindex noopener external ugc"></a>
+<p>To define a middleware for default routes, add its name to <code>config/saml2.php</code>:</p>
+<pre><span class="pl-c">/*</span>
+<span class="pl-c">|--------------------------------------------------------------------------</span>
+<span class="pl-c">| Built-in routes prefix</span>
+<span class="pl-c">|--------------------------------------------------------------------------</span>
+<span class="pl-c">|</span>
+<span class="pl-c">| Here you may define the prefix for built-in routes.</span>
+<span class="pl-c">|</span>
+<span class="pl-c">*/</span>
+
+<span class="pl-s">&#039;<span class="pl-s">routesMiddleware</span>&#039;</span> &#61;&gt; [<span class="pl-s">&#039;<span class="pl-s">saml</span>&#039;</span>],</pre>
+<p>Then you need to define necessary middlewares for your group in <code>app/Http/Kernel.php</code>:</p>
+<pre><span class="pl-k">protected</span> <span class="pl-s1"><span class="pl-c1">$</span>middlewareGroups</span> &#61; [
+    <span class="pl-s">&#039;<span class="pl-s">web</span>&#039;</span> &#61;&gt; [
+        ...
+    ],
+    <span class="pl-s">&#039;<span class="pl-s">api</span>&#039;</span> &#61;&gt; [
+        ...
+    ],
+    <span class="pl-s">&#039;<span class="pl-s">saml</span>&#039;</span> &#61;&gt; [
+        \<span class="pl-v">App</span>\<span class="pl-v">Http</span>\<span class="pl-v">Middleware</span>\EncryptCookies::class,
+        \<span class="pl-v">Illuminate</span>\<span class="pl-v">Cookie</span>\<span class="pl-v">Middleware</span>\AddQueuedCookiesToResponse::class,
+        \<span class="pl-v">Illuminate</span>\<span class="pl-v">Session</span>\<span class="pl-v">Middleware</span>\StartSession::class,
+    ],</pre>
+<h3 class="heading-element">Logging out</h3><a id="user-content-logging-out" class="anchor" href="#user-content-logging-out" rel="nofollow noindex noopener external ugc"></a>
+<p>There are two ways the user can logout:</p>
+<ul>
+<li>By logging out in your app. In this case you SHOULD notify the IdP first so it&#039;ll close the global session.</li>
+<li>By logging out of the global SSO Session. In this case the IdP will notify you on <code>/saml2/{uuid}/sls</code> endpoint (already provided).</li>
+</ul>
+<p>For the first case, call <code>Saml2Auth::logout();</code> or redirect the user to the route <code>saml.logout</code> which does just that.
+Do not close the session immediately as you need to receive a response confirmation from the IdP (redirection).
+That response will be handled by the library at <code>/saml2/{uuid}/sls</code> and will fire an event for you to complete the operation.</p>
+<p>For the second case you will only receive the event. Both cases receive the same event.</p>
+<p>Note that for the second case, you may have to manually save your session to make the logout stick (as the session is saved by middleware, but the OneLogin library will redirect back to your IdP before that happens):</p>
+<pre>Event::<span class="pl-en">listen</span>(<span class="pl-s">&#039;<span class="pl-s">Slides\Saml2\Events\SignedOut</span>&#039;</span>, <span class="pl-k">function</span> (<span class="pl-smi"><span class="pl-smi">SignedOut</span></span> <span class="pl-s1"><span class="pl-c1">$</span>event</span>) {
+    Auth::<span class="pl-en">logout</span>();
+    Session::<span class="pl-en">save</span>();
+});</pre>
+<h3 class="heading-element">SSO-friendly links</h3><a id="user-content-sso-friendly-links" class="anchor" href="#user-content-sso-friendly-links" rel="nofollow noindex noopener external ugc"></a>
+<p>Sometimes, you need to create links to your application with support of SSO lifecycle. It means you expect a user to be signed in once you click on that link.</p>
+<p>The most popular example is generating links from emails, where you need to make sure when user goes to your application from email, he will be logged in.
+To solve this issue, you can use helpers that allow you create SSO-friendly routes and URLs — <code>saml_url()</code> and <code>saml_route()</code>.</p>
+<p>To generate a link, you need to call one of functions and pass UUID of the tenant as a second parameter, unless your session knows that user was resolved by SSO.</p>
+<blockquote>
+<p>To retrieve UUID based on user, you should implement logic that links your internal user to a tenant.</p>
+</blockquote>
+<p>Then, it generates a link like this:</p>
+<pre class="notranslate"><code>https://yourdomain/saml/63fffdd1-f416-4bed-b3db-967b6a56896b/login?returnTo&#61;https://yourdomain.com/your/actual/link
+</code></pre>
+<p>Basically, when user clicks on a link, it initiates SSO login process and redirects it back to your needed URL.</p>
+<h2 class="heading-element">Examples</h2><a id="user-content-examples" class="anchor" href="#user-content-examples" rel="nofollow noindex noopener external ugc"></a>
+<h3 class="heading-element">Azure AD</h3><a id="user-content-azure-ad" class="anchor" href="#user-content-azure-ad" rel="nofollow noindex noopener external ugc"></a>
+<p>At this point, we assume you have an application on Azure AD that supports Single Sign On.</p>
+<h5 class="heading-element">Step 1. Retrieve Identity Provider credentials</h5><a id="user-content-step-1-retrieve-identity-provider-credentials" class="anchor" href="#user-content-step-1-retrieve-identity-provider-credentials" rel="nofollow noindex noopener external ugc"></a>
+<p><a target="_blank" href="https://camo.githubusercontent.com/9e25a97344b90b27d5f10460fce273a5258ca3e3c0618b5e50b4833ab8c19e2b/68747470733a2f2f692e696d6775722e636f6d2f784b4c737778422e706e67" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/9e25a97344b90b27d5f10460fce273a5258ca3e3c0618b5e50b4833ab8c19e2b/68747470733a2f2f692e696d6775722e636f6d2f784b4c737778422e706e67" alt="Azure AD" /></a></p>
+<p>You need to retrieve the following parameters:</p>
+<ul>
+<li>Login URL</li>
+<li>Azure AD Identifier</li>
+<li>Logout URL</li>
+<li>Certificate (Base64)</li>
+</ul>
+<h5 class="heading-element">Step 2. Create a Tenant</h5><a id="user-content-step-2-create-a-tenant" class="anchor" href="#user-content-step-2-create-a-tenant" rel="nofollow noindex noopener external ugc"></a>
+<p>Based on information you received below, create a Tenant, like this:</p>
+<pre class="notranslate"><code>php artisan saml2:create-tenant \
+  --key&#61;azure_testing \
+  --entityId&#61;https://sts.windows.net/fb536a7a-7251-4895-a09a-abd8e614c70b/ \
+  --loginUrl&#61;https://login.microsoftonline.com/fb536a7a-7251-4895-a09a-abd8e614c70b/saml2 \
+  --logoutUrl&#61;https://login.microsoftonline.com/common/wsfederation?wa&#61;wsignout1.0 \
+  --x509cert&#61;&#34;MIIC0jCCAbqgAw...CapVR4ncDVjvbq&#43;/S&#34; \
+  --metadata&#61;&#34;customer:11235,anotherfield:value&#34; // you might add some customer parameters here to simplify logging in your customer afterwards
+</code></pre>
+<p>Once you successfully created the tenant, you will receive the following output:</p>
+<pre class="notranslate"><code>The tenant #1 (63fffdd1-f416-4bed-b3db-967b6a56896b) was successfully created.
+
+Credentials for the tenant
+--------------------------
+
+ Identifier (Entity ID): https://yourdomain.com/saml/63fffdd1-f416-4bed-b3db-967b6a56896b/metadata
+ Reply URL (Assertion Consumer Service URL): https://yourdomain.com/saml/63fffdd1-f416-4bed-b3db-967b6a56896b/acs
+ Sign on URL: https://yourdomain.com/saml/63fffdd1-f416-4bed-b3db-967b6a56896b/login
+ Logout URL: https://yourdomain.com/saml/63fffdd1-f416-4bed-b3db-967b6a56896b/logout
+ Relay State: / (optional)
+</code></pre>
+<h5 class="heading-element">Step 3. Configure Identity Provider</h5><a id="user-content-step-3-configure-identity-provider" class="anchor" href="#user-content-step-3-configure-identity-provider" rel="nofollow noindex noopener external ugc"></a>
+<p>Using the output below, assign parameters to your IdP on application Single-Sign-On settings page.</p>
+<p><a target="_blank" href="https://camo.githubusercontent.com/2184746b3850950da5929d6200916d41d3ee2ae2ee8701c83a49933574adcc61/68747470733a2f2f692e696d6775722e636f6d2f33686b6a464c5a2e706e67" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/2184746b3850950da5929d6200916d41d3ee2ae2ee8701c83a49933574adcc61/68747470733a2f2f692e696d6775722e636f6d2f33686b6a464c5a2e706e67" alt="Azure AD" /></a></p>
+<h5 class="heading-element">Step 4. Make sure your application accessible by Azure AD</h5><a id="user-content-step-4-make-sure-your-application-accessible-by-azure-ad" class="anchor" href="#user-content-step-4-make-sure-your-application-accessible-by-azure-ad" rel="nofollow noindex noopener external ugc"></a>
+<p>Test your application directly from Azure AD and make sure it&#039;s accessible worldwide.</p>
+<h6 class="heading-element">Running locally</h6><a id="user-content-running-locally" class="anchor" href="#user-content-running-locally" rel="nofollow noindex noopener external ugc"></a>
+<p>If you want to test it locally, you may use <a href="https://ngrok.com/" rel="nofollow noindex noopener external ugc">ngrok</a>.</p>
+<p>In case if you have a problem with URL creation in your application, you can overwrite host header in your nginx host
+config file by adding the following parameters:</p>
+<pre class="notranslate"><code>fastcgi_param HTTP_HOST your.ngrok.io;
+fastcgi_param HTTPS on;
+</code></pre>
+<blockquote>
+<p>Replace <code>your.ngrok.io</code> with your actual ngrok URL</p>
+</blockquote>
+<h2 class="heading-element">Tests</h2><a id="user-content-tests" class="anchor" href="#user-content-tests" rel="nofollow noindex noopener external ugc"></a>
+<p>Run the following in the package folder:</p>
+<pre class="notranslate"><code>vendor/bin/phpunit
+</code></pre>
+<h2 class="heading-element">Security</h2><a id="user-content-security" class="anchor" href="#user-content-security" rel="nofollow noindex noopener external ugc"></a>
+<p>This fork is maintained by Scaler Tech. Please report vulnerabilities through GitHub Security Advisories in this repository.</p>
+<h2 class="heading-element">Credits</h2><a id="user-content-credits" class="anchor" href="#user-content-credits" rel="nofollow noindex noopener external ugc"></a>
+<ul>
+<li>Repository: <a href="https://github.com/scaler-tech/laravel-saml2" rel="nofollow noindex noopener external ugc">scaler-tech/laravel-saml2</a></li>
+<li>Original authors: <a href="https://github.com/brezzhnev" rel="nofollow noindex noopener external ugc">brezzhnev</a>, <a href="https://github.com/aacotroneo" rel="nofollow noindex noopener external ugc">aacotroneo</a></li>
+<li>Current maintainers: <a href="https://github.com/scaler-tech" rel="nofollow noindex noopener external ugc">Scaler Tech</a></li>
+<li><a href="https://github.com/scaler-tech/laravel-saml2/contributors" rel="nofollow noindex noopener external ugc">All Contributors</a></li>
+</ul>
+<h2 class="heading-element">License</h2><a id="user-content-license" class="anchor" href="#user-content-license" rel="nofollow noindex noopener external ugc"></a>
+<p>The MIT License (MIT). Please see <a href="https://github.com/scaler-tech/laravel-saml2/blob/HEAD/LICENSE" rel="nofollow noindex noopener external ugc">LICENSE</a> for more information.</p>
+
+                </div>
+                    </div>
+    </div>
+    
+                </section>
+        </section>
+    </section>
+
+        <footer class="wrapper-footer">
+            <nav class="container">
+                <div class="row">
+                    <div class="col-8 col-md-9 col-lg-10">
+                        <div class="row">
+                            <ul class="col-6 col-md-3">
+                                <li><a href="/about">About Packagist.org</a></li>
+                                <li><a href="/feeds/" rel="nofollow">Atom/RSS Feeds</a></li>
+                            </ul>
+
+                            <ul class="col-6 col-md-3">
+                                <li><a href="/statistics" rel="nofollow">Statistics</a></li>
+                                <li><a href="/explore/">Browse Packages</a></li>
+                            </ul>
+
+                            <ul class="col-6 col-md-3">
+                                <li><a href="/apidoc">API</a></li>
+                                <li><a href="/mirrors">Mirrors</a></li>
+                            </ul>
+
+                            <ul class="col-6 col-md-3">
+                                <li><a href="https://status.packagist.org/">Status</a></li>
+                                <li><a href="https://p.datadoghq.com/sb/x98w56x71erzshui-4a54c45f82bacc991e83302548934b6a">Dashboard</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-4 col-md-3 col-lg-2">
+                        <ul class="social">
+                            <li><a href="http://github.com/composer/packagist" title="GitHub"><span class="icon-github"></span></a></li>
+                            <li><a href="/contact" title="Contact"><span class="icon-mail"></span></a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="row sponsor">
+                    <p class="col-12 col-lg-6"><a class="short" href="https://packagist.com/"><img alt="Private Packagist" src="/img/sponsors/private-packagist.svg?v=1797022409" /></a> provides maintenance and hosting</p>
+                    <p class="col-12 col-lg-6"><a class="long" href="https://bunny.net/"><img alt="Bunny.net" src="/img/sponsors/bunny-net.svg?v=1797022409" /></a> provides bandwidth and CDN</p>
+                    <p class="col-12 col-lg-6"><a class="short" href="https://www.aikido.dev/"><img alt="Aikido" src="/img/sponsors/aikido.svg?v=1797022409" /></a> provides malware detection</p>
+                    <p class="col-12 text-center"><a href="/sponsor/">Sponsor Packagist &amp; Composer</a></p>
+                </div>
+            </nav>
+        </footer>
+
+        <div class="notifications-container toast-container position-fixed top-0 start-50 translate-middle-x p-3"></div>
+
+        <script nonce="M0sXBN5XqgMnsHMyNtOdYA==">
+                        var algoliaConfig = {"app_id":"M58222SH95","search_key":"0cdb98d788b15a422a65e7f2fcecff5b","index_name":"packagist"};
+                    </script>
+        
+        <script nonce="M0sXBN5XqgMnsHMyNtOdYA==" src="/build/app.js?v=1797022409"></script>
+
+                    <script nonce="M0sXBN5XqgMnsHMyNtOdYA==" src="/build/package_downloads.js?v=1797022409"></script>
+        <script nonce="M0sXBN5XqgMnsHMyNtOdYA==">
+            (function () {
+                var statsUrl = "\/packages\/24slides\/laravel-saml2\/stats\/all.json";
+                initPackageDownloads('.js-downloads-chart', statsUrl + '?average=weekly&from=2025-12-12', "%count% installs\/day (weekly avg.)");
+            }());
+        </script>
+        </body>
+</html>
