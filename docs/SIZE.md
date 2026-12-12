@@ -75,4 +75,4 @@ The gaps-to-rules and npm-deprecated-top rule cohorts (#1824, #1825) raised the 
 
 Replaying the evidence for 759 existing rules in #1862 brought the gzip all-rules response to 530,742 bytes. The response includes the dated review trails, archive references and exact version sets. Its budget increases from 495,000 to 535,000 bytes.
 
-Reverifying another 178 backlog rules in #1862 increased the gzip all-rules response to 538,660 bytes and the gzipped Worker bundle to 524,297 bytes. The respective budgets are 545,000 bytes and 516 KiB to accommodate the additional source references and review trails.
+Reverifying another 178 backlog rules in #1862 increased the gzip all-rules response to 538,660 bytes and the gzipped Worker bundle to 524,297 bytes. The respective budgets are 545,000 bytes and 516 KiB to accommodate the additional source references and review trails. The December reverification refresh raised the gzipped Worker bundle to 528,405 bytes, so its budget is now 520 KiB.
