@@ -92251,15 +92251,15 @@
       "vers": "vers:nuget/3.2.6",
       "event": "deprecated",
       "title": "HtmlToOpenXml.dll is deprecated on NuGet",
-      "summary": "NuGet marks 1 listed stable version(s) of HtmlToOpenXml.dll as deprecated (reasons: Other). The publisher's message: \"Wrong packaging - it's same code as 3.2.5. Please use 3.2.7+ instead\"",
+      "summary": "NuGet marks HtmlToOpenXml.dll 3.2.6 deprecated because of an incorrect package build.",
       "severity": "medium",
-      "replacement": "HtmlToOpenXml.dll",
+      "replacement": "HtmlToOpenXml",
       "replacements": [
         {
-          "purl": "pkg:nuget/HtmlToOpenXml.dll",
-          "name": "HtmlToOpenXml.dll",
-          "kind": "upgrade",
-          "vers": "vers:nuget/>=3.2.7"
+          "purl": "pkg:nuget/HtmlToOpenXml",
+          "name": "HtmlToOpenXml",
+          "kind": "successor",
+          "vers": "vers:nuget/*"
         }
       ],
       "noDeadline": {
@@ -92271,9 +92271,9 @@
         {
           "title": "HtmlToOpenXml.dll NuGet registration",
           "url": "https://api.nuget.org/v3/registration5-gz-semver2/htmltoopenxml.dll/index.json",
-          "accessedAt": "2026-12-05",
-          "archivedAt": "2026-12-05",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/5d3ef777d726e4045584bee13385b1fe0dcb79a8/importer-evidence/nuget/2026-12-05/htmltoopenxml.dll.json"
+          "accessedAt": "2026-12-12",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/189242dd1e67c11ffb06163454ca9c0771ce8ddfa69f18f52a5a85d10ad21eb8.snapshot"
         }
       ],
       "singleSource": {
@@ -92282,49 +92282,80 @@
       },
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-05",
-        "reviewer": "codex-agent",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@12",
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "ebb-changed-rules@f739f6a4"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "node-fetch@22.23.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "nuget-capture@5d3ef777"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@12"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@12"
+          }
         ]
       },
-      "confidence": "likely",
-      "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
+      "confidence": "confirmed"
     },
     {
       "id": "dotnet.package.htmltoopenxml-dll.1b0e88847026.deprecated-3-5-0",
