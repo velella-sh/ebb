@@ -264,3 +264,19 @@ test("running an importer with a replay context needs no network", async () => {
   const drafts = await runImporter(exampleImporter, replayContext(recording));
   assert.equal(drafts.rules.length, 2);
 });
+
+test("streamed registry evidence stays valid JSON and replays without a whole-file read", async (t) => {
+  const directory = await mkdtemp(join(tmpdir(), "ebb-streamed-recording-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const file = join(directory, "registry-evidence.json");
+  const recording = await readRecording(exampleRecording);
+  await writeRecording(file, recording, true);
+  const raw = await readFile(file, "utf8");
+  assert.deepEqual(await readRecording(file), validateRecording(JSON.parse(raw)));
+  const replay = replayContext(await readRecording(file));
+  assert.equal((await runImporter(exampleImporter, replay)).rules.length, 2);
+
+  const lines = raw.trimEnd().split("\n");
+  await writeFile(file, lines.slice(0, -1).join("\n"));
+  await assert.rejects(readRecording(file), /Incomplete registry evidence/);
+});
