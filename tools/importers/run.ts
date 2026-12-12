@@ -278,7 +278,7 @@ export async function execute(
           await recorder.context.fetchText(url, fetchOptions);
       }
     }
-    await writeRecording(options.evidenceOut, recorder.recording(importer.id));
+    await writeRecording(options.evidenceOut, recorder.recording(importer.id), importer.id === "dotnet-2");
     return result;
   }
   if (options.record || options.evidenceOut) {
