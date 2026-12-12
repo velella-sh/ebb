@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+
+        <title>2amigos/google-places-library - Packagist.org</title>
+        <meta name="description" content="Google Places API Library" />
+        <meta name="author" content="Jordi Boggiano" />
+            <link rel="canonical" href="https://packagist.org/packages/2amigos/google-places-library" />
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <link rel="shortcut icon" href="/favicon.ico?v=1797022409" />
+
+        <link rel="stylesheet" href="/build/app.css?v=1797022409" />
+        
+            <link rel="alternate" type="application/rss+xml" title="New Releases - 2amigos/google-places-library" href="https://packagist.org/feeds/package.2amigos/google-places-library.rss" />
+    <link rel="alternate" type="application/rss+xml" title="New Releases - 2amigos" href="https://packagist.org/feeds/vendor.2amigos.rss" />
+            <link rel="alternate" type="application/rss+xml" title="Newly Submitted Packages - Packagist.org" href="https://packagist.org/feeds/packages.rss" />
+        <link rel="alternate" type="application/rss+xml" title="New Releases - Packagist.org" href="https://packagist.org/feeds/releases.rss" />
+        
+
+        <link rel="search" type="application/opensearchdescription+xml" href="/search.osd?v=1797022409" title="Packagist.org" />
+
+        <script nonce="0IYHWAm0g+bBbXiWtxJl8Q==">
+            var onloadRecaptchaCallback = function() {
+                document.querySelectorAll('.recaptcha-protected').forEach((el) => {
+                    el.closest('form').querySelectorAll('button, input[type="submit"]').forEach((submit) => {
+                        grecaptcha.render(submit, {
+                            'sitekey' : '6LfKiPoUAAAAAGlKWkhEEx7X8muIVYy6oA0GNdX0',
+                            'callback' : function (token) {
+                                submit.form.submit();
+                            }
+                        });
+                    })
+                });
+            };
+        </script>
+        
+            <link rel="stylesheet" href="/css/github/markdown.css?v=1797022409">
+        </head>
+    <body>
+    <section class="wrap">
+        <header class="navbar-wrapper fixed-top">
+                        <nav class="container">
+                <div class="navbar navbar-expand-md" role="navigation">                        <h1 class="navbar-brand"><a href="/">Packagist</a> <em class="d-none d-lg-inline">The PHP Package Repository</em></h1>                    <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navigation" aria-controls="main-navigation" aria-expanded="false">
+                        <span class="visually-hidden">Toggle navigation</span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="main-navigation">
+                        <ul class="nav navbar-nav">
+                            <li>
+                                <a href="/explore/">Browse</a>
+                            </li>
+                            <li>
+                                <a href="/about">About Packagist.org</a>
+                            </li>
+                            <li>
+                                <a href="/packages/submit">Submit</a>
+                            </li>                            <li>
+                                <a href="/register/">Create account</a>
+                            </li>
+                            <li class="nav-user">
+                                <section class="nav-user-signin">
+                                    <a href="/login/">Sign in</a>
+
+                                    <section class="signin-box">
+                                        <form action="/login/" method="POST" id="nav_login">
+                                            <div class="input-group">
+                                                <span class="input-group-text"><span class="icon-user"></span></span>
+                                                <input class="form-control" type="text" id="_username" name="_username" placeholder="Username / Email">
+                                            </div>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><span class="icon-lock"></span></span>
+                                                <input class="form-control" type="password" id="_password" name="_password" placeholder="Password">
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="_remember_me" name="_remember_me" value="on" checked="checked" />
+                                                <label class="form-check-label" for="_remember_me">Remember me</label>
+                                            </div>
+                                            <div class="signin-box-buttons">
+                                                <a href="/login/github" class="float-end btn btn-github"><span class="icon-github"></span>Use Github</a>
+                                                <button type="submit" class="btn btn-primary" id="_submit_mini" name="_submit">Log in</button>
+                                            </div>
+                                        </form>
+
+                                        <div class="signin-box-register">
+                                            <a href="/register/">No account yet? Create one now!</a>
+                                        </div>
+                                    </section>
+                                </section>
+                            </li>                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <section class="wrapper wrapper-search">
+    <div class="container ">
+        <form name="search_query" method="get" action="/search/" id="search-form" autocomplete="off">
+            <div class="sortable row">
+                <div class="col-12 js-search-field-wrapper col-lg-9">
+                    <input type="search" id="search_query_query" name="query" required="required" autocomplete="off" placeholder="Search packages..." tabindex="1" class=" form-control" value="" />
+                </div>
+            </div>
+        </form>    </div>
+</section>
+
+
+                
+        
+        <section class="wrapper">
+            <section class="container content" role="main">
+                                    <div id="search-container" class="d-none">
+                        <div class="row">
+                            <div class="search-list col-lg-9"></div>
+
+                            <div class="search-facets col-lg-3">
+                                <div class="search-facets-active-filters-wrapper" style="display:none">
+                                    <div class="search-facets-active-filters-header">
+                                        <span>Active filters</span>
+                                        <div class="search-facets-clear-all"></div>
+                                    </div>
+                                    <div class="search-facets-active-filters"></div>
+                                </div>
+                                <div class="search-facets-type"></div>
+                                <div class="search-facets-tags"></div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-9">
+                                <div id="powered-by">
+                                    Search by <a href="https://www.algolia.com/"><img src="/img/sponsors/algolia-logo-light.svg?v=1797022409"></a>
+                                </div>
+                                <div id="pagination-container">
+                                    <div class="pagination-mount"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="row" id="view-package-page">
+        <div class="col-12 package">
+            <div class="package-header">
+                <div class="row align-items-end g-2">
+                    <div class="col-12 col-md">
+                        <h2 class="title">
+                                                        <span><a href="/packages/2amigos/">2amigos<span class="d-none"> </span>/</a><span class="d-none"> </span>google-places-library</span>
+                        </h2>
+                    </div>
+                                            <div class="col-12 col-md-auto package-maintainers">
+                            <p class="maintainers"><a href="/users/tonydspaniard/" title="tonydspaniard"><img width="40" height="40" alt="tonydspaniard" src="https://www.gravatar.com/avatar/c9de1efeed9addf953c85ec233a8fbd19f116b6cb29a0f1e2da71025e6e283dc?s=40&amp;d=identicon" srcset="https://www.gravatar.com/avatar/c9de1efeed9addf953c85ec233a8fbd19f116b6cb29a0f1e2da71025e6e283dc?s=80&amp;d=identicon 2x"></a></p>
+                        </div>
+                                    </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-9">
+                    <p class="requireme">
+                        <i class="bi bi-terminal"></i>
+                        <input type="text" readonly="readonly" style="--requireme-length: 46" value="composer require 2amigos/google-places-library" />
+                        <button type="button" class="requireme-copy" aria-label="Copy to clipboard">
+                            <i class="bi bi-clipboard"></i>
+                            <i class="bi bi-check2"></i>
+                            <span class="requireme-copy-label">Copied to clipboard</span>
+                        </button>
+                    </p>
+
+                    
+                    
+                                            <div class="alert alert-danger">
+                            This package is <strong>abandoned</strong> and no longer maintained.
+                                                            No replacement package was suggested.
+                                                                                    </div>
+                                        
+                    
+                    <p class="description">Google Places API Library</p>
+
+                                    </div>
+
+                <div class="col-lg-3">
+                    
+                                            <div class="package-aside facts">
+                            <div class="package-downloads-chart js-downloads-chart"></div>
+                        </div>
+                                    </div>
+            </div>
+
+            <div class="row package-facts">
+                <div class="col-12 col-md-6 col-lg">
+                    <div class="package-aside details">
+                        <h5>Package info</h5>
+                        <p class="canonical">
+                            <a href="https://github.com/2amigos/google-places-library" title="Canonical Repository URL">github.com/2amigos/google-places-library</a>
+                        </p>
+
+                                                                                                                                                                                                                                                                        <p class="purl"><span title="PURL / Package-URL">pkg:composer/2amigos/google-places-library</span></p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg">
+                    <div class="package-aside facts">
+                        <h5>Security</h5>
+                                                    <p>
+                                <span>
+                                    <a href="/packages/2amigos/google-places-library/advisories" rel="nofollow">Advisories</a>:
+                                </span>
+                                0
+                            </p>
+                                                                        <p>
+                            <a rel="nofollow noopener external noindex ugc" href="https://intel.aikido.dev/packages/packagist/2amigos/google-places-library">
+                                Aikido package health analysis
+                            </a>
+                        </p>
+                        <p>
+                            <a href="/transparency-log?package=2amigos/google-places-library" rel="nofollow noindex">Transparency log</a>
+                        </p>
+                                            </div>
+                </div>
+
+                
+                <div class="col-12 col-md-6 col-lg">
+                    <div class="package-aside facts">
+                        <h5>Statistics</h5>
+                        <p>
+                            <span>
+                                <a href="/packages/2amigos/google-places-library/stats" rel="nofollow">Installs</a>:
+                            </span>
+                            112&#8201;504                        </p>
+                                                    <p>
+                                <span>
+                                    <a href="/packages/2amigos/google-places-library/dependents?order_by=downloads" rel="nofollow">Dependents</a>:
+                                </span>
+                                1
+                            </p>
+                                                                            <p>
+                                <span>
+                                    <a href="/packages/2amigos/google-places-library/suggesters" rel="nofollow">Suggesters</a>:
+                                </span>
+                                0
+                            </p>
+                                                                            <p>
+                                <span>
+                                    <a href="https://github.com/2amigos/google-places-library/stargazers">Stars</a>:
+                                </span>
+                                9
+                            </p>
+                                                                            <p>
+                                <span>
+                                    <a rel="nofollow noopener external noindex ugc" href="https://github.com/2amigos/google-places-library/issues">Open Issues</a>:
+                                </span>
+                                0
+                            </p>
+                                            </div>
+                </div>
+            </div>
+
+                            <div class="row versions-section">
+                    <div class="version-details col-lg-9">
+                                                    
+
+<div class="title">
+    <span class="version-number">1.0.2</span>
+
+    <span class="release-date">
+        <time class="js-date" datetime="2019-01-23T13:51:57Z" title="Release Date (can be forged)">2019-01-23 13:51 UTC</time>
+    </span>
+    </div>
+
+<div class="clearfix package-links">
+            <div class="row">
+                            <div class="clearfix d-none d-md-block d-lg-none"></div>                <div class="clearfix d-none d-lg-block"></div>                <div class="requires col-md-6 col-lg-4 ">
+                    <p class="link-type">Requires</p>
+                                            <ul><li>php: &gt;=5.5.0</li><li><a href="/packages/guzzlehttp/guzzle">guzzlehttp/guzzle</a>: ~6.0</li></ul>
+                                    </div>
+                                                            <div class="devRequires col-md-6 col-lg-4 ">
+                    <p class="link-type">Requires (Dev)</p>
+                                            <ul><li><a href="/packages/friendsofphp/php-cs-fixer">friendsofphp/php-cs-fixer</a>: ^2.3</li><li><a href="/packages/phpmd/phpmd">phpmd/phpmd</a>: @stable</li><li><a href="/packages/phpunit/phpunit">phpunit/phpunit</a>: 5.*</li><li><a href="/packages/squizlabs/php_codesniffer">squizlabs/php_codesniffer</a>: ~2.3</li></ul>
+                                    </div>
+                            <div class="clearfix d-none d-md-block d-lg-none"></div>                                <div class="suggests col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Suggests</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                                            <div class="clearfix d-none d-lg-block"></div>                <div class="provides col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Provides</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                            <div class="clearfix d-none d-md-block d-lg-none"></div>                                <div class="conflicts col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Conflicts</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                                                            <div class="replaces col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Replaces</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                    </div>
+    </div>
+
+<div class="metadata">
+    <p class="license"><i class="bi bi-c-circle" title="License"></i> BSD-3-Clause <span class="source-reference"><i class="bi bi-bookmark-fill" title="Source Reference"></i> c18143ceeb591a53221c54e64182b8e524287d93</span></p>
+
+            <i class="bi bi-person-fill" title="Authors"></i>
+        <ul class="authors">
+                            <li><a rel="nofollow noopener external noindex ugc" href="http://2amigos.us">2amigos</a>                        <span class="d-none d-md-inline">&lt;hola<span style="display:none">.woop</span>@2amigos.us&gt;</span></li>
+                    </ul>
+    
+            <p class="tags">
+            <i class="bi bi-tag-fill" title="Tags"></i>
+            <a rel="nofollow noindex" href="https://packagist.org/search/?tags=api">api</a><a rel="nofollow noindex" href="https://packagist.org/search/?tags=google">google</a><a rel="nofollow noindex" href="https://packagist.org/search/?tags=places">places</a><a rel="nofollow noindex" href="https://packagist.org/search/?tags=2amigos">2amigos</a></p>
+    
+    <p class="publish-time"><i class="bi bi-clock-fill"></i> Published on Packagist: <time class="js-date" datetime="2019-04-09T10:21:25Z">2019-04-09 10:21 UTC</time></p>
+</div>
+
+                                            </div>
+                    <div class="col-lg-3">
+                        <div class="package-aside versions-wrapper">
+        <ul class="versions">
+                                                        
+            <li class="details-toggler version" data-version-id="dev-master" data-load-more="/versions/4211608.json">
+                <a class="version-number" rel="nofollow noindex" href="#dev-master" >dev-master                        / 1.0.x-dev
+                    </a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version open" data-version-id="1.0.2" data-load-more="/versions/2886269.json">
+                <a class="version-number" rel="nofollow noindex" href="#1.0.2" >1.0.2</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="1.0.1" data-load-more="/versions/961012.json">
+                <a class="version-number" rel="nofollow noindex" href="#1.0.1" >1.0.1</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version last" data-version-id="1.0.0" data-load-more="/versions/960990.json">
+                <a class="version-number" rel="nofollow noindex" href="#1.0.0" >1.0.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+            </ul>
+</div>
+
+    <div class="last-update">
+                    <p class="auto-update-success">This package is auto-updated.</p>
+                <p>Last update: <time class="js-date" datetime="2023-08-09T19:59:13Z">2023-08-09 19:59:13 UTC</time> </p>
+            </div>
+                    </div>
+                </div>
+            
+                            <hr class="clearfix">
+                <div class="readme markdown-body">
+                    <h1>README</h1>
+                    
+<p><a href="https://github.com/2amigos/google-places-library/tags" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/1cd0c52dba6fd17a7a9da8f77af4c26f709cff17fc2969adb4bd475165c81fb7/68747470733a2f2f696d672e736869656c64732e696f2f6769746875622f7461672f32616d69676f732f676f6f676c652d706c616365732d6c6962726172792e7376673f7374796c653d666c61742d737175617265266c6162656c3d72656c65617365" alt="Latest Version"></a>
+<a href="https://github.com/2amigos/google-places-library/blob/HEAD/LICENSE.md" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/ad8758fbaebbced78645b98e446c0bb5ec223676ed61700184320887cadbfb8e/68747470733a2f2f696d672e736869656c64732e696f2f62616467652f6c6963656e73652d4d49542d627269676874677265656e2e7376673f7374796c653d666c61742d737175617265" alt="Software License"></a>
+<a href="https://travis-ci.org/2amigos/google-places-library" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/b51801bd491a1a3df8b070219bfec1f1c077b4d5855343f29892a34c17224a33/68747470733a2f2f696d672e736869656c64732e696f2f7472617669732f32616d69676f732f676f6f676c652d706c616365732d6c6962726172792f6d61737465722e7376673f7374796c653d666c61742d737175617265" alt="Build Status"></a>
+<a href="https://scrutinizer-ci.com/g/2amigos/google-places-library/code-structure" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/7cd763e58c5aa754c2c97230939fa0352dba6b8eff61405fe5f1e8062a899236/68747470733a2f2f696d672e736869656c64732e696f2f7363727574696e697a65722f636f7665726167652f672f32616d69676f732f676f6f676c652d706c616365732d6c6962726172792e7376673f7374796c653d666c61742d737175617265" alt="Coverage Status"></a>
+<a href="https://scrutinizer-ci.com/g/2amigos/google-places-library" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/691628ed7202dd39f4dec80e15664703e5ce91d14be68b9e9a257a956c9fed02/68747470733a2f2f696d672e736869656c64732e696f2f7363727574696e697a65722f672f32616d69676f732f676f6f676c652d706c616365732d6c6962726172792e7376673f7374796c653d666c61742d737175617265" alt="Quality Score"></a>
+<a href="https://packagist.org/packages/2amigos/google-places-library" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/3af932cc270b020420be935922650c77fded77f783826f12b4d908af5a98d33f/68747470733a2f2f696d672e736869656c64732e696f2f7061636b61676973742f64742f32616d69676f732f676f6f676c652d706c616365732d6c6962726172792e7376673f7374796c653d666c61742d737175617265" alt="Total Downloads"></a></p>
+<p>Extension library to interact with <a href="https://developers.google.com/places/documentation/index" rel="nofollow noindex noopener external ugc">Google Places API</a></p>
+<h2><a id="user-content-installation" class="anchor" href="#user-content-installation" rel="nofollow noindex noopener external ugc"></a>Installation</h2>
+<p>The preferred way to install this extension is through <a href="http://getcomposer.org/download/" rel="nofollow noindex noopener external ugc">composer</a>.</p>
+<p>Either run</p>
+<pre>$ composer require 2amigos/google-places-library</pre>
+<p>or add</p>
+<pre class="notranslate"><code>"2amigos/google-places-library": "*"
+</code></pre>
+<p>to the <code>require</code> section of your <code>composer.json</code> file.</p>
+<h2><a id="user-content-usage" class="anchor" href="#user-content-usage" rel="nofollow noindex noopener external ugc"></a>Usage</h2>
+<p>Using <code>SearchClient</code> class:</p>
+<pre class="notranslate"><code>use Da\Google\Places\Client\SearchClient 
+
+$search = new SearchClient('{YOURGOOGLEAPIKEY}');
+
+// $search-&gt;forceJsonArrayResponse(); // if you want to get arrays instead of objects
+// $search = new SearchClient('{YOURGOOGLEAPIKEY}', 'xml'); // if you wish to handle XML responses (JSON is highly recommended)
+
+
+// If you setup the format in 'xml', the returned value will be an array.
+// The library will decode the response automatically
+var_dump($search-&gt;text('restaurants in Inca Mallorca'));
+
+</code></pre>
+<p>Using <code>PlaceClient</code> class:</p>
+<pre class="notranslate"><code>use Da\Google\Places\Client\PlaceClient
+
+$place = new PlaceClient('{YOURGOOGLEAPIKEY}');
+
+// $place = new PlaceClient('{YOURGOOGLEAPIKEY}', 'xml'); // if you wish to handle XML responses (JSON is highly recommended)
+
+$place-&gt;details('{REFERENCEIDOFPLACE}'));
+
+</code></pre>
+<h2><a id="user-content-further-information" class="anchor" href="#user-content-further-information" rel="nofollow noindex noopener external ugc"></a>Further Information</h2>
+<p>For further information regarding the multiple parameters of Google Places please visit
+<a href="https://developers.google.com/places/documentation/index" rel="nofollow noindex noopener external ugc">its API reference</a></p>
+<h2><a id="user-content-contributing" class="anchor" href="#user-content-contributing" rel="nofollow noindex noopener external ugc"></a>Contributing</h2>
+<p>Please see <a href="https://github.com/2amigos/google-places-library/blob/HEAD/CONTRIBUTING.md" rel="nofollow noindex noopener external ugc">CONTRIBUTING</a> for details.</p>
+<h2><a id="user-content-clean-code" class="anchor" href="#user-content-clean-code" rel="nofollow noindex noopener external ugc"></a>Clean code</h2>
+<p>We have added some development tools for you to contribute to the library with clean code:</p>
+<ul>
+<li>PHP mess detector: Takes a given PHP source code base and look for several potential problems within that source.</li>
+<li>PHP code sniffer: Tokenizes PHP, JavaScript and CSS files and detects violations of a defined set of coding standards.</li>
+<li>PHP code fixer: Analyzes some PHP source code and tries to fix coding standards issues.</li>
+</ul>
+<p>And you should use them in that order.</p>
+<h3><a id="user-content-using-php-mess-detector" class="anchor" href="#user-content-using-php-mess-detector" rel="nofollow noindex noopener external ugc"></a>Using php mess detector</h3>
+<p>Sample with all options available:</p>
+<pre> ./vendor/bin/phpmd ./src text codesize,unusedcode,naming,design,controversial,cleancode</pre>
+<h3><a id="user-content-using-code-sniffer" class="anchor" href="#user-content-using-code-sniffer" rel="nofollow noindex noopener external ugc"></a>Using code sniffer</h3>
+<pre> ./vendor/bin/phpcs -s --report=source --standard=PSR2 ./src</pre>
+<h3><a id="user-content-using-code-fixer" class="anchor" href="#user-content-using-code-fixer" rel="nofollow noindex noopener external ugc"></a>Using code fixer</h3>
+<p>We have added a PHP code fixer to standardize our code. It includes Symfony, PSR2 and some contributors rules.</p>
+<pre>./vendor/bin/php-cs-fixer fix ./src</pre>
+<h2><a id="user-content-testing" class="anchor" href="#user-content-testing" rel="nofollow noindex noopener external ugc"></a>Testing</h2>
+<pre>$ ./vendor/bin/phpunit</pre>
+<h2><a id="user-content-credits" class="anchor" href="#user-content-credits" rel="nofollow noindex noopener external ugc"></a>Credits</h2>
+<ul>
+<li><a href="https://github.com/tonydspaniard" rel="nofollow noindex noopener external ugc">Antonio Ramirez</a></li>
+<li><a href="https://github.com/2amigos/google-places-library/graphs/contributors" rel="nofollow noindex noopener external ugc">All Contributors</a></li>
+</ul>
+<h2><a id="user-content-license" class="anchor" href="#user-content-license" rel="nofollow noindex noopener external ugc"></a>License</h2>
+<p>The BSD License (BSD). Please see <a href="https://github.com/2amigos/google-places-library/blob/HEAD/LICENSE.md" rel="nofollow noindex noopener external ugc">License File</a> for more information.</p>
+<blockquote>
+    <a href="http://www.2amigos.us" rel="nofollow noindex noopener external ugc"><img src="https://camo.githubusercontent.com/3b8bc39612ba769c77e53b60d0d3746367819645bbddf4751585c20feefd551d/687474703a2f2f7777772e67726176617461722e636f6d2f6176617461722f35353336333339346437323934356666376564333132353536656330343165302e706e67" alt="687474703a2f2f7777772e67726176617461722e636f6d2f6176617461722f35353336333339346437323934356666376564333132353536656330343165302e706e67"></a><br>
+    <i>Custom Software Development | Web &amp; Mobile Development Software</i><br> 
+    <a href="http://www.2amigos.us" rel="nofollow noindex noopener external ugc">www.2amigos.us</a>
+</blockquote>
+
+                </div>
+                    </div>
+    </div>
+    
+                </section>
+        </section>
+    </section>
+
+        <footer class="wrapper-footer">
+            <nav class="container">
+                <div class="row">
+                    <div class="col-8 col-md-9 col-lg-10">
+                        <div class="row">
+                            <ul class="col-6 col-md-3">
+                                <li><a href="/about">About Packagist.org</a></li>
+                                <li><a href="/feeds/" rel="nofollow">Atom/RSS Feeds</a></li>
+                            </ul>
+
+                            <ul class="col-6 col-md-3">
+                                <li><a href="/statistics" rel="nofollow">Statistics</a></li>
+                                <li><a href="/explore/">Browse Packages</a></li>
+                            </ul>
+
+                            <ul class="col-6 col-md-3">
+                                <li><a href="/apidoc">API</a></li>
+                                <li><a href="/mirrors">Mirrors</a></li>
+                            </ul>
+
+                            <ul class="col-6 col-md-3">
+                                <li><a href="https://status.packagist.org/">Status</a></li>
+                                <li><a href="https://p.datadoghq.com/sb/x98w56x71erzshui-4a54c45f82bacc991e83302548934b6a">Dashboard</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-4 col-md-3 col-lg-2">
+                        <ul class="social">
+                            <li><a href="http://github.com/composer/packagist" title="GitHub"><span class="icon-github"></span></a></li>
+                            <li><a href="/contact" title="Contact"><span class="icon-mail"></span></a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="row sponsor">
+                    <p class="col-12 col-lg-6"><a class="short" href="https://packagist.com/"><img alt="Private Packagist" src="/img/sponsors/private-packagist.svg?v=1797022409" /></a> provides maintenance and hosting</p>
+                    <p class="col-12 col-lg-6"><a class="long" href="https://bunny.net/"><img alt="Bunny.net" src="/img/sponsors/bunny-net.svg?v=1797022409" /></a> provides bandwidth and CDN</p>
+                    <p class="col-12 col-lg-6"><a class="short" href="https://www.aikido.dev/"><img alt="Aikido" src="/img/sponsors/aikido.svg?v=1797022409" /></a> provides malware detection</p>
+                    <p class="col-12 text-center"><a href="/sponsor/">Sponsor Packagist &amp; Composer</a></p>
+                </div>
+            </nav>
+        </footer>
+
+        <div class="notifications-container toast-container position-fixed top-0 start-50 translate-middle-x p-3"></div>
+
+        <script nonce="0IYHWAm0g+bBbXiWtxJl8Q==">
+                        var algoliaConfig = {"app_id":"M58222SH95","search_key":"0cdb98d788b15a422a65e7f2fcecff5b","index_name":"packagist"};
+                    </script>
+        
+        <script nonce="0IYHWAm0g+bBbXiWtxJl8Q==" src="/build/app.js?v=1797022409"></script>
+
+                    <script nonce="0IYHWAm0g+bBbXiWtxJl8Q==" src="/build/package_downloads.js?v=1797022409"></script>
+        <script nonce="0IYHWAm0g+bBbXiWtxJl8Q==">
+            (function () {
+                var statsUrl = "\/packages\/2amigos\/google-places-library\/stats\/all.json";
+                initPackageDownloads('.js-downloads-chart', statsUrl + '?average=weekly&from=2025-12-12', "%count% installs\/day (weekly avg.)");
+            }());
+        </script>
+        </body>
+</html>

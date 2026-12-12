@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="UTF-8" />
+
+        <title>acquia/memcache-settings - Packagist.org</title>
+        <meta name="description" content="Recommended Memcache settings for use with Acquia hosting." />
+        <meta name="author" content="Jordi Boggiano" />
+            <link rel="canonical" href="https://packagist.org/packages/acquia/memcache-settings" />
+
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <link rel="shortcut icon" href="/favicon.ico?v=1797022409" />
+
+        <link rel="stylesheet" href="/build/app.css?v=1797022409" />
+        
+            <link rel="alternate" type="application/rss+xml" title="New Releases - acquia/memcache-settings" href="https://packagist.org/feeds/package.acquia/memcache-settings.rss" />
+    <link rel="alternate" type="application/rss+xml" title="New Releases - acquia" href="https://packagist.org/feeds/vendor.acquia.rss" />
+            <link rel="alternate" type="application/rss+xml" title="Newly Submitted Packages - Packagist.org" href="https://packagist.org/feeds/packages.rss" />
+        <link rel="alternate" type="application/rss+xml" title="New Releases - Packagist.org" href="https://packagist.org/feeds/releases.rss" />
+        
+
+        <link rel="search" type="application/opensearchdescription+xml" href="/search.osd?v=1797022409" title="Packagist.org" />
+
+        <script nonce="X33YjczL8G+xvx0CVxPbZA==">
+            var onloadRecaptchaCallback = function() {
+                document.querySelectorAll('.recaptcha-protected').forEach((el) => {
+                    el.closest('form').querySelectorAll('button, input[type="submit"]').forEach((submit) => {
+                        grecaptcha.render(submit, {
+                            'sitekey' : '6LfKiPoUAAAAAGlKWkhEEx7X8muIVYy6oA0GNdX0',
+                            'callback' : function (token) {
+                                submit.form.submit();
+                            }
+                        });
+                    })
+                });
+            };
+        </script>
+        
+            <link rel="stylesheet" href="/css/github/markdown.css?v=1797022409">
+        </head>
+    <body>
+    <section class="wrap">
+        <header class="navbar-wrapper fixed-top">
+                        <nav class="container">
+                <div class="navbar navbar-expand-md" role="navigation">                        <h1 class="navbar-brand"><a href="/">Packagist</a> <em class="d-none d-lg-inline">The PHP Package Repository</em></h1>                    <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#main-navigation" aria-controls="main-navigation" aria-expanded="false">
+                        <span class="visually-hidden">Toggle navigation</span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                        <span class="icon-bar"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="main-navigation">
+                        <ul class="nav navbar-nav">
+                            <li>
+                                <a href="/explore/">Browse</a>
+                            </li>
+                            <li>
+                                <a href="/about">About Packagist.org</a>
+                            </li>
+                            <li>
+                                <a href="/packages/submit">Submit</a>
+                            </li>                            <li>
+                                <a href="/register/">Create account</a>
+                            </li>
+                            <li class="nav-user">
+                                <section class="nav-user-signin">
+                                    <a href="/login/">Sign in</a>
+
+                                    <section class="signin-box">
+                                        <form action="/login/" method="POST" id="nav_login">
+                                            <div class="input-group">
+                                                <span class="input-group-text"><span class="icon-user"></span></span>
+                                                <input class="form-control" type="text" id="_username" name="_username" placeholder="Username / Email">
+                                            </div>
+                                            <div class="input-group">
+                                                <span class="input-group-text"><span class="icon-lock"></span></span>
+                                                <input class="form-control" type="password" id="_password" name="_password" placeholder="Password">
+                                            </div>
+
+                                            <div class="form-check">
+                                                <input class="form-check-input" type="checkbox" id="_remember_me" name="_remember_me" value="on" checked="checked" />
+                                                <label class="form-check-label" for="_remember_me">Remember me</label>
+                                            </div>
+                                            <div class="signin-box-buttons">
+                                                <a href="/login/github" class="float-end btn btn-github"><span class="icon-github"></span>Use Github</a>
+                                                <button type="submit" class="btn btn-primary" id="_submit_mini" name="_submit">Log in</button>
+                                            </div>
+                                        </form>
+
+                                        <div class="signin-box-register">
+                                            <a href="/register/">No account yet? Create one now!</a>
+                                        </div>
+                                    </section>
+                                </section>
+                            </li>                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <section class="wrapper wrapper-search">
+    <div class="container ">
+        <form name="search_query" method="get" action="/search/" id="search-form" autocomplete="off">
+            <div class="sortable row">
+                <div class="col-12 js-search-field-wrapper col-lg-9">
+                    <input type="search" id="search_query_query" name="query" required="required" autocomplete="off" placeholder="Search packages..." tabindex="1" class=" form-control" value="" />
+                </div>
+            </div>
+        </form>    </div>
+</section>
+
+
+                
+        
+        <section class="wrapper">
+            <section class="container content" role="main">
+                                    <div id="search-container" class="d-none">
+                        <div class="row">
+                            <div class="search-list col-lg-9"></div>
+
+                            <div class="search-facets col-lg-3">
+                                <div class="search-facets-active-filters-wrapper" style="display:none">
+                                    <div class="search-facets-active-filters-header">
+                                        <span>Active filters</span>
+                                        <div class="search-facets-clear-all"></div>
+                                    </div>
+                                    <div class="search-facets-active-filters"></div>
+                                </div>
+                                <div class="search-facets-type"></div>
+                                <div class="search-facets-tags"></div>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-lg-9">
+                                <div id="powered-by">
+                                    Search by <a href="https://www.algolia.com/"><img src="/img/sponsors/algolia-logo-light.svg?v=1797022409"></a>
+                                </div>
+                                <div id="pagination-container">
+                                    <div class="pagination-mount"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                    <div class="row" id="view-package-page">
+        <div class="col-12 package">
+            <div class="package-header">
+                <div class="row align-items-end g-2">
+                    <div class="col-12 col-md">
+                        <h2 class="title">
+                                                        <span><a href="/packages/acquia/">acquia<span class="d-none"> </span>/</a><span class="d-none"> </span>memcache-settings</span>
+                        </h2>
+                    </div>
+                                            <div class="col-12 col-md-auto package-maintainers">
+                            <p class="maintainers"><a href="/users/danepowell/" title="danepowell"><img width="40" height="40" alt="danepowell" src="https://www.gravatar.com/avatar/e3c759585ffb90b9d0636531bc73fe91d1810026831343263ffca18588fb8412?s=40&amp;d=identicon" srcset="https://www.gravatar.com/avatar/e3c759585ffb90b9d0636531bc73fe91d1810026831343263ffca18588fb8412?s=80&amp;d=identicon 2x"></a><a href="/users/vishalkhode1/" title="vishalkhode1"><img width="40" height="40" alt="vishalkhode1" src="https://www.gravatar.com/avatar/102990804d65af5890df86ee8f6b8178bc5abcb2cd9855dacbb3ba3b8bd4bd2d?s=40&amp;d=identicon" srcset="https://www.gravatar.com/avatar/102990804d65af5890df86ee8f6b8178bc5abcb2cd9855dacbb3ba3b8bd4bd2d?s=80&amp;d=identicon 2x"></a><a href="/users/acquia/" title="acquia"><img width="40" height="40" alt="acquia" src="https://www.gravatar.com/avatar/30f1a9105e9203b54040b756f4f0fb2b836765473665650997a7535b77198d4a?s=40&amp;d=identicon" srcset="https://www.gravatar.com/avatar/30f1a9105e9203b54040b756f4f0fb2b836765473665650997a7535b77198d4a?s=80&amp;d=identicon 2x"></a><a href="/users/vipin-mittal-acquia/" title="vipin-mittal-acquia"><img width="40" height="40" alt="vipin-mittal-acquia" src="https://www.gravatar.com/avatar/9e2734f07fc122077e0d35a04e6dceb6b17cfadceb0c49eccc5bf9de741cf759?s=40&amp;d=identicon" srcset="https://www.gravatar.com/avatar/9e2734f07fc122077e0d35a04e6dceb6b17cfadceb0c49eccc5bf9de741cf759?s=80&amp;d=identicon 2x"></a></p>
+                        </div>
+                                    </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-9">
+                    <p class="requireme">
+                        <i class="bi bi-terminal"></i>
+                        <input type="text" readonly="readonly" style="--requireme-length: 41" value="composer require acquia/memcache-settings" />
+                        <button type="button" class="requireme-copy" aria-label="Copy to clipboard">
+                            <i class="bi bi-clipboard"></i>
+                            <i class="bi bi-check2"></i>
+                            <span class="requireme-copy-label">Copied to clipboard</span>
+                        </button>
+                    </p>
+
+                    
+                    
+                                            <div class="alert alert-danger">
+                            This package is <strong>abandoned</strong> and no longer maintained.
+                                                            No replacement package was suggested.
+                                                                                    </div>
+                                        
+                    
+                    <p class="description">Recommended Memcache settings for use with Acquia hosting.</p>
+
+                                    </div>
+
+                <div class="col-lg-3">
+                    
+                                            <div class="package-aside facts">
+                            <div class="package-downloads-chart js-downloads-chart"></div>
+                        </div>
+                                    </div>
+            </div>
+
+            <div class="row package-facts">
+                <div class="col-12 col-md-6 col-lg">
+                    <div class="package-aside details">
+                        <h5>Package info</h5>
+                        <p class="canonical">
+                            <a href="https://github.com/acquia/memcache-settings" title="Canonical Repository URL">github.com/acquia/memcache-settings</a>
+                        </p>
+
+                                                                                                                                                                                                                                                                        <p class="purl"><span title="PURL / Package-URL">pkg:composer/acquia/memcache-settings</span></p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg">
+                    <div class="package-aside facts">
+                        <h5>Security</h5>
+                                                    <p>
+                                <span>
+                                    <a href="/packages/acquia/memcache-settings/advisories" rel="nofollow">Advisories</a>:
+                                </span>
+                                0
+                            </p>
+                                                                        <p>
+                            <a rel="nofollow noopener external noindex ugc" href="https://intel.aikido.dev/packages/packagist/acquia/memcache-settings">
+                                Aikido package health analysis
+                            </a>
+                        </p>
+                        <p>
+                            <a href="/transparency-log?package=acquia/memcache-settings" rel="nofollow noindex">Transparency log</a>
+                        </p>
+                                            </div>
+                </div>
+
+                
+                <div class="col-12 col-md-6 col-lg">
+                    <div class="package-aside facts">
+                        <h5>Statistics</h5>
+                        <p>
+                            <span>
+                                <a href="/packages/acquia/memcache-settings/stats" rel="nofollow">Installs</a>:
+                            </span>
+                            4&#8201;799&#8201;195                        </p>
+                                                    <p>
+                                <span>
+                                    <a href="/packages/acquia/memcache-settings/dependents?order_by=downloads" rel="nofollow">Dependents</a>:
+                                </span>
+                                4
+                            </p>
+                                                                            <p>
+                                <span>
+                                    <a href="/packages/acquia/memcache-settings/suggesters" rel="nofollow">Suggesters</a>:
+                                </span>
+                                1
+                            </p>
+                                                                            <p>
+                                <span>
+                                    <a href="https://github.com/acquia/memcache-settings/stargazers">Stars</a>:
+                                </span>
+                                3
+                            </p>
+                                                                            <p>
+                                <span>
+                                    <a rel="nofollow noopener external noindex ugc" href="https://github.com/acquia/memcache-settings/issues">Open Issues</a>:
+                                </span>
+                                4
+                            </p>
+                                            </div>
+                </div>
+            </div>
+
+                            <div class="row versions-section">
+                    <div class="version-details col-lg-9">
+                                                    
+
+<div class="title">
+    <span class="version-number">v1.2.0</span>
+
+    <span class="release-date">
+        <time class="js-date" datetime="2022-08-03T15:14:53Z" title="Release Date (can be forged)">2022-08-03 15:14 UTC</time>
+    </span>
+    </div>
+
+<div class="clearfix package-links">
+            <div class="row">
+                            <div class="clearfix d-none d-md-block d-lg-none"></div>                <div class="clearfix d-none d-lg-block"></div>                <div class="requires col-md-6 col-lg-4 ">
+                    <p class="link-type">Requires</p>
+                                            <ul><li>drupal/memcache: ^2.0</li></ul>
+                                    </div>
+                                                            <div class="devRequires col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Requires (Dev)</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                            <div class="clearfix d-none d-md-block d-lg-none"></div>                                <div class="suggests col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Suggests</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                                            <div class="clearfix d-none d-lg-block"></div>                <div class="provides col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Provides</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                            <div class="clearfix d-none d-md-block d-lg-none"></div>                                <div class="conflicts col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Conflicts</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                                                            <div class="replaces col-md-6 col-lg-4 d-none d-md-block">
+                    <p class="link-type">Replaces</p>
+                                            <p class="no-links">None</p>
+                                    </div>
+                    </div>
+    </div>
+
+<div class="metadata">
+    <p class="license"><i class="bi bi-c-circle" title="License"></i> GPL-2.0+ <span class="source-reference"><i class="bi bi-bookmark-fill" title="Source Reference"></i> 543cb19afcd9d75000dceb924b85c2ff16997003</span></p>
+
+            <i class="bi bi-person-fill" title="Authors"></i>
+        <ul class="authors">
+                            <li><a rel="nofollow noopener external noindex ugc" href="https://www.acquia.com">Acquia Engineering</a></li>
+                    </ul>
+    
+    
+    <p class="publish-time"><i class="bi bi-clock-fill"></i> Published on Packagist: <time class="js-date" datetime="2022-08-03T15:37:08Z">2022-08-03 15:37 UTC</time></p>
+</div>
+
+                                            </div>
+                    <div class="col-lg-3">
+                        <div class="package-aside versions-wrapper">
+        <ul class="versions">
+                                                        
+            <li class="details-toggler version" data-version-id="dev-main" data-load-more="/versions/6469172.json">
+                <a class="version-number" rel="nofollow noindex" href="#dev-main" >dev-main                        / 1.x-dev
+                    </a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version open" data-version-id="v1.2.0" data-load-more="/versions/6468749.json">
+                <a class="version-number" rel="nofollow noindex" href="#v1.2.0" >v1.2.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version" data-version-id="v1.1.0" data-load-more="/versions/5463016.json">
+                <a class="version-number" rel="nofollow noindex" href="#v1.1.0" >v1.1.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+                                                        
+            <li class="details-toggler version last" data-version-id="v1.0.0" data-load-more="/versions/4157179.json">
+                <a class="version-number" rel="nofollow noindex" href="#v1.0.0" >v1.0.0</a>
+
+                
+                
+                
+                
+                                
+                
+                                                            </li>
+            </ul>
+</div>
+
+    <div class="last-update">
+                    <p class="auto-update-success">This package is auto-updated.</p>
+                <p>Last update: <time class="js-date" datetime="2026-10-14T11:21:49Z">2026-10-14 11:21:49 UTC</time> </p>
+            </div>
+                    </div>
+                </div>
+            
+                            <hr class="clearfix">
+                <div class="readme markdown-body">
+                    <h1>README</h1>
+                    <a id="user-content-acquia-memcache-settings" class="anchor" href="#user-content-acquia-memcache-settings" rel="nofollow noindex noopener external ugc"></a>
+<p>This is a Composer package providing a recommended set of Memcache settings for use with <strong>Acquia Cloud Classic</strong> and <strong>Acquia Cloud Site Factory</strong>. This package is not required for <strong>Acquia Cloud Next</strong> applications, as Acquia Cloud Next manages memcache configuration automatically.</p>
+<p>These settings are continuously updated based on the <a href="https://docs.acquia.com/acquia-cloud/performance/memcached/enable/" rel="nofollow noindex noopener external ugc">publicly available documentation</a>.</p>
+<h2 class="heading-element">Installation and usage</h2><a id="user-content-installation-and-usage" class="anchor" href="#user-content-installation-and-usage" rel="nofollow noindex noopener external ugc"></a>
+<p>To use these settings, you must already have configured a <a href="https://github.com/drupal-composer/drupal-project/blob/8.x/composer.json" rel="nofollow noindex noopener external ugc">Composer-based Drupal project</a>. Especially, ensure that your root composer.json includes the Drupal packagist repository and Drupal-specific installer paths. Then require this package via Composer:</p>
+<p><code>composer require acquia/memcache-settings</code></p>
+<p>Finally, you must include the provided <code>memcache.settings.php</code> in your own settings.php file (for Acquia Cloud) or post-settings-php hook (for Acquia Cloud Site Factory):</p>
+<pre class="notranslate"><code>$repo_root &#61; dirname(DRUPAL_ROOT);
+$memcacheSettingsFile &#61; $repo_root . &#039;/vendor/acquia/memcache-settings/memcache.settings.php&#039;;
+if (file_exists($memcacheSettingsFile)) {
+  require $memcacheSettingsFile;
+}
+</code></pre>
+<p>Note that if you use <a href="https://github.com/acquia/blt" rel="nofollow noindex noopener external ugc">Acquia BLT</a>, this step is unnecessary as BLT will automatically include this file.</p>
+<h1 class="heading-element">License</h1><a id="user-content-license" class="anchor" href="#user-content-license" rel="nofollow noindex noopener external ugc"></a>
+<p>Copyright (C) 2020 Acquia, Inc.</p>
+<p>This program is free software: you can redistribute it and/or modify it under the terms of the GNU General Public License version 2 as published by the Free Software Foundation.</p>
+<p>This program is distributed in the hope that it will be useful, but WITHOUT ANY WARRANTY; without even the implied warranty of MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU General Public License for more details.</p>
+
+                </div>
+                    </div>
+    </div>
+    
+                </section>
+        </section>
+    </section>
+
+        <footer class="wrapper-footer">
+            <nav class="container">
+                <div class="row">
+                    <div class="col-8 col-md-9 col-lg-10">
+                        <div class="row">
+                            <ul class="col-6 col-md-3">
+                                <li><a href="/about">About Packagist.org</a></li>
+                                <li><a href="/feeds/" rel="nofollow">Atom/RSS Feeds</a></li>
+                            </ul>
+
+                            <ul class="col-6 col-md-3">
+                                <li><a href="/statistics" rel="nofollow">Statistics</a></li>
+                                <li><a href="/explore/">Browse Packages</a></li>
+                            </ul>
+
+                            <ul class="col-6 col-md-3">
+                                <li><a href="/apidoc">API</a></li>
+                                <li><a href="/mirrors">Mirrors</a></li>
+                            </ul>
+
+                            <ul class="col-6 col-md-3">
+                                <li><a href="https://status.packagist.org/">Status</a></li>
+                                <li><a href="https://p.datadoghq.com/sb/x98w56x71erzshui-4a54c45f82bacc991e83302548934b6a">Dashboard</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="col-4 col-md-3 col-lg-2">
+                        <ul class="social">
+                            <li><a href="http://github.com/composer/packagist" title="GitHub"><span class="icon-github"></span></a></li>
+                            <li><a href="/contact" title="Contact"><span class="icon-mail"></span></a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="row sponsor">
+                    <p class="col-12 col-lg-6"><a class="short" href="https://packagist.com/"><img alt="Private Packagist" src="/img/sponsors/private-packagist.svg?v=1797022409" /></a> provides maintenance and hosting</p>
+                    <p class="col-12 col-lg-6"><a class="long" href="https://bunny.net/"><img alt="Bunny.net" src="/img/sponsors/bunny-net.svg?v=1797022409" /></a> provides bandwidth and CDN</p>
+                    <p class="col-12 col-lg-6"><a class="short" href="https://www.aikido.dev/"><img alt="Aikido" src="/img/sponsors/aikido.svg?v=1797022409" /></a> provides malware detection</p>
+                    <p class="col-12 text-center"><a href="/sponsor/">Sponsor Packagist &amp; Composer</a></p>
+                </div>
+            </nav>
+        </footer>
+
+        <div class="notifications-container toast-container position-fixed top-0 start-50 translate-middle-x p-3"></div>
+
+        <script nonce="X33YjczL8G+xvx0CVxPbZA==">
+                        var algoliaConfig = {"app_id":"M58222SH95","search_key":"0cdb98d788b15a422a65e7f2fcecff5b","index_name":"packagist"};
+                    </script>
+        
+        <script nonce="X33YjczL8G+xvx0CVxPbZA==" src="/build/app.js?v=1797022409"></script>
+
+                    <script nonce="X33YjczL8G+xvx0CVxPbZA==" src="/build/package_downloads.js?v=1797022409"></script>
+        <script nonce="X33YjczL8G+xvx0CVxPbZA==">
+            (function () {
+                var statsUrl = "\/packages\/acquia\/memcache-settings\/stats\/all.json";
+                initPackageDownloads('.js-downloads-chart', statsUrl + '?average=weekly&from=2025-12-12', "%count% installs\/day (weekly avg.)");
+            }());
+        </script>
+        </body>
+</html>
