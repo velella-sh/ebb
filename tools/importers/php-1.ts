@@ -60,12 +60,14 @@ function lowerBound(name: string): string {
   return `${name}.0`;
 }
 
-function draft(branch: Branch, next: string, replacement: string | undefined): DraftRule {
+function draft(branch: Branch, replacement: string | undefined): DraftRule {
+  const [major, minor] = segments(branch.name);
+  const nextMinor = `${major}.${minor! + 1}`;
   return {
     id: `php.runtime.eol-${branch.name}`,
     ecosystem: "php",
     purl: "pkg:generic/php",
-    vers: `vers:semver/>=${lowerBound(branch.name)}|<${lowerBound(next)}`,
+    vers: `vers:semver/>=${lowerBound(branch.name)}|<${lowerBound(nextMinor)}`,
     event: "end-of-life",
     title: `PHP ${branch.name} is end-of-life`,
     summary: branch.active
@@ -145,7 +147,7 @@ export const phpSupportedVersionsImporter: Importer = {
         notes.push(`Skipped PHP ${branch.name}: no later release line to bound its versions.`);
         continue;
       }
-      rules.push(draft(branch, next, replacement));
+      rules.push(draft(branch, replacement));
     }
 
     if (replacement === undefined)
