@@ -111,12 +111,43 @@ function liveSearch(token: string): ImporterContext {
 }
 
 /** Count the projects that publish a declaration today. This reads public registries and GitHub. */
-export async function baseline(out: string) {
+export async function baseline(out: string, limit?: number) {
   const { autoCandidates, readSelection } = await import("./declared-candidates.js");
   const { declaredBaseline } = await import("./declared-validate.js");
   const { liveContext } = await import("./run.js");
   const root = fileURLToPath(new URL("../../../", import.meta.url));
-  const report = await declaredBaseline(liveContext(), autoCandidates(await readSelection(root)));
+  const all = autoCandidates(await readSelection(root));
+  const candidates = limit === undefined ? all : all.slice(0, limit);
+  const context = liveContext(new Date(), undefined, process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN);
+  // Read each candidate on its own: a network failure on one package is counted as unread and never stops the survey.
+  const parts: Awaited<ReturnType<typeof declaredBaseline>>[] = [];
+  const unread: { component: string; reason: string }[] = [];
+  let next = 0;
+  await Promise.all(
+    Array.from({ length: 8 }, async () => {
+      while (next < candidates.length) {
+        const candidate = candidates[next++]!;
+        try {
+          parts.push(await declaredBaseline(context, [candidate]));
+        } catch (error) {
+          unread.push({ component: candidate.name, reason: (error as Error).message.slice(0, 160) });
+        }
+      }
+    }),
+  );
+  const total = (pick: (part: (typeof parts)[number]) => number) => parts.reduce((sum, part) => sum + pick(part), 0);
+  const result = {
+    schemaVersion: "ebb.declared-baseline.v1",
+    day: context.now.toISOString().slice(0, 10),
+    candidates: candidates.length,
+    read: total((part) => part.read),
+    found: total((part) => part.found),
+    valid: total((part) => part.valid),
+    invalid: parts.flatMap((part) => part.invalid).sort((a, b) => a.component.localeCompare(b.component)),
+    unread: unread.sort((a, b) => a.component.localeCompare(b.component)),
+  };
+  // A limited run is a sample of the first candidates, not the whole selection, and says so.
+  const report = limit === undefined ? result : { ...result, sample: { limit, of: all.length } };
   await mkdir(dirname(out), { recursive: true });
   await writeFile(out, `${JSON.stringify(report, null, 2)}\n`);
   return report;
@@ -156,7 +187,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const report =
       flag === -1
         ? await main(process.argv.slice(2))
-        : await baseline(process.argv[flag + 1] ?? "metrics/declared/baseline.json");
+        : await baseline(
+            process.argv[flag + 1] ?? "metrics/declared/baseline.json",
+            process.argv.includes("--limit") ? Number(process.argv[process.argv.indexOf("--limit") + 1]) : undefined,
+          );
     console.log(JSON.stringify(report, null, 2));
   } catch (error) {
     console.error(error instanceof Error ? error.message : String(error));
