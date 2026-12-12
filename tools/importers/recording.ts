@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
-import { readFile, writeFile } from "node:fs/promises";
+import { open, writeFile } from "node:fs/promises";
+import { createInterface } from "node:readline";
 
 import { isIsoDate } from "../../src/registry.js";
 import { recordedClaimPointers } from "../rule-checks/machine/claim.js";
@@ -144,8 +145,42 @@ export function validateRecording(value: unknown): Recording {
   return recording as Recording;
 }
 
+const streamedHeader = '{"responses":[\n';
+
 export async function readRecording(path: string): Promise<Recording> {
-  return validateRecording(JSON.parse(await readFile(path, "utf8")) as unknown);
+  const file = await open(path, "r");
+  try {
+    const header = Buffer.alloc(streamedHeader.length);
+    await file.read(header, 0, header.length, 0);
+    if (header.toString() !== streamedHeader)
+      return validateRecording(JSON.parse(await file.readFile("utf8")) as unknown);
+
+    // Each line contains a response or the recording metadata, so a large
+    // observation never needs to fit into one JavaScript string.
+    const input = file.createReadStream({ start: header.length, autoClose: false });
+    const lines = createInterface({ input, crlfDelay: Infinity });
+    const responses: RecordedResponse[] = [];
+    let metadata: object | undefined;
+    try {
+      for await (const line of lines) {
+        if (metadata) throw new ImporterError("Unexpected data after registry evidence.");
+        if (line.startsWith("],")) {
+          metadata = JSON.parse(`{${line.slice(2)}`) as object;
+        } else {
+          if (responses.length && !line.startsWith(","))
+            throw new ImporterError("Invalid registry evidence separator.");
+          responses.push(JSON.parse(responses.length ? line.slice(1) : line) as RecordedResponse);
+        }
+      }
+    } finally {
+      lines.close();
+      input.destroy();
+    }
+    if (!metadata) throw new ImporterError("Incomplete registry evidence.");
+    return validateRecording({ ...metadata, responses });
+  } finally {
+    await file.close();
+  }
 }
 
 const REDACTED = "[REDACTED]";
@@ -193,6 +228,21 @@ function redactRecording(recording: Recording): Recording {
 }
 
 /** Writes a recording with credential-shaped values redacted, so a committed recording never holds one. */
-export async function writeRecording(path: string, recording: Recording): Promise<void> {
-  await writeFile(path, `${JSON.stringify(redactRecording(validateRecording(recording)), null, 2)}\n`);
+export async function writeRecording(path: string, recording: Recording, stream = false): Promise<void> {
+  const clean = redactRecording(validateRecording(recording));
+  if (!stream) {
+    await writeFile(path, `${JSON.stringify(clean, null, 2)}\n`);
+    return;
+  }
+  const { responses, ...metadata } = clean;
+  await writeFile(
+    path,
+    (function* () {
+      yield streamedHeader;
+      for (const [index, response] of responses.entries()) {
+        yield `${index ? "," : ""}${JSON.stringify(response)}\n`;
+      }
+      yield `],${JSON.stringify(metadata).slice(1)}\n`;
+    })(),
+  );
 }

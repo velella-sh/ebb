@@ -58,16 +58,17 @@ async function draftModule(context: ImporterContext, module: string): Promise<Mo
     event: "deprecated",
     severity: "medium",
     confidence: "likely",
-    confidenceNote: "The package page identifies the module. The author's go.mod supplies the lifecycle notice.",
+    confidenceNote: "The author's go.mod supplies the lifecycle notice.",
+    singleSource: {
+      reason: "sole-publisher",
+      note: "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata.",
+    },
     noDeadline: {
       reason: "vendor-gives-no-date",
       source: sourceUrl,
       checkedAt: isoDate(context.now),
     },
-    sources: [
-      { title: `${module} ${latestVersion} go.mod`, url: sourceUrl },
-      { title: `${module} package page`, url: `https://pkg.go.dev/${module}` },
-    ],
+    sources: [{ title: `${module} ${latestVersion} go.mod`, url: sourceUrl }],
   } as const;
   const rules: DraftRule[] = [];
   const { deprecated } = info;

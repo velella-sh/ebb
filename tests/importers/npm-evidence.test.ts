@@ -33,21 +33,26 @@ test("the promotion pipeline verifies one bounded npm draft against its capture,
     const recorder = recordingContext({
       now: new Date(day),
       async fetchText(url) {
-        if (url !== "https://registry.npmjs.org/example") throw new ImporterError("HTTP 404");
+        const name = new URL(url).pathname.slice(1);
+        if (!["example", "dated"].includes(name)) throw new ImporterError("HTTP 404");
+        const deprecated = name === "dated" ? "Deprecated in March 2025." : "Unsupported";
         return JSON.stringify({
           url,
           upstreamSha256: "a".repeat(64),
-          name: "example",
+          name,
           "dist-tags": { latest: "2.0.0" },
-          versions: { "1.0.0": {}, "2.0.0": { deprecated: "Unsupported" } },
+          versions: { "1.0.0": {}, "2.0.0": { deprecated } },
         });
       },
     });
-    const drafts = await runImporter(npmSelectionImporter("latest", ["example"]), recorder.context);
+    const drafts = await runImporter(npmSelectionImporter("latest", ["example", "dated"]), recorder.context);
     const id = "npm.package.example.deprecated";
+    const datedId = "npm.package.dated.deprecated";
     await writeRecording(join(temp, "registry-evidence.json"), recorder.recording(drafts.importer));
-    const prepared = await prepareNpmEvidence(temp, temp, drafts, [id], day);
     const registry = { schemaVersion: "ebb.registry.v2", ecosystem: "npm", rules: [] } as const;
+    const prepared = await prepareNpmEvidence(temp, temp, drafts, [id, datedId], day, { ...registry, rules: [] });
+    assert.ok(prepared.failed[datedId]?.["deadline-evidence"]);
+    assert.ok(!prepared.drafts.rules.some((rule) => rule.id === datedId));
     const result = await promoteDrafts(
       temp,
       { ...registry, rules: [] },
@@ -59,6 +64,11 @@ test("the promotion pipeline verifies one bounded npm draft against its capture,
     );
     assert.deepEqual(result.failed, {});
     assert.deepEqual(result.promoted, [id]);
+    assert.deepEqual(result.registry.rules[0]?.noDeadline, {
+      reason: "vendor-gives-no-date",
+      source: "https://registry.npmjs.org/example",
+      checkedAt: day,
+    });
     const reference = result.registry.rules[0]?.sources[0]?.archiveUrl;
     assert.ok(reference);
     const [, rev, path] = /\/([a-f0-9]{40})\/(importer-evidence\/npm-full\/.+)$/u.exec(reference)!;

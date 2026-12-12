@@ -1,0 +1,62 @@
+[
+  {
+    "id": "vendor-rhel",
+    "ecosystem": "container",
+    "name": "Red Hat Enterprise Linux",
+    "purl": "pkg:generic/rhel",
+    "rulePrefix": "container.host-rhel.eol-",
+    "source": {
+      "title": "Red Hat Enterprise Linux Life Cycle",
+      "url": "https://access.redhat.com/kb/4038291"
+    },
+    "selectors": [
+      {
+        "discovery": "\\b([89]\\.\\d+|[1-9]\\d+\\.\\d+) \\(retired ",
+        "locator": {
+          "kind": "text-near",
+          "pattern": "(?<![\\d.]){line} \\(retired ([A-Za-z]+ \\d{1,2}, \\d{4})\\)",
+          "requiredText": "Non-Update Services for SAP Solutions minor releases"
+        }
+      }
+    ]
+  },
+  {
+    "id": "vendor-sles",
+    "ecosystem": "container",
+    "name": "SUSE Linux Enterprise Server",
+    "purl": "pkg:generic/sles",
+    "rulePrefix": "container.host-sles.eol-",
+    "source": { "title": "SUSE Product Support Lifecycle", "url": "https://www.suse.com/lifecycle/" },
+    "selectors": [
+      {
+        "discovery": "^SUSE Linux Enterprise Server (15) SP([7-9]|[1-9]\\d+)$",
+        "locator": { "kind": "html-table", "lineHeader": "Service Pack Release", "dateHeader": "General Ends" }
+      },
+      {
+        "discovery": "^SUSE Linux Enterprise Server ((?:1[6-9]|[2-9]\\d)\\.\\d+)$",
+        "locator": { "kind": "html-table", "lineHeader": "Releases", "dateHeader": "General Ends" }
+      }
+    ]
+  },
+  {
+    "id": "vendor-rds-postgres",
+    "ecosystem": "database",
+    "name": "Amazon RDS for PostgreSQL",
+    "purl": "pkg:generic/aws-rds/postgres",
+    "rulePrefix": "database.aws-rds-postgres.scheduled-end-of-support-",
+    "source": {
+      "title": "Release calendars for Amazon RDS for PostgreSQL",
+      "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html"
+    },
+    "selectors": [
+      {
+        "discovery": "^PostgreSQL ((?:1[5-9]|[2-9]\\d))$",
+        "locator": {
+          "kind": "html-table",
+          "lineHeader": "PostgreSQL major version",
+          "dateHeader": "RDS end of standard support date"
+        }
+      }
+    ]
+  }
+]

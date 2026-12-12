@@ -109,6 +109,7 @@ export function liveContext(now: Date = new Date(), timeoutMs = 30_000, githubTo
             followPermanentRedirect && githubToken && new URL(url).origin === "https://api.github.com";
           const request: RequestInit = {
             method,
+            ...(options?.refresh && { cache: "reload" }),
             redirect: followPermanentRedirect ? "manual" : "follow",
             headers: {
               "user-agent": "ebb-importer (+https://github.com/velella-sh/ebb)",
@@ -261,7 +262,8 @@ export async function execute(
       ...live,
       async fetchText(url, fetchOptions) {
         const body = await live.fetchText(url, fetchOptions);
-        reads.set(url, fetchOptions);
+        const { refresh: _refresh, ...request } = fetchOptions ?? {};
+        reads.set(url, fetchOptions === undefined ? undefined : request);
         return body;
       },
     });
@@ -276,7 +278,7 @@ export async function execute(
           await recorder.context.fetchText(url, fetchOptions);
       }
     }
-    await writeRecording(options.evidenceOut, recorder.recording(importer.id));
+    await writeRecording(options.evidenceOut, recorder.recording(importer.id), importer.id === "dotnet-2");
     return result;
   }
   if (options.record || options.evidenceOut) {

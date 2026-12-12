@@ -51,7 +51,7 @@ test("npm checkpoints resume at the cap and weekly refresh avoids unchanged pack
     sequence = 2;
     const second = await npmCache(path, new Date("2026-12-16"), 20, read);
     for (const name of names) await readPackument(second, name);
-    assert.ok(reads.filter((url) => url.startsWith("https://registry.npmjs.org")).length < names.length - 1);
+    assert.ok(reads.filter((url) => new URL(url).origin === "https://registry.npmjs.org").length < names.length - 1);
 
     reads.length = 0;
     changed = true;

@@ -1352,7 +1352,7 @@
       ]
     }
   ],
-  "https://dotnet.microsoft.com/platform/support/policy/dotnet-core": [
+  "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core": [
     {
       "kind": "html-table",
       "lineHeader": "Version",
@@ -1808,10 +1808,6 @@
         {
           "ruleId": "container.node.eol-22-and-older",
           "line": "v22"
-        },
-        {
-          "ruleId": "nodejs.runtime.eol-24",
-          "line": "v24"
         },
         {
           "ruleId": "nodejs.runtime.eol-26",
@@ -2935,6 +2931,10 @@
       "pointer": "/{line}/end",
       "targets": [
         {
+          "ruleId": "nodejs.runtime.eol-24",
+          "line": "v24"
+        },
+        {
           "ruleId": "nodejs.runtime.eol-20",
           "line": "v20"
         },
@@ -3805,6 +3805,16 @@
   "https://www.ruby-lang.org/en/downloads/branches/": [
     {
       "kind": "text-near",
+      "pattern": "\\b{line}\\.0 status: eol release date: \\d{4}-\\d{2}-\\d{2} [^:]*?(?:until: [^:]+? )?EOL: (\\d{4}-\\d{2}-\\d{2})",
+      "targets": [
+        {
+          "ruleId": "ruby.runtime.eol-2.0.0",
+          "line": "Ruby 2.0"
+        }
+      ]
+    },
+    {
+      "kind": "text-near",
       "pattern": "\\b{line} status: [^:]{1,60} release date: \\d{4}-\\d{2}-\\d{2} [^:]*?(?:until: [^:]+? )?EOL: (\\d{4}-\\d{2}-\\d{2})",
       "targets": [
         {
@@ -3912,10 +3922,6 @@
       "kind": "text-near",
       "pattern": "\\b{line} status: [^:]{1,60} release date: \\d{4}-\\d{2}-\\d{2} [^:]*?(?:until: [^:]+? )?EOL: (\\d{4}-\\d{2}-\\d{2})",
       "targets": [
-        {
-          "ruleId": "ruby.runtime.eol-2.0.0",
-          "line": "Ruby 2.0.0"
-        },
         {
           "ruleId": "ruby.runtime.eol-1.9.3",
           "line": "Ruby 1.9.3"
