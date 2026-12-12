@@ -94823,61 +94823,98 @@
       "title": "Entity Framework 6.0 is unsupported",
       "summary": "Microsoft lists the Entity Framework 6.0 NuGet line as unsupported and gives no effective cutoff day.",
       "severity": "high",
-      "confidence": "likely",
+      "confidence": "confirmed",
       "sources": [
         {
           "title": "Microsoft Entity Framework support policy",
-          "url": "https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support",
-          "accessedAt": "2026-12-06",
+          "url": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md",
+          "accessedAt": "2026-12-12",
           "archiveUrl": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/d4254f3cea750cb49bb3d26e76abc8fb731675e2/entity-framework/efcore-and-ef6/support.md",
           "archivedAt": "2025-01-21"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@14",
         "reviewers": [
           "claude-agent"
         ],
         "method": "manual",
         "checks": [
           {
-            "check": "archive-verified",
+            "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "curl@8.7.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "claude-code-webfetch@2026.12.06"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
           },
           {
-            "check": "schema",
+            "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "ebb-lint-rules@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@14"
+          }
         ]
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support",
-        "checkedAt": "2026-12-06"
+        "source": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md",
+        "checkedAt": "2026-12-12"
       },
-      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
       "replacements": [
         {
           "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
@@ -94901,61 +94938,98 @@
       "title": "Entity Framework 6.1 is unsupported",
       "summary": "Microsoft lists the Entity Framework 6.1 NuGet line as unsupported and gives no effective cutoff day.",
       "severity": "high",
-      "confidence": "likely",
+      "confidence": "confirmed",
       "sources": [
         {
           "title": "Microsoft Entity Framework support policy",
-          "url": "https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support",
-          "accessedAt": "2026-12-06",
+          "url": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md",
+          "accessedAt": "2026-12-12",
           "archiveUrl": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/d4254f3cea750cb49bb3d26e76abc8fb731675e2/entity-framework/efcore-and-ef6/support.md",
           "archivedAt": "2025-01-21"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@14",
         "reviewers": [
           "claude-agent"
         ],
         "method": "manual",
         "checks": [
           {
-            "check": "archive-verified",
+            "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "curl@8.7.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "claude-code-webfetch@2026.12.06"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
           },
           {
-            "check": "schema",
+            "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "ebb-lint-rules@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@14"
+          }
         ]
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support",
-        "checkedAt": "2026-12-06"
+        "source": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md",
+        "checkedAt": "2026-12-12"
       },
-      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
       "replacements": [
         {
           "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
@@ -94979,61 +95053,98 @@
       "title": "Entity Framework 6.2 is unsupported",
       "summary": "Microsoft lists the Entity Framework 6.2 NuGet line as unsupported and gives no effective cutoff day.",
       "severity": "high",
-      "confidence": "likely",
+      "confidence": "confirmed",
       "sources": [
         {
           "title": "Microsoft Entity Framework support policy",
-          "url": "https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support",
-          "accessedAt": "2026-12-06",
+          "url": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md",
+          "accessedAt": "2026-12-12",
           "archiveUrl": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/d4254f3cea750cb49bb3d26e76abc8fb731675e2/entity-framework/efcore-and-ef6/support.md",
           "archivedAt": "2025-01-21"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@14",
         "reviewers": [
           "claude-agent"
         ],
         "method": "manual",
         "checks": [
           {
-            "check": "archive-verified",
+            "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "curl@8.7.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "claude-code-webfetch@2026.12.06"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
           },
           {
-            "check": "schema",
+            "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "ebb-lint-rules@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@14"
+          }
         ]
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support",
-        "checkedAt": "2026-12-06"
+        "source": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md",
+        "checkedAt": "2026-12-12"
       },
-      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
       "replacements": [
         {
           "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
@@ -95057,61 +95168,98 @@
       "title": "Entity Framework 6.3 is unsupported",
       "summary": "Microsoft lists the Entity Framework 6.3 NuGet line as unsupported and gives no effective cutoff day.",
       "severity": "high",
-      "confidence": "likely",
+      "confidence": "confirmed",
       "sources": [
         {
           "title": "Microsoft Entity Framework support policy",
-          "url": "https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support",
-          "accessedAt": "2026-12-06",
+          "url": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md",
+          "accessedAt": "2026-12-12",
           "archiveUrl": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/d4254f3cea750cb49bb3d26e76abc8fb731675e2/entity-framework/efcore-and-ef6/support.md",
           "archivedAt": "2025-01-21"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@14",
         "reviewers": [
           "claude-agent"
         ],
         "method": "manual",
         "checks": [
           {
-            "check": "archive-verified",
+            "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "curl@8.7.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "claude-code-webfetch@2026.12.06"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
           },
           {
-            "check": "schema",
+            "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "ebb-lint-rules@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@14"
+          }
         ]
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support",
-        "checkedAt": "2026-12-06"
+        "source": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md",
+        "checkedAt": "2026-12-12"
       },
-      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
       "replacements": [
         {
           "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
@@ -95135,61 +95283,98 @@
       "title": "Entity Framework 6.4 is unsupported",
       "summary": "Microsoft lists the Entity Framework 6.4 NuGet line as unsupported and gives no effective cutoff day.",
       "severity": "high",
-      "confidence": "likely",
+      "confidence": "confirmed",
       "sources": [
         {
           "title": "Microsoft Entity Framework support policy",
-          "url": "https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support",
-          "accessedAt": "2026-12-06",
+          "url": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md",
+          "accessedAt": "2026-12-12",
           "archiveUrl": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/d4254f3cea750cb49bb3d26e76abc8fb731675e2/entity-framework/efcore-and-ef6/support.md",
           "archivedAt": "2025-01-21"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@14",
         "reviewers": [
           "claude-agent"
         ],
         "method": "manual",
         "checks": [
           {
-            "check": "archive-verified",
+            "check": "schema",
             "result": "pass",
-            "at": "2026-12-05",
-            "tool": "curl@8.7.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "claude-code-webfetch@2026.12.06"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
           },
           {
-            "check": "schema",
+            "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "ebb-lint-rules@0.2.1"
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@14"
+          }
         ]
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
-        "source": "https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support",
-        "checkedAt": "2026-12-06"
+        "source": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md",
+        "checkedAt": "2026-12-12"
       },
-      "confidenceNote": "One official document supports the claim; no second independent official source is recorded.",
       "replacements": [
         {
           "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",

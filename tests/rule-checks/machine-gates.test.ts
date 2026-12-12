@@ -125,7 +125,7 @@ test("the versioned map covers both rule kinds and dated claims", () => {
     "no-duplicate",
     "successor-valid",
   ];
-  assert.equal(gateVersion, "ebb-gates@13");
+  assert.equal(gateVersion, "ebb-gates@14");
   for (const kind of Object.keys(gateSets) as (keyof typeof gateSets)[]) {
     assert.deepEqual(requiredGates(kind, {}), undated);
     assert.deepEqual(requiredGates(kind, { deadline: at }), [...undated, "date-on-source"]);
@@ -182,6 +182,21 @@ test("vendor support requires a distinct published and currently supported succe
   const nextDotnet = "vers:semver/>=10.0.0|<11.0.0";
   assert.equal(documentedVendorSuccessor(retired, retired.purl, nextDotnet, at, dotnetCaptures), true);
   assert.equal(documentedVendorSuccessor(retired, retired.purl, nextDotnet, "2026-10-10", dotnetCaptures), false);
+});
+
+test("the Entity Framework support policy names specific unsupported NuGet branches without a date", () => {
+  const url =
+    "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md";
+  const retired = {
+    ...rule("pkg:nuget/EntityFramework", "vers:nuget/>=6.4.0|<6.5.0-0", url),
+    event: "end-of-support" as const,
+  };
+  const captures = new Map([[url, capture(url, "Versions 6.0, 6.1, and 6.4 are no longer supported.")]]);
+  assert.equal(vendorClaim(retired, {}, captures).authoritative, true);
+  assert.equal(vendorClaim(retired, {}, captures).date, false);
+  assert.equal(vendorClaim({ ...retired, vers: "vers:nuget/>=6.2.0|<6.3.0-0" }, {}, captures).location, undefined);
+  assert.equal(vendorClaim({ ...retired, vers: "vers:nuget/>=6.4.0|<6.6.0-0" }, {}, captures).location, undefined);
+  assert.equal(vendorClaim({ ...retired, deadline: "2024-05-28" }, {}, captures).location, undefined);
 });
 
 test("a future support month verifies a released managed successor without verifying a deadline", async () => {
@@ -285,6 +300,7 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/importers/adopt.ts",
   ];
   const digests: Record<string, string> = {
+    "ebb-gates@14": "7d124641387966a92c9e744cc5325bee20584533986ad1bb2aadfa7fbd46bea3",
     "ebb-gates@13": "9ed353ae497af94e8acc9ee81dcce06e84bc09d1f92b1a2ba356672b8b813b7b",
     "ebb-gates@12": "23bdf03b1744ee1379c4c538854233e2a15f55dd65d8a4c9fa3718ed84ce1bd8",
     "ebb-gates@11": "af8d7a812e78302a7b8c5cf6b59a6a9c4d150ea442a526744ccd0a85e4fe9f54",
