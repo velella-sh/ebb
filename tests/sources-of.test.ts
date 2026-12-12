@@ -33,7 +33,8 @@ describe("sourcesOf", () => {
     assert.ok(
       corroborated.sources.some(
         ({ url, archiveUrl }) =>
-          url === "https://nodejs.org/en/blog/release/v24.11.0" &&
+          url ===
+            "https://raw.githubusercontent.com/nodejs/nodejs.org/main/apps/site/pages/en/blog/release/v24.11.0.md" &&
           archiveUrl?.includes("19b8d5fd0e565740846e906f3eb5fd75ed421ecd"),
       ),
     );
