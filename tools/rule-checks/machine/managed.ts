@@ -1,5 +1,5 @@
 import type { RegistryV2Rule } from "../../../src/registry.js";
-import { replayManagedCalendar, type Calendar, type ScheduleRow } from "../../importers/managed-calendars.js";
+import { monthEnd, replayManagedCalendar, type Calendar, type ScheduleRow } from "../../importers/managed-calendars.js";
 import type { Capture } from "./claim.js";
 
 const standard = new Set(["end-of-support", "end-of-life", "scheduled-end-of-life"]);
@@ -67,15 +67,21 @@ export function managedCalendarEvidence(calendars: readonly Calendar[], captures
     },
     supported(rule: RegistryV2Rule, versionRange: string, today: string) {
       const rows = rowsFor(rule, false).filter(({ vers }) => vers === versionRange);
-      return rows.some(
-        (row) =>
-          row.start &&
-          row.start <= today &&
-          row.standard &&
-          row.standard >= today &&
-          !row.reason &&
-          rows.filter(({ version }) => version === row.version).every(({ standard }) => standard === row.standard),
-      );
+      return rows.some((row) => {
+        if (!row.start || row.start > today) return false;
+        if (
+          rows.some(
+            (other) =>
+              other.version === row.version &&
+              (other.standard !== row.standard || (!row.standard && other.standardText !== row.standardText)),
+          )
+        )
+          return false;
+        if (!row.reason && row.standard) return row.standard >= today;
+        // A later month proves current support, even when the vendor has not published an end day.
+        const endMonth = monthEnd(row.standardText)?.slice(0, 7);
+        return row.reason === "Vendor publishes no exact calendar day." && !!endMonth && endMonth > today.slice(0, 7);
+      });
     },
   };
 }
