@@ -20,7 +20,7 @@ import { git } from "./git.js";
 import { packRelease } from "../pack-minify.js";
 import { packagedRegistries, readSizeBudget, registryPackageBudgets } from "../size-budget.js";
 import { packageBudgetErrors } from "../size.js";
-import { npmBundleBudgetErrors } from "../bundle-size.js";
+import { npmBundleBudgetErrors, workerBundleBudgetErrors } from "../bundle-size.js";
 import { nextSwitch, type ImporterSwitch } from "./switches.js";
 
 export interface SafetyState {
@@ -175,7 +175,8 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
             const pack = packRelease();
             const limits = registryPackageBudgets(readSizeBudget(), packagedRegistries(pack.files));
             const errors = [...limits.ruleErrors, ...packageBudgetErrors(pack, limits)];
-            return npm && errors.length === 0 ? npmBundleBudgetErrors() : errors;
+            if (errors.length) return errors;
+            return npm ? npmBundleBudgetErrors() : workerBundleBudgetErrors();
           },
         );
         const withdrawals = plan.diff?.removed.map(({ id }) => id) ?? [];
@@ -192,7 +193,7 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
         for (const [id, reasons] of Object.entries(failed)) dispositions.set(id, { outcome: "failed-gate", reasons });
         details += `\n${JSON.stringify(report)}`;
         if (carried.length) {
-          details += `\nCarried ${carried.length} rule(s) for npm package size: ${carried.join(", ")}. ${reasons.join("; ")}`;
+          details += `\nCarried ${carried.length} rule(s) for bundle size: ${carried.join(", ")}. ${reasons.join("; ")}`;
         }
         if (candidate.promoted.length) {
           const accuracy = await checkAccuracy("HEAD", process.env.GITHUB_STEP_SUMMARY);

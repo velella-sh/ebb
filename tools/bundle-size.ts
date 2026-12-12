@@ -60,14 +60,19 @@ export async function bundleNpmData() {
   };
 }
 
-export async function npmBundleBudgetErrors() {
-  const [npm, worker] = await Promise.all([bundleNpmData(), workerBundleSize()]);
+export async function workerBundleBudgetErrors() {
+  const worker = await workerBundleSize();
   const errors: string[] = [];
-  if (npm.bytes >= npmBundleBudget)
-    errors.push(`npm bundle size ${npm.bytes} exceeds the ${npmBundleBudget}-byte budget`);
   if (worker.rawBytes >= workerRawLimit)
     errors.push(`Worker raw size ${worker.rawBytes} exceeds the ${workerRawLimit}-byte limit`);
   if (worker.gzipBytes >= workerGzipBudget)
     errors.push(`Worker gzip size ${worker.gzipBytes} exceeds the ${workerGzipBudget}-byte budget`);
+  return errors;
+}
+
+export async function npmBundleBudgetErrors() {
+  const [npm, errors] = await Promise.all([bundleNpmData(), workerBundleBudgetErrors()]);
+  if (npm.bytes >= npmBundleBudget)
+    errors.unshift(`npm bundle size ${npm.bytes} exceeds the ${npmBundleBudget}-byte budget`);
   return errors;
 }
