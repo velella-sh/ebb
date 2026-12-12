@@ -33,7 +33,7 @@ The audit counts stored rules and generic rules reachable through a reviewed reg
 | --- | ---: | ---: | ---: |
 | December baseline | 620 | 447 / 922 | 48.5% |
 | 0.2.2 with aliases | 620 | 530 / 922 | 57.5% |
-| After the planned 0.2.4 switch | 392 | 530 / 922 | 57.5% |
+| After the planned 0.2.5 switch | 392 | 530 / 922 | 57.5% |
 
 The reachable share is below 60% because the review retains generic keys for repository mirrors, release tags incompatible with the existing VERS scheme, and identities that refer to distributions, hosted services or features. Switching the stored key for already reachable rules leaves the reachable share unchanged.
 
