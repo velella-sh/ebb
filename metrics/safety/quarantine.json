@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRun": 48950622857,
+  "lastRun": 48953782044,
   "events": [
     {
       "at": "2026-12-11T22:54:28.151Z",
@@ -50,6 +50,19 @@
       "reasons": [
         "source failure"
       ]
+    },
+    {
+      "at": "2026-12-12T08:52:16.658Z",
+      "run": "48953782044",
+      "event": "held",
+      "hash": "9d03f1f009a7c794e899a5c7ee17acfa6b3bccd0b7534f3a22c4d90159e659fc",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
     }
-  ]
+  ],
+  "pending": {
+    "hash": "9d03f1f009a7c794e899a5c7ee17acfa6b3bccd0b7534f3a22c4d90159e659fc",
+    "confirmed": false
+  }
 }
