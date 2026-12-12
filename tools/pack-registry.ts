@@ -2,7 +2,7 @@ import type { PackedIndex, VerdictRule } from "../src/packed/packed-index.js";
 import type { RegistryV2 } from "../src/registry.js";
 import { encodeRegistry } from "./pack-compact.js";
 
-/** Only release staging can select the new wire format. Enable for the 0.2.4 rollout. */
+/** Only release staging can select the new wire format. Enable for the 0.2.5 rollout. */
 export const compactNpmRegistry = false;
 
 export function packRegistry(registry: RegistryV2, compact = compactNpmRegistry) {
