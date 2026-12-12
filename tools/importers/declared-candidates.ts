@@ -1,3 +1,6 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
+
 export interface DeclaredCandidate {
   readonly ecosystem: "npm" | "pypi";
   readonly name: string;
@@ -6,7 +9,7 @@ export interface DeclaredCandidate {
   readonly declarationPath?: string;
 }
 
-// Verify the published declaration before adding a candidate.
+// Seed candidates. A project outside this list is still read when it is in a selection or already indexed.
 const reviewed: readonly DeclaredCandidate[] = [
   {
     ecosystem: "npm",
@@ -19,7 +22,7 @@ const reviewed: readonly DeclaredCandidate[] = [
 ];
 
 // The initial inventory includes every npm and PyPI identity with a checked-in Ebb rule.
-// Keep these names sorted and record the reason for new candidates in the reviewed list.
+// Keep these names sorted.
 export const ruledPackages = {
   npm: [
     "@angular/core",
@@ -164,3 +167,50 @@ export const DECLARED_CANDIDATES: readonly DeclaredCandidate[] = [
     .filter((key) => key !== "npm:@velella/ebb")
     .map((key) => byName.get(key)!),
 ];
+
+export interface DeclaredSelection {
+  readonly npm: readonly string[];
+  readonly pypi: readonly string[];
+}
+
+const componentName = (component: string) => {
+  const match = /^pkg:(npm|pypi)\/(.+)$/u.exec(component);
+  return match ? { ecosystem: match[1] as "npm" | "pypi", name: decodeURIComponent(match[2]!) } : undefined;
+};
+
+/**
+ * The automatic candidate list: the seed list, the selected popular packages and every project
+ * already indexed. A candidate only yields rules when it publishes a declaration that passes the gates,
+ * so nothing here needs a manual review.
+ */
+export function autoCandidates(
+  selection: DeclaredSelection,
+  indexed: readonly string[] = [],
+  seed: readonly DeclaredCandidate[] = DECLARED_CANDIDATES,
+): readonly DeclaredCandidate[] {
+  const all = new Map<string, DeclaredCandidate>();
+  const add = (candidate: DeclaredCandidate) => {
+    const key = `${candidate.ecosystem}:${candidate.name.toLowerCase()}`;
+    if (!all.has(key)) all.set(key, candidate);
+  };
+  for (const candidate of seed) add(candidate);
+  for (const ecosystem of ["npm", "pypi"] as const) {
+    for (const name of selection[ecosystem]) add({ ecosystem, name, reason: "In the popular package selection." });
+  }
+  for (const component of indexed) {
+    const parsed = componentName(component);
+    if (parsed) add({ ...parsed, reason: "Already has a validated declaration in the index." });
+  }
+  return [...all.values()];
+}
+
+/** Read the checked-in popular package selections. */
+export async function readSelection(root: string): Promise<DeclaredSelection> {
+  const read = async (file: string) =>
+    JSON.parse(await readFile(join(root, "tools", "importers", "selection", file), "utf8"));
+  const [npm, pypi] = await Promise.all([read("npm-top.json"), read("pypi-top.json")]);
+  return {
+    npm: (npm.packages as { name: string }[]).map(({ name }) => name),
+    pypi: pypi.names as string[],
+  };
+}

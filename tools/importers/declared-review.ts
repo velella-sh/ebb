@@ -12,10 +12,14 @@ export function changedDeclarationEntries(
   reviewed: readonly DeclaredIndexEntry[],
 ) {
   const existing = new Map(reviewed.map((entry) => [entry.component, entry]));
-  return candidates.filter(({ component, source, form, validation, nextEnd }) => {
+  return candidates.filter(({ component, source, form, validation, nextEnd, absent }) => {
     const prior = existing.get(component);
     return (
-      prior?.source !== source || prior.form !== form || prior.validation !== validation || prior.nextEnd !== nextEnd
+      prior?.source !== source ||
+      prior.form !== form ||
+      prior.validation !== validation ||
+      prior.nextEnd !== nextEnd ||
+      prior.absent?.commit !== absent?.commit
     );
   });
 }
@@ -43,19 +47,18 @@ async function main(draftFile?: string, bodyFile?: string) {
     acknowledged,
   );
   if (entries.length === 0 && !hasChanges(diff)) return;
+  // This is the change log for the run summary. Nothing waits on it: rules reach the registry through the gates.
   await writeFile(
     bodyFile,
     [
-      "Review the commit-pinned declarations in `importer-drafts/declared.json` before updating the index or rules.",
+      "### Declaration changes in this run",
       "",
       `- Declarations with a new or changed entry: ${entries.length}`,
       `- Rules added, changed or no longer drafted: ${diff.added.length}, ${diff.changed.length}, ${diff.removed.length}`,
-      "",
-      "Use `registry/declared.json` for reviewed index entries and the corresponding ecosystem registry for reviewed rules. The draft records the upstream source and any vendor disagreements.",
+      ...entries.map(({ component, source }) => `  - ${component}: ${source}`),
       "",
     ].join("\n"),
   );
-  process.exitCode = 10;
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {

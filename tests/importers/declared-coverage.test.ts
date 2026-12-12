@@ -231,7 +231,11 @@ test("readPyPiDeclarationSources skips ambiguous, missing and invalid inputs", a
       { ecosystem: "npm", name: "ignored" },
     ],
   );
-  assert.deepEqual(result.releases, []);
+  // A release that publishes no declaration is still reported, so its absence can be recorded.
+  assert.deepEqual(
+    result.releases.map(({ name, sources }) => [name, sources.length]),
+    [["empty", 0]],
+  );
   const notes = result.notes.join("\n");
   for (const pattern of [
     /invalid PyPI project name/,

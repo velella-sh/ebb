@@ -215,6 +215,8 @@ export interface PinnedDeclarationRelease {
   readonly name: string;
   readonly version: string;
   readonly commit: string;
+  /** The lowercase `owner/name` the published package names as its source repository. */
+  readonly repository: string;
   readonly sources: PinnedDeclarationSource[];
 }
 
@@ -275,7 +277,8 @@ export async function readNpmDeclarationSources(
         continue;
       }
     }
-    if (sources.length) releases.push({ ecosystem, name, version, commit, sources });
+    if (sources.length)
+      releases.push({ ecosystem, name, version, commit, repository: repository.toLowerCase(), sources });
   }
   return { releases, notes };
 }
@@ -345,8 +348,8 @@ export async function readPyPiDeclarationSources(
     }
     if (reviewedPath && !sources.some(({ path }) => path === reviewedPath)) {
       notes.push(`Skipped ${name}@${version}: reviewed declaration path is missing at ${commit}.`);
-    } else if (sources.length) {
-      releases.push({ ecosystem, name: project, version, commit, sources });
+    } else {
+      releases.push({ ecosystem, name: project, version, commit, repository: repository.toLowerCase(), sources });
     }
   }
   return { releases, notes };

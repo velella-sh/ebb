@@ -20,7 +20,7 @@ list:
       label: Data version
 ---
 
-Ebb can review lifecycle declarations for npm and PyPI packages. The project maintainer owns the policy and dates. Ebb checks the declaration against the published package and reviews the evidence before it becomes part of the dataset.
+Ebb reads lifecycle declarations for npm and PyPI packages. The project maintainer owns the policy and dates. Ebb checks the declaration against the published package and runs the same machine gates as every other automatic rule before the dates become part of the dataset.
 
 ::include[_data/site-records/declarations-count.md]
 
@@ -28,18 +28,21 @@ Ebb can review lifecycle declarations for npm and PyPI packages. The project mai
 
 Use the [maintainer declaration guide](https://velella.sh/ebb/lifecycle-file/) to write and validate the declaration. Commit it with the release it describes, then use the [Declared lifecycle issue form](https://github.com/velella-sh/ebb/issues/new?template=declared-lifecycle.yml) to provide the registry, package name, public GitHub repository, and repository-relative declaration path. Common paths are `lifecycle.json`, `package.json`, and `pyproject.toml`.
 
-For npm, the published package metadata must identify the GitHub repository and the full release commit. For PyPI, the project metadata must identify the source repository and the release tag must resolve to a commit. Maintainers review submissions before adding packages to the [candidate list](https://github.com/velella-sh/ebb/blob/main/tools/importers/declared-candidates.ts).
+For npm, the published package metadata must identify the GitHub repository and the full release commit. For PyPI, the project metadata must identify the source repository and the release tag must resolve to a commit. The weekly crawler builds its candidate list itself from the [popular package selections](https://github.com/velella-sh/ebb/tree/main/tools/importers/selection), the seed list and every project already in the index. A project without a valid declaration produces no rules, so adding a package needs no manual step.
 
 ## From declaration to dataset
 
 1. **Discovery.** The importer reads the declaration at the commit for the latest published package release. It checks the standalone file and the applicable manifest when both exist.
-2. **Validation.** Ebb checks the component identity, dates, and version ranges. Conflicting forms or invalid declarations do not produce new rules. A declaration with only a CLE link is recorded in the draft notes.
-3. **Review.** Dated milestones can produce draft rules with the declaration file as evidence. If a candidate rule overlaps reviewed vendor evidence, the importer reports the conflict. Source evidence determines which changes to merge.
-4. **Release.** Approved rules become available in a later [signed data release](https://velella.sh/ebb/data/). A submission alone does not set a publication date. When enabled, the weekly crawler opens a draft pull request for changes that need review.
+2. **Gates.** Each release records three results: the declaration is at the full release commit and in the repository the package names (`release-commit`), that repository is not a fork or mirror (`repository`), and the declaration passes the schema and semantic checks (`schema`). A failed gate leaves no rule and the reason appears in the run summary.
+3. **Promotion.** Dated milestones become rules with the pinned declaration file as the first source. Each rule passes the registry evidence gates, with one matching and one non-matching case, and is merged by the automatic pull request without a review step. A rule that fails a gate is not written. If a vendor or registry rule already covers the same range and event, the result is one rule with the declaration first and the other source second. A partial overlap stays out and the run summary records the disagreement.
+4. **Withdrawal.** Each run re-reads every indexed project. When two runs on different days both read the release and find no declaration, the rules the declaration alone supported are retired through the same verified path as other automated removals. A fetch error never retires a rule.
+5. **Release.** Promoted rules become available in a later [signed data release](https://velella.sh/ebb/data/). The directory below and its badges are rebuilt from `registry/declared.json` after each merge, and the weekly count of projects with a valid declaration is recorded in `metrics/declared/weekly.json`.
 
-## Reviewed projects
+Declarations in a manifest (`package.json` or `pyproject.toml`) are validated and indexed, but only the standalone `lifecycle.json` has a source reader for the claim gate, so only it is promoted automatically.
 
-The directory shows reviewed entries from the source revision of the signed data release used to build this site. Each row links to the exact declaration commit and the project's badge.
+## Projects
+
+The directory shows the index entries from the source revision of the signed data release used to build this site. Each row links to the exact declaration commit and the project's badge.
 
 ## Verifying candidates
 

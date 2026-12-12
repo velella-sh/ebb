@@ -1,4 +1,6 @@
-import { pathToFileURL } from "node:url";
+import { mkdir, writeFile } from "node:fs/promises";
+import { dirname } from "node:path";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { DECLARED_CANDIDATES } from "./declared-candidates.js";
 import { readRecording, recordingContext, replayContext, writeRecording } from "./recording.js";
@@ -108,6 +110,18 @@ function liveSearch(token: string): ImporterContext {
   };
 }
 
+/** Count the projects that publish a declaration today. This reads public registries and GitHub. */
+export async function baseline(out: string) {
+  const { autoCandidates, readSelection } = await import("./declared-candidates.js");
+  const { declaredBaseline } = await import("./declared-validate.js");
+  const { liveContext } = await import("./run.js");
+  const root = fileURLToPath(new URL("../../../", import.meta.url));
+  const report = await declaredBaseline(liveContext(), autoCandidates(await readSelection(root)));
+  await mkdir(dirname(out), { recursive: true });
+  await writeFile(out, `${JSON.stringify(report, null, 2)}\n`);
+  return report;
+}
+
 export async function main(args: string[], token = process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN) {
   const { values } = parseArgs({
     args,
@@ -138,7 +152,11 @@ export async function main(args: string[], token = process.env.GH_TOKEN ?? proce
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   try {
-    const report = await main(process.argv.slice(2));
+    const flag = process.argv.indexOf("--baseline");
+    const report =
+      flag === -1
+        ? await main(process.argv.slice(2))
+        : await baseline(process.argv[flag + 1] ?? "metrics/declared/baseline.json");
     console.log(JSON.stringify(report, null, 2));
   } catch (error) {
     console.error(error instanceof Error ? error.message : String(error));

@@ -16,7 +16,7 @@ import { declarationSemantics } from "../src/validate/semantic.js";
 
 export { declarationSchemaId } from "../src/validate/declaration.js";
 
-const milestones = {
+export const milestones = {
   endOfActiveSupport: { event: "end-of-active-support", program: "active" },
   endOfSupport: { event: "end-of-support", program: "standard" },
   endOfExtendedSupport: { event: "end-of-extended-support", program: "extended" },

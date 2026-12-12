@@ -167,6 +167,32 @@ describe("archive references and the review trail in the packed package", () => 
         assert.ok(cli.matches.some(({ ruleId }) => ruleId === id));
       }
 
+      // Rules the declaration path promoted: the packed package answers check() for each of them, from the
+      // tarball and not from src/. Every one came from a project in the declaration index.
+      const indexed = new Set(
+        (
+          JSON.parse(readFileSync(join(repoRoot, "registry", "declared.json"), "utf8")) as {
+            entries: { component: string }[];
+          }
+        ).entries.map(({ component }) => component),
+      );
+      const declared = registryRules.filter(({ provenance }) => provenance.importer === "declared");
+      const declaredCases = JSON.parse(readFileSync(join(repoRoot, "cases", "python.json"), "utf8")) as {
+        cases: { purl: string; version: string; rules: string[] }[];
+      };
+      const everyCase = ["npm", "python"].flatMap(
+        (name) =>
+          (JSON.parse(readFileSync(join(repoRoot, "cases", `${name}.json`), "utf8")) as typeof declaredCases).cases,
+      );
+      for (const promoted of declared) {
+        assert.ok(indexed.has(promoted.purl), `${promoted.id} has no declaration index entry`);
+        assert.equal(promoted.sources[0]?.url.startsWith("https://raw.githubusercontent.com/"), true, promoted.id);
+        const positive = everyCase.find(({ purl, rules }) => purl === promoted.purl && rules.includes(promoted.id));
+        assert.ok(positive, `${promoted.id} has no matching case`);
+        assert.ok(api.check(promoted.purl, positive.version).matches.some(({ ruleId }) => ruleId === promoted.id));
+        assert.equal(api.sourcesOf(promoted.id).importer, "declared");
+      }
+
       // One rule per registry file: the packed data returns the registry's archive references unchanged.
       for (const registry of registries()) {
         const rule = registry.rules[0]!;

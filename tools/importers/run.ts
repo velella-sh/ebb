@@ -92,6 +92,7 @@ export async function runImporter(importer: Importer, context: ImporterContext):
     ...(output.observedPurls !== undefined && { observedPurls: output.observedPurls }),
     ...(output.dependencyParents !== undefined && { dependencyParents: output.dependencyParents }),
     ...(output.declarationEntries !== undefined && { declarationEntries: output.declarationEntries }),
+    ...(output.declarationsAbsent !== undefined && { declarationsAbsent: output.declarationsAbsent }),
   };
 }
 

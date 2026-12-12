@@ -31,7 +31,11 @@ test("replays both PyPI declaration forms at an immutable release commit", async
     "Skipped no-repository-fixture@2.0: PyPI does not identify a single GitHub source repository.",
     "Skipped ambiguous-tag-fixture@2.0: no unambiguous release tag resolves to a commit.",
   ]);
-  assert.deepEqual(replay.unused(), []);
+  // The repository lookup belongs to the validation gates, which this reader does not run.
+  assert.deepEqual(
+    replay.unused().map(({ url }) => url),
+    ["https://api.github.com/repos/example-org/declared-fixture"],
+  );
 });
 
 test("follows a renamed repository's GitHub tag lookup and skips genuinely absent tags", async (t) => {

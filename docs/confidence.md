@@ -51,7 +51,7 @@ The 2026-12-08 gate replay evaluated all 2,919 rules. It confirmed 14, including
 | nodejs | 79 / 8 | 4 / 75 | 0 / 0 | 0 |
 | npm | 22 / 296 | 68 / 28 | 0 / 0 | 0 |
 | osv | 0 / 1 | 2 / 1 | 0 / 0 | 0 |
-| php | 25 / 253 | 0 / 8 | 0 / 0 | 0 |
+| php | 25 / 262 | 0 / 8 | 0 / 0 | 0 |
 | python | 137 / 64 | 1 / 122 | 0 / 1 | 0 |
 | ruby | 19 / 12 | 0 / 7 | 0 / 0 | 0 |
 | rust | 5 / 4 | 1 / 6 | 0 / 0 | 0 |
@@ -60,5 +60,5 @@ The 2026-12-08 gate replay evaluated all 2,919 rules. It confirmed 14, including
 | shell | 5 / 1 | 2 / 7 | 0 / 0 | 0 |
 | swift | 3 / 3 | 0 / 3 | 0 / 0 | 0 |
 | terraform | 23 / 5 | 10 / 18 | 0 / 0 | 0 |
-| **Total** | 726 / 2186 | 190 / 742 | 6 / 7 | 0 |
+| **Total** | 726 / 2195 | 190 / 742 | 6 / 7 | 0 |
 <!-- ebb-confidence-counts:end -->

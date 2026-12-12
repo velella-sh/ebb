@@ -43,6 +43,10 @@
     {
       "url": "https://api.github.com/repos/example-org/ambiguous-tag-fixture/git/ref/tags/v2.0",
       "body": "{\"ref\":\"refs/tags/v2.0\",\"object\":{\"type\":\"commit\",\"sha\":\"abcd1234abcd1234abcd1234abcd1234abcd1234\"}}"
+    },
+    {
+      "url": "https://api.github.com/repos/example-org/declared-fixture",
+      "body": "{\"fork\":false,\"mirror_url\":null}"
     }
   ]
 }

@@ -52,7 +52,7 @@ export function withdrawalAttempt(
   return { attempt: { day, ...(withdrawal ? { withdrawal } : {}) }, retired };
 }
 
-type Proof = Omit<Capture, "body"> & { ruleId: string; previousDay: string };
+type Proof = Omit<Capture, "body"> & { ruleId: string; previousDay: string; kind?: "declaration" };
 
 export async function storeWithdrawal(root: string, rule: RegistryV2Rule, previous: Attempt, capture: Capture) {
   const { body, ...meta } = capture;
@@ -62,6 +62,38 @@ export async function storeWithdrawal(root: string, rule: RegistryV2Rule, previo
   const key = createHash("sha256").update(rule.id).digest("hex");
   await writeFile(join(path, `${key}.json`), `${JSON.stringify(proof, null, 2)}\n`);
   await writeFile(join(path, `${capture.sha256}.gz`), gzipSync(body));
+}
+
+/** The recorded observation that a project's release no longer publishes a declaration. */
+export const declarationAbsence = (component: string, commit: string) =>
+  `${JSON.stringify({ component, commit, declaration: "absent" })}\n`;
+
+export async function storeDeclarationWithdrawal(
+  root: string,
+  rule: RegistryV2Rule,
+  previous: Attempt,
+  observation: { commit: string; day: string },
+) {
+  const body = declarationAbsence(rule.purl, observation.commit);
+  const url = rule.sources[0]!.url;
+  const capture = { url, sha256: createHash("sha256").update(body).digest("hex"), at: observation.day, body };
+  const { body: _body, ...meta } = capture;
+  const proof: Proof = { ...meta, ruleId: rule.id, previousDay: previous.day, kind: "declaration" };
+  const path = join(root, "metrics/refresh/retirements");
+  await mkdir(path, { recursive: true });
+  const key = createHash("sha256").update(rule.id).digest("hex");
+  await writeFile(join(path, `${key}.json`), `${JSON.stringify(proof, null, 2)}\n`);
+  await writeFile(join(path, `${capture.sha256}.gz`), gzipSync(body));
+  return capture;
+}
+
+function declarationWithdrawn(rule: RegistryV2Rule, body: string) {
+  try {
+    const value = JSON.parse(body) as { component?: unknown; declaration?: unknown };
+    return rule.provenance.importer === "declared" && value.component === rule.purl && value.declaration === "absent";
+  } catch {
+    return false;
+  }
 }
 
 export async function verifiedRetirements(
@@ -91,8 +123,9 @@ export async function verifiedRetirements(
     const body = gunzipSync(await readFile(join(path, `${proof.sha256}.gz`)), { maxOutputLength: 4_194_304 }).toString(
       "utf8",
     );
-    if (createHash("sha256").update(body).digest("hex") === proof.sha256 && withdrawnNpmClaim(rule, { ...proof, body }))
-      verified.add(rule.id);
+    const withdrawn =
+      proof.kind === "declaration" ? declarationWithdrawn(rule, body) : withdrawnNpmClaim(rule, { ...proof, body });
+    if (createHash("sha256").update(body).digest("hex") === proof.sha256 && withdrawn) verified.add(rule.id);
   }
   return verified;
 }

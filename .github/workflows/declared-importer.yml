@@ -11,17 +11,17 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  draft:
+  promote:
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     permissions:
-      contents: read
-    outputs:
-      changed: ${{ steps.review.outputs.changed }}
+      contents: write
+      pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          persist-credentials: false
+          # zizmor: ignore[artipacked] -- git pushes the promotion branch with the automation token
+          persist-credentials: true
       - uses: ./.github/actions/setup
         with:
           cache: npm
@@ -30,58 +30,36 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: node dist/tools/importers/run.js declared --out drafts.json
-      - name: Compare draft entries and rules with the reviewed registry
-        id: review
+      - name: Summarize the declaration changes in this run
         run: |
-          set +e
-          node dist/tools/importers/declared-review.js drafts.json body.md
-          code=$?
-          set -e
-          if [ "$code" -eq 10 ]; then
-            echo "changed=true" >> "$GITHUB_OUTPUT"
-          elif [ "$code" -ne 0 ]; then
-            exit "$code"
-          fi
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: declared-drafts
-          path: |
-            drafts.json
-            body.md
-          if-no-files-found: error
-
-  propose:
-    if: needs.draft.outputs.changed == 'true' && github.ref_name == github.event.repository.default_branch && vars.EBB_DECLARED_WEEKLY == 'true'
-    needs: draft
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: write
-      pull-requests: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        # zizmor: ignore[artipacked] -- git uses the checkout token to update the draft branch
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: declared-drafts
-      - name: Open or update the declaration review pull request
+          node dist/tools/importers/declared-review.js drafts.json changes.md
+          if [ -f changes.md ]; then cat changes.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Promote through the gates, update the index and retire dropped declarations
+        run: node dist/tools/importers/declared-run.js drafts.json summary.md
+      - name: Record the run
+        run: cat summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Merge the verified result
+        if: github.ref_name == github.event.repository.default_branch && vars.EBB_DECLARED_WEEKLY == 'true'
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN || github.token }}
           DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         run: |
+          if [ -z "$(git status --porcelain registry cases tools/rule-checks metrics DATA-CHANGELOG.md)" ]; then
+            echo "No declaration changes."
+            exit 0
+          fi
           branch="importers/declared"
-          title="chore: review maintainer lifecycle declarations"
+          title="data: update maintainer lifecycle declarations"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git switch -C "$branch"
-          mkdir -p importer-drafts
-          cp drafts.json importer-drafts/declared.json
-          git add importer-drafts/declared.json
+          git add registry cases tools/rule-checks metrics DATA-CHANGELOG.md
           git commit -m "$title"
           git push --force origin "$branch"
           open_pr=$(gh pr list --state open --head "$branch" --base "$DEFAULT_BRANCH" --json number --jq '.[0].number // empty')
-          if [ -n "$open_pr" ]; then
-            gh pr edit "$open_pr" --title "$title" --body-file body.md
+          if [ -z "$open_pr" ]; then
+            open_pr=$(gh pr create --head "$branch" --base "$DEFAULT_BRANCH" --title "$title" --body-file summary.md)
           else
-            gh pr create --draft --head "$branch" --base "$DEFAULT_BRANCH" --title "$title" --body-file body.md
+            gh pr edit "$open_pr" --title "$title" --body-file summary.md
           fi
+          gh pr merge "$open_pr" --auto --squash

@@ -156,7 +156,7 @@ async function review(args: string[]) {
   }
 }
 
-test("declared-review CLI writes a pull request body only when something changed", async () => {
+test("declared-review CLI writes a run change log only when something changed", async () => {
   const dir = await mkdtemp(join(tmpdir(), "ebb-declared-review-"));
   try {
     const body = join(dir, "body.md");
@@ -193,7 +193,7 @@ test("declared-review CLI writes a pull request body only when something changed
       nextEnd: null,
     };
     const changed = await review([await write("changed.json", draft({ declarationEntries: [entry] })), body]);
-    assert.equal(changed.code, 10, changed.stderr);
+    assert.equal(changed.code, 0, changed.stderr);
     assert.match(await readFile(body, "utf8"), /new or changed entry: 1/);
   } finally {
     await rm(dir, { recursive: true, force: true });

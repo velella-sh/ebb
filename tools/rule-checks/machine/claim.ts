@@ -9,6 +9,7 @@ import { packageMetadataUrl, registryUrl } from "../../importers/npm.js";
 import { abandonmentOf, PACKAGIST_LIST_URL } from "../../importers/packagist-list.js";
 import { simpleUrl } from "../../importers/pypi.js";
 import { rustSecUnmaintained, rustSecUrl } from "../../importers/rustsec.js";
+import { milestones } from "../../lifecycle-declaration.js";
 import type { RuleKind } from "../gates.js";
 import { mavenInventory, nugetInventory } from "./successor.js";
 import { registrationUrl } from "../../importers/nuget-deprecation.js";
@@ -18,7 +19,14 @@ export type ClaimReference = { url: string; sha256: string; pointer: string };
 
 export const pointerToken = (value: string) => value.replaceAll("~", "~0").replaceAll("/", "~1");
 
+const pinnedDeclaration =
+  /^https:\/\/raw\.githubusercontent\.com\/[A-Za-z\d.-]+\/[\w.-]+\/[a-f0-9]{40}\/lifecycle\.json$/u;
+
+/** A maintainer declaration at an immutable GitHub commit is its own archive. */
+export const isPinnedDeclaration = (url: string) => pinnedDeclaration.test(url);
+
 function provider(url: string) {
+  if (isPinnedDeclaration(url)) return "declaration";
   try {
     const source = new URL(url);
     if (source.protocol !== "https:" || source.port || source.username || source.password) return;
@@ -57,10 +65,35 @@ const text = (value: unknown) => typeof value === "string" && value.trim().lengt
 const json = (document: unknown, pointer: string) => evaluateJsonPointer(document, pointer);
 type Scope = "all" | "exact-range" | string[];
 
+const declaredMilestone =
+  /^\/lines\/(\d+)\/(endOfActiveSupport|endOfSupport|endOfExtendedSupport|endOfLife)(\/date)?$/u;
+
+/** Accept a dated milestone from the project's own declaration for exactly this range and component. */
+function readDeclaration(rule: RegistryV2Rule, document: unknown, pointer: string): Scope | undefined {
+  const match = declaredMilestone.exec(pointer);
+  if (!match || !rule.deadline) return;
+  const key = match[2] as keyof typeof milestones;
+  const declared = milestones[key].event;
+  const line = json(document, `/lines/${match[1]}`) as { versions?: unknown } | undefined;
+  const value = json(document, pointer);
+  const planned = match[3] !== undefined;
+  const raw = json(document, `/lines/${match[1]}/${key}`);
+  if (
+    json(document, "/component") !== rule.purl ||
+    line?.versions !== rule.vers ||
+    value !== rule.deadline ||
+    planned !== (typeof raw === "object" && raw !== null) ||
+    !(rule.event === declared || (declared === "end-of-life" && rule.event === "scheduled-end-of-life"))
+  )
+    return;
+  return "exact-range";
+}
+
 function readFlag(rule: RegistryV2Rule, url: string, pointer: string, document: unknown): Scope | undefined {
   const { type, namespace, name } = parsePurl(rule.purl);
   const pkg = namespace ? `${namespace}/${name}` : name;
   const registry = provider(url);
+  if (registry === "declaration") return readDeclaration(rule, document, pointer);
   if (registry !== type) return;
   const value = json(document, pointer);
   const source = new URL(url);
@@ -290,6 +323,19 @@ export function recordedClaimPointers(url: string, body: string): string[] {
     document = claimDocument(url, body);
   } catch {
     return [];
+  }
+  if (registry === "declaration") {
+    const lines = (document as { lines?: unknown })?.lines;
+    if (!Array.isArray(lines)) return [];
+    return lines
+      .flatMap((line, index) =>
+        Object.keys(milestones).flatMap((key) => {
+          const value = (line as Record<string, unknown> | null)?.[key];
+          if (value === undefined) return [];
+          return [`/lines/${index}/${key}${typeof value === "object" ? "/date" : ""}`];
+        }),
+      )
+      .sort();
   }
   const pointers: string[] = [];
   const visit = (value: unknown, path: string, key: string) => {

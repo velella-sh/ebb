@@ -26,10 +26,11 @@ const registry = (rules: RegistryV2Rule[]) => ({
   rules,
 });
 
-test("the workflow creates declaration review pull requests as GitHub drafts", async () => {
+test("the workflow promotes through the gates and merges without a manual review step", async () => {
   const workflow = await readFile(".github/workflows/declared-importer.yml", "utf8");
-  assert.match(workflow, /^\s*gh pr create --draft --head "\$branch" .* --body-file body\.md$/mu);
-  assert.match(workflow, /^\s*gh pr edit "\$open_pr" --title "\$title" --body-file body\.md$/mu);
+  assert.match(workflow, /node dist\/tools\/importers\/declared-run\.js drafts\.json/u);
+  assert.match(workflow, /^\s*gh pr merge "\$open_pr" --auto --squash$/mu);
+  assert.doesNotMatch(workflow, /--draft/u);
 });
 
 test("drafts the milestone and index entry from a commit-pinned source with pending upstream review", async () => {
@@ -109,4 +110,37 @@ test("overlapping vendor deadlines go to review and an adjacent range remains in
   const adjacent = await run([{ ...vendor, vers: "vers:pypi/>=3.0|<4.0" }]);
   assert.deepEqual(adjacent.rules, [first]);
   assert.deepEqual(adjacent.notes, []);
+});
+
+test("a vendor rule for the same range becomes one rule with the declaration as first source", async () => {
+  const [first] = (await run()).rules;
+  assert.ok(first);
+  const vendor = {
+    ...first,
+    id: "pypi.fixture.vendor",
+    ecosystem: "python",
+    deadline: "2027-10-01",
+    sources: [{ title: "Vendor support plan", url: "https://example.test/vendor", accessedAt: "2026-12-03" }],
+    provenance: { ...first.provenance, importer: "pypi-status", method: "imported" as const },
+  };
+  const merged = await run([vendor]);
+  assert.equal(merged.rules.length, 1);
+  const [rule] = merged.rules;
+  assert.equal(rule?.id, vendor.id);
+  assert.equal(rule?.deadline, first.deadline);
+  assert.deepEqual(
+    rule?.sources.map(({ url }) => url),
+    [pinnedSource, "https://example.test/vendor"],
+  );
+  assert.equal(rule?.sources[0]?.pointer, "/lines/0/endOfLife");
+  assert.match(merged.notes[0] ?? "", /Merged .* into pypi\.fixture\.vendor.*disagreement on deadline/u);
+});
+
+test("the candidate list is built from selections and the index with no manual step", async () => {
+  const { autoCandidates } = await import("../../tools/importers/declared-candidates.js");
+  const list = autoCandidates({ npm: ["fresh-package"], pypi: ["Fresh_One"] }, ["pkg:npm/%40scope/indexed"], []);
+  assert.deepEqual(
+    list.map(({ ecosystem, name }) => `${ecosystem}:${name}`),
+    ["npm:fresh-package", "pypi:Fresh_One", "npm:@scope/indexed"],
+  );
 });

@@ -15,7 +15,7 @@ import { caseMatcher, readCases, type RuleCase } from "../../rule-cases.js";
 import { evaluateJsonPointer } from "../../check-sources.js";
 import type { Locators } from "../../vendor-drift/locator.js";
 import { authorityTool, gateVersion, requiredGates, type GateEntry } from "../gates.js";
-import { registryClaim, ruleKind, type Capture } from "./claim.js";
+import { isPinnedDeclaration, registryClaim, ruleKind, type Capture } from "./claim.js";
 import { readGateDrafts } from "./drafts.js";
 import { readGateEvidence, type GateEvidence } from "./recording.js";
 import { managedCalendarEvidence } from "./managed.js";
@@ -105,6 +105,9 @@ function verifiesNpmRecording(source: RegistryV2Rule["sources"][number], capture
 }
 
 function verifiedArchive(source: RegistryV2Rule["sources"][number], captures: ReadonlyMap<string, Capture>): Verdict {
+  if (!source.archiveUrl && isPinnedDeclaration(source.url)) {
+    return captures.has(source.url) ? pass : skip(`No verified response for ${source.url}`);
+  }
   if (!source.archiveUrl) return fail(`No archive for ${source.url}`);
   if (!hasArchiveReference(source.archiveUrl, source.archivedAt))
     return fail(`Invalid archive timestamp or reference: ${source.archiveUrl}`);

@@ -48,6 +48,8 @@ export interface ImporterOutput {
   notes: string[];
   /** Validated declaration index entries awaiting promotion. */
   declarationEntries?: DeclaredIndexEntry[];
+  /** Projects read at a release commit that no longer publish a declaration. */
+  declarationsAbsent?: { component: string; commit: string }[];
   /** Package identities this run could evaluate for the removal comparison. */
   observedPurls?: string[];
   /** A discovered project name and the project whose metadata brought it into the scan. */
@@ -105,6 +107,8 @@ export interface DraftRegistry {
   rules: RegistryV2Rule[];
   notes: string[];
   declarationEntries?: DeclaredIndexEntry[];
+  /** Projects read at a release commit that no longer publish a declaration. */
+  declarationsAbsent?: { component: string; commit: string }[];
   /** Package identities this run could evaluate for the removal comparison. */
   observedPurls?: string[];
   /** A discovered project name and the project whose metadata brought it into the scan. */

@@ -47,3 +47,37 @@ test("an invalid source or disagreement leaves no candidate available for drafti
     assert.match(result.notes.join("\n"), diagnostic);
   }
 });
+
+test("the gates pass a pinned release, fail a fork and fail an unpinned source", async () => {
+  const { commitGate, repositoryGate } = await import("../../tools/importers/declared-validate.js");
+  const commit = "1234567890abcdef1234567890abcdef12345678";
+  const source = (ref: string) => ({
+    path: "lifecycle.json",
+    form: "lifecycle.json" as const,
+    text: "{}",
+    url: `https://raw.githubusercontent.com/example-org/declared-fixture/${ref}/lifecycle.json`,
+  });
+  const release = (ref: string) => ({ commit, repository: "example-org/declared-fixture", sources: [source(ref)] });
+  assert.equal(commitGate(release(commit)).result, "pass");
+  assert.equal(commitGate(release("main")).result, "fail");
+
+  const context = (body: string) =>
+    ({
+      now: new Date("2026-12-12T00:00:00Z"),
+      fetchText: async () => body,
+    }) as unknown as Parameters<typeof repositoryGate>[0];
+  const ok = await repositoryGate(context('{"fork":false,"mirror_url":null}'), "example-org/declared-fixture");
+  const fork = await repositoryGate(context('{"fork":true,"mirror_url":null}'), "example-org/declared-fixture");
+  assert.deepEqual([ok.result, fork.result], ["pass", "fail"]);
+});
+
+test("the baseline counts projects that publish a declaration and those that pass every gate", async () => {
+  const { declaredBaseline } = await import("../../tools/importers/declared-validate.js");
+  const report = await declaredBaseline(replayContext(fixture, new Date("2026-12-03")), [
+    { ecosystem: "pypi", name: "Declared_Fixture", reason: "Synthetic fixture" },
+  ]);
+  assert.deepEqual(
+    { found: report.found, valid: report.valid, invalid: report.invalid },
+    { found: 1, valid: 1, invalid: [] },
+  );
+});

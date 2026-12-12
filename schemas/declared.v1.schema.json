@@ -23,7 +23,16 @@
           "form": { "enum": ["lifecycle.json", "package.json", "pyproject.toml"] },
           "checkedAt": { "$ref": "#/$defs/day" },
           "validation": { "enum": ["valid", "invalid"] },
-          "nextEnd": { "anyOf": [{ "$ref": "#/$defs/day" }, { "type": "null" }] }
+          "nextEnd": { "anyOf": [{ "$ref": "#/$defs/day" }, { "type": "null" }] },
+          "absent": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["day", "commit"],
+            "properties": {
+              "day": { "$ref": "#/$defs/day" },
+              "commit": { "type": "string", "pattern": "^[a-f0-9]{40}$" }
+            }
+          }
         }
       }
     }
