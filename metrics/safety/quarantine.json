@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRun": 48953782044,
+  "lastRun": 48954658823,
   "events": [
     {
       "at": "2026-12-11T22:54:28.151Z",
@@ -59,10 +59,28 @@
       "reasons": [
         "publisher spike: www.nuget.org"
       ]
+    },
+    {
+      "at": "2026-12-12T09:23:30.877Z",
+      "run": "48954658823",
+      "event": "dropped",
+      "hash": "414c701b1e8f5e55cd3acab001932354fab0daf43547eaef8b9c12eb0d534767",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
+    },
+    {
+      "at": "2026-12-12T09:23:30.877Z",
+      "run": "48954658823",
+      "event": "held",
+      "hash": "414c701b1e8f5e55cd3acab001932354fab0daf43547eaef8b9c12eb0d534767",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
     }
   ],
   "pending": {
-    "hash": "9d03f1f009a7c794e899a5c7ee17acfa6b3bccd0b7534f3a22c4d90159e659fc",
+    "hash": "414c701b1e8f5e55cd3acab001932354fab0daf43547eaef8b9c12eb0d534767",
     "confirmed": false
   }
 }
