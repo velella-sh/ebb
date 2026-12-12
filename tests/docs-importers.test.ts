@@ -154,4 +154,11 @@ test("the weekly NuGet catalog scan and manual ranked review use separate inputs
       run?.includes("dotnet-2 --nuget-selection tools/importers/selection/nuget-top.json"),
     ),
   );
+  // Promotion goes through the pull request path and its required checks, never a direct push to main.
+  assert.deepEqual(workflow.jobs.propose.permissions, { contents: "write", "pull-requests": "write" });
+  assert.equal(workflow.jobs.propose.needs, "draft");
+  const proposeSteps = workflow.jobs.propose.steps as { run?: string; uses?: string }[];
+  assert.ok(proposeSteps.some(({ run }) => run?.includes("tools/safety/promote.sh dotnet-2")));
+  assert.ok(proposeSteps.some(({ uses }) => uses === "./.github/actions/importer-safety"));
+  assert.ok(!proposeSteps.some(({ run }) => /git push\b.*\bmain\b/.test(run ?? "")));
 });
