@@ -6,12 +6,18 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { REGISTRY_V2_SCHEMA_VERSION, validateRegistryV2, type RegistryV2Rule } from "../../src/registry.js";
+import { readCalendars } from "../../tools/importers/managed-calendars.js";
+import { managedCalendarEvidence } from "../../tools/rule-checks/machine/managed.js";
 import { loadRegistries } from "../../tools/check-sources.js";
 import { gateSets, gateVersion, requiredGates } from "../../tools/rule-checks/gates.js";
 import { recordMachineTrail } from "../../tools/rule-checks/machine/backfill.js";
 import { recordedClaimPointers, registryClaim, type Capture } from "../../tools/rule-checks/machine/claim.js";
 import { machineGates } from "../../tools/rule-checks/machine/run.js";
-import { vendorClaim } from "../../tools/rule-checks/machine/vendor.js";
+import {
+  documentedVendorPhases,
+  documentedVendorSuccessor,
+  vendorClaim,
+} from "../../tools/rule-checks/machine/vendor.js";
 import { gateTrailIssues } from "../../tools/rule-checks/trail.js";
 import type { Locators } from "../../tools/vendor-drift/locator.js";
 
@@ -119,11 +125,129 @@ test("the versioned map covers both rule kinds and dated claims", () => {
     "no-duplicate",
     "successor-valid",
   ];
-  assert.equal(gateVersion, "ebb-gates@5");
+  assert.equal(gateVersion, "ebb-gates@14");
   for (const kind of Object.keys(gateSets) as (keyof typeof gateSets)[]) {
     assert.deepEqual(requiredGates(kind, {}), undated);
     assert.deepEqual(requiredGates(kind, { deadline: at }), [...undated, "date-on-source"]);
   }
+});
+
+test("vendor support requires a distinct published and currently supported successor", () => {
+  const alpine = "https://alpinelinux.org/releases/";
+  const alpineRule = rule("pkg:generic/alpine", "vers:semver/>=3.22.0|<3.23.0", alpine);
+  const alpinePage = capture(
+    alpine,
+    "<table><tr><th>Branch</th><th>End of support</th><th>Support level</th></tr>" +
+      "<tr><td>v3.23</td><td>2027-11-01</td><td>main</td></tr></table>",
+  );
+  const alpineCaptures = new Map([[alpine, alpinePage]]);
+  const nextAlpine = "vers:semver/>=3.23.0|<3.24.0";
+  assert.equal(documentedVendorSuccessor(alpineRule, alpineRule.purl, nextAlpine, at, alpineCaptures), true);
+  assert.equal(documentedVendorSuccessor(alpineRule, alpineRule.purl, nextAlpine, "2027-11-01", alpineCaptures), false);
+
+  const ruby = "https://www.ruby-lang.org/en/downloads/branches/";
+  const rubyRule = rule("pkg:generic/ruby", "vers:gem/>=3.2.0|<3.3.0", ruby);
+  const rubyPage = capture(
+    ruby,
+    "<h3>Ruby 3.4</h3><p>status: normal maintenance<br>release date: 2024-12-25</p>" +
+      "<h3>Ruby 3.3</h3><p>status: legacy maintenance<br>release date: 2023-12-25</p>",
+  );
+  const rubyCaptures = new Map([[ruby, rubyPage]]);
+  const nextRuby = "vers:gem/>=3.4.0|<3.5.0";
+  assert.equal(documentedVendorSuccessor(rubyRule, rubyRule.purl, nextRuby, at, rubyCaptures), true);
+  assert.equal(documentedVendorSuccessor(rubyRule, rubyRule.purl, nextRuby, "2024-12-24", rubyCaptures), false);
+  assert.equal(documentedVendorSuccessor(rubyRule, rubyRule.purl, "vers:gem/>=3.3.0|<3.4.0", at, rubyCaptures), false);
+
+  const index = "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json";
+  const retired = {
+    ...rule("pkg:generic/dotnet", "vers:semver/>=3.0.0|<3.1.0", index),
+    event: "end-of-support" as const,
+    deadline: "2020-03-03",
+  };
+  const releases = {
+    "releases-index": [
+      { "channel-version": "3.0", "support-phase": "eol", "eol-date": "2020-03-03" },
+      {
+        "channel-version": "10.0",
+        "support-phase": "active",
+        "latest-release-date": "2026-11-10",
+        "latest-runtime": "10.0.15",
+        "eol-date": "2028-11-14",
+      },
+    ],
+  };
+  const dotnetCaptures = new Map([[index, capture(index, JSON.stringify(releases))]]);
+  assert.equal(vendorClaim(retired, {}, dotnetCaptures).date, true);
+  assert.equal(vendorClaim({ ...retired, deadline: "2020-03-04" }, {}, dotnetCaptures).date, false);
+  const nextDotnet = "vers:semver/>=10.0.0|<11.0.0";
+  assert.equal(documentedVendorSuccessor(retired, retired.purl, nextDotnet, at, dotnetCaptures), true);
+  assert.equal(documentedVendorSuccessor(retired, retired.purl, nextDotnet, "2026-10-10", dotnetCaptures), false);
+});
+
+test("the Entity Framework support policy names specific unsupported NuGet branches without a date", () => {
+  const url =
+    "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md";
+  const retired = {
+    ...rule("pkg:nuget/EntityFramework", "vers:nuget/>=6.4.0|<6.5.0-0", url),
+    event: "end-of-support" as const,
+  };
+  const captures = new Map([[url, capture(url, "Versions 6.0, 6.1, and 6.4 are no longer supported.")]]);
+  assert.equal(vendorClaim(retired, {}, captures).authoritative, true);
+  assert.equal(vendorClaim(retired, {}, captures).date, false);
+  assert.equal(vendorClaim({ ...retired, vers: "vers:nuget/>=6.2.0|<6.3.0-0" }, {}, captures).location, undefined);
+  assert.equal(vendorClaim({ ...retired, vers: "vers:nuget/>=6.4.0|<6.6.0-0" }, {}, captures).location, undefined);
+  assert.equal(vendorClaim({ ...retired, deadline: "2024-05-28" }, {}, captures).location, undefined);
+});
+
+test("a future support month verifies a released managed successor without verifying a deadline", async () => {
+  const product = "pkg:generic/aws-rds/mariadb";
+  const calendars = await readCalendars();
+  const calendar = calendars.find(({ purl }) => purl === product)!;
+  const table = calendar.tables[0]!;
+  const page = capture(
+    table.url,
+    `<table><tr>${table.headers.map((header) => `<th>${header}</th>`).join("")}</tr>` +
+      "<tr><td>MariaDB 11.8</td><td>6 August 2025</td><td>25 August 2025</td><td>June 2028</td>" +
+      "<td>June 2028</td></tr></table>",
+  );
+  const target = "vers:intdot/>=11.8|<11.9";
+  const old = rule(product, "vers:intdot/>=10.6|<10.7", table.url);
+  const evidence = managedCalendarEvidence([{ ...calendar, tables: [table] }], new Map([[table.url, page]]));
+  assert.equal(evidence.supported(old, target, at), true);
+  assert.equal(evidence.supported(old, target, "2025-08-24"), false);
+  assert.equal(evidence.supported(old, target, "2028-06-01"), false);
+  assert.equal(evidence.claim({ ...old, event: "end-of-support", vers: target, deadline: "2028-06-30" }), undefined);
+});
+
+test("Kubernetes removal evidence binds the API, removed version, release date and named successor", () => {
+  const guide = "https://kubernetes.io/docs/reference/using-api/deprecation-guide/";
+  const release = "https://kubernetes.io/blog/2021/08/04/kubernetes-1-22-release-announcement/";
+  const ingress: RegistryV2Rule = {
+    ...rule("pkg:generic/kubernetes/extensions/Ingress", "vers:semver/1.0.0-beta.1", guide),
+    event: "removed",
+    deadline: "2021-08-04",
+    sources: [
+      { title: "Migration guide", url: guide, accessedAt: at },
+      { title: "Release announcement", url: release, accessedAt: at },
+    ],
+  };
+  const captures = new Map([
+    [
+      guide,
+      capture(
+        guide,
+        "The extensions/v1beta1 API version of Ingress is no longer served as of v1.22. " +
+          "Migrate manifests and API clients to use the networking.k8s.io/v1 API version, available since v1.19.",
+      ),
+    ],
+    [release, capture(release, '<meta property="article:published_time" content="2021-08-04T00:00:00Z">')],
+  ]);
+  const successor = "pkg:generic/kubernetes/networking.k8s.io/Ingress";
+  assert.equal(vendorClaim(ingress, {}, captures).date, true);
+  assert.equal(vendorClaim({ ...ingress, deadline: "2021-08-05" }, {}, captures).date, false);
+  assert.equal(vendorClaim({ ...ingress, vers: "vers:semver/1.0.0-beta.2" }, {}, captures).location, undefined);
+  assert.equal(documentedVendorSuccessor(ingress, successor, "vers:semver/1.0.0", at, captures), true);
+  assert.equal(documentedVendorSuccessor(ingress, successor, "vers:semver/*", at, captures), false);
 });
 
 test("the Helm recovery batch replays the archived publisher flags", async () => {
@@ -165,10 +289,26 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/importers/java-2.ts",
     "tools/importers/go-retract.ts",
     "tools/importers/container-tags.ts",
+    "tools/importers/kubernetes-1.ts",
     "tools/importers/kubernetes-gates.ts",
     "tools/vendor-drift/extract.ts",
+    "tools/rule-checks/machine/vendor-feed.ts",
+    "tools/importers/distros.ts",
+    "tools/importers/vendor-lines.ts",
+    "tools/importers/vendor-page.ts",
+    "tools/importers/vendor-pages.json",
+    "tools/importers/adopt.ts",
   ];
   const digests: Record<string, string> = {
+    "ebb-gates@14": "7d124641387966a92c9e744cc5325bee20584533986ad1bb2aadfa7fbd46bea3",
+    "ebb-gates@13": "9ed353ae497af94e8acc9ee81dcce06e84bc09d1f92b1a2ba356672b8b813b7b",
+    "ebb-gates@12": "23bdf03b1744ee1379c4c538854233e2a15f55dd65d8a4c9fa3718ed84ce1bd8",
+    "ebb-gates@11": "af8d7a812e78302a7b8c5cf6b59a6a9c4d150ea442a526744ccd0a85e4fe9f54",
+    "ebb-gates@10": "226e6f243f84454665b21f054a20c3cc6c2cc6b0db7659b06e2ab3cffb96dd0e",
+    "ebb-gates@9": "8278fb1f961d92d4be55f4afaa310f1478089bc13eff2bd601a8c74c6ce76c0a",
+    "ebb-gates@8": "d8887015898c6f4d85c4fafa7839010aea8ae9e019d06eda29ccd0ee22d284e8",
+    "ebb-gates@7": "ebbe27bf87a002a2ef17fa5a61fcac1bb05b4a8ecb2ccd697207cd6f4ab62025",
+    "ebb-gates@6": "f3d4b2f9a0a61339b29f425894df99c76476fc7fed519bcb61e754164026bf1d",
     "ebb-gates@5": "b91b2549420aded8e527a0c2554ae597244c15f1035fad84a378cd54b50fd447",
     "ebb-gates@4": "09fb215ee568a3a55788e441d46bbda3c53ac017a98cfb9cb2199d2e9f50ae99",
     "ebb-gates@3": "98ebb07e9b5abbeabcbbe9e918c6855e51d778c5d15d402577da0286b1fc24f5",
@@ -323,6 +463,33 @@ for (const { file, purl, range, event, date, line, locator } of vendorSnapshots)
   });
 }
 
+test("vendor-dated PHP phases can share one release range only with independent phase dates", () => {
+  const url = "https://www.php.net/supported-versions.php";
+  const body =
+    "<table><tr><th>Branch</th><th>Active Support Until</th><th>Security Support Until</th></tr>" +
+    "<tr><td>8.3</td><td>31 Dec 2025</td><td>31 Dec 2027</td></tr></table>";
+  const captures = new Map([[url, capture(url, body)]]);
+  const candidate = rule("pkg:generic/php", "vers:semver/>=8.3.0|<8.4.0", url);
+  const active = { ...candidate, event: "end-of-active-support" as const, deadline: "2025-12-31" };
+  const security = { ...candidate, event: "scheduled-end-of-life" as const, deadline: "2027-12-31" };
+  assert.equal(documentedVendorPhases(active, security, captures), true);
+  assert.equal(documentedVendorPhases(active, { ...security, deadline: "2027-12-30" }, captures), false);
+});
+
+test("the Packagist package flag proves abandonment only for the named package", () => {
+  const url = "https://packagist.org/packages/example/demo.json";
+  const body = JSON.stringify({ package: { name: "example/demo", abandoned: "example/replacement" } });
+  const response = capture(url, body);
+  const captures = new Map([[url, response]]);
+  const claims = [{ url, pointer: "/package/abandoned", sha256: response.sha256 }];
+  const candidate = rule("pkg:composer/example/demo", "vers:composer/*", url);
+  assert.equal(registryClaim(candidate, claims, captures).packageWide, true);
+  assert.equal(
+    registryClaim({ ...candidate, purl: "pkg:composer/example/other" }, claims, captures).location,
+    undefined,
+  );
+});
+
 test("a Go retraction proves its exact closed interval", () => {
   const body = `${original}\nretract [v1.0.0, v1.2.0]\n`;
   const live = capture(go, body);
@@ -333,6 +500,28 @@ test("a Go retraction proves its exact closed interval", () => {
   assert.equal(registryClaim(candidate, refs, captures).packageWide, false);
   assert.ok(registryClaim(candidate, refs, captures).location);
   assert.equal(registryClaim({ ...candidate, vers: "vers:golang/*" }, refs, captures).location, undefined);
+});
+
+test("a compact npm archive must agree with the publisher's recorded version flags", async () => {
+  const url = "https://registry.npmjs.org/example";
+  const body = JSON.stringify({
+    url,
+    name: "example",
+    upstreamSha256: "b".repeat(64),
+    versions: { "1.0.0": { deprecated: "Retired" } },
+  });
+  const digest = createHash("sha256").update(body).digest("hex");
+  const pin = `https://raw.githubusercontent.com/velella-sh/ebb/${"a".repeat(40)}/importer-evidence/reverify/${at}/${digest}.snapshot`;
+  const candidate = rule("pkg:npm/example", "vers:npm/1.0.0", url);
+  candidate.sources[0] = { ...candidate.sources[0]!, archiveUrl: pin, archivedAt: at };
+  const archived = capture(pin, body);
+  const run = async (deprecated: string) => {
+    const live = capture(url, JSON.stringify({ name: "example", versions: { "1.0.0": { deprecated }, "2.0.0": {} } }));
+    const evaluate = await machineGates(".", [candidate], at, { captures: [live, archived], claims: {} });
+    return evaluate(candidate, true).find(({ entry }) => entry.check === "archive-verified")?.entry.result;
+  };
+  assert.equal(await run("Retired"), "pass");
+  assert.equal(await run("Different publisher flag"), "fail");
 });
 
 test("a pinned NuGet recording must bind the same registry response bytes and date", async () => {
@@ -555,6 +744,9 @@ test("replays the recorded Docker, managed Kubernetes and removed feature-gate e
   const evaluate = await machineGates(".", rules, "2026-12-09");
   for (const id of [
     "container.postgres.eol-14-and-older",
+    "container.postgres.eol-15",
+    "container.host-sles.eol-15.7",
+    "container.host-sles.eol-16.0",
     "kubernetes.azure-aks.1-34",
     "kubernetes.amazon-eks.1-34",
     "kubernetes.managed.amazon-eks.1.34.0.extended",

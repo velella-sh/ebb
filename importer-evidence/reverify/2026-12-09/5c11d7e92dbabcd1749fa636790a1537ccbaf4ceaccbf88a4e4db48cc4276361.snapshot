@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Release calendars for Amazon Aurora MySQL - Amazon Aurora</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="AuroraMySQL.release-calendars" /><meta name="default_state" content="AuroraMySQL.release-calendars" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.md" title="Markdown version" /><meta name="description" content="Learn about release calendars for Amazon Aurora MySQL versions." /><meta name="deployment_region" content="IAD" /><meta name="product" content="Amazon Aurora" /><meta name="guide" content="Release Notes for Aurora MySQL" /><meta name="abstract" content="Learn about the Amazon Aurora MySQL-Compatible Edition versions that are supported by Amazon Aurora." /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" hreflang="x-default" /><meta name="feedback-item" content="RDS" /><meta name="this_doc_product" content="Amazon Aurora" /><meta name="this_doc_guide" content="Release Notes for Aurora MySQL" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'rds'}"></script><meta id="panorama-serviceSubSection" value="Release Notes for Aurora MySQL" /><meta id="panorama-serviceConsolePage" value="Release calendars for Amazon Aurora MySQL" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="AuroraMySQL.release-calendars.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>Release calendars for Amazon Aurora MySQL - Amazon Aurora</title><meta name="pdf" content="/pdfs/AmazonRDS/latest/AuroraMySQLReleaseNotes/aurora-mysql-relnotes.pdf#AuroraMySQL.release-calendars" /><meta name="rss" content="aurora-mysql-relnotes.rss" /><meta name="forums" content="https://repost.aws/tags/TAsibBK6ZeQYihN9as4S_psg" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=RDS&amp;topic_url=https://docs.aws.amazon.com/en_us/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html" /><meta name="keywords" content="Amazon RDS,AmazonRDS,Amazon Aurora" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "Amazon RDS",
+        "item" : "https://docs.aws.amazon.com/rds/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "Release Notes for Aurora MySQL",
+        "item" : "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "Release calendars for Amazon Aurora MySQL",
+        "item" : "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/AmazonRDS/latest/AuroraMySQLReleaseNotes/aurora-mysql-relnotes.pdf#AuroraMySQL.release-calendars" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/rds/index.html">Amazon RDS</a><a href="Welcome.html">Release Notes for Aurora MySQL</a></div><div id="page-toc-src"><a href="#AuroraMySQL.release-calendars.version-currency">Version Currency Timelines</a><a href="#AuroraMySQL.release-calendars.major">Release calendar for Aurora MySQL major versions</a><a href="#AuroraMySQL.release-calendars.minor">Release calendar for Aurora MySQL minor versions</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="AuroraMySQL.release-calendars">Release calendars for Amazon Aurora MySQL</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>The release calendars on this page can help you plan your major and minor version  upgrades. For more information on Amazon Aurora 
+        upgrades, versioning, and lifecycle, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.VersionPolicy.html">Amazon Aurora versions</a>.
+    </p><div class="highlights" id="inline-topiclist"><h2 class="awsdocs-topiclist-title">Topics</h2><ul><li><p><a href="#AuroraMySQL.release-calendars.version-currency">Version Currency Timelines</a></p></li><li><p><a href="#AuroraMySQL.release-calendars.major">Release calendar for Aurora MySQL major versions</a></p></li><li><p><a href="#AuroraMySQL.release-calendars.minor">Release calendar for Aurora MySQL minor versions</a></p></li></ul></div>
+        <h2 id="AuroraMySQL.release-calendars.version-currency">Version Currency Timelines</h2>
+        <p>Amazon Aurora MySQL tracks community database engine releases on a defined cadence. These version currency timelines are published to give you
+            transparency into that cadence. You can use these timelines to:
+        </p>
+        <div class="itemizedlist">
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>Plan major version upgrades and estimate when a new Aurora MySQL major version will be available.</p>
+            </li><li class="listitem">
+                <p>Schedule minor version upgrades during your maintenance windows.</p>
+            </li><li class="listitem">
+                <p>Select the right Aurora Long-Term Support (LTS) version for workloads that require staying on the same minor version across multiple release cycles.</p>
+            </li></ul></div>
+        <p>The following table lists the version currency timelines for Aurora MySQL.</p>
+        <div class="table-container"><div class="table-contents disable-scroll"><table id="d0e1"><thead>
+                    <tr>
+                        <th>Release Type</th>
+                        <th>Timelines</th>
+                    </tr>
+                </thead>
+                    <tr>
+                        <td tabindex="-1">Major versions</td>
+                        <td tabindex="-1">Within 12 months of the community's first minor for the new major version &lt;major&gt;.1 (Oracle MySQL LTS majors)</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Minor versions</td>
+                        <td tabindex="-1">Within 3 months of the community release</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1"><a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Update.SpecialVersions.html">Aurora LTS</a> (per major)</td>
+                        <td tabindex="-1">Within 12 months of the Aurora major version release</td>
+                    </tr>
+                </table></div></div>
+     
+        <h2 id="AuroraMySQL.release-calendars.major">Release calendar for Aurora MySQL major versions</h2>
+        <p>Aurora MySQL major versions are available under standard support at least until community end of life for the corresponding community version. 
+            You can continue running a major version past its Aurora end of standard support date for a fee. For more information, see 
+            <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html">Using Amazon RDS Extended Support</a> and <a href="https://aws.amazon.com/rds/aurora/pricing/" rel="noopener noreferrer" target="_blank"><span>Amazon Aurora pricing</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.
+        </p>
+        <p>Aurora MySQL currently supports the following major versions.</p>
+        <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>You can also view information about support dates for major engine versions by
+                using
+                the AWS CLI or RDS API. For more information, see <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support-viewing-support-dates.html">Viewing support dates for engine versions in Amazon RDS Extended Support</a>.</p></div></div>
+        <div class="table-container"><div class="table-contents disable-scroll"><table id="d0e2"><thead>
+                    <tr>
+                        <th>Community major version</th>
+                        <th>Aurora major version</th>
+                        <th>Community end of life date</th>
+                        <th>Aurora end of standard support date</th>
+                        <th>RDS start of Extended Support year 1 pricing date</th>
+                        <th>RDS start of Extended Support year 3 pricing date</th>
+                        <th>RDS end of Extended Support date</th>
+                        <th>Minor versions eligible for RDS Extended Support</th>
+                    </tr>
+                </thead>
+                    <tr>
+                        <td tabindex="-1">MySQL 8.4</td>
+                        <td tabindex="-1">Aurora MySQL version 8.4</td>
+                        <td tabindex="-1">April 2032</td>
+                        <td tabindex="-1">April 2032</td>
+                        <td tabindex="-1">To be determined</td>
+                        <td tabindex="-1">To be determined</td>
+                        <td tabindex="-1">To be determined</td>
+                        <td tabindex="-1">To be determined</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">MySQL 8.0</td>
+                        <td tabindex="-1">Aurora MySQL version 3</td>
+                        <td tabindex="-1">April 2026</td>
+                        <td tabindex="-1">30 April 2028</td>
+                        <td tabindex="-1">1 May 2028</td>
+                        <td tabindex="-1">Not applicable</td>
+                        <td tabindex="-1">31 July 2029</td>
+                        <td tabindex="-1">To be determined</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">MySQL 5.7</td>
+                        <td tabindex="-1">Aurora MySQL version 2</td>
+                        <td tabindex="-1">October 2023</td>
+                        <td tabindex="-1">31 October 2024</td>
+                        <td tabindex="-1">1 December 2024</td>
+                        <td tabindex="-1">1 December 2026</td>
+                        <td tabindex="-1">30 June 2029</td>
+                        <td tabindex="-1">Aurora MySQL 2.11 and 2.12</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">MySQL 5.6 (deprecated)</td>
+                        <td tabindex="-1">Aurora MySQL version 1 (deprecated)</td>
+                        <td tabindex="-1">5 February 2021</td>
+                        <td tabindex="-1">28 February 2023</td>
+                        <td tabindex="-1">Not applicable</td>
+                        <td tabindex="-1">Not applicable</td>
+                        <td tabindex="-1">Not applicable</td>
+                        <td tabindex="-1">Not applicable</td>
+                    </tr>
+                </table></div></div>
+     
+        <h2 id="AuroraMySQL.release-calendars.minor">Release calendar for Aurora MySQL minor versions</h2>
+        <p>Aurora MySQL currently supports the following minor versions.</p>
+        <p>In general, Aurora minor versions are released quarterly. The release schedule might vary to pick up additional features or fixes.</p>
+        <p>Minor versions can reach end of standard support before corresponding major versions do. For example, version 3.07 will reach its 
+            end of standard support date in August 2025, while major version 3 will reach its end of standard support on 30 April 2028.
+            Amazon RDS will support additional 3.* minor versions released between these dates.</p>
+        <p>Amazon RDS Extended Support charges apply only to certain minor versions after a major version is eligible for Extended Support. For more information about major versions eligible for Extended Support, see <a href="#AuroraMySQL.release-calendars.major">Release calendar for Aurora MySQL major versions</a>
+.</p>
+        <div class="table-container"><div class="table-contents"><table id="d0e3"><thead>
+                    <tr>
+                        <th>Aurora MySQL version</th>
+                        <th>Aurora MySQL release date</th>
+                        <th>Aurora MySQL end of standard support date</th>
+                    </tr>
+                </thead>
+                        <tr>
+	                         <td tabindex="-1">
+	                             <p>
+	                                 <b>8.4.12</b> (Compatible with Community MySQL 8.4.12)</p>
+	                         </td>
+	                         <td tabindex="-1">
+	                             <p>November 20, 2026</p>
+	                         </td>
+	                         <td tabindex="-1">
+	                             <p>May 31, 2028</p>
+	                         </td>
+	                    </tr>
+                        <tr>
+	                         <td tabindex="-1">
+	                             <p>
+	                                 <b>8.4.10</b> (Compatible with Community MySQL 8.4.10)</p>
+	                         </td>
+	                         <td tabindex="-1">
+	                             <p>October 26, 2026</p>
+	                         </td>
+	                         <td tabindex="-1">
+	                             <p>April 30, 2028</p>
+	                         </td>
+	                    </tr>
+                        <tr>
+	                         <td tabindex="-1">
+	                             <p>
+	                                 <b>8.4.8</b> (Compatible with Community MySQL 8.4.8)</p>
+	                         </td>
+	                         <td tabindex="-1">
+	                             <p>September 3, 2026</p>
+	                         </td>
+	                         <td tabindex="-1">
+	                             <p>March 31, 2028</p>
+	                         </td>
+	                    </tr>
+                        <tr>
+	                         <td tabindex="-1">
+	                             <p>
+	                                 <b>8.4.7</b> (Compatible with Community MySQL 8.4.7)</p>
+	                         </td>
+	                         <td tabindex="-1">
+	                             <p>May 21, 2026</p>
+	                         </td>
+	                         <td tabindex="-1">
+	                             <p>November 30, 2027</p>
+	                         </td>
+	                    </tr>
+                        <tr>
+	                         <td tabindex="-1">
+	                             <p>
+	                                 <b>3.14</b> (Compatible with Community MySQL 8.0.46)</p>
+	                         </td>
+	                         <td tabindex="-1">
+	                             <p>October 26, 2026</p>
+	                         </td>
+	                         <td tabindex="-1">
+	                             <p>April 30, 2028</p>
+	                         </td>
+	                    </tr>
+                        <tr>
+	                         <td tabindex="-1">
+	                             <p>
+	                                 <b>3.13</b> (Compatible with Community MySQL 8.0.45)</p>
+	                         </td>
+	                         <td tabindex="-1">
+	                             <p>August 27, 2026</p>
+	                         </td>
+	                         <td tabindex="-1">
+	                             <p>August 27, 2027</p>
+	                         </td>
+	                    </tr>
+                        <tr>
+	                         <td tabindex="-1">
+	                             <p>
+	                                 <b>3.12</b> (Compatible with Community MySQL 8.0.44)</p>
+	                         </td>
+	                         <td tabindex="-1">
+	                             <p>February 17, 2026</p>
+	                         </td>
+	                         <td tabindex="-1">
+	                             <p>February 17, 2027</p>
+	                         </td>
+	                    </tr>
+                        <tr>
+	                         <td tabindex="-1">
+	                             <p>
+	                                 <b>3.11</b> (Compatible with Community MySQL 8.0.43)</p>
+	                         </td>
+	                         <td tabindex="-1">
+	                             <p>November 13, 2025</p>
+	                         </td>
+	                         <td tabindex="-1">
+	                             <p>December 31, 2026</p>
+	                         </td>
+	                    </tr>
+                		<tr>
+	                         <td tabindex="-1">
+	                             <p>
+	                                 <b>3.10</b> (Compatible with Community MySQL 8.0.42) (LTS)</p>
+	                         </td>
+	                         <td tabindex="-1">
+	                             <p>July 31, 2025</p>
+	                         </td>
+	                         <td tabindex="-1">
+	                             <p>April 30, 2028</p>
+	                         </td>
+	                     </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>
+                                <b>3.09</b> (Compatible with Community MySQL 8.0.40)</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>May 14, 2025</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>August 31, 2026</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>
+                                <b>3.08</b> (Compatible with Community MySQL 8.0.39)</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>November 18, 2024</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>August 31, 2026</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>
+                                <b>3.04</b> (Compatible with Community MySQL 8.0.28) (LTS)</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>July 31, 2023</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>October 31, 2026</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>
+                                <b>2.12<sup>1</sup>
+                                </b> (Compatible with Community MySQL 5.7.40 or 
+                                5.7.44<sup>2</sup>)
+                            </p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>July 25, 2023</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>October 31, 2024</p>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">
+                            <p>
+                                <b>2.11<sup>1</sup>
+                                </b> (Compatible with Community MySQL 5.7.12)</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>October 25, 2022</p>
+                        </td>
+                        <td tabindex="-1">
+                            <p>October 31, 2024</p>
+                        </td>
+                    </tr>
+                </table></div></div>
+        <p>LTS – Aurora MySQL long-term support (LTS) versions. For more information, see 
+            <a href="https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraMySQL.Update.SpecialVersions.html">Long-term support (LTS) and beta releases for Amazon Aurora MySQL</a>.
+        </p>
+        <p>
+            <sup>1</sup> This minor version will continue to be available when the major version is in Amazon RDS Extended Support.</p>
+        <p>
+            <sup>2</sup> Aurora MySQL 2.12 versions through 2.12.1 are compatible with MySQL version 5.7.40, and versions 2.12.2 and higher 
+            are compatible with MySQL version 5.7.44.</p>
+    <awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./Welcome.html">Aurora MySQL release notes</div><div id="next" class="next-link" accesskey="n" href="./AuroraMySQL.Updates.84Updates.html">Aurora MySQL version 8.4</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=RDS&amp;topic_url=https://docs.aws.amazon.com/en_us/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=RDS&amp;topic_url=https://docs.aws.amazon.com/en_us/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

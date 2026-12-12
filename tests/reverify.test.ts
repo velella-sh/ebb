@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import type { RegistryV2Rule } from "../src/registry.js";
-import { captureBody, verifyRefresh } from "../tools/refresh-evidence.js";
+import { captureBody, evidenceReader, verifyRefresh } from "../tools/refresh-evidence.js";
 import { withdrawalAttempt } from "../tools/refresh-retirement.js";
 import { selectReviews } from "../tools/reverify.js";
 import { gateVersion } from "../tools/rule-checks/gates.js";
@@ -41,6 +41,34 @@ test("reverification prioritizes due dates and lets the remaining registry throu
   const later = { rule: { ...npmRule, id: "later" }, reviewDue: "2026-12-31" };
   assert.deepEqual(selectReviews([later, oldest], {}, day, 1), [oldest]);
   assert.deepEqual(selectReviews([later, oldest], { [npmRule.id]: { day: oldDay } }, day, 1), [later]);
+});
+
+test("reverification advances past same-day results and retries unpublished changes on a later day", () => {
+  const first = { rule: npmRule, reviewDue: "2026-12-09" };
+  const second = { rule: { ...npmRule, id: "later" }, reviewDue: "2026-12-31" };
+  const entries = [first, second];
+  const tomorrow = "2026-12-10";
+  const pending = { [npmRule.id]: { day, pending: true as const } };
+  assert.deepEqual(selectReviews(entries, pending, day, 1), [second]);
+  assert.deepEqual(selectReviews(entries, pending, tomorrow, 1), [first]);
+  assert.deepEqual(selectReviews(entries, pending, tomorrow, 1, false), [second]);
+  const published = { ...first, rule: { ...npmRule, provenance: { ...npmRule.provenance, reviewedAt: day } } };
+  assert.deepEqual(selectReviews([published, second], pending, tomorrow, 1), [second]);
+  const withdrawal = { [npmRule.id]: { day, withdrawal: "recorded-response-hash" } };
+  assert.deepEqual(selectReviews(entries, withdrawal, day, 1), [second]);
+  assert.deepEqual(selectReviews(entries, withdrawal, tomorrow, 1), [first]);
+  assert.deepEqual(selectReviews(entries, withdrawal, tomorrow, 1, false), [first]);
+});
+
+test("PyPI evidence replay requests the official JSON status representation", async () => {
+  const project = "https://pypi.org/simple/example/";
+  const body = '{"name":"example","project-status":{"status":"archived"}}';
+  const observe = evidenceReader(day, async (input, init) => {
+    assert.equal(input, project);
+    assert.equal(new Headers(init?.headers).get("Accept"), "application/vnd.pypi.simple.v1+json");
+    return new Response(body);
+  });
+  assert.equal((await observe(project))?.body, body);
 });
 
 test("a withdrawal needs two different days and identical successful claim failures", () => {

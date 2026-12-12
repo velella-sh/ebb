@@ -97,6 +97,13 @@ test("refresh preserves a fresh equivalent entry and records a changed or old ou
     older,
   ]);
   assert.deepEqual(refreshChecks(rule, [{ ...recent, result: "skipped" }], at, 12), [old, older]);
+
+  const gate = { ...old, tool: "ebb-gates@9" };
+  rule.provenance.checks = [gate];
+  assert.deepEqual(refreshChecks(rule, [recent], at, 12), [gate]);
+  const changed = { ...recent, result: "fail" } as const;
+  assert.deepEqual(refreshChecks(rule, [changed], at, 12), [changed, gate]);
+  assert.deepEqual(refreshChecks(rule, [{ ...changed, at: "2026-11-25" }], at, 12), [gate]);
 });
 
 test("new rules with automated review still need recent evidence checks", async () => {

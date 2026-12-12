@@ -91,17 +91,13 @@ test("coverage counts only package-wide deprecation and the exact declared succe
   });
 });
 
-test("weekly Packagist drafts and scheduled refresh writes require explicit opt-in", async () => {
+test("weekly Packagist scans the full list and ranked refresh writes require explicit opt-in", async () => {
   const [weekly, monthly] = await Promise.all([
     readFile(".github/workflows/importers.yml", "utf8"),
     readFile(".github/workflows/packagist-selection.yml", "utf8"),
   ]);
   assert.match(weekly, /\{"importer":"php-2","ecosystem":"php"\}/);
-  const generate = weekly.split("id: generate")[1]?.split("env:")[0];
-  const propose = weekly.split("id: observation")[1]?.split("uses:")[0];
-  for (const guard of [generate, propose]) {
-    assert.match(guard ?? "", /matrix\.importer != 'php-2' \|\| vars\.EBB_PACKAGIST_RANKED == 'true'/);
-  }
+  assert.match(weekly, /php-2\) args\+=\(--full-packagist\)/);
   assert.match(monthly, /if: github\.event_name == 'workflow_dispatch' \|\| vars\.EBB_PACKAGIST_RANKED == 'true'/);
   const monthlyPublish = monthly.split("\n  propose:")[1]?.split("needs: refresh")[0];
   assert.match(monthlyPublish ?? "", /github\.event_name == 'schedule'\s+&& vars\.EBB_PACKAGIST_RANKED == 'true'/);

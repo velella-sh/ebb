@@ -140,7 +140,7 @@ function versionIn(value: string, mode: ScheduleTable["mode"]): string | undefin
   return version;
 }
 
-function monthEnd(text: string | undefined): string | undefined {
+export function monthEnd(text: string | undefined): string | undefined {
   const match = /^([a-z]+) (\d{4})$/iu.exec(text ?? "");
   if (!match) return undefined;
   const month = MONTHS.findIndex(

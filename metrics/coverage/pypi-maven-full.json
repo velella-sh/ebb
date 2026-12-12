@@ -6,7 +6,6 @@
     "baselineDate": "2026-12-05",
     "sampleDate": "2026-12-09",
     "sampleStep": 100,
-    "dependencyClosureMeasured": false,
     "depths": [
       {
         "depth": 5000,
@@ -98,7 +97,1179 @@
         "weeklyRequestsBeforeClosure": 45000,
         "estimatedMinutesAtFourRequestsPerSecond": 188
       }
-    ]
+    ],
+    "fullAudit": {
+      "date": "2026-12-09",
+      "snapshot": {
+        "date": "2026-12-01",
+        "url": "https://raw.githubusercontent.com/hugovk/top-pypi-packages/59933253cae12571f75535600e0cbfe39f02562b/top-pypi-packages-30-days.min.json",
+        "sha256": "d502e930718526669932733ad284d921e2bcd6b315148c810382a9d20113c9e0"
+      },
+      "selected": 15770,
+      "checked": 15770,
+      "complete": false,
+      "failed": [
+        {
+          "name": "aaaaaaaaa",
+          "reasons": [
+            "GET https://pypi.org/pypi/aaaaaaaaa/json failed: HTTP 404",
+            "GET https://pypi.org/simple/aaaaaaaaa/ failed: HTTP 404"
+          ]
+        },
+        {
+          "name": "temp",
+          "reasons": [
+            "GET https://pypi.org/pypi/temp/json failed: HTTP 404",
+            "GET https://pypi.org/simple/temp/ failed: HTTP 404"
+          ]
+        },
+        {
+          "name": "markdown-table",
+          "reasons": [
+            "GET https://pypi.org/pypi/markdown-table/json failed: HTTP 404",
+            "GET https://pypi.org/simple/markdown-table/ failed: HTTP 404"
+          ]
+        },
+        {
+          "name": "tradingview-screener",
+          "reasons": [
+            "GET https://pypi.org/pypi/tradingview-screener/json failed: HTTP 404",
+            "GET https://pypi.org/simple/tradingview-screener/ failed: HTTP 404"
+          ]
+        },
+        {
+          "name": "nntplib",
+          "reasons": [
+            "GET https://pypi.org/pypi/nntplib/json failed: HTTP 404",
+            "GET https://pypi.org/simple/nntplib/ failed: HTTP 404"
+          ]
+        },
+        {
+          "name": "hyperon-das-atomdb",
+          "reasons": [
+            "GET https://pypi.org/pypi/hyperon-das-atomdb/json failed: HTTP 404",
+            "GET https://pypi.org/simple/hyperon-das-atomdb/ failed: HTTP 404"
+          ]
+        },
+        {
+          "name": "hyperon-das-atomdb-cpp",
+          "reasons": [
+            "GET https://pypi.org/pypi/hyperon-das-atomdb-cpp/json failed: HTTP 404",
+            "GET https://pypi.org/simple/hyperon-das-atomdb-cpp/ failed: HTTP 404"
+          ]
+        },
+        {
+          "name": "marin-skyrlrecipe",
+          "reasons": [
+            "GET https://pypi.org/pypi/marin-skyrlrecipe/json failed: HTTP 404",
+            "GET https://pypi.org/simple/marin-skyrlrecipe/ failed: HTTP 404"
+          ]
+        }
+      ],
+      "totals": {
+        "archived": {
+          "flagged": 94,
+          "covered": 28
+        },
+        "deprecated": {
+          "flagged": 0,
+          "covered": 0
+        },
+        "quarantined": {
+          "flagged": 0,
+          "covered": 0
+        },
+        "inactive-classifier": {
+          "flagged": 114,
+          "covered": 27
+        },
+        "summary-notice": {
+          "flagged": 2,
+          "covered": 1
+        }
+      },
+      "missing": [
+        {
+          "name": "azure-schemaregistry-avroserializer",
+          "rank": 5116,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/azure-schemaregistry-avroserializer/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "llama-index-cli",
+          "rank": 5117,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/llama-index-cli/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "simplegeneric",
+          "rank": 5172,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/simplegeneric/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "delighted",
+          "rank": 5447,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/delighted/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "jupyter-dash",
+          "rank": 5491,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/jupyter-dash/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "azure-storage",
+          "rank": 5641,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/azure-storage/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "dodgy",
+          "rank": 5725,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/dodgy/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "kuzu",
+          "rank": 5842,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/kuzu/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "attrdict",
+          "rank": 5931,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/attrdict/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "xdg",
+          "rank": 6043,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/xdg/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "gcs-oauth2-boto-plugin",
+          "rank": 6086,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/gcs-oauth2-boto-plugin/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "urllib3-secure-extra",
+          "rank": 6705,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/urllib3-secure-extra/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "descartes",
+          "rank": 6861,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/descartes/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "everett",
+          "rank": 6921,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/everett/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-cognito-identitypool-alpha",
+          "rank": 6980,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-cognito-identitypool-alpha/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "libbs",
+          "rank": 7076,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/libbs/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "lia-web",
+          "rank": 7221,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/lia-web/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "toml-fmt-common",
+          "rank": 7448,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/toml-fmt-common/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "py-clob-client-v2",
+          "rank": 7455,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/py-clob-client-v2/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "mozterm",
+          "rank": 7483,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/mozterm/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "watchgod",
+          "rank": 7539,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/watchgod/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "haystack-experimental",
+          "rank": 7542,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/haystack-experimental/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "dbus-python",
+          "rank": 7556,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/dbus-python/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "ptvsd",
+          "rank": 7722,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/ptvsd/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "openapi-codec",
+          "rank": 7895,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/openapi-codec/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "xmlrunner",
+          "rank": 7983,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/xmlrunner/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "azure-cognitiveservices-vision-computervision",
+          "rank": 8366,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/azure-cognitiveservices-vision-computervision/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "awxkit",
+          "rank": 8411,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/awxkit/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "http-sfv",
+          "rank": 8459,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/http-sfv/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "cloudant",
+          "rank": 8512,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/cloudant/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "django-filter-stubs",
+          "rank": 8755,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/django-filter-stubs/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "flux-local",
+          "rank": 8768,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/flux-local/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "molecule-docker",
+          "rank": 8790,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/molecule-docker/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "browserstack-sdk",
+          "rank": 8883,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/browserstack-sdk/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "sglang-router",
+          "rank": 8921,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/sglang-router/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "yorm",
+          "rank": 9155,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/yorm/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "runware",
+          "rank": 9288,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/runware/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "python-openid",
+          "rank": 9327,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/python-openid/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "jaeger-client",
+          "rank": 9563,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/jaeger-client/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "fireblocks-sdk",
+          "rank": 9762,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/fireblocks-sdk/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "hyper",
+          "rank": 9867,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/hyper/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "composio-core",
+          "rank": 9889,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/composio-core/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "tensorflow-intel",
+          "rank": 10022,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/tensorflow-intel/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "stagehand-py",
+          "rank": 10023,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/stagehand-py/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-iam",
+          "rank": 10212,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-iam/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-core",
+          "rank": 10253,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-core/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-ec2",
+          "rank": 10311,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-ec2/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-s3",
+          "rank": 10312,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-s3/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-cloudwatch",
+          "rank": 10404,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-cloudwatch/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "molecule-vagrant",
+          "rank": 10427,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/molecule-vagrant/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "langchain-cli",
+          "rank": 10508,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/langchain-cli/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "uv-secure",
+          "rank": 10513,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/uv-secure/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-kms",
+          "rank": 10556,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-kms/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-events",
+          "rank": 10596,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-events/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-logs",
+          "rank": 10664,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-logs/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-assets",
+          "rank": 10665,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-assets/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-certificatemanager",
+          "rank": 10681,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-certificatemanager/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-ssm",
+          "rank": 10686,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-ssm/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "sqlite-migrate",
+          "rank": 10688,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/sqlite-migrate/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-lambda",
+          "rank": 10700,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-lambda/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-sqs",
+          "rank": 10704,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-sqs/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-s3-assets",
+          "rank": 10709,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-s3-assets/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-sns",
+          "rank": 10748,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-sns/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-applicationautoscaling",
+          "rank": 10762,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-applicationautoscaling/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-ecr",
+          "rank": 10772,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-ecr/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-efs",
+          "rank": 10788,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-efs/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-ecr-assets",
+          "rank": 10789,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-ecr-assets/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-autoscaling-common",
+          "rank": 10812,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-autoscaling-common/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "django-pglocks",
+          "rank": 10840,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/django-pglocks/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-cloudformation",
+          "rank": 10894,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-cloudformation/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-codeguruprofiler",
+          "rank": 10904,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-codeguruprofiler/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-custom-resources",
+          "rank": 10920,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-custom-resources/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-apigateway",
+          "rank": 10934,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-apigateway/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-route53",
+          "rank": 10941,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-route53/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-cognito",
+          "rank": 10957,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-cognito/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-elasticloadbalancingv2",
+          "rank": 10964,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-elasticloadbalancingv2/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "pydantic-factories",
+          "rank": 10998,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/pydantic-factories/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-autoscaling",
+          "rank": 11055,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-autoscaling/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "google-gax",
+          "rank": 11064,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/google-gax/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "bandit-sarif-formatter",
+          "rank": 11073,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/bandit-sarif-formatter/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-elasticloadbalancing",
+          "rank": 11083,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-elasticloadbalancing/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-codestarnotifications",
+          "rank": 11104,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-codestarnotifications/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-secretsmanager",
+          "rank": 11108,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-secretsmanager/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-ecs",
+          "rank": 11112,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-ecs/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-dynamodb",
+          "rank": 11132,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-dynamodb/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-sns-subscriptions",
+          "rank": 11165,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-sns-subscriptions/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-signer",
+          "rank": 11172,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-signer/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-sam",
+          "rank": 11178,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-sam/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-stepfunctions",
+          "rank": 11203,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-stepfunctions/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-servicediscovery",
+          "rank": 11213,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-servicediscovery/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-route53-targets",
+          "rank": 11240,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-route53-targets/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "qsharp",
+          "rank": 11241,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/qsharp/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "theano-pymc",
+          "rank": 11271,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/theano-pymc/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-codebuild",
+          "rank": 11281,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-codebuild/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-codecommit",
+          "rank": 11291,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-codecommit/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-autoscaling-hooktargets",
+          "rank": 11303,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-autoscaling-hooktargets/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-kinesis",
+          "rank": 11339,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-kinesis/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "fake-factory",
+          "rank": 11342,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/fake-factory/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-acmpca",
+          "rank": 11446,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-acmpca/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-globalaccelerator",
+          "rank": 11574,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-globalaccelerator/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "garth",
+          "rank": 11708,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/garth/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "yaml-rs",
+          "rank": 11732,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/yaml-rs/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "nrel-pysam",
+          "rank": 11889,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/nrel-pysam/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "snowflake-cli-labs",
+          "rank": 11927,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/snowflake-cli-labs/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "qiskit-optimization",
+          "rank": 12166,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/qiskit-optimization/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "getdaft",
+          "rank": 12167,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/getdaft/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "grpc-google-logging-v2",
+          "rank": 12215,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/grpc-google-logging-v2/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "ai-api-client-sdk",
+          "rank": 12369,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/ai-api-client-sdk/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "pyserial-labgrid",
+          "rank": 12387,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/pyserial-labgrid/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "ai-core-sdk",
+          "rank": 12395,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/ai-core-sdk/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "qiskit-terra",
+          "rank": 12397,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/qiskit-terra/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "deepagents-azure-blob-backend",
+          "rank": 12545,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/deepagents-azure-blob-backend/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "testinfra",
+          "rank": 12746,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/testinfra/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "mandrill",
+          "rank": 12935,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/mandrill/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "pyevmasm",
+          "rank": 12979,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/pyevmasm/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "sgl-kernel",
+          "rank": 13076,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/sgl-kernel/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "meld3",
+          "rank": 13341,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/meld3/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "zope-testrunner",
+          "rank": 13342,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/zope-testrunner/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-batch",
+          "rank": 13432,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-batch/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "qiskit-finance",
+          "rank": 13435,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/qiskit-finance/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "setoptconf",
+          "rank": 13572,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/setoptconf/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "django-heroku",
+          "rank": 13647,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/django-heroku/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "grafana-django-saml2-auth",
+          "rank": 13652,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/grafana-django-saml2-auth/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "pytest-openfiles",
+          "rank": 13683,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/pytest-openfiles/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "flet-desktop-light",
+          "rank": 13699,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/flet-desktop-light/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-fsx",
+          "rank": 13748,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-fsx/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "flask-request-id-header",
+          "rank": 13757,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/flask-request-id-header/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "awkward0",
+          "rank": 13763,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/awkward0/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "uproot3",
+          "rank": 13835,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/uproot3/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "uproot3-methods",
+          "rank": 13844,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/uproot3-methods/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "vastai-sdk",
+          "rank": 13934,
+          "kind": "summary-notice",
+          "source": "https://pypi.org/pypi/vastai-sdk/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "socks",
+          "rank": 13935,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/socks/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "aws-cdk-aws-imagebuilder",
+          "rank": 14041,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/aws-cdk-aws-imagebuilder/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "openbb-benzinga",
+          "rank": 14062,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/openbb-benzinga/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "async",
+          "rank": 14165,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/async/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "acryl-datahub-classify",
+          "rank": 14188,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/acryl-datahub-classify/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "foxglove-websocket",
+          "rank": 14192,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/foxglove-websocket/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "pylink",
+          "rank": 14193,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/pylink/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "infisical-python",
+          "rank": 14214,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/infisical-python/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "binance-connector",
+          "rank": 14320,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/binance-connector/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "django-stdimage",
+          "rank": 14332,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/django-stdimage/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "openbb-intrinio",
+          "rank": 14345,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/openbb-intrinio/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "azure-mgmt-appplatform",
+          "rank": 14351,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/azure-mgmt-appplatform/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "openbb-tradingeconomics",
+          "rank": 14363,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/openbb-tradingeconomics/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "openbb-tiingo",
+          "rank": 14380,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/openbb-tiingo/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "openbb-regulators",
+          "rank": 14506,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/openbb-regulators/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "pycampbellcr1000",
+          "rank": 14531,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/pycampbellcr1000/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "fillmore",
+          "rank": 14709,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/fillmore/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "openbb-congress-gov",
+          "rank": 14822,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/openbb-congress-gov/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "django-extra-fields",
+          "rank": 14979,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/django-extra-fields/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "cockroachdb",
+          "rank": 14991,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/cockroachdb/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "eulerapisdk",
+          "rank": 15271,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/eulerapisdk/json",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "pymkl",
+          "rank": 15602,
+          "kind": "archived",
+          "source": "https://pypi.org/simple/pymkl/",
+          "reason": "No rule matches the latest release."
+        },
+        {
+          "name": "edx-ccx-keys",
+          "rank": 15667,
+          "kind": "inactive-classifier",
+          "source": "https://pypi.org/pypi/edx-ccx-keys/json",
+          "reason": "No rule matches the latest release."
+        }
+      ],
+      "dependencyCandidates": 768
+    }
   },
   "maven": {
     "sourceUrls": [
@@ -146,7 +1317,15 @@
         "url": "https://repo1.maven.org/maven2/org/slf4j/slf4j-log4j12/2.1.0-alpha1/slf4j-log4j12-2.1.0-alpha1.pom",
         "outcome": "previously-reviewed"
       }
-    ]
+    ],
+    "workflowObservation": {
+      "date": "2026-12-09",
+      "run": "https://github.com/velella-sh/ebb/actions/runs/48319731715/job/148364175905",
+      "observed": 104,
+      "drafts": 5,
+      "captures": 48,
+      "claimPointers": 30
+    }
   },
   "packedChecks": [
     {

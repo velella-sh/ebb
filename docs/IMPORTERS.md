@@ -69,6 +69,9 @@ The repository maintainer enables squash auto-merge and configures `EBB_DATA_AUT
 | `declared` | `declared` | Validates lifecycle declarations pinned to the latest npm or PyPI release commit and drafts their Ebb milestones. If a checked-in vendor rule overlaps a declaration for the same milestone, the draft notes describe both sources for review. Set `GH_TOKEN` for live runs beyond the unauthenticated GitHub API limit. | `tools/importers/declared-candidates.ts` |
 | `dotnet-1` | `dotnet` | The official .NET releases index: one `end-of-support` rule per release line whose end-of-life date has passed, each with its date. Lines that end in the future are noted, not drafted. | none |
 | `dotnet-2` | `dotnet` | The NuGet registration API supplies publisher-flagged ranges of stable listed versions, reasons, messages and alternates. CriticalBugs-only notices require a complete major. With `EBB_NUGET_RANKED=true`, the [weekly NuGet workflow](https://github.com/velella-sh/ebb/actions/workflows/nuget-drafts.yml) checks every registration in the pinned 4,000-package selection, plus seeds and previously tracked packages. The monthly selection workflow refreshes the ranking and all observations together. | `tools/importers/dotnet-candidates.ts`, `tools/importers/selection/nuget-top.json` |
+| `distro-alpine` | `container` | Alpine's official release branches JSON. | Packaged vendor feed acceptance |
+| `distro-debian` | `container` | Debian `distro-info-data` CSV. Distinguishes standard support and LTS. | Packaged vendor feed acceptance |
+| `distro-ubuntu` | `container` | Ubuntu `distro-info-data` CSV. Uses server end dates when available. | Packaged vendor feed acceptance |
 | `endoflife-date` | `container` | The endoflife.date API v1 as an index over a sorted candidate list: one "and older" `end-of-life` rule per official Docker image. A product is drafted only with an official image and a release-policy link to the vendor's own page, which becomes the first source; endoflife.date is cited only as an index. | `tools/importers/endoflife-candidates.ts` |
 | `go-1` | `go` | The Go release history and support policy: one `end-of-support` rule per Go release line that has lost support, from the "two newest major releases" policy. | none |
 | `go-2` | `go` | Official Go proxy deprecations for six reviewed modules, plus module deprecations and author retractions with the optional [ranked selection](https://github.com/velella-sh/ebb/blob/main/tools/importers/selection/go-top.json) passed to `--go-selection`. | `tools/importers/go-2.ts` |
@@ -86,7 +89,7 @@ The repository maintainer enables squash auto-merge and configures `EBB_DATA_AUT
 | `managed-google-kubernetes` | `kubernetes` | GKE standard and extended release schedule. | `tools/importers/managed/calendars.json` |
 | `nodejs-schedule` | `nodejs` | The Node.js Release Working Group's `schedule.json`: one `end-of-life` rule per release line from v18 whose end date has passed. | none |
 | `php-1` | `php` | The PHP release-branch JSON (`/releases/branches.php`), the machine-readable form of the [supported versions](https://www.php.net/supported-versions.php) / eol tables: one `end-of-life` rule per branch from 7.0 whose security-support end date has passed. Older lines are noted and skipped. Replacement is the lowest branch still in active support (`state: stable`), not security-only. | none |
-| `php-2` | `php` | [Packagist list](https://packagist.org/apidoc#list-packages) and the committed top 5,000 selection, plus direct dependencies in `php-candidates.ts`. Composer metadata confirms each `deprecated` draft. | Ranked packages and watched direct dependencies |
+| `php-2` | `php` | [Packagist list](https://packagist.org/apidoc#list-packages) with a floor of 100,000 lifetime downloads. Composer metadata confirms each `deprecated` draft. | Full abandonment list in the weekly scan |
 | `python-release-cycle` | `python` | `peps.python.org/api/release-cycle.json`: the single "Python X.Y and older" runtime rule the Python detector reads. | none |
 | `npm-deprecated` | `npm` | `registry.npmjs.org/<name>`: packages whose latest version carries a deprecation notice, with publisher-named replacements when valid. | `tools/importers/selection/npm-top.json` plus `tools/importers/npm-candidates.ts` |
 | `npm-deprecated-versions` | `npm` | `registry.npmjs.org/<name>`: whole major release lines deprecated by npm publishers when `latest` is not deprecated. | `tools/importers/selection/npm-top.json` plus `tools/importers/npm-candidates.ts` |
@@ -98,12 +101,15 @@ The repository maintainer enables squash auto-merge and configures `EBB_DATA_AUT
 | `runtime-support` | `runtime-support` | npm `engines.node` and PyPI `Requires-Python`. Run on demand to draft a compatibility table. | npm and PyPI subjects in the registry and the documented frameworks |
 | `ruby-1` | `ruby` | The Ruby maintenance branches page: one `end-of-life` rule per release line the page marks eol, with its published end-of-life date. | none |
 | `rust-1` | `rust` | `RELEASES.md` in the Rust repository: the one 'Rust 1.N and older are no longer supported' rule, from the policy that only the most recent stable release is supported. It moves every six weeks; headings dated in the future are ignored. | none |
-| `rust-2` | `rust` | The crates.io sparse index (what Cargo reads): one rule per candidate crate listing its yanked versions. Not scheduled in the weekly workflow: the Rust registry tests accept only `deprecated` crate rules that cite RustSec, so a yanked-version rule cannot be accepted yet; run it by hand. | `tools/importers/rust-candidates.ts` |
+| `rust-2` | `rust` | Pinned RustSec unmaintained advisories confirmed by the registry. The original sparse-index yank inspection remains available as a manual draft. | `tools/importers/rust-candidates.ts` |
 | `rustsec` | `rust` | Reviewed RustSec advisories marking a crate unmaintained. The weekly workflow keeps the original response and advisory ID pointer. | `tools/importers/rustsec.ts` |
 | `serverless-1` | `serverless` | The AWS Lambda supported and deprecated runtimes tables: one rule per deprecated managed runtime identifier (`pkg:generic/aws-lambda-runtime/<id>`), with the published deprecation date. Past dates are `end-of-life`; dates within twelve months are `scheduled-end-of-life`. Replacement is up to two currently supported identifiers in the same language family. | none |
 | `serverless-2` | `serverless` | The Google Cloud Functions / Cloud Run functions runtime support schedule: one rule per runtime identifier with a calendar decommission date (`pkg:generic/google-cloud-functions-runtime/<id>`). Past decommission dates are `end-of-life`; dates within twelve months are `scheduled-end-of-life`. Replacement is up to two non-preview runtimes in the same language family that are not yet decommissioned. | none |
 | `shell-1` | `shell` | The PowerShell support lifecycle end-of-support tables: one `end-of-life` rule per PowerShell 7 release whose date has passed, plus one rule for all of PowerShell 6. Releases still supported are noted, not drafted. Windows PowerShell follows the Windows lifecycle and is never drafted. The replacement is the oldest release with more than a year of support left. | none |
 | `swift-1` | `swift` | Apple's App Store upcoming-requirements listing: one `end-of-support` rule per Xcode upload floor band (versions below each dated "built with Xcode N" minimum). iOS/iPadOS deployment-target, notary, and tvOS-only entries are noted and skipped. | none |
+| `vendor-rds-postgres` | `database` | Amazon RDS PostgreSQL major-version standard support calendar. | Packaged vendor feed acceptance |
+| `vendor-rhel` | `container` | Red Hat Enterprise Linux minor-release retirement schedule. | Packaged vendor feed acceptance |
+| `vendor-sles` | `container` | SUSE Linux Enterprise Server service pack and release support tables. | Packaged vendor feed acceptance |
 | `terraform-1` | `terraform` | The `hashicorp/terraform` GitHub releases: one `end-of-support` rule per 1.x release line that is no longer one of the two most recent, with the date of the `.0` release two lines later as its deadline. Lines still inside that window are noted, not drafted. The window comes from the HashiCorp support policy, which the importer links but does not read. | none |
 | `terraform-2` | `terraform` | The major-version upgrade guides of the `aws` (6), `azurerm` (4.0), and `google` (6.0.0) providers. The guides describe resource and argument changes, not provider-version support, so this importer drafts no rule: it reports dated service or resource lifecycle statements and explicitly named replacements in the guide section. The monthly provider workflow records the resulting evidence. | `tools/importers/terraform-2.ts` |
 | `terraform-3` | `terraform` | Pinned provider schemas and release documentation. Drafts version-bounded resource, data source, and removed attribute rules with archived sources. | `tools/importers/terraform-3.ts` |
@@ -126,7 +132,7 @@ Ranked scans require Python 3 and PyPA's `packaging` parser, available via pip o
 node dist/tools/importers/pypi-audit.js /tmp/pypi-full.json /tmp/ebb-pypi-status --closure /tmp/ebb-pypi-full
 ```
 
-The weekly Maven importer uses the pinned [GitRanks direct-dependent ranking](https://gitranks.com/packages/maven/dependents/1) and the two most-used [Hibernate group artifacts](https://mvnrepository.com/artifact/org.hibernate?repo=central) from the recorded snapshot. Maven Central POMs supply relocation evidence. The ranked importer bounds the rule to observed versions and checks a current POM for the successor. For an offline sampling report, run `node dist/tools/coverage/pypi-maven-full.js`. It includes the full Maven cohort and the sampled PyPI ranks, with scan costs before dependency-closure requests and retries.
+The weekly Maven importer uses the pinned [GitRanks direct-dependent ranking](https://gitranks.com/packages/maven/dependents/1) and the two most-used [Hibernate group artifacts](https://mvnrepository.com/artifact/org.hibernate?repo=central) from the recorded snapshot. Maven Central POMs supply relocation evidence. The ranked importer bounds the rule to observed versions and checks a current POM for the successor. Run `node dist/tools/coverage/pypi-maven-full.js` to regenerate the [offline coverage report](../metrics/coverage/pypi-maven-full.json). It includes the full PyPI audit with dependency candidates, the original rank samples and scan cost estimates, and the Maven cohort with its workflow observation.
 
 The first ranked PyPI review covers all 51 flags in the recorded audit. Verify the event against PyPI’s project page and the JSON classifier or summary, or against the Simple API marker for a status rule. Include a verified archive when available. Run `check()` and `rulesFor()` from a clean installation of the staged tarball for `rsa`, `bleach`, `opentracing`, and two promoted cases, then repeat against the published package.
 
@@ -136,7 +142,7 @@ The committed NuGet evidence snapshots preserve the official registration respon
 
 Some registries have no list of what is deprecated (pub.dev, npm, and PyPI expose a flag per package), so those importers check a **candidate list**. To widen coverage, add a name to the list in a pull request: one line, in sorted order. A candidate that is not deprecated produces no rule, and the importer names it in its notes so it can be removed.
 
-Set the repository variable `EBB_PACKAGIST_RANKED` to `true` to enable the weekly Packagist draft and monthly selection proposal. A manual selection refresh produces a read-only artifact. Packagist orders the selection by weekly downloads. The stored count for the last package is the lifetime count returned on that row. The [coverage file](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/packagist-abandoned.json) counts package-wide deprecation and exact structured successors from the committed snapshot.
+Set the repository variable `EBB_PACKAGIST_RANKED` to `true` to enable the monthly ranked selection proposal. A manual selection refresh produces a read-only artifact. Packagist orders the selection by weekly downloads. The stored count for the last package is the lifetime count returned on that row. The [coverage file](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/packagist-abandoned.json) counts package-wide deprecation and exact structured successors from the committed snapshot.
 
 Prepare ranked Packagist drafts and look up their archive captures before registry review. The archive command only updates the pending draft file. Its progress file lets the lookup resume without repeating successful requests. The [first review sample](https://github.com/velella-sh/ebb/blob/main/importer-drafts/php-2-review-sample.json) records seven pairs of captures.
 
@@ -161,6 +167,24 @@ For `macos-13`, GitHub Actions reported [deprecation earlier on December 8, 2025
 The [NuGet search API](https://learn.microsoft.com/en-us/nuget/api/search-query-service-resource#search-for-packages) permits a maximum `skip` of 3,000 and `take` of 1,000. The monthly workflow preserves the previous 4,000-package selection when it cannot retrieve a complete replacement.
 
 After building, run `node dist/tools/importers/nuget-audit.js metrics/coverage/nuget-deprecated-observations.json` to refresh every registration in the pinned selection. Run `node dist/tools/coverage/nuget-deprecated.js` to rebuild the report offline from those observations and the published registry.
+
+## Expanded registry promotion
+
+The Tuesday lifecycle workflow uses the same budgeted promotion jobs for NuGet, Packagist, Go and RustSec. Each registry gets its own generated pull request, and the required CI checks control auto-merge. The run artifacts record covered, carried, held and failed candidates. Updates preserve established rule IDs and require an archived registry response that passes the claim gate.
+
+- NuGet uses a catalog cursor and confirms the affected versions against registration. New candidates require 10,000 lifetime downloads. The cursor starts on December 8, 2026, with the historical ranked data already in the registry. The importer saves its cursor after processing the catalog batch and revisits flagged packages in later runs.
+- Packagist checks the complete official abandonment list and requires 100,000 lifetime downloads. The importer confirms the flag in the package's Composer metadata.
+- Go checks the pinned 3,000-module list and two levels of explicit requirements from the proxy. The importer skips indirect requirements in dependency manifests, including those brought in only by tests.
+- Rust reads the pinned RustSec advisory database. The importer verifies each crate-wide advisory against RustSec's OSV response and the crates.io package record.
+
+To verify production without waiting behind the full weekly workflow, run
+`gh workflow run importers.yml --ref main -f registry-scope=expanded`.
+To retry one source, pass its importer ID as `registry-scope`. Both paths use
+the same budget, gates and importer state as the weekly workflow.
+
+Use the same `--scan-checkpoint` directory when retrying a scan. The weekly workflow saves progress between attempts. For a local run, use `--nuget-catalog-state FILE` with `dotnet-2`, `--full-packagist` with `php-2`, `--go-selection tools/importers/selection/go-top.json --go-closure` with `go-2`, or `--rustsec-db DIR` with `rust-2`. Use `--evidence-out FILE` to keep registry evidence.
+
+The [coverage observations](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/registries-rest.json) identify where the denominator is a sample. Run `node dist/tools/coverage/registries-rest.js` after building to recalculate coverage against the checked-in rules. The release workflow checks all four registries from the installed tarball.
 
 ## Terraform provider schemas
 
@@ -367,3 +391,9 @@ requires `EBB_GO_RANKED=true` on the default branch. The monthly run captures a 
 weekly run reads the committed ranking. Both producers upload artifacts with read-only permissions. A separate
 job opens a selection-only or draft-only review PR. Registry promotion requires passing evidence checks. The
 weekly `go-2` freshness target is 30 days.
+
+## Vendor lifecycle feeds
+
+The [manual rule audit](../metrics/vendor-feeds/manual.json) records the baseline, target, transferred rule IDs, and the source and reason for each retained manual rule. A transfer requires the same PURL, version range, event and deadline plus a passing evidence replay. The importer keeps the existing ID and preserves migration, usage and replacement guidance when the vendor publishes an amendment.
+
+The Tuesday workflow captures distro feeds and the RHEL, SLES and Amazon RDS pages. The vendor page importer and the claim gate use the same release rows and deterministic locators. A release must have a unique, precise date to produce a draft. The existing budget, evidence, and canary checks apply to vendor candidates before promotion. `tests/packed-trail.test.ts` exercises the adopted rules in the packaged release check.

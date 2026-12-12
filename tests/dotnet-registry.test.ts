@@ -22,7 +22,11 @@ test("each .NET component rule cites an authoritative source", async () => {
     );
     assert.ok(
       rule.sources.some((source) => {
-        if (source.url === "https://learn.microsoft.com/en-us/ef/efcore-and-ef6/support") return true;
+        if (
+          source.url ===
+          "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md"
+        )
+          return true;
         if (rule.purl.startsWith("pkg:nuget/")) {
           const id = rule.purl.slice("pkg:nuget/".length);
           const url = new URL(source.url);
@@ -35,7 +39,7 @@ test("each .NET component rule cites an authoritative source", async () => {
               (url.pathname === `${registration}index.json` || url.pathname.startsWith(`${registration}page/`)))
           );
         }
-        return /^https:\/\/(?:dotnet\.microsoft\.com\/platform\/support\/policy\/dotnet-core|dotnet\.microsoft\.com\/en-us\/platform\/support\/policy\/aspnet|learn\.microsoft\.com\/en-us\/ef\/core\/what-is-new\/|dotnetcli\.blob\.core\.windows\.net\/dotnet\/release-metadata\/releases-index\.json)$/.test(
+        return /^https:\/\/(?:dotnet\.microsoft\.com\/(?:en-us\/)?platform\/support\/policy\/dotnet-core|dotnet\.microsoft\.com\/en-us\/platform\/support\/policy\/aspnet|learn\.microsoft\.com\/en-us\/ef\/core\/what-is-new\/|dotnetcli\.blob\.core\.windows\.net\/dotnet\/release-metadata\/releases-index\.json|raw\.githubusercontent\.com\/dotnet\/core\/main\/release-notes\/releases-index\.json)$/.test(
           source.url,
         );
       }),

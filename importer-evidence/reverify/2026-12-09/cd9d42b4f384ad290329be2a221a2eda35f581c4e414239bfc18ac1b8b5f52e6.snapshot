@@ -1,0 +1,2197 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="defaultLanguage" content="en">
+    <meta name="availableLanguages"
+          content="de, en, es, eo, fr, pt_BR, el, ru, uk, he, zh_Hans, zh_Hant, ja, ko">
+    <title>google-generativeai · PyPI</title>
+    <meta name="description"
+          content="Google Generative AI High level API client library and tools.">
+    <link rel="stylesheet"
+          href="/static/css/warehouse-ltr.35c548ea.css">
+    <link rel="stylesheet"
+          href="/static/css/fontawesome.94176253.css">
+    <link rel="stylesheet"
+          href="/static/css/fonts.f84c7795.css">
+    <noscript>
+      <link rel="stylesheet"
+            href="/static/css/noscript.0673c9ea.css">
+    </noscript>
+    <link rel="icon"
+          href="/static/images/favicon.35549fe8.ico"
+          type="image/x-icon">
+    <link rel="alternate"
+          type="application/rss+xml"
+          title="RSS: 40 latest updates"
+          href="/rss/updates.xml">
+    <link rel="alternate"
+          type="application/rss+xml"
+          title="RSS: 40 newest packages"
+          href="/rss/packages.xml">
+<link rel="alternate"
+        type="application/rss+xml"
+        title="RSS: latest releases for google-generativeai"
+        href="/rss/project/google-generativeai/releases.xml">      <link rel="canonical" href="https://pypi.org/project/google-generativeai/">
+    <meta property="og:url"
+          content="https://pypi.org/project/google-generativeai/">
+    <meta property="og:site_name" content="PyPI">
+    <meta property="og:type" content="website">
+<meta property="og:image" content="https://pypi.org/static/images/og-card.00947198.webp">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="PyPI, the Python Package Index">
+  <meta name="twitter:image:alt" content="PyPI, the Python Package Index">
+  <meta name="twitter:card" content="summary_large_image">    <meta property="og:title"
+          content="google-generativeai">
+    <meta property="og:description" content="Google Generative AI High level API client library and tools.">
+<meta name="source-commit" content="a7d49009d5b786f78ffe08823c4a47f0812ad2c2">    <link rel="search"
+          type="application/opensearchdescription+xml"
+          title="PyPI"
+          href="/opensearch.xml">
+    <script defer src="/static/js/warehouse.c61ca478.js">
+    </script>
+  <script src="/static/js/utils/mathjax-config.cbd43ab9.js"></script>
+  <script async
+          src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"
+          integrity="sha256-1CldwzdEg2k1wTmf7s5RWVd7NMXI/7nxxjJM2C4DqII="
+          crossorigin="anonymous"></script>
+      <script src="/static/js/utils/plausible-init.912dafff.js"></script>
+      <script async
+              src="https://analytics.python.org/js/pa-Z-QYGvOKHwfKWak0xljXn.js"></script>
+    <script async
+            src="https://media.ethicalads.io/media/client/v1.4.0/ethicalads.min.js"
+            integrity="sha256-U3hKDidudIaxBDEzwGJApJgPEf2mWk6cfMWghrAa6i0= sha384-UcmsCqcNRSLW/dV3Lo1oCi2/VaurXbib6p4HyUEOeIa/4OpsrnucrugAefzVZJfI sha512-q4t1L4xEjGV2R4hzqCa41P8jrgFUS8xTb8rdNv4FGvw7FpydVj/kkxBJHOiaoxHa8olCcx1Slk9K+3sNbsM4ug=="
+            crossorigin="anonymous"></script>
+  </head>
+  <body data-controller="viewport-toggle">
+      <!-- Accessibility: this link should always be the first piece of content inside the body-->
+      <a href="#content" class="skip-to-content">Skip to main content</a>
+      <button type="button"
+              class="button button--primary button--switch-to-mobile hidden"
+              data-viewport-toggle-target="switchToMobile"
+              data-action="viewport-toggle#switchToMobile">Switch to mobile version</button>
+      <div id="sticky-notifications" class="stick-to-top js-stick-to-top">
+        <!-- Add browser warning. Will show for ie9 and below -->
+        <!--[if IE]>
+      <div class="notification-bar notification-bar--warning" role="status">
+        <div class="notification-bar__container">
+          <span class="notification-bar__icon">
+            <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+            <span class="sr-only">Warning</span>
+          </span>
+          <span class="notification-bar__message">You are using an unsupported browser, upgrade to a newer version.</span>
+        </div>
+      </div>
+      <![endif]-->
+        <noscript>
+          <div class="notification-bar notification-bar--warning" role="status">
+            <div class="notification-bar__container">
+              <span class="notification-bar__icon">
+                <i class="fa fa-exclamation-triangle" aria-hidden="true"></i>
+                <span class="sr-only">Warning</span>
+              </span>
+              <span class="notification-bar__message">Some features may not work without JavaScript. Please try enabling it if you encounter problems.</span>
+            </div>
+          </div>
+        </noscript>
+<div data-html-include="/_includes/unauthed/notification-banners/"></div>    </div>
+<div data-html-include="/_includes/unauthed/flash-messages/"></div><div data-html-include="/_includes/authed/session-notifications/"></div><header class="site-header ">
+  <div class="site-container">
+    <div class="split-layout">
+        <div class="split-layout">
+          <div>
+            <a class="site-header__logo" href="/">
+              <img alt="PyPI"
+                   src="/static/images/logo-small.0e0855d0.svg">
+            </a>
+          </div>
+          <form class="search-form search-form--primary"
+                action="/search/"
+                role="search">
+            <label for="search" class="sr-only">Search PyPI</label>
+            <input id="search"
+                   class="search-form__search"
+                   type="text"
+                   name="q"
+                   placeholder="Type '/' to search projects"
+                   value=""
+                   autocomplete="off"
+                   autocapitalize="off"
+                   spellcheck="false"
+                   data-controller="search-focus"
+                   data-action="keydown@window->search-focus#focusSearchField"
+                   data-search-focus-target="searchField">
+            <button type="submit" class="search-form__button">
+              <i class="fa fa-search" aria-hidden="true"></i>
+              <span class="sr-only">Search</span>
+            </button>
+          </form>
+        </div>
+<div data-html-include="/_includes/authed/current-user-indicator/">        <div class="site-menu">
+    <nav class="site-menu site-menu--dropdown-below-desktop"
+         aria-label="Main navigation">
+      <ul>
+        <li class="site-menu__item">
+          <a href="https://blog.pypi.org" class="site-menu__link">Blog</a>
+        </li>
+        <li class="site-menu__item">
+          <a href="https://docs.pypi.org/" class="site-menu__link">Docs</a>
+        </li>
+        <li class="site-menu__item">
+          <a href="/account/login/?next=https%3A%2F%2Fpypi.org%2Fproject%2Fgoogle-generativeai%2F" class="site-menu__link">Log in</a>
+        </li>
+        <li class="site-menu__item">
+          <a href="/account/register/"
+             class="site-menu__link">Register</a>
+        </li>
+      </ul>
+    </nav>
+    <nav class="dropdown dropdown--on-menu site-menu--dropdown site-menu--dropdown-below-desktop"
+         aria-label="Main navigation">
+      <button type="button"
+              class="site-menu__link dropdown__trigger"
+              aria-haspopup="true"
+              aria-expanded="false"
+              aria-label="View menu">
+        <i class="fa-solid fa-bars" aria-hidden="true"></i>
+      </button>
+      <ul class="dropdown__content"
+          aria-hidden="true"
+          aria-label="Main menu">
+        <li>
+          <a class="dropdown__link" href="https://blog.pypi.org">Blog</a>
+        </li>
+        <li>
+          <a class="dropdown__link" href="https://docs.pypi.org/">Docs</a>
+        </li>
+        <li>
+          <a class="dropdown__link" href="/account/login/?next=https%3A%2F%2Fpypi.org%2Fproject%2Fgoogle-generativeai%2F">Log in</a>
+        </li>
+        <li>
+          <a class="dropdown__link"
+             href="/account/register/">Register</a>
+        </li>
+      </ul>
+    </nav>
+<nav class="dropdown dropdown--on-menu dropdown--with-icons site-menu--dropdown"
+     aria-label="Localization">
+  <button type="button"
+          class="site-menu__link site-menu__link--with-icon dropdown__trigger"
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-label="Change language">
+    <i class="fa-solid fa-language" aria-hidden="true"></i>
+  </button>
+  <form action="/locale/">
+    <ul class="dropdown__content dropdown__content--languages"
+        aria-hidden="true"
+        aria-label="Languages">
+        <li>
+          <button name="locale_id"
+                  value="de"
+                  type="submit"
+                  class="dropdown__link"
+>
+            Deutsch
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="en"
+                  type="submit"
+                  class="dropdown__link"
+aria-current="true">
+<i class="fa fa-check" aria-hidden="true"></i>            English
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="es"
+                  type="submit"
+                  class="dropdown__link"
+>
+            español
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="eo"
+                  type="submit"
+                  class="dropdown__link"
+>
+            Esperanto
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="fr"
+                  type="submit"
+                  class="dropdown__link"
+>
+            français
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="pt_BR"
+                  type="submit"
+                  class="dropdown__link"
+>
+            português (Brasil)
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="el"
+                  type="submit"
+                  class="dropdown__link"
+>
+            Ελληνικά
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="ru"
+                  type="submit"
+                  class="dropdown__link"
+>
+            русский
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="uk"
+                  type="submit"
+                  class="dropdown__link"
+>
+            українська
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="he"
+                  type="submit"
+                  class="dropdown__link"
+>
+            עברית
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="zh_Hans"
+                  type="submit"
+                  class="dropdown__link"
+>
+            中文 (简体)
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="zh_Hant"
+                  type="submit"
+                  class="dropdown__link"
+>
+            中文 (繁體)
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="ja"
+                  type="submit"
+                  class="dropdown__link"
+>
+            日本語
+          </button>
+        </li>
+        <li>
+          <button name="locale_id"
+                  value="ko"
+                  type="submit"
+                  class="dropdown__link"
+>
+            한국어
+          </button>
+        </li>
+    </ul>
+  </form>
+</nav>  </div>
+</div>  </div>
+</div>
+</header>
+  <div class="mobile-search">
+    <form class="search-form search-form--fullwidth"
+          action="/search/"
+          role="search">
+      <label for="mobile-search" class="sr-only">Search PyPI</label>
+      <input id="mobile-search"
+             class="search-form__search"
+             type="text"
+             name="q"
+             placeholder="Search projects"
+             value=""
+             autocomplete="off"
+             autocapitalize="off"
+             spellcheck="false">
+      
+      <button type="submit" class="search-form__button">
+        <i class="fa fa-search" aria-hidden="true"></i>
+        <span class="sr-only">Search</span>
+      </button>
+    </form>
+  </div>
+<main id="content">
+<div class="banner  banner--project">
+  <div class="project-header">
+    <h1 class="project-header__name">google-generativeai 0.8.6</h1>
+      <p class="project-header__summary">Google Generative AI High level API client library and tools.</p>
+      <div data-controller="clipboard"
+           data-clipboard-plausible-event-value="Copy Project Install Command">
+        <p class="project-header__pip-instructions">
+          <span id="pip-command" data-clipboard-target="source">pip install google-generativeai</span>
+          <button type="button"
+                  class="copy-tooltip copy-tooltip-n"
+                  data-action="clipboard#copy"
+                  data-clipboard-target="tooltip"
+                  data-clipboard-tooltip-value="Copy to clipboard">
+            <i class="fa fa-copy" aria-hidden="true"></i>
+            <span class="sr-only">Copy PIP instructions</span>
+          </button>
+        </p>
+      </div>
+  </div>
+</div><div data-html-include="/_includes/authed/administer-project-include/google-generativeai"></div>  <div data-controller="project-tabs" class="project-tabs">
+<div class="horizontal-section horizontal-section--grey horizontal-section--no-padding">
+  <div class="site-container">
+    <nav class="project-tabs__tabs"
+         aria-label="Navigation for google-generativeai">
+      <ul class="project-tabs__list" role="tablist">
+        <li role="presentation">
+          <a id="description-tab"
+             href="#description"
+             role="tab"
+             class="project-tabs__tab project-tabs__tab--is-active"
+             aria-selected="true"
+             aria-controls="description"
+             tabindex="0"
+             data-project-tabs-target="tab"
+             data-action="project-tabs#tabClick keydown->project-tabs#tabKeydown"
+             aria-label="Project description. Focus will be moved to the description.">
+            <span>
+              <i class="fa-regular fa-rectangle-list" aria-hidden="true"></i>
+Description            </span>
+          </a>
+        </li>
+        <li role="presentation">
+          <a id="metadata-tab"
+             href="#metadata"
+             role="tab"
+             class="project-tabs__tab project-tabs__tab--mobile-only"
+             aria-selected="false"
+             aria-controls="metadata"
+             tabindex="-1"
+             data-project-tabs-target="tab"
+             data-action="project-tabs#tabClick keydown->project-tabs#tabKeydown"
+             aria-label="Metadata. Focus will be moved to the metadata panel.">
+            <span>
+              <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+Metadata            </span>
+          </a>
+        </li>
+          <li role="presentation">
+            <a id="files-tab"
+               href="#files"
+               role="tab"
+               class="project-tabs__tab"
+               aria-selected="false"
+               aria-controls="files"
+               tabindex="-1"
+               data-project-tabs-target="tab"
+               data-action="project-tabs#tabClick keydown->project-tabs#tabKeydown"
+               aria-label="Release files. Focus will be moved to the release files panel.">
+              <span>
+                <i class="fa-regular fa-circle-down" aria-hidden="true"></i>
+Release files              </span>
+            </a>
+          </li>
+          <li role="presentation">
+            <a id="security-tab"
+               href="#security"
+               role="tab"
+               class="project-tabs__tab"
+               aria-selected="false"
+               aria-controls="security"
+               tabindex="-1"
+               data-project-tabs-target="tab"
+               data-action="project-tabs#tabClick keydown->project-tabs#tabKeydown"
+               aria-label="Release security. Focus will be moved to the security panel.">
+              <span>
+                <i class="fa fa-shield-halved" aria-hidden="true"></i>
+Security              </span>
+            </a>
+          </li>
+        <li role="presentation">
+          <a id="history-tab"
+             href="#history"
+             role="tab"
+             class="project-tabs__tab"
+             aria-selected="false"
+             aria-controls="history"
+             tabindex="-1"
+             data-project-tabs-target="tab"
+             data-action="project-tabs#tabClick keydown->project-tabs#tabKeydown"
+             aria-label="Release history. Focus will be moved to the release history panel.">
+            <span>
+              <i class="fa fa-history" aria-hidden="true"></i>
+Release history            </span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</div>    <div class="site-container">
+      <div class="project-tabs__panel">
+<div id="description"
+     data-project-tabs-target="content"
+     role="tabpanel"
+     aria-labelledby="description-tab"
+     tabindex="-1">
+  <div class="project-description">
+    <div class="project-description__main">
+        <div class="project-description__content"><h1 id="user-content-deprecated-google-ai-python-sdk-for-the-gemini-api">[Deprecated] Google AI Python SDK for the Gemini API<a href="#user-content-deprecated-google-ai-python-sdk-for-the-gemini-api" rel="nofollow"></a></h1>
+<p>With Gemini 2.0, we took the chance to create a single unified SDK for all developers who want to use Google's GenAI models (Gemini, Veo, Imagen, etc). As part of that process, we took all of the feedback from this SDK and what developers like about other SDKs in the ecosystem to create the <a href="https://github.com/googleapis/python-genai" rel="nofollow">Google Gen AI SDK</a>.</p>
+<p>The full migration guide from the old SDK to new SDK is available in the <a href="https://ai.google.dev/gemini-api/docs/migrate" rel="nofollow">Gemini API docs</a>.</p>
+<p>The Gemini API docs are fully updated to show examples of the new Google Gen AI SDK. We know how disruptive an SDK change can be and don't take this change lightly, but our goal is to create an extremely simple and clear path for developers to build with our models so it felt necessary to make this change.</p>
+<p>Thank you for building with Gemini and <a href="https://discuss.ai.google.dev/c/gemini-api/4" rel="nofollow">let us know</a> if you need any help!</p>
+<p><strong>Please be advised that this repository is now considered legacy.</strong> For the latest features, performance improvements, and active development, we strongly recommend migrating to the official <strong><a href="https://github.com/googleapis/python-genai" rel="nofollow">Google Generative AI SDK for Python</a></strong>.</p>
+<p><strong>Support Plan for this Repository:</strong></p>
+<ul>
+<li><strong>Limited Maintenance:</strong> Development is now restricted to <strong>critical bug fixes only</strong>. No new features will be added.</li>
+<li><strong>Purpose:</strong> This limited support aims to provide stability for users while they transition to the new SDK.</li>
+<li><strong>End-of-Life Date:</strong> All support for this repository ended permanently on <strong>November 30, 2025</strong>.</li>
+</ul>
+<p>We encourage all users to begin planning their migration to the <a href="https://github.com/googleapis/python-genai" rel="nofollow">Google Generative AI SDK</a> to ensure continued access to the latest capabilities and support.</p>
+
+</div>
+    </div>
+    <div class="project-description__sidebar">
+<div data-html-include="/_includes/authed/edit-project-button/google-generativeai"></div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Project links</h2>
+    <div class="sidebar-section__data-block">
+      <ul class="sidebar-links">
+            <li>
+              <a class="sidebar-links__link" href="https://github.com/google/generative-ai-python" rel="nofollow">  <i class="fas fa-home" aria-hidden="true"></i>Homepage</a>
+            </li>
+      </ul>
+    </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Key dates</h2>
+  <div class="sidebar-section__content sidebar-section__content--pypi">
+    <details class="sidebar-section__data-source">
+      <summary class="sidebar-section__data-source-label"
+               title="PyPI data">PyPI data</summary>
+      <div class="sidebar-section__data-source-description">Data sourced directly from PyPI's database.</div>
+    </details>
+    <div class="sidebar-section__data-block">
+      <ul class="unstyled">
+          <li>
+              <strong>Released:</strong> <time datetime="2025-12-16T17:53:58+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Dec 16, 2025
+  </time>
+          </li>
+      </ul>
+          <span class="badge badge--success">Latest release</span>
+    </div>
+  </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">
+2 maintainers  </h2>
+  <div class="sidebar-section__content sidebar-section__content--pypi">
+    <details class="sidebar-section__data-source">
+      <summary class="sidebar-section__data-source-label"
+               title="PyPI data">PyPI data</summary>
+      <div class="sidebar-section__data-source-description">Data sourced directly from PyPI's database.</div>
+    </details>
+    <div class="sidebar-section__data-block">
+          <a class="sidebar-section__maintainer"
+     href="/user/google-ai/"
+     aria-label="google-ai">
+    <img src="https://pypi-camo.freetls.fastly.net/ade95ecf2bba83af5c67894fba2bffdb5fc993f5/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f37336438396536356561303935326537393666653361383231646630333038323f73697a653d3335"
+         srcset="https://pypi-camo.freetls.fastly.net/15ff2d8032292208bb69c2b51bb43ebe94925f2d/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f37336438396536356561303935326537393666653361383231646630333038323f73697a653d3730 2x,
+                 https://pypi-camo.freetls.fastly.net/43776704ac17a8a8b6105af4f33ee0c25938b1c1/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f37336438396536356561303935326537393666653361383231646630333038323f73697a653d313035 3x"
+         loading="lazy"
+         height="35"
+         width="35"
+         alt="Avatar for google-ai from gravatar.com"
+         title="Avatar for google-ai from gravatar.com">
+    <span>google-ai</span>
+  </a>
+
+          <a class="sidebar-section__maintainer"
+     href="/user/google_opensource/"
+     aria-label="google_opensource">
+    <img src="https://pypi-camo.freetls.fastly.net/5e0d4004991144961fcd6108e4c979833ae3af1b/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f37323837613735336262386530656466353864393334653862313063303030383f73697a653d3335"
+         srcset="https://pypi-camo.freetls.fastly.net/217c97633669de872e62e4f2e6bde898e2356c21/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f37323837613735336262386530656466353864393334653862313063303030383f73697a653d3730 2x,
+                 https://pypi-camo.freetls.fastly.net/d19fef621cc7be89f1d5d9941fc94f68a3fd2ea0/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f37323837613735336262386530656466353864393334653862313063303030383f73697a653d313035 3x"
+         loading="lazy"
+         height="35"
+         width="35"
+         alt="Avatar for google_opensource from gravatar.com"
+         title="Avatar for google_opensource from gravatar.com">
+    <span>google_opensource</span>
+  </a>
+
+    </div>
+  </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Credits</h2>
+      <div class="sidebar-section__data-block">
+          <p>
+            <strong>
+Author:            </strong>
+            <a href="mailto:googleapis-packages@google.com">Google LLC</a>
+          </p>
+      </div>
+</div><div class="sidebar-section">
+    <h2 class="sidebar-section__title">License</h2>
+    <div class="sidebar-section__data-block">
+      <p>Apache Software License (Apache 2.0)</p>
+    </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Requires</h2>
+  <div class="sidebar-section__data-block">
+    <p><strong>Python</strong> &gt;=3.9</p>
+  </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Provides Extra</h2>
+  <div class="sidebar-section__data-block">
+    <p>
+        <code>dev</code>
+    </p>
+  </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Classifiers</h2>
+  <div class="sidebar-section__data-block">
+    <ul class="sidebar-section__classifiers">
+        <li>
+          Development Status
+          <ul>
+              <li>
+                <a href="/search/?c=Development+Status+%3A%3A+7+-+Inactive">
+                  7 - Inactive
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          Intended Audience
+          <ul>
+              <li>
+                <a href="/search/?c=Intended+Audience+%3A%3A+Developers">
+                  Developers
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          License
+          <ul>
+              <li>
+                <a href="/search/?c=License+%3A%3A+OSI+Approved+%3A%3A+Apache+Software+License">
+                  OSI Approved :: Apache Software License
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          Operating System
+          <ul>
+              <li>
+                <a href="/search/?c=Operating+System+%3A%3A+OS+Independent">
+                  OS Independent
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          Programming Language
+          <ul>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python">
+                  Python
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3">
+                  Python :: 3
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.9">
+                  Python :: 3.9
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.10">
+                  Python :: 3.10
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.11">
+                  Python :: 3.11
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.12">
+                  Python :: 3.12
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.13">
+                  Python :: 3.13
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          Topic
+          <ul>
+              <li>
+                <a href="/search/?c=Topic+%3A%3A+Scientific%2FEngineering+%3A%3A+Artificial+Intelligence">
+                  Scientific/Engineering :: Artificial Intelligence
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          Typing
+          <ul>
+              <li>
+                <a href="/search/?c=Typing+%3A%3A+Typed">
+                  Typed
+                </a>
+              </li>
+          </ul>
+        </li>
+    </ul>
+  </div>
+</div><div class="sidebar-section">
+  <div class="sidebar-section"
+       data-ea-publisher="psf"
+       data-ea-type="psf"
+       data-ea-keywords="pypi-sidebar"></div>
+</div>    </div>
+  </div>
+</div><div id="metadata"
+     data-project-tabs-target="content"
+     role="tabpanel"
+     aria-labelledby="metadata-tab"
+     tabindex="-1">
+  <h2 class="page-title">Metadata</h2>
+<div data-html-include="/_includes/authed/edit-project-button/google-generativeai"></div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Project links</h2>
+    <div class="sidebar-section__data-block">
+      <ul class="sidebar-links">
+            <li>
+              <a class="sidebar-links__link" href="https://github.com/google/generative-ai-python" rel="nofollow">  <i class="fas fa-home" aria-hidden="true"></i>Homepage</a>
+            </li>
+      </ul>
+    </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Key dates</h2>
+  <div class="sidebar-section__content sidebar-section__content--pypi">
+    <details class="sidebar-section__data-source">
+      <summary class="sidebar-section__data-source-label"
+               title="PyPI data">PyPI data</summary>
+      <div class="sidebar-section__data-source-description">Data sourced directly from PyPI's database.</div>
+    </details>
+    <div class="sidebar-section__data-block">
+      <ul class="unstyled">
+          <li>
+              <strong>Released:</strong> <time datetime="2025-12-16T17:53:58+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Dec 16, 2025
+  </time>
+          </li>
+      </ul>
+          <span class="badge badge--success">Latest release</span>
+    </div>
+  </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">
+2 maintainers  </h2>
+  <div class="sidebar-section__content sidebar-section__content--pypi">
+    <details class="sidebar-section__data-source">
+      <summary class="sidebar-section__data-source-label"
+               title="PyPI data">PyPI data</summary>
+      <div class="sidebar-section__data-source-description">Data sourced directly from PyPI's database.</div>
+    </details>
+    <div class="sidebar-section__data-block">
+          <a class="sidebar-section__maintainer"
+     href="/user/google-ai/"
+     aria-label="google-ai">
+    <img src="https://pypi-camo.freetls.fastly.net/ade95ecf2bba83af5c67894fba2bffdb5fc993f5/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f37336438396536356561303935326537393666653361383231646630333038323f73697a653d3335"
+         srcset="https://pypi-camo.freetls.fastly.net/15ff2d8032292208bb69c2b51bb43ebe94925f2d/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f37336438396536356561303935326537393666653361383231646630333038323f73697a653d3730 2x,
+                 https://pypi-camo.freetls.fastly.net/43776704ac17a8a8b6105af4f33ee0c25938b1c1/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f37336438396536356561303935326537393666653361383231646630333038323f73697a653d313035 3x"
+         loading="lazy"
+         height="35"
+         width="35"
+         alt="Avatar for google-ai from gravatar.com"
+         title="Avatar for google-ai from gravatar.com">
+    <span>google-ai</span>
+  </a>
+
+          <a class="sidebar-section__maintainer"
+     href="/user/google_opensource/"
+     aria-label="google_opensource">
+    <img src="https://pypi-camo.freetls.fastly.net/5e0d4004991144961fcd6108e4c979833ae3af1b/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f37323837613735336262386530656466353864393334653862313063303030383f73697a653d3335"
+         srcset="https://pypi-camo.freetls.fastly.net/217c97633669de872e62e4f2e6bde898e2356c21/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f37323837613735336262386530656466353864393334653862313063303030383f73697a653d3730 2x,
+                 https://pypi-camo.freetls.fastly.net/d19fef621cc7be89f1d5d9941fc94f68a3fd2ea0/68747470733a2f2f7365637572652e67726176617461722e636f6d2f6176617461722f37323837613735336262386530656466353864393334653862313063303030383f73697a653d313035 3x"
+         loading="lazy"
+         height="35"
+         width="35"
+         alt="Avatar for google_opensource from gravatar.com"
+         title="Avatar for google_opensource from gravatar.com">
+    <span>google_opensource</span>
+  </a>
+
+    </div>
+  </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Credits</h2>
+      <div class="sidebar-section__data-block">
+          <p>
+            <strong>
+Author:            </strong>
+            <a href="mailto:googleapis-packages@google.com">Google LLC</a>
+          </p>
+      </div>
+</div><div class="sidebar-section">
+    <h2 class="sidebar-section__title">License</h2>
+    <div class="sidebar-section__data-block">
+      <p>Apache Software License (Apache 2.0)</p>
+    </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Requires</h2>
+  <div class="sidebar-section__data-block">
+    <p><strong>Python</strong> &gt;=3.9</p>
+  </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Provides Extra</h2>
+  <div class="sidebar-section__data-block">
+    <p>
+        <code>dev</code>
+    </p>
+  </div>
+</div><div class="sidebar-section">
+  <h2 class="sidebar-section__title">Classifiers</h2>
+  <div class="sidebar-section__data-block">
+    <ul class="sidebar-section__classifiers">
+        <li>
+          Development Status
+          <ul>
+              <li>
+                <a href="/search/?c=Development+Status+%3A%3A+7+-+Inactive">
+                  7 - Inactive
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          Intended Audience
+          <ul>
+              <li>
+                <a href="/search/?c=Intended+Audience+%3A%3A+Developers">
+                  Developers
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          License
+          <ul>
+              <li>
+                <a href="/search/?c=License+%3A%3A+OSI+Approved+%3A%3A+Apache+Software+License">
+                  OSI Approved :: Apache Software License
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          Operating System
+          <ul>
+              <li>
+                <a href="/search/?c=Operating+System+%3A%3A+OS+Independent">
+                  OS Independent
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          Programming Language
+          <ul>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python">
+                  Python
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3">
+                  Python :: 3
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.9">
+                  Python :: 3.9
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.10">
+                  Python :: 3.10
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.11">
+                  Python :: 3.11
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.12">
+                  Python :: 3.12
+                </a>
+              </li>
+              <li>
+                <a href="/search/?c=Programming+Language+%3A%3A+Python+%3A%3A+3.13">
+                  Python :: 3.13
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          Topic
+          <ul>
+              <li>
+                <a href="/search/?c=Topic+%3A%3A+Scientific%2FEngineering+%3A%3A+Artificial+Intelligence">
+                  Scientific/Engineering :: Artificial Intelligence
+                </a>
+              </li>
+          </ul>
+        </li>
+        <li>
+          Typing
+          <ul>
+              <li>
+                <a href="/search/?c=Typing+%3A%3A+Typed">
+                  Typed
+                </a>
+              </li>
+          </ul>
+        </li>
+    </ul>
+  </div>
+</div><div class="sidebar-section">
+  <div class="sidebar-section"
+       data-ea-publisher="psf"
+       data-ea-type="psf"
+       data-ea-keywords="pypi-sidebar"></div>
+</div></div>  <div id="files"
+       data-project-tabs-target="content"
+       role="tabpanel"
+       aria-labelledby="files-tab"
+       tabindex="-1"
+       data-controller="filter-list">
+    <h2 class="page-title">Release files for google-generativeai 0.8.6</h2>
+    <p>
+For a detailed explanation of source distributions (sdists) and built distributions (wheels), please see the <a href="https://packaging.python.org/en/latest/discussions/package-formats/#package-formats" title="External link" target="_blank" rel="noopener">package formats documentation</a>.    </p>
+    <h3>
+      <i class="fa-solid fa-cube" aria-hidden="true"></i>
+Built distribution (wheel)  </h3>
+  <table class="table table--files">
+    <caption class="sr-only">Table of built distributions (wheels) for google-generativeai 0.8.6</caption>
+    <thead>
+      <tr>
+        <th scope="col">File</th>
+        <th scope="col" class="table__filter-col">
+Interpreter        </th>
+        <th scope="col" class="table__filter-col">
+ABI        </th>
+        <th scope="col" class="table__filter-col">
+Platform        </th>
+        <th scope="col">
+          <span class="sr-only">Actions</span>
+          <a href="https://pypi.org/project/google-generativeai/#files"
+             data-action="filter-list#filterClear"
+             data-filter-list-target="clear"
+             class="hidden button button--link">Reset</a>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+        <tr class="file-row"
+ data-filter-list-target="item" data-filtered-target-filename='["google_generativeai-0.8.6-py3-none-any.whl", "Python 3"]'  data-filtered-target-interpreter='["py3"]'  data-filtered-target-abi='["none"]'  data-filtered-target-platform='["any"]'  data-filtered-target-other='[]' >
+          <td>
+            <span class="file-info__name">
+              <a href="https://files.pythonhosted.org/packages/97/0f/ef33b5bb71437966590c6297104c81051feae95d54b11ece08533ef937d3/google_generativeai-0.8.6-py3-none-any.whl"><i class="fa-regular fa-circle-down" aria-hidden="true"></i> <span>google_generativeai-0.8.6-py3-none-any.whl</span></a>
+            </span>
+            <span class="file-info__metadata">
+              <span class="file-info__meta">155.1 kB</span>
+              <span class="file-info__meta-divider" aria-hidden="true"></span>
+                <span class="file-info__meta">
+                  <i class="fa-regular fa-calendar" aria-hidden="true"></i>
+                  <time datetime="2025-12-16T17:53:58+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Dec 16, 2025
+  </time>
+                </span>
+              <span class="file-info__meta-divider" aria-hidden="true"></span>
+              <span class="file-info__meta">  <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i> Without provenance</span>
+            </span>
+          </td>
+            <td class="table__filter-col">
+              Python 3
+            </td>
+            <td class="table__filter-col">
+              none
+            </td>
+            <td class="table__filter-col">
+              any
+            </td>
+          <td>
+            <a href="#google_generativeai-0.8.6-py3-none-any.whl"
+               id="google_generativeai-0.8.6-py3-none-any.whl-tab"
+               class="button button--small button--outline file-info__details-button"
+               data-project-tabs-target="tab"
+               data-action="project-tabs#tabClick">Details <span class="sr-only">for google_generativeai-0.8.6-py3-none-any.whl</span></a>
+          </td>
+        </tr>
+    </tbody>
+  </table>
+</div>
+<div id="google_generativeai-0.8.6-py3-none-any.whl"
+     data-project-tabs-target="content"
+     tabindex="-1">
+  <h2 class="page-title">
+    <a href="#files"
+       data-project-tabs-target="tab"
+       data-action="project-tabs#tabClick">Release files</a>
+    / google_generativeai-0.8.6-py3-none-any.whl
+  </h2>
+  <table class="table table--information">
+    <tbody>
+      <tr>
+        <th scope="row">Download URL</th>
+        <td class="file-download">
+          <a href="https://files.pythonhosted.org/packages/97/0f/ef33b5bb71437966590c6297104c81051feae95d54b11ece08533ef937d3/google_generativeai-0.8.6-py3-none-any.whl">
+            <i class="fa-regular fa-circle-down" aria-hidden="true"></i>
+            <span>google_generativeai-0.8.6-py3-none-any.whl</span>
+          </a>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Size</th>
+        <td>155.1 kB</td>
+      </tr>
+        <tr>
+          <th scope="row">Tags</th>
+          <td class="file-tags">
+                <span class="badge badge--neutral badge--no-uppercase">Python 3</span>
+          </td>
+        </tr>
+      <tr data-controller="clipboard">
+        <th scope="row">
+SHA-256 checksum          <br>
+          <a href="https://pip.pypa.io/en/stable/topics/secure-installs/#hash-checking-mode"
+             title="External link"
+             target="_blank"
+             rel="noopener">How to use checksums</a>
+        </th>
+        <td>
+          <code class="code-block code-block--with-copy">
+            <span data-clipboard-target="source">37a0eaaa95e5bbf888828e20a4a1b2c196cc9527d194706e58a68ff388aeb0fa</span>
+            <button type="button"
+                    class="button button--small copy-tooltip copy-tooltip-w"
+                    data-action="clipboard#copy"
+                    data-clipboard-target="tooltip"
+                    data-clipboard-tooltip-value="Copy to clipboard">
+              <i class="fa-regular fa-copy" aria-hidden="true"></i>
+              <span class="sr-only">Copy SHA-256 checksum</span>
+            </button>
+          </code>
+        </td>
+      </tr>
+      <tr data-controller="clipboard">
+        <th scope="row">
+BLAKE2b-256 checksum          <br>
+          <a href="https://pip.pypa.io/en/stable/topics/secure-installs/#hash-checking-mode"
+             title="External link"
+             target="_blank"
+             rel="noopener">How to use checksums</a>
+        </th>
+        <td>
+          <code class="code-block code-block--with-copy">
+            <span data-clipboard-target="source">970fef33b5bb71437966590c6297104c81051feae95d54b11ece08533ef937d3</span>
+            <button type="button"
+                    class="button button--small copy-tooltip copy-tooltip-w"
+                    data-action="clipboard#copy"
+                    data-clipboard-target="tooltip"
+                    data-clipboard-tooltip-value="Copy to clipboard">
+              <i class="fa-regular fa-copy" aria-hidden="true"></i>
+              <span class="sr-only">Copy BLAKE2b-256 checksum</span>
+            </button>
+          </code>
+        </td>
+      </tr>
+      <tr>
+        <th scope="row">Upload date</th>
+        <td><time datetime="2025-12-16T17:53:58+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Dec 16, 2025
+  </time></td>
+      </tr>
+      <tr>
+        <th scope="row">
+Uploaded using Trusted Publishing?          <br>
+          <a href="https://docs.pypi.org/trusted-publishers/">What is trusted publishing?</a>
+        </th>
+        <td>
+No        </td>
+      </tr>
+        <tr>
+          <th scope="row">Uploaded via</th>
+          <td>
+            <code class="code-block code-block--tight">twine/6.1.0 CPython/3.13.7</code>
+          </td>
+        </tr>
+    </tbody>
+  </table>
+</div><div id="security"
+     data-project-tabs-target="content"
+     role="tabpanel"
+     aria-labelledby="security-tab"
+     tabindex="-1">
+  <div class="split-layout">
+    <h2 class="page-title no-bottom-padding margin-bottom">Security for google-generativeai 0.8.6</h2>
+    <div>
+      <a class="button button--outline"
+         href="https://pypi.org/project/google-generativeai/submit-malware-report/"
+         rel="nofollow">Report project as malware</a>
+    </div>
+  </div>
+  <h3 class="no-top-margin">Provenance</h3>
+  <p>
+<strong>Provenance</strong> describes where a file came from. On PyPI, provenance is shared via <strong>attestations</strong>, which provide a verifiable record of the build or publishing details. <a href="https://docs.pypi.org/using-pypi/package-security/provenance/">View details, limitations and caveats.</a>  </p>
+  <div class="provenance-status">
+<div class="callout-block">
+  <h4 class="callout-block__heading">
+    <i class="fa-solid fa-circle-info primary" aria-hidden="true"></i>
+No provenance found  </h4>
+  <p>None of the files in this release were uploaded with provenance metadata.</p>
+</div>  </div>
+  <h3>A note on package security</h3>
+  <p>
+PyPI is a repository for distributing packages, not a service for auditing them. While third-party security researchers and our staff do their best to detect and remove malicious packages, PyPI cannot guarantee the quality, security or suitability of any given package.  </p>
+  <p>
+To learn more about protecting yourself from malicious actors, visit our <a href="https://docs.pypi.org/using-pypi/package-security/introduction/">package security documentation</a>.  </p>
+</div><div id="history"
+     data-project-tabs-target="content"
+     role="tabpanel"
+     aria-labelledby="history-tab"
+     tabindex="-1">
+  <h2 class="page-title split-layout">
+    <span>Release history</span>
+    <span class="reset-text margin-top">
+      <a href="https://docs.pypi.org/api/feeds/#project-releases-feed">Release notifications</a> |
+      <a href="/rss/project/google-generativeai/releases.xml">RSS feed <i class="fa fa-rss" aria-hidden="true"></i></a>
+    </span>
+  </h2>
+  <div class="release-timeline">
+      <div class="release release--current">
+        <div class="release__current-badge">
+            <span class="badge">This release</span>
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/blue-cube.572a5bfb.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.8.6/">0.8.6</a>
+                <span class="badge">This release</span>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2025-12-16T17:53:58+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Dec 16, 2025
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.8.6/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.8.6/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.8.5/">0.8.5</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2025-04-17T00:40:00+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Apr 17, 2025
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.8.5/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.8.5/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.8.4/">0.8.4</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2025-01-21T00:51:50+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jan 21, 2025
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.8.4/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.8.4/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.8.3/">0.8.3</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2024-10-07T15:46:08+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Oct 7, 2024
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.8.3/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.8.3/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.8.2/">0.8.2</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2024-09-24T15:37:40+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Sep 24, 2024
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.8.2/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.8.2/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.8.1/">0.8.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2024-09-12T16:58:01+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Sep 12, 2024
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.8.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.8.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.8.0/">0.8.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2024-09-10T17:00:08+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Sep 10, 2024
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.8.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.8.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.7.2/">0.7.2</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2024-07-08T21:01:55+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jul 8, 2024
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.7.2/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.7.2/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.7.1/">0.7.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2024-06-27T00:53:08+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jun 27, 2024
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.7.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.7.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.7.0/">0.7.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2024-06-17T23:15:23+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jun 17, 2024
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.7.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.7.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.6.0/">0.6.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2024-06-03T16:57:18+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Jun 3, 2024
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.6.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.6.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.5.4/">0.5.4</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2024-05-17T01:25:53+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    May 17, 2024
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.5.4/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.5.4/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.5.3/">0.5.3</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2024-05-13T20:59:47+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    May 13, 2024
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.5.3/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.5.3/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.5.2/">0.5.2</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2024-04-18T21:11:40+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Apr 18, 2024
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.5.2/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.5.2/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.5.1/">0.5.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2024-04-16T18:40:11+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Apr 16, 2024
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.5.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.5.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.5.0/">0.5.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2024-04-08T21:12:50+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Apr 8, 2024
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.5.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.5.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.4.1/">0.4.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2024-03-13T16:12:53+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Mar 13, 2024
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.4.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.4.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.4.0/">0.4.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2024-02-29T21:54:20+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Feb 29, 2024
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.4.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.4.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.3.2/">0.3.2</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2023-12-20T06:03:42+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Dec 20, 2023
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.3.2/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.3.2/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.3.1/">0.3.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2023-12-13T14:55:15+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Dec 13, 2023
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.3.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.3.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.3.0/">0.3.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2023-12-12T22:52:18+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Dec 12, 2023
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.3.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.3.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.2.2/">0.2.2</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2023-10-23T17:47:28+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Oct 23, 2023
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.2.2/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.2.2/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.2.1/">0.2.1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2023-10-03T14:37:35+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Oct 3, 2023
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.2.1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.2.1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.2.0/">0.2.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2023-09-21T19:19:06+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    Sep 21, 2023
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.2.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.2.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.1.0/">0.1.0</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2023-05-26T20:57:22+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    May 26, 2023
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.1.0/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.1.0/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release release--pre-release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+            <div class="release__card-header">
+              <a href="https://docs.pypi.org/using-pypi/pypi-basics/#pre-release"><i class="fa fa-flask" aria-hidden="true"></i> <span>Pre-release</span></a>
+            </div>
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.1.0rc3/">0.1.0rc3</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2023-05-19T08:47:16+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    May 19, 2023
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.1.0rc3/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.1.0rc3/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+      <div class="release release--yanked">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+            <div class="release__card-header">
+              <a href="https://docs.pypi.org/using-pypi/pypi-basics/#yanked-release"
+title="Release yanked on Jun 12, 2023"><i class="fa fa-ban" aria-hidden="true"></i> <span>Yanked</span></a>
+            </div>
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.1.0rc2/">0.1.0rc2</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2023-05-08T23:43:16+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    May 8, 2023
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.1.0rc2/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.1.0rc2/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+            <div class="release__card-footer">
+              <p><strong>Yanked reason:</strong> Release is marked as supporting Py3.8, but in practice it requires 3.9</p>
+            </div>
+        </div>
+      </div>
+      <div class="release release--pre-release">
+        <div class="release__current-badge">
+        </div>
+        <div class="release__graphic">
+            <div class="release__line"></div>
+            <img class="release__node" alt="" src="https://pypi.org/static/images/white-cube.2351a86c.svg">
+        </div>
+        <div class="release__card">
+            <div class="release__card-header">
+              <a href="https://docs.pypi.org/using-pypi/pypi-basics/#pre-release"><i class="fa fa-flask" aria-hidden="true"></i> <span>Pre-release</span></a>
+            </div>
+          <div class="release__card-body">
+            <h3 class="release__version">
+              <a href="/project/google-generativeai/0.1.0rc1/">0.1.0rc1</a>
+            </h3>
+            <p class="release__meta">
+              <span class="release__date"><i class="fa-regular fa-calendar" aria-hidden="true"></i> <time datetime="2023-05-03T23:00:52+0000"
+        data-controller="localized-time"
+        data-localized-time-relative="true"
+        data-localized-time-show-time="false">
+    May 3, 2023
+  </time></span>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.1.0rc1/#files"><i class="fa-regular fa-circle-down" aria-hidden="true"></i>1 release file</a>
+                <span class="release__meta-divider" aria-hidden="true"></span>
+                <a href="/project/google-generativeai/0.1.0rc1/#security">
+                    <i class="fa-solid fa-circle-xmark muted" aria-hidden="true"></i>No provenance                </a>
+            </p>
+          </div>
+        </div>
+      </div>
+  </div>
+</div>      </div>
+    </div>
+  </div>
+</main>
+<footer class="footer">
+  <div class="footer__inner">
+    <div class="footer__left">
+      <a class="footer__logo" href="/">
+        <img src="/static/images/white-cube.2351a86c.svg"
+             alt=""
+             class="-js-white-cube">
+        <span>PyPI</span>
+      </a>
+      <p class="footer__tagline">Developed and maintained by the <a href="https://www.python.org/psf/" title="External link" target="_blank" rel="noopener">Python Software Foundation</a> and Python community, for the Python community.</p>
+        <p class="footer__status">
+          <span class="footer__status-dot" aria-hidden="true"></span>
+          <a href="https://status.python.org/"
+             title="External link"
+             target="_blank"
+             rel="noopener">Status: <span data-statuspage-domain="https://2p66nmmycsj3.statuspage.io">all systems operational</span></a>
+        </p>
+      <div class="footer__donate">
+        <a class="button button--small" href="https://donate.pypi.org">Donate today!</a>
+      </div>
+    </div>
+    <div class="footer__right">
+      <div class="footer__menu">
+        <h2>Help</h2>
+        <nav aria-label="Help navigation">
+          <ul>
+            <li>
+              <a href="https://docs.pypi.org/">PyPI documentation</a>
+            </li>
+            <li>
+              <a href="https://docs.pypi.org/about/getting-help/">Getting help</a>
+            </li>
+            <li>
+              <a href="https://packaging.python.org/tutorials/installing-packages/"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Installing packages</a>
+            </li>
+            <li>
+              <a href="https://packaging.python.org/tutorials/packaging-projects/"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Uploading packages</a>
+            </li>
+            <li>
+              <a href="https://packaging.python.org/"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Packaging user guide</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__menu">
+        <h2>About PyPI</h2>
+        <nav aria-label="About PyPI navigation">
+          <ul>
+            <li>
+              <a href="https://blog.pypi.org">PyPI blog</a>
+            </li>
+            <li>
+              <a href="https://dtdg.co/pypi"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Infrastructure dashboard</a>
+            </li>
+            <li>
+              <a href="/stats/">Statistics</a>
+            </li>
+            <li>
+              <a href="/trademarks/">Logos & trademarks</a>
+            </li>
+            <li>
+              <a href="/sponsors/">Our sponsors</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__menu">
+        <h2>Contributing to PyPI</h2>
+        <nav aria-label="How to contribute navigation">
+          <ul>
+            <li>
+              <a href="https://docs.pypi.org/about/contributing/#reporting-bugs">Bugs and feedback</a>
+            </li>
+            <li>
+              <a href="https://github.com/pypi/warehouse"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Contribute on GitHub</a>
+            </li>
+            <li>
+              <a href="https://hosted.weblate.org/projects/pypa/warehouse/"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Translate PyPI</a>
+            </li>
+            <li>
+              <a href="/sponsors/">Sponsor PyPI</a>
+            </li>
+            <li>
+              <a href="https://github.com/pypi/warehouse/graphs/contributors"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Development credits</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+      <div class="footer__menu">
+        <h2>Using PyPI</h2>
+        <nav aria-label="Using PyPI navigation">
+          <ul>
+            <li>
+              <a href="https://policies.python.org/pypi.org/Terms-of-Service/"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Terms of Service</a>
+            </li>
+            <li>
+              <a href="/security/">Report security issue</a>
+            </li>
+            <li>
+              <a href="https://policies.python.org/python.org/code-of-conduct/"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Code of conduct</a>
+            </li>
+            <li>
+              <a href="https://policies.python.org/pypi.org/Privacy-Notice/"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Privacy Notice</a>
+            </li>
+            <li>
+              <a href="https://policies.python.org/pypi.org/Acceptable-Use-Policy/"
+                 title="External link"
+                 target="_blank"
+                 rel="noopener">Acceptable Use Policy</a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div class="footer__switch-viewport hide-on-desktop">
+    <button type="button"
+            class="button button--small button--switch-to-desktop hidden"
+            data-viewport-toggle-target="switchToDesktop"
+            data-action="viewport-toggle#switchToDesktop">Switch to desktop version</button>
+  </div>
+</footer>
+<div class="sponsors">
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://www.anthropic.com/">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/0e16ff2846ab7bc04f1e52d760b072c987232f52/68747470733a2f2f73332e6475616c737461636b2e75732d656173742d322e616d617a6f6e6177732e636f6d2f707974686f6e646f746f72672d6173736574732f6d656469612f73706f6e736f725f7765625f6c6f676f732f416e7468726f7069635f6c6f676f5f2d5f536c6174652e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Anthropic, PBC</span>
+        <span class="sponsors__description">Visionary sponsor</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://www.techatbloomberg.com/">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/2056e7cc45e271b6b509980e9ff24b8b6346f2f4/68747470733a2f2f73332e6475616c737461636b2e75732d656173742d322e616d617a6f6e6177732e636f6d2f707974686f6e646f746f72672d6173736574732f6d656469612f73706f6e736f725f7765625f6c6f676f732f626c6f6f6d626572672e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Bloomberg</span>
+        <span class="sponsors__description">Visionary sponsor</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://www.hudsonrivertrading.com/careers/">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/7e24ecafc35532bbd56c7c91521ea6701110c742/68747470733a2f2f73332e6475616c737461636b2e75732d656173742d322e616d617a6f6e6177732e636f6d2f707974686f6e646f746f72672d6173736574732f6d656469612f73706f6e736f725f7765625f6c6f676f732f6872742e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Hudson River Trading</span>
+        <span class="sponsors__description">Visionary sponsor</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://about.facebook.com/meta/">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/6f7cbf25b7d9ee146661528e012e8fa51d6f3337/68747470733a2f2f73332e6475616c737461636b2e75732d656173742d322e616d617a6f6e6177732e636f6d2f707974686f6e646f746f72672d6173736574732f6d656469612f73706f6e736f725f7765625f6c6f676f732f4d6574615f6c6f636b75705f706f7369746976655f7072696d6172795f5247425f636f70795f68546b493532472e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Meta</span>
+        <span class="sponsors__description">Visionary sponsor</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://developer.nvidia.com">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/22baa32a7b36b109ce052634015d878f5d029280/68747470733a2f2f73332e6475616c737461636b2e75732d656173742d322e616d617a6f6e6177732e636f6d2f707974686f6e646f746f72672d6173736574732f6d656469612f73706f6e736f725f7765625f6c6f676f732f6e76696469612e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">NVIDIA</span>
+        <span class="sponsors__description">Visionary sponsor</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://aka.ms/python">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/34ebcaca9a4316e862f2f7641b12534f0cb81bf1/68747470733a2f2f73332e6475616c737461636b2e75732d656173742d322e616d617a6f6e6177732e636f6d2f707974686f6e646f746f72672d6173736574732f6d656469612f73706f6e736f725f7765625f6c6f676f732f6d6963726f736f66742e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Microsoft</span>
+        <span class="sponsors__description">Sustainability sponsor</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://depot.dev">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/237c8773674b9f8beff9f894a07424e3b579cd6a/68747470733a2f2f73746f726167652e676f6f676c65617069732e636f6d2f707970692d6173736574732f73706f6e736f726c6f676f732f6465706f742d636f6c6f722d6c6f676f2d35567a75416e7a6b2e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Depot</span>
+        <span class="sponsors__description">Continuous Integration</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://aws.amazon.com/">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/f0e9bd2edb2aa1c533d61b0d4fda0ee761bef88a/68747470733a2f2f73746f726167652e676f6f676c65617069732e636f6d2f707970692d6173736574732f73706f6e736f726c6f676f732f6177732d636f6c6f722d6c6f676f2d416c6f43525230612e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">AWS</span>
+        <span class="sponsors__description">Cloud computing and Security Sponsor</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://www.datadoghq.com/">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/530379bec76c3440bd94a24092f49e27323ad0d7/68747470733a2f2f73746f726167652e676f6f676c65617069732e636f6d2f707970692d6173736574732f73706f6e736f726c6f676f732f64617461646f672d636f6c6f722d6c6f676f2d71616563774a67722e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Datadog</span>
+        <span class="sponsors__description">Monitoring</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://www.fastly.com/">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/9706778018adad6f5bf682f55d7bbc226abe551c/68747470733a2f2f73746f726167652e676f6f676c65617069732e636f6d2f707970692d6173736574732f73706f6e736f726c6f676f732f666173746c792d636f6c6f722d6c6f676f2d766c6d424c33654c2e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Fastly</span>
+        <span class="sponsors__description">CDN</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://careers.google.com/">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/522342e78db3080c18697369dde99a0ed7925e86/68747470733a2f2f73746f726167652e676f6f676c65617069732e636f6d2f707970692d6173736574732f73706f6e736f726c6f676f732f676f6f676c652d636f6c6f722d6c6f676f2d32755437496c54702e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Google</span>
+        <span class="sponsors__description">Download Analytics</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://sentry.io/for/python/?utm_source=pypi&amp;utm_medium=paid-community&amp;utm_campaign=python-na-evergreen&amp;utm_content=static-ad-pypi-sponsor-learnmore">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/f2a422796f8e4d51d60d7030b7973aa1651bd096/68747470733a2f2f73746f726167652e676f6f676c65617069732e636f6d2f707970692d6173736574732f73706f6e736f726c6f676f732f73656e7472792d636f6c6f722d6c6f676f2d346e306a654878502e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">Sentry</span>
+        <span class="sponsors__description">Error logging</span>
+      </a>
+      <a class="sponsors__sponsor"
+         target="_blank"
+         rel="noopener"
+         href="https://statuspage.io">
+        <span class="sponsors__image"><img src="https://pypi-camo.freetls.fastly.net/b0ba0741ac65afcb01ebb4bbf0634c54b8a15827/68747470733a2f2f73746f726167652e676f6f676c65617069732e636f6d2f707970692d6173736574732f73706f6e736f726c6f676f732f737461747573706167652d636f6c6f722d6c6f676f2d423232436b746e6b2e706e67" alt="" loading="lazy"></span>
+        <span class="sponsors__name">StatusPage</span>
+        <span class="sponsors__description">Status page</span>
+      </a>
+</div><div class="legal-footer">
+  <ul>
+    <li>"PyPI", "Python Package Index", and the blocks logos are registered <a href="/trademarks/">trademarks</a> of the <a href="https://www.python.org/psf-landing" target="_blank" rel="noopener">Python Software Foundation</a>.</li>
+    <li>
+      © 2026 <a href="https://www.python.org/psf-landing/"
+    title="External link"
+    target="_blank"
+    rel="noopener">Python Software Foundation</a>
+    </li>
+    <li>
+      <a href="/sitemap/">Site map</a>
+    </li>
+      <li>
+Deployed from <a href="https://github.com/pypi/warehouse/commit/a7d49009d5b786f78ffe08823c4a47f0812ad2c2" title="External link" target="_blank" rel="noopener"><code>a7d4900</code></a>      </li>
+  </ul>
+</div>
+</body>
+</html>

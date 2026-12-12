@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { gzipSync } from "node:zlib";
-import * as esbuild from "esbuild";
+import { bundleNpmData, npmBundleBudget } from "../tools/bundle-size.js";
 import { BUNDLED_ECOSYSTEMS } from "../src/data-bundle.js";
 import { createEbb } from "../src/create.js";
 import { check, checkAll, replacementFor, rulesFor } from "../src/index.js";
@@ -93,31 +93,8 @@ test("root exports continue loading all data", () => {
 });
 
 test("esbuild tree-shaking bundles only the requested ecosystem data module", async () => {
-  // Bundle a script that only imports @velella/ebb/data/npm
-  const testEntry = `
-import npmRules from "./dist/src/data/ecosystems/npm.js";
-console.log(npmRules.length);
-`;
-
-  const buildResult = await esbuild.build({
-    stdin: {
-      contents: testEntry,
-      resolveDir: process.cwd(),
-      loader: "ts",
-    },
-    bundle: true,
-    format: "esm",
-    write: false,
-    // Measure the deployed whitespace-compacted bundle while retaining rule IDs for assertions.
-    minifyWhitespace: true,
-    metafile: true,
-    treeShaking: true,
-  });
-
-  const bundledCode = buildResult.outputFiles[0]!.text;
-  const registryInputs = Object.keys(buildResult.metafile!.inputs).filter((path) =>
-    /^registry\/[^/]+\.json$/u.test(path),
-  );
+  const { text: bundledCode, bytes, inputs } = await bundleNpmData();
+  const registryInputs = inputs.filter((path) => /^registry\/[^/]+\.json$/u.test(path));
   assert.deepEqual(registryInputs, ["registry/npm.json"]);
 
   // The bundle must contain npm identifiers
@@ -132,8 +109,7 @@ console.log(npmRules.length);
   assert.ok(!bundledCode.includes("elixir.otp.eol"), "bundle should tree-shake away elixir rules");
 
   // The measured 911 KB includes the npm machine-gate trail.
-  const bundleBytes = Buffer.byteLength(bundledCode, "utf8");
-  assert.ok(bundleBytes < 950_000, `expected npm bundle < 950 KB, got ${bundleBytes}`);
+  assert.ok(bytes < npmBundleBudget, `expected npm bundle < 950 KB, got ${bytes}`);
 });
 
 test("measures bundle size per ecosystem", async () => {

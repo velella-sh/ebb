@@ -16,6 +16,12 @@ import { renderCoverageCard } from "./card.js";
 import { endoflifeOverlap, renderEndoflifeOverlap } from "./eoldate-overlap.js";
 import { buildGaps, gapKinds, type ProductRequest, renderGaps, type SourceHealth } from "./gaps.js";
 import { archiveWeeks, type CoverageWeek, loadWeeks, weekOf } from "./history.js";
+import {
+  readRegistriesRest,
+  registryRestCoverage,
+  renderRegistriesRest,
+  type RegistriesRestCoverage,
+} from "./registries-rest.js";
 import { type ExpectedRuntime, loadExpectedRuntimes } from "./runtimes.js";
 import {
   newestTopPackages,
@@ -38,6 +44,7 @@ interface Inputs {
   requests?: readonly ProductRequest[] | undefined;
   overlap?: ReturnType<typeof endoflifeOverlap>;
   topPackages?: TopPackageMetrics;
+  registryExpansion?: RegistriesRestCoverage;
 }
 
 const countBy = (values: readonly string[]) =>
@@ -128,6 +135,14 @@ export function buildCoverage(input: Inputs) {
     gaps,
     ...(input.overlap ? { overlap: input.overlap } : {}),
     ...(input.topPackages ? { topPackages: input.topPackages } : {}),
+    ...(input.registryExpansion
+      ? {
+          registryExpansion: {
+            ...input.registryExpansion,
+            coverage: registryRestCoverage(input.registryExpansion.measurements, rules),
+          },
+        }
+      : {}),
   };
 }
 
@@ -170,6 +185,7 @@ export function renderCoverage(report: Coverage, history: readonly CoverageWeek[
     "",
     ...(report.overlap ? renderEndoflifeOverlap(report.overlap) : []),
     ...(report.topPackages ? renderTopPackages(report.topPackages) : []),
+    ...(report.registryExpansion ? renderRegistriesRest(report.registryExpansion) : []),
     "## Recorded weekly trend",
     "",
     "| Week (UTC) | Data version | Rules | Components | Recorded gaps | Product requests |",
@@ -193,7 +209,7 @@ async function loadCoverageInputs(
   checkout: string,
   requestsFile?: string,
 ): Promise<Inputs> {
-  const [rules, log, bundle, lock, runtimes, aliases, products, topPackages] = await Promise.all([
+  const [rules, log, bundle, lock, runtimes, aliases, products, topPackages, registryExpansion] = await Promise.all([
     readSiteRelease(input),
     readSiteReleaseLog(input),
     readFile(input.bundlePath),
@@ -202,6 +218,10 @@ async function loadCoverageInputs(
     readFile(join(root, "registry/aliases.json"), "utf8"),
     readFile(join(root, "tools/coverage/endoflife-products.json"), "utf8"),
     newestTopPackages(join(root, TOP_PACKAGES_DIRECTORY), asOf),
+    readRegistriesRest(root).catch((error: NodeJS.ErrnoException) => {
+      if (error.code !== "ENOENT") throw error;
+      return undefined;
+    }),
   ]);
   if (sha(bundle) !== input.sha256 || !log.at(-1) || log.at(-1)!.createdAt.slice(0, 10) > asOf) {
     throw new Error("Coverage needs explicitly pinned, signed data no later than the UTC reference date.");
@@ -245,6 +265,7 @@ async function loadCoverageInputs(
     requests,
     overlap: endoflifeOverlap(JSON.parse(products), (JSON.parse(aliases) as { aliases: AliasEntry[] }).aliases, rules),
     ...(topPackages ? { topPackages } : {}),
+    ...(registryExpansion && registryExpansion.observedAt <= asOf ? { registryExpansion } : {}),
   };
 }
 

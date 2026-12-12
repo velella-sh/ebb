@@ -77,11 +77,16 @@ function hashFields(fields: object): string {
     .slice(0, 16);
 }
 
+function deadlineEvidence(value: RegistryV2Rule["noDeadline"]) {
+  return value && { reason: value.reason, source: value.source };
+}
+
 /** A stable digest of the draft's claims and sources, excluding review and retrieval metadata. */
 export function fingerprint(rule: RegistryV2Rule): string {
   const { provenance: _provenance, sources, ...rest } = rule;
   return hashFields({
     ...rest,
+    ...(rule.noDeadline && { noDeadline: deadlineEvidence(rule.noDeadline) }),
     sources: sources.map(({ accessedAt: _accessedAt, ...source }) => source),
   });
 }
@@ -90,8 +95,11 @@ function agreesWithAcknowledgement(rule: RegistryV2Rule, acknowledged: string | 
   if (acknowledged === undefined) return false;
   if (acknowledged === fingerprint(rule)) return true;
   // Continue accepting the original hashes for existing acknowledgements.
-  const { provenance: _provenance, ...rest } = rule;
-  return acknowledged === hashFields(rest);
+  const { provenance: _provenance, sources, ...rest } = rule;
+  return (
+    acknowledged === hashFields({ ...rest, sources }) ||
+    acknowledged === hashFields({ ...rest, sources: sources.map(({ accessedAt: _accessedAt, ...source }) => source) })
+  );
 }
 
 export async function loadAcknowledged(path = ACKNOWLEDGED_FILE): Promise<Acknowledged> {
@@ -134,7 +142,12 @@ function ruleChange(existing: RegistryV2Rule, draft: RegistryV2Rule): ChangedRul
   }
   change.sources = sourceChange(existing.sources, draft.sources);
   for (const key of Object.keys(canonicalRule(after))) {
-    if (NOT_COMPARED.has(key)) continue;
+    if (NOT_COMPARED.has(key) || (key === "noSuccessor" && before.replacements !== undefined)) continue;
+    if (
+      key === "noDeadline" &&
+      isDeepStrictEqual(deadlineEvidence(existing.noDeadline), deadlineEvidence(draft.noDeadline))
+    )
+      continue;
     if (!isDeepStrictEqual(before[key], after[key]))
       change.fields.push({ field: key, before: before[key] ?? null, after: after[key] });
   }
@@ -146,7 +159,7 @@ function ruleChange(existing: RegistryV2Rule, draft: RegistryV2Rule): ChangedRul
 export function overlayDraft(current: RegistryV2Rule | undefined, draft: RegistryV2Rule): RegistryV2Rule {
   const sources = new Map(current?.sources.map((source) => [source.url, source]));
   const { reviewers: _reviewers, checks: _checks, ...observation } = draft.provenance;
-  return {
+  const merged: RegistryV2Rule = {
     ...current,
     ...draft,
     sources: draft.sources.map((source) => ({ ...sources.get(source.url), ...source })),
@@ -156,6 +169,9 @@ export function overlayDraft(current: RegistryV2Rule | undefined, draft: Registr
       observedAt: current?.provenance.observedAt ?? draft.provenance.observedAt,
     },
   };
+  // A new observation can omit a successor without invalidating the verified incumbent.
+  if (merged.replacements !== undefined) delete merged.noSuccessor;
+  return merged;
 }
 
 export function componentRangeKey(rule: Pick<RegistryV2Rule, "purl" | "vers">): string {

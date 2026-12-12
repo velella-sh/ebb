@@ -55,7 +55,9 @@ export async function findRelocatedSource(oldUrl: string, options: RelocateOptio
   }
 
   // 2. Check GitHub Repository / File relocation
-  const parsed = normalizeGitHubBlobUrl(oldUrl);
+  const raw = /^https:\/\/raw\.githubusercontent\.com\/([^/]+\/[^/]+)\/([^/]+)\/(.+)$/u.exec(oldUrl);
+  const blobUrl = raw ? `https://github.com/${raw[1]}/blob/${raw[2]}/${raw[3]}` : oldUrl;
+  const parsed = normalizeGitHubBlobUrl(blobUrl);
   if (parsed) {
     const { owner, repo, ref, path } = parsed;
     // Check if repo was renamed via GitHub Repo API
@@ -70,18 +72,27 @@ export async function findRelocatedSource(oldUrl: string, options: RelocateOptio
       const repoRes = await fetchFn(repoApiUrl, { headers });
       if (repoRes.ok) {
         const repoData = (await repoRes.json()) as { full_name?: string; default_branch?: string };
-        if (repoData.full_name && repoData.full_name.toLowerCase() !== `${owner}/${repo}`.toLowerCase()) {
-          // Repo was renamed / transferred!
-          const newCandidateUrl = `https://github.com/${repoData.full_name}/blob/${ref}/${path}`;
-          // Verify file exists in new location
-          const fileObs = await fetchGitHubFileViaApi(newCandidateUrl, options.token, fetchFn);
-          if (fileObs && fileObs.status === 200 && fileObs.contentSnippet) {
+        const repository = repoData.full_name ?? `${owner}/${repo}`;
+        const moved = repository.toLowerCase() !== `${owner}/${repo}`.toLowerCase();
+        let candidateRef = ref;
+        if (repoData.default_branch && encodeURIComponent(repoData.default_branch) !== ref) {
+          const current = await fetchGitHubFileViaApi(
+            `https://github.com/${repository}/blob/${ref}/${path}`,
+            options.token,
+            fetchFn,
+          );
+          if (current?.status === 404) candidateRef = encodeURIComponent(repoData.default_branch);
+        }
+        if (moved || candidateRef !== ref) {
+          const candidateBlob = `https://github.com/${repository}/blob/${candidateRef}/${path}`;
+          const fileObs = await fetchGitHubFileViaApi(candidateBlob, options.token, fetchFn);
+          if (fileObs?.status === 200 && fileObs.contentSnippet) {
             const hasDate = options.deadline ? containsDate(fileObs.contentSnippet, options.deadline) : true;
             if (hasDate) {
               return {
                 relocated: true,
-                newUrl: newCandidateUrl,
-                method: "github-repo-redirect",
+                newUrl: raw ? `https://raw.githubusercontent.com/${repository}/${candidateRef}/${path}` : candidateBlob,
+                method: moved ? "github-repo-redirect" : "github-moved-file",
                 dateFound: true,
               };
             }

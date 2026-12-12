@@ -42,6 +42,10 @@ test("per-kind budgets enforce the count and share, in id order across runs", ()
     acknowledged: [],
     duplicates: [],
   };
+  assert.deepEqual(
+    budget(draft, 40, { added: "06" }).batch.added.map(({ id }) => id),
+    ["14", "01"],
+  );
   const applied: string[] = [];
   while (draft.added.length) {
     const { batch, carried } = budget(draft, 40 + applied.length);
@@ -102,6 +106,19 @@ test("a change to a pinned case fails while a touched scan verdict is shown", ()
     [{ query, allowed: true }],
   );
   assert.equal(compareCanary([rule], [], [], [query, other], "2026-12-08").passed, true);
+});
+
+test("a verified scheduled vendor addition needs an explicit verdict case", () => {
+  const container = JSON.parse(readFileSync("registry/container.json", "utf8")) as { rules: RegistryV2Rule[] };
+  const rule = container.rules.find(({ id }) => id === "container.host-alpine.eol-3.24");
+  assert.ok(rule);
+  const query = { purl: rule.purl, version: "3.24.0", rules: [] };
+  const updated = { ...query, rules: [rule.id] };
+  const compare = (candidate: RegistryV2Rule, recorded: (typeof updated)[]) =>
+    compareCanary([], [candidate], [query], [], "2026-12-09", new Set(), recorded).passed;
+  assert.equal(compare(rule, []), false);
+  assert.equal(compare(rule, [updated]), true);
+  assert.equal(compare({ ...rule, provenance: { ...rule.provenance, reviewer: "unreviewed" } }, [updated]), false);
 });
 
 test("the committed weekly summary matches the accuracy page and rejects a different figure", () => {

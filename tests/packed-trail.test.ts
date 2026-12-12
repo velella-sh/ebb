@@ -13,6 +13,7 @@ import type { RegistryV2 } from "../src/registry.js";
 import type { rulesFor } from "../src/rules-for.js";
 import { NPM_FULL_COVERAGE, npmRegistryCoverage, type NpmPackedCheck } from "../tools/coverage/npm-full.js";
 import { NPM_SELECTION, type NpmSelection } from "../tools/importers/selection/npm-top.js";
+import { readRegistriesRest, registriesRest, registryRestCoverage } from "../tools/coverage/registries-rest.js";
 import { COVERAGE_PATH } from "../tools/coverage/pypi-maven-full.js";
 import type { CheckResult } from "../src/check.js";
 import { gateVersion, requiredGates } from "../tools/rule-checks/gates.js";
@@ -54,6 +55,7 @@ describe("archive references and the review trail in the packed package", () => 
           sources: Array<{ url: string; archiveUrl?: string }>;
           reviewDue?: string;
           reviewer: string;
+          importer?: string;
           checks?: RegistryV2["rules"][number]["provenance"]["checks"];
         };
         stale: (options: { asOf: string }) => {
@@ -64,6 +66,31 @@ describe("archive references and the review trail in the packed package", () => 
           }>;
         };
       };
+
+      for (const [id, purl, version, importer] of [
+        ["nodejs.runtime.eol-20", "pkg:generic/nodejs", "20.18.0", "nodejs-schedule"],
+        ["container.host-alpine.eol-3.24", "pkg:generic/alpine", "3.24.0", "distro-alpine"],
+        ["container.host-debian.eol-13", "pkg:generic/debian", "13.0.0", "distro-debian"],
+        ["container.host-ubuntu.eol-24.04", "pkg:generic/ubuntu", "24.4.0", "distro-ubuntu"],
+        ["container.host-sles.eol-16.1", "pkg:generic/sles", "16.1.0", "vendor-sles"],
+        [
+          "database.aws-rds-postgres.scheduled-end-of-support-15",
+          "pkg:generic/aws-rds/postgres",
+          "15.0",
+          "vendor-rds-postgres",
+        ],
+      ] as const) {
+        assert.ok(
+          api.check(purl, version).matches.some(({ ruleId }) => ruleId === id),
+          id,
+        );
+        const trail = api.sourcesOf(id);
+        assert.equal(trail.importer, importer);
+        assert.ok(
+          [gateVersion, ...previousGateVersions].some((tool) => tool === trail.reviewer),
+          id,
+        );
+      }
 
       const coverage = JSON.parse(readFileSync(join(repoRoot, COVERAGE_PATH), "utf8")) as {
         packedChecks: { id: string; purl: string; version: string }[];
@@ -91,6 +118,28 @@ describe("archive references and the review trail in the packed package", () => 
         );
       }
 
+      const expanded = await readRegistriesRest(repoRoot);
+      const expandedRegistries = registriesRest.map(
+        (ecosystem) => JSON.parse(readFileSync(join(installed, "registry", `${ecosystem}.json`), "utf8")) as RegistryV2,
+      );
+      assert.deepEqual(
+        registryRestCoverage(
+          expanded.measurements,
+          expandedRegistries.flatMap(({ rules }) => rules),
+        ),
+        expanded.coverage,
+      );
+      for (const { ecosystem, rules } of expandedRegistries) {
+        const sample = expanded.packedChecks.find(({ id }) => rules.some((rule) => rule.id === id));
+        assert.ok(sample, `Missing packed acceptance case for ${ecosystem}`);
+        const evidence = rules.find((rule) => rule.id === sample.id);
+        assert.ok(evidence, sample.id);
+        assert.ok([gateVersion, ...previousGateVersions].some((tool) => tool === evidence.provenance.reviewer));
+        assert.equal(api.sourcesOf(sample.id).reviewer, evidence.provenance.reviewer);
+        assert.ok(api.rulesFor(sample.purl).some(({ id }) => id === sample.id));
+        assert.ok(api.check(sample.purl, sample.version).matches.some(({ ruleId }) => ruleId === sample.id));
+      }
+
       const npm = JSON.parse(readFileSync(join(repoRoot, NPM_FULL_COVERAGE), "utf8")) as {
         registry: ReturnType<typeof npmRegistryCoverage>;
         packedChecks: NpmPackedCheck[];
@@ -102,7 +151,10 @@ describe("archive references and the review trail in the packed package", () => 
       assert.ok(npm.packedChecks.some(({ kind }) => kind === "direct"));
       assert.ok(npm.packedChecks.some(({ kind }) => kind === "dependency"));
       for (const { id, purl, version, negative } of npm.packedChecks) {
-        assert.equal(api.sourcesOf(id).reviewer, gateVersion);
+        const evidence = packedNpm.rules.find((rule) => rule.id === id);
+        assert.ok(evidence, id);
+        assert.ok([gateVersion, ...previousGateVersions].some((tool) => tool === evidence.provenance.reviewer));
+        assert.equal(api.sourcesOf(id).reviewer, evidence.provenance.reviewer);
         assert.ok(api.rulesFor(purl).some((rule) => rule.id === id));
         assert.ok(api.check(purl, version).matches.some(({ ruleId }) => ruleId === id));
         assert.ok(api.check(purl, negative).matches.every(({ ruleId }) => ruleId !== id));

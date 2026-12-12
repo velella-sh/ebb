@@ -18,6 +18,7 @@ import {
   type SourceObservation,
   type SourceReport,
 } from "./check-sources.js";
+import { renderPromotion } from "./importers/promote.js";
 import { matchingRules, readCases } from "./rule-cases.js";
 import { containsDate } from "./source-date.js";
 import { isMachineTool } from "./rule-checks/trail.js";
@@ -173,6 +174,9 @@ export function refreshChecks(rule: RegistryV2Rule, entries: readonly Entry[], t
   const replaced = new Map(previous.filter(({ tool }) => !isMachineTool(tool)).map((entry) => [entry.check, entry]));
   for (const entry of entries) {
     const current = replaced.get(entry.check);
+    const machineEntry = machine.find(({ check }) => check === entry.check);
+    // The source report can flag a change without duplicating a gate's existing result.
+    if (!current && machineEntry && (entry.at < machineEntry.at || entry.result === machineEntry.result)) continue;
     if (
       entry.result !== "skipped" &&
       (!current ||
@@ -263,7 +267,7 @@ export async function writeReviewTrails(
   const changed: string[] = [];
   for (const { name, registry } of registries) {
     const counts = { pass: 0, fail: 0, skipped: 0 };
-    let dirty = false;
+    const updated: string[] = [];
     for (const rule of registry.rules) {
       if (!selectedIds.has(rule.id)) continue;
       const evidence = evidenceChecks(rule, { today, report, lock, observations }, tool);
@@ -283,13 +287,16 @@ export async function writeReviewTrails(
       const recorded = refresh ? entries : entries.filter(({ result }) => result !== "skipped");
       if (JSON.stringify(rule.provenance.checks ?? []) === JSON.stringify(recorded)) continue;
       rule.provenance.checks = recorded;
-      dirty = true;
+      updated.push(rule.id);
     }
-    if (!dirty) continue;
+    if (!updated.length) continue;
     const path = `registry/${basename(name)}.json`;
     changed.push(path);
     summary[path] = counts;
-    if (write) await writeFile(join(root, path), `${JSON.stringify(registry, null, 2)}\n`);
+    if (write) {
+      const file = join(root, path);
+      await writeFile(file, renderPromotion(await readFile(file, "utf8"), registry, updated));
+    }
   }
   return { changed, summary, failures };
 }

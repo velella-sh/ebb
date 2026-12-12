@@ -11,7 +11,8 @@
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
-import { readFile, writeFile } from "node:fs/promises";
+import { glob, readFile, rename, writeFile } from "node:fs/promises";
+import { setTimeout as delay } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 
 import { REGISTRY_V2_SCHEMA_VERSION, isIsoDate, registryV2Issues, validateRegistryV2 } from "../../src/registry.js";
@@ -108,6 +109,7 @@ export function liveContext(now: Date = new Date(), timeoutMs = 30_000, githubTo
             followPermanentRedirect && githubToken && new URL(url).origin === "https://api.github.com";
           const request: RequestInit = {
             method,
+            ...(options?.refresh && { cache: "reload" }),
             redirect: followPermanentRedirect ? "manual" : "follow",
             headers: {
               "user-agent": "ebb-importer (+https://github.com/velella-sh/ebb)",
@@ -160,6 +162,8 @@ export interface ExecuteOptions {
   /** Save only successful claim and successor responses for the produced drafts. */
   evidenceOut?: string;
   checkpoint?: { directory: string; key: string; cap: number };
+  requestSpacingMs?: number;
+  deferredEvidence?: boolean;
   /** Run date (YYYY-MM-DD). Defaults to today, or to the recording's date when replaying. */
   now?: string;
 }
@@ -221,7 +225,9 @@ export async function execute(
     }
     return drafts;
   }
-  const githubToken = ["declared", "actions-archived", "container-tags", "terraform-1"].includes(importer.id)
+  const githubToken = ["declared", "actions-archived", "container-tags", "runner-images", "terraform-1"].includes(
+    importer.id,
+  )
     ? (process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN)
     : undefined;
   let live = liveContext(now, undefined, githubToken);
@@ -229,10 +235,51 @@ export async function execute(
     const { pypiHttpContext } = await import("./pypi-http.js");
     live = pypiHttpContext(live, options.pypiCache, undefined, undefined, !!options.evidenceOut);
   }
+  if (options.requestSpacingMs) {
+    const inner = live;
+    const spacing = options.requestSpacingMs;
+    let nextRequest = 0;
+    live = {
+      ...inner,
+      async fetchText(url, fetchOptions) {
+        if (importer.id === "rust-2" && !url.startsWith("https://crates.io/"))
+          return inner.fetchText(url, fetchOptions);
+        const start = Math.max(nextRequest, Date.now());
+        nextRequest = start + spacing;
+        if (start > Date.now()) await delay(start - Date.now());
+        return inner.fetchText(url, fetchOptions);
+      },
+    };
+  }
   if (options.checkpoint) {
     const { scanCheckpoint } = await import("./scan-checkpoint.js");
     const { directory, key, cap } = options.checkpoint;
     live = await scanCheckpoint(live, directory, key, cap);
+  }
+  if (options.evidenceOut && options.deferredEvidence && options.checkpoint && !options.record) {
+    const reads = new Map<string, Parameters<ImporterContext["fetchText"]>[1]>();
+    const result = await run({
+      ...live,
+      async fetchText(url, fetchOptions) {
+        const body = await live.fetchText(url, fetchOptions);
+        const { refresh: _refresh, ...request } = fetchOptions ?? {};
+        reads.set(url, fetchOptions === undefined ? undefined : request);
+        return body;
+      },
+    });
+    const recorder = recordingContext(live);
+    if ("rules" in result) {
+      const [{ recordsClaim }, { recordsSuccessor }] = await Promise.all([
+        import("../rule-checks/machine/claim.js"),
+        import("../rule-checks/machine/successor.js"),
+      ]);
+      for (const [url, fetchOptions] of reads) {
+        if (result.rules.some((rule) => recordsClaim(rule, url) || recordsSuccessor(rule, url)))
+          await recorder.context.fetchText(url, fetchOptions);
+      }
+    }
+    await writeRecording(options.evidenceOut, recorder.recording(importer.id), importer.id === "dotnet-2");
+    return result;
   }
   if (options.record || options.evidenceOut) {
     const recorder = recordingContext(live);
@@ -266,7 +313,7 @@ export async function main(argv: string[]): Promise<number> {
   let id: string | undefined;
   for (let index = 0; index < argv.length; index++) {
     const argument = argv[index]!;
-    if (argument === "--list") flags.add(argument);
+    if (argument === "--list" || argument === "--full-packagist" || argument === "--go-closure") flags.add(argument);
     else if (argument.startsWith("--"))
       values.set(
         argument,
@@ -325,8 +372,13 @@ export async function main(argv: string[]): Promise<number> {
   const goSelectionPath = values.get("--go-selection");
   if (goSelectionPath) {
     if (id !== "go-2") throw new ImporterError("--go-selection is only supported by go-2.");
-    const { rankedGoImporter } = await import("./go-ranked.js");
-    importer = await rankedGoImporter(goSelectionPath);
+    const { GO_CLOSURE_DEPTH, rankedGoImporter } = await import("./go-ranked.js");
+    const depth = flags.has("--go-closure") ? GO_CLOSURE_DEPTH : 0;
+    selectionKey = createHash("sha256")
+      .update(await readFile(goSelectionPath))
+      .update(String(depth))
+      .digest("hex");
+    importer = await rankedGoImporter(goSelectionPath, depth);
   }
 
   const terraformSnapshots = values.get("--terraform-snapshots");
@@ -359,6 +411,54 @@ export async function main(argv: string[]): Promise<number> {
       [...NUGET_CANDIDATES, ...tracked],
     );
   }
+  if (flags.has("--go-closure") && !goSelectionPath) throw new ImporterError("--go-closure requires --go-selection.");
+  if (flags.has("--full-packagist")) {
+    if (id !== "php-2") throw new ImporterError("--full-packagist is only supported by php-2.");
+    const { fullPackagistImporter } = await import("./php-2.js");
+    const { PACKAGIST_DOWNLOAD_FLOOR } = await import("./packagist-list.js");
+    selectionKey = String(PACKAGIST_DOWNLOAD_FLOOR);
+    importer = fullPackagistImporter;
+  }
+
+  const rustsecDb = values.get("--rustsec-db");
+  if (rustsecDb) {
+    if (id !== "rust-2") throw new ImporterError("--rustsec-db is only supported by rust-2.");
+    const { RUSTSEC_COMMIT, rustSecCandidate } = await import("./rust-candidates.js");
+    const { rustUnmaintainedImporter } = await import("./rust-2.js");
+    const git = (...args: string[]) => execFileSync("git", ["-C", rustsecDb, ...args], { encoding: "utf8" }).trim();
+    if (
+      git("rev-parse", "HEAD") !== RUSTSEC_COMMIT ||
+      git("status", "--porcelain", "--untracked-files=all", "--", "crates")
+    )
+      throw new ImporterError("RustSec checkout must match the pinned advisory database.");
+    const candidates = [];
+    for await (const path of glob("crates/*/RUSTSEC-*.md", { cwd: rustsecDb })) {
+      const candidate = rustSecCandidate(await readFile(join(rustsecDb, path), "utf8"));
+      if (candidate) candidates.push(candidate);
+    }
+    selectionKey = RUSTSEC_COMMIT;
+    importer = rustUnmaintainedImporter(candidates);
+  }
+
+  const cursorPath = values.get("--nuget-catalog-state");
+  let nextNugetState: import("./nuget-catalog.js").NugetCatalogState | undefined;
+  if (cursorPath) {
+    if (id !== "dotnet-2" || nugetSelectionPath)
+      throw new ImporterError("--nuget-catalog-state requires dotnet-2 without --nuget-selection.");
+    const { NUGET_BOOTSTRAP_CURSOR, nugetCatalogImporter } = await import("./nuget-catalog.js");
+    const state = await readFile(cursorPath, "utf8").then(
+      (body) => JSON.parse(body) as import("./nuget-catalog.js").NugetCatalogState,
+      (error: NodeJS.ErrnoException) => {
+        if (error.code !== "ENOENT") throw error;
+        return { cursor: NUGET_BOOTSTRAP_CURSOR, packages: [] };
+      },
+    );
+    selectionKey = createHash("sha256").update(JSON.stringify(state)).digest("hex");
+    importer = nugetCatalogImporter(state, (next) => {
+      nextNugetState = next;
+    });
+  }
+
   const gateWebsite = values.get("--gate-website");
   if (gateWebsite) {
     if (id !== "kubernetes-gates") throw new ImporterError("--gate-website is only supported by kubernetes-gates.");
@@ -384,14 +484,27 @@ export async function main(argv: string[]): Promise<number> {
 
   const directory = values.get("--scan-checkpoint");
   if (directory && !selectionKey) throw new ImporterError("--scan-checkpoint requires a ranked selection.");
+  const requestSpacingMs = flags.has("--full-packagist")
+    ? 200
+    : flags.has("--go-closure")
+      ? 120
+      : cursorPath
+        ? 100
+        : rustsecDb
+          ? 1050
+          : undefined;
   const drafts = await execute(importer, {
     ...(directory && {
       checkpoint: {
         directory,
         key: `v1:${id}:${selectionKey}:${values.has("--evidence-out")}`,
-        cap: id === "java-2" ? 1_500 : 60_000,
+        cap: id === "java-2" ? 1_500 : cursorPath ? 250_000 : 100_000,
       },
     }),
+    ...(flags.has("--full-packagist") || flags.has("--go-closure") || cursorPath || rustsecDb
+      ? { deferredEvidence: true }
+      : {}),
+    ...(requestSpacingMs === undefined ? {} : { requestSpacingMs }),
     ...(values.has("--evidence-out") ? { evidenceOut: values.get("--evidence-out")! } : {}),
     ...(values.has("--source-hash") ? { sourceHash: values.get("--source-hash")! } : {}),
     ...(values.has("--pypi-cache") ? { pypiCache: values.get("--pypi-cache")! } : {}),
@@ -402,6 +515,11 @@ export async function main(argv: string[]): Promise<number> {
   const text = `${JSON.stringify(drafts, null, 2)}\n`;
   if (values.has("--out")) await writeFile(values.get("--out")!, text);
   else process.stdout.write(text);
+  if (cursorPath && nextNugetState) {
+    const temporary = `${cursorPath}.${process.pid}.tmp`;
+    await writeFile(temporary, JSON.stringify(nextNugetState) + "\n");
+    await rename(temporary, cursorPath);
+  }
   return 0;
 }
 
