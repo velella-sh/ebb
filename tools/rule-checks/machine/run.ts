@@ -20,6 +20,7 @@ import { readGateDrafts } from "./drafts.js";
 import { readGateEvidence, type GateEvidence } from "./recording.js";
 import { managedCalendarEvidence } from "./managed.js";
 import { successorGate } from "./successor.js";
+import { vendorArchiveMatches } from "./vendor-feed.js";
 import { documentedVendorPhases, documentedVendorSuccessor, vendorClaim } from "./vendor.js";
 
 type Verdict = { result: GateEntry["result"]; reason?: string; location?: string };
@@ -122,10 +123,11 @@ function verifiedArchive(source: RegistryV2Rule["sources"][number], captures: Re
   }
   const live = captures.get(source.url);
   return finalUrl === source.archiveUrl &&
-    live &&
-    (live.sha256 === capture.sha256 ||
-      verifiesNugetRecording(source, capture, live) ||
-      verifiesNpmRecording(source, capture, live))
+    (vendorArchiveMatches(source.url, capture) ||
+      (live &&
+        (live.sha256 === capture.sha256 ||
+          verifiesNugetRecording(source, capture, live) ||
+          verifiesNpmRecording(source, capture, live))))
     ? pass
     : fail(`Archive bytes do not match the recorded source: ${source.archiveUrl}`);
 }

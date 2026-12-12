@@ -37,13 +37,15 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          prior=$(gh run list --workflow reverify.yml --branch main --limit 20 --json databaseId,status --jq '[.[] | select(.status == "completed")][0].databaseId // empty')
-          if [ -n "$prior" ]; then
-            gh run download "$prior" --name ebb-reverify --dir "$RUNNER_TEMP/previous" || true
-            if [ -f "$RUNNER_TEMP/previous/reverify.json" ]; then
-              jq -e .state "$RUNNER_TEMP/previous/reverify.json" > "$RUNNER_TEMP/prior.json"
+          runs=$(gh run list --workflow reverify.yml --branch main --limit 20 --json databaseId,status --jq '.[] | select(.status == "completed") | .databaseId')
+          for prior in $runs; do
+            previous="$RUNNER_TEMP/previous/$prior"
+            if gh run download "$prior" --name ebb-reverify --dir "$previous" &&
+               jq -e '.state | objects' "$previous/reverify.json" > "$previous/state.json"; then
+              mv "$previous/state.json" "$RUNNER_TEMP/prior.json"
+              break
             fi
-          fi
+          done
       - name: Replay rules approaching their review deadline
         env:
           REPORT_ONLY: ${{ inputs.report_only }}
@@ -55,7 +57,7 @@ jobs:
           if [ -n "$RULE_ID" ]; then args+=(--rule "$RULE_ID"); fi
           node dist/tools/reverify.js --prior "$RUNNER_TEMP/prior.json" \
             --out "$RUNNER_TEMP/metrics/refresh/reverify.json" "${args[@]}"
-          jq .counts "$RUNNER_TEMP/metrics/refresh/reverify.json" >> "$GITHUB_STEP_SUMMARY"
+          jq '{counts, coverage, overdue}' "$RUNNER_TEMP/metrics/refresh/reverify.json" >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ebb-reverify

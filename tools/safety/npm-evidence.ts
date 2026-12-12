@@ -16,6 +16,9 @@ import { readGateEvidence, saveGateEvidence, type GateEvidence } from "../rule-c
 import { successorEvidenceUrls } from "../rule-checks/machine/successor.js";
 
 const casePath = "cases/npm.json";
+// Registry flags can name a dated event or a deprecating release in their free text.
+const possibleDeadline =
+  /\b(?:19|20)\d{2}\b|\bdeprecat(?:ed|ion)\s+(?:since|in|from|as of|starting)\s+(?:v(?:ersion)?\s*)?\d/iu;
 const digest = (body: string) => createHash("sha256").update(body).digest("hex");
 
 export async function archiveCommit(root: string, directory: string, files: ReadonlyMap<string, string>) {
@@ -53,6 +56,7 @@ export async function prepareNpmEvidence(
   input: DraftRegistry,
   ids: readonly string[],
   day: string,
+  registry: RegistryV2,
 ) {
   const [recording, current, originalCases] = await Promise.all([
     readRecording(join(directory, "registry-evidence.json")),
@@ -71,6 +75,7 @@ export async function prepareNpmEvidence(
     }
   }
   const responses = new Map(recording.responses.map((entry) => [entry.url, entry]));
+  const currentRules = new Map(registry.rules.map((rule) => [rule.id, rule]));
   const files = new Map<string, string>();
   const prepared = new Map<string, { rule: RegistryV2Rule; captures: Capture[]; versions: string[]; path: string }>();
   const failed: Record<string, Record<string, string>> = {};
@@ -93,7 +98,22 @@ export async function prepareNpmEvidence(
       failed[original.id] = { "claim-on-source": "Invalid compact npm registry evidence." };
       continue;
     }
+    const incumbent = currentRules.get(original.id);
+    const needsDateEvidence = !(
+      original.deadline ||
+      original.noDeadline ||
+      incumbent?.deadline ||
+      incumbent?.noDeadline
+    );
     const versions = Object.keys(doc.versions).filter(isValidStrictSemver);
+    const mentionsDeadline = (version: string) => {
+      const flag = doc.versions[version].deprecated;
+      return typeof flag === "string" && possibleDeadline.test(flag) && versContains(original.vers, version);
+    };
+    if (needsDateEvidence && versions.some(mentionsDeadline)) {
+      failed[original.id] = { "deadline-evidence": "Review the date or release named by the npm deprecation notice." };
+      continue;
+    }
     const body =
       JSON.stringify({
         url,
@@ -123,7 +143,13 @@ export async function prepareNpmEvidence(
     }
     files.set(path, body);
     prepared.set(original.id, {
-      rule: { ...original, sources: [{ ...source, accessedAt: recording.recordedAt }] },
+      rule: {
+        ...original,
+        ...(needsDateEvidence && {
+          noDeadline: { reason: "vendor-gives-no-date", source: url, checkedAt: day },
+        }),
+        sources: [{ ...source, accessedAt: recording.recordedAt }],
+      },
       captures,
       path,
       versions,

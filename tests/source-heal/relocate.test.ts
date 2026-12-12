@@ -73,3 +73,25 @@ test("findRelocatedSource rejects candidate when date is missing", async () => {
   assert.equal(res.relocated, false);
   assert.equal(res.dateFound, false);
 });
+
+test("switches a missing GitHub ref to the verified default branch", async () => {
+  const entry = "https://raw.githubusercontent.com/publisher/project/master/RELEASES.md";
+  const deadline = "2026-08-15";
+  for (const oldStatus of [404, 429, 200]) {
+    const fetchFn: typeof fetch = async (input) => {
+      const url = new URL(String(input));
+      if (url.pathname === "/repos/publisher/project")
+        return Response.json({ full_name: "publisher/project", default_branch: "main" });
+      if (url.searchParams.get("ref") === "master") return new Response(null, { status: oldStatus });
+      if (url.searchParams.get("ref") === "main")
+        return Response.json({ encoding: "base64", content: Buffer.from(`EOL: ${deadline}`).toString("base64") });
+      return new Response(null, { status: 404 });
+    };
+    const result = await findRelocatedSource(entry, { fetchFn, deadline });
+    assert.equal(result.relocated, oldStatus === 404);
+    if (result.relocated) {
+      assert.equal(result.method, "github-moved-file");
+      assert.equal(result.newUrl, "https://raw.githubusercontent.com/publisher/project/main/RELEASES.md");
+    }
+  }
+});

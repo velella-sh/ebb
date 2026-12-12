@@ -25,9 +25,9 @@ test("the NuGet catalog resumes through tied commits and drafts only confirmed p
         });
       }
       if (url === page(1))
-        return JSON.stringify({ items: [event("Excluded", cursor), event("Present"), event("present")] });
+        return JSON.stringify({ items: [event("Excluded", cursor), event("_Present"), event("_present")] });
       if (url === page(2)) return JSON.stringify({ items: [event("Below")] });
-      const id = ["present", "below"].find((name) => registrationUrl(name) === url);
+      const id = ["_present", "below"].find((name) => registrationUrl(name) === url);
       if (id)
         return JSON.stringify({
           items: [
@@ -44,7 +44,7 @@ test("the NuGet catalog resumes through tied commits and drafts only confirmed p
         });
       if (url.includes("/query?")) {
         const name = new URL(url).searchParams.get("q")?.split(":")[1];
-        return JSON.stringify({ data: [{ id: name, totalDownloads: name === "present" ? 10_000 : 9_999 }] });
+        return JSON.stringify({ data: [{ id: name, totalDownloads: name === "_present" ? 10_000 : 9_999 }] });
       }
       assert.fail(`Unexpected request: ${url}`);
     },
@@ -57,9 +57,9 @@ test("the NuGet catalog resumes through tied commits and drafts only confirmed p
     },
     1,
   ).import(context);
-  const direct = await nugetDeprecationImporterFor(["present"], [], [], true).import(context);
+  const direct = await nugetDeprecationImporterFor(["_present"], [], [], true).import(context);
   assert.deepEqual(output.rules, direct.rules);
-  assert.deepEqual(saved, { cursor: through, packages: ["Below", "present"] });
+  assert.deepEqual(saved, { cursor: through, packages: ["Below", "_present"] });
   assert.equal(output.rules.length, 1);
   assert.ok(calls.includes(page(2)));
   assert.ok(!calls.includes(page(0)) && !calls.includes(page(3)));
@@ -69,7 +69,7 @@ test("the NuGet catalog resumes through tied commits and drafts only confirmed p
     nugetCatalogImporter({ cursor, packages: [] }, () => writes++, 1).import({
       ...context,
       fetchText(url) {
-        if (url === registrationUrl("present")) throw new Error("Temporary registry failure");
+        if (url === registrationUrl("_present")) throw new Error("Temporary registry failure");
         return context.fetchText(url);
       },
     }),

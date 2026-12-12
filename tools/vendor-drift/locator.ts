@@ -6,7 +6,7 @@ export interface Target {
   releaseLine?: string;
 }
 
-type Selector =
+export type Selector =
   | { kind: "json-pointer"; pointer: string }
   | { kind: "html-table"; lineHeader: string; dateHeader: string; dateFormat?: "month-first" | "iso-range-end" }
   | { kind: "text-near"; pattern: string; requiredText?: string; policySource?: string };

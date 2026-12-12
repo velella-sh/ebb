@@ -7187,6 +7187,26 @@
     },
     {
       "purl": "pkg:nuget/EntityFramework",
+      "version": "6.0.2",
+      "rules": ["dotnet.ef6-6.0", "dotnet.package.entityframework.deprecated-4-1-10331"]
+    },
+    {
+      "purl": "pkg:nuget/EntityFramework",
+      "version": "6.1.3",
+      "rules": ["dotnet.ef6-6.1", "dotnet.package.entityframework.deprecated-4-1-10331"]
+    },
+    {
+      "purl": "pkg:nuget/EntityFramework",
+      "version": "6.4.4",
+      "rules": ["dotnet.ef6-6.4", "dotnet.package.entityframework.deprecated-4-1-10331"]
+    },
+    {
+      "purl": "pkg:nuget/EntityFramework",
+      "version": "6.5.0-preview2-24164-04",
+      "rules": []
+    },
+    {
+      "purl": "pkg:nuget/EntityFramework",
       "version": "6.5.0",
       "rules": []
     },

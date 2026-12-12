@@ -4,6 +4,8 @@ import type { DraftRule, Importer } from "./types.js";
 
 export const LAMBDA_RUNTIMES_URL = "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html";
 const SOURCE = { title: "AWS Lambda runtimes", url: LAMBDA_RUNTIMES_URL };
+export const LAMBDA_SUPPORT_POLICY_URL = "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html";
+const POLICY = { title: "AWS Lambda runtime support policy", url: LAMBDA_SUPPORT_POLICY_URL };
 
 const MONTHS: Record<string, string> = {
   Jan: "01",
@@ -191,12 +193,15 @@ export const awsLambdaRuntimesImporter: Importer = {
   id: "serverless-1",
   ecosystem: "serverless",
   description: "AWS Lambda managed runtimes that the official runtimes table lists as deprecated",
-  sources: [SOURCE],
+  sources: [SOURCE, POLICY],
 
   async import(context) {
     const html = await context.fetchText(LAMBDA_RUNTIMES_URL, { accept: "text/html" });
     const supportedSection = sectionAfterHeading(html, "runtimes-supported");
-    const deprecatedSection = sectionAfterHeading(html, "runtimes-deprecated");
+    const inline = sectionAfterHeading(html, "runtimes-deprecated");
+    const relocated = !inline && html.includes('href="./runtime-support-policy.html#runtimes-deprecated"');
+    const policy = relocated ? await context.fetchText(POLICY.url, { accept: "text/html" }) : undefined;
+    const deprecatedSection = inline ?? (policy && sectionAfterHeading(policy, "runtimes-deprecated"));
     if (!supportedSection || !deprecatedSection) {
       return {
         rules: [],
@@ -238,7 +243,9 @@ export const awsLambdaRuntimesImporter: Importer = {
         );
         continue;
       }
-      rules.push(draftRule(row, row.deprecation, today, pickReplacement(row.identifier, supported)));
+      const draft = draftRule(row, row.deprecation, today, pickReplacement(row.identifier, supported));
+      if (relocated) draft.sources.push(POLICY);
+      rules.push(draft);
     }
 
     const scheduledCount = rules.filter((rule) => rule.event === "scheduled-end-of-life").length;

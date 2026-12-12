@@ -47,6 +47,8 @@ import { terraformProviderGuidesImporter } from "./terraform-2.js";
 import { terraformSchemaImporter } from "./terraform-3.js";
 import { runtimeSupportImporter } from "./runtime-support.js";
 import { imageVariantsImporter } from "./image-variants.js";
+import { distroImporters } from "./distros.js";
+import { vendorPageImporters } from "./vendor-page.js";
 import type { RegisteredImporter } from "./types.js";
 
 /** Every importer the command line can run. Each importer adds itself here when it lands. */
@@ -58,6 +60,8 @@ export const importers: readonly RegisteredImporter[] = [
   ...(["aws", "google", "azure"] as const).flatMap((vendor) =>
     (["kubernetes", "database"] as const).map((registry) => managedImporter(vendor, registry, managedCalendars)),
   ),
+  ...distroImporters,
+  ...vendorPageImporters,
   androidTargetSdkImporter,
   ciImagesImporter,
   cleImporter,

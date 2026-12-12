@@ -1,7 +1,7 @@
 import type { GateEvidence } from "../rule-checks/machine/recording.js";
 import { join } from "node:path";
 import { isMap, isSeq, parseDocument } from "yaml";
-import { type RegistryV2, type RegistryV2Rule } from "../../src/registry.js";
+import { isCalendarSequence, type RegistryV2, type RegistryV2Rule } from "../../src/registry.js";
 import { loadRegistries } from "../check-sources.js";
 import { previousGateVersions } from "../../src/evidence-gates.js";
 import { gateConfidence } from "../../src/confidence.js";
@@ -92,6 +92,10 @@ export async function promoteDrafts(
       continue;
     }
     const candidate = overlayDraft(current, draft);
+    if (current?.deadline !== undefined && current.deadline !== candidate.deadline) {
+      const sequence = current["x-ical"]?.sequence;
+      candidate["x-ical"] = { ...current["x-ical"], sequence: (isCalendarSequence(sequence) ? sequence : 0) + 1 };
+    }
     candidate.provenance.importer = drafts.importer;
     candidate.provenance.method = "imported";
     candidates.set(id, candidate);

@@ -3,6 +3,9 @@ import { access, appendFile, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { validateRegistryV2, type RegistryV2 } from "../../src/registry.js";
+import { alignAdoptedDrafts, readOwnership } from "../importers/adopt.js";
+import { retainedRule } from "../importers/overlap-policy.js";
+import { vendorFeeds } from "../rule-checks/machine/vendor-feed.js";
 import { diffDrafts, loadAcknowledged } from "../importers/diff.js";
 import type { DraftRegistry } from "../importers/types.js";
 import { promoteDrafts, renderPromotion } from "../importers/promote.js";
@@ -17,6 +20,7 @@ import { git } from "./git.js";
 import { packRelease } from "../pack-minify.js";
 import { packagedRegistries, readSizeBudget, registryPackageBudgets } from "../size-budget.js";
 import { packageBudgetErrors } from "../size.js";
+import { npmBundleBudgetErrors, workerBundleBudgetErrors } from "../bundle-size.js";
 import { nextSwitch, type ImporterSwitch } from "./switches.js";
 
 export interface SafetyState {
@@ -73,21 +77,24 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
   const offAtStart = previous?.status === "off" || switchedByRevert;
   const status = (await readFile(join(dir, "generation-status"), "utf8")).trim();
   if (status === "skipped" || status === "cancelled") return;
-  const drafts =
+  const observedDrafts =
     status === "success" ? (JSON.parse(await readFile(join(dir, "source.json"), "utf8")) as DraftRegistry) : undefined;
-  if (drafts && (!slug.test(drafts.ecosystem) || drafts.importer !== importer))
+  if (observedDrafts && (!slug.test(observedDrafts.ecosystem) || observedDrafts.importer !== importer))
     throw new Error("Unexpected draft artifact.");
-  let clean: boolean | undefined = !!drafts?.rules.length;
+  let clean: boolean | undefined = !!observedDrafts?.rules.length;
   let admitted = false;
 
   let details = "No valid source data";
   let events: SafetyState["events"] = [];
   const quarantinePending = state.pending;
   delete state.pending;
-  if (drafts) {
-    const path = `registry/${drafts.ecosystem}.json`;
+  if (observedDrafts) {
+    const path = `registry/${observedDrafts.ecosystem}.json`;
     const original = await readFile(path, "utf8");
     const registry = validateRegistryV2(JSON.parse(original));
+    const drafts = alignAdoptedDrafts(observedDrafts, registry.rules, await readOwnership());
+    const vendor = vendorFeeds.has(importer);
+    if (vendor) drafts.rules = drafts.rules.filter((rule) => !retainedRule(rule, registry.rules));
     const source = await readFile(join(dir, "source-hash"), "utf8").then(
       (value) => value.trim(),
       (error: NodeJS.ErrnoException) => {
@@ -96,7 +103,7 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
       },
     );
     const expanded =
-      ["dotnet-2", "go-2", "php-2", "rust-2"].includes(importer) &&
+      (vendor || ["dotnet-2", "go-2", "php-2", "rust-2"].includes(importer)) &&
       (await access(join(dir, "registry-evidence.json")).then(
         () => true,
         (error: NodeJS.ErrnoException) => {
@@ -141,8 +148,11 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
       const packRoutes = () =>
         execFileSync(process.execPath, ["dist/tools/site-data/pack-routes.js"], { stdio: "inherit" });
       try {
-        const prepare = npm ? prepareNpmEvidence : expanded ? prepareRegistryEvidence : undefined;
-        const prepared = await prepare?.(process.cwd(), dir, drafts, ids, day);
+        const prepared = npm
+          ? await prepareNpmEvidence(process.cwd(), dir, drafts, ids, day, registry)
+          : expanded
+            ? await prepareRegistryEvidence(process.cwd(), dir, drafts, ids, day)
+            : undefined;
         const other = prepared
           ? (await registryRules(process.cwd())).filter(({ ecosystem }) => ecosystem !== drafts.ecosystem)
           : undefined;
@@ -164,7 +174,9 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
             packRoutes();
             const pack = packRelease();
             const limits = registryPackageBudgets(readSizeBudget(), packagedRegistries(pack.files));
-            return [...limits.ruleErrors, ...packageBudgetErrors(pack, limits)];
+            const errors = [...limits.ruleErrors, ...packageBudgetErrors(pack, limits)];
+            if (errors.length) return errors;
+            return npm ? npmBundleBudgetErrors() : workerBundleBudgetErrors();
           },
         );
         const withdrawals = plan.diff?.removed.map(({ id }) => id) ?? [];
@@ -181,11 +193,15 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
         for (const [id, reasons] of Object.entries(failed)) dispositions.set(id, { outcome: "failed-gate", reasons });
         details += `\n${JSON.stringify(report)}`;
         if (carried.length) {
-          details += `\nCarried ${carried.length} rule(s) for npm package size: ${carried.join(", ")}. ${reasons.join("; ")}`;
+          details += `\nCarried ${carried.length} rule(s) for bundle size: ${carried.join(", ")}. ${reasons.join("; ")}`;
         }
         if (candidate.promoted.length) {
           const accuracy = await checkAccuracy("HEAD", process.env.GITHUB_STEP_SUMMARY);
-          const canary = await checkCanary("HEAD", day, process.env.GITHUB_STEP_SUMMARY);
+          const checkCandidate = () => checkCanary("HEAD", day, process.env.GITHUB_STEP_SUMMARY);
+          const canary =
+            vendor && prepared
+              ? await prepared.validation.withCases([...other!, ...candidate.registry.rules], checkCandidate)
+              : await checkCandidate();
           clean &&= accuracy.passed && canary;
           if (accuracy.passed && canary && !offAtStart) {
             await writeFile(join(dir, "candidate.json"), await readFile(path));

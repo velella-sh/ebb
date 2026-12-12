@@ -13,6 +13,8 @@ import {
   registrationUrl,
 } from "../../tools/importers/nuget-deprecation.js";
 import { readRecording, replayContext } from "../../tools/importers/recording.js";
+import { scanCheckpoint } from "../../tools/importers/scan-checkpoint.js";
+import { ImporterError } from "../../tools/importers/types.js";
 
 const path = "tests/importers/recordings/nuget-deprecation.json";
 
@@ -134,6 +136,46 @@ test("rejects links outside a package's NuGet registration", async () => {
     ),
     /Unexpected NuGet registration page/,
   );
+});
+
+test("resuming a NuGet scan refreshes a registration index that points to a removed page", async (t) => {
+  const directory = await mkdtemp(join(tmpdir(), "ebb-nuget-registration-"));
+  t.after(() => rm(directory, { recursive: true, force: true }));
+  const root = registrationUrl("Example");
+  const oldPage = new URL("page/1.0.0/1.0.1.json", root).href;
+  const newPage = new URL("page/1.0.0/1.0.2.json", root).href;
+  const now = new Date("2026-12-05");
+  const start = await scanCheckpoint(
+    {
+      now,
+      async fetchText(url) {
+        assert.equal(url, root);
+        return JSON.stringify({ items: [{ "@id": oldPage }] });
+      },
+    },
+    directory,
+    "example",
+    1,
+  );
+  await assert.rejects(nugetVersions(start, "Example"), /request cap/);
+  const resumed = await scanCheckpoint(
+    {
+      now,
+      async fetchText(url, options) {
+        if (url === oldPage) throw new ImporterError(`GET ${oldPage} failed: HTTP 404`);
+        assert.equal(options?.refresh, true);
+        if (url === root) return JSON.stringify({ items: [{ "@id": newPage }] });
+        assert.equal(url, newPage);
+        return JSON.stringify({ items: [{ catalogEntry: { version: "1.0.2" } }] });
+      },
+    },
+    directory,
+    "example",
+    3,
+  );
+  const expected = [{ version: "1.0.2", stable: true, source: newPage }];
+  assert.deepEqual(await nugetVersions(resumed, "Example"), expected);
+  assert.deepEqual(await nugetVersions(resumed, "Example"), expected);
 });
 
 test("converts alternate intervals without widening malformed or inverted ranges", () => {

@@ -17,7 +17,7 @@ import { managedCalendarEvidence } from "./rule-checks/machine/managed.js";
 import { vendorClaim } from "./rule-checks/machine/vendor.js";
 import type { Locators } from "./vendor-drift/locator.js";
 
-type State = Record<string, Attempt>;
+type State = Record<string, Attempt & { pending?: true }>;
 type RunRecord = {
   id: string;
   reviewDue: string;
@@ -29,10 +29,23 @@ type RunRecord = {
 };
 type Entry = { rule: RegistryV2Rule; reviewDue: string };
 
-export function selectReviews<T extends Entry>(entries: readonly T[], prior: State, day: string, count: number) {
+export function selectReviews<T extends Entry>(
+  entries: readonly T[],
+  prior: State,
+  day: string,
+  count: number,
+  retryUnpublished = true,
+) {
   const cutoff = new Date(Date.parse(day) - Math.ceil(entries.length / count) * 86_400_000).toISOString().slice(0, 10);
   return entries
-    .filter(({ rule }) => !prior[rule.id] || !!prior[rule.id]?.withdrawal || prior[rule.id]!.day <= cutoff)
+    .filter(({ rule }) => {
+      const attempt = prior[rule.id];
+      if (!attempt || attempt.day <= cutoff) return true;
+      if (attempt.day >= day) return false;
+      return (
+        !!attempt.withdrawal || (retryUnpublished && !!attempt.pending && rule.provenance.reviewedAt < attempt.day)
+      );
+    })
     .sort((a, b) => a.reviewDue.localeCompare(b.reviewDue) || a.rule.id.localeCompare(b.rule.id))
     .slice(0, count);
 }
@@ -93,6 +106,7 @@ async function run() {
           prior,
           day,
           batchSize,
+          values.write ?? false,
         );
   const observe = evidenceReader(day);
   const locators = await optionalJson<Locators>("tools/vendor-drift/locators.json", {});
@@ -184,8 +198,9 @@ async function run() {
       records.push({ id: rule.id, reviewDue, action, result: "budget", gates, backfill: history });
       continue;
     }
-    accepted.push(candidate);
-    delete state[rule.id]; // Retry if the candidate does not reach main.
+    accepted.push({ ...candidate, sources: candidate.sources.map((source) => ({ ...source, accessedAt: day })) });
+    // Keep a same-day observation while retrying unpublished changes the following day.
+    if (!values.transitions) state[rule.id] = { ...attempt, pending: true };
     for (const [url, capture] of captures) observed.set(url, capture);
     records.push({ id: rule.id, reviewDue, action, result: "eligible", gates, backfill: history });
   }
@@ -197,7 +212,17 @@ async function run() {
   const counts = Object.fromEntries(
     ["eligible", "held", "heal", "budget"].map((key) => [key, records.filter(({ result }) => result === key).length]),
   );
-  const report = { day, overdue: entries.filter(({ reviewDue }) => reviewDue < day).length, counts, records, state };
+  const report = {
+    day,
+    overdue: entries.filter(({ reviewDue }) => reviewDue < day).length,
+    coverage: {
+      total: entries.length,
+      attempted: entries.filter(({ rule }) => Object.hasOwn(state, rule.id)).length,
+    },
+    counts,
+    records,
+    state,
+  };
   await mkdir(dirname(values.out), { recursive: true });
   await writeFile(values.out, `${JSON.stringify(report, null, 2)}\n`);
 }

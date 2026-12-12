@@ -100,7 +100,6 @@ jobs:
           cp "$incoming" "$selection"
           coverage=metrics/coverage/npm-full.json
           node dist/tools/coverage/npm-full.js --out "$coverage"
-          npm exec --no -- biome format --write "$coverage"
           git add -- "$selection" "$coverage"
           branch=automation/monthly-npm-selection
           ref="refs/heads/$branch"

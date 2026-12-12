@@ -829,6 +829,16 @@
       "purl": "pkg:docker/library/debian",
       "version": "14.0.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:generic/alpine",
+      "version": "3.24.99",
+      "rules": ["container.host-alpine.eol-3.24"]
+    },
+    {
+      "purl": "pkg:generic/sles",
+      "version": "16.1.1",
+      "rules": ["container.host-sles.eol-16.1"]
     }
   ]
 }
