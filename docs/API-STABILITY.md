@@ -134,6 +134,7 @@ Build the declarations and run `node dist/tools/api-audit.js` for the Markdown i
 
 - `./image-variants codename: missing result` — use `null` for an unknown codename.
 - `./image-variants codename: identity name` — document the distinct family-and-name input explicitly with the 1.0 interface.
+- `./image-variants nextCodename: identity name` — document the distinct family-and-name input explicitly with the 1.0 interface.
 - `. asOf: reference day` — review the positional day accepted by the historical-client factory.
 - `. check: positional arguments` and `. check: reference day` — remove the deprecated positional overload only at a compatible release boundary.
 - `. rulesFor: lookup suffix` — review the historical suffix for a lookup that only takes a package identity.

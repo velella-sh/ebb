@@ -9,7 +9,21 @@ export interface CodenameRow {
   readonly codename: string;
   readonly version: string;
   readonly source: { readonly url: string; readonly accessedAt: string };
+  readonly successor?: CodenameSuccessor;
 }
+
+/** The vendor-announced release that follows a codename, with its first release day. */
+export interface CodenameSuccessor {
+  readonly codename: string;
+  readonly version: string;
+  /** UTC calendar day of the successor's initial release. */
+  readonly releasedAt: string;
+  readonly source: { readonly url: string; readonly accessedAt: string };
+}
+
+export type NextCodenameResult =
+  | { readonly status: "unknown" }
+  | (CodenameSuccessor & { readonly status: "known"; readonly family: CodenameFamily; readonly from: string });
 
 export interface BaseOs {
   readonly family: BaseOsFamily;
@@ -83,4 +97,14 @@ export function codename(family: CodenameFamily, name: string): CodenameRow | un
 export function codenamesOf(family: CodenameFamily): readonly CodenameRow[] {
   codenames ??= readTable<{ rows: readonly CodenameRow[] }>("codenames").rows;
   return codenames.filter((row) => row.family === family);
+}
+
+/**
+ * Find the vendor-sourced successor of a base distribution codename. Codenames that are unknown,
+ * or whose successor is not yet released or sourced, return `{ status: "unknown" }`.
+ */
+export function nextCodename(family: CodenameFamily, name: string): NextCodenameResult {
+  const row = codename(family, name);
+  if (!row?.successor) return { status: "unknown" };
+  return { status: "known", family, from: row.codename, ...row.successor };
 }
