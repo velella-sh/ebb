@@ -1,0 +1,99 @@
+{
+  "description": "Verdicts replayed from the signed bundles published on GitHub Releases (data-v<version>). Regenerate only from a new published bundle.",
+  "lookups": [
+    {
+      "purl": "pkg:npm/uuid",
+      "version": "9.0.0"
+    },
+    {
+      "purl": "pkg:npm/request",
+      "version": "2.88.2"
+    },
+    {
+      "purl": "pkg:npm/%40types/uuid",
+      "version": "11.0.0"
+    },
+    {
+      "purl": "pkg:generic/golang",
+      "version": "1.20.0"
+    }
+  ],
+  "dates": [
+    "2026-11-20",
+    "2026-12-13"
+  ],
+  "bundles": [
+    {
+      "version": "2026.11.11",
+      "release": "data-v2026.11.11",
+      "publishedSha256": "sha256:09f3f558e6708b6f7ec8fd4df0494601d4c1c99eb50526f7db20591a3852f3a4",
+      "schemaVersion": "ebb.data-bundle.v1",
+      "minimumEbbVersion": "0.1.0",
+      "contentDigest": "sha256:884f615cf1a65f50d7bfa59bd9d70239daaf450abaf740549c41ec58c7a061cf",
+      "legacy": true,
+      "rules": 782,
+      "verdicts": {
+        "2026-11-20": [
+          "ok",
+          "deprecated",
+          "ok",
+          "unsupported"
+        ],
+        "2026-12-13": [
+          "ok",
+          "deprecated",
+          "ok",
+          "unsupported"
+        ]
+      }
+    },
+    {
+      "version": "2026.12.03",
+      "release": "data-v2026.12.03",
+      "publishedSha256": "sha256:5776b50533cc7dc1e48971ac02a3a4b2f6ab4f0b4240d1cf42278306a0ed8653",
+      "schemaVersion": "ebb.data-bundle.v2",
+      "minimumEbbVersion": "0.2.1",
+      "contentDigest": "sha256:14514ccc266a381f48c41a90b15c7ccf906ac0cd96ece2b1533645e73af18294",
+      "legacy": false,
+      "rules": 922,
+      "verdicts": {
+        "2026-11-20": [
+          "ok",
+          "deprecated",
+          "ok",
+          "unsupported"
+        ],
+        "2026-12-13": [
+          "deprecated",
+          "deprecated",
+          "deprecated",
+          "unsupported"
+        ]
+      }
+    },
+    {
+      "version": "2026.12.04",
+      "release": "data-v2026.12.04",
+      "publishedSha256": "sha256:b266115299683b67090d812e0900f1bf98e3c093f082723d7d2c61758974a2c9",
+      "schemaVersion": "ebb.data-bundle.v2",
+      "minimumEbbVersion": "0.2.1",
+      "contentDigest": "sha256:16d964f8818746c1e81206fda953c3af831ddbf8e537f32f09677a1bc0c1c0cb",
+      "legacy": false,
+      "rules": 922,
+      "verdicts": {
+        "2026-11-20": [
+          "ok",
+          "deprecated",
+          "ok",
+          "unsupported"
+        ],
+        "2026-12-13": [
+          "deprecated",
+          "deprecated",
+          "deprecated",
+          "unsupported"
+        ]
+      }
+    }
+  ]
+}

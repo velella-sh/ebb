@@ -61,6 +61,7 @@ test("every exported entry point installs and loads cleanly from a packed tarbal
     const registryDir = join(installedPkg, "registry");
     const registryPaths = (await readdir(registryDir)).filter((name) => name.endsWith(".json"));
     registryPaths.push(...(await readdir(join(registryDir, "tables"))).map((name) => `tables/${name}`));
+    assert.ok(registryPaths.includes("github-actions-shas.json"), "the tarball ships the GitHub Actions SHA map");
     // ./mcp is a public export; ./mcp/* is intentionally blocked (null).
     const subpaths = (await collectJsModules(installedDistSrc)).filter(
       (name) => name !== "mcp" && !name.startsWith("mcp/") && name !== "pick-version",

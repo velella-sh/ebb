@@ -26,6 +26,40 @@ export {
 } from "./data-source.js";
 
 import { type VerifiedDataBundle, type DataSourceOptions, verifyDataBundle } from "./data-source.js";
+import { type RegistryV2Rule, validateRegistryV2 } from "./registry.js";
+import { compileRulesVers } from "./vers/compile.js";
+
+/** A verified bundle in the current contract, with its rules ready for `asOf(date, { rules })`. */
+export interface LoadedBundle extends VerifiedDataBundle {
+  /** Every rule of the bundle's registries, in manifest order. */
+  rules: RegistryV2Rule[];
+  /** True when the published bundle predates the current provenance shape and was normalized. */
+  legacy: boolean;
+}
+
+/**
+ * Loads a signed data bundle published from Ebb 0.2.0 onward.
+ *
+ * The signature and every digest are checked on the published bytes first. Only then is a legacy bundle normalized
+ * to the current contract (`provenance.method` is filled in), so a tampered or unsigned bundle never reaches
+ * normalization. Pass `rules` to `asOf(date, { rules })` for a reproducible historical lookup.
+ *
+ * @param bytes - Published bundle bytes, plain or gzip-compressed
+ * @param signatureJson - The detached Sigstore bundle for those bytes
+ * @param options - Signer policy, trusted root and Ebb version overrides
+ * @returns The verified, normalized bundle with its rules
+ * @throws {DataBundleError} If the signature, format, digests or content are invalid
+ */
+export function loadBundle(bytes: Uint8Array, signatureJson: string, options: DataSourceOptions = {}): LoadedBundle {
+  const verified = verifyDataBundle(bytes, signatureJson, options);
+  const rules: RegistryV2Rule[] = [];
+  for (const entry of verified.bundle.manifest.files) {
+    if (entry.kind !== "registry") continue;
+    rules.push(...validateRegistryV2(verified.bundle.files[entry.path]).rules);
+  }
+  compileRulesVers(rules);
+  return { ...verified, rules, legacy: verified.legacy === true };
+}
 
 /**
  * Verifies a data bundle and its Sigstore keyless signature offline.

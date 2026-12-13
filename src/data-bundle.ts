@@ -6,6 +6,7 @@ import { gunzipSync, gzipSync } from "node:zlib";
 import { DEFAULT_MAX_REVIEW_AGE_DAYS, validateRegistryV2 } from "./registry.js";
 import { EbbError } from "./errors.js";
 import { BUNDLED_ECOSYSTEMS, type BundledEcosystem } from "./data/ecosystems.js";
+import { compareStrictSemver } from "./vers/semver.js";
 
 export { BUNDLED_ECOSYSTEMS, type BundledEcosystem };
 export const DATA_BUNDLE_V1_SCHEMA_VERSION = "ebb.data-bundle.v1" as const;
@@ -293,6 +294,52 @@ export function checkRollbackGuard(
   return { isRollback: false };
 }
 
+/** Bundles that require an older Ebb than this predate `provenance.method` and are normalized after verification. */
+export const LEGACY_BUNDLE_BEFORE = "0.2.1";
+
+/** True for a published bundle whose registries use the pre-0.2.1 provenance shape. */
+export function isLegacyBundle(manifest: Pick<DataBundleManifest, "minimumEbbVersion">): boolean {
+  return (
+    SEMVER_PATTERN.test(manifest.minimumEbbVersion) &&
+    compareStrictSemver(manifest.minimumEbbVersion, LEGACY_BUNDLE_BEFORE) < 0
+  );
+}
+
+/**
+ * Returns a copy of a legacy registry with `provenance.method` filled in: `imported` for a rule an importer drafted,
+ * otherwise `manual`. Nothing else changes, so every other defect still fails validation. Returns the input itself
+ * when no rule needs the field.
+ */
+function withLegacyMethod(content: Record<string, unknown>): { content: Record<string, unknown>; filled: number } {
+  const rules = content.rules;
+  if (!Array.isArray(rules)) return { content, filled: 0 };
+  let filled = 0;
+  const normalized = rules.map((rule: unknown) => {
+    if (!isBundleObject(rule) || !isBundleObject(rule.provenance) || rule.provenance.method !== undefined) return rule;
+    filled++;
+    const method = typeof rule.provenance.importer === "string" ? "imported" : "manual";
+    return { ...rule, provenance: { ...rule.provenance, method } };
+  });
+  return filled === 0 ? { content, filled } : { content: { ...content, rules: normalized }, filled };
+}
+
+/**
+ * Converts a verified legacy bundle to the current contract. The manifest keeps the signed digests, which describe the
+ * published bytes, so call this only after {@link dataBundleIntegrityProblems} passed on the original. A current
+ * bundle is returned unchanged.
+ */
+export function normalizeLegacyBundle(bundle: DataBundle): { bundle: DataBundle; legacy: boolean; filled: number } {
+  if (!isLegacyBundle(bundle.manifest)) return { bundle, legacy: false, filled: 0 };
+  const files: DataBundle["files"] = {};
+  let filled = 0;
+  for (const [path, content] of Object.entries(bundle.files)) {
+    const result = path.endsWith("-shas.json") ? { content, filled: 0 } : withLegacyMethod(content);
+    files[path] = result.content;
+    filled += result.filled;
+  }
+  return { bundle: { manifest: bundle.manifest, files }, legacy: true, filled };
+}
+
 /**
  * Checks that a bundle is internally consistent: every listed file is present with the listed digest, size, and
  * registry facts, nothing extra is present, and the content address matches. Returns the problems found.
@@ -300,6 +347,7 @@ export function checkRollbackGuard(
 export function dataBundleIntegrityProblems(bundle: DataBundle): string[] {
   const problems: string[] = [];
   const listed = new Set<string>();
+  const legacy = isLegacyBundle(bundle.manifest);
   for (const entry of bundle.manifest.files) {
     if (listed.has(entry.path)) problems.push(`${entry.path} is listed twice.`);
     listed.add(entry.path);
@@ -320,7 +368,7 @@ export function dataBundleIntegrityProblems(bundle: DataBundle): string[] {
       problems.push(`${entry.path} has ${actual.bytes} bytes, not ${entry.bytes}.`);
     if (entry.kind === "registry") {
       try {
-        const registry = validateRegistryV2(content);
+        const registry = validateRegistryV2(legacy ? withLegacyMethod(content).content : content);
         if (registry.ecosystem !== entry.ecosystem)
           problems.push(`${entry.path} declares ecosystem "${registry.ecosystem}", not "${entry.ecosystem}".`);
         if (registry.rules.length !== entry.rules)

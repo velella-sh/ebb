@@ -12,6 +12,7 @@ import {
   dataBundleIntegrityProblems,
   dataBundleShapeProblems,
   DataBundleError,
+  normalizeLegacyBundle,
   REQUIRED_BUNDLE_PATHS,
 } from "./data-bundle.js";
 import type { DataBundle } from "./data-bundle.js";
@@ -128,8 +129,11 @@ export function reviewedThrough(registries: Array<Record<string, unknown>>): str
 }
 
 export interface VerifiedDataBundle {
+  /** The bundle in the current contract. A legacy bundle is normalized after its signature and digests verified. */
   bundle: DataBundle;
   signer: VerifiedSigner;
+  /** True when the published bundle predates the current provenance shape and was normalized. */
+  legacy?: boolean;
 }
 
 /** @internal Verify a detached data artifact with the reader's configured signer policy. */
@@ -203,7 +207,8 @@ export function verifyDataBundle(
   if (missing.length > 0) throw new DataBundleError(`The bundle is incomplete: ${missing.join(", ")} missing.`);
   const [integrityProblem] = dataBundleIntegrityProblems(bundle);
   if (integrityProblem !== undefined) throw new DataBundleError(integrityProblem);
-  return { bundle, signer };
+  const normalized = normalizeLegacyBundle(bundle);
+  return normalized.legacy ? { bundle: normalized.bundle, signer, legacy: true } : { bundle, signer };
 }
 
 function readBundledSync(path: string): unknown {
