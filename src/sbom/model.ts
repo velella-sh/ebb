@@ -73,6 +73,21 @@ export function evidenceComment(evidence: Evidence, added: string[] = []): strin
   return `${commentPrefix}${evidence.event}${when}${ownership}`;
 }
 
+/** Canonical Package URL and release for a component whose identity is usable, or `undefined`. */
+export function releaseOf(purl: unknown, version: unknown): { canonical: string; release: string } | undefined {
+  if (typeof purl !== "string" || !purl.startsWith("pkg:")) return undefined;
+  try {
+    const canonical = normalizePurl(purl);
+    const parsed = parsePurl(canonical);
+    const declared = typeof version === "string" && version ? version : undefined;
+    const release = declared ?? parsed.version;
+    if (release && (!declared || !parsed.version || declared === parsed.version)) return { canonical, release };
+  } catch (err) {
+    if (!(err instanceof PurlError || err instanceof VersError)) throw err;
+  }
+  return undefined;
+}
+
 export function evidenceFor(
   component: JsonRecord,
   purl: unknown,
@@ -80,47 +95,43 @@ export function evidenceFor(
   summary: SbomSummary,
   ebb: SbomLifecycle | undefined,
 ): Evidence[] {
-  if (typeof purl === "string" && purl.startsWith("pkg:")) {
+  const identity = releaseOf(purl, version);
+  if (identity) {
+    const { canonical, release } = identity;
     try {
-      const canonical = normalizePurl(purl);
-      const parsed = parsePurl(canonical);
-      const declared = typeof version === "string" && version ? version : undefined;
-      const release = declared ?? parsed.version;
-      if (release && (!declared || !parsed.version || declared === parsed.version)) {
-        const matches = (ebb ? ebb.check(canonical, release) : check(canonical, release)).matches;
-        const rules = ebb ? ebb.rulesFor(canonical) : resolveCandidateRules(canonical);
-        const raw = new Map(rules.map((rule) => [rule.id, rule]));
-        const evidence = matches.flatMap((match): Evidence[] => {
-          const rule = raw.get(match.ruleId);
-          if (!rule) return [];
-          const date =
-            (rule.confidence ?? match.confidence) === "confirmed" &&
-            match.datePrecision !== "month" &&
-            (!ebb || endOfLifeMonthFromRule(rule) === undefined)
-              ? match.date
-              : null;
-          return [
-            {
-              ruleId: match.ruleId,
-              event: rule.event,
-              url: `${ruleUrlPrefix}${encodeURIComponent(match.ruleId)}.json`,
-              evidenceUrls: [...new Set(match.sources.map((source) => source.url))],
-              ...(date ? { date } : {}),
-              ...(match.replacement || match.replacements
-                ? {
-                    replacement: {
-                      ...(match.replacement ? { text: match.replacement } : {}),
-                      ...(match.replacements ? { targets: match.replacements } : {}),
-                    },
-                  }
-                : {}),
-            },
-          ];
-        });
-        summary.checked++;
-        if (evidence.length) summary.enriched++;
-        return evidence;
-      }
+      const matches = (ebb ? ebb.check(canonical, release) : check(canonical, release)).matches;
+      const rules = ebb ? ebb.rulesFor(canonical) : resolveCandidateRules(canonical);
+      const raw = new Map(rules.map((rule) => [rule.id, rule]));
+      const evidence = matches.flatMap((match): Evidence[] => {
+        const rule = raw.get(match.ruleId);
+        if (!rule) return [];
+        const date =
+          (rule.confidence ?? match.confidence) === "confirmed" &&
+          match.datePrecision !== "month" &&
+          (!ebb || endOfLifeMonthFromRule(rule) === undefined)
+            ? match.date
+            : null;
+        return [
+          {
+            ruleId: match.ruleId,
+            event: rule.event,
+            url: `${ruleUrlPrefix}${encodeURIComponent(match.ruleId)}.json`,
+            evidenceUrls: [...new Set(match.sources.map((source) => source.url))],
+            ...(date ? { date } : {}),
+            ...(match.replacement || match.replacements
+              ? {
+                  replacement: {
+                    ...(match.replacement ? { text: match.replacement } : {}),
+                    ...(match.replacements ? { targets: match.replacements } : {}),
+                  },
+                }
+              : {}),
+          },
+        ];
+      });
+      summary.checked++;
+      if (evidence.length) summary.enriched++;
+      return evidence;
     } catch (err) {
       if (!(err instanceof PurlError || err instanceof VersError)) throw err;
     }

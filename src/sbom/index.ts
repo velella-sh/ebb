@@ -1,6 +1,7 @@
 import { EbbError } from "../errors.js";
 import { enrichCycloneDx } from "./cyclonedx.js";
-import { type JsonRecord, type SbomLifecycle, type SbomSummary, isRecord, spdxHasType } from "./model.js";
+import { detectSbom } from "./detect.js";
+import { type JsonRecord, type SbomLifecycle, type SbomSummary, isRecord } from "./model.js";
 import { enrichSpdx } from "./spdx.js";
 
 export type SbomFormat = "cyclonedx" | "spdx";
@@ -8,6 +9,12 @@ export type SbomFormat = "cyclonedx" | "spdx";
 export interface EnrichSbomOptions {
   /** Use a caller-owned, offline Ebb instance, for example one built from a verified data pin. */
   ebb?: SbomLifecycle;
+  /**
+   * Also write each component's lifecycle prediction (see the `ebb:lifecycle:prediction` fields of the SBOM profile).
+   * Predictions come from the packaged prediction table, so a caller-owned `ebb` instance receives none.
+   * Without this option, existing prediction fields in the document are left untouched.
+   */
+  predictions?: boolean;
 }
 
 export function enrichSbom(
@@ -19,24 +26,17 @@ export function enrichSbom(
   if (!isRecord(input)) throw new EbbError("data-unavailable", "Expected a JSON SBOM object.");
   const document = structuredClone(input);
   const summary: SbomSummary = { checked: 0, enriched: 0, notIdentified: [] };
-  const cyclonedx =
-    document.bomFormat === "CycloneDX" && ["1.3", "1.4", "1.5", "1.6", "1.7"].includes(String(document.specVersion));
-  const spdx2 = document.spdxVersion === "SPDX-2.3";
-  const context = document["@context"];
-  const spdx3Version =
-    Array.isArray(document["@graph"]) || (document["@graph"] === undefined && spdxHasType(document, "software_Package"))
-      ? (Array.isArray(context) ? context : [context])
-          .map((value) =>
-            typeof value === "string"
-              ? /^https:\/\/spdx\.org\/rdf\/(3\.0\.[01])\/spdx-context\.jsonld$/u.exec(value)?.[1]
-              : undefined,
-          )
-          .find((version) => version !== undefined)
-      : undefined;
+  const detected = detectSbom(document);
 
-  if (cyclonedx && format !== "spdx") enrichCycloneDx(document, summary, options.ebb);
-  else if ((spdx2 || spdx3Version) && format !== "cyclonedx")
-    enrichSpdx(document, summary, now.toISOString().replace(/\.\d{3}Z$/u, "Z"), spdx3Version, options.ebb);
+  if (detected?.family === "cyclonedx" && format !== "spdx") enrichCycloneDx(document, summary, options);
+  else if ((detected?.family === "spdx2" || detected?.family === "spdx3") && format !== "cyclonedx")
+    enrichSpdx(
+      document,
+      summary,
+      now.toISOString().replace(/\.\d{3}Z$/u, "Z"),
+      detected.family === "spdx3" ? detected.specVersion : undefined,
+      options,
+    );
   else
     throw new EbbError(
       "data-unavailable",
@@ -44,3 +44,7 @@ export function enrichSbom(
     );
   return { document, summary };
 }
+
+export { detectSbom, type DetectedSbom, type SbomFamily } from "./detect.js";
+export { type SbomComponent, type SbomReadResult, type ReadSbomOptions, readSbom } from "./read.js";
+export { type CheckedSbomComponent, type CheckSbomOptions, type SbomCheckResult, checkSbom } from "./check.js";

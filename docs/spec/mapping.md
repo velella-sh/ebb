@@ -80,6 +80,14 @@ Each match adds a graph node with `type: "Annotation"`, `annotationType: "other"
 
 Each annotation has inline `creationInfo` with `type: "CreationInfo"`, the document context's `specVersion`, the UTC `created` timestamp at second precision and `createdBy: ["urn:ebb:lifecycle:annotator"]`. The emitter supplies the graph node `{ "type": "SoftwareAgent", "spdxId": "urn:ebb:lifecycle:annotator", "name": "Ebb" }` with the same creation info fields when it is absent. A compact standalone package may be moved into the top-level `@graph` alongside the new nodes. When a document has an explicit `element` collection, include the IDs of annotations added for its package members and their annotator. Remove references to replaced annotations that no longer exist.
 
+### ELF-SBOM-06
+
+An enricher that writes predictions MUST store each component's [prediction](../formats/prediction.v1.md) object unchanged. A reader MUST ignore prediction fields it cannot parse. A prediction never replaces or alters the records of ELF-SBOM-02. Repeat enrichment replaces profile-owned prediction fields, removes one that no longer applies, keeps other producer values and retains the annotation timestamp when its payload is identical.
+
+- CycloneDX 1.3–1.7: a component property with `name: "ebb:lifecycle:prediction"` and `value` set to the JSON text of the prediction.
+- SPDX 2.3: a package annotation with `annotationType: "OTHER"`, `annotator: "Organization: Ebb"` and a `comment` containing `{"profile":"ebb:lifecycle:prediction","prediction":<prediction>}` as JSON text.
+- SPDX 3.0.1: an `Annotation` node in the format of ELF-SBOM-05 whose `spdxId` is `urn:ebb:lifecycle:prediction:<encoded-subject>` and whose `statement` is the SPDX 2.3 comment text.
+
 ## References
 
 Reviewed on 2 December 2026.

@@ -155,6 +155,7 @@ Add matching lifecycle evidence to a CycloneDX JSON, SPDX 2.3 JSON or SPDX 3.0 J
 ```sh
 ebb sbom enrich bom.json
 ebb sbom enrich bom.json --out bom.enriched.json --format cyclonedx
+ebb sbom enrich bom.json --predictions
 ```
 
 Ebb detects the format from the document. Use `--format cyclonedx` or
@@ -163,7 +164,9 @@ output receives the enriched JSON and standard error receives a JSON
 summary. With `--out`, the summary goes to standard output and the
 enriched document is written to the specified path. Use a different path
 from the input. Matching a rule does not fail enrichment, while invalid
-input or an I/O error exits with code 2. See [SBOM enrichment](/sbom/).
+input or an I/O error exits with code 2. `--predictions` also writes each
+component's [lifecycle prediction](/sbom/#lifecycle-predictions). See
+[SBOM enrichment](/sbom/).
 
 ### `ebb bridge <trivy|grype> <report|->`
 

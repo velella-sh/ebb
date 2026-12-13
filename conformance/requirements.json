@@ -2150,6 +2150,60 @@
       "tests": []
     },
     {
+      "id": "ELF-SBOM-06",
+      "chapter": "mapping.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "An enricher that writes predictions MUST store each component's [prediction](../formats/prediction.v1.md) object unchanged.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "A reader MUST ignore prediction fields it cannot parse.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "cyclonedx-predictions"
+        },
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "cyclonedx-no-predictions"
+        },
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "spdx-2-predictions"
+        },
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "spdx-2-no-predictions"
+        },
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "spdx-3-predictions"
+        },
+        {
+          "file": "conformance/vectors/sbom.json",
+          "id": "spdx-3-no-predictions"
+        }
+      ],
+      "tests": []
+    },
+    {
       "id": "ELF-SCOPE-01",
       "chapter": "README.md",
       "roles": [
@@ -2370,8 +2424,8 @@
     }
   ],
   "totals": {
-    "ids": 49,
-    "keywords": 96,
+    "ids": 50,
+    "keywords": 98,
     "idsWithoutVectors": 5
   }
 }

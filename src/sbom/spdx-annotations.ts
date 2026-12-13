@@ -1,7 +1,9 @@
+import { type PredictionWrite, isPredictionStatement, predictionStatement } from "./predictions.js";
 import { type Evidence, type JsonRecord, isRecord, profilePrefix, records, spdxHasType } from "./model.js";
 
 const author = "urn:ebb:lifecycle:annotator";
 const annotationPrefix = "urn:ebb:lifecycle:annotation:";
+const predictionPrefix = "urn:ebb:lifecycle:prediction:";
 const spdx2Annotator = "Organization: Ebb";
 
 function statement({ ruleId, event, url, evidenceUrls, date, replacement }: Evidence): string {
@@ -29,6 +31,29 @@ export function annotateSpdx2(pkg: JsonRecord, evidence: Evidence[], timestamp: 
     };
   });
   pkg.annotations = [...annotations.filter((entry) => !old.includes(entry)), ...added];
+}
+
+/** Replace the Ebb prediction annotation of an SPDX 2.3 package; `undefined` leaves existing ones untouched. */
+export function annotatePredictionSpdx2(pkg: JsonRecord, prediction: PredictionWrite, timestamp: string): void {
+  if (prediction === undefined) return;
+  const annotations = records(pkg.annotations, "annotations");
+  const old = annotations.filter(
+    (entry) =>
+      entry.annotator === spdx2Annotator && entry.annotationType === "OTHER" && isPredictionStatement(entry.comment),
+  );
+  if (!old.length && !prediction) return;
+  const retained = annotations.filter((entry) => !old.includes(entry));
+  if (prediction) {
+    const comment = predictionStatement(prediction);
+    const previous = old.find((annotation) => annotation.comment === comment)?.annotationDate;
+    retained.push({
+      annotationType: "OTHER",
+      annotator: spdx2Annotator,
+      annotationDate: typeof previous === "string" ? previous : timestamp,
+      comment,
+    });
+  }
+  pkg.annotations = retained;
 }
 
 function creationInfo(created: string, version: string): JsonRecord {
@@ -61,24 +86,46 @@ function refreshMembership(node: JsonRecord, old: JsonRecord[], annotations: Jso
   }
 }
 
-export function spdx3Annotations(graph: JsonRecord[], version: string, timestamp: string) {
+function isOwnedAnnotation(entry: JsonRecord, prefix: string, owned: (statement: unknown) => boolean): boolean {
+  return (
+    entry.type === "Annotation" &&
+    entry.annotationType === "other" &&
+    entry.contentType === "application/json" &&
+    typeof entry.spdxId === "string" &&
+    entry.spdxId.startsWith(prefix) &&
+    owned(entry.statement) &&
+    isRecord(entry.creationInfo) &&
+    Array.isArray(entry.creationInfo.createdBy) &&
+    entry.creationInfo.createdBy.includes(author)
+  );
+}
+
+export function spdx3Annotations(graph: JsonRecord[], version: string, timestamp: string, predictions = false) {
   const old = graph.filter(
     (entry) =>
-      entry.type === "Annotation" &&
-      entry.annotationType === "other" &&
-      entry.contentType === "application/json" &&
-      typeof entry.spdxId === "string" &&
-      entry.spdxId.startsWith(annotationPrefix) &&
-      isStatement(entry.statement) &&
-      isRecord(entry.creationInfo) &&
-      Array.isArray(entry.creationInfo.createdBy) &&
-      entry.creationInfo.createdBy.includes(author),
+      isOwnedAnnotation(entry, annotationPrefix, isStatement) ||
+      (predictions && isOwnedAnnotation(entry, predictionPrefix, isPredictionStatement)),
   );
   const annotations: JsonRecord[] = [];
   return {
-    add(pkg: JsonRecord, evidence: Evidence[]) {
+    add(pkg: JsonRecord, evidence: Evidence[], prediction?: PredictionWrite) {
       const subject = pkg.spdxId;
       if (typeof subject !== "string" || !subject.includes(":")) return;
+      if (prediction) {
+        const spdxId = `${predictionPrefix}${encodeURIComponent(subject)}`;
+        const payload = predictionStatement(prediction);
+        const previous = old.find((annotation) => annotation.spdxId === spdxId && annotation.statement === payload);
+        const created = isRecord(previous?.creationInfo) ? previous.creationInfo.created : undefined;
+        annotations.push({
+          type: "Annotation",
+          spdxId,
+          annotationType: "other",
+          contentType: "application/json",
+          subject,
+          statement: payload,
+          creationInfo: creationInfo(typeof created === "string" ? created : timestamp, version),
+        });
+      }
       for (const entry of evidence) {
         const spdxId = `${annotationPrefix}${encodeURIComponent(subject)}:${encodeURIComponent(entry.ruleId)}`;
         const payload = statement(entry);

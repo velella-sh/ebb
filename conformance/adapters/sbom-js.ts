@@ -69,7 +69,35 @@ function readSpdx(format: string, document: any): Finding[] {
   });
 }
 
+function parsePrediction(value: unknown, profile: string): unknown[] {
+  if (typeof value !== "string") return [];
+  try {
+    const parsed = JSON.parse(value) as { profile?: string; prediction?: any } & Record<string, any>;
+    const prediction = profile === "property" ? parsed : parsed.profile === `${namespace}prediction` ? parsed.prediction : undefined;
+    return prediction && typeof prediction.purl === "string" && typeof prediction.line === "string" && prediction.predictedEnd ? [prediction] : [];
+  } catch {
+    return [];
+  }
+}
+
+function readPredictions(format: string, document: any): unknown[] {
+  if (format === "cyclonedx") {
+    return (document.components ?? []).flatMap(({ properties = [] }: { properties?: Property[] }) =>
+      properties.filter(({ name }) => name === `${namespace}prediction`).flatMap(({ value }) => parsePrediction(value, "property")),
+    );
+  }
+  if (format === "spdx-2") {
+    return document.packages.flatMap(({ annotations = [] }: { annotations?: Array<{ comment: string }> }) =>
+      annotations.flatMap(({ comment }) => parsePrediction(comment, "statement")),
+    );
+  }
+  return document["@graph"]
+    .filter(({ type }: { type: string }) => type === "Annotation")
+    .flatMap(({ statement }: { statement: string }) => parsePrediction(statement, "statement"));
+}
+
 function answer({ format, operation, document, rules, timestamp }: Request): unknown {
+  if (operation === "read-predictions") return readPredictions(format, document);
   if (operation === "read") {
     return format === "cyclonedx" ? readCycloneDx(document) : readSpdx(format, document);
   }
