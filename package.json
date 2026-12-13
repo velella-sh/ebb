@@ -121,6 +121,16 @@
       "import": "./dist/src/sbom/index.js",
       "default": "./dist/src/sbom/index.js"
     },
+    "./cle": {
+      "types": "./dist/src/cle/index.d.ts",
+      "import": "./dist/src/cle/index.js",
+      "default": "./dist/src/cle/index.js"
+    },
+    "./openeox": {
+      "types": "./dist/src/openeox/index.d.ts",
+      "import": "./dist/src/openeox/index.js",
+      "default": "./dist/src/openeox/index.js"
+    },
     "./mcp": {
       "types": "./dist/src/mcp/index.d.ts",
       "import": "./dist/src/mcp/index.js",

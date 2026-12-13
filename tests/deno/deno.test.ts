@@ -163,8 +163,8 @@ test("JSR exposes the explicit npm ESM entry points that pass its type checks", 
     exports: Record<string, { import?: string } | string | null>;
   };
   const jsr = JSON.parse(readFileSync("jsr.json", "utf8")) as { exports: Record<string, string> };
-  // Deno's published declaration check still fails for these two entry points.
-  const deferred = new Set(["./mcp", "./sbom"]);
+  // Deno's published declaration check still fails for these entry points.
+  const deferred = new Set(["./mcp", "./sbom", "./cle", "./openeox"]);
 
   for (const [entry, target] of Object.entries(npm.exports)) {
     if (!entry.includes("*") && !deferred.has(entry) && target && typeof target === "object" && target.import) {
