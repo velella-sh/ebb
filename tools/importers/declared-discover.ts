@@ -1,4 +1,4 @@
-import { mkdir, writeFile } from "node:fs/promises";
+import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
@@ -119,22 +119,44 @@ export async function baseline(out: string, limit?: number) {
   const all = autoCandidates(await readSelection(root));
   const candidates = limit === undefined ? all : all.slice(0, limit);
   const context = liveContext(new Date(), undefined, process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN);
-  // Read each candidate on its own: a network failure on one package is counted as unread and never stops the survey.
-  const parts: Awaited<ReturnType<typeof declaredBaseline>>[] = [];
-  const unread: { component: string; reason: string }[] = [];
+  // Read each candidate on its own: a network failure on one package is retried, then counted as unread, and never
+  // stops the survey. Progress is saved beside the output so an interrupted run resumes where it stopped.
+  type Part = Awaited<ReturnType<typeof declaredBaseline>>;
+  const progressPath = `${out}.progress.json`;
+  const saved = await readFile(progressPath, "utf8").then(
+    (text) => JSON.parse(text) as { done: string[]; parts: Part[]; unread: { component: string; reason: string }[] },
+    () => ({ done: [] as string[], parts: [] as Part[], unread: [] as { component: string; reason: string }[] }),
+  );
+  const parts = saved.parts;
+  const unread = saved.unread;
+  const done = new Set(saved.done);
+  const pending = candidates.filter((candidate) => !done.has(`${candidate.ecosystem}:${candidate.name}`));
+  const workers = Number(process.env.EBB_BASELINE_CONCURRENCY ?? 4);
+  const save = () =>
+    writeFile(progressPath, JSON.stringify({ done: [...done], parts, unread })).catch(() => undefined);
   let next = 0;
   await Promise.all(
-    Array.from({ length: 8 }, async () => {
-      while (next < candidates.length) {
-        const candidate = candidates[next++]!;
-        try {
-          parts.push(await declaredBaseline(context, [candidate]));
-        } catch (error) {
-          unread.push({ component: candidate.name, reason: (error as Error).message.slice(0, 160) });
+    Array.from({ length: workers }, async () => {
+      while (next < pending.length) {
+        const candidate = pending[next++]!;
+        let failure = "";
+        let part: Part | undefined;
+        for (let attempt = 0; attempt < 4 && !part; attempt++) {
+          if (attempt) await new Promise((resolve) => setTimeout(resolve, [0, 2000, 8000, 20000][attempt]));
+          try {
+            part = await declaredBaseline(context, [candidate]);
+          } catch (error) {
+            failure = (error as Error).message.slice(0, 160);
+          }
         }
+        if (part) parts.push(part);
+        else unread.push({ component: candidate.name, reason: failure });
+        done.add(`${candidate.ecosystem}:${candidate.name}`);
+        if (done.size % 200 === 0) await save();
       }
     }),
   );
+  await save();
   const total = (pick: (part: (typeof parts)[number]) => number) => parts.reduce((sum, part) => sum + pick(part), 0);
   const result = {
     schemaVersion: "ebb.declared-baseline.v1",
@@ -144,7 +166,7 @@ export async function baseline(out: string, limit?: number) {
     found: total((part) => part.found),
     valid: total((part) => part.valid),
     invalid: parts.flatMap((part) => part.invalid).sort((a, b) => a.component.localeCompare(b.component)),
-    unread: unread.sort((a, b) => a.component.localeCompare(b.component)),
+    unread: [...unread].sort((a, b) => a.component.localeCompare(b.component)),
   };
   // A limited run is a sample of the first candidates, not the whole selection, and says so.
   const report = limit === undefined ? result : { ...result, sample: { limit, of: all.length } };
