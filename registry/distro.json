@@ -1,0 +1,3933 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "distro",
+  "rules": [
+    {
+      "id": "distro.alpine.apt.eol-2026-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/apt",
+      "vers": "vers:apk/2.9.16-r0",
+      "event": "end-of-life",
+      "title": "apt packages for Alpine Linux 3.21 end of life on 2026-11-01",
+      "summary": "Alpine Linux release branches gives 2026-11-01 as the end of life date for Alpine Linux 3.21. The 1 apt package version that Alpine Linux published to that release are covered, from 2.9.16-r0 to 2.9.16-r0.",
+      "severity": "high",
+      "deadline": "2026-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux apt package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.21-stable/community/apt/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.apt.eol-2027-05-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/apt",
+      "vers": "vers:apk/3.1.0-r0",
+      "event": "scheduled-end-of-life",
+      "title": "apt packages for Alpine Linux 3.22 end of life on 2027-05-01",
+      "summary": "Alpine Linux release branches gives 2027-05-01 as the end of life date for Alpine Linux 3.22. The 1 apt package version that Alpine Linux published to that release are covered, from 3.1.0-r0 to 3.1.0-r0.",
+      "severity": "low",
+      "deadline": "2027-05-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux apt package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.22-stable/community/apt/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.apt.eol-2027-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/apt",
+      "vers": "vers:apk/3.1.12-r0",
+      "event": "scheduled-end-of-life",
+      "title": "apt packages for Alpine Linux 3.23 end of life on 2027-11-01",
+      "summary": "Alpine Linux release branches gives 2027-11-01 as the end of life date for Alpine Linux 3.23. The 1 apt package version that Alpine Linux published to that release are covered, from 3.1.12-r0 to 3.1.12-r0.",
+      "severity": "low",
+      "deadline": "2027-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux apt package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.23-stable/community/apt/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.apt.eol-2028-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/apt",
+      "vers": "vers:apk/3.2.1-r0",
+      "event": "scheduled-end-of-life",
+      "title": "apt packages for Alpine Linux 3.25 end of life on 2028-11-01",
+      "summary": "Alpine Linux release branches gives 2028-11-01 as the end of life date for Alpine Linux 3.25. The 1 apt package version that Alpine Linux published to that release are covered, from 3.2.1-r0 to 3.2.1-r0.",
+      "severity": "low",
+      "deadline": "2028-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux apt package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/community/apt/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.bash.eol-2027-05-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/bash",
+      "vers": "vers:apk/5.2.37-r0",
+      "event": "scheduled-end-of-life",
+      "title": "bash packages for Alpine Linux 3.22 end of life on 2027-05-01",
+      "summary": "Alpine Linux release branches gives 2027-05-01 as the end of life date for Alpine Linux 3.22. The 1 bash package version that Alpine Linux published to that release are covered, from 5.2.37-r0 to 5.2.37-r0.",
+      "severity": "low",
+      "deadline": "2027-05-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux bash package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.22-stable/main/bash/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.bash.eol-2027-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/bash",
+      "vers": "vers:apk/5.3.3-r1",
+      "event": "scheduled-end-of-life",
+      "title": "bash packages for Alpine Linux 3.23 end of life on 2027-11-01",
+      "summary": "Alpine Linux release branches gives 2027-11-01 as the end of life date for Alpine Linux 3.23. The 1 bash package version that Alpine Linux published to that release are covered, from 5.3.3-r1 to 5.3.3-r1.",
+      "severity": "low",
+      "deadline": "2027-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux bash package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.23-stable/main/bash/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.bash.eol-2028-06-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/bash",
+      "vers": "vers:apk/5.3.9-r1",
+      "event": "scheduled-end-of-life",
+      "title": "bash packages for Alpine Linux 3.24 end of life on 2028-06-01",
+      "summary": "Alpine Linux release branches gives 2028-06-01 as the end of life date for Alpine Linux 3.24. The 1 bash package version that Alpine Linux published to that release are covered, from 5.3.9-r1 to 5.3.9-r1.",
+      "severity": "low",
+      "deadline": "2028-06-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux bash package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.24-stable/main/bash/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.bash.eol-2028-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/bash",
+      "vers": "vers:apk/5.3.9-r2",
+      "event": "scheduled-end-of-life",
+      "title": "bash packages for Alpine Linux 3.25 end of life on 2028-11-01",
+      "summary": "Alpine Linux release branches gives 2028-11-01 as the end of life date for Alpine Linux 3.25. The 1 bash package version that Alpine Linux published to that release are covered, from 5.3.9-r2 to 5.3.9-r2.",
+      "severity": "low",
+      "deadline": "2028-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux bash package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/bash/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.coreutils.eol-2026-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/coreutils",
+      "vers": "vers:apk/9.5-r2",
+      "event": "end-of-life",
+      "title": "coreutils packages for Alpine Linux 3.21 end of life on 2026-11-01",
+      "summary": "Alpine Linux release branches gives 2026-11-01 as the end of life date for Alpine Linux 3.21. The 1 coreutils package version that Alpine Linux published to that release are covered, from 9.5-r2 to 9.5-r2.",
+      "severity": "high",
+      "deadline": "2026-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux coreutils package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.21-stable/main/coreutils/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.coreutils.eol-2027-05-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/coreutils",
+      "vers": "vers:apk/9.7-r1",
+      "event": "scheduled-end-of-life",
+      "title": "coreutils packages for Alpine Linux 3.22 end of life on 2027-05-01",
+      "summary": "Alpine Linux release branches gives 2027-05-01 as the end of life date for Alpine Linux 3.22. The 1 coreutils package version that Alpine Linux published to that release are covered, from 9.7-r1 to 9.7-r1.",
+      "severity": "low",
+      "deadline": "2027-05-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux coreutils package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.22-stable/main/coreutils/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.coreutils.eol-2027-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/coreutils",
+      "vers": "vers:apk/9.8-r1",
+      "event": "scheduled-end-of-life",
+      "title": "coreutils packages for Alpine Linux 3.23 end of life on 2027-11-01",
+      "summary": "Alpine Linux release branches gives 2027-11-01 as the end of life date for Alpine Linux 3.23. The 1 coreutils package version that Alpine Linux published to that release are covered, from 9.8-r1 to 9.8-r1.",
+      "severity": "low",
+      "deadline": "2027-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux coreutils package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.23-stable/main/coreutils/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.coreutils.eol-2028-06-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/coreutils",
+      "vers": "vers:apk/9.11-r0",
+      "event": "scheduled-end-of-life",
+      "title": "coreutils packages for Alpine Linux 3.24 end of life on 2028-06-01",
+      "summary": "Alpine Linux release branches gives 2028-06-01 as the end of life date for Alpine Linux 3.24. The 1 coreutils package version that Alpine Linux published to that release are covered, from 9.11-r0 to 9.11-r0.",
+      "severity": "low",
+      "deadline": "2028-06-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux coreutils package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.24-stable/main/coreutils/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.coreutils.eol-2028-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/coreutils",
+      "vers": "vers:apk/9.11-r3",
+      "event": "scheduled-end-of-life",
+      "title": "coreutils packages for Alpine Linux 3.25 end of life on 2028-11-01",
+      "summary": "Alpine Linux release branches gives 2028-11-01 as the end of life date for Alpine Linux 3.25. The 1 coreutils package version that Alpine Linux published to that release are covered, from 9.11-r3 to 9.11-r3.",
+      "severity": "low",
+      "deadline": "2028-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux coreutils package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/coreutils/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.dpkg.eol-2026-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/dpkg",
+      "vers": "vers:apk/1.22.11-r0",
+      "event": "end-of-life",
+      "title": "dpkg packages for Alpine Linux 3.21 end of life on 2026-11-01",
+      "summary": "Alpine Linux release branches gives 2026-11-01 as the end of life date for Alpine Linux 3.21. The 1 dpkg package version that Alpine Linux published to that release are covered, from 1.22.11-r0 to 1.22.11-r0.",
+      "severity": "high",
+      "deadline": "2026-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux dpkg package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.21-stable/main/dpkg/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.dpkg.eol-2027-05-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/dpkg",
+      "vers": "vers:apk/1.22.15-r0",
+      "event": "scheduled-end-of-life",
+      "title": "dpkg packages for Alpine Linux 3.22 end of life on 2027-05-01",
+      "summary": "Alpine Linux release branches gives 2027-05-01 as the end of life date for Alpine Linux 3.22. The 1 dpkg package version that Alpine Linux published to that release are covered, from 1.22.15-r0 to 1.22.15-r0.",
+      "severity": "low",
+      "deadline": "2027-05-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux dpkg package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.22-stable/main/dpkg/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.dpkg.eol-2027-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/dpkg",
+      "vers": "vers:apk/1.22.21-r0",
+      "event": "scheduled-end-of-life",
+      "title": "dpkg packages for Alpine Linux 3.23 end of life on 2027-11-01",
+      "summary": "Alpine Linux release branches gives 2027-11-01 as the end of life date for Alpine Linux 3.23. The 1 dpkg package version that Alpine Linux published to that release are covered, from 1.22.21-r0 to 1.22.21-r0.",
+      "severity": "low",
+      "deadline": "2027-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux dpkg package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.23-stable/main/dpkg/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.dpkg.eol-2028-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/dpkg",
+      "vers": "vers:apk/1.23.7-r0",
+      "event": "scheduled-end-of-life",
+      "title": "dpkg packages for Alpine Linux 3.25 end of life on 2028-11-01",
+      "summary": "Alpine Linux release branches gives 2028-11-01 as the end of life date for Alpine Linux 3.25. The 1 dpkg package version that Alpine Linux published to that release are covered, from 1.23.7-r0 to 1.23.7-r0.",
+      "severity": "low",
+      "deadline": "2028-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux dpkg package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/dpkg/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.findutils.eol-2027-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/findutils",
+      "vers": "vers:apk/4.10.0-r0",
+      "event": "scheduled-end-of-life",
+      "title": "findutils packages for Alpine Linux 3.23 end of life on 2027-11-01",
+      "summary": "Alpine Linux release branches gives 2027-11-01 as the end of life date for Alpine Linux 3.23. The 1 findutils package version that Alpine Linux published to that release are covered, from 4.10.0-r0 to 4.10.0-r0.",
+      "severity": "low",
+      "deadline": "2027-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux findutils package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.23-stable/main/findutils/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.findutils.eol-2028-06-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/findutils",
+      "vers": "vers:apk/4.10.0-r1",
+      "event": "scheduled-end-of-life",
+      "title": "findutils packages for Alpine Linux 3.24 end of life on 2028-06-01",
+      "summary": "Alpine Linux release branches gives 2028-06-01 as the end of life date for Alpine Linux 3.24. The 1 findutils package version that Alpine Linux published to that release are covered, from 4.10.0-r1 to 4.10.0-r1.",
+      "severity": "low",
+      "deadline": "2028-06-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux findutils package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.24-stable/main/findutils/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.findutils.eol-2028-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/findutils",
+      "vers": "vers:apk/4.11.0-r2",
+      "event": "scheduled-end-of-life",
+      "title": "findutils packages for Alpine Linux 3.25 end of life on 2028-11-01",
+      "summary": "Alpine Linux release branches gives 2028-11-01 as the end of life date for Alpine Linux 3.25. The 1 findutils package version that Alpine Linux published to that release are covered, from 4.11.0-r2 to 4.11.0-r2.",
+      "severity": "low",
+      "deadline": "2028-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux findutils package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/findutils/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.grep.eol-2026-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/grep",
+      "vers": "vers:apk/3.11-r0",
+      "event": "end-of-life",
+      "title": "grep packages for Alpine Linux 3.21 end of life on 2026-11-01",
+      "summary": "Alpine Linux release branches gives 2026-11-01 as the end of life date for Alpine Linux 3.21. The 1 grep package version that Alpine Linux published to that release are covered, from 3.11-r0 to 3.11-r0.",
+      "severity": "high",
+      "deadline": "2026-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux grep package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.21-stable/main/grep/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.grep.eol-2028-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/grep",
+      "vers": "vers:apk/3.12-r0",
+      "event": "scheduled-end-of-life",
+      "title": "grep packages for Alpine Linux 3.25 end of life on 2028-11-01",
+      "summary": "Alpine Linux release branches gives 2028-11-01 as the end of life date for Alpine Linux 3.25. The 1 grep package version that Alpine Linux published to that release are covered, from 3.12-r0 to 3.12-r0.",
+      "severity": "low",
+      "deadline": "2028-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux grep package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/grep/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.gzip.eol-2026-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/gzip",
+      "vers": "vers:apk/1.13-r1",
+      "event": "end-of-life",
+      "title": "gzip packages for Alpine Linux 3.21 end of life on 2026-11-01",
+      "summary": "Alpine Linux release branches gives 2026-11-01 as the end of life date for Alpine Linux 3.21. The 1 gzip package version that Alpine Linux published to that release are covered, from 1.13-r1 to 1.13-r1.",
+      "severity": "high",
+      "deadline": "2026-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux gzip package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.21-stable/main/gzip/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.gzip.eol-2027-05-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/gzip",
+      "vers": "vers:apk/1.14-r2",
+      "event": "scheduled-end-of-life",
+      "title": "gzip packages for Alpine Linux 3.22 end of life on 2027-05-01",
+      "summary": "Alpine Linux release branches gives 2027-05-01 as the end of life date for Alpine Linux 3.22. The 1 gzip package version that Alpine Linux published to that release are covered, from 1.14-r2 to 1.14-r2.",
+      "severity": "low",
+      "deadline": "2027-05-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux gzip package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.22-stable/main/gzip/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.gzip.eol-2027-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/gzip",
+      "vers": "vers:apk/1.14-r3",
+      "event": "scheduled-end-of-life",
+      "title": "gzip packages for Alpine Linux 3.23 end of life on 2027-11-01",
+      "summary": "Alpine Linux release branches gives 2027-11-01 as the end of life date for Alpine Linux 3.23. The 1 gzip package version that Alpine Linux published to that release are covered, from 1.14-r3 to 1.14-r3.",
+      "severity": "low",
+      "deadline": "2027-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux gzip package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.23-stable/main/gzip/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.gzip.eol-2028-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/gzip",
+      "vers": "vers:apk/1.15-r0",
+      "event": "scheduled-end-of-life",
+      "title": "gzip packages for Alpine Linux 3.25 end of life on 2028-11-01",
+      "summary": "Alpine Linux release branches gives 2028-11-01 as the end of life date for Alpine Linux 3.25. The 1 gzip package version that Alpine Linux published to that release are covered, from 1.15-r0 to 1.15-r0.",
+      "severity": "low",
+      "deadline": "2028-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux gzip package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/gzip/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.sed.eol-2028-06-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/sed",
+      "vers": "vers:apk/4.9-r2",
+      "event": "scheduled-end-of-life",
+      "title": "sed packages for Alpine Linux 3.24 end of life on 2028-06-01",
+      "summary": "Alpine Linux release branches gives 2028-06-01 as the end of life date for Alpine Linux 3.24. The 1 sed package version that Alpine Linux published to that release are covered, from 4.9-r2 to 4.9-r2.",
+      "severity": "low",
+      "deadline": "2028-06-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux sed package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.24-stable/main/sed/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.sed.eol-2028-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/sed",
+      "vers": "vers:apk/4.10-r0",
+      "event": "scheduled-end-of-life",
+      "title": "sed packages for Alpine Linux 3.25 end of life on 2028-11-01",
+      "summary": "Alpine Linux release branches gives 2028-11-01 as the end of life date for Alpine Linux 3.25. The 1 sed package version that Alpine Linux published to that release are covered, from 4.10-r0 to 4.10-r0.",
+      "severity": "low",
+      "deadline": "2028-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux sed package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/sed/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.tar.eol-2026-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/tar",
+      "vers": "vers:apk/1.35-r2",
+      "event": "end-of-life",
+      "title": "tar packages for Alpine Linux 3.21 end of life on 2026-11-01",
+      "summary": "Alpine Linux release branches gives 2026-11-01 as the end of life date for Alpine Linux 3.21. The 1 tar package version that Alpine Linux published to that release are covered, from 1.35-r2 to 1.35-r2.",
+      "severity": "high",
+      "deadline": "2026-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux tar package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.21-stable/main/tar/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.tar.eol-2027-05-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/tar",
+      "vers": "vers:apk/1.35-r3",
+      "event": "scheduled-end-of-life",
+      "title": "tar packages for Alpine Linux 3.22 end of life on 2027-05-01",
+      "summary": "Alpine Linux release branches gives 2027-05-01 as the end of life date for Alpine Linux 3.22. The 1 tar package version that Alpine Linux published to that release are covered, from 1.35-r3 to 1.35-r3.",
+      "severity": "low",
+      "deadline": "2027-05-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux tar package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.22-stable/main/tar/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.tar.eol-2027-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/tar",
+      "vers": "vers:apk/1.35-r4",
+      "event": "scheduled-end-of-life",
+      "title": "tar packages for Alpine Linux 3.23 end of life on 2027-11-01",
+      "summary": "Alpine Linux release branches gives 2027-11-01 as the end of life date for Alpine Linux 3.23. The 1 tar package version that Alpine Linux published to that release are covered, from 1.35-r4 to 1.35-r4.",
+      "severity": "low",
+      "deadline": "2027-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux tar package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.23-stable/main/tar/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.tar.eol-2028-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/tar",
+      "vers": "vers:apk/1.35-r5",
+      "event": "scheduled-end-of-life",
+      "title": "tar packages for Alpine Linux 3.25 end of life on 2028-11-01",
+      "summary": "Alpine Linux release branches gives 2028-11-01 as the end of life date for Alpine Linux 3.25. The 1 tar package version that Alpine Linux published to that release are covered, from 1.35-r5 to 1.35-r5.",
+      "severity": "low",
+      "deadline": "2028-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux tar package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/tar/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.util-linux.eol-2026-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/util-linux",
+      "vers": "vers:apk/2.40.4-r1",
+      "event": "end-of-life",
+      "title": "util-linux packages for Alpine Linux 3.21 end of life on 2026-11-01",
+      "summary": "Alpine Linux release branches gives 2026-11-01 as the end of life date for Alpine Linux 3.21. The 1 util-linux package version that Alpine Linux published to that release are covered, from 2.40.4-r1 to 2.40.4-r1.",
+      "severity": "high",
+      "deadline": "2026-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux util-linux package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.21-stable/main/util-linux/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.util-linux.eol-2027-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/util-linux",
+      "vers": "vers:apk/2.41.6-r1",
+      "event": "scheduled-end-of-life",
+      "title": "util-linux packages for Alpine Linux 3.23 end of life on 2027-11-01",
+      "summary": "Alpine Linux release branches gives 2027-11-01 as the end of life date for Alpine Linux 3.23. The 1 util-linux package version that Alpine Linux published to that release are covered, from 2.41.6-r1 to 2.41.6-r1.",
+      "severity": "low",
+      "deadline": "2027-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux util-linux package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.23-stable/main/util-linux/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.util-linux.eol-2028-06-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/util-linux",
+      "vers": "vers:apk/2.42.3-r1",
+      "event": "scheduled-end-of-life",
+      "title": "util-linux packages for Alpine Linux 3.24 end of life on 2028-06-01",
+      "summary": "Alpine Linux release branches gives 2028-06-01 as the end of life date for Alpine Linux 3.24. The 1 util-linux package version that Alpine Linux published to that release are covered, from 2.42.3-r1 to 2.42.3-r1.",
+      "severity": "low",
+      "deadline": "2028-06-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux util-linux package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.24-stable/main/util-linux/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.alpine.util-linux.eol-2028-11-01",
+      "ecosystem": "distro",
+      "purl": "pkg:apk/alpine/util-linux",
+      "vers": "vers:apk/2.42.4-r3",
+      "event": "scheduled-end-of-life",
+      "title": "util-linux packages for Alpine Linux 3.25 end of life on 2028-11-01",
+      "summary": "Alpine Linux release branches gives 2028-11-01 as the end of life date for Alpine Linux 3.25. The 1 util-linux package version that Alpine Linux published to that release are covered, from 2.42.4-r3 to 2.42.4-r3.",
+      "severity": "low",
+      "deadline": "2028-11-01",
+      "sources": [
+        {
+          "title": "Alpine Linux release branches",
+          "url": "https://alpinelinux.org/releases.json",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Alpine Linux util-linux package records",
+          "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/util-linux/APKBUILD",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.adduser.eol-2026-08-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/adduser",
+      "vers": "vers:deb/3.118+deb11u1",
+      "event": "end-of-life",
+      "title": "adduser packages for Debian 11 end of life on 2026-08-31",
+      "summary": "distro-info-data Debian releases gives 2026-08-31 as the end of life date for Debian 11. The 1 adduser package version that Debian published to that release are covered, from 3.118+deb11u1 to 3.118+deb11u1.",
+      "severity": "high",
+      "deadline": "2026-08-31",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian adduser package records",
+          "url": "https://sources.debian.org/api/src/adduser/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.adduser.eol-2028-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/adduser",
+      "vers": "vers:deb/3.134",
+      "event": "scheduled-end-of-life",
+      "title": "adduser packages for Debian 12 end of life on 2028-06-30",
+      "summary": "distro-info-data Debian releases gives 2028-06-30 as the end of life date for Debian 12. The 1 adduser package version that Debian published to that release are covered, from 3.134 to 3.134.",
+      "severity": "low",
+      "deadline": "2028-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian adduser package records",
+          "url": "https://sources.debian.org/api/src/adduser/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.adduser.eol-2030-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/adduser",
+      "vers": "vers:deb/3.152",
+      "event": "scheduled-end-of-life",
+      "title": "adduser packages for Debian 13 end of life on 2030-06-30",
+      "summary": "distro-info-data Debian releases gives 2030-06-30 as the end of life date for Debian 13. The 1 adduser package version that Debian published to that release are covered, from 3.152 to 3.152.",
+      "severity": "low",
+      "deadline": "2030-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian adduser package records",
+          "url": "https://sources.debian.org/api/src/adduser/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.apt.eol-2026-08-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/apt",
+      "vers": "vers:deb/2.2.4",
+      "event": "end-of-life",
+      "title": "apt packages for Debian 11 end of life on 2026-08-31",
+      "summary": "distro-info-data Debian releases gives 2026-08-31 as the end of life date for Debian 11. The 1 apt package version that Debian published to that release are covered, from 2.2.4 to 2.2.4.",
+      "severity": "high",
+      "deadline": "2026-08-31",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian apt package records",
+          "url": "https://sources.debian.org/api/src/apt/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.apt.eol-2028-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/apt",
+      "vers": "vers:deb/2.6.1",
+      "event": "scheduled-end-of-life",
+      "title": "apt packages for Debian 12 end of life on 2028-06-30",
+      "summary": "distro-info-data Debian releases gives 2028-06-30 as the end of life date for Debian 12. The 1 apt package version that Debian published to that release are covered, from 2.6.1 to 2.6.1.",
+      "severity": "low",
+      "deadline": "2028-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian apt package records",
+          "url": "https://sources.debian.org/api/src/apt/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.apt.eol-2030-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/apt",
+      "vers": "vers:deb/3.0.4",
+      "event": "scheduled-end-of-life",
+      "title": "apt packages for Debian 13 end of life on 2030-06-30",
+      "summary": "distro-info-data Debian releases gives 2030-06-30 as the end of life date for Debian 13. The 1 apt package version that Debian published to that release are covered, from 3.0.4 to 3.0.4.",
+      "severity": "low",
+      "deadline": "2030-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian apt package records",
+          "url": "https://sources.debian.org/api/src/apt/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.base-passwd.eol-2026-08-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/base-passwd",
+      "vers": "vers:deb/3.5.51",
+      "event": "end-of-life",
+      "title": "base-passwd packages for Debian 11 end of life on 2026-08-31",
+      "summary": "distro-info-data Debian releases gives 2026-08-31 as the end of life date for Debian 11. The 1 base-passwd package version that Debian published to that release are covered, from 3.5.51 to 3.5.51.",
+      "severity": "high",
+      "deadline": "2026-08-31",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian base-passwd package records",
+          "url": "https://sources.debian.org/api/src/base-passwd/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.base-passwd.eol-2028-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/base-passwd",
+      "vers": "vers:deb/3.6.1",
+      "event": "scheduled-end-of-life",
+      "title": "base-passwd packages for Debian 12 end of life on 2028-06-30",
+      "summary": "distro-info-data Debian releases gives 2028-06-30 as the end of life date for Debian 12. The 1 base-passwd package version that Debian published to that release are covered, from 3.6.1 to 3.6.1.",
+      "severity": "low",
+      "deadline": "2028-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian base-passwd package records",
+          "url": "https://sources.debian.org/api/src/base-passwd/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.base-passwd.eol-2030-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/base-passwd",
+      "vers": "vers:deb/3.6.7",
+      "event": "scheduled-end-of-life",
+      "title": "base-passwd packages for Debian 13 end of life on 2030-06-30",
+      "summary": "distro-info-data Debian releases gives 2030-06-30 as the end of life date for Debian 13. The 1 base-passwd package version that Debian published to that release are covered, from 3.6.7 to 3.6.7.",
+      "severity": "low",
+      "deadline": "2030-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian base-passwd package records",
+          "url": "https://sources.debian.org/api/src/base-passwd/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.coreutils.eol-2026-08-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/coreutils",
+      "vers": "vers:deb/8.32-4",
+      "event": "end-of-life",
+      "title": "coreutils packages for Debian 11 end of life on 2026-08-31",
+      "summary": "distro-info-data Debian releases gives 2026-08-31 as the end of life date for Debian 11. The 1 coreutils package version that Debian published to that release are covered, from 8.32-4 to 8.32-4.",
+      "severity": "high",
+      "deadline": "2026-08-31",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian coreutils package records",
+          "url": "https://sources.debian.org/api/src/coreutils/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.coreutils.eol-2028-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/coreutils",
+      "vers": "vers:deb/9.1-1",
+      "event": "scheduled-end-of-life",
+      "title": "coreutils packages for Debian 12 end of life on 2028-06-30",
+      "summary": "distro-info-data Debian releases gives 2028-06-30 as the end of life date for Debian 12. The 1 coreutils package version that Debian published to that release are covered, from 9.1-1 to 9.1-1.",
+      "severity": "low",
+      "deadline": "2028-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian coreutils package records",
+          "url": "https://sources.debian.org/api/src/coreutils/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.coreutils.eol-2030-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/coreutils",
+      "vers": "vers:deb/9.7-3",
+      "event": "scheduled-end-of-life",
+      "title": "coreutils packages for Debian 13 end of life on 2030-06-30",
+      "summary": "distro-info-data Debian releases gives 2030-06-30 as the end of life date for Debian 13. The 1 coreutils package version that Debian published to that release are covered, from 9.7-3 to 9.7-3.",
+      "severity": "low",
+      "deadline": "2030-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian coreutils package records",
+          "url": "https://sources.debian.org/api/src/coreutils/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.debconf.eol-2026-08-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/debconf",
+      "vers": "vers:deb/1.5.77",
+      "event": "end-of-life",
+      "title": "debconf packages for Debian 11 end of life on 2026-08-31",
+      "summary": "distro-info-data Debian releases gives 2026-08-31 as the end of life date for Debian 11. The 1 debconf package version that Debian published to that release are covered, from 1.5.77 to 1.5.77.",
+      "severity": "high",
+      "deadline": "2026-08-31",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian debconf package records",
+          "url": "https://sources.debian.org/api/src/debconf/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.debconf.eol-2028-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/debconf",
+      "vers": "vers:deb/1.5.82",
+      "event": "scheduled-end-of-life",
+      "title": "debconf packages for Debian 12 end of life on 2028-06-30",
+      "summary": "distro-info-data Debian releases gives 2028-06-30 as the end of life date for Debian 12. The 1 debconf package version that Debian published to that release are covered, from 1.5.82 to 1.5.82.",
+      "severity": "low",
+      "deadline": "2028-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian debconf package records",
+          "url": "https://sources.debian.org/api/src/debconf/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.debconf.eol-2030-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/debconf",
+      "vers": "vers:deb/1.5.91",
+      "event": "scheduled-end-of-life",
+      "title": "debconf packages for Debian 13 end of life on 2030-06-30",
+      "summary": "distro-info-data Debian releases gives 2030-06-30 as the end of life date for Debian 13. The 1 debconf package version that Debian published to that release are covered, from 1.5.91 to 1.5.91.",
+      "severity": "low",
+      "deadline": "2030-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian debconf package records",
+          "url": "https://sources.debian.org/api/src/debconf/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.dpkg.eol-2026-08-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/dpkg",
+      "vers": "vers:deb/1.20.13",
+      "event": "end-of-life",
+      "title": "dpkg packages for Debian 11 end of life on 2026-08-31",
+      "summary": "distro-info-data Debian releases gives 2026-08-31 as the end of life date for Debian 11. The 1 dpkg package version that Debian published to that release are covered, from 1.20.13 to 1.20.13.",
+      "severity": "high",
+      "deadline": "2026-08-31",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian dpkg package records",
+          "url": "https://sources.debian.org/api/src/dpkg/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.dpkg.eol-2028-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/dpkg",
+      "vers": "vers:deb/1.21.23",
+      "event": "scheduled-end-of-life",
+      "title": "dpkg packages for Debian 12 end of life on 2028-06-30",
+      "summary": "distro-info-data Debian releases gives 2028-06-30 as the end of life date for Debian 12. The 1 dpkg package version that Debian published to that release are covered, from 1.21.23 to 1.21.23.",
+      "severity": "low",
+      "deadline": "2028-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian dpkg package records",
+          "url": "https://sources.debian.org/api/src/dpkg/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.dpkg.eol-2030-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/dpkg",
+      "vers": "vers:deb/1.22.22",
+      "event": "scheduled-end-of-life",
+      "title": "dpkg packages for Debian 13 end of life on 2030-06-30",
+      "summary": "distro-info-data Debian releases gives 2030-06-30 as the end of life date for Debian 13. The 1 dpkg package version that Debian published to that release are covered, from 1.22.22 to 1.22.22.",
+      "severity": "low",
+      "deadline": "2030-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian dpkg package records",
+          "url": "https://sources.debian.org/api/src/dpkg/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.findutils.eol-2026-08-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/findutils",
+      "vers": "vers:deb/4.8.0-1",
+      "event": "end-of-life",
+      "title": "findutils packages for Debian 11 end of life on 2026-08-31",
+      "summary": "distro-info-data Debian releases gives 2026-08-31 as the end of life date for Debian 11. The 1 findutils package version that Debian published to that release are covered, from 4.8.0-1 to 4.8.0-1.",
+      "severity": "high",
+      "deadline": "2026-08-31",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian findutils package records",
+          "url": "https://sources.debian.org/api/src/findutils/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.findutils.eol-2028-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/findutils",
+      "vers": "vers:deb/4.9.0-4",
+      "event": "scheduled-end-of-life",
+      "title": "findutils packages for Debian 12 end of life on 2028-06-30",
+      "summary": "distro-info-data Debian releases gives 2028-06-30 as the end of life date for Debian 12. The 1 findutils package version that Debian published to that release are covered, from 4.9.0-4 to 4.9.0-4.",
+      "severity": "low",
+      "deadline": "2028-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian findutils package records",
+          "url": "https://sources.debian.org/api/src/findutils/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.findutils.eol-2030-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/findutils",
+      "vers": "vers:deb/4.10.0-3",
+      "event": "scheduled-end-of-life",
+      "title": "findutils packages for Debian 13 end of life on 2030-06-30",
+      "summary": "distro-info-data Debian releases gives 2030-06-30 as the end of life date for Debian 13. The 1 findutils package version that Debian published to that release are covered, from 4.10.0-3 to 4.10.0-3.",
+      "severity": "low",
+      "deadline": "2030-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian findutils package records",
+          "url": "https://sources.debian.org/api/src/findutils/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.grep.eol-2026-08-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/grep",
+      "vers": "vers:deb/3.6-1+deb11u1",
+      "event": "end-of-life",
+      "title": "grep packages for Debian 11 end of life on 2026-08-31",
+      "summary": "distro-info-data Debian releases gives 2026-08-31 as the end of life date for Debian 11. The 1 grep package version that Debian published to that release are covered, from 3.6-1+deb11u1 to 3.6-1+deb11u1.",
+      "severity": "high",
+      "deadline": "2026-08-31",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian grep package records",
+          "url": "https://sources.debian.org/api/src/grep/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.grep.eol-2028-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/grep",
+      "vers": "vers:deb/3.8-5",
+      "event": "scheduled-end-of-life",
+      "title": "grep packages for Debian 12 end of life on 2028-06-30",
+      "summary": "distro-info-data Debian releases gives 2028-06-30 as the end of life date for Debian 12. The 1 grep package version that Debian published to that release are covered, from 3.8-5 to 3.8-5.",
+      "severity": "low",
+      "deadline": "2028-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian grep package records",
+          "url": "https://sources.debian.org/api/src/grep/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.grep.eol-2030-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/grep",
+      "vers": "vers:deb/3.11-4",
+      "event": "scheduled-end-of-life",
+      "title": "grep packages for Debian 13 end of life on 2030-06-30",
+      "summary": "distro-info-data Debian releases gives 2030-06-30 as the end of life date for Debian 13. The 1 grep package version that Debian published to that release are covered, from 3.11-4 to 3.11-4.",
+      "severity": "low",
+      "deadline": "2030-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian grep package records",
+          "url": "https://sources.debian.org/api/src/grep/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.hostname.eol-2026-08-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/hostname",
+      "vers": "vers:deb/3.23",
+      "event": "end-of-life",
+      "title": "hostname packages for Debian 11 end of life on 2026-08-31",
+      "summary": "distro-info-data Debian releases gives 2026-08-31 as the end of life date for Debian 11. The 1 hostname package version that Debian published to that release are covered, from 3.23 to 3.23.",
+      "severity": "high",
+      "deadline": "2026-08-31",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian hostname package records",
+          "url": "https://sources.debian.org/api/src/hostname/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.hostname.eol-2028-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/hostname",
+      "vers": "vers:deb/3.23+nmu1",
+      "event": "scheduled-end-of-life",
+      "title": "hostname packages for Debian 12 end of life on 2028-06-30",
+      "summary": "distro-info-data Debian releases gives 2028-06-30 as the end of life date for Debian 12. The 1 hostname package version that Debian published to that release are covered, from 3.23+nmu1 to 3.23+nmu1.",
+      "severity": "low",
+      "deadline": "2028-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian hostname package records",
+          "url": "https://sources.debian.org/api/src/hostname/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.hostname.eol-2030-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/hostname",
+      "vers": "vers:deb/3.25",
+      "event": "scheduled-end-of-life",
+      "title": "hostname packages for Debian 13 end of life on 2030-06-30",
+      "summary": "distro-info-data Debian releases gives 2030-06-30 as the end of life date for Debian 13. The 1 hostname package version that Debian published to that release are covered, from 3.25 to 3.25.",
+      "severity": "low",
+      "deadline": "2030-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian hostname package records",
+          "url": "https://sources.debian.org/api/src/hostname/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.tar.eol-2026-08-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/tar",
+      "vers": "vers:deb/1.34+dfsg-1+deb11u1",
+      "event": "end-of-life",
+      "title": "tar packages for Debian 11 end of life on 2026-08-31",
+      "summary": "distro-info-data Debian releases gives 2026-08-31 as the end of life date for Debian 11. The 1 tar package version that Debian published to that release are covered, from 1.34+dfsg-1+deb11u1 to 1.34+dfsg-1+deb11u1.",
+      "severity": "high",
+      "deadline": "2026-08-31",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian tar package records",
+          "url": "https://sources.debian.org/api/src/tar/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.tar.eol-2028-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/tar",
+      "vers": "vers:deb/1.34+dfsg-1.2+deb12u1",
+      "event": "scheduled-end-of-life",
+      "title": "tar packages for Debian 12 end of life on 2028-06-30",
+      "summary": "distro-info-data Debian releases gives 2028-06-30 as the end of life date for Debian 12. The 1 tar package version that Debian published to that release are covered, from 1.34+dfsg-1.2+deb12u1 to 1.34+dfsg-1.2+deb12u1.",
+      "severity": "low",
+      "deadline": "2028-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian tar package records",
+          "url": "https://sources.debian.org/api/src/tar/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.debian.tar.eol-2030-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/tar",
+      "vers": "vers:deb/1.35+dfsg-3.1",
+      "event": "scheduled-end-of-life",
+      "title": "tar packages for Debian 13 end of life on 2030-06-30",
+      "summary": "distro-info-data Debian releases gives 2030-06-30 as the end of life date for Debian 13. The 1 tar package version that Debian published to that release are covered, from 1.35+dfsg-3.1 to 1.35+dfsg-3.1.",
+      "severity": "low",
+      "deadline": "2030-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Debian tar package records",
+          "url": "https://sources.debian.org/api/src/tar/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.redhat.bash.eos-2029-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:rpm/redhat/bash",
+      "vers": "vers:rpm/4.4.19-14.el8",
+      "event": "scheduled-end-of-life",
+      "title": "bash packages for Red Hat Enterprise Linux 8 end of support on 2029-05-31",
+      "summary": "Red Hat Enterprise Linux life cycle gives 2029-05-31 as the end of support date for Red Hat Enterprise Linux 8. The 1 bash package version that Red Hat Enterprise Linux published to that release are covered, from 4.4.19-14.el8 to 4.4.19-14.el8.",
+      "severity": "low",
+      "deadline": "2029-05-31",
+      "sources": [
+        {
+          "title": "Red Hat Enterprise Linux life cycle",
+          "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Red Hat Enterprise Linux bash package records",
+          "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=bash&per_page=1000&page=1",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.redhat.bash.eos-2032-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:rpm/redhat/bash",
+      "vers": "vers:rpm/5.1.8-6.el9_1",
+      "event": "scheduled-end-of-life",
+      "title": "bash packages for Red Hat Enterprise Linux 9 end of support on 2032-05-31",
+      "summary": "Red Hat Enterprise Linux life cycle gives 2032-05-31 as the end of support date for Red Hat Enterprise Linux 9. The 1 bash package version that Red Hat Enterprise Linux published to that release are covered, from 5.1.8-6.el9_1 to 5.1.8-6.el9_1.",
+      "severity": "low",
+      "deadline": "2032-05-31",
+      "sources": [
+        {
+          "title": "Red Hat Enterprise Linux life cycle",
+          "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Red Hat Enterprise Linux bash package records",
+          "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=bash&per_page=1000&page=1",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.redhat.coreutils.eos-2029-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:rpm/redhat/coreutils",
+      "vers": "vers:rpm/8.30-20.el8_10|8.30-21.el8_10",
+      "event": "scheduled-end-of-life",
+      "title": "coreutils packages for Red Hat Enterprise Linux 8 end of support on 2029-05-31",
+      "summary": "Red Hat Enterprise Linux life cycle gives 2029-05-31 as the end of support date for Red Hat Enterprise Linux 8. The 2 coreutils package versions that Red Hat Enterprise Linux published to that release are covered, from 8.30-20.el8_10 to 8.30-21.el8_10.",
+      "severity": "low",
+      "deadline": "2029-05-31",
+      "sources": [
+        {
+          "title": "Red Hat Enterprise Linux life cycle",
+          "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Red Hat Enterprise Linux coreutils package records",
+          "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=coreutils&per_page=1000&page=1",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.redhat.coreutils.eos-2032-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:rpm/redhat/coreutils",
+      "vers": "vers:rpm/8.32-41.el9_8|8.32-41.el9_8.1",
+      "event": "scheduled-end-of-life",
+      "title": "coreutils packages for Red Hat Enterprise Linux 9 end of support on 2032-05-31",
+      "summary": "Red Hat Enterprise Linux life cycle gives 2032-05-31 as the end of support date for Red Hat Enterprise Linux 9. The 2 coreutils package versions that Red Hat Enterprise Linux published to that release are covered, from 8.32-41.el9_8 to 8.32-41.el9_8.1.",
+      "severity": "low",
+      "deadline": "2032-05-31",
+      "sources": [
+        {
+          "title": "Red Hat Enterprise Linux life cycle",
+          "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Red Hat Enterprise Linux coreutils package records",
+          "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=coreutils&per_page=1000&page=1",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.redhat.coreutils.eos-2035-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:rpm/redhat/coreutils",
+      "vers": "vers:rpm/9.5-8.el10_2|9.5-8.el10_2.1",
+      "event": "scheduled-end-of-life",
+      "title": "coreutils packages for Red Hat Enterprise Linux 10 end of support on 2035-05-31",
+      "summary": "Red Hat Enterprise Linux life cycle gives 2035-05-31 as the end of support date for Red Hat Enterprise Linux 10. The 2 coreutils package versions that Red Hat Enterprise Linux published to that release are covered, from 9.5-8.el10_2 to 9.5-8.el10_2.1.",
+      "severity": "low",
+      "deadline": "2035-05-31",
+      "sources": [
+        {
+          "title": "Red Hat Enterprise Linux life cycle",
+          "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Red Hat Enterprise Linux coreutils package records",
+          "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=coreutils&per_page=1000&page=1",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.redhat.cpio.eos-2029-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:rpm/redhat/cpio",
+      "vers": "vers:rpm/2.12-8.el8_2.1|2.12-10.el8|2.12-11.el8",
+      "event": "scheduled-end-of-life",
+      "title": "cpio packages for Red Hat Enterprise Linux 8 end of support on 2029-05-31",
+      "summary": "Red Hat Enterprise Linux life cycle gives 2029-05-31 as the end of support date for Red Hat Enterprise Linux 8. The 3 cpio package versions that Red Hat Enterprise Linux published to that release are covered, from 2.12-8.el8_2.1 to 2.12-11.el8.",
+      "severity": "low",
+      "deadline": "2029-05-31",
+      "sources": [
+        {
+          "title": "Red Hat Enterprise Linux life cycle",
+          "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Red Hat Enterprise Linux cpio package records",
+          "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=cpio&per_page=1000&page=1",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.redhat.e2fsprogs.eos-2029-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:rpm/redhat/e2fsprogs",
+      "vers": "vers:rpm/1.45.4-3.el8|1.45.6-5.el8|1.45.6-6.el8_6",
+      "event": "scheduled-end-of-life",
+      "title": "e2fsprogs packages for Red Hat Enterprise Linux 8 end of support on 2029-05-31",
+      "summary": "Red Hat Enterprise Linux life cycle gives 2029-05-31 as the end of support date for Red Hat Enterprise Linux 8. The 3 e2fsprogs package versions that Red Hat Enterprise Linux published to that release are covered, from 1.45.4-3.el8 to 1.45.6-6.el8_6.",
+      "severity": "low",
+      "deadline": "2029-05-31",
+      "sources": [
+        {
+          "title": "Red Hat Enterprise Linux life cycle",
+          "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Red Hat Enterprise Linux e2fsprogs package records",
+          "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=e2fsprogs&per_page=1000&page=1",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.redhat.e2fsprogs.eos-2032-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:rpm/redhat/e2fsprogs",
+      "vers": "vers:rpm/1.46.5-3.el9",
+      "event": "scheduled-end-of-life",
+      "title": "e2fsprogs packages for Red Hat Enterprise Linux 9 end of support on 2032-05-31",
+      "summary": "Red Hat Enterprise Linux life cycle gives 2032-05-31 as the end of support date for Red Hat Enterprise Linux 9. The 1 e2fsprogs package version that Red Hat Enterprise Linux published to that release are covered, from 1.46.5-3.el9 to 1.46.5-3.el9.",
+      "severity": "low",
+      "deadline": "2032-05-31",
+      "sources": [
+        {
+          "title": "Red Hat Enterprise Linux life cycle",
+          "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Red Hat Enterprise Linux e2fsprogs package records",
+          "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=e2fsprogs&per_page=1000&page=1",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.redhat.gzip.eos-2029-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:rpm/redhat/gzip",
+      "vers": "vers:rpm/1.9-10.el8_1|1.9-10.el8_2|1.9-13.el8_4|1.9-13.el8_5|1.9-15.el8_10",
+      "event": "scheduled-end-of-life",
+      "title": "gzip packages for Red Hat Enterprise Linux 8 end of support on 2029-05-31",
+      "summary": "Red Hat Enterprise Linux life cycle gives 2029-05-31 as the end of support date for Red Hat Enterprise Linux 8. The 5 gzip package versions that Red Hat Enterprise Linux published to that release are covered, from 1.9-10.el8_1 to 1.9-15.el8_10.",
+      "severity": "low",
+      "deadline": "2029-05-31",
+      "sources": [
+        {
+          "title": "Red Hat Enterprise Linux life cycle",
+          "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Red Hat Enterprise Linux gzip package records",
+          "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=gzip&per_page=1000&page=1",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.redhat.gzip.eos-2032-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:rpm/redhat/gzip",
+      "vers": "vers:rpm/1.10-9.el9_0|1.12-2.el9_8",
+      "event": "scheduled-end-of-life",
+      "title": "gzip packages for Red Hat Enterprise Linux 9 end of support on 2032-05-31",
+      "summary": "Red Hat Enterprise Linux life cycle gives 2032-05-31 as the end of support date for Red Hat Enterprise Linux 9. The 2 gzip package versions that Red Hat Enterprise Linux published to that release are covered, from 1.10-9.el9_0 to 1.12-2.el9_8.",
+      "severity": "low",
+      "deadline": "2032-05-31",
+      "sources": [
+        {
+          "title": "Red Hat Enterprise Linux life cycle",
+          "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Red Hat Enterprise Linux gzip package records",
+          "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=gzip&per_page=1000&page=1",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.redhat.gzip.eos-2035-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:rpm/redhat/gzip",
+      "vers": "vers:rpm/1.13-4.el10_2",
+      "event": "scheduled-end-of-life",
+      "title": "gzip packages for Red Hat Enterprise Linux 10 end of support on 2035-05-31",
+      "summary": "Red Hat Enterprise Linux life cycle gives 2035-05-31 as the end of support date for Red Hat Enterprise Linux 10. The 1 gzip package version that Red Hat Enterprise Linux published to that release are covered, from 1.13-4.el10_2 to 1.13-4.el10_2.",
+      "severity": "low",
+      "deadline": "2035-05-31",
+      "sources": [
+        {
+          "title": "Red Hat Enterprise Linux life cycle",
+          "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Red Hat Enterprise Linux gzip package records",
+          "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=gzip&per_page=1000&page=1",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.redhat.less.eos-2029-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:rpm/redhat/less",
+      "vers": "vers:rpm/530-2.el8_2|530-2.el8_4|530-2.el8_6|530-2.el8_8|530-2.el8_9|530-3.el8_6|530-3.el8_8|530-3.el8_10",
+      "event": "scheduled-end-of-life",
+      "title": "less packages for Red Hat Enterprise Linux 8 end of support on 2029-05-31",
+      "summary": "Red Hat Enterprise Linux life cycle gives 2029-05-31 as the end of support date for Red Hat Enterprise Linux 8. The 8 less package versions that Red Hat Enterprise Linux published to that release are covered, from 530-2.el8_2 to 530-3.el8_10.",
+      "severity": "low",
+      "deadline": "2029-05-31",
+      "sources": [
+        {
+          "title": "Red Hat Enterprise Linux life cycle",
+          "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Red Hat Enterprise Linux less package records",
+          "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=less&per_page=1000&page=1",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.redhat.less.eos-2032-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:rpm/redhat/less",
+      "vers": "vers:rpm/590-2.el9_0|590-2.el9_2|590-3.el9_2|590-3.el9_3|590-4.el9_4",
+      "event": "scheduled-end-of-life",
+      "title": "less packages for Red Hat Enterprise Linux 9 end of support on 2032-05-31",
+      "summary": "Red Hat Enterprise Linux life cycle gives 2032-05-31 as the end of support date for Red Hat Enterprise Linux 9. The 5 less package versions that Red Hat Enterprise Linux published to that release are covered, from 590-2.el9_0 to 590-4.el9_4.",
+      "severity": "low",
+      "deadline": "2032-05-31",
+      "sources": [
+        {
+          "title": "Red Hat Enterprise Linux life cycle",
+          "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Red Hat Enterprise Linux less package records",
+          "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=less&per_page=1000&page=1",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.redhat.logrotate.eos-2032-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:rpm/redhat/logrotate",
+      "vers": "vers:rpm/3.18.0-7.el9",
+      "event": "scheduled-end-of-life",
+      "title": "logrotate packages for Red Hat Enterprise Linux 9 end of support on 2032-05-31",
+      "summary": "Red Hat Enterprise Linux life cycle gives 2032-05-31 as the end of support date for Red Hat Enterprise Linux 9. The 1 logrotate package version that Red Hat Enterprise Linux published to that release are covered, from 3.18.0-7.el9 to 3.18.0-7.el9.",
+      "severity": "low",
+      "deadline": "2032-05-31",
+      "sources": [
+        {
+          "title": "Red Hat Enterprise Linux life cycle",
+          "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Red Hat Enterprise Linux logrotate package records",
+          "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=logrotate&per_page=1000&page=1",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.redhat.openssl.eos-2029-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:rpm/redhat/openssl",
+      "vers": "vers:rpm/1.1.1-9.el8_0|1.1.1c-2.el8|1.1.1c-3.el8_1|1.1.1c-5.el8_1|1.1.1c-5.el8_1.1|1.1.1c-6.el8_1|1.1.1c-15.el8|1.1.1c-16.el8_2|1.1.1c-18.el8_2|1.1.1c-19.el8_2|1.1.1c-21.el8_2|1.1.1c-21.el8_2.1|1.1.1c-21.el8_2.2|1.1.1g-11.el8|1.1.1g-12.el8_3|1.1.1g-15.el8_3|1.1.1g-16.el8_4|1.1.1g-18.el8_4|1.1.1g-18.el8_4.1|1.1.1g-18.el8_4.2|1.1.1g-18.el8_4.3|1.1.1g-18.el8_4.4|1.1.1k-4.el8|1.1.1k-5.el8_5|1.1.1k-6.el8_5|1.1.1k-7.el8_6|1.1.1k-8.el8_6|1.1.1k-9.el8_6|1.1.1k-9.el8_7|1.1.1k-12.el8_6|1.1.1k-12.el8_8|1.1.1k-12.el8_9|1.1.1k-14.el8_6|1.1.1k-14.el8_6.1|1.1.1k-14.el8_8.1|1.1.1k-14.el8_10|1.1.1k-15.el8_6|1.1.1k-16.el8_6|1.1.1k-17.el8_6|1.1.1k-18.el8_6|1.1.1k-19.el8_10",
+      "event": "scheduled-end-of-life",
+      "title": "openssl packages for Red Hat Enterprise Linux 8 end of support on 2029-05-31",
+      "summary": "Red Hat Enterprise Linux life cycle gives 2029-05-31 as the end of support date for Red Hat Enterprise Linux 8. The 41 openssl package versions that Red Hat Enterprise Linux published to that release are covered, from 1.1.1-9.el8_0 to 1.1.1k-19.el8_10.",
+      "severity": "low",
+      "deadline": "2029-05-31",
+      "sources": [
+        {
+          "title": "Red Hat Enterprise Linux life cycle",
+          "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Red Hat Enterprise Linux openssl package records",
+          "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=openssl&per_page=1000&page=1",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.redhat.openssl.eos-2032-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:rpm/redhat/openssl",
+      "vers": "vers:rpm/3.0.1-41.el9_0|3.0.1-43.el9_0|3.0.1-46.el9_0|3.0.1-46.el9_0.6|3.0.1-46.el9_0.7|3.0.1-47.el9_1|3.0.7-6.el9_2|3.0.7-16.el9_2|3.0.7-18.el9_2|3.0.7-18.el9_2.2|3.0.7-18.el9_2.3|3.0.7-18.el9_2.4|3.0.7-18.el9_2.5|3.0.7-25.el9_3|3.0.7-27.el9|3.0.7-28.el9_4|3.0.7-29.el9_4|3.0.7-29.el9_4.1|3.0.7-29.el9_4.2|3.0.7-29.el9_4.3|3.0.7-29.el9_4.4|3.2.2-6.el9_5|3.2.2-6.el9_5.1|3.2.2-7.el9_6.1|3.2.2-7.el9_6.2|3.2.2-7.el9_6.4|3.5.1-3.el9|3.5.1-4.el9_7|3.5.1-7.el9_7|3.5.5-2.el9_8|3.5.5-3.el9_8|3.5.5-4.el9_8|3.5.8-1.el9_8|3.5.8-2.el9_8|3.5.9-1.el9_8.1|3.5.9-1.el9_9|3.5.10-1.el9_9",
+      "event": "scheduled-end-of-life",
+      "title": "openssl packages for Red Hat Enterprise Linux 9 end of support on 2032-05-31",
+      "summary": "Red Hat Enterprise Linux life cycle gives 2032-05-31 as the end of support date for Red Hat Enterprise Linux 9. The 37 openssl package versions that Red Hat Enterprise Linux published to that release are covered, from 3.0.1-41.el9_0 to 3.5.10-1.el9_9.",
+      "severity": "low",
+      "deadline": "2032-05-31",
+      "sources": [
+        {
+          "title": "Red Hat Enterprise Linux life cycle",
+          "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Red Hat Enterprise Linux openssl package records",
+          "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=openssl&per_page=1000&page=1",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.redhat.openssl.eos-2035-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:rpm/redhat/openssl",
+      "vers": "vers:rpm/3.2.2-16.el10|3.2.2-16.el10_0.5|3.2.2-16.el10_0.6|3.2.2-16.el10_0.7|3.5.1-3.el10|3.5.1-4.el10_1|3.5.1-7.el10_1|3.5.5-2.el10_2|3.5.5-3.el10_2|3.5.5-4.el10_2|3.5.8-1.el10_2|3.5.8-2.el10_2|3.5.9-1.el10_2.1|3.5.9-1.el10_3|3.5.10-1.el10_3",
+      "event": "scheduled-end-of-life",
+      "title": "openssl packages for Red Hat Enterprise Linux 10 end of support on 2035-05-31",
+      "summary": "Red Hat Enterprise Linux life cycle gives 2035-05-31 as the end of support date for Red Hat Enterprise Linux 10. The 15 openssl package versions that Red Hat Enterprise Linux published to that release are covered, from 3.2.2-16.el10 to 3.5.10-1.el10_3.",
+      "severity": "low",
+      "deadline": "2035-05-31",
+      "sources": [
+        {
+          "title": "Red Hat Enterprise Linux life cycle",
+          "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Red Hat Enterprise Linux openssl package records",
+          "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=openssl&per_page=1000&page=1",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.redhat.tar.eos-2029-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:rpm/redhat/tar",
+      "vers": "vers:rpm/1.30-5.el8_6.1|1.30-6.el8_7.1|1.30-13.el8_10",
+      "event": "scheduled-end-of-life",
+      "title": "tar packages for Red Hat Enterprise Linux 8 end of support on 2029-05-31",
+      "summary": "Red Hat Enterprise Linux life cycle gives 2029-05-31 as the end of support date for Red Hat Enterprise Linux 8. The 3 tar package versions that Red Hat Enterprise Linux published to that release are covered, from 1.30-5.el8_6.1 to 1.30-13.el8_10.",
+      "severity": "low",
+      "deadline": "2029-05-31",
+      "sources": [
+        {
+          "title": "Red Hat Enterprise Linux life cycle",
+          "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Red Hat Enterprise Linux tar package records",
+          "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=tar&per_page=1000&page=1",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.redhat.tar.eos-2032-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:rpm/redhat/tar",
+      "vers": "vers:rpm/1.34-6.el9_1|1.34-6.el9_4.3|1.34-7.el9_6.2|1.34-9.el9_7|1.34-13.el9_8",
+      "event": "scheduled-end-of-life",
+      "title": "tar packages for Red Hat Enterprise Linux 9 end of support on 2032-05-31",
+      "summary": "Red Hat Enterprise Linux life cycle gives 2032-05-31 as the end of support date for Red Hat Enterprise Linux 9. The 5 tar package versions that Red Hat Enterprise Linux published to that release are covered, from 1.34-6.el9_1 to 1.34-13.el9_8.",
+      "severity": "low",
+      "deadline": "2032-05-31",
+      "sources": [
+        {
+          "title": "Red Hat Enterprise Linux life cycle",
+          "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Red Hat Enterprise Linux tar package records",
+          "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=tar&per_page=1000&page=1",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.redhat.tar.eos-2035-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:rpm/redhat/tar",
+      "vers": "vers:rpm/1.35-7.el10_0.2|1.35-9.el10_1|1.35-13.el10_2",
+      "event": "scheduled-end-of-life",
+      "title": "tar packages for Red Hat Enterprise Linux 10 end of support on 2035-05-31",
+      "summary": "Red Hat Enterprise Linux life cycle gives 2035-05-31 as the end of support date for Red Hat Enterprise Linux 10. The 3 tar package versions that Red Hat Enterprise Linux published to that release are covered, from 1.35-7.el10_0.2 to 1.35-13.el10_2.",
+      "severity": "low",
+      "deadline": "2035-05-31",
+      "sources": [
+        {
+          "title": "Red Hat Enterprise Linux life cycle",
+          "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Red Hat Enterprise Linux tar package records",
+          "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=tar&per_page=1000&page=1",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.redhat.util-linux.eos-2029-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:rpm/redhat/util-linux",
+      "vers": "vers:rpm/2.32.1-48.el8_10|2.32.1-50.el8_10",
+      "event": "scheduled-end-of-life",
+      "title": "util-linux packages for Red Hat Enterprise Linux 8 end of support on 2029-05-31",
+      "summary": "Red Hat Enterprise Linux life cycle gives 2029-05-31 as the end of support date for Red Hat Enterprise Linux 8. The 2 util-linux package versions that Red Hat Enterprise Linux published to that release are covered, from 2.32.1-48.el8_10 to 2.32.1-50.el8_10.",
+      "severity": "low",
+      "deadline": "2029-05-31",
+      "sources": [
+        {
+          "title": "Red Hat Enterprise Linux life cycle",
+          "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Red Hat Enterprise Linux util-linux package records",
+          "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=util-linux&per_page=1000&page=1",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.redhat.util-linux.eos-2032-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:rpm/redhat/util-linux",
+      "vers": "vers:rpm/2.37.4-21.el9_7|2.37.4-25.el9_8.2|2.37.4-28.el9_9|2.37.4-28.el9_9.1",
+      "event": "scheduled-end-of-life",
+      "title": "util-linux packages for Red Hat Enterprise Linux 9 end of support on 2032-05-31",
+      "summary": "Red Hat Enterprise Linux life cycle gives 2032-05-31 as the end of support date for Red Hat Enterprise Linux 9. The 4 util-linux package versions that Red Hat Enterprise Linux published to that release are covered, from 2.37.4-21.el9_7 to 2.37.4-28.el9_9.1.",
+      "severity": "low",
+      "deadline": "2032-05-31",
+      "sources": [
+        {
+          "title": "Red Hat Enterprise Linux life cycle",
+          "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Red Hat Enterprise Linux util-linux package records",
+          "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=util-linux&per_page=1000&page=1",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.redhat.util-linux.eos-2035-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:rpm/redhat/util-linux",
+      "vers": "vers:rpm/2.40.2-11.el10_0.12|2.40.2-15.el10_1|2.40.2-18.el10_2.20|2.40.2-24.el10_3.24",
+      "event": "scheduled-end-of-life",
+      "title": "util-linux packages for Red Hat Enterprise Linux 10 end of support on 2035-05-31",
+      "summary": "Red Hat Enterprise Linux life cycle gives 2035-05-31 as the end of support date for Red Hat Enterprise Linux 10. The 4 util-linux package versions that Red Hat Enterprise Linux published to that release are covered, from 2.40.2-11.el10_0.12 to 2.40.2-24.el10_3.24.",
+      "severity": "low",
+      "deadline": "2035-05-31",
+      "sources": [
+        {
+          "title": "Red Hat Enterprise Linux life cycle",
+          "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Red Hat Enterprise Linux util-linux package records",
+          "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=util-linux&per_page=1000&page=1",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.adduser.eol-2027-06-01",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/adduser",
+      "vers": "vers:deb/3.118ubuntu5",
+      "event": "scheduled-end-of-life",
+      "title": "adduser packages for Ubuntu 22.04 end of life on 2027-06-01",
+      "summary": "distro-info-data Ubuntu releases gives 2027-06-01 as the end of life date for Ubuntu 22.04. The 1 adduser package version that Ubuntu published to that release are covered, from 3.118ubuntu5 to 3.118ubuntu5.",
+      "severity": "low",
+      "deadline": "2027-06-01",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu adduser package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=adduser&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.adduser.eol-2029-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/adduser",
+      "vers": "vers:deb/3.137ubuntu1",
+      "event": "scheduled-end-of-life",
+      "title": "adduser packages for Ubuntu 24.04 end of life on 2029-05-31",
+      "summary": "distro-info-data Ubuntu releases gives 2029-05-31 as the end of life date for Ubuntu 24.04. The 1 adduser package version that Ubuntu published to that release are covered, from 3.137ubuntu1 to 3.137ubuntu1.",
+      "severity": "low",
+      "deadline": "2029-05-31",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu adduser package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=adduser&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.adduser.eol-2031-05-29",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/adduser",
+      "vers": "vers:deb/3.152ubuntu1|3.153ubuntu1",
+      "event": "scheduled-end-of-life",
+      "title": "adduser packages for Ubuntu 26.04 end of life on 2031-05-29",
+      "summary": "distro-info-data Ubuntu releases gives 2031-05-29 as the end of life date for Ubuntu 26.04. The 2 adduser package versions that Ubuntu published to that release are covered, from 3.152ubuntu1 to 3.153ubuntu1.",
+      "severity": "low",
+      "deadline": "2031-05-29",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu adduser package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=adduser&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.apt.eol-2027-06-01",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/apt",
+      "vers": "vers:deb/2.3.9|2.3.11|2.3.12|2.3.13|2.3.14|2.3.15|2.3.15build1|2.4.1|2.4.3|2.4.5|2.4.6|2.4.7|2.4.8|2.4.9|2.4.10|2.4.11|2.4.12|2.4.13|2.4.14|2.4.15ubuntu0.1",
+      "event": "scheduled-end-of-life",
+      "title": "apt packages for Ubuntu 22.04 end of life on 2027-06-01",
+      "summary": "distro-info-data Ubuntu releases gives 2027-06-01 as the end of life date for Ubuntu 22.04. The 20 apt package versions that Ubuntu published to that release are covered, from 2.3.9 to 2.4.15ubuntu0.1.",
+      "severity": "low",
+      "deadline": "2027-06-01",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu apt package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=apt&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.apt.eol-2029-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/apt",
+      "vers": "vers:deb/2.7.3|2.7.6|2.7.10|2.7.11|2.7.12|2.7.14|2.7.14build2|2.8.3|2.8.4ubuntu0.1",
+      "event": "scheduled-end-of-life",
+      "title": "apt packages for Ubuntu 24.04 end of life on 2029-05-31",
+      "summary": "distro-info-data Ubuntu releases gives 2029-05-31 as the end of life date for Ubuntu 24.04. The 9 apt package versions that Ubuntu published to that release are covered, from 2.7.3 to 2.8.4ubuntu0.1.",
+      "severity": "low",
+      "deadline": "2029-05-31",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu apt package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=apt&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.apt.eol-2031-05-29",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/apt",
+      "vers": "vers:deb/3.1.6ubuntu2|3.1.8ubuntu1|3.1.11|3.1.12|3.1.13|3.1.14|3.1.15|3.1.16|3.2.0|3.2.1ubuntu0.1|3.2.2ubuntu0.1",
+      "event": "scheduled-end-of-life",
+      "title": "apt packages for Ubuntu 26.04 end of life on 2031-05-29",
+      "summary": "distro-info-data Ubuntu releases gives 2031-05-29 as the end of life date for Ubuntu 26.04. The 11 apt package versions that Ubuntu published to that release are covered, from 3.1.6ubuntu2 to 3.2.2ubuntu0.1.",
+      "severity": "low",
+      "deadline": "2031-05-29",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu apt package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=apt&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.base-passwd.eol-2027-06-01",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/base-passwd",
+      "vers": "vers:deb/3.5.51|3.5.52|3.5.52build1",
+      "event": "scheduled-end-of-life",
+      "title": "base-passwd packages for Ubuntu 22.04 end of life on 2027-06-01",
+      "summary": "distro-info-data Ubuntu releases gives 2027-06-01 as the end of life date for Ubuntu 22.04. The 3 base-passwd package versions that Ubuntu published to that release are covered, from 3.5.51 to 3.5.52build1.",
+      "severity": "low",
+      "deadline": "2027-06-01",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu base-passwd package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=base-passwd&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.base-passwd.eol-2029-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/base-passwd",
+      "vers": "vers:deb/3.6.1|3.6.2|3.6.3|3.6.3build1",
+      "event": "scheduled-end-of-life",
+      "title": "base-passwd packages for Ubuntu 24.04 end of life on 2029-05-31",
+      "summary": "distro-info-data Ubuntu releases gives 2029-05-31 as the end of life date for Ubuntu 24.04. The 4 base-passwd package versions that Ubuntu published to that release are covered, from 3.6.1 to 3.6.3build1.",
+      "severity": "low",
+      "deadline": "2029-05-31",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu base-passwd package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=base-passwd&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.base-passwd.eol-2031-05-29",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/base-passwd",
+      "vers": "vers:deb/3.6.7|3.6.8",
+      "event": "scheduled-end-of-life",
+      "title": "base-passwd packages for Ubuntu 26.04 end of life on 2031-05-29",
+      "summary": "distro-info-data Ubuntu releases gives 2031-05-29 as the end of life date for Ubuntu 26.04. The 2 base-passwd package versions that Ubuntu published to that release are covered, from 3.6.7 to 3.6.8.",
+      "severity": "low",
+      "deadline": "2031-05-29",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu base-passwd package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=base-passwd&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.coreutils.eol-2027-06-01",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/coreutils",
+      "vers": "vers:deb/8.32-4ubuntu2|8.32-4ubuntu3|8.32-4.1ubuntu1|8.32-4.1ubuntu1.1|8.32-4.1ubuntu1.2|8.32-4.1ubuntu1.3|8.32-4.1ubuntu1.4",
+      "event": "scheduled-end-of-life",
+      "title": "coreutils packages for Ubuntu 22.04 end of life on 2027-06-01",
+      "summary": "distro-info-data Ubuntu releases gives 2027-06-01 as the end of life date for Ubuntu 22.04. The 7 coreutils package versions that Ubuntu published to that release are covered, from 8.32-4ubuntu2 to 8.32-4.1ubuntu1.4.",
+      "severity": "low",
+      "deadline": "2027-06-01",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu coreutils package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=coreutils&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.coreutils.eol-2029-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/coreutils",
+      "vers": "vers:deb/9.1-1ubuntu2|9.4-2ubuntu1|9.4-2ubuntu2|9.4-2ubuntu3|9.4-2ubuntu4|9.4-3ubuntu3|9.4-3ubuntu5|9.4-3ubuntu6|9.4-3ubuntu6.1|9.4-3ubuntu6.2|9.4-3ubuntu6.3",
+      "event": "scheduled-end-of-life",
+      "title": "coreutils packages for Ubuntu 24.04 end of life on 2029-05-31",
+      "summary": "distro-info-data Ubuntu releases gives 2029-05-31 as the end of life date for Ubuntu 24.04. The 11 coreutils package versions that Ubuntu published to that release are covered, from 9.1-1ubuntu2 to 9.4-3ubuntu6.3.",
+      "severity": "low",
+      "deadline": "2029-05-31",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu coreutils package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=coreutils&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.coreutils.eol-2031-05-29",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/coreutils",
+      "vers": "vers:deb/9.5-1ubuntu4|9.7-3ubuntu1|9.7-3ubuntu2|9.7-3ubuntu2.1",
+      "event": "scheduled-end-of-life",
+      "title": "coreutils packages for Ubuntu 26.04 end of life on 2031-05-29",
+      "summary": "distro-info-data Ubuntu releases gives 2031-05-29 as the end of life date for Ubuntu 26.04. The 4 coreutils package versions that Ubuntu published to that release are covered, from 9.5-1ubuntu4 to 9.7-3ubuntu2.1.",
+      "severity": "low",
+      "deadline": "2031-05-29",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu coreutils package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=coreutils&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.debconf.eol-2027-06-01",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/debconf",
+      "vers": "vers:deb/1.5.77|1.5.79|1.5.79ubuntu1",
+      "event": "scheduled-end-of-life",
+      "title": "debconf packages for Ubuntu 22.04 end of life on 2027-06-01",
+      "summary": "distro-info-data Ubuntu releases gives 2027-06-01 as the end of life date for Ubuntu 22.04. The 3 debconf package versions that Ubuntu published to that release are covered, from 1.5.77 to 1.5.79ubuntu1.",
+      "severity": "low",
+      "deadline": "2027-06-01",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu debconf package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=debconf&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.debconf.eol-2029-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/debconf",
+      "vers": "vers:deb/1.5.82|1.5.86|1.5.86ubuntu1",
+      "event": "scheduled-end-of-life",
+      "title": "debconf packages for Ubuntu 24.04 end of life on 2029-05-31",
+      "summary": "distro-info-data Ubuntu releases gives 2029-05-31 as the end of life date for Ubuntu 24.04. The 3 debconf package versions that Ubuntu published to that release are covered, from 1.5.82 to 1.5.86ubuntu1.",
+      "severity": "low",
+      "deadline": "2029-05-31",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu debconf package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=debconf&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.debconf.eol-2031-05-29",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/debconf",
+      "vers": "vers:deb/1.5.91|1.5.92",
+      "event": "scheduled-end-of-life",
+      "title": "debconf packages for Ubuntu 26.04 end of life on 2031-05-29",
+      "summary": "distro-info-data Ubuntu releases gives 2031-05-29 as the end of life date for Ubuntu 26.04. The 2 debconf package versions that Ubuntu published to that release are covered, from 1.5.91 to 1.5.92.",
+      "severity": "low",
+      "deadline": "2031-05-29",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu debconf package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=debconf&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.dpkg.eol-2027-06-01",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/dpkg",
+      "vers": "vers:deb/1.20.9ubuntu2|1.20.9ubuntu3|1.21.1ubuntu1|1.21.1ubuntu2|1.21.1ubuntu2.1|1.21.1ubuntu2.2|1.21.1ubuntu2.3|1.21.1ubuntu2.6",
+      "event": "scheduled-end-of-life",
+      "title": "dpkg packages for Ubuntu 22.04 end of life on 2027-06-01",
+      "summary": "distro-info-data Ubuntu releases gives 2027-06-01 as the end of life date for Ubuntu 22.04. The 8 dpkg package versions that Ubuntu published to that release are covered, from 1.20.9ubuntu2 to 1.21.1ubuntu2.6.",
+      "severity": "low",
+      "deadline": "2027-06-01",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu dpkg package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=dpkg&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.dpkg.eol-2029-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/dpkg",
+      "vers": "vers:deb/1.22.0ubuntu1|1.22.1ubuntu2|1.22.1ubuntu3|1.22.1ubuntu5|1.22.2ubuntu2|1.22.4ubuntu3|1.22.4ubuntu5|1.22.6ubuntu5|1.22.6ubuntu6|1.22.6ubuntu6.1|1.22.6ubuntu6.2|1.22.6ubuntu6.5|1.22.6ubuntu6.6",
+      "event": "scheduled-end-of-life",
+      "title": "dpkg packages for Ubuntu 24.04 end of life on 2029-05-31",
+      "summary": "distro-info-data Ubuntu releases gives 2029-05-31 as the end of life date for Ubuntu 24.04. The 13 dpkg package versions that Ubuntu published to that release are covered, from 1.22.0ubuntu1 to 1.22.6ubuntu6.6.",
+      "severity": "low",
+      "deadline": "2029-05-31",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu dpkg package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=dpkg&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.dpkg.eol-2031-05-29",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/dpkg",
+      "vers": "vers:deb/1.22.21ubuntu3|1.22.21ubuntu4|1.22.21ubuntu5|1.22.21ubuntu9|1.23.6ubuntu2|1.23.7ubuntu1",
+      "event": "scheduled-end-of-life",
+      "title": "dpkg packages for Ubuntu 26.04 end of life on 2031-05-29",
+      "summary": "distro-info-data Ubuntu releases gives 2031-05-29 as the end of life date for Ubuntu 26.04. The 6 dpkg package versions that Ubuntu published to that release are covered, from 1.22.21ubuntu3 to 1.23.7ubuntu1.",
+      "severity": "low",
+      "deadline": "2031-05-29",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu dpkg package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=dpkg&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.findutils.eol-2027-06-01",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/findutils",
+      "vers": "vers:deb/4.8.0-1ubuntu2|4.8.0-1ubuntu3",
+      "event": "scheduled-end-of-life",
+      "title": "findutils packages for Ubuntu 22.04 end of life on 2027-06-01",
+      "summary": "distro-info-data Ubuntu releases gives 2027-06-01 as the end of life date for Ubuntu 22.04. The 2 findutils package versions that Ubuntu published to that release are covered, from 4.8.0-1ubuntu2 to 4.8.0-1ubuntu3.",
+      "severity": "low",
+      "deadline": "2027-06-01",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu findutils package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=findutils&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.findutils.eol-2029-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/findutils",
+      "vers": "vers:deb/4.9.0-5|4.9.0-5build1",
+      "event": "scheduled-end-of-life",
+      "title": "findutils packages for Ubuntu 24.04 end of life on 2029-05-31",
+      "summary": "distro-info-data Ubuntu releases gives 2029-05-31 as the end of life date for Ubuntu 24.04. The 2 findutils package versions that Ubuntu published to that release are covered, from 4.9.0-5 to 4.9.0-5build1.",
+      "severity": "low",
+      "deadline": "2029-05-31",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu findutils package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=findutils&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.findutils.eol-2031-05-29",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/findutils",
+      "vers": "vers:deb/4.10.0-3build1|4.10.0-3build2",
+      "event": "scheduled-end-of-life",
+      "title": "findutils packages for Ubuntu 26.04 end of life on 2031-05-29",
+      "summary": "distro-info-data Ubuntu releases gives 2031-05-29 as the end of life date for Ubuntu 26.04. The 2 findutils package versions that Ubuntu published to that release are covered, from 4.10.0-3build1 to 4.10.0-3build2.",
+      "severity": "low",
+      "deadline": "2031-05-29",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu findutils package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=findutils&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.grep.eol-2027-06-01",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/grep",
+      "vers": "vers:deb/3.7-0ubuntu1|3.7-1|3.7-1build1",
+      "event": "scheduled-end-of-life",
+      "title": "grep packages for Ubuntu 22.04 end of life on 2027-06-01",
+      "summary": "distro-info-data Ubuntu releases gives 2027-06-01 as the end of life date for Ubuntu 22.04. The 3 grep package versions that Ubuntu published to that release are covered, from 3.7-0ubuntu1 to 3.7-1build1.",
+      "severity": "low",
+      "deadline": "2027-06-01",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu grep package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=grep&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.grep.eol-2029-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/grep",
+      "vers": "vers:deb/3.11-2|3.11-3|3.11-4",
+      "event": "scheduled-end-of-life",
+      "title": "grep packages for Ubuntu 24.04 end of life on 2029-05-31",
+      "summary": "distro-info-data Ubuntu releases gives 2029-05-31 as the end of life date for Ubuntu 24.04. The 3 grep package versions that Ubuntu published to that release are covered, from 3.11-2 to 3.11-4.",
+      "severity": "low",
+      "deadline": "2029-05-31",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu grep package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=grep&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.grep.eol-2031-05-29",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/grep",
+      "vers": "vers:deb/3.11-4build1|3.12-1",
+      "event": "scheduled-end-of-life",
+      "title": "grep packages for Ubuntu 26.04 end of life on 2031-05-29",
+      "summary": "distro-info-data Ubuntu releases gives 2031-05-29 as the end of life date for Ubuntu 26.04. The 2 grep package versions that Ubuntu published to that release are covered, from 3.11-4build1 to 3.12-1.",
+      "severity": "low",
+      "deadline": "2031-05-29",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu grep package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=grep&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.hostname.eol-2027-06-01",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/hostname",
+      "vers": "vers:deb/3.23ubuntu1|3.23ubuntu2",
+      "event": "scheduled-end-of-life",
+      "title": "hostname packages for Ubuntu 22.04 end of life on 2027-06-01",
+      "summary": "distro-info-data Ubuntu releases gives 2027-06-01 as the end of life date for Ubuntu 22.04. The 2 hostname package versions that Ubuntu published to that release are covered, from 3.23ubuntu1 to 3.23ubuntu2.",
+      "severity": "low",
+      "deadline": "2027-06-01",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu hostname package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=hostname&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.hostname.eol-2029-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/hostname",
+      "vers": "vers:deb/3.23+nmu1ubuntu1|3.23+nmu2ubuntu1|3.23+nmu2ubuntu2",
+      "event": "scheduled-end-of-life",
+      "title": "hostname packages for Ubuntu 24.04 end of life on 2029-05-31",
+      "summary": "distro-info-data Ubuntu releases gives 2029-05-31 as the end of life date for Ubuntu 24.04. The 3 hostname package versions that Ubuntu published to that release are covered, from 3.23+nmu1ubuntu1 to 3.23+nmu2ubuntu2.",
+      "severity": "low",
+      "deadline": "2029-05-31",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu hostname package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=hostname&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.hostname.eol-2031-05-29",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/hostname",
+      "vers": "vers:deb/3.25|3.25build1",
+      "event": "scheduled-end-of-life",
+      "title": "hostname packages for Ubuntu 26.04 end of life on 2031-05-29",
+      "summary": "distro-info-data Ubuntu releases gives 2031-05-29 as the end of life date for Ubuntu 26.04. The 2 hostname package versions that Ubuntu published to that release are covered, from 3.25 to 3.25build1.",
+      "severity": "low",
+      "deadline": "2031-05-29",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu hostname package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=hostname&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.tar.eol-2027-06-01",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/tar",
+      "vers": "vers:deb/1.34+dfsg-1build1|1.34+dfsg-1build2|1.34+dfsg-1build3|1.34+dfsg-1ubuntu0.1.22.04.1|1.34+dfsg-1ubuntu0.1.22.04.2|1.34+dfsg-1ubuntu0.1.22.04.3|1.34+dfsg-1ubuntu0.1.22.04.4|1.34+dfsg-1ubuntu0.1.22.04.5|1.34+dfsg-1ubuntu0.1.22.04.6|1.34+dfsg-1ubuntu0.1.22.04.7",
+      "event": "scheduled-end-of-life",
+      "title": "tar packages for Ubuntu 22.04 end of life on 2027-06-01",
+      "summary": "distro-info-data Ubuntu releases gives 2027-06-01 as the end of life date for Ubuntu 22.04. The 10 tar package versions that Ubuntu published to that release are covered, from 1.34+dfsg-1build1 to 1.34+dfsg-1ubuntu0.1.22.04.7.",
+      "severity": "low",
+      "deadline": "2027-06-01",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu tar package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=tar&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.tar.eol-2029-05-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/tar",
+      "vers": "vers:deb/1.34+dfsg-1.2ubuntu1|1.34+dfsg-1.2ubuntu2|1.34+dfsg-1.3ubuntu1|1.34+dfsg-1.4|1.35+dfsg-2~build1|1.35+dfsg-2|1.35+dfsg-3|1.35+dfsg-3build1|1.35+dfsg-3ubuntu0.1|1.35+dfsg-3ubuntu0.2|1.35+dfsg-3ubuntu0.3|1.35+dfsg-3ubuntu0.4|1.35+dfsg-3ubuntu0.5",
+      "event": "scheduled-end-of-life",
+      "title": "tar packages for Ubuntu 24.04 end of life on 2029-05-31",
+      "summary": "distro-info-data Ubuntu releases gives 2029-05-31 as the end of life date for Ubuntu 24.04. The 13 tar package versions that Ubuntu published to that release are covered, from 1.34+dfsg-1.2ubuntu1 to 1.35+dfsg-3ubuntu0.5.",
+      "severity": "low",
+      "deadline": "2029-05-31",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu tar package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=tar&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    },
+    {
+      "id": "distro.ubuntu.tar.eol-2031-05-29",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/ubuntu/tar",
+      "vers": "vers:deb/1.35+dfsg-3.1build1|1.35+dfsg-3.1build2|1.35+dfsg-4|1.35+dfsg-4ubuntu0.1|1.35+dfsg-4ubuntu0.2|1.35+dfsg-4ubuntu0.3|1.35+dfsg-4ubuntu0.4|1.35+dfsg-4ubuntu0.5",
+      "event": "scheduled-end-of-life",
+      "title": "tar packages for Ubuntu 26.04 end of life on 2031-05-29",
+      "summary": "distro-info-data Ubuntu releases gives 2031-05-29 as the end of life date for Ubuntu 26.04. The 8 tar package versions that Ubuntu published to that release are covered, from 1.35+dfsg-3.1build1 to 1.35+dfsg-4ubuntu0.5.",
+      "severity": "low",
+      "deadline": "2031-05-29",
+      "sources": [
+        {
+          "title": "distro-info-data Ubuntu releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "Ubuntu tar package records",
+          "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=tar&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-13",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-importer",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "distro-packages"
+      }
+    }
+  ]
+}
