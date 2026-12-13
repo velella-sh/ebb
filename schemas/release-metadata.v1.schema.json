@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/velella-sh/ebb/schemas/release-metadata.v1.schema.json",
+  "title": "Ebb release metadata v1",
+  "description": "Optional per-version publication dates and source-dated usage for npm and PyPI packages. Age is computed by readers from releasedAt and a reference day; it is never stored.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "rows"],
+  "properties": {
+    "schemaVersion": { "const": "ebb.release-metadata.v1" },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["purl", "source", "releases"],
+        "properties": {
+          "purl": { "type": "string", "pattern": "^pkg:(npm|pypi)/[^\\s@?#]+$" },
+          "source": { "$ref": "#/$defs/source" },
+          "releases": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["version", "releasedAt"],
+              "properties": {
+                "version": { "type": "string", "minLength": 1 },
+                "releasedAt": { "$ref": "#/$defs/day" }
+              }
+            }
+          },
+          "usage": {
+            "type": "object",
+            "description": "Optional. Present only when the registry itself publishes a number. Every value carries its source, measurement window and observation day.",
+            "additionalProperties": false,
+            "required": ["metric", "scope", "value", "period", "observedAt", "source"],
+            "properties": {
+              "metric": { "const": "downloads" },
+              "scope": { "enum": ["package", "version"] },
+              "value": { "type": "integer", "minimum": 0 },
+              "period": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["start", "end"],
+                "properties": { "start": { "$ref": "#/$defs/day" }, "end": { "$ref": "#/$defs/day" } }
+              },
+              "observedAt": { "$ref": "#/$defs/day" },
+              "source": { "$ref": "#/$defs/source" }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "day": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "accessedAt"],
+      "properties": {
+        "url": { "type": "string", "pattern": "^https://[^\\s]+$" },
+        "accessedAt": { "$ref": "#/$defs/day" }
+      }
+    }
+  }
+}

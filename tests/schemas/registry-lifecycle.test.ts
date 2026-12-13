@@ -32,6 +32,7 @@ test("every rule document and component table validates against its lifecycle sc
     "ebb.compat.v1": "runtime-support",
     "ebb.image-variants.v1": "image-variants",
     "ebb.codenames.v1": "codenames",
+    "ebb.release-metadata.v1": "release-metadata",
     "ebb.prediction.v1": "prediction",
   };
   for (const file of (await readdir("registry/tables")).filter((name) => name.endsWith(".json")).sort()) {
@@ -61,6 +62,7 @@ test("all stable schema references compile and both shipped bundle formats valid
     "document.schema.json",
     "image-variants.schema.json",
     "prediction.schema.json",
+    "release-metadata.schema.json",
     "rule.schema.json",
     "runtime-support.schema.json",
   ]);

@@ -40,6 +40,7 @@ Base URL: `https://velella.sh/ebb/api/v1`
 | `/meta.json` | Catalog metadata: data version, package version, rule counts, and schema versions | `/meta.json` |
 | `/image-variants.json` | Official image tags and verified digest references mapped to base distributions | `/image-variants.json` |
 | `/codenames.json` | Upstream Debian, Ubuntu and Node.js LTS release codenames | `/codenames.json` |
+| `/release-metadata.json` | Per-version publication dates and source-dated registry usage for covered npm and PyPI packages | `/release-metadata.json` |
 | `/openapi.json` | OpenAPI 3.1 specification describing the static API | `/openapi.json` |
 | `/calendar/all.ics` | Deadlines from the last 30 days and the next 24 months | `/calendar/all.ics` |
 | `/calendar/<ecosystem>.ics` | That window for one ecosystem | `/calendar/npm.ics` |

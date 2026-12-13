@@ -263,6 +263,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
     "compat.v1.schema.json",
     "image-variants.v1.schema.json",
     "codenames.v1.schema.json",
+    "release-metadata.v1.schema.json",
   ];
   for (const schemaFile of schemaFilesToCopy) {
     try {
@@ -292,13 +293,14 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
   }
 
   const imageTableEntries = await Promise.all(
-    (["image-variants", "codenames"] as const).map(async (name) => {
+    (["image-variants", "codenames", "release-metadata"] as const).map(async (name) => {
       const path = `${name}.json`;
       const source = join(tablesDir, path);
       if (!existsSync(source)) return [];
       const bytes = await readFile(source);
       await writeFile(join(outDir, path), bytes);
-      return [[name === "image-variants" ? "imageVariants" : name, { path, sha256: sha256Hex(bytes) }]] as const;
+      const key = name === "image-variants" ? "imageVariants" : name === "release-metadata" ? "releaseMetadata" : name;
+      return [[key, { path, sha256: sha256Hex(bytes) }]] as const;
     }),
   );
 
