@@ -22,9 +22,10 @@ test("anything but an exact release tag is rejected", () => {
   assert.throws(() => chooseTag("actions/stale", sha, "v1", "v1.0.0"), /Not an exact release tag/);
 });
 
-test("the SHA map stays out of the npm package", async () => {
+test("the SHA map ships in the npm package", async () => {
   const pkg = JSON.parse(await readFile("package.json", "utf8")) as { files: string[] };
-  assert.ok(pkg.files.includes("!registry/github-actions-shas.json"));
+  assert.ok(pkg.files.includes("registry"));
+  assert.ok(!pkg.files.includes("!registry/github-actions-shas.json"));
 });
 
 test("a pinned SHA of each newly covered retired major matches that action's end rule", async () => {
