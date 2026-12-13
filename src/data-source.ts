@@ -33,6 +33,9 @@ import type { PackedRoutes } from "./site-routes.js";
 setNodeLoaderProvider(getActiveDataSync);
 
 const infrastructureRegistryPath = "registry/infrastructure.json";
+const helmChartsRegistryPath = "registry/helm-charts.json";
+/** Full bundles built before this release have no Helm chart registry. Their chart rules sit in the Kubernetes registry. */
+const HELM_CHARTS_REGISTRY_SINCE = "0.2.4";
 
 // Deno loads JSR modules over HTTPS. Their packaged registries are importable modules, not local files.
 const bundledRegistries = import.meta.url.startsWith("file:")
@@ -201,8 +204,12 @@ export function verifyDataBundle(
   const listed = new Set(bundle.manifest.files.map((file) => file.path));
   const required = bundle.manifest.ecosystem ? [`registry/${bundle.manifest.ecosystem}.json`] : REQUIRED_BUNDLE_PATHS;
   const oldFullBundle = !bundle.manifest.ecosystem && compareStrictSemver(minimum, "0.2.2") < 0;
+  const beforeHelmCharts = !bundle.manifest.ecosystem && compareStrictSemver(minimum, HELM_CHARTS_REGISTRY_SINCE) < 0;
   const missing = required.filter(
-    (path) => !listed.has(path) && !(oldFullBundle && path === infrastructureRegistryPath),
+    (path) =>
+      !listed.has(path) &&
+      !(oldFullBundle && path === infrastructureRegistryPath) &&
+      !(beforeHelmCharts && path === helmChartsRegistryPath),
   );
   if (missing.length > 0) throw new DataBundleError(`The bundle is incomplete: ${missing.join(", ")} missing.`);
   const [integrityProblem] = dataBundleIntegrityProblems(bundle);
@@ -322,6 +329,14 @@ function dataFromBundle(
     // A historical full bundle predates infrastructure. Keep the pin exact by serving an empty registry.
     if (!content && path === infrastructureRegistryPath && !bundle.manifest.ecosystem)
       return { schemaVersion: "ebb.registry.v2", ecosystem: "infrastructure", rules: [] };
+    // A historical full bundle predates the Helm chart registry. Its chart rules stay in the Kubernetes registry.
+    if (
+      !content &&
+      path === helmChartsRegistryPath &&
+      !bundle.manifest.ecosystem &&
+      compareStrictSemver(bundle.manifest.minimumEbbVersion, HELM_CHARTS_REGISTRY_SINCE) < 0
+    )
+      return { schemaVersion: "ebb.registry.v2", ecosystem: "helm-charts", rules: [] };
     if (!content) throw new DataBundleError(`The data bundle has no ${path}.`);
     return content;
   };

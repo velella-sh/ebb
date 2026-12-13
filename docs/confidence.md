@@ -45,9 +45,10 @@ The 2026-12-08 gate replay evaluated all 2,919 rules. It confirmed 14, including
 | elixir | 5 / 7 | 0 / 0 | 0 / 0 | 0 |
 | github-actions | 54 / 0 | 0 / 120 | 0 / 0 | 0 |
 | go | 14 / 195 | 0 / 14 | 0 / 0 | 0 |
+| helm-charts | 0 / 2 | 0 / 40 | 0 / 0 | 0 |
 | infrastructure | 0 / 0 | 22 / 22 | 0 / 0 | 0 |
 | java | 27 / 22 | 3 / 30 | 0 / 0 | 0 |
-| kubernetes | 72 / 214 | 8 / 80 | 0 / 0 | 0 |
+| kubernetes | 72 / 212 | 8 / 40 | 0 / 0 | 0 |
 | nodejs | 79 / 8 | 4 / 75 | 0 / 0 | 0 |
 | npm | 22 / 296 | 68 / 28 | 0 / 0 | 0 |
 | osv | 0 / 1 | 2 / 1 | 0 / 0 | 0 |

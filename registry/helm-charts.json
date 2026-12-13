@@ -1,0 +1,3061 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "helm-charts",
+  "rules": [
+    {
+      "id": "kubernetes.helm-chart.argo.argo.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/argo/argo",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "argo/argo Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (1.0.0) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "argo Helm chart index",
+          "url": "https://argoproj.github.io/argo-helm/index.yaml",
+          "accessedAt": "2026-12-08",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://argoproj.github.io/argo-helm/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "argo/argo on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/argo/argo",
+          "accessedAt": "2026-12-08",
+          "archiveUrl": "https://web.archive.org/web/20260618175435id_/https://artifacthub.io/packages/helm/argo/argo",
+          "archivedAt": "2026-06-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-08",
+        "reviewer": "ebb-gates@3",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates-authority@3"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "The publisher index records the affected chart versions.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://argoproj.github.io/argo-helm/index.yaml",
+        "checkedAt": "2026-12-08"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://argoproj.github.io/argo-helm/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.bitnami.kubeapps.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/bitnami/kubeapps",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "bitnami/kubeapps Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (18.0.1) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "bitnami Helm chart index",
+          "url": "https://repo.broadcom.com/bitnami-files/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://repo.broadcom.com/bitnami-files/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "bitnami/kubeapps on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/bitnami/kubeapps",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20250914131811id_/https://artifacthub.io/packages/helm/bitnami/kubeapps",
+          "archivedAt": "2025-09-14"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo.broadcom.com/bitnami-files/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://repo.broadcom.com/bitnami-files/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.bitnami.mediawiki.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/bitnami/mediawiki",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "bitnami/mediawiki Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (21.0.5) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "bitnami Helm chart index",
+          "url": "https://repo.broadcom.com/bitnami-files/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://repo.broadcom.com/bitnami-files/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "bitnami/mediawiki on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/bitnami/mediawiki",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260811211239id_/https://artifacthub.io/packages/helm/bitnami/mediawiki",
+          "archivedAt": "2026-08-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo.broadcom.com/bitnami-files/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://repo.broadcom.com/bitnami-files/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.bitnami.owncloud.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/bitnami/owncloud",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "bitnami/owncloud Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (12.2.11) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "bitnami Helm chart index",
+          "url": "https://repo.broadcom.com/bitnami-files/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://repo.broadcom.com/bitnami-files/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "bitnami/owncloud on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/bitnami/owncloud",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260310192102id_/https://artifacthub.io/packages/helm/bitnami/owncloud",
+          "archivedAt": "2026-03-10"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo.broadcom.com/bitnami-files/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://repo.broadcom.com/bitnami-files/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.bitnami.prestashop.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/bitnami/prestashop",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "bitnami/prestashop Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (22.0.5) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "bitnami Helm chart index",
+          "url": "https://repo.broadcom.com/bitnami-files/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://repo.broadcom.com/bitnami-files/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "bitnami/prestashop on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/bitnami/prestashop",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261003044409id_/https://artifacthub.io/packages/helm/bitnami/prestashop",
+          "archivedAt": "2026-10-03"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo.broadcom.com/bitnami-files/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://repo.broadcom.com/bitnami-files/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.bitnami.spring-cloud-dataflow.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/bitnami/spring-cloud-dataflow",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "bitnami/spring-cloud-dataflow Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (37.0.5) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "bitnami Helm chart index",
+          "url": "https://repo.broadcom.com/bitnami-files/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://repo.broadcom.com/bitnami-files/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "bitnami/spring-cloud-dataflow on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/bitnami/spring-cloud-dataflow",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20230430165711id_/https://artifacthub.io/packages/helm/bitnami/spring-cloud-dataflow",
+          "archivedAt": "2023-04-30"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo.broadcom.com/bitnami-files/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://repo.broadcom.com/bitnami-files/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.community-charts.kserve.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/community-charts/kserve",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "community-charts/kserve Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (1.0.3) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "community-charts Helm chart index",
+          "url": "https://community-charts.github.io/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/community-charts/helm-charts/879d7e08390a77d78cda3ec26fbc939e71ca3c0a/index.yaml",
+          "archivedAt": "2026-11-30"
+        },
+        {
+          "title": "community-charts/kserve on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/community-charts/kserve",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205195513/https://artifacthub.io/packages/helm/community-charts/kserve",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://community-charts.github.io/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://community-charts.github.io/helm-charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.grafana.grafana-agent-operator.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/grafana/grafana-agent-operator",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "grafana/grafana-agent-operator Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (0.5.2) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "grafana Helm chart index",
+          "url": "https://grafana.github.io/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://grafana.github.io/helm-charts/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "grafana/grafana-agent-operator on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/grafana/grafana-agent-operator",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20230501094723id_/https://artifacthub.io/packages/helm/grafana/grafana-agent-operator",
+          "archivedAt": "2023-05-01"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://grafana.github.io/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://grafana.github.io/helm-charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.grafana.grafana.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/grafana/grafana",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "grafana/grafana Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (10.5.15) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "grafana Helm chart index",
+          "url": "https://grafana.github.io/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://grafana.github.io/helm-charts/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "grafana/grafana on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/grafana/grafana",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261130120809id_/https://artifacthub.io/packages/helm/grafana/grafana",
+          "archivedAt": "2026-11-30"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://grafana.github.io/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://grafana.github.io/helm-charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.grafana.k8s-monitoring.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/grafana/k8s-monitoring",
+      "vers": "vers:semver/1.6.54|2.0.46",
+      "event": "deprecated",
+      "title": "grafana/k8s-monitoring Helm chart has deprecated versions",
+      "summary": "The publisher marks the listed older chart versions deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "grafana Helm chart index",
+          "url": "https://grafana.github.io/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://grafana.github.io/helm-charts/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "grafana/k8s-monitoring on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/grafana/k8s-monitoring",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260226064752id_/https://artifacthub.io/packages/helm/grafana/k8s-monitoring",
+          "archivedAt": "2026-02-26"
+        },
+        {
+          "title": "Grafana publisher index at the verified commit",
+          "url": "https://raw.githubusercontent.com/grafana/helm-charts/59e0351fe36dd7078655f8469ef40cb9dd4f35f2/index.yaml",
+          "archiveUrl": "https://raw.githubusercontent.com/grafana/helm-charts/59e0351fe36dd7078655f8469ef40cb9dd4f35f2/index.yaml",
+          "archivedAt": "2026-12-03",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://grafana.github.io/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://grafana.github.io/helm-charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.grafana.lgtm-distributed.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/grafana/lgtm-distributed",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "grafana/lgtm-distributed Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (3.0.1) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "grafana Helm chart index",
+          "url": "https://grafana.github.io/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://grafana.github.io/helm-charts/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "grafana/lgtm-distributed on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/grafana/lgtm-distributed",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260302172451id_/https://artifacthub.io/packages/helm/grafana/lgtm-distributed",
+          "archivedAt": "2026-03-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://grafana.github.io/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://grafana.github.io/helm-charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.grafana.loki-distributed.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/grafana/loki-distributed",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "grafana/loki-distributed Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (0.80.6) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "grafana Helm chart index",
+          "url": "https://grafana.github.io/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://grafana.github.io/helm-charts/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "grafana/loki-distributed on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/grafana/loki-distributed",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20220430174751id_/https://artifacthub.io/packages/helm/grafana/loki-distributed",
+          "archivedAt": "2022-04-30"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://grafana.github.io/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://grafana.github.io/helm-charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.grafana.loki-stack.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/grafana/loki-stack",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "grafana/loki-stack Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (2.10.3) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "grafana Helm chart index",
+          "url": "https://grafana.github.io/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://grafana.github.io/helm-charts/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "grafana/loki-stack on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/grafana/loki-stack",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261105061227id_/https://artifacthub.io/packages/helm/grafana/loki-stack",
+          "archivedAt": "2026-11-05"
+        },
+        {
+          "title": "Grafana publisher index at the verified commit",
+          "url": "https://raw.githubusercontent.com/grafana/helm-charts/59e0351fe36dd7078655f8469ef40cb9dd4f35f2/index.yaml",
+          "archiveUrl": "https://raw.githubusercontent.com/grafana/helm-charts/59e0351fe36dd7078655f8469ef40cb9dd4f35f2/index.yaml",
+          "archivedAt": "2026-12-03",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://grafana.github.io/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://grafana.github.io/helm-charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.grafana.promtail.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/grafana/promtail",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "grafana/promtail Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (6.17.1) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "grafana Helm chart index",
+          "url": "https://grafana.github.io/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://grafana.github.io/helm-charts/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "grafana/promtail on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/grafana/promtail",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260617223852id_/https://artifacthub.io/packages/helm/grafana/promtail",
+          "archivedAt": "2026-06-17"
+        },
+        {
+          "title": "Grafana publisher index at the verified commit",
+          "url": "https://raw.githubusercontent.com/grafana/helm-charts/59e0351fe36dd7078655f8469ef40cb9dd4f35f2/index.yaml",
+          "archiveUrl": "https://raw.githubusercontent.com/grafana/helm-charts/59e0351fe36dd7078655f8469ef40cb9dd4f35f2/index.yaml",
+          "archivedAt": "2026-12-03",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://grafana.github.io/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://grafana.github.io/helm-charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.grafana.tempo-distributed.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/grafana/tempo-distributed",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "grafana/tempo-distributed Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (1.61.3) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "grafana Helm chart index",
+          "url": "https://grafana.github.io/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://grafana.github.io/helm-charts/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "grafana/tempo-distributed on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/grafana/tempo-distributed",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260811210954id_/https://artifacthub.io/packages/helm/grafana/tempo-distributed",
+          "archivedAt": "2026-08-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://grafana.github.io/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://grafana.github.io/helm-charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.grafana.tempo.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/grafana/tempo",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "grafana/tempo Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (1.24.4) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "grafana Helm chart index",
+          "url": "https://grafana.github.io/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://grafana.github.io/helm-charts/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "grafana/tempo on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/grafana/tempo",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260811202146id_/https://artifacthub.io/packages/helm/grafana/tempo",
+          "archivedAt": "2026-08-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://grafana.github.io/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://grafana.github.io/helm-charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.stevehipwell.istio-operator.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/stevehipwell/istio-operator",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "stevehipwell/istio-operator Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (2.16.7) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "stevehipwell Helm chart index",
+          "url": "https://steve.hipwell.xyz/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/stevehipwell/helm-charts/c74ff5b3882513af7ef484fad6fc606379d63a6b/index.yaml",
+          "archivedAt": "2026-12-02"
+        },
+        {
+          "title": "stevehipwell/istio-operator on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/stevehipwell/istio-operator",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20220108045020id_/https://artifacthub.io/packages/helm/stevehipwell/istio-operator",
+          "archivedAt": "2022-01-08"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "ebb-registry@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://steve.hipwell.xyz/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://steve.hipwell.xyz/helm-charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.airbyte.airbyte.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/airbyte/airbyte",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "airbyte/airbyte Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (1.9.3) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "airbyte Helm chart index",
+          "url": "https://airbytehq.github.io/helm-charts/index.yaml",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261205202150/https://airbytehq.github.io/helm-charts/index.yaml",
+          "archivedAt": "2026-12-05"
+        },
+        {
+          "title": "airbyte/airbyte on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/airbyte/airbyte",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20260618171145id_/https://artifacthub.io/packages/helm/airbyte/airbyte",
+          "archivedAt": "2026-06-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@3",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@3"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "The publisher index records the affected chart versions.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://airbytehq.github.io/helm-charts/index.yaml",
+        "checkedAt": "2026-12-09"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://airbytehq.github.io/helm-charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.argo.argocd-applicationset.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/argo/argocd-applicationset",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "argo/argocd-applicationset Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (1.12.1) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "argo Helm chart index",
+          "url": "https://argoproj.github.io/argo-helm/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://argoproj.github.io/argo-helm/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "argo/argocd-applicationset on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/argo/argocd-applicationset",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205195304id_/https://artifacthub.io/packages/helm/argo/argocd-applicationset",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://argoproj.github.io/argo-helm/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://argoproj.github.io/argo-helm/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.argo.argocd-notifications.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/argo/argocd-notifications",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "argo/argocd-notifications Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (1.8.1) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "argo Helm chart index",
+          "url": "https://argoproj.github.io/argo-helm/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://argoproj.github.io/argo-helm/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "argo/argocd-notifications on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/argo/argocd-notifications",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205202205/https://artifacthub.io/packages/helm/argo/argocd-notifications",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://argoproj.github.io/argo-helm/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://argoproj.github.io/argo-helm/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.aws.csi-secrets-store-provider-aws.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/aws/csi-secrets-store-provider-aws",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "aws/csi-secrets-store-provider-aws Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (0.0.4) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "aws Helm chart index",
+          "url": "https://aws.github.io/eks-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/aws/eks-charts/a8e1390431f11feddbba3f05b94b4c054a9f9ece/index.yaml",
+          "archivedAt": "2026-12-03"
+        },
+        {
+          "title": "aws/csi-secrets-store-provider-aws on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/aws/csi-secrets-store-provider-aws",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205202133/https://artifacthub.io/packages/helm/aws/csi-secrets-store-provider-aws",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://aws.github.io/eks-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://aws.github.io/eks-charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.bitnami.dokuwiki.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/bitnami/dokuwiki",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "bitnami/dokuwiki Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (16.2.11) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "bitnami Helm chart index",
+          "url": "https://repo.broadcom.com/bitnami-files/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://repo.broadcom.com/bitnami-files/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "bitnami/dokuwiki on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/bitnami/dokuwiki",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo.broadcom.com/bitnami-files/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://repo.broadcom.com/bitnami-files/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.bitnami.joomla.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/bitnami/joomla",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "bitnami/joomla Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (20.0.4) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "bitnami Helm chart index",
+          "url": "https://repo.broadcom.com/bitnami-files/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://repo.broadcom.com/bitnami-files/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "bitnami/joomla on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/bitnami/joomla",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo.broadcom.com/bitnami-files/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://repo.broadcom.com/bitnami-files/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.bitnami.magento.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/bitnami/magento",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "bitnami/magento Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (28.0.5) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "bitnami Helm chart index",
+          "url": "https://repo.broadcom.com/bitnami-files/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://repo.broadcom.com/bitnami-files/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "bitnami/magento on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/bitnami/magento",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205195413id_/https://artifacthub.io/packages/helm/bitnami/magento",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo.broadcom.com/bitnami-files/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://repo.broadcom.com/bitnami-files/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.bitnami.mxnet.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/bitnami/mxnet",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "bitnami/mxnet Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (3.5.2) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "bitnami Helm chart index",
+          "url": "https://repo.broadcom.com/bitnami-files/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://repo.broadcom.com/bitnami-files/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "bitnami/mxnet on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/bitnami/mxnet",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo.broadcom.com/bitnami-files/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://repo.broadcom.com/bitnami-files/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.bitnami.supabase.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/bitnami/supabase",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "bitnami/supabase Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (5.3.6) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "bitnami Helm chart index",
+          "url": "https://repo.broadcom.com/bitnami-files/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261017164434id_/https://repo.broadcom.com/bitnami-files/index.yaml",
+          "archivedAt": "2026-10-17"
+        },
+        {
+          "title": "bitnami/supabase on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/bitnami/supabase",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://repo.broadcom.com/bitnami-files/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://repo.broadcom.com/bitnami-files/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.djjudas21.heimdall.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/djjudas21/heimdall",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "djjudas21/heimdall Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (8.5.4) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "djjudas21 Helm chart index",
+          "url": "https://djjudas21.github.io/charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/djjudas21/charts/c00c2ff90bf3ec47424d3427665ac959a152a9d4/index.yaml",
+          "archivedAt": "2026-12-01"
+        },
+        {
+          "title": "djjudas21/heimdall on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/djjudas21/heimdall",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://djjudas21.github.io/charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://djjudas21.github.io/charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.external-secrets.kubernetes-external-secrets.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/external-secrets/kubernetes-external-secrets",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "external-secrets/kubernetes-external-secrets Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (8.5.5) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "external-secrets Helm chart index",
+          "url": "https://external-secrets.github.io/kubernetes-external-secrets/index.yaml",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "external-secrets/kubernetes-external-secrets on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/external-secrets/kubernetes-external-secrets",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20220313121637id_/https://artifacthub.io/packages/helm/external-secrets/kubernetes-external-secrets",
+          "archivedAt": "2022-03-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://external-secrets.github.io/kubernetes-external-secrets/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://external-secrets.github.io/kubernetes-external-secrets/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.falcosecurity.falco-exporter.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/falcosecurity/falco-exporter",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "falcosecurity/falco-exporter Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (0.12.2) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "falcosecurity Helm chart index",
+          "url": "https://falcosecurity.github.io/charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/falcosecurity/charts/7060264df243ed17e3929e5505fc7037df6e81d4/index.yaml",
+          "archivedAt": "2026-12-01"
+        },
+        {
+          "title": "falcosecurity/falco-exporter on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/falcosecurity/falco-exporter",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20240621055953id_/https://artifacthub.io/packages/helm/falcosecurity/falco-exporter",
+          "archivedAt": "2024-06-21"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://falcosecurity.github.io/charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://falcosecurity.github.io/charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.grafana-community.grafana.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/grafana-community/grafana",
+      "vers": "vers:semver/5.5.6|5.5.7|10.5.15",
+      "event": "deprecated",
+      "title": "grafana-community/grafana Helm chart has deprecated versions",
+      "summary": "The publisher marks the listed older chart versions deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "grafana-community Helm chart index",
+          "url": "https://grafana-community.github.io/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/grafana-community/helm-charts/b61af561d4c6947213809a6ba31017a5effbd1d4/index.yaml",
+          "archivedAt": "2026-12-05"
+        },
+        {
+          "title": "grafana-community/grafana on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/grafana-community/grafana",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261006141611id_/https://artifacthub.io/packages/helm/grafana-community/grafana",
+          "archivedAt": "2026-10-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://grafana-community.github.io/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://grafana-community.github.io/helm-charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.grafana-community.tempo-distributed.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/grafana-community/tempo-distributed",
+      "vers": "vers:semver/1.61.3",
+      "event": "deprecated",
+      "title": "grafana-community/tempo-distributed Helm chart has deprecated versions",
+      "summary": "The publisher marks the listed older chart versions deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "grafana-community Helm chart index",
+          "url": "https://grafana-community.github.io/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/grafana-community/helm-charts/b61af561d4c6947213809a6ba31017a5effbd1d4/index.yaml",
+          "archivedAt": "2026-12-05"
+        },
+        {
+          "title": "grafana-community/tempo-distributed on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/grafana-community/tempo-distributed",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://grafana-community.github.io/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://grafana-community.github.io/helm-charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.grafana-community.tempo.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/grafana-community/tempo",
+      "vers": "vers:semver/1.24.4",
+      "event": "deprecated",
+      "title": "grafana-community/tempo Helm chart has deprecated versions",
+      "summary": "The publisher marks the listed older chart versions deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "grafana-community Helm chart index",
+          "url": "https://grafana-community.github.io/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/grafana-community/helm-charts/b61af561d4c6947213809a6ba31017a5effbd1d4/index.yaml",
+          "archivedAt": "2026-12-05"
+        },
+        {
+          "title": "grafana-community/tempo on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/grafana-community/tempo",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://grafana-community.github.io/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://grafana-community.github.io/helm-charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.kokuwa.fluentd-elasticsearch.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/kokuwa/fluentd-elasticsearch",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "kokuwa/fluentd-elasticsearch Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (15.0.0) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "kokuwa Helm chart index",
+          "url": "https://kokuwaio.github.io/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/kokuwaio/helm-charts/f4c6acbdf0e8b0c86a2093407e5db52478e75913/index.yaml",
+          "archivedAt": "2026-10-21"
+        },
+        {
+          "title": "kokuwa/fluentd-elasticsearch on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/kokuwa/fluentd-elasticsearch",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260617232530id_/https://artifacthub.io/packages/helm/kokuwa/fluentd-elasticsearch",
+          "archivedAt": "2026-06-17"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://kokuwaio.github.io/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://kokuwaio.github.io/helm-charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.main.manifests.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/main/manifests",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "main/manifests Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (1.0.1) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "main Helm chart index",
+          "url": "https://bedag.github.io/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/bedag/helm-charts/c7d1ad5cafb33ddbd181a5ebae0d7fccc0a9ddea/index.yaml",
+          "archivedAt": "2026-11-24"
+        },
+        {
+          "title": "main/manifests on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/main/manifests",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://bedag.github.io/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://bedag.github.io/helm-charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.oteemo-charts.sonarqube.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/oteemo-charts/sonarqube",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "oteemo-charts/sonarqube Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (9.11.0) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "oteemo-charts Helm chart index",
+          "url": "https://oteemo.github.io/charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/oteemo/charts/48e4a2c9850719d15c8089abc20b027dcd078bb8/index.yaml",
+          "archivedAt": "2022-06-24"
+        },
+        {
+          "title": "oteemo-charts/sonarqube on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/oteemo-charts/sonarqube",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260207015502/https://artifacthub.io/packages/helm/oteemo-charts/sonarqube",
+          "archivedAt": "2026-02-07"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://oteemo.github.io/charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://oteemo.github.io/charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.sonatype.nexus-repository-manager.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/sonatype/nexus-repository-manager",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "sonatype/nexus-repository-manager Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (64.2.0) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "sonatype Helm chart index",
+          "url": "https://sonatype.github.io/helm3-charts/index.yaml",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "sonatype/nexus-repository-manager on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/sonatype/nexus-repository-manager",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260811210756id_/https://artifacthub.io/packages/helm/sonatype/nexus-repository-manager",
+          "archivedAt": "2026-08-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://sonatype.github.io/helm3-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://sonatype.github.io/helm3-charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.stevehipwell.confluence-server.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/stevehipwell/confluence-server",
+      "vers": "vers:semver/5.5.18",
+      "event": "deprecated",
+      "title": "stevehipwell/confluence-server Helm chart has deprecated versions",
+      "summary": "The publisher marks the listed older chart versions deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "stevehipwell Helm chart index",
+          "url": "https://steve.hipwell.xyz/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/stevehipwell/helm-charts/c74ff5b3882513af7ef484fad6fc606379d63a6b/index.yaml",
+          "archivedAt": "2026-12-02"
+        },
+        {
+          "title": "stevehipwell/confluence-server on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/stevehipwell/confluence-server",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261205195659id_/https://artifacthub.io/packages/helm/stevehipwell/confluence-server",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://steve.hipwell.xyz/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://steve.hipwell.xyz/helm-charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.stevehipwell.fluentd-aggregator.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/stevehipwell/fluentd-aggregator",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "stevehipwell/fluentd-aggregator Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (5.8.1) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "stevehipwell Helm chart index",
+          "url": "https://steve.hipwell.xyz/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/stevehipwell/helm-charts/c74ff5b3882513af7ef484fad6fc606379d63a6b/index.yaml",
+          "archivedAt": "2026-12-02"
+        },
+        {
+          "title": "stevehipwell/fluentd-aggregator on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/stevehipwell/fluentd-aggregator",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://steve.hipwell.xyz/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://steve.hipwell.xyz/helm-charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.stevehipwell.jira-software.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/stevehipwell/jira-software",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "stevehipwell/jira-software Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (5.12.6) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "stevehipwell Helm chart index",
+          "url": "https://steve.hipwell.xyz/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/stevehipwell/helm-charts/c74ff5b3882513af7ef484fad6fc606379d63a6b/index.yaml",
+          "archivedAt": "2026-12-02"
+        },
+        {
+          "title": "stevehipwell/jira-software on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/stevehipwell/jira-software",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://steve.hipwell.xyz/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://steve.hipwell.xyz/helm-charts/index.yaml"
+      }
+    },
+    {
+      "id": "kubernetes.helm-chart.stevehipwell.sonarqube.deprecated",
+      "ecosystem": "helm-charts",
+      "purl": "pkg:generic/helm-chart/stevehipwell/sonarqube",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "stevehipwell/sonarqube Helm chart is deprecated",
+      "summary": "The publisher marks the newest chart version (5.7.1) deprecated.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "stevehipwell Helm chart index",
+          "url": "https://steve.hipwell.xyz/helm-charts/index.yaml",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://raw.githubusercontent.com/stevehipwell/helm-charts/c74ff5b3882513af7ef484fad6fc606379d63a6b/index.yaml",
+          "archivedAt": "2026-12-02"
+        },
+        {
+          "title": "stevehipwell/sonarqube on Artifact Hub",
+          "url": "https://artifacthub.io/packages/helm/stevehipwell/sonarqube",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-05",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "codex-agent"
+        ],
+        "method": "upstream",
+        "importer": "helm-deprecated",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "registry-v2@2"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "curl@8.7.1"
+          },
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The publisher index establishes the affected chart versions. Artifact Hub identifies the same chart without providing independent lifecycle evidence.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://steve.hipwell.xyz/helm-charts/index.yaml",
+        "checkedAt": "2026-12-05"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://steve.hipwell.xyz/helm-charts/index.yaml"
+      }
+    }
+  ]
+}

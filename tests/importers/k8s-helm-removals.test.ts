@@ -171,7 +171,10 @@ test("only an explicitly named active same-repository successor is drafted", () 
 });
 
 test("offline coverage matches checked-in metrics and the importer rules can be checked in isolation", async () => {
-  const rules = validateRegistryV2(json("registry/kubernetes.json")).rules;
+  const rules = [
+    ...validateRegistryV2(json("registry/kubernetes.json")).rules,
+    ...validateRegistryV2(json("registry/helm-charts.json")).rules,
+  ];
   const baseline = k8sHelmCoverage(recordedGates, recordedCharts, rules);
   assert.deepEqual(baseline, json("metrics/coverage/k8s-helm-removals.json"));
   assert.equal(baseline.gates.releases["1.33"]?.removed, 16);
@@ -188,7 +191,13 @@ test("offline coverage matches checked-in metrics and the importer rules can be 
     rule.purl.endsWith("/grafana/k8s-monitoring") ? { ...rule, vers: "vers:semver/*" } : rule,
   );
   assert.equal(k8sHelmCoverage(recordedGates, recordedCharts, overbroad).helm.covered, 39);
-  const client = createEbb({ ecosystems: [{ ecosystem: "kubernetes", rules: data }], asOf: "2026-12-05" });
+  const client = createEbb({
+    ecosystems: [
+      { ecosystem: "kubernetes", rules: gate.rules },
+      { ecosystem: "helm-charts", rules: helm.rules },
+    ],
+    asOf: "2026-12-05",
+  });
   assert.equal(client.check("pkg:generic/kubernetes/feature-gate/APIListChunking", "1.33.0").status, "removed");
   assert.equal(client.check("pkg:generic/kubernetes/feature-gate/APIListChunking", "1.32.0").status, "ok");
   assert.equal(client.check("pkg:generic/helm-chart/grafana/loki-stack", "2.10.3").status, "deprecated");
@@ -203,7 +212,7 @@ test("review samples retain verified archives and pending maintainer provenance"
   });
   const helm = validateRegistryV2({
     schemaVersion: REGISTRY_V2_SCHEMA_VERSION,
-    ecosystem: "kubernetes",
+    ecosystem: "helm-charts",
     rules: json("importer-drafts/helm-deprecated-review-sample.json").rules,
   });
   assert.equal(gate.rules.length, 2);

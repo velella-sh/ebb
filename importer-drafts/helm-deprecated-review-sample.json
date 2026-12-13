@@ -1,11 +1,11 @@
 {
   "importer": "helm-deprecated",
-  "ecosystem": "kubernetes",
+  "ecosystem": "helm-charts",
   "observedAt": "2026-12-05",
   "rules": [
     {
       "id": "kubernetes.helm-chart.grafana.k8s-monitoring.deprecated",
-      "ecosystem": "kubernetes",
+      "ecosystem": "helm-charts",
       "purl": "pkg:generic/helm-chart/grafana/k8s-monitoring",
       "vers": "vers:semver/1.6.54|2.0.46",
       "event": "deprecated",
@@ -55,7 +55,7 @@
     },
     {
       "id": "kubernetes.helm-chart.grafana.loki-stack.deprecated",
-      "ecosystem": "kubernetes",
+      "ecosystem": "helm-charts",
       "purl": "pkg:generic/helm-chart/grafana/loki-stack",
       "vers": "vers:semver/*",
       "event": "deprecated",
@@ -105,7 +105,7 @@
     },
     {
       "id": "kubernetes.helm-chart.grafana.promtail.deprecated",
-      "ecosystem": "kubernetes",
+      "ecosystem": "helm-charts",
       "purl": "pkg:generic/helm-chart/grafana/promtail",
       "vers": "vers:semver/*",
       "event": "deprecated",

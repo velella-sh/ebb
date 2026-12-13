@@ -1,0 +1,299 @@
+{
+  "cases": [
+    {
+      "purl": "pkg:generic/helm-chart/argo/argo",
+      "version": "1.0.0",
+      "rules": ["kubernetes.helm-chart.argo.argo.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/argo/argo",
+      "version": "0.16.10",
+      "rules": ["kubernetes.helm-chart.argo.argo.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/argo/argo-workflows",
+      "version": "2.0.13",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/argo/argo-cd",
+      "version": "10.20.4",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/bitnami/kubeapps",
+      "version": "18.0.1",
+      "rules": ["kubernetes.helm-chart.bitnami.kubeapps.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/bitnami/redis",
+      "version": "28.3.18",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/bitnami/mediawiki",
+      "version": "21.0.5",
+      "rules": ["kubernetes.helm-chart.bitnami.mediawiki.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/bitnami/owncloud",
+      "version": "12.2.11",
+      "rules": ["kubernetes.helm-chart.bitnami.owncloud.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/bitnami/prestashop",
+      "version": "22.0.5",
+      "rules": ["kubernetes.helm-chart.bitnami.prestashop.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/bitnami/spring-cloud-dataflow",
+      "version": "37.0.5",
+      "rules": ["kubernetes.helm-chart.bitnami.spring-cloud-dataflow.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/community-charts/kserve",
+      "version": "1.0.3",
+      "rules": ["kubernetes.helm-chart.community-charts.kserve.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/community-charts/n8n",
+      "version": "1.24.44",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana/grafana-agent-operator",
+      "version": "0.5.2",
+      "rules": ["kubernetes.helm-chart.grafana.grafana-agent-operator.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana/loki",
+      "version": "7.7.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana/grafana",
+      "version": "10.5.15",
+      "rules": ["kubernetes.helm-chart.grafana.grafana.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana/k8s-monitoring",
+      "version": "2.0.46",
+      "rules": ["kubernetes.helm-chart.grafana.k8s-monitoring.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana/k8s-monitoring",
+      "version": "1.6.54",
+      "rules": ["kubernetes.helm-chart.grafana.k8s-monitoring.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana/k8s-monitoring",
+      "version": "4.6.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana/lgtm-distributed",
+      "version": "3.0.1",
+      "rules": ["kubernetes.helm-chart.grafana.lgtm-distributed.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana/loki-distributed",
+      "version": "0.80.6",
+      "rules": ["kubernetes.helm-chart.grafana.loki-distributed.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana/loki-stack",
+      "version": "2.10.3",
+      "rules": ["kubernetes.helm-chart.grafana.loki-stack.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana/promtail",
+      "version": "6.17.1",
+      "rules": ["kubernetes.helm-chart.grafana.promtail.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana/tempo-distributed",
+      "version": "1.61.3",
+      "rules": ["kubernetes.helm-chart.grafana.tempo-distributed.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana/tempo",
+      "version": "1.24.4",
+      "rules": ["kubernetes.helm-chart.grafana.tempo.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/stevehipwell/istio-operator",
+      "version": "2.16.7",
+      "rules": ["kubernetes.helm-chart.stevehipwell.istio-operator.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/stevehipwell/nexus3",
+      "version": "5.28.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/airbyte/airbyte",
+      "version": "1.9.3",
+      "rules": ["kubernetes.helm-chart.airbyte.airbyte.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/argo/argocd-applicationset",
+      "version": "1.12.1",
+      "rules": ["kubernetes.helm-chart.argo.argocd-applicationset.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/argo/argocd-notifications",
+      "version": "1.8.1",
+      "rules": ["kubernetes.helm-chart.argo.argocd-notifications.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/aws/csi-secrets-store-provider-aws",
+      "version": "0.0.4",
+      "rules": ["kubernetes.helm-chart.aws.csi-secrets-store-provider-aws.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/aws/aws-load-balancer-controller",
+      "version": "3.7.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/bitnami/dokuwiki",
+      "version": "16.2.11",
+      "rules": ["kubernetes.helm-chart.bitnami.dokuwiki.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/bitnami/joomla",
+      "version": "20.0.4",
+      "rules": ["kubernetes.helm-chart.bitnami.joomla.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/bitnami/magento",
+      "version": "28.0.5",
+      "rules": ["kubernetes.helm-chart.bitnami.magento.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/bitnami/mxnet",
+      "version": "3.5.2",
+      "rules": ["kubernetes.helm-chart.bitnami.mxnet.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/bitnami/supabase",
+      "version": "5.3.6",
+      "rules": ["kubernetes.helm-chart.bitnami.supabase.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/djjudas21/heimdall",
+      "version": "8.5.4",
+      "rules": ["kubernetes.helm-chart.djjudas21.heimdall.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/external-secrets/kubernetes-external-secrets",
+      "version": "8.5.5",
+      "rules": ["kubernetes.helm-chart.external-secrets.kubernetes-external-secrets.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/falcosecurity/falco-exporter",
+      "version": "0.12.2",
+      "rules": ["kubernetes.helm-chart.falcosecurity.falco-exporter.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/falcosecurity/falco",
+      "version": "9.2.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana-community/grafana",
+      "version": "10.5.15",
+      "rules": ["kubernetes.helm-chart.grafana-community.grafana.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana-community/grafana",
+      "version": "5.5.7",
+      "rules": ["kubernetes.helm-chart.grafana-community.grafana.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana-community/grafana",
+      "version": "5.5.6",
+      "rules": ["kubernetes.helm-chart.grafana-community.grafana.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana-community/grafana",
+      "version": "14.7.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana-community/tempo-distributed",
+      "version": "1.61.3",
+      "rules": ["kubernetes.helm-chart.grafana-community.tempo-distributed.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana-community/tempo-distributed",
+      "version": "4.4.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana-community/tempo",
+      "version": "1.24.4",
+      "rules": ["kubernetes.helm-chart.grafana-community.tempo.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/grafana-community/tempo",
+      "version": "3.2.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/kokuwa/fluentd-elasticsearch",
+      "version": "15.0.0",
+      "rules": ["kubernetes.helm-chart.kokuwa.fluentd-elasticsearch.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/main/manifests",
+      "version": "1.0.1",
+      "rules": ["kubernetes.helm-chart.main.manifests.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/main/raw",
+      "version": "2.0.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/oteemo-charts/sonarqube",
+      "version": "9.11.0",
+      "rules": ["kubernetes.helm-chart.oteemo-charts.sonarqube.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/sonatype/nexus-repository-manager",
+      "version": "64.2.0",
+      "rules": ["kubernetes.helm-chart.sonatype.nexus-repository-manager.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/sonatype/nxrm-ha",
+      "version": "99.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/stevehipwell/confluence-server",
+      "version": "5.5.18",
+      "rules": ["kubernetes.helm-chart.stevehipwell.confluence-server.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/stevehipwell/confluence-server",
+      "version": "5.7.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/helm-chart/stevehipwell/fluentd-aggregator",
+      "version": "5.8.1",
+      "rules": ["kubernetes.helm-chart.stevehipwell.fluentd-aggregator.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/stevehipwell/jira-software",
+      "version": "5.12.6",
+      "rules": ["kubernetes.helm-chart.stevehipwell.jira-software.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/helm-chart/stevehipwell/sonarqube",
+      "version": "5.7.1",
+      "rules": ["kubernetes.helm-chart.stevehipwell.sonarqube.deprecated"]
+    }
+  ]
+}

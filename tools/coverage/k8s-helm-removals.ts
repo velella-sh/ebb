@@ -74,7 +74,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   const report = k8sHelmCoverage(
     json("tests/importers/recordings/k8s-helm-removals/kubernetes-gates.json"),
     json("tests/importers/recordings/k8s-helm-removals/helm-deprecated.json"),
-    validateRegistryV2(json("registry/kubernetes.json")).rules,
+    [
+      ...validateRegistryV2(json("registry/kubernetes.json")).rules,
+      ...validateRegistryV2(json("registry/helm-charts.json")).rules,
+    ],
   );
   writeFileSync("metrics/coverage/k8s-helm-removals.json", `${JSON.stringify(report, null, 2)}\n`);
 }

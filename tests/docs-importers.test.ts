@@ -129,7 +129,10 @@ test("the weekly workflow runs every schedulable importer whose registry file ex
   assert.deepEqual(scopedPropose!.importer, ["kubernetes-gates", "helm-deprecated"]);
   assert.deepEqual(
     scopedDraft!.include,
-    scopedPropose!.importer.map((importer) => ({ importer, ecosystem: "kubernetes" })),
+    scopedPropose!.importer.map((importer) => ({
+      importer,
+      ecosystem: importer === "helm-deprecated" ? "helm-charts" : "kubernetes",
+    })),
   );
   for (const id of UNSCHEDULED_IMPORTERS) {
     assert.ok(!drafted.some(([importerId]) => importerId === id), `${id} must not be in the draft matrix`);

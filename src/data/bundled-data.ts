@@ -16,6 +16,7 @@ import { data as dotnet } from "./ecosystems/dotnet.js";
 import { data as elixir } from "./ecosystems/elixir.js";
 import { data as githubActions } from "./ecosystems/github-actions.js";
 import { data as go } from "./ecosystems/go.js";
+import { data as helmCharts } from "./ecosystems/helm-charts.js";
 import { data as infrastructure } from "./ecosystems/infrastructure.js";
 import { data as java } from "./ecosystems/java.js";
 import { data as kubernetes } from "./ecosystems/kubernetes.js";
@@ -44,6 +45,7 @@ export const BUNDLED_DATA: Record<string, unknown> = {
   elixir,
   "github-actions": githubActions,
   go,
+  "helm-charts": helmCharts,
   infrastructure,
   java,
   kubernetes,

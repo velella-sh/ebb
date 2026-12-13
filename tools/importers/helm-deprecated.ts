@@ -213,7 +213,7 @@ export function helmDeprecatedImporter(
       : input.indexes;
   return {
     id: "helm-deprecated",
-    ecosystem: "kubernetes",
+    ecosystem: "helm-charts",
     provenanceMethod: "upstream",
     description: "Chart deprecations explicitly flagged in Helm publisher indexes",
     sources: indexes.map(({ repository, url }) => ({ title: `${repository} Helm chart index`, url })),
@@ -230,7 +230,7 @@ export function helmDeprecatedImporter(
         const purl = helmChartPurl(repository, name);
         rules.push({
           id: `kubernetes.helm-chart.${repository}.${name}.deprecated`,
-          ecosystem: "kubernetes",
+          ecosystem: "helm-charts",
           purl,
           vers: `vers:semver/${latest ? "*" : [...affected].sort(compareStrictSemver).join("|")}`,
           event: "deprecated",

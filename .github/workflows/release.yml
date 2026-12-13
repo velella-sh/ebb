@@ -171,6 +171,20 @@ jobs:
           npm install --offline --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/npm-release/velella-ebb-$VERSION.tgz"
           node --experimental-strip-types kubernetes-helm.ts | tee -a "$GITHUB_STEP_SUMMARY"
 
+      - name: Verify Helm chart lifecycle results from the exact tarball
+        shell: bash
+        env:
+          VERSION: ${{ steps.pack.outputs.version }}
+        run: |
+          consumer=$(mktemp -d)
+          cp tests/package-diet/helm-charts.ts "$consumer/"
+          cd "$consumer"
+          npm install --offline --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/npm-release/velella-ebb-$VERSION.tgz"
+          {
+            printf '### Helm chart lifecycle results from the packed candidate\n\n'
+            node --experimental-strip-types helm-charts.ts
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+
       - name: Test the conformance archive with the exact npm tarball
         env:
           VERSION: ${{ steps.pack.outputs.version }}
@@ -368,6 +382,11 @@ jobs:
           npm install "@velella/ebb@$VERSION" --save-exact --ignore-scripts --no-audit --no-fund
           cp "$GITHUB_WORKSPACE/tests/package-diet/kubernetes-helm.ts" .
           node --experimental-strip-types kubernetes-helm.ts | tee -a "$GITHUB_STEP_SUMMARY"
+          cp "$GITHUB_WORKSPACE/tests/package-diet/helm-charts.ts" .
+          {
+            printf '### Helm chart lifecycle results from the published package\n\n'
+            node --experimental-strip-types helm-charts.ts
+          } | tee -a "$GITHUB_STEP_SUMMARY"
           npm audit signatures
           test "$(npm view "@velella/ebb@$VERSION" dist.attestations.provenance.predicateType)" = https://slsa.dev/provenance/v1
 
