@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-13 · Release line start dates and LTS markers
+
+[ELF-RULE-06](https://velella.sh/ebb/spec/rule/#elf-rule-06) adds the optional `releaseDate` and `lts` fields to a rule. `lts` is `true` only where the vendor designates the line as long-term support, and neither field changes a verdict.
+
 ## 2026-12-08 · Automated evidence verification
 
 [ELF-EVIDENCE-01](https://velella.sh/ebb/spec/evidence/#elf-evidence-01), [ELF-EVIDENCE-02](https://velella.sh/ebb/spec/evidence/#elf-evidence-02) and [ELF-EVIDENCE-04](https://velella.sh/ebb/spec/evidence/#elf-evidence-04) define automated reviewer identity, historical reviewer compatibility and confidence derived from recorded evidence checks. [Proposal 0010](https://velella.sh/ebb/spec/proposals/0010-automated-evidence/)

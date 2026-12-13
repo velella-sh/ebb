@@ -102,3 +102,13 @@ test("a fixture rule with two replacements loads with both, in order", async () 
   // Rule without replacements has undefined replacements property
   assert.equal(withoutReplacements?.replacements, undefined);
 });
+
+test("lookupProduct exposes the release line start date and vendor LTS marker", async () => {
+  const { lookupProduct } = await import("../src/lookup.js");
+  const lts = await lookupProduct("node", "24.0.0");
+  assert.equal(lts.findings[0]?.releaseDate, "2025-05-06");
+  assert.equal(lts.findings[0]?.lts, true);
+  const plain = await lookupProduct("node", "25.0.0");
+  assert.equal(plain.findings[0]?.releaseDate, "2025-10-15");
+  assert.equal("lts" in (plain.findings[0] ?? {}), false);
+});

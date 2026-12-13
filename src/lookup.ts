@@ -29,6 +29,10 @@ export interface LookupFinding {
   title: string;
   summary: string;
   deadline?: string;
+  /** UTC day the vendor started the release line, when a rule records it. */
+  releaseDate?: string;
+  /** True only when a cited vendor source designates the line long-term support. */
+  lts?: true;
   replacement?: string;
   affectedVersions: string;
   sources: EvidenceSource[];
@@ -163,6 +167,8 @@ function toFinding(rule: RegistryV2Rule, version?: string): LookupFinding {
     title: rule.title,
     summary: rule.summary,
     ...(deadline === undefined ? {} : { deadline }),
+    ...(rule.releaseDate === undefined ? {} : { releaseDate: rule.releaseDate }),
+    ...(rule.lts === true ? { lts: true as const } : {}),
     ...(rule.replacement === undefined ? {} : { replacement: rule.replacement }),
     affectedVersions: rule.vers,
     sources: rule.sources,

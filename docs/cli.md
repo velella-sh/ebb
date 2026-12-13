@@ -203,6 +203,7 @@ Lists the release lines Ebb can name for a runtime or package, and marks the one
 
 ```bash
 ebb versions node --as-of 2026-11-15
+ebb versions node --as-of 2026-11-15 --lts-only
 ebb versions python --as-of 2026-11-15 --format markdown
 ebb versions pkg:npm/request --as-of 2026-11-15 --json
 ```

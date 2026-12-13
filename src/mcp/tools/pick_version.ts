@@ -60,8 +60,15 @@ export const pickVersionTool: McpTool = {
     if (asOf !== undefined && typeof asOf !== "string") {
       return toolError(new EbbError("invalid-date", "'as_of' must be a date string (YYYY-MM-DD)."));
     }
+    const ltsOnly = args.lts_only;
+    if (ltsOnly !== undefined && typeof ltsOnly !== "boolean") {
+      return toolError(new EbbError("invalid-purl", "'lts_only' must be a boolean."));
+    }
     try {
-      const result = supportedVersions(purlArg, asOf === undefined ? undefined : { asOf });
+      const result = supportedVersions(purlArg, {
+        ...(asOf === undefined ? {} : { asOf }),
+        ...(ltsOnly === true ? { ltsOnly: true } : {}),
+      });
       return {
         content: [
           {

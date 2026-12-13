@@ -137,6 +137,75 @@
     }
   },
   {
+    "id": "release-line-metadata-preserves-core-verdict",
+    "spec": [
+      "ELF-RULE-06",
+      "ELF-VERSION-04",
+      "ELF-SCOPE-01"
+    ],
+    "profiles": [
+      "spec-requirements"
+    ],
+    "rules": [
+      {
+        "id": "npm.package.example.deprecated",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/example",
+        "vers": "vers:npm/<2.0.0",
+        "event": "deprecated",
+        "title": "Example 1.x is deprecated",
+        "summary": "The maintainer announced deprecation.",
+        "severity": "medium",
+        "sources": [
+          {
+            "title": "Example package maintenance notice",
+            "url": "https://example.test/maintenance",
+            "accessedAt": "2026-03-01",
+            "archiveUrl": "https://example.test/archive/maintenance",
+            "archivedAt": "2026-03-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-03-01",
+          "reviewedAt": "2026-03-02",
+          "reviewer": "example-maintainer",
+          "method": "manual"
+        },
+        "confidence": "tentative",
+        "confidenceNote": "The announcement did not give an exact day.",
+        "releaseDate": "2025-10-28",
+        "lts": true
+      }
+    ],
+    "query": {
+      "operation": "lifecycle",
+      "purl": "pkg:npm/example",
+      "version": "1.4.0",
+      "asOf": "2026-03-04"
+    },
+    "expected": {
+      "status": "deprecated",
+      "matches": [
+        {
+          "ruleId": "npm.package.example.deprecated",
+          "sources": [
+            {
+              "title": "Example package maintenance notice",
+              "url": "https://example.test/maintenance",
+              "accessedAt": "2026-03-01",
+              "archiveUrl": "https://example.test/archive/maintenance",
+              "archivedAt": "2026-03-01"
+            }
+          ],
+          "reviewedAt": "2026-03-02",
+          "confidence": "tentative",
+          "confidenceNote": "The announcement did not give an exact day.",
+          "derivedConfidence": null
+        }
+      ]
+    }
+  },
+  {
     "id": "derived-confidence-is-separate-from-stated-confidence",
     "spec": [
       "ELF-EVIDENCE-04"

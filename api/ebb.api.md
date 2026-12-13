@@ -234,6 +234,7 @@ export interface RegistryV2Rule {
     ecosystem: string;
     event: LifecycleEvent;
     id: string;
+    lts?: true;
     // Warning: (ae-forgotten-export) The symbol "MigrationGuidance" needs to be exported by the entry point index.d.ts
     migration?: MigrationGuidance;
     noDeadline?: {
@@ -247,6 +248,7 @@ export interface RegistryV2Rule {
     };
     provenance: Provenance;
     purl: string;
+    releaseDate?: string;
     renamedFrom?: string;
     replacement?: string;
     replacements?: ReplacementItem[];
@@ -273,6 +275,8 @@ export interface ReleaseLine {
     readonly endDate: string | null;
     readonly event: LifecycleEvent;
     readonly id: string;
+    readonly lts?: true;
+    readonly releaseDate?: string;
     readonly ruleId: string;
     readonly status: ReleaseLineStatus;
     readonly vers: string;
@@ -466,6 +470,7 @@ export function supportedVersions(purlOrName: string, options?: SupportedVersion
 // @public
 export interface SupportedVersionsOptions {
     readonly asOf?: string | undefined;
+    readonly ltsOnly?: boolean | undefined;
     readonly rules?: readonly RegistryV2Rule[] | undefined;
 }
 

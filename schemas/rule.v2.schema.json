@@ -69,6 +69,14 @@
       }
     },
     "deadline": { "$ref": "#/$defs/date" },
+    "releaseDate": {
+      "description": "Day the vendor's release line started (YYYY-MM-DD). Omitted when no vendor source states it.",
+      "$ref": "#/$defs/date"
+    },
+    "lts": {
+      "description": "True only when the vendor designates the release line as long-term support. Omitted otherwise; absence is not a statement that the line is not LTS.",
+      "const": true
+    },
     "singleSource": {
       "type": "object",
       "required": ["reason", "note"],

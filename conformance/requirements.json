@@ -2013,6 +2013,80 @@
       "tests": []
     },
     {
+      "id": "ELF-RULE-06",
+      "chapter": "rule.md",
+      "roles": [
+        "consumer",
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "A producer MUST omit `lts` otherwise and MUST NOT write `false`.",
+          "keywords": [
+            "MUST",
+            "MUST NOT"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "A producer MUST NOT set `releaseDate` after `deadline`.",
+          "keywords": [
+            "MUST NOT"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "A consumer MUST read an absent `releaseDate` as an unknown start day and an absent `lts` as no vendor designation, not as a statement that the line is not long-term support.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "A consumer MUST ignore both fields when it computes a lifecycle verdict, so rule documents with and without them produce the same verdict.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-release-line-lts-declared"
+        },
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-release-line-without-lts"
+        },
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-release-line-lts-must-be-true"
+        },
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-release-line-date-must-be-valid"
+        },
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-release-line-must-start-before-deadline"
+        },
+        {
+          "file": "conformance/vectors/requirements.json",
+          "id": "release-line-metadata-preserves-core-verdict"
+        }
+      ],
+      "tests": []
+    },
+    {
       "id": "ELF-SBOM-01",
       "chapter": "mapping.md",
       "roles": [
@@ -2191,6 +2265,10 @@
         },
         {
           "file": "conformance/vectors/requirements.json",
+          "id": "release-line-metadata-preserves-core-verdict"
+        },
+        {
+          "file": "conformance/vectors/requirements.json",
           "id": "removed-api-does-not-mark-host-release-removed"
         }
       ],
@@ -2348,8 +2426,32 @@
           "id": "producer-extension-must-be-object"
         },
         {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-release-line-lts-declared"
+        },
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-release-line-without-lts"
+        },
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-release-line-lts-must-be-true"
+        },
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-release-line-date-must-be-valid"
+        },
+        {
+          "file": "conformance/vectors/producer.json",
+          "id": "producer-release-line-must-start-before-deadline"
+        },
+        {
           "file": "conformance/vectors/requirements.json",
           "id": "unknown-extension-preserves-core-verdict"
+        },
+        {
+          "file": "conformance/vectors/requirements.json",
+          "id": "release-line-metadata-preserves-core-verdict"
         }
       ],
       "tests": []
@@ -2370,8 +2472,8 @@
     }
   ],
   "totals": {
-    "ids": 49,
-    "keywords": 96,
+    "ids": 50,
+    "keywords": 101,
     "idsWithoutVectors": 5
   }
 }

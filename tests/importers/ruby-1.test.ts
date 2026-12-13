@@ -85,10 +85,24 @@ test("recorded drafts preserve the corroborating Ruby release announcements", as
   const drafts = await execute(rubyMaintenanceImporter, { replay: recording, now: "2026-10-18" });
   const diff = diffDrafts(drafts, registry, await loadAcknowledged());
   assert.deepEqual(diff.added, []);
-  assert.deepEqual(diff.changed, []);
+  // The only difference is the release-line evidence page recorded for releaseDate.
+  assert.deepEqual(
+    diff.changed.map((entry) => [entry.id, entry.fields, entry.dates, entry.sources?.added, entry.sources?.retitled]),
+    [
+      ["ruby.runtime.eol-2.7", [], [], [], []],
+      ["ruby.runtime.eol-3.2", [], [], [], []],
+    ],
+  );
+  assert.ok(
+    diff.changed.every(
+      (entry) =>
+        entry.sources?.removed.length === 1 &&
+        entry.sources.removed[0]?.url === "https://www.ruby-lang.org/en/downloads/releases/",
+    ),
+  );
   assert.deepEqual(diff.removed, []);
   assert.deepEqual(diff.duplicates, []);
-  assert.deepEqual(diff.unchanged, ["ruby.runtime.eol-2.7", "ruby.runtime.eol-3.2"]);
+  assert.deepEqual(diff.unchanged, []);
   assert.deepEqual(diff.acknowledged, [
     "ruby.runtime.eol-1.9.3",
     "ruby.runtime.eol-2.0.0",

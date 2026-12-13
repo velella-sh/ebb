@@ -25,6 +25,8 @@ A producer MUST supply every field marked required. Each field MUST have the typ
 | `replacements` | Optional array of objects | Machine-readable replacement targets. | `[{"purl":"pkg:npm/sass","name":"sass","kind":"successor"}]` from `npm.package.node-sass.eol` |
 | `requires` | Optional non-empty object | Minimum runtime versions for the proposed replacement. Keys are `node` and `python`, with up to three numeric version parts. | `{"node":"18.0.0"}` from `npm.package.request-promise.deprecated` |
 | `deadline` | Calendar date string, required for scheduled end of life and end of active support | Effective date of the [described event](https://velella.sh/ebb/spec/events/#elf-event-01). | `2027-04-30` from `nodejs.runtime.eol-22` |
+| `releaseDate` | Optional calendar date string | Day the vendor's release line started. Omitted when no vendor source states it. See [ELF-RULE-06](#elf-rule-06). | `2025-10-28` from `nodejs.runtime.eol-24` |
+| `lts` | Optional boolean, only `true` | The vendor designates the release line as long-term support. Omitted otherwise. See [ELF-RULE-06](#elf-rule-06). | `true` from `nodejs.runtime.eol-24` |
 | `singleSource` | Optional object | Reason and note for relying on a sole publisher or an unavailable second source. | `{"reason":"sole-publisher","note":"Only the project publishes its support policy."}` |
 | `noDeadline` | Optional object | Reason, cited source URL and day when the vendor's statement was checked. Appears on rules without a deadline. | `{"reason":"vendor-gives-no-date","source":"https://example.org/policy","checkedAt":"2026-12-05"}` |
 | `noSuccessor` | Optional object | Reason and cited source URL for a rule with no structured replacement. | `{"reason":"vendor-names-none","source":"https://example.org/policy"}` |
@@ -59,6 +61,12 @@ The matched usage kinds and language sets are specified in the rule schema. An i
 A producer MAY use an object-valued `x-<slug>` field for additional ecosystem data. The value MUST agree with the core fields. A core consumer MUST ignore extension fields it does not recognize. For example, `"x-npm": {"package":"left-pad"}` repeats the package-name hint without changing its identity. The registry schema separately defines the recognized `x-ical.sequence` calendar revision.
 
 For a core consumer, adding an unrecognized extension leaves the matched rules and their verdict the same as when the extension is absent.
+
+### ELF-RULE-06
+
+A producer MAY record `releaseDate` as the UTC calendar day on which the vendor started the release line the rule describes. A producer MAY record `lts` with the value `true` only when a cited vendor source designates that release line as long-term support. A producer MUST omit `lts` otherwise and MUST NOT write `false`. A producer MUST NOT set `releaseDate` after `deadline`.
+
+A consumer MUST read an absent `releaseDate` as an unknown start day and an absent `lts` as no vendor designation, not as a statement that the line is not long-term support. A consumer MUST ignore both fields when it computes a lifecycle verdict, so rule documents with and without them produce the same verdict.
 
 ## Complete rule
 

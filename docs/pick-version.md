@@ -32,6 +32,8 @@ const request = supportedVersions("pkg:npm/request", { asOf: "2026-11-15" });
 // every known line has already ended
 ```
 
+Each line carries `releaseDate` (the day the vendor started it) and `lts: true` when a vendor designates it long-term support. Both are omitted when no rule records them; absent `lts` means unknown or not designated. Pass `ltsOnly: true` (`--lts-only` on the CLI, `lts_only` for MCP) to recommend only lines with `lts: true`. When none qualifies the recommendation is `null` and `reason` says so. Defaults are unchanged.
+
 The same call works from the browser entry. `asOf("2026-11-15").supportedVersions("node")` uses that day and does not read the clock.
 
 ## Command line

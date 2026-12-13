@@ -144,6 +144,14 @@
       "$ref": "#/$defs/date",
       "description": "ELF-EVENT-02. Announced calendar day. Planning estimates use ELF-PREDICT-01's separate profile."
     },
+    "releaseDate": {
+      "$ref": "#/$defs/date",
+      "description": "ELF-RULE-06. Optional day the vendor's release line started. Omitted when no vendor source states it."
+    },
+    "lts": {
+      "const": true,
+      "description": "ELF-RULE-06. Optional. True only when the vendor designates the release line as long-term support. Absence means no designation, not a negative designation."
+    },
     "singleSource": {
       "type": "object",
       "required": [

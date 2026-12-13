@@ -561,5 +561,212 @@
       "status": "invalid",
       "error": "ELF-COMPONENT-04"
     }
+  },
+  {
+    "id": "producer-release-line-lts-declared",
+    "spec": [
+      "ELF-RULE-06",
+      "ELF-VERSION-04"
+    ],
+    "document": {
+      "schemaVersion": "ebb.registry.v2",
+      "ecosystem": "npm",
+      "rules": [
+        {
+          "id": "npm.package.example.deprecated",
+          "ecosystem": "npm",
+          "purl": "pkg:npm/example",
+          "vers": "vers:npm/<2.0.0",
+          "event": "deprecated",
+          "title": "Example 1.x is deprecated",
+          "summary": "The maintainer announced deprecation.",
+          "severity": "medium",
+          "sources": [
+            {
+              "title": "Example release announcement",
+              "url": "https://example.test/announcement",
+              "accessedAt": "2026-03-01"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-03-01",
+            "reviewedAt": "2026-03-02",
+            "reviewer": "example-maintainer",
+            "method": "manual"
+          },
+          "releaseDate": "2025-10-28",
+          "lts": true,
+          "deadline": "2028-04-30"
+        }
+      ]
+    },
+    "expected": {
+      "status": "valid"
+    }
+  },
+  {
+    "id": "producer-release-line-without-lts",
+    "spec": [
+      "ELF-RULE-06",
+      "ELF-VERSION-04"
+    ],
+    "document": {
+      "schemaVersion": "ebb.registry.v2",
+      "ecosystem": "npm",
+      "rules": [
+        {
+          "id": "npm.package.example.deprecated",
+          "ecosystem": "npm",
+          "purl": "pkg:npm/example",
+          "vers": "vers:npm/<2.0.0",
+          "event": "deprecated",
+          "title": "Example 1.x is deprecated",
+          "summary": "The maintainer announced deprecation.",
+          "severity": "medium",
+          "sources": [
+            {
+              "title": "Example release announcement",
+              "url": "https://example.test/announcement",
+              "accessedAt": "2026-03-01"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-03-01",
+            "reviewedAt": "2026-03-02",
+            "reviewer": "example-maintainer",
+            "method": "manual"
+          },
+          "releaseDate": "2025-03-01"
+        }
+      ]
+    },
+    "expected": {
+      "status": "valid"
+    }
+  },
+  {
+    "id": "producer-release-line-lts-must-be-true",
+    "spec": [
+      "ELF-RULE-06",
+      "ELF-VERSION-04"
+    ],
+    "document": {
+      "schemaVersion": "ebb.registry.v2",
+      "ecosystem": "npm",
+      "rules": [
+        {
+          "id": "npm.package.example.deprecated",
+          "ecosystem": "npm",
+          "purl": "pkg:npm/example",
+          "vers": "vers:npm/<2.0.0",
+          "event": "deprecated",
+          "title": "Example 1.x is deprecated",
+          "summary": "The maintainer announced deprecation.",
+          "severity": "medium",
+          "sources": [
+            {
+              "title": "Example release announcement",
+              "url": "https://example.test/announcement",
+              "accessedAt": "2026-03-01"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-03-01",
+            "reviewedAt": "2026-03-02",
+            "reviewer": "example-maintainer",
+            "method": "manual"
+          },
+          "releaseDate": "2025-10-28",
+          "lts": false
+        }
+      ]
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-RULE-06"
+    }
+  },
+  {
+    "id": "producer-release-line-date-must-be-valid",
+    "spec": [
+      "ELF-RULE-06",
+      "ELF-VERSION-04"
+    ],
+    "document": {
+      "schemaVersion": "ebb.registry.v2",
+      "ecosystem": "npm",
+      "rules": [
+        {
+          "id": "npm.package.example.deprecated",
+          "ecosystem": "npm",
+          "purl": "pkg:npm/example",
+          "vers": "vers:npm/<2.0.0",
+          "event": "deprecated",
+          "title": "Example 1.x is deprecated",
+          "summary": "The maintainer announced deprecation.",
+          "severity": "medium",
+          "sources": [
+            {
+              "title": "Example release announcement",
+              "url": "https://example.test/announcement",
+              "accessedAt": "2026-03-01"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-03-01",
+            "reviewedAt": "2026-03-02",
+            "reviewer": "example-maintainer",
+            "method": "manual"
+          },
+          "releaseDate": "2025-02-30"
+        }
+      ]
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-RULE-06"
+    }
+  },
+  {
+    "id": "producer-release-line-must-start-before-deadline",
+    "spec": [
+      "ELF-RULE-06",
+      "ELF-VERSION-04"
+    ],
+    "document": {
+      "schemaVersion": "ebb.registry.v2",
+      "ecosystem": "npm",
+      "rules": [
+        {
+          "id": "npm.package.example.deprecated",
+          "ecosystem": "npm",
+          "purl": "pkg:npm/example",
+          "vers": "vers:npm/<2.0.0",
+          "event": "deprecated",
+          "title": "Example 1.x is deprecated",
+          "summary": "The maintainer announced deprecation.",
+          "severity": "medium",
+          "sources": [
+            {
+              "title": "Example release announcement",
+              "url": "https://example.test/announcement",
+              "accessedAt": "2026-03-01"
+            }
+          ],
+          "provenance": {
+            "observedAt": "2026-03-01",
+            "reviewedAt": "2026-03-02",
+            "reviewer": "example-maintainer",
+            "method": "manual"
+          },
+          "releaseDate": "2030-01-01",
+          "deadline": "2028-04-30"
+        }
+      ]
+    },
+    "expected": {
+      "status": "invalid",
+      "error": "ELF-RULE-06"
+    }
   }
 ]

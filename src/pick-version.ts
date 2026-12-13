@@ -34,6 +34,10 @@ export interface ReleaseLine {
   readonly ruleId: string;
   /** Lifecycle event associated with the release line. */
   readonly event: LifecycleEvent;
+  /** UTC day the vendor started the release line, when a rule records it. */
+  readonly releaseDate?: string;
+  /** True only when a cited vendor source designates the line long-term support. Absent means unknown or not designated. */
+  readonly lts?: true;
 }
 
 /** The line Ebb would take, with the sentence that explains the choice. */
@@ -50,6 +54,8 @@ export interface SupportedVersionsOptions {
   readonly asOf?: string | undefined;
   /** Rules to read instead of the active registry. Observed-at filtering still applies. */
   readonly rules?: readonly RegistryV2Rule[] | undefined;
+  /** When true, only lines a vendor designates long-term support can be recommended. Defaults to false. */
+  readonly ltsOnly?: boolean | undefined;
 }
 
 /** Release lines, the recommendation, and whether the numbered lines have gaps. */
@@ -253,9 +259,20 @@ function recommend(
   lines: readonly ReleaseLine[],
   asOf: string,
   complete: boolean,
+  ltsOnly = false,
 ): { recommendation: VersionRecommendation | null; reason: string } {
-  const ending = lines.filter((line) => line.status === "ending" && line.endDate !== null);
+  const eligible = ltsOnly ? lines.filter((line) => line.lts === true) : lines;
+  if (ltsOnly && eligible.length === 0) {
+    return { recommendation: null, reason: "No known release line is designated long-term support by its vendor." };
+  }
+  const ending = eligible.filter((line) => line.status === "ending" && line.endDate !== null);
   if (ending.length === 0) {
+    if (ltsOnly) {
+      return {
+        recommendation: null,
+        reason: "No known long-term support release line is still supported with a known end date.",
+      };
+    }
     if (lines.length === 0) return { recommendation: null, reason: "Ebb has no release lines for this component." };
     if (lines.every((line) => line.status === "ended")) {
       return { recommendation: null, reason: "Every known release line has already ended." };
@@ -332,6 +349,7 @@ function evaluate(
   purlOrName: string,
   asOf: string,
   custom: readonly RegistryV2Rule[] | undefined,
+  ltsOnly = false,
 ): SupportedVersionsResult {
   const selected = selectRules(purlOrName, custom);
   const releaseRules = selected.rules.filter(isComponentRule);
@@ -391,6 +409,10 @@ function evaluate(
           endDate,
           ruleId: chosen.rule.id,
           event,
+          ...(chosen.vers === chosen.rule.vers && chosen.rule.releaseDate !== undefined
+            ? { releaseDate: chosen.rule.releaseDate }
+            : {}),
+          ...(chosen.vers === chosen.rule.vers && chosen.rule.lts === true ? { lts: true as const } : {}),
         },
       };
     }),
@@ -435,7 +457,7 @@ function evaluate(
     );
   }
 
-  const { recommendation, reason } = recommend(lines, asOf, complete);
+  const { recommendation, reason } = recommend(lines, asOf, complete, ltsOnly);
   return { purl: selected.purl, asOf, lines, recommendation, reason, complete, notes };
 }
 
@@ -449,7 +471,7 @@ export function supportedVersions(purlOrName: string, options?: SupportedVersion
   const asOf = options?.asOf;
   if (asOf !== undefined) {
     requireIsoDate(asOf);
-    return evaluate(purlOrName, asOf, options?.rules);
+    return evaluate(purlOrName, asOf, options?.rules, options?.ltsOnly === true);
   }
-  return evaluate(purlOrName, utcToday(), options?.rules);
+  return evaluate(purlOrName, utcToday(), options?.rules, options?.ltsOnly === true);
 }

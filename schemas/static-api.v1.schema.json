@@ -105,7 +105,9 @@
               "status": { "enum": ["ended", "ending", "no-known-end"] },
               "endDate": { "type": ["string", "null"] },
               "ruleId": { "type": "string" },
-              "event": { "type": "string" }
+              "event": { "type": "string" },
+              "releaseDate": { "type": "string" },
+              "lts": { "const": true }
             }
           }
         }

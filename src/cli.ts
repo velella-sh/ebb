@@ -398,6 +398,7 @@ export async function runCli(
         json: { type: "boolean", default: false },
         format: { type: "string" },
         "as-of": { type: "string" },
+        "lts-only": { type: "boolean", default: false },
         within: { type: "string" },
         "fail-within": { type: "string" },
         months: { type: "string" },
@@ -970,12 +971,16 @@ export async function runCli(
         return inputError(
           "invalid-purl",
           "Missing package argument.",
-          "Usage: ebb versions <purl> [--as-of YYYY-MM-DD]",
+          "Usage: ebb versions <purl> [--as-of YYYY-MM-DD] [--lts-only]",
         );
       }
 
       const asOfArg = typeof values["as-of"] === "string" ? values["as-of"] : undefined;
-      const result = supportedVersions(purlArg, asOfArg === undefined ? undefined : { asOf: asOfArg });
+      const ltsOnly = values["lts-only"] === true;
+      const result = supportedVersions(purlArg, {
+        ...(asOfArg === undefined ? {} : { asOf: asOfArg }),
+        ...(ltsOnly ? { ltsOnly: true } : {}),
+      });
       const predicted = result.purl
         ? predictions(result.purl).filter(({ dataVersion }) => dataVersion.replaceAll(".", "-") <= result.asOf)
         : [];

@@ -129,6 +129,10 @@ export interface RegistryV2Rule {
   requires?: ReplacementRequirements;
   /** Announced deadline as a UTC calendar day, when known. */
   deadline?: string;
+  /** Day the vendor's release line started, as a UTC calendar day. Absent when no vendor source states it. */
+  releaseDate?: string;
+  /** True only when the vendor designates the release line as long-term support. Absent means no designation. */
+  lts?: true;
   /** Explanation for relying on a single authoritative source. */
   singleSource?: { reason: "sole-publisher" | "second-source-unavailable"; note: string };
   /** Evidence that the vendor has not specified a deadline. */
@@ -203,6 +207,8 @@ const RULE_FIELDS = new Set([
   "replacements",
   "requires",
   "deadline",
+  "releaseDate",
+  "lts",
   "singleSource",
   "noDeadline",
   "noSuccessor",
@@ -322,6 +328,14 @@ function descriptionIssues(rule: UnknownRecord, problem: Problem): void {
 /** The deadline, and the announced date a scheduled end of life needs (decision 0010). */
 function deadlineIssues(rule: UnknownRecord, problem: Problem): void {
   if (rule.deadline !== undefined && !isIsoDate(rule.deadline)) problem("deadline must be a valid date (YYYY-MM-DD)");
+  if (rule.releaseDate !== undefined) {
+    if (!isIsoDate(rule.releaseDate)) problem("releaseDate must be a valid date (YYYY-MM-DD)");
+    else if (isIsoDate(rule.deadline) && rule.releaseDate > rule.deadline) {
+      problem("releaseDate must not be later than the announced end");
+    }
+  }
+  if (rule.lts !== undefined && rule.lts !== true)
+    problem("lts must be true when present; omit it for lines without a vendor LTS designation");
   const lines = rule["x-release-line-deadlines"];
   if (isRecord(lines)) {
     if (

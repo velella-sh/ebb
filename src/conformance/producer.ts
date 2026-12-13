@@ -15,6 +15,9 @@ function ruleFieldRequirement(field: string): string {
     case "confidence":
     case "confidenceNote":
       return "ELF-EVIDENCE-04";
+    case "releaseDate":
+    case "lts":
+      return "ELF-RULE-06";
     case "replacements":
       return "ELF-RULE-03";
     case "migration":
