@@ -290,7 +290,7 @@ export function packageDrafts(distro: DistroKey, name: string, evidence: Evidenc
       vers: `vers:${scheme}/${versions.join("|")}`,
       event: scheduled ? ("scheduled-end-of-life" as const) : release.event,
       deadline: release.deadline,
-      title: `${name} packages for ${label} ${phrase.replace("end of ", "end of ")} on ${release.deadline}`,
+      title: `${name} packages for ${label} ${phrase} on ${release.deadline}`,
       summary:
         `${lifecycle.title} gives ${release.deadline} as the ${phrase} date for ${label}. ` +
         `The ${versions.length} ${name} package version${versions.length === 1 ? "" : "s"} that ${distroName} published to ` +
