@@ -3,13 +3,14 @@ name: Stale rules
 on:
   workflow_dispatch:
 
-permissions:
-  actions: write
+permissions: {}
 
 jobs:
   reverify:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    permissions:
+      actions: write
     steps:
       - name: Queue a lifecycle reverification
         env:
