@@ -1,0 +1,52 @@
+name: Temporary Wayback diagnostic (#2070)
+
+# Temporary diagnostic, removed afterwards. Prints status, headers and the first 300 bytes only.
+on:
+  push:
+    branches: [feat/runtime-lines-data-2070]
+    paths: [.github/workflows/temp-wayback-diag.yml]
+
+permissions:
+  contents: read
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          cache: npm
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Compare the tool's fetch with curl
+        run: |
+          npm run build --silent
+          cat > "$RUNNER_TEMP/diag.mjs" <<'JS'
+          import { execFileSync } from "node:child_process";
+          const urls = [
+            "https://web.archive.org/web/20261031163015/https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+            "https://web.archive.org/web/20261120170914/https://www.ruby-lang.org/en/downloads/releases/",
+            "https://web.archive.org/web/20261120223409/https://openjdk.org/projects/jdk/26/",
+          ];
+          const UA = "ebb-source-check (+https://github.com/velella-sh/ebb)";
+          const show = (h) => ["retry-after", "x-ts", "server", "content-type", "via"].map((k) => `${k}=${h.get(k)}`).join(" ");
+          for (const url of urls) {
+            console.log("==", url);
+            for (const [label, headers] of [
+              ["fetch honest UA + tool Accept", { "user-agent": UA, accept: "text/html,application/xhtml+xml,application/json,*/*;q=0.8", "accept-language": "en-US,en;q=0.9" }],
+              ["fetch honest UA + Accept */*", { "user-agent": UA, accept: "*/*" }],
+            ]) {
+              const r = await fetch(url, { redirect: "follow", headers });
+              console.log(label, r.status, show(r.headers), JSON.stringify((await r.text()).slice(0, 300)));
+              await new Promise((s) => setTimeout(s, 5000));
+            }
+            const out = execFileSync("curl", ["-sS", "-m", "30", "-o", "-", "-D", "/dev/stderr", "-w", "\ncurl-status %{http_code} http%{http_version}\n", url], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
+            console.log("curl", JSON.stringify(out.slice(-80)));
+            await new Promise((s) => setTimeout(s, 5000));
+          }
+          JS
+          node "$RUNNER_TEMP/diag.mjs"
