@@ -118,6 +118,12 @@ jobs:
           echo "published=$published" >> "$GITHUB_OUTPUT"
           echo "Release @velella/ebb@$VERSION (already on npm: $published)" | tee -a "$GITHUB_STEP_SUMMARY"
 
+      - name: Install the reference PEP 440 implementation
+        run: |
+          python3 -m venv "$RUNNER_TEMP/packaging-reference"
+          "$RUNNER_TEMP/packaging-reference/bin/python" -m pip install --quiet packaging==26.4
+          echo "EBB_PACKAGING_PYTHON=$RUNNER_TEMP/packaging-reference/bin/python" >> "$GITHUB_ENV"
+
       - name: Test the exact tarball from a clean consumer
         shell: bash
         env:
@@ -131,7 +137,7 @@ jobs:
             dist/tests/exports/pack.test.js dist/tests/mcp/packed.test.js dist/tests/bridge/cli.test.js \
             dist/tests/sbom/packed.test.js \
             dist/tests/package-diet/offline.test.js dist/tests/package-diet/published.test.js \
-            dist/tests/packed-trail.test.js dist/tests/packed-runtime-lines.test.js | tee "$results"
+            dist/tests/packed-trail.test.js dist/tests/packed-runtime-lines.test.js dist/tests/packed-pep440.test.js | tee "$results"
           grep -Fxq '# skipped 0' "$results"
           (cd "$destination" && sha256sum --check "$tarball.sha256")
           {

@@ -164,100 +164,47 @@
       "summary": ".NET 10 (Long Term Support) is scheduled to reach end of support on 2028-11-14 per the official .NET support policy. Microsoft will stop shipping security and quality fixes for that line after that date.",
       "severity": "low",
       "deadline": "2028-11-14",
+      "lts": true,
+      "x-release-line": {
+        "lts": {
+          "source": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "pointer": "/releases-index/1/release-type"
+        }
+      },
       "sources": [
         {
           "title": "Microsoft .NET release metadata",
           "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-13",
           "archivedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
         },
         {
           "title": "Microsoft .NET support policy",
           "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-13",
           "archivedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-15",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@8",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-gates@15",
         "method": "manual",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@8"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates-authority@15" }
         ]
       },
       "migration": {
@@ -482,104 +429,51 @@
         }
       ],
       "deadline": "2026-11-10",
+      "lts": true,
+      "x-release-line": {
+        "lts": {
+          "source": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "pointer": "/releases-index/3/release-type"
+        }
+      },
       "sources": [
         {
           "title": "Microsoft .NET release metadata",
           "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-13",
           "archivedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
         },
         {
           "title": "Microsoft .NET support policy",
           "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-13",
           "archivedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-11-10",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@8",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-gates@15",
         "reviewers": [
           "arminazimi",
           "codex-agent"
         ],
         "method": "manual",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@8"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates-authority@15" }
         ]
       },
       "migration": {
@@ -799,104 +693,51 @@
         }
       ],
       "deadline": "2024-11-12",
+      "lts": true,
+      "x-release-line": {
+        "lts": {
+          "source": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "pointer": "/releases-index/5/release-type"
+        }
+      },
       "sources": [
         {
           "title": "Microsoft .NET release metadata",
           "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-13",
           "archivedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
         },
         {
           "title": "Microsoft .NET support policy",
           "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-13",
           "archivedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-17",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@8",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-gates@15",
         "reviewers": [
           "arminazimi",
           "codex-agent"
         ],
         "method": "manual",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@8"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates-authority@15" }
         ]
       },
       "migration": {
@@ -1115,104 +956,51 @@
         }
       ],
       "deadline": "2022-12-13",
+      "lts": true,
+      "x-release-line": {
+        "lts": {
+          "source": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "pointer": "/releases-index/7/release-type"
+        }
+      },
       "sources": [
         {
           "title": "Microsoft .NET release metadata",
           "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-13",
           "archivedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
         },
         {
           "title": "Microsoft .NET support policy",
           "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-13",
           "archivedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-17",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@8",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-gates@15",
         "reviewers": [
           "arminazimi",
           "codex-agent"
         ],
         "method": "manual",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@8"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates-authority@15" }
         ]
       },
       "migration": {
@@ -1591,26 +1379,33 @@
         }
       ],
       "deadline": "2021-08-21",
+      "lts": true,
+      "x-release-line": {
+        "lts": {
+          "source": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "pointer": "/releases-index/9/release-type"
+        }
+      },
       "sources": [
         {
           "title": "Microsoft .NET release metadata",
           "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-13",
           "archivedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
         },
         {
           "title": "Microsoft .NET support policy",
           "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-13",
           "archivedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@8",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-gates@15",
         "reviewers": [
           "arminazimi",
           "codex-agent"
@@ -1618,78 +1413,18 @@
         "method": "imported",
         "importer": "dotnet-1",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@8"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates-authority@15" }
         ]
       },
       "migration": {
@@ -1909,26 +1644,33 @@
         }
       ],
       "deadline": "2019-06-27",
+      "lts": true,
+      "x-release-line": {
+        "lts": {
+          "source": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "pointer": "/releases-index/12/release-type"
+        }
+      },
       "sources": [
         {
           "title": "Microsoft .NET release metadata",
           "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-13",
           "archivedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
         },
         {
           "title": "Microsoft .NET support policy",
           "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-13",
           "archivedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@8",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-gates@15",
         "reviewers": [
           "arminazimi",
           "codex-agent"
@@ -1936,78 +1678,18 @@
         "method": "imported",
         "importer": "dotnet-1",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@8"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates-authority@15" }
         ]
       },
       "migration": {
@@ -2068,26 +1750,33 @@
         }
       ],
       "deadline": "2019-06-27",
+      "lts": true,
+      "x-release-line": {
+        "lts": {
+          "source": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "pointer": "/releases-index/13/release-type"
+        }
+      },
       "sources": [
         {
           "title": "Microsoft .NET release metadata",
           "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-13",
           "archivedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
         },
         {
           "title": "Microsoft .NET support policy",
           "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-13",
           "archivedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-19",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@8",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-gates@15",
         "reviewers": [
           "arminazimi",
           "codex-agent"
@@ -2095,78 +1784,18 @@
         "method": "imported",
         "importer": "dotnet-1",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@8"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@8"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates@15" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-13", "tool": "ebb-gates-authority@15" }
         ]
       },
       "migration": {
