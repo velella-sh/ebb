@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRun": 48319731715,
+  "lastRun": 49156582472,
   "events": [
     {
       "at": "2026-12-08T15:49:43.266Z",
@@ -41,6 +41,19 @@
       "reasons": [
         "empty or failed source"
       ]
+    },
+    {
+      "at": "2026-12-13T23:05:21.894Z",
+      "run": "49156582472",
+      "event": "held",
+      "hash": "5630c8a34e1f5bb35a552b5bfe8177c18979569eb34db26e61467c440b7f1cce",
+      "reasons": [
+        "publisher spike: aws-lambda-runtime"
+      ]
     }
-  ]
+  ],
+  "pending": {
+    "hash": "5630c8a34e1f5bb35a552b5bfe8177c18979569eb34db26e61467c440b7f1cce",
+    "confirmed": false
+  }
 }
