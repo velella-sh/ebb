@@ -193,6 +193,24 @@ describe("archive references and the review trail in the packed package", () => 
         assert.equal(api.sourcesOf(promoted.id).importer, "declared");
       }
 
+      // The rule the Tuesday workflow merged without a human commit: the packed package gives the recorded
+      // verdict, gate reviewer and confidence (metrics/promote/auto-merged-rule.json).
+      const mergedPath = join(repoRoot, "metrics", "promote", "auto-merged-rule.json");
+      const merged = JSON.parse(readFileSync(mergedPath, "utf8")) as {
+        ruleId: string;
+        purl: string;
+        version: string;
+        humanCommits: number;
+        packed: { status: string; reviewer: string; confidence: string };
+      };
+      assert.equal(merged.humanCommits, 0);
+      const mergedCheck = api.check(merged.purl, merged.version);
+      const mergedMatch = mergedCheck.matches.find(({ ruleId }) => ruleId === merged.ruleId);
+      assert.ok(mergedMatch, `${merged.ruleId} does not match ${merged.version} in the packed package`);
+      assert.equal(mergedCheck.status, merged.packed.status);
+      assert.equal(mergedMatch.confidence, merged.packed.confidence);
+      assert.equal(api.sourcesOf(merged.ruleId).reviewer, merged.packed.reviewer);
+
       // One rule per registry file: the packed data returns the registry's archive references unchanged.
       for (const registry of registries()) {
         const rule = registry.rules[0]!;
