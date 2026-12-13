@@ -14,6 +14,7 @@ on:
       - "conformance/**"
       - "schemas/lifecycle/**"
       - "tools/conformance-asset.ts"
+      - "tools/conformance-scale.ts"
       - ".github/workflows/conformance-asset.yml"
       - ".github/workflows/release.yml"
 
@@ -35,6 +36,7 @@ jobs:
           tar -xzf ./*.tar.gz
           jq -e '.[0] | .id and .query and .rules' conformance/vectors/matching.json
           test -f conformance/adapters/README.md
+          jq -e '.rules == 100000 and (.vectors | length) == 1000' conformance/profiles/scale/vectors.json
           test -f schemas/lifecycle/document.schema.json
           jq -e 'length > 0 and all(.[]; .operation and .input and .expected)' conformance/vectors/distribution.json
           test -f conformance/distribution-vector.schema.json

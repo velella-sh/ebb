@@ -37,6 +37,10 @@ print(result.status, result.event, result.deadline)
 
 The package passes 23 shared matching, event, prediction and alias vectors and 17 maintainer-declaration vectors. It skips the Maven version vector. [Ebb for Python](https://velella.sh/ebb/python/) covers installation, conformance and attestation checks.
 
+## Input limits
+
+Both the Go and the Python reader refuse a document larger than 16 MiB (16,777,216 bytes), and neither lets you change that cap yet. Measured with the seeded generator, each reader loads a synthetic registry document of 16,775,783 bytes and rejects one of 16,778,424 bytes, one more generated entry. The latest data release bundle is 2,191,156 bytes, about 13% of the cap. Even the first projection step, 10,000 generated entries, is 26.7 MB compact and 36.3 MB in full, so projected data will not load until the cap is raised. The figures and method are in [`metrics/size/readers.json`](https://github.com/velella-sh/ebb/blob/main/metrics/size/readers.json).
+
 ## Verify signed data
 
 Download the full Ebb data bundle and its detached Sigstore signature. Verify the signer and bundle integrity before replacing a cache. The verified-reader contract covers release discovery, preserving the last verified copy offline, and rollback handling. [Verification commands](verify.md#verify-the-published-snapshot-and-release-log) · [Reader contract](spec/distribution.md#elf-dist-04)

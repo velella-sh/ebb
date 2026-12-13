@@ -14,6 +14,10 @@ The source checkout and release archive carry the optional maintainer-declaratio
 
 To compare the vectors with the lifecycle shapes used in a checkout, run `npm run build --silent` and then `node dist/tools/conformance/edge-inventory.js` from the repository root.
 
+## Scale profile
+
+`profiles/scale.json` defines the `scale` profile: a deterministic 100,000-rule dataset and 1,000 sampled vectors. The release asset job builds them from the seeded generator in `tools/conformance-scale.ts`; the dataset is not committed. The archive carries one registry per ecosystem and `profiles/scale/vectors.json`. Each vector gives a `query` and the `expected` status, event, deadline and matched rule ID. Load every registry, answer each query and compare.
+
 ## Producers
 
 Validate documents against `schemas/lifecycle/document.schema.json` and resolve its references by `$id` using the schemas supplied in the archive. Also apply the semantic requirements in the specification. Ebb users can run `ebb conformance producer <file>` for both layers of checks.
