@@ -1,7 +1,7 @@
 # Run from the repository root after installing the adapters as in spec-demo.yml.
 # Activate the Python environment and export EBB_DEMO_DIR before recording.
 # Record with: vhs docs/demo/spec.tape
-Output "/tmp/ebb-spec-demo.gif"
+Output "scratch/ebb-spec-demo.gif"
 
 Set Shell "bash"
 Set FontSize 14

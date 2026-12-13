@@ -212,7 +212,7 @@ After building Ebb, measure coverage or backfill existing Wayback captures:
 
 ```bash
 node dist/tools/archive-sources.js --report
-node dist/tools/archive-sources.js --backfill --progress /tmp/ebb-archive-progress.json
+node dist/tools/archive-sources.js --backfill --progress scratch/ebb-archive-progress.json
 ```
 
 Add `--submit` to request new captures after the index reports none. The tool records a snapshot only once the capture index lists it. The [weekly archive workflow](https://github.com/velella-sh/ebb/blob/main/.github/workflows/archive-sources.yml) proposes changes in a pull request for review.

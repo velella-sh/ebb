@@ -61,9 +61,9 @@ Build the tools from the release's source checkout. Replay uses only the release
 ```sh
 npm ci
 npm run build
-node dist/tools/dataset-export.js rebuild --rules /path/to/snapshot/rules.jsonl --out /tmp/ebb-replay
+node dist/tools/dataset-export.js rebuild --rules /path/to/snapshot/rules.jsonl --out scratch/ebb-replay
 for table in /path/to/snapshot/counts-by-*.csv; do
-  cmp "$table" "/tmp/ebb-replay/${table##*/}"
+  cmp "$table" "scratch/ebb-replay/${table##*/}"
 done
 ```
 

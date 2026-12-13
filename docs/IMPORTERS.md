@@ -120,8 +120,8 @@ The monthly PyPI selection refresh pins the [30-day download export](https://git
 Keep the observed inputs with the coverage calculation. Run the capture against the pinned selection, then run the offline report from the saved evidence and reviewed registry.
 
 ```sh
-node dist/tools/importers/pypi-audit.js /tmp/pypi-observations.json /tmp/ebb-pypi-status
-node dist/tools/coverage/pypi-inactive.js /tmp/pypi-observations.json
+node dist/tools/importers/pypi-audit.js scratch/pypi-observations.json scratch/ebb-pypi-status
+node dist/tools/coverage/pypi-inactive.js scratch/pypi-observations.json
 ```
 
 The audit checkpoints completed projects against the pinned ranking. Reuse the same observation file and cache directory to resume after a server cooldown. The observation date is the UTC day the scan started. A complete audit records the snapshot metadata and selection order so the offline report can be reproduced after a monthly refresh. Use `--partial` for a checkpoint or an explicitly sampled cohort. The [5,000-project observations](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/pypi-inactive-observations.json) report 25 archived projects, 25 Inactive classifiers and one summary notice after index priority. The [coverage report](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/pypi-inactive.json) matches flags against the canonical rules and lists the uncovered projects. It records `complete: false` because both endpoints returned HTTP 404 for one selected project.
@@ -129,7 +129,7 @@ The audit checkpoints completed projects against the pinned ranking. Reuse the s
 Ranked scans require Python 3 and PyPA's `packaging` parser, available via pip on the workflow runner. They follow base-install `Requires-Dist` metadata transitively and record each new project's first parent. Extra-only edges and edges that cannot be installed on supported CPython 3.11–3.14 are excluded. For a live audit that includes the closure, use the same checkpoint directory on each retry.
 
 ```sh
-node dist/tools/importers/pypi-audit.js /tmp/pypi-full.json /tmp/ebb-pypi-status --closure /tmp/ebb-pypi-full
+node dist/tools/importers/pypi-audit.js scratch/pypi-full.json scratch/ebb-pypi-status --closure scratch/ebb-pypi-full
 ```
 
 The weekly Maven importer uses the pinned [GitRanks direct-dependent ranking](https://gitranks.com/packages/maven/dependents/1) and the two most-used [Hibernate group artifacts](https://mvnrepository.com/artifact/org.hibernate?repo=central) from the recorded snapshot. Maven Central POMs supply relocation evidence. The ranked importer bounds the rule to observed versions and checks a current POM for the successor. Run `node dist/tools/coverage/pypi-maven-full.js` to regenerate the [offline coverage report](../metrics/coverage/pypi-maven-full.json). It includes the full PyPI audit with dependency candidates, the original rank samples and scan cost estimates, and the Maven cohort with its workflow observation.
@@ -148,10 +148,10 @@ Prepare ranked Packagist drafts and look up their archive captures before regist
 
 ```sh
 npm run build --silent
-node dist/tools/importers/run.js php-2 --out /tmp/ebb-packagist-drafts.json
-node dist/tools/archive-sources.js --backfill --draft /tmp/ebb-packagist-drafts.json \
-  --max-sources 50 --max-requests 50 --progress /tmp/ebb-packagist-archives.json \
-  --out /tmp/ebb-packagist-archive-report.json
+node dist/tools/importers/run.js php-2 --out scratch/ebb-packagist-drafts.json
+node dist/tools/archive-sources.js --backfill --draft scratch/ebb-packagist-drafts.json \
+  --max-sources 50 --max-requests 50 --progress scratch/ebb-packagist-archives.json \
+  --out scratch/ebb-packagist-archive-report.json
 ```
 
 Completed sources drop out of the next batch. Use `--offset` to skip sources the report lists as unresolved. Use `--submit` for missing captures and inspect the replayed package page and Composer metadata before recording an archive check as passing. Keep proposals in download rank order. Record the verifier and passing evidence checks when promoting them. If a reviewed entry already exists, preserve its rule ID and stronger dated evidence.
@@ -308,7 +308,7 @@ only those recordings and checked-in registries.
 
 ```sh
 npm run build
-node dist/tools/importers/managed.js aws kubernetes > /tmp/managed-aws-kubernetes.json
+node dist/tools/importers/managed.js aws kubernetes > scratch/managed-aws-kubernetes.json
 node dist/tools/coverage/managed-versions.js
 ```
 
@@ -351,11 +351,11 @@ Both draft importers share a cache and a 15,000-request cap. The npm replication
 
 ```sh
 npm run build --silent
-node dist/tools/importers/selection/npm-top.js --cache /tmp/ebb-npm-selection
-node dist/tools/importers/npm-versions.js --mode both --cache /tmp/ebb-npm-metadata --out /tmp/ebb-npm-drafts
+node dist/tools/importers/selection/npm-top.js --cache scratch/ebb-npm-selection
+node dist/tools/importers/npm-versions.js --mode both --cache scratch/ebb-npm-metadata --out scratch/ebb-npm-drafts
 node dist/tools/coverage/npm-full.js \
-  --latest /tmp/ebb-npm-drafts/npm-deprecated/source.json \
-  --versions /tmp/ebb-npm-drafts/npm-deprecated-versions/source.json
+  --latest scratch/ebb-npm-drafts/npm-deprecated/source.json \
+  --versions scratch/ebb-npm-drafts/npm-deprecated-versions/source.json
 ```
 
 The monthly selection job can propose a new ranking and recalculated coverage. The Tuesday lifecycle workflow uses the same ranked scan, then applies the existing promotion budgets, quarantine, claim gates and package checks. Each importer publishes a disposition report for its drafts. Candidates within budget carry compact official flag snapshots and matching cases so CI can replay the evidence. Set `EBB_NPM_RANKED=false` to suspend ranked npm acquisition.
