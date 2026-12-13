@@ -101,6 +101,9 @@ function evidence(url: string | undefined): string {
   return "–";
 }
 
+const migrationGuide = "https://velella.sh/ebb/ci-surface-migration/";
+const failOnNotice = `::warning title=Ebb fail-on Deprecated::The fail-on input is deprecated and will be removed in 0.4.0. Migration guide: ${migrationGuide}#github-action-fail-on`;
+
 function writeSummary(summaryFile: string | undefined, text: string): void {
   if (!summaryFile) return;
   try {
@@ -258,7 +261,8 @@ export function runAction(env: Env = process.env, io: Io = { stdout: process.std
   const sbom = (env.INPUT_SBOM || "").trim();
   const sbomOutput = (env.INPUT_SBOM_OUTPUT || "").trim();
   const asOf = (env.INPUT_AS_OF || "").trim();
-  const failOn = (env.INPUT_FAIL_ON || "deprecated").trim().toLowerCase();
+  const failOnInput = (env.INPUT_FAIL_ON || "").trim();
+  const failOn = (failOnInput || "deprecated").toLowerCase();
 
   if (sbom && (purls || file)) return fail(env, io, "Use 'sbom' separately from 'purls' or 'file'.", "Choose one input mode.");
   if (!sbom && sbomOutput) return fail(env, io, "'sbom-output' requires 'sbom'.", "Provide an SBOM to enrich.");
@@ -302,6 +306,8 @@ export function runAction(env: Env = process.env, io: Io = { stdout: process.std
   if (outcome.dataStatus?.stale) {
     io.stdout.write("::warning title=Ebb Data Stale::Lifecycle data is stale. Consider updating or pinning.\n");
   }
+
+  if (failOnInput) io.stdout.write(`${failOnNotice}\n`);
 
   const annotated = new Set<string>();
   for (const finding of findings) {

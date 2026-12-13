@@ -117,7 +117,7 @@ ebb as-of 2027-05-01 node 22.11.0 --json # exit 1
 Evaluates multiple dependencies in batch mode. Supports one or more JSON lists, CycloneDX SBOM files, SPDX JSON SBOMs, Syft JSON documents, or newline-delimited PURLs from files or standard input (`stdin`).
 
 Options:
-- `--format <text|markdown|json|xeol-json|openmetrics>`: Output format (default: `text`). Use `xeol-json` for xeol-compatible output or `openmetrics` for Prometheus textfile collector export.
+- `--format <text|markdown|json|xeol-json|openmetrics>`: Output format (default: `text`). Use `xeol-json` for xeol-compatible output (deprecated, removal in 0.4.0, notice on stderr; see [the migration guide](https://velella.sh/ebb/ci-surface-migration/#xeol-replacement-workflow)) or `openmetrics` for Prometheus textfile collector export.
 - `--json`: Shortcut for `--format json`.
 - `--as-of <YYYY-MM-DD>`: Reference date for time-travel lifecycle evaluation (UTC).
 - `--fail-on <threshold>`: Severity threshold (default: `deprecated`).

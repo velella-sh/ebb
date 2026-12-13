@@ -1,4 +1,36 @@
 {
   "entries": [],
+  "surfaces": [
+    {
+      "id": "action-fail-on",
+      "kind": "action-input",
+      "name": "GitHub Action fail-on input",
+      "description": "The fail-on input of velella-sh/ebb enforces a lifecycle threshold inside the Action. It keeps working during the compatibility window and prints a migration notice when set.",
+      "replacement": "Read the lifecycle verdicts from the Ebb CLI or MCP and apply your own gate.",
+      "guide": "https://velella.sh/ebb/ci-surface-migration/#github-action-fail-on",
+      "announcedIn": "0.2.4",
+      "removeIn": "0.4.0"
+    },
+    {
+      "id": "pre-commit-hook",
+      "kind": "pre-commit-hook",
+      "name": "Repository-scanning pre-commit hooks",
+      "description": "The ebb-sbom and ebb-purls pre-commit hooks scan committed SBOM and purl files. They keep working during the compatibility window and print a migration notice.",
+      "replacement": "Run ebb check-all from your own hook, CI job or scheduled scan.",
+      "guide": "https://velella.sh/ebb/ci-surface-migration/#pre-commit-hooks",
+      "announcedIn": "0.2.4",
+      "removeIn": "0.4.0"
+    },
+    {
+      "id": "xeol-replacement-workflow",
+      "kind": "cli-output",
+      "name": "xeol scanner replacement workflow",
+      "description": "The Syft plus ebb check-all --format xeol-json workflow replaces the xeol scanner. Its output stays xeol-compatible during the compatibility window and a migration notice is printed on stderr.",
+      "replacement": "Consume the ebb check-all JSON report, which remains supported.",
+      "guide": "https://velella.sh/ebb/ci-surface-migration/#xeol-replacement-workflow",
+      "announcedIn": "0.2.4",
+      "removeIn": "0.4.0"
+    }
+  ],
   "frozen": []
 }

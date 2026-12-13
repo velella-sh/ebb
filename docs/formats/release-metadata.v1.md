@@ -9,6 +9,7 @@ permalink: /formats/release-metadata/
 
 `registry/tables/release-metadata.json` records when covered npm and PyPI versions were first published. The static API serves the same bytes at `/release-metadata.json`, and `@velella/ebb/release-metadata` reads them offline, so both surfaces agree. Every field is optional for a consumer: a package or version the table does not cover is `unknown`, never estimated.
 
+<!-- example: output release-metadata.v1.schema.json -->
 ```json
 {
   "schemaVersion": "ebb.release-metadata.v1",
