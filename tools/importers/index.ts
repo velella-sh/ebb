@@ -48,6 +48,7 @@ import { terraformSchemaImporter } from "./terraform-3.js";
 import { runtimeSupportImporter } from "./runtime-support.js";
 import { imageVariantsImporter } from "./image-variants.js";
 import { distroImporters } from "./distros.js";
+import { distroPackagesImporter, type DistroSelection } from "./distro-packages.js";
 import { vendorPageImporters } from "./vendor-page.js";
 import type { RegisteredImporter } from "./types.js";
 
@@ -55,12 +56,16 @@ import type { RegisteredImporter } from "./types.js";
 const managedCalendars = await readCalendars();
 const npmSelection = JSON.parse(await readFile(NPM_SELECTION, "utf8")) as NpmSelection;
 validateSelection(npmSelection);
+const distroSelection = JSON.parse(
+  await readFile("tools/importers/selection/distro-top.json", "utf8"),
+) as DistroSelection;
 const npmCandidates = npmSelection.packages.map(({ name }) => name);
 export const importers: readonly RegisteredImporter[] = [
   ...(["aws", "google", "azure"] as const).flatMap((vendor) =>
     (["kubernetes", "database"] as const).map((registry) => managedImporter(vendor, registry, managedCalendars)),
   ),
   ...distroImporters,
+  distroPackagesImporter(distroSelection),
   ...vendorPageImporters,
   androidTargetSdkImporter,
   ciImagesImporter,

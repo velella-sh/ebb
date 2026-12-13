@@ -65,7 +65,7 @@ jobs:
         ${{ fromJSON((inputs.registry-scope && inputs.registry-scope != 'weekly')
           && '{"include":[{"importer":"dotnet-2","ecosystem":"dotnet"},{"importer":"go-2","ecosystem":"go"},{"importer":"php-2","ecosystem":"php"},{"importer":"rust-2","ecosystem":"rust"}]}'
           || (inputs.k8s-helm-only || inputs.helm-chart)
-          && '{"include":[{"importer":"kubernetes-gates","ecosystem":"kubernetes"},{"importer":"helm-deprecated","ecosystem":"kubernetes"}]}'
+          && '{"include":[{"importer":"kubernetes-gates","ecosystem":"kubernetes"},{"importer":"helm-deprecated","ecosystem":"helm-charts"}]}'
           || '{"include":[
           {"importer":"ci-images-1","ecosystem":"ci-images"},
           {"importer":"cle","ecosystem":"java"},
@@ -87,7 +87,7 @@ jobs:
           {"importer":"java-2","ecosystem":"java"},
           {"importer":"kubernetes-1","ecosystem":"kubernetes"},
           {"importer":"kubernetes-gates","ecosystem":"kubernetes"},
-          {"importer":"helm-deprecated","ecosystem":"kubernetes"},
+          {"importer":"helm-deprecated","ecosystem":"helm-charts"},
           {"importer":"managed-aws-database","ecosystem":"database"},
           {"importer":"managed-aws-kubernetes","ecosystem":"kubernetes"},
           {"importer":"managed-azure-database","ecosystem":"database"},

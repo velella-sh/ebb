@@ -235,10 +235,13 @@ const checkEventByLifecycle: Record<LifecycleEvent, CheckEvent> = {
 /** Most serious event first — shared by `status` and match ordering. */
 const statusPrecedence: readonly CheckEvent[] = lifecycleEventPrecedence.map((event) => checkEventByLifecycle[event]);
 
-/** @internal Match with the rule's scheme, retaining significant PEP 440 local labels. */
+/** Schemes whose versions keep `+`, `~`, and epochs that {@link normalizeVersionInput} would remove. */
+const RAW_VERSION_SCHEMES: ReadonlySet<string> = new Set(["pypi", "deb", "rpm", "apk"]);
+
+/** @internal Match with the rule's scheme, retaining significant PEP 440 local labels and distro revisions. */
 export function ruleMatchesVersion(rule: RegistryV2Rule, version: string, normalizedVersion: string): boolean {
   const range = getCompiledVers(rule);
-  return versContains(range, range.scheme === "pypi" ? version : normalizedVersion);
+  return versContains(range, RAW_VERSION_SCHEMES.has(range.scheme) ? version : normalizedVersion);
 }
 
 /** Reject empty / whitespace-only input before any range compare. */

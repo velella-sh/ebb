@@ -30,7 +30,7 @@ function registries(): RegistryV2[] {
     .filter((name) => name.endsWith(".json") && !name.startsWith("sources.lock") && !name.startsWith("_"))
     .sort()
     .map((name) => JSON.parse(readFileSync(join(repoRoot, "registry", name), "utf8")) as RegistryV2)
-    .filter((registry) => Array.isArray(registry.rules));
+    .filter((registry) => Array.isArray(registry.rules) && registry.rules.length > 0);
 }
 
 describe("archive references and the review trail in the packed package", () => {

@@ -7,6 +7,7 @@ import { default as cpp_rules, data as cpp_data } from "./cpp.js";
 import { default as dart_rules, data as dart_data } from "./dart.js";
 import { default as database_rules, data as database_data } from "./database.js";
 import { default as deno_rules, data as deno_data } from "./deno.js";
+import { default as distro_rules, data as distro_data } from "./distro.js";
 import { default as dotnet_rules, data as dotnet_data } from "./dotnet.js";
 import { default as elixir_rules, data as elixir_data } from "./elixir.js";
 import { default as github_actions_rules, data as github_actions_data } from "./github-actions.js";
@@ -40,6 +41,7 @@ export const ecosystems: Readonly<Record<string, EcosystemModule>> = {
   dart: { rules: dart_rules, data: dart_data },
   database: { rules: database_rules, data: database_data },
   deno: { rules: deno_rules, data: deno_data },
+  distro: { rules: distro_rules, data: distro_data },
   dotnet: { rules: dotnet_rules, data: dotnet_data },
   elixir: { rules: elixir_rules, data: elixir_data },
   "github-actions": { rules: github_actions_rules, data: github_actions_data },

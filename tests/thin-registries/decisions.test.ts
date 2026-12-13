@@ -24,7 +24,7 @@ test("each thin registry has one dated vendor scope decision", async () => {
     const data = JSON.parse(await readFile(`registry/${file}`, "utf8")) as { schemaVersion?: string };
     if (data.schemaVersion !== "ebb.registry.v2") continue;
     const entries = rules.filter((rule) => rule.ecosystem === name);
-    if (entries.length <= 8) assert.ok(rows.has(name), `missing scope decision for ${name}`);
+    if (entries.length > 0 && entries.length <= 8) assert.ok(rows.has(name), `missing scope decision for ${name}`);
     const row = rows.get(name);
     if (row !== undefined) assert.ok(row.purls <= row.rules && row.rules <= 8, `invalid baseline for ${name}`);
   }

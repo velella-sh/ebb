@@ -33,6 +33,14 @@ import type { PackedRoutes } from "./site-routes.js";
 setNodeLoaderProvider(getActiveDataSync);
 
 const infrastructureRegistryPath = "registry/infrastructure.json";
+const distroRegistryPath = "registry/distro.json";
+const helmChartsRegistryPath = "registry/helm-charts.json";
+/** Registries a historical full bundle may lack, with the first Ebb version whose bundles must carry them. */
+const LATER_REGISTRIES: Readonly<Record<string, { ecosystem: string; since: string }>> = {
+  [infrastructureRegistryPath]: { ecosystem: "infrastructure", since: "0.2.2" },
+  [distroRegistryPath]: { ecosystem: "distro", since: "0.2.4" },
+  [helmChartsRegistryPath]: { ecosystem: "helm-charts", since: "0.2.4" },
+};
 
 // Deno loads JSR modules over HTTPS. Their packaged registries are importable modules, not local files.
 const bundledRegistries = import.meta.url.startsWith("file:")
@@ -200,10 +208,12 @@ export function verifyDataBundle(
   }
   const listed = new Set(bundle.manifest.files.map((file) => file.path));
   const required = bundle.manifest.ecosystem ? [`registry/${bundle.manifest.ecosystem}.json`] : REQUIRED_BUNDLE_PATHS;
-  const oldFullBundle = !bundle.manifest.ecosystem && compareStrictSemver(minimum, "0.2.2") < 0;
-  const missing = required.filter(
-    (path) => !listed.has(path) && !(oldFullBundle && path === infrastructureRegistryPath),
-  );
+  const missing = required.filter((path) => {
+    const later = LATER_REGISTRIES[path];
+    const mayBeAbsent =
+      !bundle.manifest.ecosystem && later !== undefined && compareStrictSemver(minimum, later.since) < 0;
+    return !listed.has(path) && !mayBeAbsent;
+  });
   if (missing.length > 0) throw new DataBundleError(`The bundle is incomplete: ${missing.join(", ")} missing.`);
   const [integrityProblem] = dataBundleIntegrityProblems(bundle);
   if (integrityProblem !== undefined) throw new DataBundleError(integrityProblem);
@@ -319,9 +329,10 @@ function dataFromBundle(
 ): ActiveData {
   const readSync = (path: string): unknown => {
     const content = bundle.files[path];
-    // A historical full bundle predates infrastructure. Keep the pin exact by serving an empty registry.
-    if (!content && path === infrastructureRegistryPath && !bundle.manifest.ecosystem)
-      return { schemaVersion: "ebb.registry.v2", ecosystem: "infrastructure", rules: [] };
+    // A historical full bundle predates later registries. Keep the pin exact by serving an empty registry.
+    const later = LATER_REGISTRIES[path];
+    if (!content && later && !bundle.manifest.ecosystem)
+      return { schemaVersion: "ebb.registry.v2", ecosystem: later.ecosystem, rules: [] };
     if (!content) throw new DataBundleError(`The data bundle has no ${path}.`);
     return content;
   };

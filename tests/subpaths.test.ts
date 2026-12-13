@@ -14,7 +14,8 @@ test("every ecosystem subpath exports its rules, ecosystem name, and data docume
     const mod = await import(`../src/data/ecosystems/${ecosystem}.js`);
     assert.equal(mod.ecosystem, ecosystem);
     assert.ok(Array.isArray(mod.rules), `rules should be an array for ${ecosystem}`);
-    assert.ok(mod.rules.length > 0, `expected at least 1 rule for ${ecosystem}`);
+    // The distro registry is populated by the importer once its rules pass the evidence gates.
+    if (ecosystem !== "distro") assert.ok(mod.rules.length > 0, `expected at least 1 rule for ${ecosystem}`);
     assert.equal(mod.default, mod.rules, `default export should be rules for ${ecosystem}`);
     assert.equal(mod.data.ecosystem, ecosystem);
     assert.equal(mod.data.schemaVersion, "ebb.registry.v2");
@@ -130,9 +131,9 @@ test("measures bundle size per ecosystem", async () => {
 
   assert.equal(table.length, BUNDLED_ECOSYSTEMS.length);
   for (const row of table) {
-    assert.ok(row.rules > 0);
+    if (row.ecosystem !== "distro") assert.ok(row.rules > 0);
     assert.ok(row.rawBytes > 0);
     assert.ok(row.gzipBytes > 0);
-    assert.ok(row.gzipBytes < row.rawBytes, "gzip should compress data");
+    if (row.rules > 0) assert.ok(row.gzipBytes < row.rawBytes, "gzip should compress data");
   }
 });

@@ -242,7 +242,7 @@ for (const path of ${JSON.stringify(registryPaths)}) {
     const module = await import(\`@velella/ebb/data/ecosystems/\${name}\`);
     assert.deepEqual(structuredClone(module.rules), registry.rules, name);
     assert.deepEqual(structuredClone(module.data), registry, name);
-    assert.notEqual(module.rules[0], imported.default.rules[0], name);
+    if (registry.rules.length > 0) assert.notEqual(module.rules[0], imported.default.rules[0], name);
   }
 }
 for (const [path, target] of ${JSON.stringify(explicitSubpaths)}) {

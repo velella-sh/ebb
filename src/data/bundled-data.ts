@@ -12,10 +12,12 @@ import { data as cpp } from "./ecosystems/cpp.js";
 import { data as dart } from "./ecosystems/dart.js";
 import { data as database } from "./ecosystems/database.js";
 import { data as deno } from "./ecosystems/deno.js";
+import { data as distro } from "./ecosystems/distro.js";
 import { data as dotnet } from "./ecosystems/dotnet.js";
 import { data as elixir } from "./ecosystems/elixir.js";
 import { data as githubActions } from "./ecosystems/github-actions.js";
 import { data as go } from "./ecosystems/go.js";
+import { data as helmCharts } from "./ecosystems/helm-charts.js";
 import { data as infrastructure } from "./ecosystems/infrastructure.js";
 import { data as java } from "./ecosystems/java.js";
 import { data as kubernetes } from "./ecosystems/kubernetes.js";
@@ -40,10 +42,12 @@ export const BUNDLED_DATA: Record<string, unknown> = {
   dart,
   database,
   deno,
+  distro,
   dotnet,
   elixir,
   "github-actions": githubActions,
   go,
+  "helm-charts": helmCharts,
   infrastructure,
   java,
   kubernetes,
