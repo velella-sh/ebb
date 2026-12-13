@@ -14,6 +14,7 @@ test("an unknown package is ok with an empty match list", () => {
     matches: [],
     version: "1.2.3",
     asOf: AS_OF,
+    coverage: "none",
   });
 });
 

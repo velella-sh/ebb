@@ -15,6 +15,10 @@
     },
     "version": { "$ref": "#/$defs/nonEmpty" },
     "asOf": { "$ref": "#/$defs/date" },
+    "coverage": {
+      "description": "none when no rule is known for the component identity, so an ok status is missing coverage and not evidence of support. Omitted when the component has rules.",
+      "const": "none"
+    },
     "extendedSupportUntil": {
       "description": "Final date of vendor-backed extended or commercial support (YYYY-MM-DD).",
       "$ref": "#/$defs/date"

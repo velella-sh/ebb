@@ -127,6 +127,13 @@ export interface Result {
    * @experimental
    */
   extendedSupportUntil?: string;
+  /**
+   * `"none"` when no rule is known for the component identity at any version, so `"ok"` is
+   * missing coverage and not evidence of support. Omitted when the component has rules; an
+   * `"ok"` result without it is a known component with no rule for this version.
+   * @experimental
+   */
+  coverage?: "none";
 }
 
 const MS_PER_DAY = 86_400_000;

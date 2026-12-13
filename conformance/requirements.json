@@ -1465,6 +1465,18 @@
           "id": "upper-bound-exclusive"
         },
         {
+          "file": "conformance/vectors/requirements.json",
+          "id": "coverage-affected-version"
+        },
+        {
+          "file": "conformance/vectors/requirements.json",
+          "id": "coverage-known-component-not-affected"
+        },
+        {
+          "file": "conformance/vectors/requirements.json",
+          "id": "coverage-unknown-component-no-data"
+        },
+        {
           "file": "conformance/vectors/vers-edges.json",
           "id": "semver-lower-prerelease-before"
         },
@@ -1701,6 +1713,69 @@
         {
           "file": "conformance/vectors/aliases.json",
           "id": "alias-stored-range-does-not-match"
+        }
+      ],
+      "tests": []
+    },
+    {
+      "id": "ELF-MATCH-07",
+      "chapter": "matching.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "A consumer MUST report one of three coverage outcomes for each evaluation: `affected` when one or more rules match, `not-affected` when the component has rules and none matches the version, and `no-data` when the component has no known rules.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "A consumer MUST give `no-data` a representation that differs from `not-affected`, such as a distinct status or a coverage field.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "A consumer MUST NOT change the meaning of an established status without announcing the change at least one release in advance.",
+          "keywords": [
+            "MUST NOT"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "namespace-is-significant"
+        },
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "lower-bound-inclusive"
+        },
+        {
+          "file": "conformance/vectors/matching.json",
+          "id": "upper-bound-exclusive"
+        },
+        {
+          "file": "conformance/vectors/requirements.json",
+          "id": "coverage-affected-version"
+        },
+        {
+          "file": "conformance/vectors/requirements.json",
+          "id": "coverage-known-component-not-affected"
+        },
+        {
+          "file": "conformance/vectors/requirements.json",
+          "id": "coverage-unknown-component-no-data"
         }
       ],
       "tests": []
@@ -2526,8 +2601,8 @@
     }
   ],
   "totals": {
-    "ids": 51,
-    "keywords": 103,
+    "ids": 52,
+    "keywords": 106,
     "idsWithoutVectors": 5
   }
 }

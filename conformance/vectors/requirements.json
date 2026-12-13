@@ -327,6 +327,7 @@
     },
     "expected": {
       "status": "ok",
+      "coverage": "none",
       "matches": []
     }
   },
@@ -429,6 +430,160 @@
     },
     "expected": {
       "status": "unknown"
+    }
+  },
+  {
+    "id": "coverage-affected-version",
+    "spec": [
+      "ELF-MATCH-03",
+      "ELF-MATCH-07"
+    ],
+    "profiles": [
+      "spec-requirements"
+    ],
+    "rules": [
+      {
+        "id": "npm.package.example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/example",
+        "vers": "vers:npm/<2.0.0",
+        "event": "end-of-life",
+        "title": "Example 1.x is end of life",
+        "summary": "The maintainer ended support.",
+        "severity": "high",
+        "deadline": "2026-01-01",
+        "sources": [
+          {
+            "title": "Example maintenance notice",
+            "url": "https://example.test/maintenance",
+            "accessedAt": "2026-03-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-03-01",
+          "reviewedAt": "2026-03-02",
+          "reviewer": "example-maintainer",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "operation": "lifecycle",
+      "purl": "pkg:npm/example",
+      "version": "1.4.0",
+      "asOf": "2026-03-04"
+    },
+    "expected": {
+      "status": "end-of-life",
+      "matches": [
+        {
+          "ruleId": "npm.package.example.ended",
+          "sources": [
+            {
+              "title": "Example maintenance notice",
+              "url": "https://example.test/maintenance",
+              "accessedAt": "2026-03-01"
+            }
+          ],
+          "reviewedAt": "2026-03-02",
+          "confidence": null,
+          "confidenceNote": null,
+          "derivedConfidence": "tentative"
+        }
+      ]
+    }
+  },
+  {
+    "id": "coverage-known-component-not-affected",
+    "spec": [
+      "ELF-MATCH-03",
+      "ELF-MATCH-07"
+    ],
+    "profiles": [
+      "spec-requirements"
+    ],
+    "rules": [
+      {
+        "id": "npm.package.example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/example",
+        "vers": "vers:npm/<2.0.0",
+        "event": "end-of-life",
+        "title": "Example 1.x is end of life",
+        "summary": "The maintainer ended support.",
+        "severity": "high",
+        "deadline": "2026-01-01",
+        "sources": [
+          {
+            "title": "Example maintenance notice",
+            "url": "https://example.test/maintenance",
+            "accessedAt": "2026-03-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-03-01",
+          "reviewedAt": "2026-03-02",
+          "reviewer": "example-maintainer",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "operation": "lifecycle",
+      "purl": "pkg:npm/example",
+      "version": "2.1.0",
+      "asOf": "2026-03-04"
+    },
+    "expected": {
+      "status": "ok",
+      "matches": []
+    }
+  },
+  {
+    "id": "coverage-unknown-component-no-data",
+    "spec": [
+      "ELF-MATCH-03",
+      "ELF-MATCH-07"
+    ],
+    "profiles": [
+      "spec-requirements"
+    ],
+    "rules": [
+      {
+        "id": "npm.package.example.ended",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/example",
+        "vers": "vers:npm/<2.0.0",
+        "event": "end-of-life",
+        "title": "Example 1.x is end of life",
+        "summary": "The maintainer ended support.",
+        "severity": "high",
+        "deadline": "2026-01-01",
+        "sources": [
+          {
+            "title": "Example maintenance notice",
+            "url": "https://example.test/maintenance",
+            "accessedAt": "2026-03-01"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-03-01",
+          "reviewedAt": "2026-03-02",
+          "reviewer": "example-maintainer",
+          "method": "manual"
+        }
+      }
+    ],
+    "query": {
+      "operation": "lifecycle",
+      "purl": "pkg:npm/example-unknown",
+      "version": "1.0.0",
+      "asOf": "2026-03-04"
+    },
+    "expected": {
+      "status": "ok",
+      "coverage": "none",
+      "matches": []
     }
   }
 ]

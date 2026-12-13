@@ -432,5 +432,6 @@ export function check(purlOrName: string, versionInput?: string, asOf?: string):
     version,
     ...(asOf !== undefined ? { asOf } : {}),
     ...(extendedSupportUntil !== undefined ? { extendedSupportUntil } : {}),
+    ...(candidates.length === 0 ? { coverage: "none" as const } : {}),
   };
 }

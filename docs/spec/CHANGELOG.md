@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-13 · Coverage outcomes
+
+[ELF-MATCH-07](https://velella.sh/ebb/spec/matching/#elf-match-07) names the `affected`, `not-affected` and `no-data` outcomes, requires `no-data` to differ from `not-affected`, and requires one release of notice before an established status changes meaning.
+
 ## 2026-12-13 · Release line start dates and LTS markers
 
 [ELF-RULE-06](https://velella.sh/ebb/spec/rule/#elf-rule-06) adds the optional `releaseDate` and `lts` fields to a rule. `lts` is `true` only where the vendor designates the line as long-term support, and neither field changes a verdict.
