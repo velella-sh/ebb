@@ -208,7 +208,8 @@ export function verifyDataBundle(
   const required = bundle.manifest.ecosystem ? [`registry/${bundle.manifest.ecosystem}.json`] : REQUIRED_BUNDLE_PATHS;
   const missing = required.filter((path) => {
     const later = LATER_REGISTRIES[path];
-    const mayBeAbsent = !bundle.manifest.ecosystem && later !== undefined && compareStrictSemver(minimum, later.since) < 0;
+    const mayBeAbsent =
+      !bundle.manifest.ecosystem && later !== undefined && compareStrictSemver(minimum, later.since) < 0;
     return !listed.has(path) && !mayBeAbsent;
   });
   if (missing.length > 0) throw new DataBundleError(`The bundle is incomplete: ${missing.join(", ")} missing.`);

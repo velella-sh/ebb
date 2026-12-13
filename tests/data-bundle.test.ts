@@ -89,6 +89,7 @@ test("the bundle lists every registry and the SHA map, and matches the published
       "registry/dart.json",
       "registry/database.json",
       "registry/deno.json",
+      "registry/distro.json",
       "registry/dotnet.json",
       "registry/elixir.json",
       "registry/github-actions-shas.json",

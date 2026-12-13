@@ -88,7 +88,10 @@ function token(cursor: Cursor): number {
 function compare(left: string, right: string): number {
   const a: Cursor = { text: left.trim(), at: 0, type: DIGIT };
   const b: Cursor = { text: right.trim(), at: 0, type: DIGIT };
-  for (const [cursor, original] of [[a, left], [b, right]] as const) {
+  for (const [cursor, original] of [
+    [a, left],
+    [b, right],
+  ] as const) {
     if (!isDigit(cursor.text[0])) throw new VersError(`Invalid Alpine version "${original}".`);
   }
   let av = 0;

@@ -27,13 +27,10 @@ test("deb ordering follows dpkg", () => {
 });
 
 test("rpm ordering follows rpmvercmp", () => {
-  assert.deepEqual(order("rpm", ["3.0.7-27.el9", "3.0.7-9.el9", "1:1.0-1.el9", "3.0.7~rc1-1.el9", "3.0.7^git1-1.el9"]), [
-    "3.0.7~rc1-1.el9",
-    "3.0.7-9.el9",
-    "3.0.7-27.el9",
-    "3.0.7^git1-1.el9",
-    "1:1.0-1.el9",
-  ]);
+  assert.deepEqual(
+    order("rpm", ["3.0.7-27.el9", "3.0.7-9.el9", "1:1.0-1.el9", "3.0.7~rc1-1.el9", "3.0.7^git1-1.el9"]),
+    ["3.0.7~rc1-1.el9", "3.0.7-9.el9", "3.0.7-27.el9", "3.0.7^git1-1.el9", "1:1.0-1.el9"],
+  );
   assert.equal(versionScheme("rpm").compare("1.0-1.el9", "1.0-1.el9"), 0);
   assert.throws(() => versionScheme("rpm").compare("", "1.0"), VersError);
 });

@@ -361,3 +361,20 @@ Rank the same sampled packages using the pinned UTC npm downloads window and sor
 ### OpenSSH and curl upstream support
 
 Keep fixed security incidents, distribution backports, and commercial offers separate from public upstream support schedules. The [OpenSSH and curl source review](https://github.com/velella-sh/ebb/blob/2156bf4/docs/coverage-inventories.md#openssh-and-curl-upstream-support) records why the checked documents did not establish lifecycle dates for public upstream release lines.
+
+## Distribution packages
+
+Ebb identifies distribution packages by purl type and a distribution namespace. A rule lists the exact package versions a release published, because a distribution package version does not say which release it belongs to. A version with no recorded evidence has no rule, and `check()` leaves it uncovered.
+
+| Distribution | Purl identity | Version scheme | First release covered | Release dates from | Package versions from |
+| --- | --- | --- | --- | --- | --- |
+| Debian | `pkg:deb/debian/<source>` | `vers:deb` | 11 | [`distro-info-data` `debian.csv`](https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv) | [sources.debian.org](https://sources.debian.org/doc/api/) |
+| Ubuntu | `pkg:deb/ubuntu/<source>` | `vers:deb` | 22.04 LTS | [`distro-info-data` `ubuntu.csv`](https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv) | [Launchpad](https://api.launchpad.net/devel.html) published sources |
+| Alpine | `pkg:apk/alpine/<package>` | `vers:apk` | 3.21 | [`releases.json`](https://alpinelinux.org/releases.json) | APKBUILD files of each release branch in [aports](https://github.com/alpinelinux/aports) |
+| Red Hat Enterprise Linux | `pkg:rpm/redhat/<package>` | `vers:rpm` | 8 | [Red Hat product life cycles](https://access.redhat.com/product-life-cycles/api/v1/products) | [Red Hat Security Data](https://access.redhat.com/hydra/rest/securitydata/) |
+
+The qualifiers `distro`, `arch` and `epoch` do not change which rule matches. The namespace separates distributions, so `pkg:deb/debian/tar` and `pkg:deb/ubuntu/tar` have different rules and dates.
+
+Packages are chosen by Debian popularity-contest rank: a binary package ranks only when its name is also a source package. The importer takes at most ten packages per distribution, in rank order, that have recorded versions. The ranked candidates are in [`tools/importers/selection/distro-top.json`](https://github.com/velella-sh/ebb/blob/main/tools/importers/selection/distro-top.json), with the hashes of the popcon files they come from.
+
+Per-distribution rule counts are 0 until the `distro-packages` importer's rules pass the evidence gates. The registry is wired in but empty, and the tracking issues for each distribution say what is missing.

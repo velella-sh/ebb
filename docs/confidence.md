@@ -41,6 +41,7 @@ The 2026-12-08 gate replay evaluated all 2,919 rules. It confirmed 14, including
 | dart | 14 / 15 | 1 / 0 | 0 / 0 | 0 |
 | database | 16 / 139 | 33 / 55 | 2 / 2 | 0 |
 | deno | 8 / 0 | 0 / 8 | 0 / 0 | 0 |
+| distro | 0 / 0 | 0 / 0 | 0 / 0 | 0 |
 | dotnet | 14 / 791 | 9 / 37 | 0 / 0 | 0 |
 | elixir | 5 / 7 | 0 / 0 | 0 / 0 | 0 |
 | github-actions | 54 / 0 | 0 / 120 | 0 / 0 | 0 |

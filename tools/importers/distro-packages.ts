@@ -58,7 +58,9 @@ export function debianReleases(body: string, today: string): DistroRelease[] {
     const deadline = row["eol-lts"] || row.eol;
     if (!/^\d+$/u.test(row.version ?? "") || Number(row.version) < MINIMUM.debian) return [];
     if (!isIsoDate(row.release) || row.release > today || !isIsoDate(deadline) || !row.series) return [];
-    return [{ distro: "debian" as const, line: row.version!, series: row.series, deadline, event: "end-of-life" as const }];
+    return [
+      { distro: "debian" as const, line: row.version!, series: row.series, deadline, event: "end-of-life" as const },
+    ];
   });
 }
 
@@ -68,12 +70,16 @@ export function ubuntuReleases(body: string, today: string): DistroRelease[] {
     const deadline = row["eol-server"] || row.eol;
     if (!match || Number(match[1]!.split(".")[0]) < MINIMUM.ubuntu) return [];
     if (!isIsoDate(row.release) || row.release > today || !isIsoDate(deadline) || !row.series) return [];
-    return [{ distro: "ubuntu" as const, line: match[1]!, series: row.series, deadline, event: "end-of-life" as const }];
+    return [
+      { distro: "ubuntu" as const, line: match[1]!, series: row.series, deadline, event: "end-of-life" as const },
+    ];
   });
 }
 
 export function alpineReleases(body: string, today: string): DistroRelease[] {
-  const feed = JSON.parse(body) as { release_branches?: { rel_branch?: string; branch_date?: unknown; eol_date?: unknown }[] };
+  const feed = JSON.parse(body) as {
+    release_branches?: { rel_branch?: string; branch_date?: unknown; eol_date?: unknown }[];
+  };
   if (!Array.isArray(feed.release_branches)) throw new ImporterError("Missing Alpine release branches.");
   return feed.release_branches.flatMap((entry) => {
     const line = /^v(\d+\.\d+)$/u.exec(entry?.rel_branch ?? "")?.[1];
@@ -82,7 +88,13 @@ export function alpineReleases(body: string, today: string): DistroRelease[] {
     if (major < MINIMUM.alpine[0] || (major === MINIMUM.alpine[0] && minor < MINIMUM.alpine[1])) return [];
     if (!isIsoDate(entry.branch_date) || entry.branch_date > today || !isIsoDate(entry.eol_date)) return [];
     return [
-      { distro: "alpine" as const, line, series: `${line}-stable`, deadline: entry.eol_date, event: "end-of-life" as const },
+      {
+        distro: "alpine" as const,
+        line,
+        series: `${line}-stable`,
+        deadline: entry.eol_date,
+        event: "end-of-life" as const,
+      },
     ];
   });
 }
@@ -170,7 +182,11 @@ async function ubuntuEvidence(context: ImporterContext, name: string, releases: 
 }
 
 export function apkbuildVersion(text: string): string | undefined {
-  const value = (key: string) => new RegExp(`^${key}=(.*)$`, "mu").exec(text)?.[1]?.trim().replace(/^(["'])(.*)\1$/u, "$2");
+  const value = (key: string) =>
+    new RegExp(`^${key}=(.*)$`, "mu")
+      .exec(text)?.[1]
+      ?.trim()
+      .replace(/^(["'])(.*)\1$/u, "$2");
   const pkgver = value("pkgver");
   const pkgrel = value("pkgrel");
   // A variable or command substitution needs shell evaluation, which an importer must not do.
@@ -239,12 +255,7 @@ export interface PackageCoverage {
 }
 
 /** Draft one rule per package, distribution, and end date. */
-export function packageDrafts(
-  distro: DistroKey,
-  name: string,
-  evidence: Evidence[],
-  today: string,
-): DraftRule[] {
+export function packageDrafts(distro: DistroKey, name: string, evidence: Evidence[], today: string): DraftRule[] {
   const { name: distroName, purl, scheme } = DISTRO_NAMES[distro];
   const compare = SUPPORTED_SCHEMES[scheme]!.compare;
   // Each version belongs to the release with the latest end date among those that published it.
@@ -252,8 +263,7 @@ export function packageDrafts(
   for (const { release, versions, url } of evidence)
     for (const version of versions) {
       const owner = owners.get(version);
-      if (!owner || release.deadline > owner.release.deadline)
-        owners.set(version, { release, urls: new Set([url]) });
+      if (!owner || release.deadline > owner.release.deadline) owners.set(version, { release, urls: new Set([url]) });
       else if (release.deadline === owner.release.deadline) owner.urls.add(url);
     }
   const groups = new Map<string, { release: DistroRelease; versions: string[]; urls: Set<string> }>();
@@ -286,6 +296,7 @@ export function packageDrafts(
         `The ${versions.length} ${name} package version${versions.length === 1 ? "" : "s"} that ${distroName} published to ` +
         `${lines.length === 1 ? "that release" : "those releases"} are covered, from ${versions[0]} to ${versions.at(-1)}.`,
       severity: scheduled ? ("low" as const) : ("high" as const),
+      noSuccessor: { reason: "vendor-names-none" as const, source: lifecycle.url },
       sources: [
         { title: lifecycle.title, url: lifecycle.url },
         ...[...urls].sort().map((url) => ({ title: `${distroName} ${name} package records`, url })),
@@ -322,7 +333,9 @@ export function distroPackagesImporter(selection: DistroSelection): Importer {
           const evidence = await collectors[distro](context, name, releases[distro]);
           const drafts = packageDrafts(distro, name, evidence, today);
           if (drafts.length === 0) {
-            notes.push(`${DISTRO_NAMES[distro].name} has no recorded package versions for ${name}, so it stays uncovered.`);
+            notes.push(
+              `${DISTRO_NAMES[distro].name} has no recorded package versions for ${name}, so it stays uncovered.`,
+            );
             continue;
           }
           covered++;
