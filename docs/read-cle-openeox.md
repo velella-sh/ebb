@@ -10,6 +10,20 @@ permalink: /read-cle-openeox/
 ```ts
 import { readCle } from "@velella/ebb/cle";
 
+const text = JSON.stringify({
+  $schema: "https://tc54.org/schemas/cle/cle-1.0.0.schema.json",
+  identifier: "pkg:npm/example",
+  updatedAt: "2025-03-01T00:00:00Z",
+  events: [
+    {
+      id: 1,
+      type: "endOfLife",
+      effective: "2025-02-01T00:00:00Z",
+      published: "2025-01-01T00:00:00Z",
+      versions: [{ range: "vers:npm/>=1.0.0|<2.0.0" }],
+    },
+  ],
+});
 const read = readCle(text, { source: "https://example.org/cle.json", asOf: "2026-12-01" });
 read.rules; // normalized lifecycle rules
 read.check("pkg:npm/example", "1.5.0"); // same result shape as check()
