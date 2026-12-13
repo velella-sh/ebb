@@ -14,6 +14,7 @@ import {
   extractDeadSourceHash,
   extractRuleVersionTokens,
   failingCategories,
+  curlFetch,
   fetchObservation,
   formatDeadSourceMarker,
   HostRateLimiter,
@@ -408,17 +409,21 @@ test("fetchObservation retries on 429 and respects Retry-After header with mock 
   assert.deepEqual(sleeps, [2000]);
 });
 
-test("fetchObservation gives web.archive.org more attempts, longer backoff and honours a long Retry-After", async () => {
+test("fetchObservation reads web.archive.org through curl with more attempts and longer backoff", async () => {
   const url = "https://web.archive.org/web/20261031163015/https://example.com/a";
   const sleeps: number[] = [];
   let calls = 0;
+  let fetched = 0;
   const fetchFn = (async () => {
-    calls++;
-    if (calls <= 4) {
-      return new Response("busy", { status: 429, headers: calls === 2 ? { "retry-after": "30" } : {} });
-    }
-    return new Response("<title>Capture</title>", { status: 200 });
+    fetched++;
+    return new Response("unused", { status: 200 });
   }) as typeof fetch;
+  const curlFn = async (target: string) => {
+    calls++;
+    assert.equal(target, url);
+    if (calls <= 4) return { status: 429, finalUrl: target, body: "busy" };
+    return { status: 200, finalUrl: target, body: "<title>Capture</title>" };
+  };
   const obs = await fetchObservation(
     url,
     5000,
@@ -429,10 +434,14 @@ test("fetchObservation gives web.archive.org more attempts, longer backoff and h
     true,
     undefined,
     fetchFn,
+    262_144,
+    curlFn,
   );
   assert.equal(obs.status, 200);
+  assert.equal(obs.title, "Capture");
   assert.equal(calls, 5);
-  assert.deepEqual(sleeps, [3000, 30_000, 12_000, 24_000]);
+  assert.equal(fetched, 0);
+  assert.deepEqual(sleeps, [3000, 6000, 12_000, 24_000]);
 
   let other = 0;
   const failing = (async () => {
@@ -867,4 +876,32 @@ test("fetchObservation handles GitHub blob URLs via API", async () => {
   assert.equal(obs.status, 200);
   assert.equal(obs.title, "actions/checkout: action.yml");
   assert.match(obs.contentSnippet ?? "", /name: Checkout/);
+});
+
+test("curlFetch returns the status, final URL and a bounded body from a local server", async () => {
+  let agent = "";
+  const server = createServer((request, response) => {
+    agent = String(request.headers["user-agent"]);
+    if (request.url === "/moved") {
+      response.writeHead(302, { location: "/final" });
+      response.end();
+      return;
+    }
+    response.writeHead(request.url === "/busy" ? 429 : 200, { "content-type": "text/html" });
+    response.end("<title>Local</title>0123456789");
+  });
+  await new Promise<void>((resolve) => server.listen(0, "127.0.0.1", resolve));
+  const { port } = server.address() as { port: number };
+  try {
+    const base = `http://127.0.0.1:${port}`;
+    const moved = await curlFetch(`${base}/moved`, 5000, 262_144);
+    assert.equal(moved.status, 200);
+    assert.equal(moved.finalUrl, `${base}/final`);
+    assert.match(agent, /^ebb-source-check /);
+    assert.equal((await curlFetch(`${base}/busy`, 5000, 262_144)).status, 429);
+    assert.equal((await curlFetch(`${base}/x`, 5000, 12)).body, "<title>Local");
+    await assert.rejects(curlFetch("http://127.0.0.1:1/", 2000, 100));
+  } finally {
+    server.close();
+  }
 });
