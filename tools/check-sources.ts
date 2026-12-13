@@ -706,6 +706,48 @@ function isWaybackUrl(url: string): boolean {
   }
 }
 
+export interface CurlResponse {
+  status: number;
+  finalUrl: string;
+  body: string;
+}
+
+const SOURCE_USER_AGENT = "ebb-source-check (+https://github.com/velella-sh/ebb)";
+
+/**
+ * Reads one page with curl. The Internet Archive answers Node's fetch with 429 bot-traffic pages while
+ * the same honest user agent over curl is served, so its captures go through curl. No identity is faked.
+ */
+export async function curlFetch(url: string, timeoutMs: number, maxTextLength: number): Promise<CurlResponse> {
+  const marker = "\n@@ebb-curl@@";
+  const { stdout } = await execFileAsync(
+    "curl",
+    [
+      "--silent",
+      "--location",
+      "--max-time",
+      String(Math.max(1, Math.ceil(timeoutMs / 1000))),
+      "--user-agent",
+      SOURCE_USER_AGENT,
+      "--header",
+      "accept: text/html,application/xhtml+xml,application/json,*/*;q=0.8",
+      "--header",
+      "accept-language: en-US,en;q=0.9",
+      "--write-out",
+      `${marker}%{http_code} %{url_effective}`,
+      "--",
+      url,
+    ],
+    { maxBuffer: 16 * 1024 * 1024 },
+  );
+  const at = stdout.lastIndexOf(marker);
+  const trailer = at < 0 ? "" : stdout.slice(at + marker.length);
+  const [code, ...rest] = trailer.split(" ");
+  const status = Number(code);
+  if (!Number.isInteger(status) || status === 0) throw new Error("curl returned no HTTP status");
+  return { status, finalUrl: rest.join(" ") || url, body: stdout.slice(0, at).slice(0, maxTextLength) };
+}
+
 const WAYBACK_MIN_ATTEMPTS = 5;
 const WAYBACK_BACKOFF_BASE_MS = 3000;
 const WAYBACK_BACKOFF_CAP_MS = 60_000;
@@ -720,6 +762,7 @@ export async function fetchObservation(
   token?: string | undefined,
   fetchFn: typeof fetch = fetch,
   maxTextLength = 262_144,
+  curlFn: typeof curlFetch = curlFetch,
 ): Promise<SourceObservation> {
   if (normalizeGitHubBlobUrl(url)) {
     const ghObs = await fetchGitHubFileViaApi(url, token, fetchFn, timeoutMs);
@@ -730,11 +773,28 @@ export async function fetchObservation(
   if (wayback) maxRetries = Math.max(maxRetries, WAYBACK_MIN_ATTEMPTS);
   for (let attempt = 0; attempt < maxRetries; attempt++) {
     try {
+      if (wayback) {
+        const response = await curlFn(url, timeoutMs, maxTextLength);
+        const redirected = normalizeUrl(url) !== normalizeUrl(response.finalUrl);
+        const title = TITLE.exec(response.body)?.[1]?.replace(/\s+/g, " ").trim() ?? null;
+        last = {
+          status: response.status,
+          finalUrl: response.finalUrl,
+          title,
+          ...(includeSnippet && redirected ? { redirected: true } : {}),
+          ...(includeSnippet && response.body ? { contentSnippet: response.body } : {}),
+        };
+        if (last.status !== null && (last.status === 429 || last.status >= 500) && attempt < maxRetries - 1) {
+          await sleepFn(Math.min(WAYBACK_BACKOFF_BASE_MS * Math.pow(2, attempt), WAYBACK_BACKOFF_CAP_MS));
+          continue;
+        }
+        return last;
+      }
       const { observation, retryAfter } = await withSourceTimeout(timeoutMs, async (signal) => {
         const response = await fetchFn(url, {
           redirect: "follow",
           headers: {
-            "user-agent": "ebb-source-check (+https://github.com/velella-sh/ebb)",
+            "user-agent": SOURCE_USER_AGENT,
             accept: "text/html,application/xhtml+xml,application/json,*/*;q=0.8",
             // Ask for English so a localized redirect or title does not look like a moved source.
             "accept-language": "en-US,en;q=0.9",
