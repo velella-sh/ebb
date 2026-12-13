@@ -1,39 +1,60 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { getActiveDataSync } from "../../src/data-source.js";
+import { setNodeLoaderProvider } from "../../src/data/load.js";
 import { check } from "../../src/index.js";
 import { supportedVersions } from "../../src/pick-version.js";
+import type { RegistryV2Rule } from "../../src/registry.js";
+
+setNodeLoaderProvider(getActiveDataSync);
 
 const AS_OF = "2026-12-13";
 
-describe("supportedVersions release-line metadata and ltsOnly", () => {
-  it("reports the start date and vendor LTS marker for a Node.js line", () => {
-    const line = supportedVersions("node", { asOf: AS_OF }).lines.find((entry) => entry.id === "24.x");
-    assert.equal(line?.releaseDate, "2025-05-06");
-    assert.equal(line?.lts, true);
-  });
+function rule(line: string, deadline: string, extra: Partial<RegistryV2Rule> = {}): RegistryV2Rule {
+  return {
+    id: `example.eol-${line}`,
+    ecosystem: "npm",
+    purl: "pkg:npm/example",
+    vers: `vers:semver/>=${line}.0.0|<${Number(line) + 1}.0.0`,
+    event: "scheduled-end-of-life",
+    title: line,
+    summary: line,
+    severity: "low",
+    deadline,
+    ...extra,
+    sources: [{ title: "Example", url: "https://example.com/rule" }],
+    provenance: { observedAt: "2026-01-01", reviewedAt: "2026-01-01", reviewer: "test", method: "manual" },
+  };
+}
 
-  it("omits lts for a line the vendor does not designate", () => {
-    const line = supportedVersions("node", { asOf: AS_OF }).lines.find((entry) => entry.id === "25.x");
-    assert.equal(line?.releaseDate, "2025-10-15");
-    assert.equal("lts" in (line ?? {}), false);
+const lts = rule("20", "2028-04-30", { releaseDate: "2023-04-18", lts: true });
+const plain = rule("21", "2030-04-30", { releaseDate: "2023-10-17" });
+
+describe("supportedVersions release-line metadata and ltsOnly", () => {
+  it("reports the start date and vendor LTS marker, and omits lts when undesignated", () => {
+    const { lines } = supportedVersions("pkg:npm/example", { asOf: AS_OF, rules: [lts, plain] });
+    assert.equal(lines.find((line) => line.id === "20.x")?.releaseDate, "2023-04-18");
+    assert.equal(lines.find((line) => line.id === "20.x")?.lts, true);
+    assert.equal(lines.find((line) => line.id === "21.x")?.releaseDate, "2023-10-17");
+    assert.equal("lts" in (lines.find((line) => line.id === "21.x") ?? {}), false);
   });
 
   it("keeps the default result identical when ltsOnly is false or absent", () => {
-    const base = supportedVersions("node", { asOf: AS_OF });
-    assert.deepEqual(supportedVersions("node", { asOf: AS_OF, ltsOnly: false }), base);
+    const base = supportedVersions("pkg:npm/example", { asOf: AS_OF, rules: [lts, plain] });
+    assert.deepEqual(supportedVersions("pkg:npm/example", { asOf: AS_OF, rules: [lts, plain], ltsOnly: false }), base);
+    assert.equal(base.recommendation?.lineId, "21.x");
   });
 
   it("recommends only an LTS line with ltsOnly", () => {
-    const result = supportedVersions("node", { asOf: AS_OF, ltsOnly: true });
-    const line = result.lines.find((entry) => entry.id === result.recommendation?.lineId);
-    assert.equal(line?.lts, true);
+    const result = supportedVersions("pkg:npm/example", { asOf: AS_OF, rules: [lts, plain], ltsOnly: true });
+    assert.equal(result.recommendation?.lineId, "20.x");
   });
 
   it("recommends nothing, with a reason, when no line is eligible", () => {
-    const result = supportedVersions("python", { asOf: AS_OF, ltsOnly: true });
+    const result = supportedVersions("pkg:npm/example", { asOf: AS_OF, rules: [plain], ltsOnly: true });
     assert.equal(result.recommendation, null);
     assert.match(result.reason, /long-term support/);
-    assert.ok(result.lines.length > 0);
+    assert.equal(result.lines.length, 1);
   });
 
   it("does not change check() verdicts", () => {
