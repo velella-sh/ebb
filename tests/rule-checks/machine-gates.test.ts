@@ -742,7 +742,7 @@ test("required outcomes are recomputed before a recorded trail can approve a rul
 
 test("replays the recorded Docker, managed Kubernetes and removed feature-gate evidence", async () => {
   const rules = (await loadRegistries("registry")).flatMap(({ registry }) => registry.rules);
-  const evaluate = await machineGates(".", rules, "2026-12-09");
+  const evaluate = await machineGates(".", rules, "2026-12-13");
   for (const id of [
     "container.postgres.eol-14-and-older",
     "container.postgres.eol-15",
