@@ -3,7 +3,11 @@ import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { test } from "node:test";
 
-import { apkbuildVersion, distroPackagesImporter, type DistroSelection } from "../../tools/importers/distro-packages.js";
+import {
+  apkbuildVersion,
+  distroPackagesImporter,
+  type DistroSelection,
+} from "../../tools/importers/distro-packages.js";
 import { execute } from "../../tools/importers/run.js";
 
 const recording = resolve("tests/importers/recordings/distro-packages.json");

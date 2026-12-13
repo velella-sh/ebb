@@ -55,10 +55,10 @@ test("other docs point to the importer guide", async () => {
  * registry file exists: their source rejects automated fetches (android-1), or no detector
  * or registry test can use the rules they draft yet (kubernetes-2), so a weekly pull
  * request would only be noise. Keep them in `tools/importers/index.ts` for local `--replay`
- * / hand runs. Terraform provider evidence and drafts run in the separate monthly schema workflow.
+ * / hand runs. distro-packages stays unscheduled until its drafts pass the evidence gates. Terraform provider evidence and drafts run in the separate monthly schema workflow.
  * Document each row in docs/IMPORTERS.md.
  */
-const UNSCHEDULED_IMPORTERS = new Set(["android-1", "kubernetes-2", "terraform-2", "terraform-3"]);
+const UNSCHEDULED_IMPORTERS = new Set(["android-1", "distro-packages", "kubernetes-2", "terraform-2", "terraform-3"]);
 
 test("the weekly workflow runs every schedulable importer whose registry file exists, and nothing else", async () => {
   const { existsSync } = await import("node:fs");
