@@ -132,8 +132,7 @@ export async function baseline(out: string, limit?: number) {
   const done = new Set(saved.done);
   const pending = candidates.filter((candidate) => !done.has(`${candidate.ecosystem}:${candidate.name}`));
   const workers = Number(process.env.EBB_BASELINE_CONCURRENCY ?? 4);
-  const save = () =>
-    writeFile(progressPath, JSON.stringify({ done: [...done], parts, unread })).catch(() => undefined);
+  const save = () => writeFile(progressPath, JSON.stringify({ done: [...done], parts, unread })).catch(() => undefined);
   let next = 0;
   await Promise.all(
     Array.from({ length: workers }, async () => {
