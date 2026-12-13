@@ -44,8 +44,11 @@ jobs:
               console.log(label, r.status, show(r.headers), JSON.stringify((await r.text()).slice(0, 300)));
               await new Promise((s) => setTimeout(s, 5000));
             }
-            const out = execFileSync("curl", ["-sS", "-m", "30", "-o", "-", "-D", "/dev/stderr", "-w", "\ncurl-status %{http_code} http%{http_version}\n", url], { encoding: "utf8", stdio: ["ignore", "pipe", "pipe"] });
-            console.log("curl", JSON.stringify(out.slice(-80)));
+            for (const extra of [[], ["--http1.1"]]) {
+              const out = execFileSync("curl", ["-sS", "-m", "30", ...extra, "-D", "-", "-o", "/dev/null", "-w", "curl-status %{http_code} http%{http_version}\\n", url], { encoding: "utf8" });
+              console.log("curl", extra.join(" ") || "default", JSON.stringify(out.slice(0, 700)));
+              await new Promise((s) => setTimeout(s, 5000));
+            }
             await new Promise((s) => setTimeout(s, 5000));
           }
           JS
