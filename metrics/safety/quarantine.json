@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRun": 48314819127,
+  "lastRun": 49156582472,
   "events": [
     {
       "at": "2026-12-08T15:45:06.519Z",
@@ -19,10 +19,28 @@
       "reasons": [
         "event share shifted: removed"
       ]
+    },
+    {
+      "at": "2026-12-13T23:06:02.281Z",
+      "run": "49156582472",
+      "event": "dropped",
+      "hash": "be522fd79f6d643bdf1100b90e6c93d8731bf0b87aa814a04a134f5437434945",
+      "reasons": [
+        "event share shifted: removed"
+      ]
+    },
+    {
+      "at": "2026-12-13T23:06:02.281Z",
+      "run": "49156582472",
+      "event": "held",
+      "hash": "be522fd79f6d643bdf1100b90e6c93d8731bf0b87aa814a04a134f5437434945",
+      "reasons": [
+        "event share shifted: removed"
+      ]
     }
   ],
   "pending": {
-    "hash": "e630fa0718d6e826ec61a257d4bcb996e0cbdf61fbfb5c5ccae188311b88bac4",
-    "confirmed": true
+    "hash": "be522fd79f6d643bdf1100b90e6c93d8731bf0b87aa814a04a134f5437434945",
+    "confirmed": false
   }
 }
