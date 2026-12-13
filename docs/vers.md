@@ -41,7 +41,7 @@ Output:
 
 ```json
 {
-  "schemeCount": 10,
+  "schemeCount": 13,
   "canonical": "vers:npm/1.0.0|>=2.0.0",
   "formatted": "vers:npm/1.0.0|>=2.0.0",
   "matchesV1": true,
@@ -65,12 +65,15 @@ All built-in schemes are defined in [`SUPPORTED_SCHEMES`](https://github.com/vel
 | `maven` | [`mavenScheme`](https://github.com/velella-sh/ebb/blob/main/src/vers/maven.ts) | Apache Maven `ComparableVersion` qualifier and segment rules. |
 | `nuget` | [`nugetScheme`](https://github.com/velella-sh/ebb/blob/main/src/vers/nuget.ts) | NuGet four-part numeric versions and SemVer 2.0 case-insensitive pre-release labels. |
 | `gem` | [`gemScheme`](https://github.com/velella-sh/ebb/blob/main/src/vers/gem.ts) | RubyGems `Gem::Version` ordering (pre-release segments sort before releases). |
+| `deb` | [`debScheme`](https://github.com/velella-sh/ebb/blob/main/src/vers/deb.ts) | dpkg ordering for Debian and Ubuntu packages: `[epoch:]upstream[-revision]`, with `~` sorting before everything. |
+| `rpm` | [`rpmScheme`](https://github.com/velella-sh/ebb/blob/main/src/vers/rpm.ts) | `rpmvercmp` ordering for Red Hat Enterprise Linux packages: `[epoch:]version[-release]`, including `~` and `^`. |
+| `apk` | [`apkScheme`](https://github.com/velella-sh/ebb/blob/main/src/vers/apk.ts) | Alpine `apk-tools` ordering: dotted numbers, a letter, `_alpha`/`_rc`/`_p` suffixes, and the `-rN` revision. |
 
 Parsing or evaluating any scheme not registered in [`SUPPORTED_SCHEMES`](https://github.com/velella-sh/ebb/blob/main/src/vers/schemes.ts) throws [`VersError`](https://github.com/velella-sh/ebb/blob/main/src/vers/errors.ts) (an [`EbbError`](https://github.com/velella-sh/ebb/blob/main/src/errors.ts) with `code: "invalid-version"`), unless added at runtime with `registerVersionScheme`.
 
 ## What is not supported
 
-- **Unsupported schemes in the upstream suite:** `apk`, `alpm`, `conan`, `datetime`, `gentoo`, `lexicographic`, `openssl`, and `nginx` are not built in. The suite skips `920` non-`from_native` vectors for those schemes (`716` `apk`, `42` `alpm`, `47` `conan`, `11` `datetime`, `48` `gentoo`, `12` `lexicographic`, `44` `openssl`; `nginx` appears in `from_native` vectors only).
+- **Unsupported schemes in the upstream suite:** `alpm`, `conan`, `datetime`, `gentoo`, `lexicographic`, `openssl`, and `nginx` are not built in. The suite skips `204` non-`from_native` vectors for those schemes (`42` `alpm`, `47` `conan`, `11` `datetime`, `48` `gentoo`, `12` `lexicographic`, `44` `openssl`; `nginx` appears in `from_native` vectors only).
 - **Native range conversion (`from_native`):** Ebb does not translate ecosystem-native range expressions (`^1.2`, `~> 2.0`, etc.) into `vers:` strings. The `737` `from_native` vectors in the vendored suite are skipped.
 
 ## Conformance suite and pass rate
@@ -79,10 +82,10 @@ The vendored fixtures in [`tests/vers/fixtures/`](https://github.com/velella-sh/
 
 | Metric | Value | Notes |
 | --- | --- | --- |
-| Supported schemes pass rate | `1064/1064` (100%) | Reported on every CI run by [`tests/vers/spec.test.ts`](https://github.com/velella-sh/ebb/blob/main/tests/vers/spec.test.ts). |
+| Supported schemes pass rate | `1780/1780` (100%) | Reported on every CI run by [`tests/vers/spec.test.ts`](https://github.com/velella-sh/ebb/blob/main/tests/vers/spec.test.ts). |
 | Documented upstream inconsistencies | `7` | Verified via conforming alternatives in [`tests/vers/upstream-inconsistencies.json`](https://github.com/velella-sh/ebb/blob/main/tests/vers/upstream-inconsistencies.json) (`4` NuGet pre-release casing differences, `3` PyPI Clause 5.4 contradictions). |
 | Canonical round-trips | `30` unique strings | Verified in [`tests/vers/roundtrip.test.ts`](https://github.com/velella-sh/ebb/blob/main/tests/vers/roundtrip.test.ts) via `parseVers(normalizeVers(v))` → `formatVers` → `parseVers`. |
-| Unsupported-scheme vectors skipped | `920` | Schemes without a registered comparator (`apk`, `alpm`, `conan`, `datetime`, `gentoo`, `lexicographic`, `openssl`). |
+| Unsupported-scheme vectors skipped | `204` | Schemes without a registered comparator (`alpm`, `conan`, `datetime`, `gentoo`, `lexicographic`, `openssl`). |
 | `from_native` vectors skipped | `737` | Native-syntax conversion tests outside Ebb's `vers:` parser scope. |
 
 ## Running the suite

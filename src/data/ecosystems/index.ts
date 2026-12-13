@@ -7,6 +7,7 @@ import { default as cpp_rules, data as cpp_data } from "./cpp.js";
 import { default as dart_rules, data as dart_data } from "./dart.js";
 import { default as database_rules, data as database_data } from "./database.js";
 import { default as deno_rules, data as deno_data } from "./deno.js";
+import { default as distro_rules, data as distro_data } from "./distro.js";
 import { default as dotnet_rules, data as dotnet_data } from "./dotnet.js";
 import { default as elixir_rules, data as elixir_data } from "./elixir.js";
 import { default as github_actions_rules, data as github_actions_data } from "./github-actions.js";
@@ -33,30 +34,31 @@ export interface EcosystemModule {
 }
 
 export const ecosystems: Readonly<Record<string, EcosystemModule>> = {
-  android: { rules: android_rules, data: android_data },
+  "android": { rules: android_rules, data: android_data },
   "ci-images": { rules: ci_images_rules, data: ci_images_data },
-  container: { rules: container_rules, data: container_data },
-  cpp: { rules: cpp_rules, data: cpp_data },
-  dart: { rules: dart_rules, data: dart_data },
-  database: { rules: database_rules, data: database_data },
-  deno: { rules: deno_rules, data: deno_data },
-  dotnet: { rules: dotnet_rules, data: dotnet_data },
-  elixir: { rules: elixir_rules, data: elixir_data },
+  "container": { rules: container_rules, data: container_data },
+  "cpp": { rules: cpp_rules, data: cpp_data },
+  "dart": { rules: dart_rules, data: dart_data },
+  "database": { rules: database_rules, data: database_data },
+  "deno": { rules: deno_rules, data: deno_data },
+  "distro": { rules: distro_rules, data: distro_data },
+  "dotnet": { rules: dotnet_rules, data: dotnet_data },
+  "elixir": { rules: elixir_rules, data: elixir_data },
   "github-actions": { rules: github_actions_rules, data: github_actions_data },
-  go: { rules: go_rules, data: go_data },
-  infrastructure: { rules: infrastructure_rules, data: infrastructure_data },
-  java: { rules: java_rules, data: java_data },
-  kubernetes: { rules: kubernetes_rules, data: kubernetes_data },
-  nodejs: { rules: nodejs_rules, data: nodejs_data },
-  npm: { rules: npm_rules, data: npm_data },
-  osv: { rules: osv_rules, data: osv_data },
-  php: { rules: php_rules, data: php_data },
-  python: { rules: python_rules, data: python_data },
-  ruby: { rules: ruby_rules, data: ruby_data },
-  rust: { rules: rust_rules, data: rust_data },
-  scala: { rules: scala_rules, data: scala_data },
-  serverless: { rules: serverless_rules, data: serverless_data },
-  shell: { rules: shell_rules, data: shell_data },
-  swift: { rules: swift_rules, data: swift_data },
-  terraform: { rules: terraform_rules, data: terraform_data },
+  "go": { rules: go_rules, data: go_data },
+  "infrastructure": { rules: infrastructure_rules, data: infrastructure_data },
+  "java": { rules: java_rules, data: java_data },
+  "kubernetes": { rules: kubernetes_rules, data: kubernetes_data },
+  "nodejs": { rules: nodejs_rules, data: nodejs_data },
+  "npm": { rules: npm_rules, data: npm_data },
+  "osv": { rules: osv_rules, data: osv_data },
+  "php": { rules: php_rules, data: php_data },
+  "python": { rules: python_rules, data: python_data },
+  "ruby": { rules: ruby_rules, data: ruby_data },
+  "rust": { rules: rust_rules, data: rust_data },
+  "scala": { rules: scala_rules, data: scala_data },
+  "serverless": { rules: serverless_rules, data: serverless_data },
+  "shell": { rules: shell_rules, data: shell_data },
+  "swift": { rules: swift_rules, data: swift_data },
+  "terraform": { rules: terraform_rules, data: terraform_data },
 };

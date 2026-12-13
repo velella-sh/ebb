@@ -1,9 +1,12 @@
 import type { VersionScheme } from "../vers.js";
 import { VersError } from "./errors.js";
+import { apkScheme } from "./apk.js";
+import { debScheme } from "./deb.js";
 import { gemScheme } from "./gem.js";
 import { mavenScheme } from "./maven.js";
 import { nugetScheme } from "./nuget.js";
 import { pep440Scheme } from "./pep440.js";
+import { rpmScheme } from "./rpm.js";
 import { semverScheme } from "./semver.js";
 
 /** The spec's `intdot` scheme: dot-separated integers; anything after the first other character is ignored. */
@@ -40,4 +43,7 @@ export const SUPPORTED_SCHEMES: Readonly<Record<string, VersionScheme>> = Object
   maven: mavenScheme,
   nuget: nugetScheme,
   gem: gemScheme,
+  deb: debScheme,
+  rpm: rpmScheme,
+  apk: apkScheme,
 });

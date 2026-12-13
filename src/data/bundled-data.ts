@@ -12,6 +12,7 @@ import { data as cpp } from "./ecosystems/cpp.js";
 import { data as dart } from "./ecosystems/dart.js";
 import { data as database } from "./ecosystems/database.js";
 import { data as deno } from "./ecosystems/deno.js";
+import { data as distro } from "./ecosystems/distro.js";
 import { data as dotnet } from "./ecosystems/dotnet.js";
 import { data as elixir } from "./ecosystems/elixir.js";
 import { data as githubActions } from "./ecosystems/github-actions.js";
@@ -40,6 +41,7 @@ export const BUNDLED_DATA: Record<string, unknown> = {
   dart,
   database,
   deno,
+  distro,
   dotnet,
   elixir,
   "github-actions": githubActions,

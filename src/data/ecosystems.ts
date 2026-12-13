@@ -12,6 +12,7 @@ export const BUNDLED_ECOSYSTEMS = [
   "dart",
   "database",
   "deno",
+  "distro",
   "dotnet",
   "elixir",
   "github-actions",

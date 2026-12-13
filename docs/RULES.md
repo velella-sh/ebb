@@ -478,7 +478,7 @@ Beyond the schema, validation checks that:
 - ids are unique, the rule's `ecosystem` matches the registry's, and there are no unknown fields (extensions must be named `x-<name>`);
 - `migration` and `usage` entries are valid.
 
-Supported version schemes are `semver`, `npm`, `cargo`, `golang`, `composer` (Semantic Versioning), `pypi` (PEP 440), `maven`, `nuget`, `gem`, and `intdot`.
+Supported version schemes are `semver`, `npm`, `cargo`, `golang`, `composer` (Semantic Versioning), `pypi` (PEP 440), `maven`, `nuget`, `gem`, `deb`, `rpm`, `apk`, and `intdot`.
 
 ## Freshness and sources
 

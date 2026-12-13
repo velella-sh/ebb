@@ -69,6 +69,9 @@ const PURL_TYPE_TO_ECOSYSTEMS: Record<string, readonly string[]> = {
   docker: ["container", "ci-images", "osv"],
   oci: ["container", "ci-images", "osv"],
   terraform: ["terraform", "osv"],
+  deb: ["distro", "osv"],
+  apk: ["distro", "osv"],
+  rpm: ["distro", "osv"],
 };
 
 /** In-memory cache of loaded and compiled ecosystem rules. */

@@ -7,8 +7,10 @@ import { SUPPORTED_SCHEMES } from "../../src/vers/schemes.js";
 test("SUPPORTED_SCHEMES lists all built-in schemes and loads directly from src/vers.ts", () => {
   assert.equal(VERS_SCHEMES, SUPPORTED_SCHEMES);
   assert.deepEqual(Object.keys(SUPPORTED_SCHEMES).sort(), [
+    "apk",
     "cargo",
     "composer",
+    "deb",
     "gem",
     "golang",
     "intdot",
@@ -16,6 +18,7 @@ test("SUPPORTED_SCHEMES lists all built-in schemes and loads directly from src/v
     "npm",
     "nuget",
     "pypi",
+    "rpm",
     "semver",
   ]);
 

@@ -65,10 +65,10 @@ test("docs/vers.md documents every supported scheme, unsupported scheme, and CI 
   for (const scheme of Object.keys(SUPPORTED_SCHEMES)) {
     assert.ok(markdown.includes(`\`${scheme}\``), `docs/vers.md should list supported scheme "${scheme}"`);
   }
-  for (const unsupported of ["apk", "alpm", "conan", "datetime", "gentoo", "lexicographic", "openssl", "nginx"]) {
+  for (const unsupported of ["alpm", "conan", "datetime", "gentoo", "lexicographic", "openssl", "nginx"]) {
     assert.ok(markdown.includes(`\`${unsupported}\``), `docs/vers.md should list unsupported scheme "${unsupported}"`);
   }
-  for (const metric of ["`1064/1064`", "`920`", "`737`"]) {
+  for (const metric of ["`1780/1780`", "`204`", "`737`"]) {
     assert.ok(markdown.includes(metric), `docs/vers.md should document suite count ${metric}`);
   }
 });

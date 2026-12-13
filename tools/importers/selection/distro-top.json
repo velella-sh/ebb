@@ -1,0 +1,322 @@
+{
+  "measure": "Debian popularity-contest installs of binary packages whose name is also a source package name, in rank order; each distribution covers the first packages in this order that its own sources can evidence.",
+  "sources": [
+    {
+      "title": "Debian popularity-contest binary packages by installs",
+      "url": "https://popcon.debian.org/main/by_inst",
+      "sha256": "933ac22293af6906f074c99e2d52175054a0b267e5297ee8b7f4624fc19938ff"
+    },
+    {
+      "title": "Debian popularity-contest source packages by installs",
+      "url": "https://popcon.debian.org/source/by_inst",
+      "sha256": "8976e8e61eb48d33c05431c258ed5a54dfdd1178b9a2bb0234a1bdaac053af3b"
+    }
+  ],
+  "requestedAt": "2026-12-13",
+  "binaryPackages": 108705,
+  "sourcePackages": 42641,
+  "candidates": 60,
+  "perDistributionLimit": 10,
+  "packages": [
+    {
+      "name": "debconf",
+      "rank": 1,
+      "installs": 299633
+    },
+    {
+      "name": "dpkg",
+      "rank": 2,
+      "installs": 299632
+    },
+    {
+      "name": "adduser",
+      "rank": 4,
+      "installs": 299628
+    },
+    {
+      "name": "apt",
+      "rank": 5,
+      "installs": 299628
+    },
+    {
+      "name": "base-passwd",
+      "rank": 8,
+      "installs": 299621
+    },
+    {
+      "name": "coreutils",
+      "rank": 9,
+      "installs": 299618
+    },
+    {
+      "name": "tar",
+      "rank": 16,
+      "installs": 299612
+    },
+    {
+      "name": "findutils",
+      "rank": 19,
+      "installs": 299598
+    },
+    {
+      "name": "grep",
+      "rank": 20,
+      "installs": 299596
+    },
+    {
+      "name": "hostname",
+      "rank": 22,
+      "installs": 299595
+    },
+    {
+      "name": "sed",
+      "rank": 23,
+      "installs": 299594
+    },
+    {
+      "name": "gzip",
+      "rank": 25,
+      "installs": 299593
+    },
+    {
+      "name": "bash",
+      "rank": 29,
+      "installs": 299576
+    },
+    {
+      "name": "util-linux",
+      "rank": 30,
+      "installs": 299576
+    },
+    {
+      "name": "netbase",
+      "rank": 31,
+      "installs": 299574
+    },
+    {
+      "name": "ucf",
+      "rank": 37,
+      "installs": 299515
+    },
+    {
+      "name": "base-files",
+      "rank": 39,
+      "installs": 299467
+    },
+    {
+      "name": "libcap2",
+      "rank": 40,
+      "installs": 299463
+    },
+    {
+      "name": "debian-archive-keyring",
+      "rank": 41,
+      "installs": 299454
+    },
+    {
+      "name": "cpio",
+      "rank": 43,
+      "installs": 299360
+    },
+    {
+      "name": "popularity-contest",
+      "rank": 45,
+      "installs": 299354
+    },
+    {
+      "name": "logrotate",
+      "rank": 47,
+      "installs": 299333
+    },
+    {
+      "name": "dash",
+      "rank": 49,
+      "installs": 299251
+    },
+    {
+      "name": "diffutils",
+      "rank": 51,
+      "installs": 299229
+    },
+    {
+      "name": "sensible-utils",
+      "rank": 52,
+      "installs": 299221
+    },
+    {
+      "name": "procps",
+      "rank": 54,
+      "installs": 299195
+    },
+    {
+      "name": "e2fsprogs",
+      "rank": 56,
+      "installs": 299159
+    },
+    {
+      "name": "tzdata",
+      "rank": 58,
+      "installs": 299116
+    },
+    {
+      "name": "liblocale-gettext-perl",
+      "rank": 59,
+      "installs": 299106
+    },
+    {
+      "name": "mawk",
+      "rank": 60,
+      "installs": 299086
+    },
+    {
+      "name": "libtext-wrapi18n-perl",
+      "rank": 61,
+      "installs": 299061
+    },
+    {
+      "name": "libtext-charwidth-perl",
+      "rank": 63,
+      "installs": 299042
+    },
+    {
+      "name": "debianutils",
+      "rank": 66,
+      "installs": 298932
+    },
+    {
+      "name": "less",
+      "rank": 67,
+      "installs": 298895
+    },
+    {
+      "name": "cron",
+      "rank": 72,
+      "installs": 298737
+    },
+    {
+      "name": "libtext-iconv-perl",
+      "rank": 75,
+      "installs": 298727
+    },
+    {
+      "name": "linux-base",
+      "rank": 79,
+      "installs": 298545
+    },
+    {
+      "name": "openssl",
+      "rank": 84,
+      "installs": 298483
+    },
+    {
+      "name": "dmidecode",
+      "rank": 87,
+      "installs": 298345
+    },
+    {
+      "name": "ca-certificates",
+      "rank": 94,
+      "installs": 298187
+    },
+    {
+      "name": "kmod",
+      "rank": 96,
+      "installs": 298121
+    },
+    {
+      "name": "pciutils",
+      "rank": 99,
+      "installs": 297863
+    },
+    {
+      "name": "perl",
+      "rank": 105,
+      "installs": 297147
+    },
+    {
+      "name": "init-system-helpers",
+      "rank": 108,
+      "installs": 296568
+    },
+    {
+      "name": "initramfs-tools",
+      "rank": 109,
+      "installs": 296494
+    },
+    {
+      "name": "iproute2",
+      "rank": 117,
+      "installs": 296261
+    },
+    {
+      "name": "libtasn1-6",
+      "rank": 118,
+      "installs": 296168
+    },
+    {
+      "name": "dbus",
+      "rank": 123,
+      "installs": 295796
+    },
+    {
+      "name": "tasksel",
+      "rank": 125,
+      "installs": 295161
+    },
+    {
+      "name": "nano",
+      "rank": 127,
+      "installs": 295002
+    },
+    {
+      "name": "wget",
+      "rank": 131,
+      "installs": 294385
+    },
+    {
+      "name": "xz-utils",
+      "rank": 134,
+      "installs": 294189
+    },
+    {
+      "name": "systemd",
+      "rank": 135,
+      "installs": 293835
+    },
+    {
+      "name": "busybox",
+      "rank": 136,
+      "installs": 293680
+    },
+    {
+      "name": "kbd",
+      "rank": 137,
+      "installs": 293672
+    },
+    {
+      "name": "console-setup",
+      "rank": 146,
+      "installs": 292690
+    },
+    {
+      "name": "file",
+      "rank": 149,
+      "installs": 292506
+    },
+    {
+      "name": "libxml2",
+      "rank": 150,
+      "installs": 292377
+    },
+    {
+      "name": "xauth",
+      "rank": 153,
+      "installs": 292097
+    },
+    {
+      "name": "bzip2",
+      "rank": 155,
+      "installs": 291707
+    }
+  ]
+}
