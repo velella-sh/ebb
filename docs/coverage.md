@@ -322,8 +322,8 @@ The archived coverage artifact holds the baseline `coverage-report.json` with SH
 ```sh
 node dist/tools/coverage/rank.js --as-of 2026-12-05 \
   --checkout 3a48ff6b98fe7cf4e7cabfd64c49afc856347cf6 \
-  --baseline /tmp/coverage-report.json --out /tmp/coverage-rank.json \
-  --top /tmp/top-gaps.json
+  --baseline scratch/coverage-report.json --out scratch/coverage-rank.json \
+  --top scratch/top-gaps.json
 ```
 
 ### Databases

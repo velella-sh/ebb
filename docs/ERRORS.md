@@ -73,7 +73,7 @@ try {
 
 - **Cause:** A required input or bundled file could not be opened.
 - **Fix:** Check the path. Reinstall `@velella/ebb` if a bundled file is missing.
-- **Example:** `Error: Bundle file not found: /tmp/bundle.json.`
+- **Example:** `Error: Bundle file not found: scratch/bundle.json.`
 - **CLI exit:** `2` for unreadable command inputs. `1` when the error occurs during an update.
 
 ### `rule-not-found`
