@@ -1,3 +1,6 @@
+import type { EnrichSbomOptions } from "./index.js";
+import { predictionFor, predictionProfile } from "./predictions.js";
+import type { PredictionWrite } from "./predictions.js";
 import {
   type JsonRecord,
   type SbomLifecycle,
@@ -104,7 +107,16 @@ function enrichComponent(
   component.externalReferences = [...retainedRefs, ...added, ...sources];
 }
 
-export function enrichCycloneDx(document: JsonRecord, summary: SbomSummary, ebb: SbomLifecycle | undefined): void {
+function writePrediction(component: JsonRecord, prediction: PredictionWrite): void {
+  if (prediction === undefined) return;
+  const properties = records(component.properties, "properties");
+  const retained = properties.filter((property) => property.name !== predictionProfile);
+  if (prediction) retained.push({ name: predictionProfile, value: JSON.stringify(prediction) });
+  if (retained.length !== properties.length || prediction) component.properties = retained;
+}
+
+export function enrichCycloneDx(document: JsonRecord, summary: SbomSummary, options: EnrichSbomOptions): void {
+  const ebb = options.ebb;
   const type = document.specVersion === "1.3" || document.specVersion === "1.4" ? "documentation" : "evidence";
   const components = [...records(document.components, "components")];
   if (isRecord(document.metadata) && isRecord(document.metadata.component))
@@ -112,6 +124,10 @@ export function enrichCycloneDx(document: JsonRecord, summary: SbomSummary, ebb:
 
   for (const component of components) {
     enrichComponent(component, summary, type, ebb);
+    writePrediction(
+      component,
+      predictionFor(component.purl, component.version, ebb !== undefined, options.predictions),
+    );
     for (const child of records(component.components, "components")) components.push(child);
     if (isRecord(component.pedigree)) {
       for (const key of ["ancestors", "descendants", "variants"]) {

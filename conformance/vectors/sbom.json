@@ -666,5 +666,305 @@
         }
       }
     ]
+  },
+  {
+    "id": "cyclonedx-predictions",
+    "spec": [
+      "ELF-SBOM-06"
+    ],
+    "profiles": [
+      "sbom-lifecycle"
+    ],
+    "format": "cyclonedx",
+    "operation": "read-predictions",
+    "document": {
+      "bomFormat": "CycloneDX",
+      "specVersion": "1.6",
+      "version": 1,
+      "components": [
+        {
+          "type": "library",
+          "name": "go",
+          "purl": "pkg:generic/golang@1.26.0",
+          "properties": [
+            {
+              "name": "other",
+              "value": "kept"
+            },
+            {
+              "name": "ebb:lifecycle:prediction",
+              "value": "{\"purl\":\"pkg:generic/golang\",\"line\":\"1.26\",\"lineVers\":\"vers:golang/>=1.26.0|<1.27.0\",\"method\":\"policy\",\"predictedEnd\":{\"date\":\"2027-02-15\",\"low\":\"2027-01-25\",\"high\":\"2027-03-07\",\"precision\":\"month\"},\"evidence\":[{\"kind\":\"policy\",\"url\":\"https://go.dev/doc/devel/release\",\"accessedAt\":\"2026-11-28\"},{\"kind\":\"schedule\",\"url\":\"https://github.com/golang/go/blob/master/doc/next/1-intro.md\",\"accessedAt\":\"2026-11-28\",\"line\":\"1.28\",\"firstReleased\":\"2027-02\"},{\"kind\":\"history\",\"url\":\"https://go.dev/doc/devel/release\",\"accessedAt\":\"2026-11-15\",\"line\":\"1.27\",\"firstReleased\":\"2026-08-19\"}],\"confidence\":\"medium\",\"modelVersion\":\"1.0.0\",\"dataVersion\":\"2026.11.28\"}"
+            }
+          ]
+        },
+        {
+          "type": "library",
+          "name": "unparsable",
+          "purl": "pkg:npm/x@1.0.0",
+          "properties": [
+            {
+              "name": "ebb:lifecycle:prediction",
+              "value": "not json"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": [
+      {
+        "purl": "pkg:generic/golang",
+        "line": "1.26",
+        "lineVers": "vers:golang/>=1.26.0|<1.27.0",
+        "method": "policy",
+        "predictedEnd": {
+          "date": "2027-02-15",
+          "low": "2027-01-25",
+          "high": "2027-03-07",
+          "precision": "month"
+        },
+        "evidence": [
+          {
+            "kind": "policy",
+            "url": "https://go.dev/doc/devel/release",
+            "accessedAt": "2026-11-28"
+          },
+          {
+            "kind": "schedule",
+            "url": "https://github.com/golang/go/blob/master/doc/next/1-intro.md",
+            "accessedAt": "2026-11-28",
+            "line": "1.28",
+            "firstReleased": "2027-02"
+          },
+          {
+            "kind": "history",
+            "url": "https://go.dev/doc/devel/release",
+            "accessedAt": "2026-11-15",
+            "line": "1.27",
+            "firstReleased": "2026-08-19"
+          }
+        ],
+        "confidence": "medium",
+        "modelVersion": "1.0.0",
+        "dataVersion": "2026.11.28"
+      }
+    ]
+  },
+  {
+    "id": "cyclonedx-no-predictions",
+    "spec": [
+      "ELF-SBOM-06"
+    ],
+    "profiles": [
+      "sbom-lifecycle"
+    ],
+    "format": "cyclonedx",
+    "operation": "read-predictions",
+    "document": {
+      "bomFormat": "CycloneDX",
+      "specVersion": "1.6",
+      "version": 1,
+      "components": [
+        {
+          "type": "library",
+          "name": "go",
+          "purl": "pkg:generic/golang@1.26.0"
+        }
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "spdx-2-predictions",
+    "spec": [
+      "ELF-SBOM-06"
+    ],
+    "profiles": [
+      "sbom-lifecycle"
+    ],
+    "format": "spdx-2",
+    "operation": "read-predictions",
+    "document": {
+      "spdxVersion": "SPDX-2.3",
+      "packages": [
+        {
+          "SPDXID": "SPDXRef-go",
+          "name": "go",
+          "versionInfo": "1.26.0",
+          "annotations": [
+            {
+              "annotationType": "OTHER",
+              "annotator": "Organization: Ebb",
+              "annotationDate": "2026-12-04T12:00:00Z",
+              "comment": "{\"profile\":\"ebb:lifecycle:prediction\",\"prediction\":{\"purl\":\"pkg:generic/golang\",\"line\":\"1.26\",\"lineVers\":\"vers:golang/>=1.26.0|<1.27.0\",\"method\":\"policy\",\"predictedEnd\":{\"date\":\"2027-02-15\",\"low\":\"2027-01-25\",\"high\":\"2027-03-07\",\"precision\":\"month\"},\"evidence\":[{\"kind\":\"policy\",\"url\":\"https://go.dev/doc/devel/release\",\"accessedAt\":\"2026-11-28\"},{\"kind\":\"schedule\",\"url\":\"https://github.com/golang/go/blob/master/doc/next/1-intro.md\",\"accessedAt\":\"2026-11-28\",\"line\":\"1.28\",\"firstReleased\":\"2027-02\"},{\"kind\":\"history\",\"url\":\"https://go.dev/doc/devel/release\",\"accessedAt\":\"2026-11-15\",\"line\":\"1.27\",\"firstReleased\":\"2026-08-19\"}],\"confidence\":\"medium\",\"modelVersion\":\"1.0.0\",\"dataVersion\":\"2026.11.28\"}}"
+            },
+            {
+              "annotationType": "OTHER",
+              "annotator": "Organization: Ebb",
+              "annotationDate": "2026-12-04T12:00:00Z",
+              "comment": "{\"profile\":\"ebb:lifecycle:prediction\",\"prediction\":{\"purl\":1}}"
+            }
+          ]
+        }
+      ]
+    },
+    "expected": [
+      {
+        "purl": "pkg:generic/golang",
+        "line": "1.26",
+        "lineVers": "vers:golang/>=1.26.0|<1.27.0",
+        "method": "policy",
+        "predictedEnd": {
+          "date": "2027-02-15",
+          "low": "2027-01-25",
+          "high": "2027-03-07",
+          "precision": "month"
+        },
+        "evidence": [
+          {
+            "kind": "policy",
+            "url": "https://go.dev/doc/devel/release",
+            "accessedAt": "2026-11-28"
+          },
+          {
+            "kind": "schedule",
+            "url": "https://github.com/golang/go/blob/master/doc/next/1-intro.md",
+            "accessedAt": "2026-11-28",
+            "line": "1.28",
+            "firstReleased": "2027-02"
+          },
+          {
+            "kind": "history",
+            "url": "https://go.dev/doc/devel/release",
+            "accessedAt": "2026-11-15",
+            "line": "1.27",
+            "firstReleased": "2026-08-19"
+          }
+        ],
+        "confidence": "medium",
+        "modelVersion": "1.0.0",
+        "dataVersion": "2026.11.28"
+      }
+    ]
+  },
+  {
+    "id": "spdx-2-no-predictions",
+    "spec": [
+      "ELF-SBOM-06"
+    ],
+    "profiles": [
+      "sbom-lifecycle"
+    ],
+    "format": "spdx-2",
+    "operation": "read-predictions",
+    "document": {
+      "spdxVersion": "SPDX-2.3",
+      "packages": [
+        {
+          "SPDXID": "SPDXRef-go",
+          "name": "go",
+          "versionInfo": "1.26.0"
+        }
+      ]
+    },
+    "expected": []
+  },
+  {
+    "id": "spdx-3-predictions",
+    "spec": [
+      "ELF-SBOM-06"
+    ],
+    "profiles": [
+      "sbom-lifecycle"
+    ],
+    "format": "spdx-3",
+    "operation": "read-predictions",
+    "document": {
+      "@context": "https://spdx.org/rdf/3.0.1/spdx-context.jsonld",
+      "@graph": [
+        {
+          "type": "software_Package",
+          "spdxId": "https://example.test/go",
+          "name": "go",
+          "software_packageUrl": "pkg:generic/golang@1.26.0"
+        },
+        {
+          "type": "Annotation",
+          "spdxId": "urn:ebb:lifecycle:prediction:https%3A%2F%2Fexample.test%2Fgo",
+          "annotationType": "other",
+          "contentType": "application/json",
+          "subject": "https://example.test/go",
+          "statement": "{\"profile\":\"ebb:lifecycle:prediction\",\"prediction\":{\"purl\":\"pkg:generic/golang\",\"line\":\"1.26\",\"lineVers\":\"vers:golang/>=1.26.0|<1.27.0\",\"method\":\"policy\",\"predictedEnd\":{\"date\":\"2027-02-15\",\"low\":\"2027-01-25\",\"high\":\"2027-03-07\",\"precision\":\"month\"},\"evidence\":[{\"kind\":\"policy\",\"url\":\"https://go.dev/doc/devel/release\",\"accessedAt\":\"2026-11-28\"},{\"kind\":\"schedule\",\"url\":\"https://github.com/golang/go/blob/master/doc/next/1-intro.md\",\"accessedAt\":\"2026-11-28\",\"line\":\"1.28\",\"firstReleased\":\"2027-02\"},{\"kind\":\"history\",\"url\":\"https://go.dev/doc/devel/release\",\"accessedAt\":\"2026-11-15\",\"line\":\"1.27\",\"firstReleased\":\"2026-08-19\"}],\"confidence\":\"medium\",\"modelVersion\":\"1.0.0\",\"dataVersion\":\"2026.11.28\"}}",
+          "creationInfo": {
+            "type": "CreationInfo",
+            "specVersion": "3.0.1",
+            "createdBy": [
+              "urn:ebb:lifecycle:annotator"
+            ],
+            "created": "2026-12-04T12:00:00Z"
+          }
+        }
+      ]
+    },
+    "expected": [
+      {
+        "purl": "pkg:generic/golang",
+        "line": "1.26",
+        "lineVers": "vers:golang/>=1.26.0|<1.27.0",
+        "method": "policy",
+        "predictedEnd": {
+          "date": "2027-02-15",
+          "low": "2027-01-25",
+          "high": "2027-03-07",
+          "precision": "month"
+        },
+        "evidence": [
+          {
+            "kind": "policy",
+            "url": "https://go.dev/doc/devel/release",
+            "accessedAt": "2026-11-28"
+          },
+          {
+            "kind": "schedule",
+            "url": "https://github.com/golang/go/blob/master/doc/next/1-intro.md",
+            "accessedAt": "2026-11-28",
+            "line": "1.28",
+            "firstReleased": "2027-02"
+          },
+          {
+            "kind": "history",
+            "url": "https://go.dev/doc/devel/release",
+            "accessedAt": "2026-11-15",
+            "line": "1.27",
+            "firstReleased": "2026-08-19"
+          }
+        ],
+        "confidence": "medium",
+        "modelVersion": "1.0.0",
+        "dataVersion": "2026.11.28"
+      }
+    ]
+  },
+  {
+    "id": "spdx-3-no-predictions",
+    "spec": [
+      "ELF-SBOM-06"
+    ],
+    "profiles": [
+      "sbom-lifecycle"
+    ],
+    "format": "spdx-3",
+    "operation": "read-predictions",
+    "document": {
+      "@context": "https://spdx.org/rdf/3.0.1/spdx-context.jsonld",
+      "@graph": [
+        {
+          "type": "software_Package",
+          "spdxId": "https://example.test/go",
+          "name": "go",
+          "software_packageUrl": "pkg:generic/golang@1.26.0"
+        }
+      ]
+    },
+    "expected": []
   }
 ]

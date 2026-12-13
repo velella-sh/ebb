@@ -1,6 +1,6 @@
 ---
 title: SBOM enrichment
-description: Add offline lifecycle evidence to CycloneDX and SPDX software bills of materials.
+description: Read components from, check, and add offline lifecycle evidence and predictions to CycloneDX and SPDX software bills of materials.
 layout: doc
 permalink: /sbom/
 ---
@@ -64,6 +64,47 @@ console.log(summary);
 ```
 
 The CLI and calls without this option use Ebb's active dataset.
+
+## Lifecycle predictions
+
+Predictions are planning estimates, separate from the authoritative evidence above. Pass `--predictions` to the CLI or `{ predictions: true }` to `enrichSbom` to write the [prediction](formats/prediction.v1.md) for each component whose release falls in a predicted line. A prediction never changes a lifecycle verdict. Without the option, enrichment leaves existing prediction fields untouched. With it, each run replaces the previous prediction and removes one that no longer applies. Predictions come from the packaged table, so a caller-owned `ebb` instance receives none.
+
+| Format | Where the prediction is stored |
+| --- | --- |
+| CycloneDX 1.3–1.7 JSON | A component property named `ebb:lifecycle:prediction` whose value is the prediction JSON. |
+| SPDX 2.3 JSON | A package annotation by `Organization: Ebb` with `annotationType: "OTHER"` and a `comment` of `{"profile":"ebb:lifecycle:prediction","prediction":{…}}`. |
+| SPDX 3.0 JSON-LD | An `Annotation` node with `spdxId` `urn:ebb:lifecycle:prediction:<encoded-subject>` whose `statement` is the same JSON text. |
+
+[ELF-SBOM-06](spec/mapping.md#elf-sbom-06) defines these fields.
+
+## Read and check an SBOM
+
+`readSbom` and `checkSbom` are also available from `@velella/ebb/sbom`. They read CycloneDX 1.3–1.7 JSON, SPDX 2.3 JSON and SPDX 3.0 JSON-LD from a parsed object or JSON text. They never change the document.
+
+```ts
+import { checkSbom, readSbom } from "@velella/ebb/sbom";
+
+const bom = {
+  bomFormat: "CycloneDX",
+  specVersion: "1.6",
+  version: 1,
+  components: [{ type: "library", name: "CPython", purl: "pkg:generic/python@3.10.14" }],
+};
+
+const { components } = readSbom(bom);
+// { name, purl, version, id, pointer, purlPointer, versionPointer, predictions }
+
+const { components: checked, summary, unidentified } = checkSbom(bom);
+for (const { component, result } of checked) {
+  console.log(component.pointer, result?.status);
+}
+```
+
+Each component carries RFC 6901 JSON Pointers: `pointer` for the component object, `purlPointer` for its Package URL and `versionPointer` for a declared version. The empty pointer is a compact SPDX 3 document that is itself a package. A version that appears only inside the Package URL has no `versionPointer`. Components come in document order. For CycloneDX that is `metadata.component`, then `components` with nested `components` and `pedigree` entries after their parents. Components with no Package URL are included.
+
+`checkSbom` passes each identifiable component to `checkAll` and keeps the result on its component. `purl` and `release` give the canonical Package URL and the release that were checked, and `prediction` the packaged estimate when one applies. A component whose Package URL or version is missing, invalid or inconsistent is listed in `unidentified` and has no `result`. `summary` counts the checked components only. Pass `{ ebb }` with an offline `createEbb` instance to check against your own dataset. Predictions are omitted for it.
+
+XML (CycloneDX XML, SPDX RDF/XML) and SPDX tag-value are not read. Both are rejected with an error that names the format. Convert them to JSON first.
 
 ## CycloneDX compatibility
 

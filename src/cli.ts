@@ -325,13 +325,18 @@ function filterCheckAllByMinConfidence(outcome: CheckAllResult, minConfidence?: 
   };
 }
 
-const sbomUsage = "Usage: ebb sbom enrich <file> [--out <file>] [--format cyclonedx|spdx]";
+const sbomUsage = "Usage: ebb sbom enrich <file> [--out <file>] [--format cyclonedx|spdx] [--predictions]";
 
 async function runSbom(args: string[], io: CliIo): Promise<number> {
   try {
     const { values, positionals } = parseArgs({
       args,
-      options: { out: { type: "string" }, format: { type: "string" }, help: { type: "boolean", short: "h" } },
+      options: {
+        out: { type: "string" },
+        format: { type: "string" },
+        predictions: { type: "boolean" },
+        help: { type: "boolean", short: "h" },
+      },
       allowPositionals: true,
     });
     if (values.help) {
@@ -349,7 +354,7 @@ async function runSbom(args: string[], io: CliIo): Promise<number> {
     }
     const { enrichSbom } = await import("./sbom/index.js");
     const input: unknown = JSON.parse(readFileSync(file, "utf8"));
-    const { document, summary } = enrichSbom(input, format);
+    const { document, summary } = enrichSbom(input, format, undefined, { predictions: values.predictions === true });
     const output = `${JSON.stringify(document, null, 2)}\n`;
     const report = `${JSON.stringify(summary)}\n`;
     if (values.out !== undefined) {
