@@ -22,6 +22,25 @@
         }
       }
     },
+    "surfaces": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "required": ["id", "kind", "name", "description", "replacement", "guide", "announcedIn", "removeIn"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+          "kind": { "enum": ["action-input", "pre-commit-hook", "cli-output"] },
+          "name": { "type": "string", "minLength": 1 },
+          "description": { "type": "string", "minLength": 1 },
+          "replacement": { "type": "string", "minLength": 1 },
+          "guide": { "type": "string", "pattern": "^https://velella\\.sh/ebb/[a-z0-9-]+/(?:#[a-z0-9-]+)?$" },
+          "announcedIn": { "$ref": "#/$defs/version" },
+          "removeIn": { "$ref": "#/$defs/version" }
+        }
+      }
+    },
     "frozen": {
       "type": "array",
       "uniqueItems": true,
