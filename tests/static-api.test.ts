@@ -335,10 +335,13 @@ test("static API generation produces valid files matching JSON schema and size b
     assert.ok(openApiDoc.paths["/rules/{rule-id}.json"]);
     assert.ok(openApiDoc.paths["/{type}/{name}.json"]);
 
-    const { imageVariants, codenames } = JSON.parse(await readFile(join(tempDir, "index.json"), "utf8"));
+    const { imageVariants, codenames, releaseMetadata } = JSON.parse(
+      await readFile(join(tempDir, "index.json"), "utf8"),
+    );
     for (const [file, descriptor] of [
       ["image-variants", imageVariants],
       ["codenames", codenames],
+      ["release-metadata", releaseMetadata],
     ]) {
       const path = `${file}.json`;
       const published = await readFile(join(tempDir, path));

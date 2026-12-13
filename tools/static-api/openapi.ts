@@ -97,6 +97,13 @@ export const ENDPOINTS: EndpointSpec[] = [
     schemaRef: "./schemas/image-variants.v1.schema.json",
   },
   {
+    path: "/release-metadata.json",
+    summary: "npm and PyPI release metadata",
+    description: "Per-version publication dates and source-dated registry usage for covered npm and PyPI packages",
+    example: "/release-metadata.json",
+    schemaRef: "./schemas/release-metadata.v1.schema.json",
+  },
+  {
     path: "/codenames.json",
     summary: "Release codenames",
     description: "Upstream Debian, Ubuntu and Node.js LTS codenames mapped to release lines",
