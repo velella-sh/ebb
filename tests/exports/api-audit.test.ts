@@ -56,7 +56,17 @@ test("the built audit reports the old and current reference-day forms on the roo
   const rows = readApiAudit(packageDeclarations(process.cwd()));
   assert.deepEqual(
     [...new Set(rows.map(({ entryPoint }) => entryPoint))],
-    [".", "./predict", "./compat", "./image-variants", "./verify", "./pick-version", "./create", "./diff"],
+    [
+      ".",
+      "./predict",
+      "./compat",
+      "./image-variants",
+      "./verify",
+      "./pick-version",
+      "./create",
+      "./diff",
+      "./vers/pep440",
+    ],
   );
   const check = rows.find(({ entryPoint, name }) => entryPoint === "." && name === "check");
   assert.equal(check?.kind, "function");

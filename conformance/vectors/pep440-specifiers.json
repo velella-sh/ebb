@@ -1,0 +1,1154 @@
+{
+  "reference": {
+    "implementation": "packaging",
+    "version": "26.4"
+  },
+  "vectors": [
+    {
+      "id": "compatible-01",
+      "version": "2.2.5",
+      "specifier": "~=2.2.0",
+      "expected": true
+    },
+    {
+      "id": "compatible-02",
+      "version": "2.3.0",
+      "specifier": "~=2.2.0",
+      "expected": false
+    },
+    {
+      "id": "compatible-03",
+      "version": "2.2.0",
+      "specifier": "~=2.2.1",
+      "expected": false
+    },
+    {
+      "id": "compatible-04",
+      "version": "2.9",
+      "specifier": "~=2.2",
+      "expected": true
+    },
+    {
+      "id": "compatible-05",
+      "version": "3.0",
+      "specifier": "~=2.2",
+      "expected": false
+    },
+    {
+      "id": "compatible-06",
+      "version": "1.4.5",
+      "specifier": "~=1.4.5",
+      "expected": true
+    },
+    {
+      "id": "compatible-07",
+      "version": "1.4.6",
+      "specifier": "~=1.4.5",
+      "expected": true
+    },
+    {
+      "id": "compatible-08",
+      "version": "1.5.0",
+      "specifier": "~=1.4.5",
+      "expected": false
+    },
+    {
+      "id": "compatible-09",
+      "version": "2.2.0.post1",
+      "specifier": "~=2.2",
+      "expected": true
+    },
+    {
+      "id": "compatible-10",
+      "version": "1!2.2",
+      "specifier": "~=2.2",
+      "expected": false
+    },
+    {
+      "id": "compatible-11",
+      "version": "2.2",
+      "specifier": "~=1!2.2",
+      "expected": false
+    },
+    {
+      "id": "compatible-12",
+      "version": "2.2.1",
+      "specifier": "~=2.2.post3",
+      "expected": true
+    },
+    {
+      "id": "compatible-13",
+      "version": "2.2.0.post4",
+      "specifier": "~=2.2.post3",
+      "expected": true
+    },
+    {
+      "id": "compatible-14",
+      "version": "2.0",
+      "specifier": "~=2",
+      "expected": "invalid"
+    },
+    {
+      "id": "compatible-15",
+      "version": "2.0",
+      "specifier": "~=2.0+local",
+      "expected": "invalid"
+    },
+    {
+      "id": "compatible-16",
+      "version": "1.1",
+      "specifier": "~=1.0.0",
+      "expected": false
+    },
+    {
+      "id": "wildcard-01",
+      "version": "1.2.3",
+      "specifier": "==1.2.*",
+      "expected": true
+    },
+    {
+      "id": "wildcard-02",
+      "version": "1.3.0",
+      "specifier": "==1.2.*",
+      "expected": false
+    },
+    {
+      "id": "wildcard-03",
+      "version": "1.2",
+      "specifier": "==1.2.*",
+      "expected": true
+    },
+    {
+      "id": "wildcard-04",
+      "version": "1.2.0.0",
+      "specifier": "==1.2.*",
+      "expected": true
+    },
+    {
+      "id": "wildcard-05",
+      "version": "1.2",
+      "specifier": "==1.2.0.*",
+      "expected": true
+    },
+    {
+      "id": "wildcard-06",
+      "version": "1.2.1",
+      "specifier": "==1.2.0.*",
+      "expected": false
+    },
+    {
+      "id": "wildcard-07",
+      "version": "1!1.2",
+      "specifier": "==1.2.*",
+      "expected": false
+    },
+    {
+      "id": "wildcard-08",
+      "version": "1.2+local",
+      "specifier": "==1.2.*",
+      "expected": true
+    },
+    {
+      "id": "wildcard-09",
+      "version": "1.2.post1",
+      "specifier": "==1.2.*",
+      "expected": true
+    },
+    {
+      "id": "wildcard-10",
+      "version": "1.2.0",
+      "specifier": "!=1.2.*",
+      "expected": false
+    },
+    {
+      "id": "wildcard-11",
+      "version": "1.3",
+      "specifier": "!=1.2.*",
+      "expected": true
+    },
+    {
+      "id": "wildcard-12",
+      "version": "1.2a1",
+      "specifier": "==1.2.*",
+      "expected": true
+    },
+    {
+      "id": "wildcard-13",
+      "version": "1.2a1",
+      "specifier": "==1.2a1.*",
+      "expected": "invalid"
+    },
+    {
+      "id": "wildcard-14",
+      "version": "1.2",
+      "specifier": "==1.*",
+      "expected": true
+    },
+    {
+      "id": "wildcard-15",
+      "version": "10.0",
+      "specifier": "==1.*",
+      "expected": false
+    },
+    {
+      "id": "wildcard-16",
+      "version": "1.2",
+      "specifier": "==1.2.*.*",
+      "expected": "invalid"
+    },
+    {
+      "id": "wildcard-17",
+      "version": "1.2",
+      "specifier": "==1.*.2",
+      "expected": "invalid"
+    },
+    {
+      "id": "wildcard-18",
+      "version": "1.2+local",
+      "specifier": "==1.2.*+local",
+      "expected": "invalid"
+    },
+    {
+      "id": "equality-01",
+      "version": "1.0",
+      "specifier": "==1.0",
+      "expected": true
+    },
+    {
+      "id": "equality-02",
+      "version": "1.0.0",
+      "specifier": "==1.0",
+      "expected": true
+    },
+    {
+      "id": "equality-03",
+      "version": "1.0.1",
+      "specifier": "==1.0",
+      "expected": false
+    },
+    {
+      "id": "equality-04",
+      "version": "1.0+local",
+      "specifier": "==1.0",
+      "expected": true
+    },
+    {
+      "id": "equality-05",
+      "version": "1.0",
+      "specifier": "==1.0+local",
+      "expected": false
+    },
+    {
+      "id": "equality-06",
+      "version": "1.0+local",
+      "specifier": "==1.0+local",
+      "expected": true
+    },
+    {
+      "id": "equality-07",
+      "version": "1.0+Local.1",
+      "specifier": "==1.0+local.1",
+      "expected": true
+    },
+    {
+      "id": "equality-08",
+      "version": "1.0+local.2",
+      "specifier": "==1.0+local.1",
+      "expected": false
+    },
+    {
+      "id": "equality-09",
+      "version": "v1.0",
+      "specifier": "==1.0",
+      "expected": true
+    },
+    {
+      "id": "equality-10",
+      "version": "1.0-1",
+      "specifier": "==1.0.post1",
+      "expected": true
+    },
+    {
+      "id": "equality-11",
+      "version": "1.0c1",
+      "specifier": "==1.0rc1",
+      "expected": true
+    },
+    {
+      "id": "equality-12",
+      "version": "1.0.RC1",
+      "specifier": "==1.0rc1",
+      "expected": true
+    },
+    {
+      "id": "equality-13",
+      "version": "1.0alpha1",
+      "specifier": "==1.0a1",
+      "expected": true
+    },
+    {
+      "id": "equality-14",
+      "version": "1.0",
+      "specifier": "==1.0.0",
+      "expected": true
+    },
+    {
+      "id": "equality-15",
+      "version": "1!1.0",
+      "specifier": "==1.0",
+      "expected": false
+    },
+    {
+      "id": "equality-16",
+      "version": "1.0",
+      "specifier": "!=1.0",
+      "expected": false
+    },
+    {
+      "id": "equality-17",
+      "version": "1.1",
+      "specifier": "!=1.0",
+      "expected": true
+    },
+    {
+      "id": "equality-18",
+      "version": "1.0+local",
+      "specifier": "!=1.0",
+      "expected": false
+    },
+    {
+      "id": "equality-19",
+      "version": "1.0+local",
+      "specifier": "!=1.0+other",
+      "expected": true
+    },
+    {
+      "id": "equality-20",
+      "version": "1.0.post1",
+      "specifier": "===1.0.post1",
+      "expected": true
+    },
+    {
+      "id": "equality-21",
+      "version": "1.0.0",
+      "specifier": "===1.0",
+      "expected": false
+    },
+    {
+      "id": "equality-22",
+      "version": "1.0",
+      "specifier": "===1.0",
+      "expected": true
+    },
+    {
+      "id": "equality-23",
+      "version": "1.0",
+      "specifier": "===1.0.0",
+      "expected": false
+    },
+    {
+      "id": "equality-24",
+      "version": "1.0+LOCAL",
+      "specifier": "===1.0+local",
+      "expected": true
+    },
+    {
+      "id": "equality-25",
+      "version": "1.0",
+      "specifier": "=== 1.0",
+      "expected": true
+    },
+    {
+      "id": "equality-26",
+      "version": "foo",
+      "specifier": "===foo",
+      "expected": true
+    },
+    {
+      "id": "equality-27",
+      "version": "foo",
+      "specifier": "===FOO",
+      "expected": true
+    },
+    {
+      "id": "equality-28",
+      "version": "foo",
+      "specifier": "",
+      "expected": true
+    },
+    {
+      "id": "equality-29",
+      "version": "v1.0",
+      "specifier": "===v1.0",
+      "expected": true
+    },
+    {
+      "id": "equality-30",
+      "version": "1.0.0",
+      "specifier": "===1.0.0,>=1.0",
+      "expected": true
+    },
+    {
+      "id": "equality-31",
+      "version": "foo",
+      "specifier": "===foo,>=1.0",
+      "expected": false
+    },
+    {
+      "id": "ordered-01",
+      "version": "1.0",
+      "specifier": ">=1.0",
+      "expected": true
+    },
+    {
+      "id": "ordered-02",
+      "version": "0.9",
+      "specifier": ">=1.0",
+      "expected": false
+    },
+    {
+      "id": "ordered-03",
+      "version": "1.0+local",
+      "specifier": ">=1.0",
+      "expected": true
+    },
+    {
+      "id": "ordered-04",
+      "version": "1.0",
+      "specifier": "<=1.0",
+      "expected": true
+    },
+    {
+      "id": "ordered-05",
+      "version": "1.0+local",
+      "specifier": "<=1.0",
+      "expected": true
+    },
+    {
+      "id": "ordered-06",
+      "version": "1.1",
+      "specifier": "<=1.0",
+      "expected": false
+    },
+    {
+      "id": "ordered-07",
+      "version": "0.9",
+      "specifier": "<1.0",
+      "expected": true
+    },
+    {
+      "id": "ordered-08",
+      "version": "1.0",
+      "specifier": "<1.0",
+      "expected": false
+    },
+    {
+      "id": "ordered-09",
+      "version": "1.0.post1",
+      "specifier": ">1.0",
+      "expected": false
+    },
+    {
+      "id": "ordered-10",
+      "version": "1.0.post1",
+      "specifier": ">1.0.post0",
+      "expected": true
+    },
+    {
+      "id": "ordered-11",
+      "version": "1.0.post2",
+      "specifier": ">1.0.post1",
+      "expected": true
+    },
+    {
+      "id": "ordered-12",
+      "version": "1.0+local",
+      "specifier": ">1.0",
+      "expected": false
+    },
+    {
+      "id": "ordered-13",
+      "version": "1.1+local",
+      "specifier": ">1.0",
+      "expected": true
+    },
+    {
+      "id": "ordered-14",
+      "version": "1.0",
+      "specifier": ">1.0",
+      "expected": false
+    },
+    {
+      "id": "ordered-15",
+      "version": "1.1",
+      "specifier": ">1.0",
+      "expected": true
+    },
+    {
+      "id": "ordered-16",
+      "version": "2.0",
+      "specifier": ">1!1.0",
+      "expected": false
+    },
+    {
+      "id": "ordered-17",
+      "version": "1!1.0",
+      "specifier": ">2.0",
+      "expected": true
+    },
+    {
+      "id": "ordered-18",
+      "version": "1.0.0.0",
+      "specifier": "<=1",
+      "expected": true
+    },
+    {
+      "id": "ordered-19",
+      "version": "2.0",
+      "specifier": "<2.0.0",
+      "expected": false
+    },
+    {
+      "id": "ordered-20",
+      "version": "1.9.9",
+      "specifier": "<2.0.0",
+      "expected": true
+    },
+    {
+      "id": "ordered-21",
+      "version": "1.0.post1",
+      "specifier": "<=1.0",
+      "expected": false
+    },
+    {
+      "id": "ordered-22",
+      "version": "1.0",
+      "specifier": ">=1.0.post1",
+      "expected": false
+    },
+    {
+      "id": "ordered-23",
+      "version": "1.0.post1",
+      "specifier": ">=1.0.post1",
+      "expected": true
+    },
+    {
+      "id": "prerelease-01",
+      "version": "2.0rc1",
+      "specifier": "<2.0",
+      "expected": false
+    },
+    {
+      "id": "prerelease-02",
+      "version": "2.0rc1",
+      "specifier": "<=2.0",
+      "expected": true
+    },
+    {
+      "id": "prerelease-03",
+      "version": "2.0rc1",
+      "specifier": "<2.0rc2",
+      "expected": true
+    },
+    {
+      "id": "prerelease-04",
+      "version": "2.0rc1",
+      "specifier": ">=1.0",
+      "expected": true
+    },
+    {
+      "id": "prerelease-05",
+      "version": "2.0rc1",
+      "specifier": ">=2.0rc1",
+      "expected": true
+    },
+    {
+      "id": "prerelease-06",
+      "version": "2.0rc2",
+      "specifier": ">=2.0rc1",
+      "expected": true
+    },
+    {
+      "id": "prerelease-07",
+      "version": "2.0a1",
+      "specifier": ">=2.0rc1",
+      "expected": false
+    },
+    {
+      "id": "prerelease-08",
+      "version": "1.5",
+      "specifier": ">=1.0a1",
+      "expected": true
+    },
+    {
+      "id": "prerelease-09",
+      "version": "2.0.dev1",
+      "specifier": ">=1.0",
+      "expected": true
+    },
+    {
+      "id": "prerelease-10",
+      "version": "2.0.dev1",
+      "specifier": ">=2.0.dev0",
+      "expected": true
+    },
+    {
+      "id": "prerelease-11",
+      "version": "2.0.dev1",
+      "specifier": "<2.0",
+      "expected": false
+    },
+    {
+      "id": "prerelease-12",
+      "version": "1.0rc1",
+      "specifier": "!=1.0rc1",
+      "expected": false
+    },
+    {
+      "id": "prerelease-13",
+      "version": "1.0rc1",
+      "specifier": "!=1.0",
+      "expected": true
+    },
+    {
+      "id": "prerelease-14",
+      "version": "1.0rc1",
+      "specifier": "==1.0rc1",
+      "expected": true
+    },
+    {
+      "id": "prerelease-15",
+      "version": "1.0rc1",
+      "specifier": "==1.*",
+      "expected": true
+    },
+    {
+      "id": "prerelease-16",
+      "version": "1.0rc1",
+      "specifier": ">1.0a1",
+      "expected": true
+    },
+    {
+      "id": "prerelease-17",
+      "version": "1.0rc1",
+      "specifier": "<2.0",
+      "expected": true
+    },
+    {
+      "id": "prerelease-18",
+      "version": "1.0.post1.dev1",
+      "specifier": ">=1.0",
+      "expected": true
+    },
+    {
+      "id": "prerelease-19",
+      "version": "1.0a1",
+      "specifier": ">=1.0a1,<2",
+      "expected": true
+    },
+    {
+      "id": "prerelease-20",
+      "version": "1.0a1",
+      "specifier": ">=0.5,<2",
+      "expected": true
+    },
+    {
+      "id": "prerelease-21",
+      "version": "1.5a1",
+      "specifier": ">=1.0a1,<2.0",
+      "expected": true
+    },
+    {
+      "id": "prerelease-22",
+      "version": "1.0",
+      "specifier": ">=1.0a1,<2.0",
+      "expected": true
+    },
+    {
+      "id": "prerelease-23",
+      "version": "1.0a1.post1",
+      "specifier": ">=1.0a1",
+      "expected": true
+    },
+    {
+      "id": "prerelease-24",
+      "version": "1.0.dev3",
+      "specifier": "~=1.0.dev1",
+      "expected": true
+    },
+    {
+      "id": "prerelease-25",
+      "version": "1.0.dev3",
+      "specifier": "<1.0.dev4",
+      "expected": true
+    },
+    {
+      "id": "prerelease-26",
+      "version": "1.0.dev3",
+      "specifier": ">1.0.dev2",
+      "expected": true
+    },
+    {
+      "id": "prerelease-27",
+      "version": "1.0a1",
+      "specifier": "!=1.0a2",
+      "expected": true
+    },
+    {
+      "id": "prerelease-28",
+      "version": "1.0a1",
+      "specifier": "<1.0",
+      "expected": false
+    },
+    {
+      "id": "prerelease-29",
+      "version": "1.0a1",
+      "specifier": ">0.9",
+      "expected": true
+    },
+    {
+      "id": "combined-01",
+      "version": "1.5",
+      "specifier": ">=1.0,<2.0",
+      "expected": true
+    },
+    {
+      "id": "combined-02",
+      "version": "2.0",
+      "specifier": ">=1.0,<2.0",
+      "expected": false
+    },
+    {
+      "id": "combined-03",
+      "version": "1.0",
+      "specifier": ">=1.0,<2.0",
+      "expected": true
+    },
+    {
+      "id": "combined-04",
+      "version": "0.9",
+      "specifier": ">=1.0,<2.0",
+      "expected": false
+    },
+    {
+      "id": "combined-05",
+      "version": "1.5",
+      "specifier": ">=1.0, <2.0",
+      "expected": true
+    },
+    {
+      "id": "combined-06",
+      "version": "1.5",
+      "specifier": ">= 1.0 , < 2.0",
+      "expected": true
+    },
+    {
+      "id": "combined-07",
+      "version": "1.5",
+      "specifier": ">=1.0,<2.0,!=1.5",
+      "expected": false
+    },
+    {
+      "id": "combined-08",
+      "version": "1.5.1",
+      "specifier": ">=1.0,<2.0,!=1.5.*",
+      "expected": false
+    },
+    {
+      "id": "combined-09",
+      "version": "1.6",
+      "specifier": ">=1.0,<2.0,!=1.5.*",
+      "expected": true
+    },
+    {
+      "id": "combined-10",
+      "version": "1.5",
+      "specifier": "~=1.2,!=1.5",
+      "expected": false
+    },
+    {
+      "id": "combined-11",
+      "version": "1.7",
+      "specifier": "~=1.2,!=1.5",
+      "expected": true
+    },
+    {
+      "id": "combined-12",
+      "version": "1.5",
+      "specifier": ">=1.0,<2.0,",
+      "expected": true
+    },
+    {
+      "id": "combined-13",
+      "version": "1.5",
+      "specifier": ",>=1.0",
+      "expected": true
+    },
+    {
+      "id": "combined-14",
+      "version": "3.0",
+      "specifier": ">=1.0,<2.0",
+      "expected": false
+    },
+    {
+      "id": "combined-15",
+      "version": "1.2.3",
+      "specifier": "~=1.2.0,==1.2.*",
+      "expected": true
+    },
+    {
+      "id": "combined-16",
+      "version": "1.3.0",
+      "specifier": "~=1.2.0,==1.2.*",
+      "expected": false
+    },
+    {
+      "id": "combined-17",
+      "version": "1.5",
+      "specifier": ">=2.0,<1.0",
+      "expected": false
+    },
+    {
+      "id": "combined-18",
+      "version": "1.0",
+      "specifier": "==1.0,>=1.0,<=1.0",
+      "expected": true
+    },
+    {
+      "id": "combined-19",
+      "version": "1.5",
+      "specifier": ">=1.0,>=1.2",
+      "expected": true
+    },
+    {
+      "id": "combined-20",
+      "version": "1.1",
+      "specifier": ">=1.0,>=1.2",
+      "expected": false
+    },
+    {
+      "id": "combined-21",
+      "version": "1.5",
+      "specifier": "",
+      "expected": true
+    },
+    {
+      "id": "combined-22",
+      "version": "1.5",
+      "specifier": "   ",
+      "expected": true
+    },
+    {
+      "id": "combined-23",
+      "version": "1.5a1",
+      "specifier": "",
+      "expected": true
+    },
+    {
+      "id": "combined-24",
+      "version": "1.5a1",
+      "specifier": ",,",
+      "expected": true
+    },
+    {
+      "id": "combined-25",
+      "version": "1.5",
+      "specifier": ">=1.0,,<2.0",
+      "expected": true
+    },
+    {
+      "id": "combined-26",
+      "version": "1.5",
+      "specifier": ">=1.0,~=1.4,<2.0,!=1.5.1",
+      "expected": true
+    },
+    {
+      "id": "combined-27",
+      "version": "2!1.0",
+      "specifier": ">=1.0,<2.0",
+      "expected": false
+    },
+    {
+      "id": "combined-28",
+      "version": "2!1.0",
+      "specifier": ">=2!0.5,<2!2.0",
+      "expected": true
+    },
+    {
+      "id": "malformed-01",
+      "version": "1.0",
+      "specifier": "1.0",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-02",
+      "version": "1.0",
+      "specifier": "=1.0",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-03",
+      "version": "1.0",
+      "specifier": "=>1.0",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-04",
+      "version": "1.0",
+      "specifier": ">=>1.0",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-05",
+      "version": "1.0",
+      "specifier": ">=",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-06",
+      "version": "1.0",
+      "specifier": "~=1",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-07",
+      "version": "1.0",
+      "specifier": "~=1.*",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-08",
+      "version": "1.0",
+      "specifier": ">=1.0.*",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-09",
+      "version": "1.0",
+      "specifier": "<1.*",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-10",
+      "version": "1.0",
+      "specifier": ">1.0+local",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-11",
+      "version": "1.0",
+      "specifier": ">=1.0+local",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-12",
+      "version": "1.0",
+      "specifier": "<=1.0+local",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-13",
+      "version": "1.0",
+      "specifier": "<1.0+local",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-14",
+      "version": "1.0",
+      "specifier": "~=1.0+local",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-15",
+      "version": "1.0",
+      "specifier": "==1.0.*+local",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-16",
+      "version": "1.0",
+      "specifier": "==1.0+local.*",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-17",
+      "version": "1.0",
+      "specifier": "==1.0.*.1",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-18",
+      "version": "1.0",
+      "specifier": "==1.0.post.*",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-19",
+      "version": "1.0",
+      "specifier": "==foo",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-20",
+      "version": "1.0",
+      "specifier": ">=1.0 <2.0",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-21",
+      "version": "1.0",
+      "specifier": ">=1.0;<2.0",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-22",
+      "version": "1.0",
+      "specifier": "==1.0 2",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-23",
+      "version": "1.0",
+      "specifier": ">=1..0",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-24",
+      "version": "1.0",
+      "specifier": ">=1.0.",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-25",
+      "version": "1.0",
+      "specifier": ">=.1",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-26",
+      "version": "1.0",
+      "specifier": "!",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-27",
+      "version": "1.0",
+      "specifier": "~",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-28",
+      "version": "1.0",
+      "specifier": ">=1.0rc",
+      "expected": true
+    },
+    {
+      "id": "malformed-29",
+      "version": "1.0",
+      "specifier": ">=1.0.dev",
+      "expected": true
+    },
+    {
+      "id": "malformed-30",
+      "version": "",
+      "specifier": ">=1.0",
+      "expected": false
+    },
+    {
+      "id": "malformed-31",
+      "version": "foo",
+      "specifier": ">=1.0",
+      "expected": false
+    },
+    {
+      "id": "malformed-32",
+      "version": "1.0.",
+      "specifier": ">=1.0",
+      "expected": false
+    },
+    {
+      "id": "malformed-33",
+      "version": "1..0",
+      "specifier": ">=1.0",
+      "expected": false
+    },
+    {
+      "id": "malformed-34",
+      "version": "1.0+",
+      "specifier": ">=1.0",
+      "expected": false
+    },
+    {
+      "id": "malformed-35",
+      "version": "1.0+local!",
+      "specifier": ">=1.0",
+      "expected": false
+    },
+    {
+      "id": "malformed-36",
+      "version": "1!",
+      "specifier": ">=1.0",
+      "expected": false
+    },
+    {
+      "id": "malformed-37",
+      "version": "!1.0",
+      "specifier": ">=1.0",
+      "expected": false
+    },
+    {
+      "id": "malformed-38",
+      "version": "1.0 1",
+      "specifier": ">=1.0",
+      "expected": false
+    },
+    {
+      "id": "malformed-39",
+      "version": "1.0-",
+      "specifier": ">=1.0",
+      "expected": false
+    },
+    {
+      "id": "malformed-40",
+      "version": "-1.0",
+      "specifier": ">=1.0",
+      "expected": false
+    },
+    {
+      "id": "malformed-41",
+      "version": "1.0.0.x",
+      "specifier": ">=1.0",
+      "expected": false
+    },
+    {
+      "id": "malformed-42",
+      "version": "1.0",
+      "specifier": "!=1.0.*.*",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-43",
+      "version": "1.0",
+      "specifier": "!=1.0.*foo",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-44",
+      "version": "1.0",
+      "specifier": "<=1.0.0.*",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-45",
+      "version": "1.0",
+      "specifier": "~=a.b",
+      "expected": "invalid"
+    },
+    {
+      "id": "malformed-46",
+      "version": "1.0",
+      "specifier": "==1.0a.*",
+      "expected": "invalid"
+    }
+  ]
+}

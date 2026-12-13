@@ -12,6 +12,7 @@ const entryPoints = [
   "./pick-version",
   "./create",
   "./diff",
+  "./vers/pep440",
 ];
 const identityNames = new Set(["purl", "purlOrName", "name", "ruleId", "identity", "component", "id"]);
 
