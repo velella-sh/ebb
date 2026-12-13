@@ -214,15 +214,14 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
         }),
     );
 
-    return effectiveAsOf === undefined
-      ? { schemaVersion: RESULT_SCHEMA_VERSION, status: statusFromMatches(matches), matches, version }
-      : {
-          schemaVersion: RESULT_SCHEMA_VERSION,
-          status: statusFromMatches(matches),
-          matches,
-          version,
-          asOf: effectiveAsOf,
-        };
+    return {
+      schemaVersion: RESULT_SCHEMA_VERSION,
+      status: statusFromMatches(matches),
+      matches,
+      version,
+      ...(effectiveAsOf !== undefined ? { asOf: effectiveAsOf } : {}),
+      ...(candidates.length === 0 ? { coverage: "none" as const } : {}),
+    };
   }
 
   function instanceRulesFor(purl: string, rulesOptions?: RulesForOptions): Rule[] {

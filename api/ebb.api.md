@@ -318,6 +318,7 @@ export function replacementsFor(purl: string, version: string): ReplacementItem[
 // @public @deprecated
 export interface Result {
     asOf?: string;
+    coverage?: "none";
     extendedSupportUntil?: string;
     matches: ResultMatch[];
     // Warning: (ae-forgotten-export) The symbol "RESULT_SCHEMA_VERSION" needs to be exported by the entry point index.d.ts

@@ -33,6 +33,10 @@ For example, the Ebb historical projection for Node.js 22 retains `scheduled` on
 
 A consumer MAY use a published, reviewed alias table to resolve different PURLs for the same component. It MUST preserve the data's stored PURL, version range and rule ID when evaluating an alias. For example, Ebb can look up `pkg:github/nodejs/node` against the stored identity `pkg:generic/nodejs`. CPE and endoflife.date product metadata are optional; consumers may ignore them. [Alias table and identifier policy](https://velella.sh/ebb/identifiers/)
 
+### ELF-MATCH-07
+
+A consumer MUST report one of three coverage outcomes for each evaluation: `affected` when one or more rules match, `not-affected` when the component has rules and none matches the version, and `no-data` when the component has no known rules. A consumer MUST give `no-data` a representation that differs from `not-affected`, such as a distinct status or a coverage field. A consumer MUST NOT change the meaning of an established status without announcing the change at least one release in advance. For example, a known Go version outside every rule is `not-affected`, and `pkg:npm/ebb-spec-unknown-example` is `no-data`.
+
 ## Conformance examples
 
 The examples use the current repository's rules. Each cites the requirement it exercises.
@@ -44,6 +48,8 @@ The examples use the current repository's rules. Each cites the requirement it e
   {"requirement":"ELF-MATCH-03","purl":"pkg:generic/golang","version":"1.25.4","kind":"affected","status":"unsupported"},
   {"requirement":"ELF-MATCH-03","purl":"pkg:generic/golang","version":"1.26.0","kind":"no-match","status":"ok"},
   {"requirement":"ELF-MATCH-03","purl":"pkg:npm/ebb-spec-unknown-example","version":"1.0.0","kind":"unknown","status":"ok"},
+  {"requirement":"ELF-MATCH-07","purl":"pkg:generic/golang","version":"1.26.0","kind":"not-affected","status":"ok"},
+  {"requirement":"ELF-MATCH-07","purl":"pkg:npm/ebb-spec-unknown-example","version":"1.0.0","kind":"no-data","status":"ok","coverage":"none"},
   {"requirement":"ELF-MATCH-05","purl":"pkg:generic/nodejs","version":"22.12.0","asOf":"2026-10-23","kind":"unknown-at-date","status":"ok"},
   {"requirement":"ELF-MATCH-05","purl":"pkg:generic/nodejs","version":"22.12.0","asOf":"2027-04-29","kind":"historical","status":"scheduled"},
   {"requirement":"ELF-MATCH-05","purl":"pkg:generic/nodejs","version":"22.12.0","asOf":"2027-04-30","kind":"historical","status":"end-of-life"},
@@ -56,7 +62,7 @@ The examples use the current repository's rules. Each cites the requirement it e
 | Behavior | Current implementation |
 | --- | --- |
 | Component identity | `check()` resolves a PURL through canonical normalization. The historical client's optional custom-rule array currently filters the supplied PURL text directly. |
-| Coverage result | The version-check result uses `ok` for both a known component with no matching rule and an unknown PURL. The candidate index distinguishes the two before comparing versions. |
+| Coverage result | The version-check result uses `ok` for both a known component with no matching rule and an unknown PURL, and sets `coverage: "none"` only for the unknown PURL. A call without a version returns `no-data` for it. See the [status contract](https://velella.sh/ebb/result-model/#status-contract). |
 | Version parsing | The version checker trims whitespace and removes a leading `v` and build metadata for common version spellings. The `pypi` comparator retains PEP 440 local version labels. A bounded comparison propagates an invalid-version error. The current wildcard containment path matches without invoking a scheme comparator. |
 | Evaluation date | The version checker's optional `asOf` parameter supplies the countdown reference. If extended support applies, it also adjusts the summary status relative to that deadline. The separate historical projection filters evidence by observation day and can present an effective event. Both preserve the stored rule. |
 | Display ordering | The wire-event precedence is described in the [event chapter](https://velella.sh/ebb/spec/events/#elf-event-03). The legacy result projects scheduled end of life, end of active support and end of extended support onto the same `scheduled` result value, so those results are ordered by deadline. |

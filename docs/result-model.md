@@ -23,6 +23,7 @@ Stability tags on `CheckResult` and `CheckMatch` match the JSDoc annotations in 
 | `version` | `string` | `@stable` | The version argument exactly as passed to `check` (not normalised). |
 | `asOf` | `string` (optional) | `@experimental` | The day `daysLeft` is measured from (`YYYY-MM-DD`), when supplied. Omitted for the two-argument call. |
 | `extendedSupportUntil` | `string` (optional) | `@experimental` | Date (`YYYY-MM-DD`) when extended or commercial support ends, when the component has extended support. |
+| `coverage` | `"none"` (optional) | `@experimental` | `"none"` when no rule is known for the component identity at any version, so `"ok"` is missing coverage and not evidence of support. Omitted when the component has rules. |
 
 ### `CheckMatch`
 
@@ -84,7 +85,7 @@ Scheduled release line with an explicit `asOf` day (`check("node", "22.12.0", "2
 }
 ```
 
-Supported or unknown package with no matching rule (`check("pkg:github/nodejs/node", "24.0.0")`):
+Known component with no rule for the version (`check("pkg:github/nodejs/node", "24.0.0")`) is `not-affected` in the [status contract](#status-contract):
 
 <!-- example: output result.v1.schema.json -->
 ```json
@@ -95,6 +96,33 @@ Supported or unknown package with no matching rule (`check("pkg:github/nodejs/no
   "version": "24.0.0"
 }
 ```
+
+Unknown component (`check("pkg:npm/this-package-is-not-in-ebb", "1.2.3")`) is `no-data`: the same `"ok"` status, plus `coverage: "none"`:
+
+<!-- example: output result.v1.schema.json -->
+```json
+{
+  "schemaVersion": 1,
+  "status": "ok",
+  "matches": [],
+  "version": "1.2.3",
+  "coverage": "none"
+}
+```
+
+## Status contract
+
+`check()` returns one of six `status` values. This set is frozen: a value is never renamed, and a meaning changes only after a release that announces it. [ELF-MATCH-07](https://velella.sh/ebb/spec/matching/#elf-match-07) defines the three outcomes a consumer reports.
+
+| Outcome | `status` | `matches` | `coverage` | Message to show |
+| --- | --- | --- | --- | --- |
+| `affected` | `deprecated`, `unsupported`, `end-of-life`, `removed` or `scheduled` | One or more | Omitted | The status and the matching rules' events and dates. |
+| `not-affected` | `ok` | Empty | Omitted | The component has rules and none matches this version. This is not a statement of support. |
+| `no-data` | `ok` | Empty | `"none"` | Ebb has no rules for this component. This is not evidence of support. |
+
+Without a version, `check()` returns `status: "no-data"` for a component with no rules, and `"version-dependent"` when a version is needed to decide. These statuses belong to the `VersionlessCheckResult` library response, not to the JSON result.
+
+**Announcement.** Release 0.2.4 adds `coverage` and keeps the meaning of every `status`. From 0.3.0, a component with no rules is planned to return `status: "no-data"` in the versioned result too. Until then, read `coverage` to tell `no-data` from `not-affected`; an `"ok"` result must not be presented as support when `coverage` is `"none"`.
 
 ## Field reference: `CheckResult`
 
@@ -185,6 +213,18 @@ Example:
 
 ```json
 "2029-06-30"
+```
+
+### `coverage`
+
+- **Stability:** `@experimental`
+- **Type:** `"none"` (optional)
+- **Meaning:** Present only when `status` is `"ok"` and no rule is known for the component identity at any version (the `no-data` outcome). Omitted for a known component, whether or not a rule matches this version.
+
+Example:
+
+```json
+"none"
 ```
 
 ## Field reference: `CheckMatch`
