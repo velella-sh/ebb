@@ -28,7 +28,7 @@
     {
       "if": { "properties": { "status": { "const": "ok" } }, "required": ["status"] },
       "then": { "properties": { "matches": { "type": "array", "maxItems": 0 } } },
-      "else": { "properties": { "matches": { "type": "array", "minItems": 1 } }, "not": { "required": ["coverage"] } }
+      "else": { "properties": { "matches": { "type": "array", "minItems": 1 } } }
     }
   ],
   "$defs": {
