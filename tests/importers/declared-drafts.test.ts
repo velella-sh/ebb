@@ -143,4 +143,12 @@ test("the candidate list is built from selections and the index with no manual s
     list.map(({ ecosystem, name }) => `${ecosystem}:${name}`),
     ["npm:fresh-package", "pypi:Fresh_One", "npm:@scope/indexed"],
   );
+  const names = ["a", "b", "c", "d", "e"];
+  const window = (turn: number) =>
+    autoCandidates({ npm: names, pypi: [] }, ["pkg:npm/indexed"], [], { size: 2, turn }).map(({ name }) => name);
+  assert.deepEqual(window(0), ["a", "b", "indexed"]);
+  assert.deepEqual(window(2), ["e", "a", "indexed"]);
+  // Three consecutive runs reach every package in the selection.
+  const reached = new Set([...window(0), ...window(1), ...window(2)]);
+  assert.deepEqual([...reached].sort(), ["a", "b", "c", "d", "e", "indexed"]);
 });

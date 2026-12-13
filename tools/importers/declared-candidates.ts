@@ -187,6 +187,7 @@ export function autoCandidates(
   selection: DeclaredSelection,
   indexed: readonly string[] = [],
   seed: readonly DeclaredCandidate[] = DECLARED_CANDIDATES,
+  batch?: { size: number; turn: number },
 ): readonly DeclaredCandidate[] {
   const all = new Map<string, DeclaredCandidate>();
   const add = (candidate: DeclaredCandidate) => {
@@ -194,9 +195,16 @@ export function autoCandidates(
     if (!all.has(key)) all.set(key, candidate);
   };
   for (const candidate of seed) add(candidate);
-  for (const ecosystem of ["npm", "pypi"] as const) {
-    for (const name of selection[ecosystem]) add({ ecosystem, name, reason: "In the popular package selection." });
-  }
+  // A run reads a rotating window of the selection so it fits the job's time limit and every package is reached in
+  // turn. Seeds and indexed projects are always read, so a dropped declaration is noticed every run.
+  const listed = (["npm", "pypi"] as const).flatMap((ecosystem) =>
+    selection[ecosystem].map((name) => ({ ecosystem, name })),
+  );
+  const start = batch && listed.length ? (batch.turn * batch.size) % listed.length : 0;
+  const window = batch
+    ? Array.from({ length: Math.min(batch.size, listed.length) }, (_, i) => listed[(start + i) % listed.length]!)
+    : listed;
+  for (const { ecosystem, name } of window) add({ ecosystem, name, reason: "In the popular package selection." });
   for (const component of indexed) {
     const parsed = componentName(component);
     if (parsed) add({ ...parsed, reason: "Already has a validated declaration in the index." });
