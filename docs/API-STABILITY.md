@@ -47,6 +47,8 @@ Resolved through the temporary `"./*"` export in [`package.json`](https://github
 
 | Entry point | Main exports / role | Notes |
 | --- | --- | --- |
+| `@velella/ebb/cle` | `readCle`, `LifecycleDocumentError` | Reads a CLE 1.0.0 page into rules and matches like `check()`. See [Reading CLE and OpenEoX](read-cle-openeox.md). |
+| `@velella/ebb/openeox` | `readOpenEox`, `LifecycleDocumentError` | Reads the experimental OpenEoX envelope the same way. |
 | `@velella/ebb/check-all` | `checkAll`, `isCheckAllError` | Use `checkAll` from `@velella/ebb`; `isCheckAllError` and the subpath itself are experimental. |
 | `@velella/ebb/replacement` | `replacementFor` | Use `replacementFor` from `@velella/ebb`. |
 | `@velella/ebb/result-compat` | `fromLookupProduct` | Experimental adapter from legacy `LookupResult` to `Result` (see [Result model](result-model.md)). |
