@@ -269,6 +269,15 @@
             "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
           }
         },
+        "releaseMetadata": {
+          "type": "object",
+          "required": ["path", "sha256"],
+          "additionalProperties": false,
+          "properties": {
+            "path": { "const": "release-metadata.json" },
+            "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+          }
+        },
         "components": {
           "type": "object",
           "additionalProperties": { "$ref": "#/$defs/indexComponent" }

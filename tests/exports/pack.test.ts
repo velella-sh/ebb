@@ -70,6 +70,7 @@ test("every exported entry point installs and loads cleanly from a packed tarbal
 
     const verifyScript = join(appDir, "verify.mjs");
     const imageVectors = JSON.parse(await readFile(join(repoRoot, "conformance/vectors/image-variants.json"), "utf8"));
+    const releaseVectors = JSON.parse(await readFile(join(repoRoot, "tests/release-metadata/vectors.json"), "utf8"));
     const infrastructureCases = JSON.parse(await readFile(join(repoRoot, "cases/infrastructure.json"), "utf8")).cases;
     await writeFile(
       verifyScript,
@@ -210,6 +211,21 @@ assert.deepEqual(images.nextCodename("debian", "missing"), { status: "unknown" }
 for (const { family, name, version } of ${JSON.stringify(imageVectors.codenames)}) {
   assert.equal(images.codename(family, name)?.version ?? null, version, name);
 }
+
+const releases = await import("@velella/ebb/release-metadata");
+for (const { purl, version, asOf, expected } of ${JSON.stringify(releaseVectors.cases)}) {
+  const actual = releases.releaseMetadata(purl, version, { asOf });
+  if (!expected) {
+    assert.deepEqual(actual, { status: "unknown" }, purl + version);
+    continue;
+  }
+  assert.equal(actual.status, "known");
+  assert.deepEqual([actual.releasedAt, actual.ageDays, "usage" in actual], [expected.releasedAt, expected.ageDays, expected.usage]);
+  assert.match(actual.source.url, /^https:\\/\\/(registry\\.npmjs\\.org|pypi\\.org)\\//);
+  assert.match(actual.source.accessedAt, /^\\d{4}-\\d{2}-\\d{2}$/);
+}
+const releaseTable = await readFile("node_modules/@velella/ebb/registry/tables/release-metadata.json");
+assert.ok(releaseTable.length < 262144, "release metadata table must stay within its 256 KiB budget");
 
 const mcp = await import("@velella/ebb/mcp");
 assert.equal(typeof mcp.McpServer, "function");

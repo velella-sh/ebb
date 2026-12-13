@@ -1,0 +1,163 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velella.sh/ebb/schemas/lifecycle/release-metadata.schema.json",
+  "title": "Ebb Lifecycle Format release metadata",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "rows"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "ebb.release-metadata.v1",
+      "description": "ELF-COMPONENT-04. Identifier of the wire format."
+    },
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "purl",
+          "source",
+          "releases"
+        ],
+        "properties": {
+          "purl": {
+            "type": "string",
+            "pattern": "^pkg:(npm|pypi)/[^\\s@?#]+$",
+            "description": "ELF-COMPONENT-04. Package identity without a version."
+          },
+          "source": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "url",
+              "accessedAt"
+            ],
+            "properties": {
+              "url": {
+                "type": "string",
+                "pattern": "^https://[^\\s]+$",
+                "description": "ELF-COMPONENT-04. HTTPS address of the source evidence."
+              },
+              "accessedAt": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "description": "ELF-COMPONENT-04. UTC calendar day the source was read."
+              }
+            },
+            "description": "ELF-COMPONENT-04. Source evidence for the release dates."
+          },
+          "releases": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "version",
+                "releasedAt"
+              ],
+              "properties": {
+                "version": {
+                  "type": "string",
+                  "minLength": 1,
+                  "description": "ELF-COMPONENT-04. Version as the registry spells it."
+                },
+                "releasedAt": {
+                  "type": "string",
+                  "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                  "description": "ELF-COMPONENT-04. UTC calendar day of the version's first publication."
+                }
+              }
+            },
+            "description": "ELF-COMPONENT-04. Dated versions of the package."
+          },
+          "usage": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "metric",
+              "scope",
+              "value",
+              "period",
+              "observedAt",
+              "source"
+            ],
+            "properties": {
+              "metric": {
+                "const": "downloads",
+                "description": "ELF-COMPONENT-04. What the number counts."
+              },
+              "scope": {
+                "enum": [
+                  "package",
+                  "version"
+                ],
+                "description": "ELF-COMPONENT-04. Whether the number covers the whole package or one version."
+              },
+              "value": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "ELF-COMPONENT-04. The count the registry published."
+              },
+              "period": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "start",
+                  "end"
+                ],
+                "properties": {
+                  "start": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "description": "ELF-COMPONENT-04. First UTC calendar day measured."
+                  },
+                  "end": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "description": "ELF-COMPONENT-04. Last UTC calendar day measured."
+                  }
+                },
+                "description": "ELF-COMPONENT-04. Inclusive measurement window."
+              },
+              "observedAt": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "description": "ELF-COMPONENT-04. UTC calendar day the number was read."
+              },
+              "source": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "url",
+                  "accessedAt"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "pattern": "^https://[^\\s]+$",
+                    "description": "ELF-COMPONENT-04. HTTPS address of the source evidence."
+                  },
+                  "accessedAt": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "description": "ELF-COMPONENT-04. UTC calendar day the source was read."
+                  }
+                },
+                "description": "ELF-COMPONENT-04. Registry endpoint that published the number."
+              }
+            },
+            "description": "ELF-COMPONENT-04. Optional registry-published usage. Omitted when the registry publishes none."
+          }
+        }
+      },
+      "description": "ELF-COMPONENT-04. Dated releases by package."
+    }
+  }
+}

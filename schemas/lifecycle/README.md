@@ -13,6 +13,7 @@ changes only additively. A breaking change needs a new wire format identifier. [
 | `runtime-support.schema.json` | A documented or declared `ebb.compat.v1` table. Build-tool compatibility reuses this schema. |
 | `image-variants.schema.json` | An `ebb.image-variants.v1` table. |
 | `codenames.schema.json` | An `ebb.codenames.v1` release-codename table. |
+| `release-metadata.schema.json` | An `ebb.release-metadata.v1` table of npm and PyPI release dates and optional usage. |
 | `declaration.schema.json` | A maintainer timetable or CLE pointer. Use `#/$defs/embedded` for a manifest object. |
 | `prediction.schema.json` | A separate prediction or an `ebb.prediction.v1` table. |
 
