@@ -13,8 +13,20 @@ interface Deprecation {
   removeIn: string;
 }
 
+interface SurfaceDeprecation {
+  id: string;
+  kind: string;
+  name: string;
+  description: string;
+  replacement: string;
+  guide: string;
+  announcedIn: string;
+  removeIn: string;
+}
+
 interface Register {
   entries: Deprecation[];
+  surfaces?: SurfaceDeprecation[];
   frozen: string[];
 }
 
@@ -33,6 +45,14 @@ export function parseRegister(value: unknown): Register {
     seen.add(key);
     if (compareStrictSemver(entry.announcedIn, entry.removeIn) >= 0) {
       throw new Error(`Removal version for ${key} must follow its announcement version.`);
+    }
+  }
+  const surfaceIds = new Set<string>();
+  for (const surface of value.surfaces ?? []) {
+    if (surfaceIds.has(surface.id)) throw new Error(`Duplicate surface deprecation ${surface.id}.`);
+    surfaceIds.add(surface.id);
+    if (compareStrictSemver(surface.announcedIn, surface.removeIn) >= 0) {
+      throw new Error(`Removal version for surface ${surface.id} must follow its announcement version.`);
     }
   }
   return value;

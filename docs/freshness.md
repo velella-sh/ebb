@@ -84,7 +84,6 @@ The GitHub Action uses bundled data or a verified bundle cached in the job. To r
   uses: velella-sh/ebb@v0
   with:
     file: bom.json
-    fail-on: deprecated
 ```
 
 ### 2. In CLI shell scripts

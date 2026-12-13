@@ -39,7 +39,7 @@ The [Lifecycle Format](docs/spec/README.md) has [schemas](docs/spec/schemas.md),
 - **Command Line (CLI)**: Inspect packages, query upcoming deadlines, find replacements, or audit CycloneDX SBOMs from the terminal. See [CLI Documentation](docs/cli.md).
 - **AI Coding Agents (MCP & Skills)**: Equip Claude Code, Cursor, Codex, and Gemini with proactive check-before-install guardrails. See [MCP Server](docs/mcp.md) and [Agent Skills](docs/skills.md).
 
-Coming from xeol? See the [one-minute migration guide](docs/from-xeol.md).
+Coming from xeol? See the [one-minute migration guide](docs/from-xeol.md). The Action `fail-on` input, the pre-commit hooks and the xeol replacement workflow are deprecated: see [Migrating off the deprecated CI entry points](docs/ci-surface-migration.md).
 
 ## Library Usage
 

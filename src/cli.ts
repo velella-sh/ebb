@@ -653,6 +653,10 @@ export async function runCli(
     }
 
     if (first === "check-all") {
+      const { ciNotice } = await import("./cli/ci-notices.js");
+      // pre-commit exports PRE_COMMIT=1 to hook entries.
+      if (process.env.PRE_COMMIT === "1") io.stderr.write(ciNotice("pre-commit-hook"));
+      if (format === "xeol-json") io.stderr.write(ciNotice("xeol-json"));
       const { checkAll } = await import("./check-all.js");
       const { dataStatus } = await import("./data-status.js");
       const { formatCheckAllOpenMetrics } = await import("./cli/format/openmetrics.js");
