@@ -34,7 +34,7 @@ test("a versionless check reports no-data for an unknown component and never ok"
   assert.equal(check("pkg:npm/ebb-spec-unknown-example").status, "no-data");
 });
 
-test("the result schema accepts coverage "none" and rejects other values", async () => {
+test("the result schema accepts coverage none and rejects other values", async () => {
   const { Ajv2020 } = await import("ajv/dist/2020.js");
   const validate = new Ajv2020({ strict: false }).compile(await readJson("schemas/result.v1.schema.json"));
   const base = { schemaVersion: 1, matches: [], version: "1.0.0" };
