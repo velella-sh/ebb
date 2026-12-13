@@ -44,6 +44,11 @@ export function declaredImporter(
         autoCandidates(
           await readSelection(repositoryRoot),
           (await readDeclarationIndex(repositoryRoot)).map(({ component }) => component),
+          undefined,
+          {
+            size: Number(process.env.EBB_DECLARED_BATCH ?? 800),
+            turn: Math.floor(context.now.getTime() / (7 * 24 * 3600 * 1000)),
+          },
         );
       const { declarations, notes, absent } = await readValidatedDeclarations(context, candidates);
       const day = isoDate(context.now);
