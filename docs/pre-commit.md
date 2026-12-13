@@ -7,6 +7,9 @@ permalink: /pre-commit/
 
 # Pre-commit Hook
 
+> [!WARNING]
+> The `ebb-sbom` and `ebb-purls` hooks are deprecated and will be removed in Ebb 0.4.0. They keep working and print a notice. See [Migrating off the deprecated CI entry points](https://velella.sh/ebb/ci-surface-migration/#pre-commit-hooks).
+
 Ebb provides lifecycle hooks for [pre-commit](https://pre-commit.com/) to verify that dependencies in committed SBOM files or Package URL lists have not reached end-of-life.
 
 ## Quickstart
@@ -16,7 +19,7 @@ Add Ebb to your repository's `.pre-commit-config.yaml`:
 ```yaml
 repos:
   - repo: https://github.com/velella-sh/ebb
-    rev: v0.2.1
+    rev: v0.2.4
     hooks:
       - id: ebb-sbom
 ```
@@ -26,7 +29,7 @@ You can also include `ebb-purls` if you maintain an explicit `.ebb-purls` list:
 ```yaml
 repos:
   - repo: https://github.com/velella-sh/ebb
-    rev: v0.2.1
+    rev: v0.2.4
     hooks:
       - id: ebb-sbom
       - id: ebb-purls
@@ -85,7 +88,7 @@ Both hooks default to `--fail-on end-of-life`. You can customize the threshold o
 ```yaml
 repos:
   - repo: https://github.com/velella-sh/ebb
-    rev: v0.2.1
+    rev: v0.2.4
     hooks:
       - id: ebb-sbom
         args: [--fail-on, deprecated]
@@ -106,7 +109,7 @@ Pass `--as-of` to evaluate lifecycle status relative to a specific target date (
 ```yaml
 repos:
   - repo: https://github.com/velella-sh/ebb
-    rev: v0.2.1
+    rev: v0.2.4
     hooks:
       - id: ebb-sbom
         args: [--fail-on, end-of-life, --as-of, "2026-12-31"]

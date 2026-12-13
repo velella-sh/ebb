@@ -25,6 +25,7 @@ jobs:
           output-file: "sbom.syft.json"
           format: "syft-json"
 
+      # Deprecated: removal in Ebb 0.4.0, see https://velella.sh/ebb/ci-surface-migration/#xeol-replacement-workflow
       # Step 2: Evaluate lifecycle with Ebb in place of xeol-action
       - name: Evaluate EOL status with Ebb
         run: |

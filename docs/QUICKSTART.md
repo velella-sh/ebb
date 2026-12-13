@@ -229,7 +229,6 @@ jobs:
         uses: velella-sh/ebb@v0
         with:
           file: bom.json
-          fail-on: deprecated
 ```
 
 ---
