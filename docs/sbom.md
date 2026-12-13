@@ -84,6 +84,13 @@ Predictions are planning estimates, separate from the authoritative evidence abo
 ```ts
 import { checkSbom, readSbom } from "@velella/ebb/sbom";
 
+const bom = {
+  bomFormat: "CycloneDX",
+  specVersion: "1.6",
+  version: 1,
+  components: [{ type: "library", name: "CPython", purl: "pkg:generic/python@3.10.14" }],
+};
+
 const { components } = readSbom(bom);
 // { name, purl, version, id, pointer, purlPointer, versionPointer, predictions }
 
