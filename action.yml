@@ -27,9 +27,9 @@ inputs:
     required: false
     default: ''
   fail-on:
-    description: 'Status threshold to fail on (scheduled, deprecated, unsupported, end-of-life, removed, error)'
+    description: 'Deprecated, to be removed in 0.4.0 (migration guide: https://velella.sh/ebb/ci-surface-migration/#github-action-fail-on). Status threshold to fail on (scheduled, deprecated, unsupported, end-of-life, removed, error). When unset the threshold is deprecated.'
     required: false
-    default: 'deprecated'
+    default: ''
   no-hint:
     description: 'Deprecated (no-op).'
     required: false

@@ -1,5 +1,8 @@
 # Migrating from xeol to Ebb
 
+> [!WARNING]
+> The xeol replacement workflow (`--format xeol-json` and the Action `fail-on` input used below) is deprecated and will be removed in Ebb 0.4.0. It keeps working and prints a notice. See [Migrating off the deprecated CI entry points](https://velella.sh/ebb/ci-surface-migration/#xeol-replacement-workflow).
+
 Ebb provides drop-in lifecycle intelligence for teams transitioning from [xeol](https://github.com/xeol-io/xeol). Because xeol relied on external hosted services that have been discontinued ([xeol#603](https://github.com/xeol-io/xeol/issues/603), [xeol#606](https://github.com/xeol-io/xeol/issues/606), [xeol#607](https://github.com/xeol-io/xeol/issues/607)), Ebb offers an offline, cryptographically verifiable, and open alternative.
 
 Migration requires no changes to your existing Syft workflows or downstream JSON consumers.
