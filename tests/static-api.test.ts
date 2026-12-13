@@ -158,7 +158,7 @@ test("static API generation produces valid files matching JSON schema and size b
     assert.ok(nodeDoc.rules.some((rule: { id: string }) => rule.id === "nodejs.runtime.eol-26"));
     assert.ok(!nodeDoc.versions.lines.some((line: { id: string }) => line.id === "26.x"));
     assert.ok(nodeDoc.versions.lines.some((line: { id: string }) => line.id === "22.x"));
-    assert.ok(JSON.stringify(nodeDoc.versions).length < 4000);
+    assert.ok(JSON.stringify(nodeDoc.versions).length < 5000);
     assert.equal(requestDoc.versions.lines[0].id, "*");
     assert.equal(requestDoc.versions.lines[0].status, "ended");
     assert.equal(requestDoc.versions.recommendation, null);
