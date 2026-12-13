@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join, resolve } from "node:path";
+import { delimiter, join, resolve } from "node:path";
 import { after, before, test } from "node:test";
 import type { RegistryV2Rule } from "../src/registry.js";
 import { gateVersion } from "../tools/rule-checks/gates.js";
@@ -40,9 +40,23 @@ const npmBody = (deprecated?: string) =>
 // The tool reads relative paths and fetches live evidence, so each run gets its own cwd and a stubbed fetch.
 let scratch: string;
 let preload: string;
+let stubBin: string;
 
 before(async () => {
   scratch = await mkdtemp(join(tmpdir(), "ebb-reverify-cli-"));
+  // web.archive.org captures are read through curl, so the same fixtures answer a stub curl on PATH.
+  stubBin = join(scratch, "bin");
+  await mkdir(stubBin);
+  await writeFile(
+    join(stubBin, "curl"),
+    `#!${process.execPath}
+const map = JSON.parse(process.env.STUB_FETCH ?? "{}");
+const target = process.argv[process.argv.length - 1];
+const hit = map[target];
+process.stdout.write((hit ? hit.body : "missing") + "\\n@@ebb-curl@@" + (hit ? (hit.status ?? 200) : 404) + " " + target);
+`,
+  );
+  await chmod(join(stubBin, "curl"), 0o755);
   preload = join(scratch, "stub-fetch.mjs");
   await writeFile(
     preload,
@@ -87,7 +101,11 @@ function reverify(root: string, args: string[], fetched: Record<string, { body: 
   return spawnSync(process.execPath, ["--import", preload, tool, ...args], {
     cwd: root,
     encoding: "utf8",
-    env: { ...process.env, STUB_FETCH: JSON.stringify(fetched) },
+    env: {
+      ...process.env,
+      PATH: `${stubBin}${delimiter}${process.env.PATH ?? ""}`,
+      STUB_FETCH: JSON.stringify(fetched),
+    },
   });
 }
 
