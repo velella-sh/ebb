@@ -118,7 +118,17 @@ describe("packed package matches PEP 440 specifiers", () => {
         context.skip(`Python packaging is not installed for ${python}`);
         return;
       }
-      assert.equal(live, source.version, "release CI pins the reference release the vectors record");
+      if (live !== source.version) {
+        // Release CI pins the reference through EBB_PACKAGING_PYTHON; elsewhere an
+        // arbitrary system packaging may differ in semantics, so skip instead of failing.
+        assert.equal(
+          process.env.EBB_PACKAGING_PYTHON,
+          undefined,
+          `release CI pins packaging ${source.version}, found ${live}`,
+        );
+        context.skip(`packaging ${live} differs from the recorded reference ${source.version}`);
+        return;
+      }
       const cases = [
         ...vectors.map(({ version, specifier }): [string, string] => [version, specifier]),
         ...randomCases(3000),
