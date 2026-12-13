@@ -34,10 +34,12 @@ setNodeLoaderProvider(getActiveDataSync);
 
 const infrastructureRegistryPath = "registry/infrastructure.json";
 const distroRegistryPath = "registry/distro.json";
+const helmChartsRegistryPath = "registry/helm-charts.json";
 /** Registries a historical full bundle may lack, with the first Ebb version whose bundles must carry them. */
 const LATER_REGISTRIES: Readonly<Record<string, { ecosystem: string; since: string }>> = {
   [infrastructureRegistryPath]: { ecosystem: "infrastructure", since: "0.2.2" },
   [distroRegistryPath]: { ecosystem: "distro", since: "0.2.4" },
+  [helmChartsRegistryPath]: { ecosystem: "helm-charts", since: "0.2.4" },
 };
 
 // Deno loads JSR modules over HTTPS. Their packaged registries are importable modules, not local files.

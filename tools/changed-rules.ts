@@ -141,13 +141,28 @@ export function changedRuleIds(beforeText: string | undefined, afterText: string
 function changedDocuments(
   beforeText: string | undefined,
   after: RegistryText | undefined,
+  moved: ReadonlyMap<string, RuleDocument> = new Map(),
 ): Array<Pick<RuleChange, "rule" | "before">> {
   const previous = ruleDocuments(beforeText === undefined ? undefined : parseRegistry(beforeText));
   return [...ruleDocuments(after).values()].flatMap((rule) => {
     const before = previous.get(rule.id);
     if (before !== undefined && fingerprint(before) === fingerprint(rule)) return [];
+    // A rule moved verbatim from another registry file keeps its recorded review: only its ecosystem differs.
+    const origin = before === undefined ? moved.get(rule.id) : undefined;
+    if (origin !== undefined && fingerprint({ ...origin, ecosystem: rule.ecosystem }) === fingerprint(rule)) return [];
     return [{ rule, before }];
   });
+}
+
+/** Rules in the base version of every changed registry file, so a rule moved between files is recognised. */
+function baseRules(base: string, paths: readonly string[], root: string): Map<string, RuleDocument> {
+  const rules = new Map<string, RuleDocument>();
+  for (const path of paths) {
+    const text = baseText(base, path, root);
+    if (text === undefined) continue;
+    for (const [id, rule] of ruleDocuments(parseRegistry(text))) rules.set(id, rule);
+  }
+  return rules;
 }
 
 function sequence(rule: UnknownRecord): number {
@@ -231,6 +246,7 @@ export async function runChangedRules(options: ChangedRulesOptions): Promise<Cha
         }
       : classifyChangedPaths(changedPaths(base, root));
 
+  const moved = base === undefined ? new Map<string, RuleDocument>() : baseRules(base, candidates, root);
   const files: string[] = [];
   const revisions: RuleLintIssue[] = [];
   const changed = new Set<string>();
@@ -246,7 +262,7 @@ export async function runChangedRules(options: ChangedRulesOptions): Promise<Cha
       for (const rule of ruleDocuments(parsed).values()) checks.push({ file: path, rule, before: rule });
     } else {
       const before = baseText(base, path, root);
-      for (const change of changedDocuments(before, parsed)) {
+      for (const change of changedDocuments(before, parsed, moved)) {
         changed.add(change.rule.id);
         checks.push({ file: path, ...change });
       }
