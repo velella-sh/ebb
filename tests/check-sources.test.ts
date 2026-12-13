@@ -408,6 +408,42 @@ test("fetchObservation retries on 429 and respects Retry-After header with mock 
   assert.deepEqual(sleeps, [2000]);
 });
 
+test("fetchObservation gives web.archive.org more attempts, longer backoff and honours a long Retry-After", async () => {
+  const url = "https://web.archive.org/web/20261031163015/https://example.com/a";
+  const sleeps: number[] = [];
+  let calls = 0;
+  const fetchFn = (async () => {
+    calls++;
+    if (calls <= 4) {
+      return new Response("busy", { status: 429, headers: calls === 2 ? { "retry-after": "30" } : {} });
+    }
+    return new Response("<title>Capture</title>", { status: 200 });
+  }) as typeof fetch;
+  const obs = await fetchObservation(
+    url,
+    5000,
+    2,
+    async (ms) => {
+      sleeps.push(ms);
+    },
+    true,
+    undefined,
+    fetchFn,
+  );
+  assert.equal(obs.status, 200);
+  assert.equal(calls, 5);
+  assert.deepEqual(sleeps, [3000, 30_000, 12_000, 24_000]);
+
+  let other = 0;
+  const failing = (async () => {
+    other++;
+    return new Response("busy", { status: 429 });
+  }) as typeof fetch;
+  const result = await fetchObservation("https://example.com/a", 5000, 2, async () => {}, true, undefined, failing);
+  assert.equal(result.status, 429);
+  assert.equal(other, 2);
+});
+
 test("detects redirects and missing version mentions in page body", async () => {
   const url = "https://example.com/node-18";
   const node18Rule: RegistryV2Rule = {

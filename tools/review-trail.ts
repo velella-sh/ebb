@@ -196,7 +196,7 @@ async function observeSources(rules: readonly RegistryV2Rule[]): Promise<Map<str
     }
   const iterator = targets.values();
   const observations = new Map<string, SourceObservation>();
-  const limiter = new HostRateLimiter(2);
+  const limiter = new HostRateLimiter(1);
   await Promise.all(
     Array.from({ length: 4 }, async () => {
       for (const url of iterator) {

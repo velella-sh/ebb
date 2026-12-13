@@ -697,6 +697,19 @@ export async function fetchGitHubFileViaApi(
   }
 }
 
+/** The Internet Archive rate-limits by request volume and recovers slowly, so its captures get more patient retries. */
+function isWaybackUrl(url: string): boolean {
+  try {
+    return new URL(url).hostname.toLowerCase() === "web.archive.org";
+  } catch {
+    return false;
+  }
+}
+
+const WAYBACK_MIN_ATTEMPTS = 5;
+const WAYBACK_BACKOFF_BASE_MS = 3000;
+const WAYBACK_BACKOFF_CAP_MS = 60_000;
+
 /** Fetches one page, retrying on 429/5xx with backoff, and reads the start of the body. */
 export async function fetchObservation(
   url: string,
@@ -713,6 +726,8 @@ export async function fetchObservation(
     if (ghObs) return ghObs;
   }
   let last: SourceObservation = { status: null, finalUrl: null, title: null, error: "not attempted" };
+  const wayback = isWaybackUrl(url);
+  if (wayback) maxRetries = Math.max(maxRetries, WAYBACK_MIN_ATTEMPTS);
   for (let attempt = 0; attempt < maxRetries; attempt++) {
     try {
       const { observation, retryAfter } = await withSourceTimeout(timeoutMs, async (signal) => {
@@ -756,11 +771,14 @@ export async function fetchObservation(
       last = observation;
       if (last.status !== null && (last.status === 429 || last.status >= 500)) {
         if (attempt < maxRetries - 1) {
-          let retryDelayMs = Math.min(500 * Math.pow(2, attempt), 4000);
+          const cap = wayback ? WAYBACK_BACKOFF_CAP_MS : 10_000;
+          let retryDelayMs = wayback
+            ? Math.min(WAYBACK_BACKOFF_BASE_MS * Math.pow(2, attempt), WAYBACK_BACKOFF_CAP_MS)
+            : Math.min(500 * Math.pow(2, attempt), 4000);
           if (retryAfter) {
             const parsedSeconds = Number(retryAfter);
             if (!Number.isNaN(parsedSeconds) && parsedSeconds > 0) {
-              retryDelayMs = Math.min(parsedSeconds * 1000, 10_000);
+              retryDelayMs = Math.min(parsedSeconds * 1000, cap);
             }
           }
           await sleepFn(retryDelayMs);
