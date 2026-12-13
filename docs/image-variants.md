@@ -21,6 +21,16 @@ The Node.js package reads the tables offline, on first use. Pass an unqualified 
 
 Use `codename("ubuntu", "noble")` for Ubuntu 24.04 and `codenamesOf("nodejs-lts")` for all recorded Node.js LTS names. The lookup families are `debian`, `ubuntu`, and `nodejs-lts`.
 
+Use `nextCodename("debian", "bookworm")` to find the release that follows a base distribution codename. A known result carries the successor's `codename`, `version`, `releasedAt` (the UTC day of its initial release) and the vendor `source` with its `accessedAt` day:
+
+```js
+import { nextCodename } from "@velella/ebb/image-variants";
+const next = nextCodename("debian", "bookworm");
+if (next.status === "known") console.log(next.codename, next.version, next.releasedAt); // trixie 13 2025-08-09
+```
+
+Codenames that are unknown, still in testing, or lack a vendor source return `{ status: "unknown" }`. Only Debian successors published by the Debian project are recorded today.
+
 ## Coverage and refresh
 
 The initial table covers resolved tags for Alpine, Debian, Drupal, Go, MariaDB, Node.js, PostgreSQL, Python, Ruby, and Ubuntu. Its [pinned Official Images commit](https://github.com/docker-library/official-images/tree/c788a3606c4d0231711ae26d9e6de137e60d1002/library) identifies the library files used to build it.

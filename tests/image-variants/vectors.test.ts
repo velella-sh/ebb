@@ -9,6 +9,7 @@ import {
   baseImageOf,
   codename,
   codenamesOf,
+  nextCodename,
   type CodenameFamily,
   type ImageVariantTable,
 } from "../../src/image-variants.js";
@@ -39,6 +40,39 @@ test("image lookup conformance vectors cover exact tags, verified digests, and r
     assert.equal(codename(family, name)?.version ?? null, version, name);
     assert.ok(codenamesOf(family).every((entry) => entry.family === family));
   }
+});
+
+test("successor lookups return vendor-sourced dates for known codenames and unknown otherwise", () => {
+  const vectors: [CodenameFamily, string, [string, string, string] | null][] = [
+    ["debian", "bookworm", ["trixie", "13", "2025-08-09"]],
+    ["debian", "bullseye", ["bookworm", "12", "2023-06-10"]],
+    ["debian", "trixie", null],
+    ["ubuntu", "noble", null],
+    ["debian", "nonexistent", null],
+  ];
+  for (const [family, name, expected] of vectors) {
+    const actual = nextCodename(family, name);
+    if (!expected) {
+      assert.deepEqual(actual, { status: "unknown" }, name);
+      continue;
+    }
+    assert.equal(actual.status, "known", name);
+    assert.deepEqual([actual.codename, actual.version, actual.releasedAt], expected, name);
+    assert.ok(isIsoDate(actual.source.accessedAt));
+    assert.equal(actual.source.url, "https://www.debian.org/releases/index.en.html");
+  }
+});
+
+test("successor mappings agree with the codename table, dates and existing lookups", () => {
+  for (const row of codenamesOf("debian")) {
+    if (!row.successor) continue;
+    assert.equal(codename("debian", row.successor.codename)?.version, row.successor.version, row.codename);
+    assert.ok(isIsoDate(row.successor.releasedAt));
+    assert.ok(Number(row.successor.version) === Number(row.version) + 1, row.codename);
+  }
+  assert.equal(nextCodename("debian", "BOOKWORM").status, "known");
+  assert.equal(codename("debian", "bookworm")?.version, "12");
+  assert.equal(baseImageOf("pkg:docker/library/node", "22").status, "known");
 });
 
 test("published variants validate and account for every official image in the rules", async () => {

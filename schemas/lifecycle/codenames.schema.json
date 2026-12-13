@@ -64,6 +64,55 @@
               }
             },
             "description": "ELF-COMPONENT-04. Source evidence for the record."
+          },
+          "successor": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "codename",
+              "version",
+              "releasedAt",
+              "source"
+            ],
+            "properties": {
+              "codename": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]*$",
+                "description": "ELF-COMPONENT-04. Codename of the successor release."
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^[1-9][0-9]*$",
+                "description": "ELF-COMPONENT-04. Version of the successor release."
+              },
+              "releasedAt": {
+                "type": "string",
+                "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                "description": "ELF-COMPONENT-04. UTC calendar day of the successor's initial release."
+              },
+              "source": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "url",
+                  "accessedAt"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "pattern": "^https://[^\\s]+$",
+                    "description": "ELF-COMPONENT-04. HTTPS address of the source evidence."
+                  },
+                  "accessedAt": {
+                    "type": "string",
+                    "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+                    "description": "ELF-COMPONENT-04. UTC calendar day the source was read."
+                  }
+                },
+                "description": "ELF-COMPONENT-04. Source evidence for the successor."
+              }
+            },
+            "description": "ELF-COMPONENT-04. Vendor-sourced release that follows this one."
           }
         },
         "if": {

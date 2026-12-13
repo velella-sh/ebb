@@ -73,6 +73,8 @@ These three entries use the same pinned upstream snapshot. The bare tag `node:22
 
 An `ebb.codenames.v1` document contains a `rows` array with one row for each pair of `family` and `codename`. The families are `debian`, `ubuntu`, and `nodejs-lts`. Codenames use lowercase upstream identifiers. Node.js lines use integers represented as strings. Debian uses integer release lines for version 4 and later and the published dotted release lines for its named historic releases through 3.1. Ubuntu uses the `YY.MM` line with its leading month zero retained. `source.url` identifies the official source and `source.accessedAt` is the calendar day it was checked in UTC.
 
+A row may carry an optional `successor` with the `codename` and `version` of the release that follows it, its `releasedAt` day, and its own `source`. A successor appears only when the vendor has released it and the source states the date. Testing releases and unsourced mappings are absent.
+
 <!-- example: output codenames.v1.schema.json -->
 ```json
 {
@@ -82,7 +84,13 @@ An `ebb.codenames.v1` document contains a `rows` array with one row for each pai
       "family": "debian",
       "codename": "bookworm",
       "version": "12",
-      "source": {"url": "https://www.debian.org/releases/index.en.html", "accessedAt": "2026-11-28"}
+      "source": {"url": "https://www.debian.org/releases/index.en.html", "accessedAt": "2026-11-28"},
+      "successor": {
+        "codename": "trixie",
+        "version": "13",
+        "releasedAt": "2025-08-09",
+        "source": {"url": "https://www.debian.org/releases/index.en.html", "accessedAt": "2026-12-13"}
+      }
     }
   ]
 }

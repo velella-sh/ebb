@@ -201,6 +201,12 @@ assert.ok(!Object.hasOwn(update.rules, "github-actions-shas"));
 
 const images = await import("@velella/ebb/image-variants");
 assert.equal(images.baseImageOf("pkg:docker/library/node", "22").purl, "pkg:generic/debian");
+const nextBase = images.nextCodename("debian", "bookworm");
+assert.equal(nextBase.status, "known");
+assert.deepEqual([nextBase.codename, nextBase.version, nextBase.releasedAt], ["trixie", "13", "2025-08-09"]);
+assert.match(nextBase.source.url, /^https:\\/\\/www\\.debian\\.org\\//);
+assert.match(nextBase.source.accessedAt, /^\\d{4}-\\d{2}-\\d{2}$/);
+assert.deepEqual(images.nextCodename("debian", "missing"), { status: "unknown" });
 for (const { family, name, version } of ${JSON.stringify(imageVectors.codenames)}) {
   assert.equal(images.codename(family, name)?.version ?? null, version, name);
 }
