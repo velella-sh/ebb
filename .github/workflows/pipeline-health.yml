@@ -16,7 +16,7 @@ on:
 permissions: {}
 
 concurrency:
-  group: ${{ github.event_name == 'workflow_run' && format('pipeline-health-rerun-{0}', github.event.workflow_run.id) || 'pipeline-health' }}
+  group: ${{ github.event_name == 'workflow_run' && format('pipeline-health-repair-{0}', github.event.workflow_run.id) || 'pipeline-health' }}
   cancel-in-progress: false
 
 jobs:
@@ -64,25 +64,33 @@ jobs:
               --body 'Adds the latest scheduled runs and the weekly summary, built from the GitHub runs API and importer output.'
           fi
 
-  rerun:
-    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt <= 2
+  repair:
+    if: github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt <= 3
     runs-on: ubuntu-latest
     timeout-minutes: 30
     permissions:
-      contents: read
+      contents: write
+      pull-requests: write
       actions: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
-          persist-credentials: false
           ref: ${{ github.event.repository.default_branch }}
       - uses: ./.github/actions/setup
         with:
           cache: npm
       - run: npm run build --silent
-      - name: Rerun the failed jobs when every failure is transient
+      - name: Rerun transient failures and fix known failures
         env:
           GH_TOKEN: ${{ github.token }}
           RUN_ID: ${{ github.event.workflow_run.id }}
           RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
-        run: node dist/tools/pipeline/rerun.js "$RUN_ID" "$RUN_ATTEMPT"
+          WORKFLOW_FILE: ${{ github.event.workflow_run.path }}
+        run: node dist/tools/pipeline/repair.js "$(basename "$WORKFLOW_FILE")" "$RUN_ID" "$RUN_ATTEMPT" "$RUNNER_TEMP/fix"
+      - name: Keep the fix record
+        if: ${{ hashFiles(format('{0}/fix/fix.json', runner.temp)) != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ebb-pipeline-fix-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
+          path: ${{ runner.temp }}/fix/fix.json
+          retention-days: 30

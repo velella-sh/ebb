@@ -3,6 +3,7 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
+import type { FixRecord } from "./fixes.js";
 import { type ImporterRunSummary, validateSummary } from "../importers/kit/summary.js";
 
 const run = promisify(execFile);
@@ -172,12 +173,57 @@ export function ghClient(repository: string): CollectClient {
   };
 }
 
+/** Downloads the fix records that repair jobs uploaded and merges them into fixes.json without duplicates. */
+export async function collectFixes(repository: string, path = "metrics/pipeline/fixes.json"): Promise<number> {
+  const out = await gh(["api", `repos/${repository}/actions/artifacts?per_page=100`]);
+  const found = (JSON.parse(out) as { artifacts: { name: string; id: number; expired: boolean }[] }).artifacts.filter(
+    (a) => a.name.startsWith("ebb-pipeline-fix-") && !a.expired,
+  );
+  const existing = await readFile(path, "utf8").then(
+    (text) => JSON.parse(text) as FixRecord[],
+    (error: NodeJS.ErrnoException) => {
+      if (error.code !== "ENOENT") throw error;
+      return [] as FixRecord[];
+    },
+  );
+  const seen = new Set(existing.map((f) => `${f.runId}#${f.importer}#${f.action}`));
+  const added: FixRecord[] = [];
+  for (const artifact of found) {
+    const { stdout } = await run(
+      "bash",
+      [
+        "-c",
+        'gh api "repos/$REPO/actions/artifacts/$ID/zip" > "$TMPZIP" && unzip -p "$TMPZIP" fix.json; rm -f "$TMPZIP"',
+      ],
+      {
+        env: {
+          ...process.env,
+          REPO: repository,
+          ID: String(artifact.id),
+          TMPZIP: `${process.env.RUNNER_TEMP ?? "/tmp"}/ebb-fix-${artifact.id}.zip`,
+        },
+      },
+    );
+    for (const record of JSON.parse(stdout) as FixRecord[]) {
+      const key = `${record.runId}#${record.importer}#${record.action}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        added.push(record);
+      }
+    }
+  }
+  if (added.length) await writeFile(path, `${JSON.stringify([...existing, ...added], null, 2)}\n`);
+  return added.length;
+}
+
 export async function main(argv: string[]): Promise<number> {
   const days = Number(argv[0] ?? 2);
   const repository = process.env.GITHUB_REPOSITORY ?? "velella-sh/ebb";
   const since = new Date(Date.now() - days * 86_400_000).toISOString().slice(0, 10);
   const records = await collect(ghClient(repository), await inventory(), since);
   const written = await writeMonths("metrics/pipeline", records);
+  const fixes = await collectFixes(repository);
+  process.stdout.write(`Recorded ${fixes} automatic fixes.\n`);
   process.stdout.write(`Recorded ${records.length} runs in ${written.join(", ") || "no files"}.\n`);
   return 0;
 }
