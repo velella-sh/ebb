@@ -29,8 +29,11 @@ interface Response {
 
 function answer({ rules, query, predictions, aliases, profiles }: Request): Response {
   const identity = purlIdentity(normalizePurl(query.purl));
+  // The pair resolves in both directions: a canonical query reaches a legacy-stored rule and a legacy query reaches
+  // a canonical-stored one.
   const legacy = aliases?.find(({ canonical }) => canonical === identity)?.purl;
-  const storedIdentity = rules.some(({ purl }) => purl === identity) ? identity : (legacy ?? identity);
+  const canonicalIdentity = aliases?.find(({ purl }) => purl === identity)?.canonical;
+  const storedIdentity = rules.some(({ purl }) => purl === identity) ? identity : (legacy ?? canonicalIdentity ?? identity);
   const wantsReplacements = profiles?.includes("replacements");
   const visible = rules.filter(
     (rule) => rule.purl === storedIdentity && (!query.historical || rule.provenance.observedAt <= query.asOf),

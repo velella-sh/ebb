@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { cp, mkdtemp, readdir, readFile, rm } from "node:fs/promises";
+import { cp, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -62,6 +62,20 @@ test("a temporary stored-key switch preserves case and conformance lookups", asy
   try {
     const directory = join(root, "registry");
     await cp("registry", directory, { recursive: true });
+    // The repository already stores canonical keys, so rebuild the legacy form of the registry to migrate.
+    for (const name of await readdir(directory)) {
+      if (!name.endsWith(".json")) continue;
+      const path = join(directory, name);
+      const text = await readFile(path, "utf8");
+      if (!text.includes('"schemaVersion": "ebb.registry.v2"') && !text.includes('"schemaVersion":"ebb.registry.v2"'))
+        continue;
+      await writeFile(
+        path,
+        text.replace(/("purl": ")(pkg:github\/[^"]*)(")/gu, (_, open, purl, close) => {
+          return open + rewritePurl(purl, legacyByCanonical) + close;
+        }),
+      );
+    }
     const originalRules = await registryRules(process.cwd());
     const changes = await migrateRegistry(directory);
     assert.ok(changes > 0);

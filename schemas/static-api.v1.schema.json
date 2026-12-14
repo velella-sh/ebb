@@ -42,6 +42,17 @@
         "hint": { "type": "string", "deprecated": true, "description": "Deprecated. No longer written; kept so older files still validate." },
         "calendar": { "type": "string" },
         "renovate": { "type": "string" },
+        "canonical": {
+          "description": "Present only on a legacy per-purl file: the canonical document that carries the same rules.",
+          "type": "object",
+          "required": ["purl", "path", "url"],
+          "additionalProperties": false,
+          "properties": {
+            "purl": { "type": "string" },
+            "path": { "type": "string" },
+            "url": { "type": "string" }
+          }
+        },
         "versions": { "$ref": "#/$defs/versionsSection" },
         "replacements": {
           "type": "array",

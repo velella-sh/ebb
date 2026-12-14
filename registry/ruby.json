@@ -8,7 +8,7 @@
     {
       "id": "ruby.runtime.eol-3.3",
       "ecosystem": "ruby",
-      "purl": "pkg:generic/ruby",
+      "purl": "pkg:github/ruby/ruby",
       "vers": "vers:gem/>=3.3.0|<3.4.0",
       "event": "scheduled-end-of-life",
       "title": "Ruby 3.3 reaches end-of-life on 2027-03-31",
@@ -17,7 +17,7 @@
       "replacement": "Ruby 3.4 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/ruby",
+          "purl": "pkg:github/ruby/ruby",
           "name": "Ruby 3.4",
           "kind": "upgrade",
           "vers": "vers:gem/>=3.4.0|<3.5.0",
@@ -47,84 +47,24 @@
       "provenance": {
         "observedAt": "2026-11-15",
         "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@12",
+        "reviewer": "ebb-gates@16",
         "method": "manual",
         "reviewers": [
           "codex-agent"
         ],
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@12"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates-authority@15" }
         ]
       },
       "migration": {
@@ -166,7 +106,7 @@
     {
       "id": "ruby.runtime.eol-3.2",
       "ecosystem": "ruby",
-      "purl": "pkg:generic/ruby",
+      "purl": "pkg:github/ruby/ruby",
       "vers": "vers:gem/>=3.2.0|<3.3.0",
       "event": "end-of-life",
       "title": "Ruby 3.2 is end-of-life",
@@ -175,7 +115,7 @@
       "replacement": "Ruby 3.4 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/ruby",
+          "purl": "pkg:github/ruby/ruby",
           "name": "Ruby 3.4",
           "kind": "upgrade",
           "vers": "vers:gem/>=3.4.0|<3.5.0",
@@ -195,85 +135,25 @@
       "provenance": {
         "observedAt": "2026-10-18",
         "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@12",
+        "reviewer": "ebb-gates@16",
         "reviewers": [
           "arminazimi",
           "codex-agent"
         ],
         "method": "manual",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@12"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates-authority@15" }
         ]
       },
       "migration": {
@@ -319,7 +199,7 @@
     {
       "id": "ruby.runtime.eol-3.1",
       "ecosystem": "ruby",
-      "purl": "pkg:generic/ruby",
+      "purl": "pkg:github/ruby/ruby",
       "vers": "vers:gem/>=3.1.0|<3.2.0",
       "event": "end-of-life",
       "title": "Ruby 3.1 is end-of-life",
@@ -328,7 +208,7 @@
       "replacement": "Ruby 3.4 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/ruby",
+          "purl": "pkg:github/ruby/ruby",
           "name": "Ruby 3.4",
           "kind": "upgrade",
           "vers": "vers:gem/>=3.4.0|<3.5.0",
@@ -355,85 +235,25 @@
       "provenance": {
         "observedAt": "2026-10-18",
         "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@12",
+        "reviewer": "ebb-gates@16",
         "reviewers": [
           "arminazimi",
           "codex-agent"
         ],
         "method": "manual",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@12"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates-authority@15" }
         ]
       },
       "migration": {
@@ -475,7 +295,7 @@
     {
       "id": "ruby.runtime.eol-3.0",
       "ecosystem": "ruby",
-      "purl": "pkg:generic/ruby",
+      "purl": "pkg:github/ruby/ruby",
       "vers": "vers:gem/>=3.0.0|<3.1.0",
       "event": "end-of-life",
       "title": "Ruby 3.0 is end-of-life",
@@ -484,7 +304,7 @@
       "replacement": "Ruby 3.4 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/ruby",
+          "purl": "pkg:github/ruby/ruby",
           "name": "Ruby 3.4",
           "kind": "upgrade",
           "vers": "vers:gem/>=3.4.0|<3.5.0",
@@ -511,85 +331,25 @@
       "provenance": {
         "observedAt": "2026-10-18",
         "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@12",
+        "reviewer": "ebb-gates@16",
         "reviewers": [
           "arminazimi",
           "codex-agent"
         ],
         "method": "manual",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@12"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates-authority@15" }
         ]
       },
       "migration": {
@@ -631,7 +391,7 @@
     {
       "id": "ruby.runtime.eol-2.7",
       "ecosystem": "ruby",
-      "purl": "pkg:generic/ruby",
+      "purl": "pkg:github/ruby/ruby",
       "vers": "vers:gem/>=2.7.0|<2.8.0",
       "event": "end-of-life",
       "title": "Ruby 2.7 is end-of-life",
@@ -640,7 +400,7 @@
       "replacement": "Ruby 3.4 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/ruby",
+          "purl": "pkg:github/ruby/ruby",
           "name": "Ruby 3.4",
           "kind": "upgrade",
           "vers": "vers:gem/>=3.4.0|<3.5.0",
@@ -660,85 +420,25 @@
       "provenance": {
         "observedAt": "2026-10-18",
         "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@12",
+        "reviewer": "ebb-gates@16",
         "reviewers": [
           "arminazimi",
           "codex-agent"
         ],
         "method": "manual",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@12"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates-authority@15" }
         ]
       },
       "migration": {
@@ -784,7 +484,7 @@
     {
       "id": "ruby.runtime.eol-2.6",
       "ecosystem": "ruby",
-      "purl": "pkg:generic/ruby",
+      "purl": "pkg:github/ruby/ruby",
       "vers": "vers:gem/>=2.6.0|<2.7.0",
       "event": "end-of-life",
       "title": "Ruby 2.6 is end-of-life",
@@ -793,7 +493,7 @@
       "replacement": "Ruby 3.4 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/ruby",
+          "purl": "pkg:github/ruby/ruby",
           "name": "Ruby 3.4",
           "kind": "upgrade",
           "vers": "vers:gem/>=3.4.0|<3.5.0",
@@ -820,85 +520,25 @@
       "provenance": {
         "observedAt": "2026-10-20",
         "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@12",
+        "reviewer": "ebb-gates@16",
         "reviewers": [
           "arminazimi",
           "codex-agent"
         ],
         "method": "manual",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@12"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates-authority@15" }
         ]
       },
       "migration": {
@@ -940,7 +580,7 @@
     {
       "id": "ruby.runtime.eol-2.5",
       "ecosystem": "ruby",
-      "purl": "pkg:generic/ruby",
+      "purl": "pkg:github/ruby/ruby",
       "vers": "vers:gem/>=2.5.0|<2.6.0",
       "event": "end-of-life",
       "title": "Ruby 2.5 is end-of-life",
@@ -949,7 +589,7 @@
       "replacement": "Ruby 3.4 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/ruby",
+          "purl": "pkg:github/ruby/ruby",
           "name": "Ruby 3.4",
           "kind": "upgrade",
           "vers": "vers:gem/>=3.4.0|<3.5.0",
@@ -976,85 +616,25 @@
       "provenance": {
         "observedAt": "2026-10-20",
         "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@12",
+        "reviewer": "ebb-gates@16",
         "reviewers": [
           "arminazimi",
           "codex-agent"
         ],
         "method": "manual",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@12"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates-authority@15" }
         ]
       },
       "migration": {
@@ -1096,7 +676,7 @@
     {
       "id": "ruby.runtime.eol-2.4",
       "ecosystem": "ruby",
-      "purl": "pkg:generic/ruby",
+      "purl": "pkg:github/ruby/ruby",
       "vers": "vers:gem/>=2.4.0|<2.5.0",
       "event": "end-of-life",
       "title": "Ruby 2.4 is end-of-life",
@@ -1105,7 +685,7 @@
       "replacement": "Ruby 3.4 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/ruby",
+          "purl": "pkg:github/ruby/ruby",
           "name": "Ruby 3.4",
           "kind": "upgrade",
           "vers": "vers:gem/>=3.4.0|<3.5.0",
@@ -1132,85 +712,25 @@
       "provenance": {
         "observedAt": "2026-10-20",
         "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@12",
+        "reviewer": "ebb-gates@16",
         "reviewers": [
           "arminazimi",
           "codex-agent"
         ],
         "method": "manual",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@12"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates-authority@15" }
         ]
       },
       "migration": {
@@ -1252,7 +772,7 @@
     {
       "id": "ruby.runtime.eol-2.3",
       "ecosystem": "ruby",
-      "purl": "pkg:generic/ruby",
+      "purl": "pkg:github/ruby/ruby",
       "vers": "vers:gem/>=2.3.0|<2.4.0",
       "event": "end-of-life",
       "title": "Ruby 2.3 is end-of-life",
@@ -1261,7 +781,7 @@
       "replacement": "Ruby 3.4 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/ruby",
+          "purl": "pkg:github/ruby/ruby",
           "name": "Ruby 3.4",
           "kind": "upgrade",
           "vers": "vers:gem/>=3.4.0|<3.5.0",
@@ -1288,85 +808,25 @@
       "provenance": {
         "observedAt": "2026-10-20",
         "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@12",
+        "reviewer": "ebb-gates@16",
         "reviewers": [
           "arminazimi",
           "codex-agent"
         ],
         "method": "manual",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@12"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates-authority@15" }
         ]
       },
       "migration": {
@@ -1408,7 +868,7 @@
     {
       "id": "ruby.runtime.eol-2.2",
       "ecosystem": "ruby",
-      "purl": "pkg:generic/ruby",
+      "purl": "pkg:github/ruby/ruby",
       "vers": "vers:gem/>=2.2.0|<2.3.0",
       "event": "end-of-life",
       "title": "Ruby 2.2 is end-of-life",
@@ -1417,7 +877,7 @@
       "replacement": "Ruby 3.4 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/ruby",
+          "purl": "pkg:github/ruby/ruby",
           "name": "Ruby 3.4",
           "kind": "upgrade",
           "vers": "vers:gem/>=3.4.0|<3.5.0",
@@ -1444,85 +904,25 @@
       "provenance": {
         "observedAt": "2026-10-20",
         "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@12",
+        "reviewer": "ebb-gates@16",
         "reviewers": [
           "arminazimi",
           "codex-agent"
         ],
         "method": "manual",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@12"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates-authority@15" }
         ]
       },
       "migration": {
@@ -1564,7 +964,7 @@
     {
       "id": "ruby.runtime.eol-2.1",
       "ecosystem": "ruby",
-      "purl": "pkg:generic/ruby",
+      "purl": "pkg:github/ruby/ruby",
       "vers": "vers:gem/>=2.1.0|<2.2.0",
       "event": "end-of-life",
       "title": "Ruby 2.1 is end-of-life",
@@ -1573,7 +973,7 @@
       "replacement": "Ruby 3.4 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/ruby",
+          "purl": "pkg:github/ruby/ruby",
           "name": "Ruby 3.4",
           "kind": "upgrade",
           "vers": "vers:gem/>=3.4.0|<3.5.0",
@@ -1600,85 +1000,25 @@
       "provenance": {
         "observedAt": "2026-10-20",
         "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@12",
+        "reviewer": "ebb-gates@16",
         "reviewers": [
           "arminazimi",
           "codex-agent"
         ],
         "method": "manual",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@12"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates-authority@15" }
         ]
       },
       "migration": {
@@ -1720,7 +1060,7 @@
     {
       "id": "ruby.runtime.eol-2.0.0",
       "ecosystem": "ruby",
-      "purl": "pkg:generic/ruby",
+      "purl": "pkg:github/ruby/ruby",
       "vers": "vers:gem/>=2.0.0|<2.1.0",
       "event": "end-of-life",
       "title": "Ruby 2.0.0 is end-of-life",
@@ -1729,7 +1069,7 @@
       "replacement": "Ruby 3.4 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/ruby",
+          "purl": "pkg:github/ruby/ruby",
           "name": "Ruby 3.4",
           "kind": "upgrade",
           "vers": "vers:gem/>=3.4.0|<3.5.0",
@@ -1756,85 +1096,25 @@
       "provenance": {
         "observedAt": "2026-10-20",
         "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@12",
+        "reviewer": "ebb-gates@16",
         "reviewers": [
           "arminazimi",
           "codex-agent"
         ],
         "method": "manual",
         "checks": [
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@12"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@12"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-12", "tool": "ebb-gates-authority@15" }
         ]
       },
       "migration": {
@@ -1876,7 +1156,7 @@
     {
       "id": "ruby.runtime.eol-1.9.3",
       "ecosystem": "ruby",
-      "purl": "pkg:generic/ruby",
+      "purl": "pkg:github/ruby/ruby",
       "vers": "vers:gem/>=1.9.3|<2.0.0",
       "event": "end-of-life",
       "title": "Ruby 1.9.3 is end-of-life",
@@ -1885,7 +1165,7 @@
       "replacement": "Ruby 3.4 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/ruby",
+          "purl": "pkg:github/ruby/ruby",
           "name": "Ruby 3.4",
           "kind": "upgrade",
           "vers": "vers:gem/>=3.4.0|<3.5.0",
@@ -1943,72 +1223,17 @@
             "at": "2026-12-11",
             "tool": "review-trail@11a55673"
           },
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "source-reachable",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "archive-verified",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "successor-valid",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "date-on-source",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-05", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-05", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-05", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-05", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-05", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-05", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-05", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-05", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-05", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-05", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-05", "tool": "ebb-gates@16" }
         ]
       },
       "migration": {
@@ -2383,72 +1608,17 @@
             "at": "2026-12-11",
             "tool": "review-trail@11a55673"
           },
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "source-reachable",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "archive-verified",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-conflict",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "date-on-source",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "claude-agent"
@@ -2517,72 +1687,17 @@
             "at": "2026-12-11",
             "tool": "review-trail@11a55673"
           },
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "source-reachable",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "archive-verified",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-conflict",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "date-on-source",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "claude-agent"
@@ -2651,72 +1766,17 @@
             "at": "2026-12-11",
             "tool": "review-trail@11a55673"
           },
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "source-reachable",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "archive-verified",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-conflict",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "successor-valid",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "date-on-source",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ],
         "reviewers": [
           "claude-agent"
@@ -2770,66 +1830,16 @@
             "at": "2026-12-11",
             "tool": "review-trail@11a55673"
           },
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "rule-cases",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "source-reachable",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "archive-verified",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "successor-valid",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {

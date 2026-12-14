@@ -77,7 +77,7 @@ export async function runSmokeTest(options: SmokeTestOptions): Promise<void> {
           }
         >;
       };
-      for (const purl of ["pkg:generic/nodejs", "pkg:generic/ubuntu"]) {
+      for (const purl of ["pkg:github/nodejs/node", "pkg:generic/ubuntu"]) {
         const card = components?.[purl]?.card;
         if (!card) throw new Error(`Smoke test failed: missing card for ${purl} in ${url}`);
         const cardUrl = `${cleanBase}/${card.path}`;
@@ -94,7 +94,7 @@ export async function runSmokeTest(options: SmokeTestOptions): Promise<void> {
       const validateCle = await cleValidator(root);
       for (const [type, purl] of [
         ["cle", "pkg:generic/php"],
-        ["openeox", "pkg:generic/nodejs"],
+        ["openeox", "pkg:github/nodejs/node"],
       ] as const) {
         const artifact = components?.[purl]?.[type];
         if (!artifact) throw new Error(`Smoke test failed: missing ${type} for ${purl} in ${url}`);

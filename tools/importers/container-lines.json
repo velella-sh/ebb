@@ -40,7 +40,7 @@
   },
   "ruby": {
     "registry": "ruby",
-    "purl": "pkg:generic/ruby",
+    "purl": "pkg:github/ruby/ruby",
     "precision": "minor",
     "ruleIds": [
       "ruby.runtime.eol-3.3",
@@ -62,7 +62,7 @@
   },
   "rust": {
     "registry": "rust",
-    "purl": "pkg:generic/rust",
+    "purl": "pkg:github/rust-lang/rust",
     "precision": "minor",
     "ruleIds": ["rust.toolchain.end-of-support-1.98-and-older", "rust.toolchain.end-of-support-1.99-and-older"],
     "sourceUrls": ["https://www.rust-lang.org/policies/security"],

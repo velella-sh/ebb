@@ -1,17 +1,17 @@
 {
   "cases": [
     {
-      "purl": "pkg:generic/helm",
+      "purl": "pkg:github/helm/helm",
       "version": "2.17.0",
       "rules": ["infrastructure.helm.end-of-active-support-2", "infrastructure.helm.eol-2"]
     },
     {
-      "purl": "pkg:generic/helm",
+      "purl": "pkg:github/helm/helm",
       "version": "3.20.0",
       "rules": ["infrastructure.helm.end-of-active-support-3", "infrastructure.helm.eol-3"]
     },
     {
-      "purl": "pkg:generic/helm",
+      "purl": "pkg:github/helm/helm",
       "version": "4.0.0",
       "rules": []
     },

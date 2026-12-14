@@ -38,7 +38,7 @@ test("drafts the five newest end-of-life lines from the real recording, using th
       "vers:semver/>=1.33.0|<1.34.0",
     ],
   );
-  assert.ok(ended.rules.every((rule) => rule.purl === "pkg:generic/kubernetes"));
+  assert.ok(ended.rules.every((rule) => rule.purl === "pkg:github/kubernetes/kubernetes"));
   assert.ok(ended.rules.every((rule) => rule.replacement === "Kubernetes 1.34 or later"));
   assert.ok(
     drafts.rules.every(

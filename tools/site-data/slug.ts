@@ -1,4 +1,5 @@
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { genericRuleAlias, registeredRuleAlias } from "../../src/purl-alias.js";
 
 export { deriveRuleSlug } from "../../src/site-routes.js";
 
@@ -33,6 +34,16 @@ export function deriveLineSlug(componentSlug: string, lineId: string): string {
 
 export function baseOfSlug(slug: string): string {
   return slug.replace(/-\d+$/, "");
+}
+
+/**
+ * Slugs were locked under the legacy generic key. A record stored under the canonical identity keeps the
+ * published slug so its site paths do not move. Release-line records append `#<line>` to the identity.
+ */
+export function legacyRecordId(recordId: string): string {
+  const [identity = recordId, ...line] = recordId.split("#");
+  const alias = identity.startsWith("pkg:github/") ? registeredRuleAlias(identity) : undefined;
+  return alias && genericRuleAlias(alias) === identity ? [alias, ...line].join("#") : recordId;
 }
 
 export class SlugTracker {
@@ -83,7 +94,7 @@ export class SlugTracker {
       return existing;
     }
 
-    const locked = this.lockedSlugs.get(recordId);
+    const locked = this.lockedSlugs.get(recordId) ?? this.lockedSlugs.get(legacyRecordId(recordId));
     let targetSlug = baseSlug;
 
     if (locked !== undefined) {

@@ -3,7 +3,7 @@ import type { RegistryV2 } from "../src/registry.js";
 import { encodeRegistry } from "./pack-compact.js";
 
 /** Only release staging can select the new wire format. Enable for the 0.2.5 rollout. */
-export const compactNpmRegistry = false;
+export const compactNpmRegistry = true;
 
 export function packRegistry(registry: RegistryV2, compact = compactNpmRegistry) {
   const { rules, ...header } = compact ? encodeRegistry(registry) : registry;

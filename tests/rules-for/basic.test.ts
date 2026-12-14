@@ -28,7 +28,7 @@ async function readRegistryRulesFor(purl: string): Promise<Rule[]> {
 const sortedIds = (rules: readonly Rule[]): string[] => rules.map((rule) => rule.id).sort((a, b) => a.localeCompare(b));
 
 test("rulesFor returns every rule of a known component", async () => {
-  for (const purl of ["pkg:npm/request", "pkg:npm/left-pad", "pkg:generic/nodejs", "pkg:pypi/django"]) {
+  for (const purl of ["pkg:npm/request", "pkg:npm/left-pad", "pkg:github/nodejs/node", "pkg:pypi/django"]) {
     const actual = rulesFor(purl);
     const expected = await readRegistryRulesFor(purl);
     assert.ok(expected.length > 0, `expected bundled rules for ${purl}`);

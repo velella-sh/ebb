@@ -22,6 +22,7 @@ import { projectCle } from "./cle.js";
 import { writeDeclaredBadges } from "./declared-badge.js";
 import { exportOpenEoX } from "./openeox.js";
 import { readEolDateIds, writeEolDateApi } from "./eoldate.js";
+import { writeLegacyPaths } from "./legacy-paths.js";
 import { generateOpenApi } from "./openapi.js";
 import { writeRenovateFeeds } from "./renovate.js";
 import { publishLifecycleSchemas } from "./schemas.js";
@@ -506,6 +507,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
   }
 
   checkTotalCardSize(cardBytes);
+  await writeLegacyPaths(outDir, baseUrl);
 
   // 2. Generate Ecosystem JSON files
   const ecosystemsSummary: Array<{

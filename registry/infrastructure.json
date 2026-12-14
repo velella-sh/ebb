@@ -5,7 +5,7 @@
     {
       "id": "infrastructure.helm.end-of-active-support-2",
       "ecosystem": "infrastructure",
-      "purl": "pkg:generic/helm",
+      "purl": "pkg:github/helm/helm",
       "vers": "vers:semver/>=2.0.0|<3.0.0-0",
       "event": "end-of-active-support",
       "title": "Helm 2 regular bug fixes ended",
@@ -52,17 +52,17 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" }
         ],
         "reviewers": [
           "codex-agent",
@@ -74,7 +74,7 @@
       "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
       "replacements": [
         {
-          "purl": "pkg:generic/helm",
+          "purl": "pkg:github/helm/helm",
           "name": "Helm 3",
           "kind": "upgrade",
           "vers": "vers:semver/>=3.0.0|<4.0.0",
@@ -85,7 +85,7 @@
     {
       "id": "infrastructure.helm.eol-2",
       "ecosystem": "infrastructure",
-      "purl": "pkg:generic/helm",
+      "purl": "pkg:github/helm/helm",
       "vers": "vers:semver/>=2.0.0|<3.0.0-0",
       "event": "end-of-support",
       "title": "Helm 2 security support ended",
@@ -132,17 +132,17 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" }
         ],
         "reviewers": [
           "codex-agent",
@@ -154,7 +154,7 @@
       "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
       "replacements": [
         {
-          "purl": "pkg:generic/helm",
+          "purl": "pkg:github/helm/helm",
           "name": "Helm 3",
           "kind": "upgrade",
           "vers": "vers:semver/>=3.0.0|<4.0.0",
@@ -165,7 +165,7 @@
     {
       "id": "infrastructure.helm.end-of-active-support-3",
       "ecosystem": "infrastructure",
-      "purl": "pkg:generic/helm",
+      "purl": "pkg:github/helm/helm",
       "vers": "vers:semver/>=3.0.0|<4.0.0-0",
       "event": "end-of-active-support",
       "title": "Helm 3 regular bug fixes ended",
@@ -205,17 +205,17 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" }
         ],
         "reviewers": [
           "claude-agent"
@@ -226,7 +226,7 @@
       "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
       "replacements": [
         {
-          "purl": "pkg:generic/helm",
+          "purl": "pkg:github/helm/helm",
           "name": "Helm 4",
           "kind": "upgrade",
           "vers": "vers:semver/>=4.0.0|<5.0.0",
@@ -241,7 +241,7 @@
     {
       "id": "infrastructure.helm.eol-3",
       "ecosystem": "infrastructure",
-      "purl": "pkg:generic/helm",
+      "purl": "pkg:github/helm/helm",
       "vers": "vers:semver/>=3.0.0|<4.0.0-0",
       "event": "scheduled-end-of-life",
       "title": "Helm 3 security support ends",
@@ -281,17 +281,17 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" }
         ],
         "reviewers": [
           "claude-agent"
@@ -302,7 +302,7 @@
       "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
       "replacements": [
         {
-          "purl": "pkg:generic/helm",
+          "purl": "pkg:github/helm/helm",
           "name": "Helm 4",
           "kind": "upgrade",
           "vers": "vers:semver/>=4.0.0|<5.0.0",

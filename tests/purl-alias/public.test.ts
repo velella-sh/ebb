@@ -10,7 +10,7 @@ import { packageTarball } from "../package-tarball.js";
 
 const sha256 = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");
 
-test("canonical PURL resolves in a clean project using the packed reader", async (t) => {
+test("legacy PURL resolves to the canonical rules in a clean project using the packed reader", async (t) => {
   const directory = await mkdtemp(join(tmpdir(), "ebb-public-aliases-"));
   t.after(() => rm(directory, { recursive: true, force: true }));
   const tarball = packageTarball(process.cwd(), directory);
@@ -24,7 +24,7 @@ test("canonical PURL resolves in a clean project using the packed reader", async
     [
       "--input-type=module",
       "-e",
-      'import { check } from "@velella/ebb"; console.log(JSON.stringify(check("pkg:github/python/cpython", "3.10.19", "2026-12-05")));',
+      'import { check } from "@velella/ebb"; console.log(JSON.stringify(check("pkg:generic/python", "3.10.19", "2026-12-05")));',
     ],
     { cwd: directory, encoding: "utf8" },
   );

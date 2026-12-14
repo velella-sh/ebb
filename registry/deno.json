@@ -8,7 +8,7 @@
     {
       "id": "deno.runtime.eol-1.x",
       "ecosystem": "deno",
-      "purl": "pkg:generic/deno",
+      "purl": "pkg:github/denoland/deno",
       "vers": "vers:semver/>=1.0.0|<2.0.0",
       "event": "end-of-life",
       "title": "Deno 1.x is end-of-life",
@@ -17,7 +17,7 @@
       "replacement": "Deno 2.0 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/deno",
+          "purl": "pkg:github/denoland/deno",
           "name": "Deno 2.9 LTS",
           "kind": "upgrade",
           "vers": "vers:semver/>=2.9.3|<2.10.0",
@@ -73,72 +73,17 @@
             "at": "2026-12-11",
             "tool": "review-trail@11a55673"
           },
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "source-reachable",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "archive-verified",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "successor-valid",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "date-on-source",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-11-28", "tool": "ebb-gates@16" }
         ]
       },
       "migration": {
@@ -166,7 +111,7 @@
     {
       "id": "deno.runtime.eol-0.x",
       "ecosystem": "deno",
-      "purl": "pkg:generic/deno",
+      "purl": "pkg:github/denoland/deno",
       "vers": "vers:semver/>=0.1.0|<1.0.0",
       "event": "end-of-life",
       "title": "Deno 0.x pre-release is end-of-life",
@@ -175,7 +120,7 @@
       "replacement": "Deno 2.0 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/deno",
+          "purl": "pkg:github/denoland/deno",
           "name": "Deno 2.9 LTS",
           "kind": "upgrade",
           "vers": "vers:semver/>=2.9.3|<2.10.0",
@@ -231,72 +176,17 @@
             "at": "2026-12-11",
             "tool": "review-trail@11a55673"
           },
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "source-reachable",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "archive-verified",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "successor-valid",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "date-on-source",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-11-28", "tool": "ebb-gates@16" }
         ]
       },
       "migration": {
@@ -324,7 +214,7 @@
     {
       "id": "deno.bun.runtime.eol-1.0",
       "ecosystem": "deno",
-      "purl": "pkg:generic/bun",
+      "purl": "pkg:github/oven-sh/bun",
       "vers": "vers:semver/>=1.0.0|<1.1.0",
       "event": "end-of-life",
       "title": "Bun 1.0.x is end-of-life",
@@ -333,7 +223,7 @@
       "replacement": "Bun 1.4.5 or the current stable release",
       "replacements": [
         {
-          "purl": "pkg:generic/bun",
+          "purl": "pkg:github/oven-sh/bun",
           "vers": "vers:semver/1.4.5",
           "name": "Bun 1.4.5",
           "kind": "upgrade",
@@ -397,17 +287,17 @@
             "at": "2026-12-06",
             "tool": "review-trail@e6b47f7"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-03", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-03", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-03", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-03", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-03", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-03", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-03", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-03", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-03", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-03", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-03", "tool": "ebb-gates@16" }
         ]
       },
       "migration": {
@@ -435,7 +325,7 @@
     {
       "id": "deno.bun.runtime.eol-0.x",
       "ecosystem": "deno",
-      "purl": "pkg:generic/bun",
+      "purl": "pkg:github/oven-sh/bun",
       "vers": "vers:semver/>=0.1.0|<1.0.0",
       "event": "end-of-life",
       "title": "Bun 0.x pre-release is end-of-life",
@@ -444,7 +334,7 @@
       "replacement": "Bun 1.4.5 or the current stable release",
       "replacements": [
         {
-          "purl": "pkg:generic/bun",
+          "purl": "pkg:github/oven-sh/bun",
           "vers": "vers:semver/1.4.5",
           "name": "Bun 1.4.5",
           "kind": "upgrade",
@@ -508,17 +398,17 @@
             "at": "2026-12-06",
             "tool": "review-trail@e6b47f7"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-03", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-03", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-03", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-03", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-03", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-03", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-03", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-03", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-03", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-03", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-03", "tool": "ebb-gates@16" }
         ]
       },
       "migration": {
@@ -546,7 +436,7 @@
     {
       "id": "deno.runtime.lts-2-1.end-of-support",
       "ecosystem": "deno",
-      "purl": "pkg:generic/deno",
+      "purl": "pkg:github/denoland/deno",
       "vers": "vers:semver/>=2.1.0|<2.2.0",
       "event": "end-of-support",
       "title": "Deno LTS 2.1 is no longer maintained",
@@ -555,7 +445,7 @@
       "replacement": "Deno LTS 2.9 (until 2027-01-31) or current stable",
       "replacements": [
         {
-          "purl": "pkg:generic/deno",
+          "purl": "pkg:github/denoland/deno",
           "name": "Deno 2.9 LTS",
           "kind": "upgrade",
           "vers": "vers:semver/>=2.9.3|<2.10.0",
@@ -597,17 +487,17 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" }
         ]
       },
       "migration": {
@@ -639,7 +529,7 @@
     {
       "id": "deno.runtime.lts-2-2.end-of-support",
       "ecosystem": "deno",
-      "purl": "pkg:generic/deno",
+      "purl": "pkg:github/denoland/deno",
       "vers": "vers:semver/>=2.2.0|<2.3.0",
       "event": "end-of-support",
       "title": "Deno LTS 2.2 is no longer maintained",
@@ -648,7 +538,7 @@
       "replacement": "Deno LTS 2.9 (until 2027-01-31) or current stable",
       "replacements": [
         {
-          "purl": "pkg:generic/deno",
+          "purl": "pkg:github/denoland/deno",
           "name": "Deno 2.9 LTS",
           "kind": "upgrade",
           "vers": "vers:semver/>=2.9.3|<2.10.0",
@@ -690,17 +580,17 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" }
         ]
       },
       "migration": {
@@ -732,7 +622,7 @@
     {
       "id": "deno.runtime.lts-2-5.end-of-support",
       "ecosystem": "deno",
-      "purl": "pkg:generic/deno",
+      "purl": "pkg:github/denoland/deno",
       "vers": "vers:semver/>=2.5.0|<2.6.0",
       "event": "end-of-support",
       "title": "Deno LTS 2.5 is no longer maintained",
@@ -741,7 +631,7 @@
       "replacement": "Deno LTS 2.9 (until 2027-01-31) or current stable",
       "replacements": [
         {
-          "purl": "pkg:generic/deno",
+          "purl": "pkg:github/denoland/deno",
           "name": "Deno 2.9 LTS",
           "kind": "upgrade",
           "vers": "vers:semver/>=2.9.3|<2.10.0",
@@ -783,17 +673,17 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" }
         ]
       },
       "migration": {
@@ -825,7 +715,7 @@
     {
       "id": "deno.runtime.lts-2-9.scheduled-end-of-support",
       "ecosystem": "deno",
-      "purl": "pkg:generic/deno",
+      "purl": "pkg:github/denoland/deno",
       "vers": "vers:semver/>=2.9.3|<2.10.0",
       "event": "scheduled-end-of-life",
       "title": "Deno LTS 2.9 maintenance ends on 2027-01-31",
@@ -864,17 +754,17 @@
             "at": "2026-11-30",
             "tool": "review-trail@cee2d49"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" }
         ]
       },
       "migration": {

@@ -8,7 +8,7 @@
     {
       "id": "shell.powershell.end-of-life-7.3",
       "ecosystem": "shell",
-      "purl": "pkg:generic/powershell",
+      "purl": "pkg:github/powershell/powershell",
       "vers": "vers:semver/>=7.3.0|<7.4.0",
       "event": "end-of-life",
       "title": "PowerShell 7.3 is no longer supported",
@@ -17,7 +17,7 @@
       "replacement": "PowerShell 7.6 (LTS) or later",
       "replacements": [
         {
-          "purl": "pkg:generic/powershell",
+          "purl": "pkg:github/powershell/powershell",
           "name": "PowerShell 7.6 LTS",
           "kind": "upgrade",
           "vers": "vers:semver/>=7.6.0|<7.7.0",
@@ -68,72 +68,17 @@
             "at": "2026-12-11",
             "tool": "review-trail@11a55673"
           },
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "source-reachable",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "archive-verified",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "successor-valid",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "date-on-source",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" }
         ]
       },
       "migration": {
@@ -189,7 +134,7 @@
     {
       "id": "shell.powershell.end-of-life-7.2",
       "ecosystem": "shell",
-      "purl": "pkg:generic/powershell",
+      "purl": "pkg:github/powershell/powershell",
       "vers": "vers:semver/>=7.2.0|<7.3.0",
       "event": "end-of-life",
       "title": "PowerShell 7.2 (LTS) is no longer supported",
@@ -198,7 +143,7 @@
       "replacement": "PowerShell 7.6 (LTS) or later",
       "replacements": [
         {
-          "purl": "pkg:generic/powershell",
+          "purl": "pkg:github/powershell/powershell",
           "name": "PowerShell 7.6 LTS",
           "kind": "upgrade",
           "vers": "vers:semver/>=7.6.0|<7.7.0",
@@ -249,72 +194,17 @@
             "at": "2026-12-11",
             "tool": "review-trail@11a55673"
           },
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "source-reachable",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "archive-verified",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "successor-valid",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "date-on-source",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" }
         ]
       },
       "migration": {
@@ -370,7 +260,7 @@
     {
       "id": "shell.powershell.end-of-life-7.1",
       "ecosystem": "shell",
-      "purl": "pkg:generic/powershell",
+      "purl": "pkg:github/powershell/powershell",
       "vers": "vers:semver/>=7.1.0|<7.2.0",
       "event": "end-of-life",
       "title": "PowerShell 7.1 is no longer supported",
@@ -379,7 +269,7 @@
       "replacement": "PowerShell 7.6 (LTS) or later",
       "replacements": [
         {
-          "purl": "pkg:generic/powershell",
+          "purl": "pkg:github/powershell/powershell",
           "name": "PowerShell 7.6 LTS",
           "kind": "upgrade",
           "vers": "vers:semver/>=7.6.0|<7.7.0",
@@ -430,72 +320,17 @@
             "at": "2026-12-11",
             "tool": "review-trail@11a55673"
           },
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "source-reachable",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "archive-verified",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "successor-valid",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "date-on-source",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" }
         ]
       },
       "migration": {
@@ -551,7 +386,7 @@
     {
       "id": "shell.powershell.end-of-life-7.0",
       "ecosystem": "shell",
-      "purl": "pkg:generic/powershell",
+      "purl": "pkg:github/powershell/powershell",
       "vers": "vers:semver/>=7.0.0|<7.1.0",
       "event": "end-of-life",
       "title": "PowerShell 7.0 (LTS) is no longer supported",
@@ -560,7 +395,7 @@
       "replacement": "PowerShell 7.6 (LTS) or later",
       "replacements": [
         {
-          "purl": "pkg:generic/powershell",
+          "purl": "pkg:github/powershell/powershell",
           "name": "PowerShell 7.6 LTS",
           "kind": "upgrade",
           "vers": "vers:semver/>=7.6.0|<7.7.0",
@@ -611,72 +446,17 @@
             "at": "2026-12-11",
             "tool": "review-trail@11a55673"
           },
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "source-reachable",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "archive-verified",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "successor-valid",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "date-on-source",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" }
         ]
       },
       "migration": {
@@ -732,7 +512,7 @@
     {
       "id": "shell.powershell.end-of-life-6",
       "ecosystem": "shell",
-      "purl": "pkg:generic/powershell",
+      "purl": "pkg:github/powershell/powershell",
       "vers": "vers:semver/>=6.0.0|<7.0.0",
       "event": "end-of-life",
       "title": "PowerShell 6.x is no longer supported",
@@ -741,7 +521,7 @@
       "replacement": "PowerShell 7.6 (LTS) or later",
       "replacements": [
         {
-          "purl": "pkg:generic/powershell",
+          "purl": "pkg:github/powershell/powershell",
           "name": "PowerShell 7.6 LTS",
           "kind": "upgrade",
           "vers": "vers:semver/>=7.6.0|<7.7.0",
@@ -792,72 +572,17 @@
             "at": "2026-12-11",
             "tool": "review-trail@11a55673"
           },
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "source-reachable",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "archive-verified",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "successor-valid",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "date-on-source",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" }
         ]
       },
       "migration": {
@@ -918,7 +643,7 @@
     {
       "id": "shell.powershell.end-of-life-7.4",
       "ecosystem": "shell",
-      "purl": "pkg:generic/powershell",
+      "purl": "pkg:github/powershell/powershell",
       "vers": "vers:semver/>=7.4.0|<7.5.0",
       "event": "end-of-life",
       "title": "PowerShell 7.4 (LTS) is no longer supported",
@@ -927,7 +652,7 @@
       "replacement": "PowerShell 7.6 (LTS) or later",
       "replacements": [
         {
-          "purl": "pkg:generic/powershell",
+          "purl": "pkg:github/powershell/powershell",
           "name": "PowerShell 7.6 LTS",
           "kind": "upgrade",
           "vers": "vers:semver/>=7.6.0|<7.7.0",
@@ -981,72 +706,17 @@
             "at": "2026-12-11",
             "tool": "review-trail@11a55673"
           },
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "source-reachable",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "archive-verified",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "successor-valid",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "date-on-source",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" }
         ]
       },
       "migration": {
@@ -1101,7 +771,7 @@
     {
       "id": "shell.powershell.end-of-life-7.5",
       "ecosystem": "shell",
-      "purl": "pkg:generic/powershell",
+      "purl": "pkg:github/powershell/powershell",
       "vers": "vers:semver/>=7.5.0|<7.6.0",
       "event": "end-of-life",
       "title": "PowerShell 7.5 is no longer supported",
@@ -1110,7 +780,7 @@
       "replacement": "PowerShell 7.6 (LTS) or later",
       "replacements": [
         {
-          "purl": "pkg:generic/powershell",
+          "purl": "pkg:github/powershell/powershell",
           "name": "PowerShell 7.6 LTS",
           "kind": "upgrade",
           "vers": "vers:semver/>=7.6.0|<7.7.0",
@@ -1164,72 +834,17 @@
             "at": "2026-12-11",
             "tool": "review-trail@11a55673"
           },
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "source-reachable",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "archive-verified",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "successor-valid",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "date-on-source",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" }
         ]
       },
       "migration": {
@@ -1284,7 +899,7 @@
     {
       "id": "shell.powershell.scheduled-eol-7.6",
       "ecosystem": "shell",
-      "purl": "pkg:generic/powershell",
+      "purl": "pkg:github/powershell/powershell",
       "vers": "vers:semver/>=7.6.0|<7.7.0-0",
       "event": "scheduled-end-of-life",
       "title": "PowerShell 7.6 LTS reaches end of support on 2028-11-14",
@@ -1341,17 +956,17 @@
             "at": "2026-12-06",
             "tool": "review-trail@0.2.1"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" }
         ]
       },
       "migration": {

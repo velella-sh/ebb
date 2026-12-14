@@ -86,7 +86,7 @@
     },
     {
       "ruleId": "ruby.runtime.eol-3.2",
-      "purl": "pkg:generic/ruby",
+      "purl": "pkg:github/ruby/ruby",
       "ecosystem": "ruby",
       "event": "end-of-life",
       "title": "Ruby 3.2 is end-of-life",
@@ -222,7 +222,7 @@
     },
     {
       "ruleId": "nodejs.symbol.module.register",
-      "purl": "pkg:generic/nodejs",
+      "purl": "pkg:github/nodejs/node",
       "ecosystem": "nodejs",
       "event": "deprecated",
       "title": "Module.register is deprecated",
@@ -536,7 +536,7 @@
     },
     {
       "ruleId": "kubernetes.release.end-of-life-1.32",
-      "purl": "pkg:generic/kubernetes",
+      "purl": "pkg:github/kubernetes/kubernetes",
       "ecosystem": "kubernetes",
       "event": "end-of-life",
       "title": "Kubernetes 1.32 is end-of-life",

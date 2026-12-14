@@ -8,7 +8,7 @@
     {
       "id": "elixir.runtime.eol-1.15",
       "ecosystem": "elixir",
-      "purl": "pkg:generic/elixir",
+      "purl": "pkg:github/elixir-lang/elixir",
       "vers": "vers:semver/>=1.15.0|<1.16.0",
       "event": "end-of-life",
       "title": "Elixir 1.15 no longer receives security updates",
@@ -17,7 +17,7 @@
       "replacement": "Elixir 1.16 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/elixir",
+          "purl": "pkg:github/elixir-lang/elixir",
           "name": "Elixir 1.17",
           "kind": "upgrade",
           "vers": "vers:semver/>=1.17.0|<1.18.0",
@@ -81,17 +81,17 @@
             "at": "2026-12-06",
             "tool": "review-trail@e6b47f7"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-11-28", "tool": "ebb-gates@16" }
         ]
       },
       "migration": {
@@ -134,7 +134,7 @@
     {
       "id": "elixir.runtime.eol-1.14",
       "ecosystem": "elixir",
-      "purl": "pkg:generic/elixir",
+      "purl": "pkg:github/elixir-lang/elixir",
       "vers": "vers:semver/>=1.14.0|<1.15.0",
       "event": "end-of-life",
       "title": "Elixir 1.14 no longer receives security updates",
@@ -143,7 +143,7 @@
       "replacement": "Elixir 1.16 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/elixir",
+          "purl": "pkg:github/elixir-lang/elixir",
           "name": "Elixir 1.17",
           "kind": "upgrade",
           "vers": "vers:semver/>=1.17.0|<1.18.0",
@@ -207,17 +207,17 @@
             "at": "2026-12-06",
             "tool": "review-trail@e6b47f7"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-11-28", "tool": "ebb-gates@16" }
         ]
       },
       "migration": {
@@ -260,7 +260,7 @@
     {
       "id": "elixir.erlang.eol-26",
       "ecosystem": "elixir",
-      "purl": "pkg:generic/erlang",
+      "purl": "pkg:github/erlang/otp",
       "vers": "vers:semver/>=26.0.0|<27.0.0",
       "event": "end-of-life",
       "title": "Erlang/OTP 26 no longer receives security updates",
@@ -269,7 +269,7 @@
       "replacement": "Erlang/OTP 27 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/erlang",
+          "purl": "pkg:github/erlang/otp",
           "name": "Erlang/OTP 27",
           "kind": "upgrade",
           "vers": "vers:semver/>=27.0.0|<28.0.0",
@@ -333,17 +333,17 @@
             "at": "2026-12-06",
             "tool": "review-trail@e6b47f7"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "date-on-source", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-11-28", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-11-28", "tool": "ebb-gates@16" }
         ]
       },
       "migration": {
@@ -386,7 +386,7 @@
     {
       "id": "elixir.erlang.eol-25",
       "ecosystem": "elixir",
-      "purl": "pkg:generic/erlang",
+      "purl": "pkg:github/erlang/otp",
       "vers": "vers:semver/>=25.0.0|<26.0.0",
       "event": "end-of-life",
       "title": "Erlang/OTP 25 no longer receives security updates",
@@ -395,7 +395,7 @@
       "replacement": "Erlang/OTP 27 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/erlang",
+          "purl": "pkg:github/erlang/otp",
           "name": "Erlang/OTP 27",
           "kind": "upgrade",
           "vers": "vers:semver/>=27.0.0|<28.0.0",
@@ -459,72 +459,17 @@
             "at": "2026-12-11",
             "tool": "review-trail@11a55673"
           },
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "source-reachable",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "archive-verified",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "successor-valid",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "date-on-source",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-07", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-07", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@16" },
+          { "check": "date-on-source", "result": "skipped", "at": "2026-12-07", "tool": "ebb-gates@16" }
         ]
       },
       "migration": {
@@ -627,66 +572,16 @@
             "at": "2026-12-11",
             "tool": "review-trail@11a55673"
           },
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "rule-cases",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "source-reachable",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "archive-verified",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "purl-canonical",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "range-sane",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-conflict",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "no-duplicate",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          },
-          {
-            "check": "successor-valid",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
-          }
+          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "archive-verified", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
+          { "check": "successor-valid", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" }
         ]
       },
       "migration": {
@@ -730,7 +625,7 @@
     {
       "id": "elixir.erlang.eol-24",
       "ecosystem": "elixir",
-      "purl": "pkg:generic/erlang",
+      "purl": "pkg:github/erlang/otp",
       "vers": "vers:semver/>=24.0.0|<25.0.0",
       "event": "end-of-life",
       "title": "Erlang/OTP 24 no longer receives security updates",
@@ -739,7 +634,7 @@
       "replacement": "Erlang/OTP 27 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/erlang",
+          "purl": "pkg:github/erlang/otp",
           "name": "Erlang/OTP 27",
           "kind": "upgrade",
           "vers": "vers:semver/>=27.0.0|<28.0.0",
@@ -792,16 +687,16 @@
             "at": "2026-12-06",
             "tool": "review-trail@0.2.1"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" }
         ]
       },
       "migration": {
@@ -843,7 +738,7 @@
     {
       "id": "elixir.erlang.eol-23",
       "ecosystem": "elixir",
-      "purl": "pkg:generic/erlang",
+      "purl": "pkg:github/erlang/otp",
       "vers": "vers:semver/>=23.0.0|<24.0.0",
       "event": "end-of-life",
       "title": "Erlang/OTP 23 no longer receives security updates",
@@ -852,7 +747,7 @@
       "replacement": "Erlang/OTP 27 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/erlang",
+          "purl": "pkg:github/erlang/otp",
           "name": "Erlang/OTP 27",
           "kind": "upgrade",
           "vers": "vers:semver/>=27.0.0|<28.0.0",
@@ -905,16 +800,16 @@
             "at": "2026-12-06",
             "tool": "review-trail@0.2.1"
           },
-          { "check": "schema", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "source-reachable", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "archive-verified", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "claim-on-source", "result": "fail", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-08", "tool": "ebb-gates@3" },
-          { "check": "successor-valid", "result": "skipped", "at": "2026-12-08", "tool": "ebb-gates@3" }
+          { "check": "schema", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "source-reachable", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "archive-verified", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "claim-on-source", "result": "fail", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-06", "tool": "ebb-gates@16" },
+          { "check": "successor-valid", "result": "skipped", "at": "2026-12-06", "tool": "ebb-gates@16" }
         ]
       },
       "migration": {

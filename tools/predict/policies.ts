@@ -32,7 +32,7 @@ export function includeRustReleases(histories: readonly History[], input: Policy
   const { source, dates } = input.rustReleases;
   const builds = Object.entries(dates).sort((a, b) => a[1].localeCompare(b[1]));
   return histories.map((history) =>
-    history.purl !== "pkg:generic/rust"
+    history.purl !== "pkg:github/rust-lang/rust"
       ? history
       : {
           ...history,

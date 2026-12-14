@@ -7,6 +7,7 @@
 import { CheckError, resolveCandidateRules } from "./check-core.js";
 import { EbbError } from "./errors.js";
 import { productsFromRules, rankProductsForName } from "./product-name.js";
+import { sameRuleIdentity } from "./purl-alias.js";
 import { normalizePurl, parsePurl, purlIdentity } from "./purl.js";
 import { deadlineForVersion, isComponentRule, isIsoDate, lifecycleEventPrecedence } from "./registry.js";
 import type { LifecycleEvent, RegistryV2Rule } from "./registry.js";
@@ -115,7 +116,7 @@ interface SelectedRules {
 function selectCustom(purlOrName: string, rules: readonly RegistryV2Rule[]): SelectedRules {
   if (purlOrName.toLowerCase().startsWith("pkg:")) {
     const identity = purlIdentity(parsePurl(normalizePurl(purlOrName)));
-    return { purl: identity, rules: rules.filter((rule) => purlIdentity(rule.purl) === identity) };
+    return { purl: identity, rules: rules.filter((rule) => sameRuleIdentity(identity, purlIdentity(rule.purl))) };
   }
   const ranked = rankProductsForName(purlOrName, productsFromRules(rules));
   const widest = ranked[0];

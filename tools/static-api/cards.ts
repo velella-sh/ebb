@@ -61,7 +61,7 @@ function lineDate(rule: RegistryV2Rule): string | undefined {
 export async function writeTimelineCard(options: CardOptions): Promise<CardIndexEntry | undefined> {
   const { purl, asOf, evidence, releaseLines, rules, predictions, componentUrl } = options;
   const history = evidence.histories.get(purl);
-  const nodejs = purl === "pkg:generic/nodejs" ? evidence.schedules?.nodejs : undefined;
+  const nodejs = purl === "pkg:github/nodejs/node" ? evidence.schedules?.nodejs : undefined;
   const ubuntu = purl === "pkg:generic/ubuntu" ? evidence.schedules?.ubuntu : undefined;
   const source = ubuntu?.source ?? nodejs?.source ?? history?.scheduleUrl ?? componentUrl;
   const name = ubuntu ? "Ubuntu" : nodejs ? "Node.js" : options.name;

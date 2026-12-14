@@ -11,7 +11,7 @@ import { inspectSources } from "../../tools/new-rule-check.js";
 const dated: RegistryV2Rule = {
   id: "nodejs.runtime.example",
   ecosystem: "nodejs",
-  purl: "pkg:generic/nodejs",
+  purl: "pkg:github/nodejs/node",
   vers: "vers:semver/>=20.0.0|<21.0.0",
   event: "end-of-life",
   title: "Recorded Node.js evidence",

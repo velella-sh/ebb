@@ -7,7 +7,7 @@ function milestones(rule: RegistryV2Rule) {
   const evidence = rule["x-openeox"];
   const sourceUrls = rule.sources.map(({ url }) => url);
   const nodeSchedule =
-    rule.purl === "pkg:generic/nodejs" &&
+    rule.purl === "pkg:github/nodejs/node" &&
     sourceUrls.some(
       (url) =>
         url === "https://nodejs.org/en/about/eol" ||

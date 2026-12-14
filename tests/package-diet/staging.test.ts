@@ -3,6 +3,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { test } from "node:test";
+import { decodeRegistry } from "../../src/packed/compact-registry.js";
 import { packRelease } from "../../tools/pack-minify.js";
 import { packageTarball } from "../package-tarball.js";
 
@@ -27,14 +28,27 @@ test("packing compacts JavaScript while preserving script directives, JSON value
       /^package\/conformance\/(?:[^/]+\.schema|vectors\/[^/]+)\.json$/u.test(path),
     );
     assert.ok(schemas.length > 0 && conformance.length > 0);
+    let compact = 0;
+    let compactBytes = 0;
+    let fullBytes = 0;
     for (const path of [...registries, ...schemas, ...conformance]) {
       const repositoryPath = path.slice("package/".length);
       const original = readFileSync(repositoryPath, "utf8");
       const shipped = execFileSync("tar", ["-xOzf", tarball, path], {
         encoding: "utf8",
-        maxBuffer: Buffer.byteLength(original),
+        maxBuffer: 2 * Buffer.byteLength(original) + 1_000_000,
       });
-      assert.deepEqual(JSON.parse(shipped), JSON.parse(original), repositoryPath);
+      const parsed = JSON.parse(shipped) as { encoding?: string };
+      if (parsed.encoding === "ebb.registry.compact.v1") {
+        // Ecosystem registries ship in the compact form and decode to the repository's full document.
+        assert.deepEqual(decodeRegistry(parsed), JSON.parse(original), repositoryPath);
+        compactBytes += Buffer.byteLength(shipped);
+        fullBytes += Buffer.byteLength(JSON.stringify(JSON.parse(original)));
+        compact += 1;
+        assert.equal(readFileSync(repositoryPath, "utf8"), original, "packing must leave the checkout untouched");
+        continue;
+      }
+      assert.deepEqual(parsed, JSON.parse(original), repositoryPath);
       if (repositoryPath === "registry/tables/predictions.json") {
         assert.equal(shipped, original, "preserve the signed dataset's prediction table");
       } else {
@@ -42,6 +56,8 @@ test("packing compacts JavaScript while preserving script directives, JSON value
       }
       assert.equal(readFileSync(repositoryPath, "utf8"), original, "packing must leave the checkout untouched");
     }
+    assert.ok(compact >= 20, "ecosystem registries ship in the compact form");
+    assert.ok(compactBytes < fullBytes, "the compact form is smaller overall");
   } finally {
     rmSync(directory, { recursive: true, force: true });
   }

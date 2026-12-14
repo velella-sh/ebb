@@ -125,7 +125,7 @@ test("the versioned map covers both rule kinds and dated claims", () => {
     "no-duplicate",
     "successor-valid",
   ];
-  assert.equal(gateVersion, "ebb-gates@15");
+  assert.equal(gateVersion, "ebb-gates@16");
   for (const kind of Object.keys(gateSets) as (keyof typeof gateSets)[]) {
     assert.deepEqual(requiredGates(kind, {}), undated);
     assert.deepEqual(requiredGates(kind, { deadline: at }), [...undated, "date-on-source"]);
@@ -146,7 +146,7 @@ test("vendor support requires a distinct published and currently supported succe
   assert.equal(documentedVendorSuccessor(alpineRule, alpineRule.purl, nextAlpine, "2027-11-01", alpineCaptures), false);
 
   const ruby = "https://www.ruby-lang.org/en/downloads/branches/";
-  const rubyRule = rule("pkg:generic/ruby", "vers:gem/>=3.2.0|<3.3.0", ruby);
+  const rubyRule = rule("pkg:github/ruby/ruby", "vers:gem/>=3.2.0|<3.3.0", ruby);
   const rubyPage = capture(
     ruby,
     "<h3>Ruby 3.4</h3><p>status: normal maintenance<br>release date: 2024-12-25</p>" +
@@ -300,6 +300,7 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/importers/adopt.ts",
   ];
   const digests: Record<string, string> = {
+    "ebb-gates@16": "41a381ab1045b71d19ad6da3165993a66dd95e7912f43b7bb76be2cc7518b3ec",
     "ebb-gates@15": "06dab9e4b76a581878ea7208a170cb56058733d6550ec8c7f8d4a88785b6d809",
     "ebb-gates@14": "7d124641387966a92c9e744cc5325bee20584533986ad1bb2aadfa7fbd46bea3",
     "ebb-gates@13": "9ed353ae497af94e8acc9ee81dcce06e84bc09d1f92b1a2ba356672b8b813b7b",
@@ -401,7 +402,7 @@ test("vendor claim and deadline must be in the unique release block", () => {
 const vendorSnapshots = [
   {
     file: "vendor-41.json",
-    purl: "pkg:generic/nodejs",
+    purl: "pkg:github/nodejs/node",
     range: "vers:semver/>=20.0.0|<21.0.0",
     event: "end-of-life",
     date: "2026-04-30",
@@ -410,7 +411,7 @@ const vendorSnapshots = [
   },
   {
     file: "vendor-23.html",
-    purl: "pkg:generic/python",
+    purl: "pkg:github/python/cpython",
     range: "vers:pypi/>=3.10|<3.11",
     event: "end-of-life",
     date: "2026-10-01",
@@ -437,7 +438,7 @@ const vendorSnapshots = [
   },
   {
     file: "vendor-36.html",
-    purl: "pkg:generic/kubernetes",
+    purl: "pkg:github/kubernetes/kubernetes",
     range: "vers:semver/>=1.34.0|<1.35.0",
     event: "end-of-life",
     date: "2026-10-27",

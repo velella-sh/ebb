@@ -53,7 +53,7 @@ describe("release lines from VERS ranges", () => {
 
   it("lists Node.js, Python, and the request package", () => {
     const node = supportedVersions("node", { asOf: "2026-11-15" });
-    assert.equal(node.purl, "pkg:generic/nodejs");
+    assert.equal(node.purl, "pkg:github/nodejs/node");
     const nodeIds = node.lines.map((line) => line.id);
     assert.deepEqual(nodeIds.slice(0, 3), ["0.8", "0.10", "0.12"]);
     assert.deepEqual(

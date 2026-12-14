@@ -15,7 +15,7 @@
     "reason": "The cited security list does not define the historical end of each upstream release line."
   },
   "bun": {
-    "purl": "pkg:generic/bun",
+    "purl": "pkg:github/oven-sh/bun",
     "policy": "https://github.com/oven-sh/bun/releases",
     "fields": {},
     "reason": "The cited release list does not define a dated support policy."
@@ -39,7 +39,7 @@
     "reason": "Product support depends on the Couchbase edition; Ebb has image rules."
   },
   "deno": {
-    "purl": "pkg:generic/deno",
+    "purl": "pkg:github/denoland/deno",
     "policy": "https://docs.deno.com/runtime/fundamentals/stability_and_releases/",
     "fields": {},
     "reason": "The policy describes release channels; equivalence of the historical deadlines has not been established."
@@ -60,7 +60,7 @@
     "reason": "Ebb tracks the image, while the cited lifecycle is for Drupal core and its support phases."
   },
   "elixir": {
-    "purl": "pkg:generic/elixir",
+    "purl": "pkg:github/elixir-lang/elixir",
     "policy": "https://elixir.hexdocs.pm/compatibility-and-deprecations.html",
     "fields": {},
     "reason": "The policy distinguishes platform compatibility and security support; the recorded Ebb event alignment is unverified."
@@ -81,7 +81,7 @@
     "reason": "The identifier registry joins the official Go image; the Go policy defines maintenance of the Go runtime."
   },
   "kubernetes": {
-    "purl": "pkg:generic/kubernetes",
+    "purl": "pkg:github/kubernetes/kubernetes",
     "policy": "https://kubernetes.io/releases/patch-releases/",
     "fields": {
       "eol": ["end-of-life", "scheduled-end-of-life"],
@@ -123,7 +123,7 @@
     "reason": "The vendor defines Active and Maintenance LTS, but historical alignment with Ebb dates is unverified."
   },
   "nodejs": {
-    "purl": "pkg:generic/nodejs",
+    "purl": "pkg:github/nodejs/node",
     "policy": "https://nodejs.org/en/about/previous-releases",
     "fields": {
       "eol": ["end-of-life", "scheduled-end-of-life"],
@@ -155,7 +155,7 @@
     "reason": "Final release is the end of community support for that major line."
   },
   "powershell": {
-    "purl": "pkg:generic/powershell",
+    "purl": "pkg:github/powershell/powershell",
     "policy": "https://learn.microsoft.com/powershell/scripting/install/powershell-support-lifecycle",
     "fields": {},
     "reason": "Support varies with .NET and platform; equivalence of the indexed and Ebb milestones has not been established."
@@ -167,7 +167,7 @@
     "reason": "No vendor release policy is listed by the upstream index."
   },
   "python": {
-    "purl": "pkg:generic/python",
+    "purl": "pkg:github/python/cpython",
     "policy": "https://devguide.python.org/versions/",
     "fields": {
       "eol": ["end-of-life", "scheduled-end-of-life"],
@@ -191,13 +191,13 @@
     "reason": "The policy distinguishes supported and unsupported release statuses; equivalence of dated milestones is unverified."
   },
   "redis": {
-    "purl": "pkg:generic/redis",
+    "purl": "pkg:github/redis/redis",
     "policy": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
     "fields": {},
     "reason": "Upstream Redis versions and editions have distinct support windows; the generic Ebb rule alignment is unverified."
   },
   "ruby": {
-    "purl": "pkg:generic/ruby",
+    "purl": "pkg:github/ruby/ruby",
     "policy": "https://www.ruby-lang.org/en/downloads/branches/",
     "fields": {
       "eol": ["end-of-life", "scheduled-end-of-life"]
@@ -214,7 +214,7 @@
     "reason": "Open-source support and enterprise support end on separately published dates."
   },
   "terraform": {
-    "purl": "pkg:generic/terraform",
+    "purl": "pkg:github/hashicorp/terraform",
     "policy": "https://support.hashicorp.com/hc/en-us/articles/360021185113-Support-Period-and-End-of-Life-EOL-Policy",
     "fields": {},
     "reason": "The vendor policy distinguishes Terraform editions and release channels; alignment with historical cycle values is unverified."

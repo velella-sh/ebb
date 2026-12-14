@@ -27,7 +27,16 @@ The published [`@velella/ebb@0.2.2` tarball](https://registry.npmjs.org/@velella
 
 ## Registry format in 0.2.5
 
-Starting in 0.2.5, the ecosystem documents under `registry/*.json` in the npm package will use a compact representation. For the full registry shape, import `data` or `rules` from `@velella/ebb/data/<ecosystem>`. The package root continues to return the same results. The repository registry files, static API, and signed data releases keep the full format.
+Starting in 0.2.5, the ecosystem documents under `registry/*.json` in the npm package use a compact representation. For the full registry shape, import `data` or `rules` from `@velella/ebb/data/<ecosystem>`. The package root continues to return the same results. The repository registry files, static API, and signed data releases keep the full format.
+
+`npm run size` measured the same staged package with the full and the compact format, using the registry that stores canonical PURLs:
+
+| Registry format | Packed bytes | Unpacked bytes | Files |
+| --- | ---: | ---: | ---: |
+| Full | 1,085,585 | 11,932,318 | 475 |
+| Compact | 1,119,960 | 10,146,420 | 475 |
+
+The compact format removes 1,785,898 unpacked bytes (15.0%). The packed tarball grows by 34,375 bytes (3.2%) because the staged compression sees less repetition in the compact text. Both figures stay inside the package budgets above.
 
 ## Package Contents
 
@@ -75,4 +84,4 @@ The gaps-to-rules and npm-deprecated-top rule cohorts (#1824, #1825) raised the 
 
 Replaying the evidence for 759 existing rules in #1862 brought the gzip all-rules response to 530,742 bytes. The response includes the dated review trails, archive references and exact version sets. Its budget increases from 495,000 to 535,000 bytes.
 
-Reverifying another 178 backlog rules in #1862 increased the gzip all-rules response to 538,660 bytes and the gzipped Worker bundle to 524,297 bytes. The respective budgets are 545,000 bytes and 516 KiB to accommodate the additional source references and review trails. The December reverification refresh raised the gzipped Worker bundle to 528,405 bytes, so its budget is now 520 KiB. The deb, rpm and apk version schemes raised it to 521 KiB.
+Reverifying another 178 backlog rules in #1862 increased the gzip all-rules response to 538,660 bytes and the gzipped Worker bundle to 524,297 bytes. The respective budgets are 545,000 bytes and 516 KiB to accommodate the additional source references and review trails. The December reverification refresh raised the gzipped Worker bundle to 528,405 bytes, so its budget is now 520 KiB. The deb, rpm and apk version schemes raised it to 521 KiB. The canonical identity review trails raise it to 523 KiB.

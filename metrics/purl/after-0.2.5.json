@@ -1,0 +1,50 @@
+{
+  "snapshot": {
+    "source": "working-tree",
+    "commit": "6ec2f5d77f5cc672416b22481802a6d461d9b7df",
+    "checkedAt": "2026-12-14"
+  },
+  "imageVariants": {
+    "path": "registry/tables/image-variants.json",
+    "status": "reviewed",
+    "linkedBaseIdentities": 3,
+    "followup": "https://github.com/velella-sh/ebb/issues/749"
+  },
+  "totalRules": 2944,
+  "classes": {
+    "registered-type": {
+      "identities": 0,
+      "rules": 0
+    },
+    "proposed-type": {
+      "identities": 140,
+      "rules": 318
+    },
+    "no-confirmed-type": {
+      "identities": 302,
+      "rules": 461
+    }
+  },
+  "reachability": {
+    "storedRegisteredRules": 2145,
+    "aliasedRules": 0,
+    "reachableRules": 2145,
+    "percent": 72.9
+  },
+  "distinctGenericPurls": 442,
+  "rulesWithGenericPurl": 779,
+  "release": "0.2.5",
+  "dataVersion": "0.2.5",
+  "before": {
+    "file": "metrics/purl/before-0.2.5.json",
+    "totalRules": 2944,
+    "storedRegisteredRules": 1905,
+    "aliasedRules": 240,
+    "distinctGenericPurls": 456,
+    "rulesWithGenericPurl": 1019
+  },
+  "migrated": {
+    "identities": 14,
+    "rules": 240
+  }
+}

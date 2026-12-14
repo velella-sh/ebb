@@ -1,7 +1,7 @@
 {
   "schemaVersion": "ebb.prediction.v1",
   "dataVersion": "2026.11.28",
-  "inputSha256": "4f8e567acb7d2dabd62b460158dc1ed234a1b248e227da7604266bb026c8e8a6",
+  "inputSha256": "8f5619167fef76bfa787ef21befcdda7354a22b9babb2c99d3db808730402781",
   "predictions": [
     {
       "purl": "pkg:generic/golang",
@@ -116,165 +116,6 @@
           "accessedAt": "2026-11-15",
           "line": "1.27",
           "firstReleased": "2026-08-19"
-        }
-      ],
-      "confidence": "medium",
-      "modelVersion": "1.0.0",
-      "dataVersion": "2026.11.28"
-    },
-    {
-      "purl": "pkg:generic/ruby",
-      "line": "3.4",
-      "lineVers": "vers:gem/>=3.4.0|<3.5.0",
-      "method": "cadence",
-      "predictedEnd": {
-        "date": "2028-04-03",
-        "low": "2028-03-26",
-        "high": "2028-04-23",
-        "precision": "month"
-      },
-      "evidence": [
-        {
-          "kind": "history",
-          "url": "https://www.ruby-lang.org/en/downloads/branches/",
-          "accessedAt": "2026-11-15",
-          "line": "2.5",
-          "firstReleased": "2017-12-25",
-          "end": "2021-04-05"
-        },
-        {
-          "kind": "history",
-          "url": "https://www.ruby-lang.org/en/downloads/branches/",
-          "accessedAt": "2026-11-15",
-          "line": "2.6",
-          "firstReleased": "2018-12-25",
-          "end": "2022-04-12"
-        },
-        {
-          "kind": "history",
-          "url": "https://www.ruby-lang.org/en/downloads/branches/",
-          "accessedAt": "2026-11-15",
-          "line": "2.7",
-          "firstReleased": "2019-12-25",
-          "end": "2023-03-31"
-        },
-        {
-          "kind": "history",
-          "url": "https://www.ruby-lang.org/en/downloads/branches/",
-          "accessedAt": "2026-11-15",
-          "line": "3.0",
-          "firstReleased": "2020-12-25",
-          "end": "2024-04-23"
-        },
-        {
-          "kind": "history",
-          "url": "https://www.ruby-lang.org/en/downloads/branches/",
-          "accessedAt": "2026-11-15",
-          "line": "3.1",
-          "firstReleased": "2021-12-25",
-          "end": "2025-03-26"
-        },
-        {
-          "kind": "history",
-          "url": "https://www.ruby-lang.org/en/downloads/branches/",
-          "accessedAt": "2026-11-15",
-          "line": "3.2",
-          "firstReleased": "2022-12-25",
-          "end": "2026-04-01"
-        }
-      ],
-      "confidence": "low",
-      "modelVersion": "1.0.0",
-      "dataVersion": "2026.11.28"
-    },
-    {
-      "purl": "pkg:generic/ruby",
-      "line": "4.0",
-      "lineVers": "vers:gem/>=4.0.0|<4.1.0",
-      "method": "cadence",
-      "predictedEnd": {
-        "date": "2029-04-03",
-        "low": "2029-03-26",
-        "high": "2029-04-23",
-        "precision": "month"
-      },
-      "evidence": [
-        {
-          "kind": "history",
-          "url": "https://www.ruby-lang.org/en/downloads/branches/",
-          "accessedAt": "2026-11-15",
-          "line": "2.5",
-          "firstReleased": "2017-12-25",
-          "end": "2021-04-05"
-        },
-        {
-          "kind": "history",
-          "url": "https://www.ruby-lang.org/en/downloads/branches/",
-          "accessedAt": "2026-11-15",
-          "line": "2.6",
-          "firstReleased": "2018-12-25",
-          "end": "2022-04-12"
-        },
-        {
-          "kind": "history",
-          "url": "https://www.ruby-lang.org/en/downloads/branches/",
-          "accessedAt": "2026-11-15",
-          "line": "2.7",
-          "firstReleased": "2019-12-25",
-          "end": "2023-03-31"
-        },
-        {
-          "kind": "history",
-          "url": "https://www.ruby-lang.org/en/downloads/branches/",
-          "accessedAt": "2026-11-15",
-          "line": "3.0",
-          "firstReleased": "2020-12-25",
-          "end": "2024-04-23"
-        },
-        {
-          "kind": "history",
-          "url": "https://www.ruby-lang.org/en/downloads/branches/",
-          "accessedAt": "2026-11-15",
-          "line": "3.1",
-          "firstReleased": "2021-12-25",
-          "end": "2025-03-26"
-        },
-        {
-          "kind": "history",
-          "url": "https://www.ruby-lang.org/en/downloads/branches/",
-          "accessedAt": "2026-11-15",
-          "line": "3.2",
-          "firstReleased": "2022-12-25",
-          "end": "2026-04-01"
-        }
-      ],
-      "confidence": "low",
-      "modelVersion": "1.0.0",
-      "dataVersion": "2026.11.28"
-    },
-    {
-      "purl": "pkg:generic/rust",
-      "line": "1.100",
-      "lineVers": "vers:semver/>=1.100.0|<1.101.0",
-      "method": "policy",
-      "predictedEnd": {
-        "date": "2026-12-24",
-        "low": "2026-12-17",
-        "high": "2026-12-31",
-        "precision": "day"
-      },
-      "evidence": [
-        {
-          "kind": "policy",
-          "url": "https://doc.rust-lang.org/book/appendix-07-nightly-rust.html#maintenance-time",
-          "accessedAt": "2026-11-28"
-        },
-        {
-          "kind": "schedule",
-          "url": "https://forge.rust-lang.org/",
-          "accessedAt": "2026-11-28",
-          "line": "1.101",
-          "firstReleased": "2026-12-24"
         }
       ],
       "confidence": "medium",
@@ -437,6 +278,165 @@
           "line": "3.8",
           "firstReleased": "2026-01-22",
           "end": "2026-09-03"
+        }
+      ],
+      "confidence": "medium",
+      "modelVersion": "1.0.0",
+      "dataVersion": "2026.11.28"
+    },
+    {
+      "purl": "pkg:github/ruby/ruby",
+      "line": "3.4",
+      "lineVers": "vers:gem/>=3.4.0|<3.5.0",
+      "method": "cadence",
+      "predictedEnd": {
+        "date": "2028-04-03",
+        "low": "2028-03-26",
+        "high": "2028-04-23",
+        "precision": "month"
+      },
+      "evidence": [
+        {
+          "kind": "history",
+          "url": "https://www.ruby-lang.org/en/downloads/branches/",
+          "accessedAt": "2026-11-15",
+          "line": "2.5",
+          "firstReleased": "2017-12-25",
+          "end": "2021-04-05"
+        },
+        {
+          "kind": "history",
+          "url": "https://www.ruby-lang.org/en/downloads/branches/",
+          "accessedAt": "2026-11-15",
+          "line": "2.6",
+          "firstReleased": "2018-12-25",
+          "end": "2022-04-12"
+        },
+        {
+          "kind": "history",
+          "url": "https://www.ruby-lang.org/en/downloads/branches/",
+          "accessedAt": "2026-11-15",
+          "line": "2.7",
+          "firstReleased": "2019-12-25",
+          "end": "2023-03-31"
+        },
+        {
+          "kind": "history",
+          "url": "https://www.ruby-lang.org/en/downloads/branches/",
+          "accessedAt": "2026-11-15",
+          "line": "3.0",
+          "firstReleased": "2020-12-25",
+          "end": "2024-04-23"
+        },
+        {
+          "kind": "history",
+          "url": "https://www.ruby-lang.org/en/downloads/branches/",
+          "accessedAt": "2026-11-15",
+          "line": "3.1",
+          "firstReleased": "2021-12-25",
+          "end": "2025-03-26"
+        },
+        {
+          "kind": "history",
+          "url": "https://www.ruby-lang.org/en/downloads/branches/",
+          "accessedAt": "2026-11-15",
+          "line": "3.2",
+          "firstReleased": "2022-12-25",
+          "end": "2026-04-01"
+        }
+      ],
+      "confidence": "low",
+      "modelVersion": "1.0.0",
+      "dataVersion": "2026.11.28"
+    },
+    {
+      "purl": "pkg:github/ruby/ruby",
+      "line": "4.0",
+      "lineVers": "vers:gem/>=4.0.0|<4.1.0",
+      "method": "cadence",
+      "predictedEnd": {
+        "date": "2029-04-03",
+        "low": "2029-03-26",
+        "high": "2029-04-23",
+        "precision": "month"
+      },
+      "evidence": [
+        {
+          "kind": "history",
+          "url": "https://www.ruby-lang.org/en/downloads/branches/",
+          "accessedAt": "2026-11-15",
+          "line": "2.5",
+          "firstReleased": "2017-12-25",
+          "end": "2021-04-05"
+        },
+        {
+          "kind": "history",
+          "url": "https://www.ruby-lang.org/en/downloads/branches/",
+          "accessedAt": "2026-11-15",
+          "line": "2.6",
+          "firstReleased": "2018-12-25",
+          "end": "2022-04-12"
+        },
+        {
+          "kind": "history",
+          "url": "https://www.ruby-lang.org/en/downloads/branches/",
+          "accessedAt": "2026-11-15",
+          "line": "2.7",
+          "firstReleased": "2019-12-25",
+          "end": "2023-03-31"
+        },
+        {
+          "kind": "history",
+          "url": "https://www.ruby-lang.org/en/downloads/branches/",
+          "accessedAt": "2026-11-15",
+          "line": "3.0",
+          "firstReleased": "2020-12-25",
+          "end": "2024-04-23"
+        },
+        {
+          "kind": "history",
+          "url": "https://www.ruby-lang.org/en/downloads/branches/",
+          "accessedAt": "2026-11-15",
+          "line": "3.1",
+          "firstReleased": "2021-12-25",
+          "end": "2025-03-26"
+        },
+        {
+          "kind": "history",
+          "url": "https://www.ruby-lang.org/en/downloads/branches/",
+          "accessedAt": "2026-11-15",
+          "line": "3.2",
+          "firstReleased": "2022-12-25",
+          "end": "2026-04-01"
+        }
+      ],
+      "confidence": "low",
+      "modelVersion": "1.0.0",
+      "dataVersion": "2026.11.28"
+    },
+    {
+      "purl": "pkg:github/rust-lang/rust",
+      "line": "1.100",
+      "lineVers": "vers:semver/>=1.100.0|<1.101.0",
+      "method": "policy",
+      "predictedEnd": {
+        "date": "2026-12-24",
+        "low": "2026-12-17",
+        "high": "2026-12-31",
+        "precision": "day"
+      },
+      "evidence": [
+        {
+          "kind": "policy",
+          "url": "https://doc.rust-lang.org/book/appendix-07-nightly-rust.html#maintenance-time",
+          "accessedAt": "2026-11-28"
+        },
+        {
+          "kind": "schedule",
+          "url": "https://forge.rust-lang.org/",
+          "accessedAt": "2026-11-28",
+          "line": "1.101",
+          "firstReleased": "2026-12-24"
         }
       ],
       "confidence": "medium",

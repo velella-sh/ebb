@@ -1,15 +1,17 @@
 ---
 title: Canonical PURL migration
-description: Planned Ebb rule identity upgrades and compatibility for existing lookups.
+description: Ebb rule identity upgrades in 0.2.5 and compatibility for existing lookups.
 layout: doc
 permalink: /migration-canonical-purls/
 ---
 
-Ebb now accepts reviewed canonical PURLs alongside existing rule keys. The release introducing aliases keeps every stored PURL and rule ID. A later release may change the PURL field of the rules below no earlier than `0.2.4`, subject to the [API compatibility policy](https://velella.sh/ebb/api-stability/). Legacy PURLs will keep matching through aliases until at least `1.0`. The rule IDs themselves stay stable.
+Ebb accepts reviewed canonical PURLs alongside the earlier rule keys. In `0.2.5` the stored PURL field of the rules below changed from the generic key to the canonical repository PURL, as the [API compatibility policy](https://velella.sh/ebb/api-stability/) allows. Legacy PURLs keep matching through aliases until at least `1.0`; results for a legacy query differ from the canonical query only in `matchedVia: "alias"`. The rule IDs themselves did not change.
+
+Counts before and after the switch are in `metrics/purl/before-0.2.5.json` and `metrics/purl/after-0.2.5.json`. The static API keeps a per-PURL document under each legacy path with a `canonical` pointer to the canonical path.
 
 See the [identifier guide](https://velella.sh/ebb/identifiers/) and [published alias table](https://velella.sh/ebb/api/v1/aliases.json).
 
-## Rules eligible for migration
+## Rules migrated in 0.2.5
 
 ### `pkg:generic/bun`
 

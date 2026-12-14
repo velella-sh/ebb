@@ -39,7 +39,7 @@ What that check **does not** promise:
 
 ## Registry format in 0.2.5
 
-Starting in 0.2.5, the ecosystem documents under `registry/*.json` inside the npm tarball will use a compact format. Use `@velella/ebb/data/<ecosystem>` for full `data` and `rules` objects, or import `check()`, `checkAll()`, `rulesFor()`, and `sourcesOf()` from the package root. The static API and signed data releases continue to serve the full format.
+Starting in 0.2.5, the ecosystem documents under `registry/*.json` inside the npm tarball use a compact format. Use `@velella/ebb/data/<ecosystem>` for full `data` and `rules` objects, or import `check()`, `checkAll()`, `rulesFor()`, and `sourcesOf()` from the package root. The static API and signed data releases continue to serve the full format.
 
 ## Experimental and `0.2.0` subpaths
 

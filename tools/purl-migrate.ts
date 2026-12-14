@@ -2,25 +2,10 @@ import { randomUUID } from "node:crypto";
 import { readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
-import { createCanonicalAliases } from "../src/purl-alias-data.js";
-import { formatPurl, parsePurl, purlIdentity } from "../src/purl.js";
+import { canonicalByLegacy, rewritePurl } from "./importers/canonical.js";
 import { REGISTRY_V2_SCHEMA_VERSION, validateRegistryV2, type RegistryV2Rule } from "../src/registry.js";
 
-export function canonicalByLegacy(): Map<string, string> {
-  return new Map(
-    Array.from(createCanonicalAliases()).flatMap(([canonical, legacy]) =>
-      parsePurl(canonical).type === "generic" ? [] : [[legacy, canonical] as const],
-    ),
-  );
-}
-
-export function rewritePurl(purl: string, aliases: ReadonlyMap<string, string>): string {
-  const parsed = parsePurl(purl);
-  const target = aliases.get(purlIdentity(parsed));
-  if (!target) return purl;
-  const { type: _type, namespace: _namespace, name: _name, ...coordinates } = parsed;
-  return formatPurl({ ...coordinates, ...parsePurl(target) });
-}
+export { canonicalByLegacy, rewritePurl };
 
 export function rewriteRule(rule: RegistryV2Rule, aliases: ReadonlyMap<string, string>): RegistryV2Rule {
   const purl = rewritePurl(rule.purl, aliases);

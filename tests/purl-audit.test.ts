@@ -90,7 +90,7 @@ test("remaining identity inventory requires a reviewed reason for each row", () 
 test("the published migration note and remaining inventory match the audit", () => {
   const audit = (option: string) =>
     execFileSync(process.execPath, ["dist/tools/purl-audit.js", option], { encoding: "utf8" });
-  const heading = "## Rules eligible for migration\n\n";
+  const heading = "## Rules migrated in 0.2.5\n\n";
   const migration = readFileSync("docs/MIGRATION-canonical-purls.md", "utf8");
   assert.equal(migration.slice(migration.indexOf(heading) + heading.length), audit("--migration-md"));
   assert.deepEqual(JSON.parse(readFileSync("metrics/purl/remaining.json", "utf8")), JSON.parse(audit("--remaining")));

@@ -1,6 +1,6 @@
 import { parsePurl } from "../../src/purl.js";
 import type { RegistryV2Rule } from "../../src/registry.js";
-import { deriveComponentSlug, type SlugTracker } from "./slug.js";
+import { deriveComponentSlug, legacyRecordId, type SlugTracker } from "./slug.js";
 import { buildComponentText } from "./text.js";
 
 export interface ComponentLinks {
@@ -85,8 +85,10 @@ export function generateComponentRecord(options: {
 }): ComponentRecord {
   const { purl, ecosystem, rules, asOf, slugTracker } = options;
 
-  const parsed = purl.startsWith("pkg:") ? parsePurl(purl) : null;
-  const name = parsed?.name ?? purl.split("/").pop() ?? purl;
+  // The published name and slug come from the identity the component had before the canonical PURL switch.
+  const published = legacyRecordId(purl);
+  const parsed = published.startsWith("pkg:") ? parsePurl(published) : null;
+  const name = parsed?.name ?? published.split("/").pop() ?? published;
 
   const baseSlug = deriveComponentSlug(ecosystem, parsed?.namespace ? `${parsed.namespace}/${name}` : name);
   const slug = slugTracker.allocate(purl, baseSlug);
