@@ -1,0 +1,176 @@
+name: Prepare release
+
+# Release conditions decide everything here; no step waits for a person.
+on:
+  milestone:
+    types: [closed]
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+    inputs:
+      milestone:
+        description: "Milestone title that gates the release, such as v0.2.5"
+        required: false
+        type: string
+  push:
+    branches: [main]
+    paths:
+      - package.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-prepare
+  cancel-in-progress: false
+
+jobs:
+  ready:
+    name: Check release conditions
+    if: github.event_name != 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    outputs:
+      version: ${{ steps.next.outputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run build --silent
+      - name: Name the next version and its milestone
+        id: next
+        run: |
+          current=$(jq -er .version package.json)
+          next=$(node -e 'const [a,b,c]=process.argv[1].split(".").map(Number);console.log(a+"."+b+"."+(c+1))' "$current")
+          echo "version=$next" >> "$GITHUB_OUTPUT"
+          echo "milestone=${MILESTONE:-v$next}" >> "$GITHUB_OUTPUT"
+        env:
+          MILESTONE: ${{ github.event.milestone.title || inputs.milestone }}
+      - name: Compute readiness
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          status=0
+          node dist/tools/release/ready.js "${{ steps.next.outputs.milestone }}" "$RUNNER_TEMP/readiness.md" || status=$?
+          cat "$RUNNER_TEMP/readiness.md" >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: readiness
+          path: |
+            ${{ runner.temp }}/readiness.md
+            ${{ runner.temp }}/readiness.md.json
+          if-no-files-found: error
+
+  prepare:
+    name: Open and merge the version pull request
+    needs: ready
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run build --silent
+      - name: Bump the version and write the notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          current=$(jq -er .version package.json)
+          since=$(git log -1 --format=%cI "v$current")
+          gh pr list --repo "$GITHUB_REPOSITORY" --state merged --base main --search "merged:>=$since" --limit 200 \
+            --json number,title,author --jq '[.[] | {number, title, author: .author.login}]' > "$RUNNER_TEMP/pulls.json"
+          data_tag=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 50 --json tagName --jq '[.[].tagName | select(startswith("data-v"))] | first // empty')
+          if [ -n "$data_tag" ]; then
+            gh release view "$data_tag" --repo "$GITHUB_REPOSITORY" --json body --jq .body > "$RUNNER_TEMP/data-changelog.md"
+          else
+            : > "$RUNNER_TEMP/data-changelog.md"
+          fi
+          node dist/tools/release/prepare.js "$RUNNER_TEMP/notes.md" "$RUNNER_TEMP/pulls.json" "$RUNNER_TEMP/data-changelog.md" > "$RUNNER_TEMP/version"
+      - name: Open the pull request and merge it through the required checks
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(cat "$RUNNER_TEMP/version")
+          test "$version" = "${{ needs.ready.outputs.version }}"
+          branch="automation/release-v$version"
+          gh auth setup-git
+          git switch -c "$branch"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -am "Prepare the Ebb $version release"
+          git push --force-with-lease origin "HEAD:refs/heads/$branch"
+          if ! gh pr view "$branch" --repo "$GITHUB_REPOSITORY" --json state --jq .state | grep -qx OPEN; then
+            gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
+              --title "Prepare the Ebb $version release" --body-file "$RUNNER_TEMP/notes.md"
+          fi
+          gh pr merge "$branch" --repo "$GITHUB_REPOSITORY" --auto --squash
+
+  tag:
+    name: Tag the merged version
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      actions: write
+      checks: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Decide whether this push is a version merge
+        id: version
+        run: |
+          version=$(jq -er .version package.json)
+          previous=$(git show HEAD~1:package.json | jq -er .version)
+          if [ "$version" = "$previous" ] || git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+            echo "tag=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "tag=true" >> "$GITHUB_OUTPUT"
+            echo "version=$version" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Wait for green checks on the merge commit
+        if: steps.version.outputs.tag == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Never tag a commit whose checks are not green.
+          for attempt in $(seq 1 60); do
+            runs=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" --jq '[.check_runs[] | select(.name != "Tag the merged version")]')
+            pending=$(jq '[.[] | select(.status != "completed")] | length' <<<"$runs")
+            failed=$(jq '[.[] | select(.status == "completed" and (.conclusion | IN("success","skipped","neutral") | not))] | length' <<<"$runs")
+            if [ "$failed" -gt 0 ]; then echo "::error::Checks failed on $GITHUB_SHA; not tagging."; exit 1; fi
+            if [ "$pending" -eq 0 ] && [ "$(jq length <<<"$runs")" -gt 0 ]; then exit 0; fi
+            sleep 30
+          done
+          echo "::error::Checks did not finish on $GITHUB_SHA."
+          exit 1
+      - name: Tag and start the release
+        if: steps.version.outputs.tag == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          gh auth setup-git
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "v$VERSION" -m "Release v$VERSION" "$GITHUB_SHA"
+          git push origin "v$VERSION"
+          # A tag pushed with the workflow token does not start other workflows; dispatch the release explicitly.
+          gh workflow run release.yml --repo "$GITHUB_REPOSITORY" --ref main -f "tag=v$VERSION"
