@@ -1,6 +1,236 @@
 {
   "cases": [
     {
+      "purl": "pkg:apk/alpine/apt",
+      "version": "0.0.0-r0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:apk/alpine/apt",
+      "version": "2.9.16-r0",
+      "rules": ["distro.alpine.apt.eol-2025-05-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/apt",
+      "version": "3.1.0-r0",
+      "rules": ["distro.alpine.apt.eol-2025-11-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/apt",
+      "version": "3.1.12-r0",
+      "rules": ["distro.alpine.apt.eol-2026-05-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/apt",
+      "version": "3.2.1-r0",
+      "rules": ["distro.alpine.apt.eol-2027-05-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/bash",
+      "version": "0.0.0-r0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:apk/alpine/bash",
+      "version": "5.2.37-r0",
+      "rules": ["distro.alpine.bash.eol-2027-05-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/bash",
+      "version": "5.3.3-r1",
+      "rules": ["distro.alpine.bash.eol-2027-11-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/bash",
+      "version": "5.3.9-r1",
+      "rules": ["distro.alpine.bash.eol-2028-06-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/bash",
+      "version": "5.3.9-r2",
+      "rules": ["distro.alpine.bash.eol-2028-11-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/coreutils",
+      "version": "0.0.0-r0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:apk/alpine/coreutils",
+      "version": "9.11-r0",
+      "rules": ["distro.alpine.coreutils.eol-2028-06-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/coreutils",
+      "version": "9.11-r3",
+      "rules": ["distro.alpine.coreutils.eol-2028-11-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/coreutils",
+      "version": "9.5-r2",
+      "rules": ["distro.alpine.coreutils.eol-2026-11-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/coreutils",
+      "version": "9.7-r1",
+      "rules": ["distro.alpine.coreutils.eol-2027-05-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/coreutils",
+      "version": "9.8-r1",
+      "rules": ["distro.alpine.coreutils.eol-2027-11-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/dpkg",
+      "version": "0.0.0-r0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:apk/alpine/dpkg",
+      "version": "1.22.11-r0",
+      "rules": ["distro.alpine.dpkg.eol-2026-11-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/dpkg",
+      "version": "1.22.15-r0",
+      "rules": ["distro.alpine.dpkg.eol-2027-05-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/dpkg",
+      "version": "1.22.21-r0",
+      "rules": ["distro.alpine.dpkg.eol-2027-11-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/dpkg",
+      "version": "1.23.7-r0",
+      "rules": ["distro.alpine.dpkg.eol-2028-11-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/findutils",
+      "version": "0.0.0-r0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:apk/alpine/findutils",
+      "version": "4.10.0-r0",
+      "rules": ["distro.alpine.findutils.eol-2027-11-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/findutils",
+      "version": "4.10.0-r1",
+      "rules": ["distro.alpine.findutils.eol-2028-06-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/findutils",
+      "version": "4.11.0-r2",
+      "rules": ["distro.alpine.findutils.eol-2028-11-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/grep",
+      "version": "0.0.0-r0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:apk/alpine/grep",
+      "version": "3.11-r0",
+      "rules": ["distro.alpine.grep.eol-2026-11-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/grep",
+      "version": "3.12-r0",
+      "rules": ["distro.alpine.grep.eol-2028-11-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/gzip",
+      "version": "0.0.0-r0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:apk/alpine/gzip",
+      "version": "1.13-r1",
+      "rules": ["distro.alpine.gzip.eol-2026-11-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/gzip",
+      "version": "1.14-r2",
+      "rules": ["distro.alpine.gzip.eol-2027-05-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/gzip",
+      "version": "1.14-r3",
+      "rules": ["distro.alpine.gzip.eol-2027-11-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/gzip",
+      "version": "1.15-r0",
+      "rules": ["distro.alpine.gzip.eol-2028-11-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/sed",
+      "version": "0.0.0-r0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:apk/alpine/sed",
+      "version": "4.10-r0",
+      "rules": ["distro.alpine.sed.eol-2028-11-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/sed",
+      "version": "4.9-r2",
+      "rules": ["distro.alpine.sed.eol-2028-06-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/tar",
+      "version": "0.0.0-r0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:apk/alpine/tar",
+      "version": "1.35-r2",
+      "rules": ["distro.alpine.tar.eol-2026-11-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/tar",
+      "version": "1.35-r3",
+      "rules": ["distro.alpine.tar.eol-2027-05-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/tar",
+      "version": "1.35-r4",
+      "rules": ["distro.alpine.tar.eol-2027-11-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/tar",
+      "version": "1.35-r5",
+      "rules": ["distro.alpine.tar.eol-2028-11-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/util-linux",
+      "version": "0.0.0-r0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:apk/alpine/util-linux",
+      "version": "2.40.4-r1",
+      "rules": ["distro.alpine.util-linux.eol-2026-11-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/util-linux",
+      "version": "2.41.6-r1",
+      "rules": ["distro.alpine.util-linux.eol-2027-11-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/util-linux",
+      "version": "2.42.3-r1",
+      "rules": ["distro.alpine.util-linux.eol-2028-06-01"]
+    },
+    {
+      "purl": "pkg:apk/alpine/util-linux",
+      "version": "2.42.4-r3",
+      "rules": ["distro.alpine.util-linux.eol-2028-11-01"]
+    },
+    {
       "purl": "pkg:rpm/redhat/bash",
       "version": "0.0.0-0",
       "rules": []

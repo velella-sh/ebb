@@ -39,6 +39,7 @@ export interface DistroRelease {
   series: string;
   deadline: string;
   event: "end-of-life" | "end-of-support";
+  repository?: "main" | "community";
 }
 
 const MINIMUM = { debian: 11, ubuntu: 22, alpine: [3, 21], redhat: 8 } as const;
@@ -78,7 +79,12 @@ export function ubuntuReleases(body: string, today: string): DistroRelease[] {
 
 export function alpineReleases(body: string, today: string): DistroRelease[] {
   const feed = JSON.parse(body) as {
-    release_branches?: { rel_branch?: string; branch_date?: unknown; eol_date?: unknown }[];
+    release_branches?: {
+      rel_branch?: string;
+      branch_date?: unknown;
+      eol_date?: unknown;
+      repos?: { name?: string; eol_date?: unknown }[];
+    }[];
   };
   if (!Array.isArray(feed.release_branches)) throw new ImporterError("Missing Alpine release branches.");
   return feed.release_branches.flatMap((entry) => {
@@ -87,15 +93,16 @@ export function alpineReleases(body: string, today: string): DistroRelease[] {
     const [major = 0, minor = 0] = line.split(".").map(Number);
     if (major < MINIMUM.alpine[0] || (major === MINIMUM.alpine[0] && minor < MINIMUM.alpine[1])) return [];
     if (!isIsoDate(entry.branch_date) || entry.branch_date > today || !isIsoDate(entry.eol_date)) return [];
-    return [
-      {
-        distro: "alpine" as const,
-        line,
-        series: `${line}-stable`,
-        deadline: entry.eol_date,
-        event: "end-of-life" as const,
-      },
-    ];
+    const main: DistroRelease = {
+      distro: "alpine",
+      line,
+      series: `${line}-stable`,
+      deadline: entry.eol_date,
+      event: "end-of-life",
+      repository: "main",
+    };
+    const community = entry.repos?.find(({ name }) => name === "community")?.eol_date;
+    return isIsoDate(community) ? [main, { ...main, deadline: community, repository: "community" }] : [main];
   });
 }
 
@@ -194,17 +201,24 @@ export function apkbuildVersion(text: string): string | undefined {
   return `${pkgver}-r${pkgrel}`;
 }
 
+export const alpinePackageUrl = (name: string, release: DistroRelease) =>
+  `https://raw.githubusercontent.com/alpinelinux/aports/${release.series}/${release.repository}/${name}/APKBUILD`;
+
+export function alpinePackageEvidence(name: string, release: DistroRelease, body: string): Evidence | undefined {
+  const version = apkbuildVersion(body);
+  if (!version || !body.split(/\r?\n/u).includes(`pkgname=${name}`)) return;
+  return { release, versions: [version], url: alpinePackageUrl(name, release) };
+}
+
 async function alpineEvidence(context: ImporterContext, name: string, releases: DistroRelease[]): Promise<Evidence[]> {
   const evidence: Evidence[] = [];
+  const mainBranches = new Set<string>();
   for (const release of releases) {
-    for (const repository of ["main", "community"]) {
-      const url = `https://raw.githubusercontent.com/alpinelinux/aports/${release.series}/${repository}/${name}/APKBUILD`;
-      const text = await optionalText(context, url);
-      if (text === undefined) continue;
-      const version = apkbuildVersion(text);
-      evidence.push({ release, versions: version ? [version] : [], url });
-      break;
-    }
+    if (release.repository === "community" && mainBranches.has(release.series)) continue;
+    const body = await optionalText(context, alpinePackageUrl(name, release));
+    if (body !== undefined && release.repository === "main") mainBranches.add(release.series);
+    const entry = body && alpinePackageEvidence(name, release, body);
+    if (entry) evidence.push(entry);
   }
   return evidence;
 }
@@ -298,7 +312,7 @@ export function packageDrafts(distro: DistroKey, name: string, evidence: Evidenc
     const phrase = release.event.replaceAll("-", " ");
     const lines = evidence
       .filter((entry) => entry.release.deadline === release.deadline && entry.versions.length > 0)
-      .map((entry) => entry.release.line);
+      .map(({ release }) => (release.repository ? `${release.line} ${release.repository}` : release.line));
     const label = `${distroName} ${[...new Set(lines)].join(", ")}`;
     return {
       id: `distro.${distro}.${name}.${release.event === "end-of-life" ? "eol" : "eos"}-${release.deadline}`,
@@ -316,7 +330,10 @@ export function packageDrafts(distro: DistroKey, name: string, evidence: Evidenc
       noSuccessor: { reason: "vendor-names-none" as const, source: lifecycle.url },
       sources: [
         { title: lifecycle.title, url: lifecycle.url },
-        ...(distro === "redhat" ? [...new Set(evidence.map(({ url }) => url))] : [...urls].sort()).map((url) => ({
+        ...(distro === "redhat" || distro === "alpine"
+          ? [...new Set(evidence.map(({ url }) => url))]
+          : [...urls].sort()
+        ).map((url) => ({
           title: `${distroName} ${name} package records`,
           url,
         })),

@@ -125,7 +125,7 @@ test("the versioned map covers both rule kinds and dated claims", () => {
     "no-duplicate",
     "successor-valid",
   ];
-  assert.equal(gateVersion, "ebb-gates@17");
+  assert.equal(gateVersion, "ebb-gates@18");
   for (const kind of Object.keys(gateSets) as (keyof typeof gateSets)[]) {
     assert.deepEqual(requiredGates(kind, {}), undated);
     assert.deepEqual(requiredGates(kind, { deadline: at }), [...undated, "date-on-source"]);
@@ -301,6 +301,7 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/importers/adopt.ts",
   ];
   const digests: Record<string, string> = {
+    "ebb-gates@18": "17e2c4e69cd4d4bbcbee6763cf1e836a1271e21ed148b7c364b53857dff96a23",
     "ebb-gates@17": "e6912ac72d5693289760ae2e4f7cb770c29dcd3aec9839fb96a27b8b0ad08838",
     "ebb-gates@16": "41a381ab1045b71d19ad6da3165993a66dd95e7912f43b7bb76be2cc7518b3ec",
     "ebb-gates@15": "06dab9e4b76a581878ea7208a170cb56058733d6550ec8c7f8d4a88785b6d809",

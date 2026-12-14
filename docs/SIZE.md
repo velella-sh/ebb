@@ -87,3 +87,5 @@ Replaying the evidence for 759 existing rules in #1862 brought the gzip all-rule
 Reverifying another 178 backlog rules in #1862 increased the gzip all-rules response to 538,660 bytes and the gzipped Worker bundle to 524,297 bytes. The respective budgets are 545,000 bytes and 516 KiB to accommodate the additional source references and review trails. The December reverification refresh raised the gzipped Worker bundle to 528,405 bytes, so its budget is now 520 KiB. The deb, rpm and apk version schemes raised it to 521 KiB. The canonical identity review trails raise it to 523 KiB.
 
 The RHEL package cohort adds exact RPM build lists, source references, and review trails. With that cohort, the gzip all-rules response measured 550,916 bytes and the gzipped Worker bundle measured 538,312 bytes. Their limits are 554,000 bytes and 528 KiB, respectively.
+
+The Alpine package cohort raised those measurements to 557,185 bytes and 545,135 bytes. The corresponding limits are 560,500 bytes and 536 KiB.

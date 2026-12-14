@@ -381,7 +381,9 @@ Packages are chosen by Debian popularity-contest rank: a binary package ranks on
 | --- | ---: |
 | Debian | 0 |
 | Ubuntu | 0 |
-| Alpine Linux | 0 |
+| Alpine Linux | 36 |
 | Red Hat Enterprise Linux | 23 |
+
+The Alpine rules cover ten packages across Alpine 3.21–3.25, using the exact builds in archived APKBUILD files and the release feed's dates for each repository. `debconf`, `adduser`, `base-passwd`, and `hostname` had no usable package records and remain uncovered.
 
 The Red Hat rules cover ten packages across RHEL 8, 9, and 10 where Red Hat Security Data records the exact build. They use the end of Maintenance Support, excluding the optional Extended Life Cycle Support add-on.
