@@ -5,6 +5,7 @@
 
 import type { EvidenceSource, Severity } from "./domain.js";
 import { EbbError } from "./errors.js";
+import { sameRuleIdentity } from "./purl-alias.js";
 import { parsePurl, purlIdentity } from "./purl.js";
 import { isIsoDate, type LifecycleEvent, type RegistryV2Rule } from "./registry.js";
 import { BUNDLED_ECOSYSTEMS } from "./data/ecosystems.js";
@@ -300,7 +301,7 @@ export function upcoming(options: UpcomingOptions = {}): UpcomingResult {
       }
 
       const matchesAnyTarget = targetPurls.some((target) => {
-        if (target.identity !== ruleIdentity) return false;
+        if (!sameRuleIdentity(target.identity, ruleIdentity)) return false;
         if (target.version) {
           try {
             return versContains(rule.vers, target.version);

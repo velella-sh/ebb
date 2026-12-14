@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { findPackageFileSync } from "./package-files.js";
 import { normalizePurl, purlIdentity } from "./purl.js";
+import { registeredRuleAlias } from "./purl-alias.js";
 import { ruleCoversLineRange } from "./rule-versions.js";
 import { rulesFor } from "./rules-for.js";
 import type { RegistryV2Rule } from "./registry.js";
@@ -57,7 +58,10 @@ function predictionTable(): PredictionTable {
 /** Planning data for one component, separate from authoritative lifecycle results. */
 export function predictions(purl: string): EolPrediction[] {
   const identity = purlIdentity(normalizePurl(purl));
-  const candidates = predictionTable().predictions.filter((prediction) => prediction.purl === identity);
+  const alias = registeredRuleAlias(identity);
+  const candidates = predictionTable().predictions.filter(
+    (prediction) => prediction.purl === identity || prediction.purl === alias,
+  );
   if (candidates.length === 0) return [];
   const dated = rulesFor(identity).filter(isDatedEnd);
   return candidates.filter(({ lineVers }) => !dated.some((rule) => ruleCoversLineRange(rule.vers, lineVers)));

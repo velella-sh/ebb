@@ -8,7 +8,7 @@
     {
       "id": "shell.powershell.end-of-life-7.3",
       "ecosystem": "shell",
-      "purl": "pkg:generic/powershell",
+      "purl": "pkg:github/powershell/powershell",
       "vers": "vers:semver/>=7.3.0|<7.4.0",
       "event": "end-of-life",
       "title": "PowerShell 7.3 is no longer supported",
@@ -17,7 +17,7 @@
       "replacement": "PowerShell 7.6 (LTS) or later",
       "replacements": [
         {
-          "purl": "pkg:generic/powershell",
+          "purl": "pkg:github/powershell/powershell",
           "name": "PowerShell 7.6 LTS",
           "kind": "upgrade",
           "vers": "vers:semver/>=7.6.0|<7.7.0",
@@ -189,7 +189,7 @@
     {
       "id": "shell.powershell.end-of-life-7.2",
       "ecosystem": "shell",
-      "purl": "pkg:generic/powershell",
+      "purl": "pkg:github/powershell/powershell",
       "vers": "vers:semver/>=7.2.0|<7.3.0",
       "event": "end-of-life",
       "title": "PowerShell 7.2 (LTS) is no longer supported",
@@ -198,7 +198,7 @@
       "replacement": "PowerShell 7.6 (LTS) or later",
       "replacements": [
         {
-          "purl": "pkg:generic/powershell",
+          "purl": "pkg:github/powershell/powershell",
           "name": "PowerShell 7.6 LTS",
           "kind": "upgrade",
           "vers": "vers:semver/>=7.6.0|<7.7.0",
@@ -370,7 +370,7 @@
     {
       "id": "shell.powershell.end-of-life-7.1",
       "ecosystem": "shell",
-      "purl": "pkg:generic/powershell",
+      "purl": "pkg:github/powershell/powershell",
       "vers": "vers:semver/>=7.1.0|<7.2.0",
       "event": "end-of-life",
       "title": "PowerShell 7.1 is no longer supported",
@@ -379,7 +379,7 @@
       "replacement": "PowerShell 7.6 (LTS) or later",
       "replacements": [
         {
-          "purl": "pkg:generic/powershell",
+          "purl": "pkg:github/powershell/powershell",
           "name": "PowerShell 7.6 LTS",
           "kind": "upgrade",
           "vers": "vers:semver/>=7.6.0|<7.7.0",
@@ -551,7 +551,7 @@
     {
       "id": "shell.powershell.end-of-life-7.0",
       "ecosystem": "shell",
-      "purl": "pkg:generic/powershell",
+      "purl": "pkg:github/powershell/powershell",
       "vers": "vers:semver/>=7.0.0|<7.1.0",
       "event": "end-of-life",
       "title": "PowerShell 7.0 (LTS) is no longer supported",
@@ -560,7 +560,7 @@
       "replacement": "PowerShell 7.6 (LTS) or later",
       "replacements": [
         {
-          "purl": "pkg:generic/powershell",
+          "purl": "pkg:github/powershell/powershell",
           "name": "PowerShell 7.6 LTS",
           "kind": "upgrade",
           "vers": "vers:semver/>=7.6.0|<7.7.0",
@@ -732,7 +732,7 @@
     {
       "id": "shell.powershell.end-of-life-6",
       "ecosystem": "shell",
-      "purl": "pkg:generic/powershell",
+      "purl": "pkg:github/powershell/powershell",
       "vers": "vers:semver/>=6.0.0|<7.0.0",
       "event": "end-of-life",
       "title": "PowerShell 6.x is no longer supported",
@@ -741,7 +741,7 @@
       "replacement": "PowerShell 7.6 (LTS) or later",
       "replacements": [
         {
-          "purl": "pkg:generic/powershell",
+          "purl": "pkg:github/powershell/powershell",
           "name": "PowerShell 7.6 LTS",
           "kind": "upgrade",
           "vers": "vers:semver/>=7.6.0|<7.7.0",
@@ -918,7 +918,7 @@
     {
       "id": "shell.powershell.end-of-life-7.4",
       "ecosystem": "shell",
-      "purl": "pkg:generic/powershell",
+      "purl": "pkg:github/powershell/powershell",
       "vers": "vers:semver/>=7.4.0|<7.5.0",
       "event": "end-of-life",
       "title": "PowerShell 7.4 (LTS) is no longer supported",
@@ -927,7 +927,7 @@
       "replacement": "PowerShell 7.6 (LTS) or later",
       "replacements": [
         {
-          "purl": "pkg:generic/powershell",
+          "purl": "pkg:github/powershell/powershell",
           "name": "PowerShell 7.6 LTS",
           "kind": "upgrade",
           "vers": "vers:semver/>=7.6.0|<7.7.0",
@@ -1101,7 +1101,7 @@
     {
       "id": "shell.powershell.end-of-life-7.5",
       "ecosystem": "shell",
-      "purl": "pkg:generic/powershell",
+      "purl": "pkg:github/powershell/powershell",
       "vers": "vers:semver/>=7.5.0|<7.6.0",
       "event": "end-of-life",
       "title": "PowerShell 7.5 is no longer supported",
@@ -1110,7 +1110,7 @@
       "replacement": "PowerShell 7.6 (LTS) or later",
       "replacements": [
         {
-          "purl": "pkg:generic/powershell",
+          "purl": "pkg:github/powershell/powershell",
           "name": "PowerShell 7.6 LTS",
           "kind": "upgrade",
           "vers": "vers:semver/>=7.6.0|<7.7.0",
@@ -1284,7 +1284,7 @@
     {
       "id": "shell.powershell.scheduled-eol-7.6",
       "ecosystem": "shell",
-      "purl": "pkg:generic/powershell",
+      "purl": "pkg:github/powershell/powershell",
       "vers": "vers:semver/>=7.6.0|<7.7.0-0",
       "event": "scheduled-end-of-life",
       "title": "PowerShell 7.6 LTS reaches end of support on 2028-11-14",

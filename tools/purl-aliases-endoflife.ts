@@ -1,4 +1,5 @@
 import { readFile, writeFile } from "node:fs/promises";
+import { canonicalByLegacy } from "./importers/canonical.js";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { PurlError, purlIdentity } from "../src/purl.js";
@@ -170,9 +171,12 @@ async function main() {
   const root = process.cwd();
   const rules = await registryRules(root);
   const keys = new Set(rules.map(({ purl }) => purl));
+  // Legacy keys keep resolving through the table until 1.0, even when only the canonical key is stored.
+  const aliasKeys = new Set(keys);
+  for (const [legacy, canonical] of canonicalByLegacy()) if (keys.has(canonical)) aliasKeys.add(legacy);
   const canonicalByPurl = new Map(
     [...canonicalRepositories(readRepositoryReviews(root))]
-      .filter(([purl]) => keys.has(purl))
+      .filter(([purl]) => aliasKeys.has(purl))
       .sort(([a], [b]) => a.localeCompare(b)),
   );
   const existing = JSON.parse(await readFile("registry/aliases.json", "utf8")) as { aliases: AliasEntry[] };

@@ -344,12 +344,15 @@ function loadAudit(root: string, ref?: string, checkedAt?: string) {
 }
 
 function migrationRules(rules: readonly RuleInput[], publishedAliases: ReadonlyMap<string, string>) {
+  // Rules are listed under their former generic key whether they still store it or already store the canonical key.
+  const legacyByCanonical = new Map([...publishedAliases].map(([legacy, canonical]) => [canonical, legacy]));
   const idsByPurl = new Map<string, string[]>();
   for (const { id, purl } of rules) {
-    if (!id || !publishedAliases.has(purl)) continue;
-    const ids = idsByPurl.get(purl) ?? [];
+    const legacy = publishedAliases.has(purl) ? purl : legacyByCanonical.get(purl);
+    if (!id || !legacy) continue;
+    const ids = idsByPurl.get(legacy) ?? [];
     ids.push(id);
-    idsByPurl.set(purl, ids);
+    idsByPurl.set(legacy, ids);
   }
   return [...idsByPurl]
     .sort(([a], [b]) => lexical(a, b))

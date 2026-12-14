@@ -22,7 +22,7 @@ import { isDeepStrictEqual } from "node:util";
 import type { EvidenceSource } from "../../src/domain.js";
 import { validateRegistryV2 } from "../../src/registry.js";
 import type { RegistryV2, RegistryV2Rule } from "../../src/registry.js";
-import { canonicalRule } from "./canonical.js";
+import { canonicalByLegacy, canonicalRule } from "./canonical.js";
 import type { DraftRegistry } from "./types.js";
 
 export interface FieldChange {
@@ -91,15 +91,30 @@ export function fingerprint(rule: RegistryV2Rule): string {
   });
 }
 
+// Acknowledgements recorded before the canonical PURL switch hash the legacy generic keys.
+function withLegacyPurls(rule: RegistryV2Rule): RegistryV2Rule {
+  const legacy = new Map([...canonicalByLegacy()].map(([from, to]) => [to, from]));
+  const swap = (purl: string) => legacy.get(purl) ?? purl;
+  return {
+    ...rule,
+    purl: swap(rule.purl),
+    ...(rule.replacements && {
+      replacements: rule.replacements.map((entry) => (entry.purl ? { ...entry, purl: swap(entry.purl) } : entry)),
+    }),
+  };
+}
+
 function agreesWithAcknowledgement(rule: RegistryV2Rule, acknowledged: string | undefined): boolean {
   if (acknowledged === undefined) return false;
-  if (acknowledged === fingerprint(rule)) return true;
-  // Continue accepting the original hashes for existing acknowledgements.
-  const { provenance: _provenance, sources, ...rest } = rule;
-  return (
-    acknowledged === hashFields({ ...rest, sources }) ||
-    acknowledged === hashFields({ ...rest, sources: sources.map(({ accessedAt: _accessedAt, ...source }) => source) })
-  );
+  return [rule, withLegacyPurls(rule)].some((candidate) => {
+    if (acknowledged === fingerprint(candidate)) return true;
+    // Continue accepting the original hashes for existing acknowledgements.
+    const { provenance: _provenance, sources, ...rest } = candidate;
+    return (
+      acknowledged === hashFields({ ...rest, sources }) ||
+      acknowledged === hashFields({ ...rest, sources: sources.map(({ accessedAt: _accessedAt, ...source }) => source) })
+    );
+  });
 }
 
 export async function loadAcknowledged(path = ACKNOWLEDGED_FILE): Promise<Acknowledged> {

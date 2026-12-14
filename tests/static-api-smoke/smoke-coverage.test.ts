@@ -108,17 +108,19 @@ async function indexWith(mutate: (components: Components) => void): Promise<Hand
 
 test("indexed cards must exist, be SVG and match their recorded bytes", async () => {
   await assert.rejects(
-    async () => run(serve(await indexWith((c) => delete c["pkg:generic/nodejs"]?.card))),
-    /missing card for pkg:generic\/nodejs/u,
+    async () => run(serve(await indexWith((c) => delete c["pkg:github/nodejs/node"]?.card))),
+    /missing card for pkg:github\/nodejs\/node/u,
   );
   await assert.rejects(
-    () => run(serve(only("/cards/generic/nodejs.svg", new Response("x", { status: 500 })))),
-    /nodejs\.svg returned HTTP 500/u,
+    () => run(serve(only("/cards/github/nodejs/node.svg", new Response("x", { status: 500 })))),
+    /node\.svg returned HTTP 500/u,
   );
   await assert.rejects(
     () =>
-      run(serve(only("/cards/generic/nodejs.svg", new Response("x", { headers: { "Content-Type": "text/plain" } })))),
-    /nodejs\.svg did not return SVG/u,
+      run(
+        serve(only("/cards/github/nodejs/node.svg", new Response("x", { headers: { "Content-Type": "text/plain" } }))),
+      ),
+    /node\.svg did not return SVG/u,
   );
 });
 
@@ -128,14 +130,14 @@ test("indexed CLE and OpenEoX artifacts must exist, hash correctly and carry the
     /missing cle for pkg:generic\/php/u,
   );
   await assert.rejects(
-    async () => run(serve(await indexWith((c) => delete c["pkg:generic/nodejs"]?.openeox))),
-    /missing openeox for pkg:generic\/nodejs/u,
+    async () => run(serve(await indexWith((c) => delete c["pkg:github/nodejs/node"]?.openeox))),
+    /missing openeox for pkg:github\/nodejs\/node/u,
   );
   const index = JSON.parse(await readFile(join(outDir, "index.json"), "utf8")) as {
     components: Record<string, { cle: { path: string }; openeox: { path: string } }>;
   };
   const clePath = index.components["pkg:generic/php"]!.cle.path;
-  const eoxPath = index.components["pkg:generic/nodejs"]!.openeox.path;
+  const eoxPath = index.components["pkg:github/nodejs/node"]!.openeox.path;
   await assert.rejects(() => run(serve(only(clePath, new Response("x", { status: 404 })))), /returned HTTP 404/u);
   await assert.rejects(() => run(serve(only(eoxPath, new Response("tampered")))), /does not match the indexed hash/u);
   const replaced = async (
@@ -153,7 +155,7 @@ test("indexed CLE and OpenEoX artifacts must exist, hash correctly and carry the
     return serve((url) => (url.endsWith(path) ? new Response(body) : handler(url)));
   };
   await assert.rejects(
-    async () => run(await replaced(eoxPath, (d) => (d.experimental = false), "openeox", "pkg:generic/nodejs")),
+    async () => run(await replaced(eoxPath, (d) => (d.experimental = false), "openeox", "pkg:github/nodejs/node")),
     /does not contain expected openeox data/u,
   );
   await assert.rejects(

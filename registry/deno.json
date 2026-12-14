@@ -8,7 +8,7 @@
     {
       "id": "deno.runtime.eol-1.x",
       "ecosystem": "deno",
-      "purl": "pkg:generic/deno",
+      "purl": "pkg:github/denoland/deno",
       "vers": "vers:semver/>=1.0.0|<2.0.0",
       "event": "end-of-life",
       "title": "Deno 1.x is end-of-life",
@@ -17,7 +17,7 @@
       "replacement": "Deno 2.0 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/deno",
+          "purl": "pkg:github/denoland/deno",
           "name": "Deno 2.9 LTS",
           "kind": "upgrade",
           "vers": "vers:semver/>=2.9.3|<2.10.0",
@@ -166,7 +166,7 @@
     {
       "id": "deno.runtime.eol-0.x",
       "ecosystem": "deno",
-      "purl": "pkg:generic/deno",
+      "purl": "pkg:github/denoland/deno",
       "vers": "vers:semver/>=0.1.0|<1.0.0",
       "event": "end-of-life",
       "title": "Deno 0.x pre-release is end-of-life",
@@ -175,7 +175,7 @@
       "replacement": "Deno 2.0 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/deno",
+          "purl": "pkg:github/denoland/deno",
           "name": "Deno 2.9 LTS",
           "kind": "upgrade",
           "vers": "vers:semver/>=2.9.3|<2.10.0",
@@ -324,7 +324,7 @@
     {
       "id": "deno.bun.runtime.eol-1.0",
       "ecosystem": "deno",
-      "purl": "pkg:generic/bun",
+      "purl": "pkg:github/oven-sh/bun",
       "vers": "vers:semver/>=1.0.0|<1.1.0",
       "event": "end-of-life",
       "title": "Bun 1.0.x is end-of-life",
@@ -333,7 +333,7 @@
       "replacement": "Bun 1.4.5 or the current stable release",
       "replacements": [
         {
-          "purl": "pkg:generic/bun",
+          "purl": "pkg:github/oven-sh/bun",
           "vers": "vers:semver/1.4.5",
           "name": "Bun 1.4.5",
           "kind": "upgrade",
@@ -435,7 +435,7 @@
     {
       "id": "deno.bun.runtime.eol-0.x",
       "ecosystem": "deno",
-      "purl": "pkg:generic/bun",
+      "purl": "pkg:github/oven-sh/bun",
       "vers": "vers:semver/>=0.1.0|<1.0.0",
       "event": "end-of-life",
       "title": "Bun 0.x pre-release is end-of-life",
@@ -444,7 +444,7 @@
       "replacement": "Bun 1.4.5 or the current stable release",
       "replacements": [
         {
-          "purl": "pkg:generic/bun",
+          "purl": "pkg:github/oven-sh/bun",
           "vers": "vers:semver/1.4.5",
           "name": "Bun 1.4.5",
           "kind": "upgrade",
@@ -546,7 +546,7 @@
     {
       "id": "deno.runtime.lts-2-1.end-of-support",
       "ecosystem": "deno",
-      "purl": "pkg:generic/deno",
+      "purl": "pkg:github/denoland/deno",
       "vers": "vers:semver/>=2.1.0|<2.2.0",
       "event": "end-of-support",
       "title": "Deno LTS 2.1 is no longer maintained",
@@ -555,7 +555,7 @@
       "replacement": "Deno LTS 2.9 (until 2027-01-31) or current stable",
       "replacements": [
         {
-          "purl": "pkg:generic/deno",
+          "purl": "pkg:github/denoland/deno",
           "name": "Deno 2.9 LTS",
           "kind": "upgrade",
           "vers": "vers:semver/>=2.9.3|<2.10.0",
@@ -639,7 +639,7 @@
     {
       "id": "deno.runtime.lts-2-2.end-of-support",
       "ecosystem": "deno",
-      "purl": "pkg:generic/deno",
+      "purl": "pkg:github/denoland/deno",
       "vers": "vers:semver/>=2.2.0|<2.3.0",
       "event": "end-of-support",
       "title": "Deno LTS 2.2 is no longer maintained",
@@ -648,7 +648,7 @@
       "replacement": "Deno LTS 2.9 (until 2027-01-31) or current stable",
       "replacements": [
         {
-          "purl": "pkg:generic/deno",
+          "purl": "pkg:github/denoland/deno",
           "name": "Deno 2.9 LTS",
           "kind": "upgrade",
           "vers": "vers:semver/>=2.9.3|<2.10.0",
@@ -732,7 +732,7 @@
     {
       "id": "deno.runtime.lts-2-5.end-of-support",
       "ecosystem": "deno",
-      "purl": "pkg:generic/deno",
+      "purl": "pkg:github/denoland/deno",
       "vers": "vers:semver/>=2.5.0|<2.6.0",
       "event": "end-of-support",
       "title": "Deno LTS 2.5 is no longer maintained",
@@ -741,7 +741,7 @@
       "replacement": "Deno LTS 2.9 (until 2027-01-31) or current stable",
       "replacements": [
         {
-          "purl": "pkg:generic/deno",
+          "purl": "pkg:github/denoland/deno",
           "name": "Deno 2.9 LTS",
           "kind": "upgrade",
           "vers": "vers:semver/>=2.9.3|<2.10.0",
@@ -825,7 +825,7 @@
     {
       "id": "deno.runtime.lts-2-9.scheduled-end-of-support",
       "ecosystem": "deno",
-      "purl": "pkg:generic/deno",
+      "purl": "pkg:github/denoland/deno",
       "vers": "vers:semver/>=2.9.3|<2.10.0",
       "event": "scheduled-end-of-life",
       "title": "Deno LTS 2.9 maintenance ends on 2027-01-31",

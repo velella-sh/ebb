@@ -6,9 +6,9 @@ An Atom feed of these data updates is published at [`data-changelog.atom`](data-
 
 ---
 
-## Upcoming canonical PURL aliases
+## Canonical PURLs stored in 0.2.5
 
-Helm, CPython and Redis now resolve from `pkg:github/helm/helm`, `pkg:github/python/cpython` and `pkg:github/redis/redis`. The stored-key switch is planned no earlier than software release `0.2.4`, and the legacy keys keep matching until at least `1.0`. Rule IDs stay stable. [Migration note](https://velella.sh/ebb/migration-canonical-purls/)
+240 rules across 14 identities (including Node.js, CPython, Deno, Helm and Redis) are now stored under their canonical repository PURL, for example `pkg:github/nodejs/node` in place of `pkg:generic/nodejs`. The legacy keys keep matching through the alias table until at least `1.0`; a legacy query differs from a canonical one only in `matchedVia: "alias"`. Rule IDs did not change. The static API keeps the legacy per-PURL paths with a `canonical` pointer. [Migration note](https://velella.sh/ebb/migration-canonical-purls/)
 
 ## [0.4.0] - 2026-11-14
 

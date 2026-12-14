@@ -148,9 +148,13 @@ test("static API generation produces valid files matching JSON schema and size b
       assert.ok(!rules.some((rule) => versContains(rule.vers, neighbor)));
     }
 
-    const nodeDoc = JSON.parse(await readFile(join(tempDir, "generic/nodejs.json"), "utf8"));
-    assert.equal(nodeDoc.calendar, "https://velella.sh/ebb/api/v1/calendar/generic/nodejs.ics");
-    assert.equal(validate(nodeDoc), true, `generic/nodejs.json validation failed: ${JSON.stringify(validate.errors)}`);
+    const nodeDoc = JSON.parse(await readFile(join(tempDir, "github/nodejs/node.json"), "utf8"));
+    assert.equal(nodeDoc.calendar, "https://velella.sh/ebb/api/v1/calendar/github/nodejs/node.ics");
+    assert.equal(
+      validate(nodeDoc),
+      true,
+      `github/nodejs/node.json validation failed: ${JSON.stringify(validate.errors)}`,
+    );
     assert.equal(nodeDoc.versions.asOf, "2026-11-12");
     assert.equal(nodeDoc.versions.complete, false);
     assert.equal(nodeDoc.versions.recommendation, null);
@@ -162,7 +166,7 @@ test("static API generation produces valid files matching JSON schema and size b
     assert.equal(requestDoc.versions.lines[0].id, "*");
     assert.equal(requestDoc.versions.lines[0].status, "ended");
     assert.equal(requestDoc.versions.recommendation, null);
-    const nodeFeed = await readFile(join(tempDir, "calendar/generic/nodejs.ics"), "utf8");
+    const nodeFeed = await readFile(join(tempDir, "calendar/github/nodejs/node.ics"), "utf8");
     assert.match(nodeFeed, /UID:nodejs\.runtime\.eol-22@velella\.sh/);
     const allFeed = await readFile(join(tempDir, "calendar/all.ics"), "utf8");
     assert.match(allFeed, /UID:nodejs\.runtime\.eol-22@velella\.sh/);
@@ -252,9 +256,9 @@ test("static API generation produces valid files matching JSON schema and size b
         ),
       );
     }
-    const nodeOpenEoX = components["pkg:generic/nodejs"]?.openeox;
+    const nodeOpenEoX = components["pkg:github/nodejs/node"]?.openeox;
     assert.ok(nodeOpenEoX);
-    assert.equal(nodeOpenEoX.path, "openeox/generic/nodejs.json");
+    assert.equal(nodeOpenEoX.path, "openeox/github/nodejs/node.json");
     const rawOpenEoX = await readFile(join(tempDir, nodeOpenEoX.path), "utf8");
     assert.equal(nodeOpenEoX.sha256, sha256Hex(rawOpenEoX));
     assert.equal(JSON.parse(rawOpenEoX).experimental, true);
@@ -585,12 +589,12 @@ test("bundled client extensions: fetchMeta, fetchUpcoming, fetchSingleRule, time
       upcoming: [
         {
           ruleId: "nodejs.runtime.eol-22",
-          purl: "pkg:generic/nodejs",
+          purl: "pkg:github/nodejs/node",
           ecosystem: "generic",
           event: "end-of-life",
           title: "Node.js 22 reached end of life",
           deadline: "2027-04-30",
-          path: "generic/nodejs.json",
+          path: "github/nodejs/node.json",
         },
       ],
     }),
@@ -788,23 +792,28 @@ test("runSmokeTest validates target endpoints cleanly and detects broken URLs", 
 
   const svg = '<svg xmlns="http://www.w3.org/2000/svg"/>';
   const components = Object.fromEntries(
-    ["nodejs", "ubuntu"].map((name) => {
-      const purl = `pkg:generic/${name}`;
+    (
+      [
+        ["github", "nodejs/node"],
+        ["generic", "ubuntu"],
+      ] as const
+    ).map(([type, name]) => {
+      const purl = `pkg:${type}/${name}`;
       return [
         purl,
         {
           purl,
-          type: "generic",
-          name,
-          path: `generic/${name}.json`,
-          url: `https://velella.sh/ebb/api/v1/generic/${name}.json`,
+          type,
+          name: name.split("/").pop(),
+          path: `${type}/${name}.json`,
+          url: `https://velella.sh/ebb/api/v1/${type}/${name}.json`,
           ecosystems: [],
           events: [],
           rules: 0,
           sha256: "0".repeat(64),
           etag: "test",
           bytes: 0,
-          card: { path: `cards/generic/${name}.svg`, sha256: sha256Hex(svg), bytes: Buffer.byteLength(svg) },
+          card: { path: `cards/${type}/${name}.svg`, sha256: sha256Hex(svg), bytes: Buffer.byteLength(svg) },
         },
       ];
     }),
@@ -823,18 +832,18 @@ test("runSmokeTest validates target endpoints cleanly and detects broken URLs", 
       },
     ],
   });
-  const openEoX = JSON.stringify({ identifier: "pkg:generic/nodejs", experimental: true });
+  const openEoX = JSON.stringify({ identifier: "pkg:github/nodejs/node", experimental: true });
   const clePath = "cle/generic/php.json";
-  const openEoXPath = "openeox/generic/nodejs.json";
+  const openEoXPath = "openeox/github/nodejs/node.json";
   Object.assign(components, {
     "pkg:generic/php": {
-      ...components["pkg:generic/nodejs"],
+      ...components["pkg:github/nodejs/node"],
       purl: "pkg:generic/php",
       name: "php",
       cle: { path: clePath, sha256: sha256Hex(cle) },
     },
-    "pkg:generic/nodejs": {
-      ...components["pkg:generic/nodejs"],
+    "pkg:github/nodejs/node": {
+      ...components["pkg:github/nodejs/node"],
       openeox: { path: openEoXPath, sha256: sha256Hex(openEoX) },
     },
   });
@@ -850,7 +859,7 @@ test("runSmokeTest validates target endpoints cleanly and detects broken URLs", 
 
   const smokeMockFetch: typeof fetch = async (input) => {
     const url = String(input);
-    if (/\/cards\/generic\/(nodejs|ubuntu)\.svg$/u.test(url)) {
+    if (/\/cards\/(github\/nodejs\/node|generic\/ubuntu)\.svg$/u.test(url)) {
       return new Response(svg, { headers: { "Content-Type": "image/svg+xml" } });
     }
     if (url.endsWith(clePath)) return new Response(cle);

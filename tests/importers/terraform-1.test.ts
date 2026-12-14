@@ -43,7 +43,7 @@ test("drafts an end-of-support rule for each line outside the two most recent, f
   assert.ok(!ids.includes("terraform.cli.end-of-support-1.16"));
 
   const rule = drafts.rules.find((candidate) => candidate.id === "terraform.cli.end-of-support-1.14")!;
-  assert.equal(rule.purl, "pkg:generic/terraform");
+  assert.equal(rule.purl, "pkg:github/hashicorp/terraform");
   assert.equal(rule.vers, "vers:semver/>=1.14.0|<1.15.0");
   assert.equal(rule.event, "end-of-support");
   assert.equal(rule.deadline, "2026-08-26");

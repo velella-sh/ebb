@@ -17,7 +17,7 @@ import { pathToFileURL } from "node:url";
 
 import { REGISTRY_V2_SCHEMA_VERSION, isIsoDate, registryV2Issues, validateRegistryV2 } from "../../src/registry.js";
 import type { RegistryV2Rule } from "../../src/registry.js";
-import { canonicalRule, isoDate } from "./canonical.js";
+import { canonicalIdentityRule, canonicalRule, isoDate } from "./canonical.js";
 import { readRecording, recordingContext, replayContext, writeRecording } from "./recording.js";
 import { ImporterError, DRAFT_REVIEWER } from "./types.js";
 import type {
@@ -60,7 +60,7 @@ export async function runImporter(importer: Importer, context: ImporterContext):
     if ("provenance" in draft)
       throw new ImporterError(`${name}: draft rules must not set provenance; the runner stamps it.`);
     return canonicalRule({
-      ...draft,
+      ...canonicalIdentityRule(draft),
       sources: draft.sources.map((source) => ({ ...source, accessedAt: observedAt })),
       provenance: {
         observedAt,

@@ -3,7 +3,7 @@
  * from registry rules, and the name → candidates ranking (prefer exact name, then widest).
  */
 
-import { genericRuleAlias } from "./purl-alias.js";
+import { registeredRuleAlias } from "./purl-alias.js";
 import { parsePurl } from "./purl.js";
 import type { RegistryV2Rule } from "./registry.js";
 
@@ -31,6 +31,8 @@ export interface ProductRecord {
   name: string;
   ecosystems: string[];
   aliases: Set<string>;
+  /** Name of the legacy identity this product replaced, so a bare name keeps ranking as an exact name. */
+  legacyName?: string;
   rules: RegistryV2Rule[];
 }
 
@@ -73,7 +75,10 @@ export function productsFromRules(rules: readonly RegistryV2Rule[]): ProductReco
         aliases: new Set(),
         rules: [],
       };
-      const identityAlias = genericRuleAlias(rule.purl);
+      // A canonical key keeps answering to the name of the generic identity it replaced.
+      const identityAlias = registeredRuleAlias(rule.purl);
+      const legacy = identityAlias?.startsWith("pkg:generic/") === true ? parsePurl(identityAlias).name : undefined;
+      if (identityAlias && legacy !== undefined && !rule.purl.startsWith("pkg:generic/")) product.legacyName = legacy;
       const legacyNames = identityAlias ? [productId(identityAlias), parsePurl(identityAlias).name] : [];
       for (const alias of [
         product.id,
@@ -109,7 +114,11 @@ export function rankProductsForName(name: string, products: readonly ProductReco
   const matches = products.filter((product) => product.aliases.has(query));
   if (matches.length === 0) return [];
   if (matches.length === 1) return matches;
-  const named = matches.filter((product) => normalizeProductKey(product.name) === query);
+  const named = matches.filter(
+    (product) =>
+      normalizeProductKey(product.name) === query ||
+      (product.legacyName !== undefined && normalizeProductKey(product.legacyName) === query),
+  );
   const candidates = named.length > 0 ? named : matches;
   return [...candidates].sort(
     (left, right) =>

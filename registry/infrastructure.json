@@ -5,7 +5,7 @@
     {
       "id": "infrastructure.helm.end-of-active-support-2",
       "ecosystem": "infrastructure",
-      "purl": "pkg:generic/helm",
+      "purl": "pkg:github/helm/helm",
       "vers": "vers:semver/>=2.0.0|<3.0.0-0",
       "event": "end-of-active-support",
       "title": "Helm 2 regular bug fixes ended",
@@ -74,7 +74,7 @@
       "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
       "replacements": [
         {
-          "purl": "pkg:generic/helm",
+          "purl": "pkg:github/helm/helm",
           "name": "Helm 3",
           "kind": "upgrade",
           "vers": "vers:semver/>=3.0.0|<4.0.0",
@@ -85,7 +85,7 @@
     {
       "id": "infrastructure.helm.eol-2",
       "ecosystem": "infrastructure",
-      "purl": "pkg:generic/helm",
+      "purl": "pkg:github/helm/helm",
       "vers": "vers:semver/>=2.0.0|<3.0.0-0",
       "event": "end-of-support",
       "title": "Helm 2 security support ended",
@@ -154,7 +154,7 @@
       "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
       "replacements": [
         {
-          "purl": "pkg:generic/helm",
+          "purl": "pkg:github/helm/helm",
           "name": "Helm 3",
           "kind": "upgrade",
           "vers": "vers:semver/>=3.0.0|<4.0.0",
@@ -165,7 +165,7 @@
     {
       "id": "infrastructure.helm.end-of-active-support-3",
       "ecosystem": "infrastructure",
-      "purl": "pkg:generic/helm",
+      "purl": "pkg:github/helm/helm",
       "vers": "vers:semver/>=3.0.0|<4.0.0-0",
       "event": "end-of-active-support",
       "title": "Helm 3 regular bug fixes ended",
@@ -226,7 +226,7 @@
       "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
       "replacements": [
         {
-          "purl": "pkg:generic/helm",
+          "purl": "pkg:github/helm/helm",
           "name": "Helm 4",
           "kind": "upgrade",
           "vers": "vers:semver/>=4.0.0|<5.0.0",
@@ -241,7 +241,7 @@
     {
       "id": "infrastructure.helm.eol-3",
       "ecosystem": "infrastructure",
-      "purl": "pkg:generic/helm",
+      "purl": "pkg:github/helm/helm",
       "vers": "vers:semver/>=3.0.0|<4.0.0-0",
       "event": "scheduled-end-of-life",
       "title": "Helm 3 security support ends",
@@ -302,7 +302,7 @@
       "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
       "replacements": [
         {
-          "purl": "pkg:generic/helm",
+          "purl": "pkg:github/helm/helm",
           "name": "Helm 4",
           "kind": "upgrade",
           "vers": "vers:semver/>=4.0.0|<5.0.0",

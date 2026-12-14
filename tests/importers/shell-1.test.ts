@@ -44,7 +44,7 @@ test("drafts an end-of-life rule for each retired release from the real recordin
     "shell.powershell.end-of-life-7.5",
   ]);
   const rule = drafts.rules.find((candidate) => candidate.id === "shell.powershell.end-of-life-7.3")!;
-  assert.equal(rule.purl, "pkg:generic/powershell");
+  assert.equal(rule.purl, "pkg:github/powershell/powershell");
   assert.equal(rule.vers, "vers:semver/>=7.3.0|<7.4.0");
   assert.equal(rule.deadline, "2024-05-08");
   assert.equal(rule.replacement, "PowerShell 7.6 (LTS) or later");

@@ -7,6 +7,7 @@ import { test } from "node:test";
 import type { RegistryV2Rule } from "../../src/registry.js";
 import { CARD_MAX_BYTES, CARDS_MAX_BYTES, MAX_CARD_ROWS } from "../../tools/cards/render.js";
 import type { CardIndexEntry } from "../../tools/static-api/cards.js";
+import { canonicalByLegacy } from "../../tools/importers/canonical.js";
 import { generateStaticApi, sha256Hex } from "../../tools/static-api/generate.js";
 
 type CardIndex = Record<string, { card?: CardIndexEntry }>;
@@ -56,8 +57,11 @@ test("published SVG paths, digests, XML accessibility and size budgets", async (
   const index = await readIndex(out);
   const cards = Object.values(index).flatMap(({ card }) => (card ? [card] : []));
   assert.ok(cards.length >= 20);
+  // Legacy generic paths stay published as plain copies of the canonical card, so they are not index entries.
+  const legacyCopies = [...canonicalByLegacy()].map(([legacy]) => `${legacy.slice(4)}.svg`);
+  const published = (await readdir(join(out, "cards"), { recursive: true })).filter((entry) => entry.endsWith(".svg"));
   assert.deepEqual(
-    (await readdir(join(out, "cards"), { recursive: true })).filter((entry) => entry.endsWith(".svg")).sort(),
+    published.filter((entry) => !legacyCopies.includes(entry)).sort(),
     cards.map(({ path }) => path.slice("cards/".length)).sort(),
   );
   let totalBytes = 0;
@@ -71,7 +75,7 @@ test("published SVG paths, digests, XML accessibility and size budgets", async (
   assert.ok(totalBytes <= CARDS_MAX_BYTES, `${totalBytes} bytes`);
 
   const examples = {
-    "pkg:generic/nodejs": /class="security segment".*Maintenance from/u,
+    "pkg:github/nodejs/node": /class="security segment".*Maintenance from/u,
     "pkg:generic/ubuntu": /class="extended segment".*Extended to/u,
     "pkg:generic/golang": /class="prediction segment".*predicted/u,
   };
@@ -91,7 +95,7 @@ test("published SVG paths, digests, XML accessibility and size budgets", async (
 import pathlib, sys, xml.etree.ElementTree as ET
 ns = {"s": "http://www.w3.org/2000/svg"}
 files = list(pathlib.Path(sys.argv[1]).rglob("*.svg"))
-assert len(files) == ${cards.length}
+assert len(files) == ${published.length}
 for file in files:
   root = ET.parse(file).getroot()
   assert root.tag == "{http://www.w3.org/2000/svg}svg", file

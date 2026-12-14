@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { rewritePurl } from "../../tools/importers/canonical.js";
 import { test } from "node:test";
 import { check, replacementsFor } from "../../src/index.js";
 import { classifySuccessor } from "../../src/successor-text.js";
@@ -77,11 +78,11 @@ test("runtime upgrade targets survive matching at the source branch's cutoff", (
     const purl = `pkg:generic/${component}`;
     const matches = check(purl, version, date).matches;
     const [target] = matches.find((entry) => entry.ruleId === ruleId)?.replacements ?? [];
-    assert.equal(target?.purl, purl, ruleId);
+    assert.equal(target?.purl, rewritePurl(purl), ruleId);
     assert.equal(target?.kind, "upgrade", ruleId);
     assert.equal(target?.vers, vers, ruleId);
   }
-  assert.deepEqual(check("pkg:generic/bun", "1.4.5", "2026-12-03").matches, []);
+  assert.deepEqual(check("pkg:github/oven-sh/bun", "1.4.5", "2026-12-03").matches, []);
 });
 
 test("Spring Boot OSS rules point to the 4.1 release line through the public replacement API", () => {

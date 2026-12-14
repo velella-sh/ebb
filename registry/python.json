@@ -5,7 +5,7 @@
     {
       "id": "python.runtime.eol-3.9-and-older",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/<3.10",
       "event": "end-of-life",
       "title": "Python 3.9 and older are end-of-life",
@@ -14,7 +14,7 @@
       "replacement": "A supported Python release",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "vers": "vers:pypi/>=3.11|<3.12",
           "name": "Python 3.11",
           "kind": "upgrade",
@@ -4736,7 +4736,7 @@
     {
       "id": "python.runtime.eol-3.10-and-older",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/<3.11",
       "event": "end-of-life",
       "title": "Python 3.10 and older are end-of-life",
@@ -4745,7 +4745,7 @@
       "replacement": "A supported Python release",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "vers": "vers:pypi/>=3.11|<3.12",
           "name": "Python 3.11",
           "kind": "upgrade",
@@ -4938,7 +4938,7 @@
     {
       "id": "python.runtime.eol-3.11",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.11|<3.12",
       "event": "scheduled-end-of-life",
       "title": "Python 3.11 reaches end-of-life in October 2027",
@@ -4947,7 +4947,7 @@
       "replacement": "A supported Python release",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "vers": "vers:pypi/>=3.12|<3.13",
           "name": "Python 3.12",
           "kind": "upgrade",
@@ -5076,7 +5076,7 @@
     {
       "id": "python.runtime.eol-3.12",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12|<3.13",
       "event": "scheduled-end-of-life",
       "title": "Python 3.12 reaches end-of-life in October 2028",
@@ -5085,7 +5085,7 @@
       "replacement": "A supported Python release",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "vers": "vers:pypi/>=3.13|<3.14",
           "name": "Python 3.13",
           "kind": "upgrade",
@@ -5214,7 +5214,7 @@
     {
       "id": "python.runtime.eol-3.13",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13|<3.14",
       "event": "scheduled-end-of-life",
       "title": "Python 3.13 reaches end-of-life in October 2029",
@@ -5223,7 +5223,7 @@
       "replacement": "A supported Python release",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "vers": "vers:pypi/>=3.14|<3.15",
           "name": "Python 3.14",
           "kind": "upgrade",
@@ -5352,7 +5352,7 @@
     {
       "id": "python.runtime.eol-3.14",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.14|<3.15",
       "event": "scheduled-end-of-life",
       "title": "Python 3.14 reaches end-of-life in October 2030",
@@ -5361,7 +5361,7 @@
       "replacement": "A supported Python release",
       "replacements": [
         {
-          "purl": "pkg:generic/python",
+          "purl": "pkg:github/python/cpython",
           "vers": "vers:pypi/>=3.15|<3.16",
           "name": "Python 3.15",
           "kind": "upgrade",
@@ -5490,7 +5490,7 @@
     {
       "id": "python.runtime.eol-3.15",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.15|<3.16",
       "event": "scheduled-end-of-life",
       "title": "Python 3.15 reaches end-of-life in October 2031",
@@ -5620,7 +5620,7 @@
     {
       "id": "python.runtime.eol-3.16",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.16|<3.17",
       "event": "scheduled-end-of-life",
       "title": "Python 3.16 reaches end-of-life in October 2032",
@@ -9935,7 +9935,7 @@
     {
       "id": "python.symbol.datetime.utcnow",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "deprecated",
       "title": "datetime.utcnow is deprecated",
@@ -10105,7 +10105,7 @@
     {
       "id": "python.symbol.datetime.utcfromtimestamp",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "deprecated",
       "title": "datetime.utcfromtimestamp is deprecated",
@@ -10275,7 +10275,7 @@
     {
       "id": "python.symbol.asyncio.get-event-loop",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "deprecated",
       "title": "asyncio.get_event_loop warns when it has to create a loop",
@@ -10451,7 +10451,7 @@
     {
       "id": "python.symbol.asyncio.child-watcher",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "deprecated",
       "title": "asyncio child watcher functions are deprecated",
@@ -10624,7 +10624,7 @@
     {
       "id": "python.symbol.pkgutil.find-loader",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "deprecated",
       "title": "pkgutil.find_loader and get_loader are deprecated",
@@ -10800,7 +10800,7 @@
     {
       "id": "python.symbol.pty.master-open",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "deprecated",
       "title": "pty.master_open and slave_open are deprecated",
@@ -10976,7 +10976,7 @@
     {
       "id": "python.symbol.shutil.rmtree-onerror",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "deprecated",
       "title": "The onerror argument of shutil.rmtree is deprecated",
@@ -11141,7 +11141,7 @@
     {
       "id": "python.symbol.locale.getdefaultlocale",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.11",
       "event": "deprecated",
       "title": "locale.getdefaultlocale is deprecated",
@@ -11313,7 +11313,7 @@
     {
       "id": "python.symbol.ast.constant-nodes",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.8",
       "event": "deprecated",
       "title": "ast.Num, Str, Bytes, NameConstant and Ellipsis are deprecated",
@@ -11517,7 +11517,7 @@
     {
       "id": "python.symbol.unittest.make-suite",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "removed",
       "title": "unittest.makeSuite, findTestCases and getTestCaseNames have been removed",
@@ -11710,7 +11710,7 @@
     {
       "id": "python.symbol.imp.find-module",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "Imp.find_module has been removed",
@@ -11880,7 +11880,7 @@
     {
       "id": "python.symbol.imp.load-module",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "Imp.load_module has been removed",
@@ -12050,7 +12050,7 @@
     {
       "id": "python.symbol.imp.new-module",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "Imp.new_module has been removed",
@@ -12220,7 +12220,7 @@
     {
       "id": "python.symbol.imp.reload",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "Imp.reload has been removed",
@@ -12390,7 +12390,7 @@
     {
       "id": "python.symbol.imp.cache-from-source",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "Imp.cache_from_source has been removed",
@@ -12560,7 +12560,7 @@
     {
       "id": "python.symbol.imp.get-magic",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "Imp.get_magic has been removed",
@@ -12730,7 +12730,7 @@
     {
       "id": "python.symbol.imp.get-suffixes",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "Imp.get_suffixes has been removed",
@@ -12910,7 +12910,7 @@
     {
       "id": "python.symbol.imp.get-tag",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "Imp.get_tag has been removed",
@@ -13080,7 +13080,7 @@
     {
       "id": "python.symbol.imp.source-from-cache",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "Imp.source_from_cache has been removed",
@@ -13250,7 +13250,7 @@
     {
       "id": "python.symbol.imp.load-source",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "Imp.load_source has been removed",
@@ -13425,7 +13425,7 @@
     {
       "id": "python.symbol.importlib.util.set-package",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "Importlib.util.set_package has been removed",
@@ -13583,7 +13583,7 @@
     {
       "id": "python.symbol.importlib.util.set-loader",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "Importlib.util.set_loader has been removed",
@@ -13741,7 +13741,7 @@
     {
       "id": "python.symbol.importlib.util.module-for-loader",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "Importlib.util.module_for_loader has been removed",
@@ -13899,7 +13899,7 @@
     {
       "id": "python.symbol.locale.format",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "Locale.format has been removed",
@@ -14068,7 +14068,7 @@
     {
       "id": "python.symbol.ssl.wrap-socket",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "Ssl.wrap_socket has been removed",
@@ -14231,7 +14231,7 @@
     {
       "id": "python.symbol.ssl.match-hostname",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "Ssl.match_hostname has been removed",
@@ -14389,7 +14389,7 @@
     {
       "id": "python.symbol.ssl.rand-pseudo-bytes",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "Ssl.RAND_pseudo_bytes has been removed",
@@ -14556,7 +14556,7 @@
     {
       "id": "python.symbol.sqlite3.enable-shared-cache",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "Sqlite3.enable_shared_cache has been removed",
@@ -14725,7 +14725,7 @@
     {
       "id": "python.symbol.sqlite3.optimizedunicode",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "Sqlite3.OptimizedUnicode has been removed",
@@ -14895,7 +14895,7 @@
     {
       "id": "python.symbol.io.openwrapper",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "Io.OpenWrapper has been removed",
@@ -15057,7 +15057,7 @@
     {
       "id": "python.symbol.configparser.safeconfigparser",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "Configparser.SafeConfigParser has been removed",
@@ -15219,7 +15219,7 @@
     {
       "id": "python.symbol.locale.resetlocale",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "removed",
       "title": "Locale.resetlocale has been removed",
@@ -15388,7 +15388,7 @@
     {
       "id": "python.symbol.webbrowser.macosx",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "removed",
       "title": "Webbrowser.MacOSX has been removed",
@@ -15557,7 +15557,7 @@
     {
       "id": "python.symbol.urllib.request.urlopen-cafile",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "removed",
       "title": "The cafile, capath and cadefault parameters of urllib.request.urlopen have been removed",
@@ -15744,7 +15744,7 @@
     {
       "id": "python.symbol.typing.bytestring",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.9",
       "event": "deprecated",
       "title": "Typing.ByteString is deprecated",
@@ -15921,7 +15921,7 @@
     {
       "id": "python.symbol.platform.java-ver",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "deprecated",
       "title": "Platform.java_ver is deprecated",
@@ -16086,7 +16086,7 @@
     {
       "id": "python.symbol.ctypes.setpointertype",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "deprecated",
       "title": "Ctypes.SetPointerType is deprecated",
@@ -16251,7 +16251,7 @@
     {
       "id": "python.symbol.glob.glob0",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "deprecated",
       "title": "Glob.glob0 and glob.glob1 are deprecated",
@@ -16428,7 +16428,7 @@
     {
       "id": "python.symbol.http.server.cgihttprequesthandler",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "deprecated",
       "title": "Http.server.CGIHTTPRequestHandler is deprecated",
@@ -16593,7 +16593,7 @@
     {
       "id": "python.symbol.sys.enablelegacywindowsfsencoding",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "deprecated",
       "title": "Sys._enablelegacywindowsfsencoding is deprecated",
@@ -16762,7 +16762,7 @@
     {
       "id": "python.symbol.typing.no-type-check-decorator",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "deprecated",
       "title": "Typing.no_type_check_decorator is deprecated",
@@ -16927,7 +16927,7 @@
     {
       "id": "python.symbol.sysconfig.expand-makefile-vars",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.14",
       "event": "deprecated",
       "title": "Sysconfig.expand_makefile_vars is deprecated",
@@ -17097,7 +17097,7 @@
     {
       "id": "python.module.distutils.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "The distutils module was removed in Python 3.12",
@@ -17270,7 +17270,7 @@
     {
       "id": "python.module.asynchat.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "The asynchat module was removed in Python 3.12",
@@ -17443,7 +17443,7 @@
     {
       "id": "python.module.asyncore.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "The asyncore module was removed in Python 3.12",
@@ -17616,7 +17616,7 @@
     {
       "id": "python.module.smtpd.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "The smtpd module was removed in Python 3.12",
@@ -17788,7 +17788,7 @@
     {
       "id": "python.module.imp.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "The imp module was removed in Python 3.12",
@@ -17961,7 +17961,7 @@
     {
       "id": "python.module.aifc.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "removed",
       "title": "The aifc module was removed in Python 3.13",
@@ -18133,7 +18133,7 @@
     {
       "id": "python.module.audioop.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "removed",
       "title": "The audioop module was removed in Python 3.13",
@@ -18305,7 +18305,7 @@
     {
       "id": "python.module.cgi.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "removed",
       "title": "The cgi module was removed in Python 3.13",
@@ -18483,7 +18483,7 @@
     {
       "id": "python.module.cgitb.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "removed",
       "title": "The cgitb module was removed in Python 3.13",
@@ -18655,7 +18655,7 @@
     {
       "id": "python.module.chunk.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "removed",
       "title": "The chunk module was removed in Python 3.13",
@@ -18827,7 +18827,7 @@
     {
       "id": "python.module.crypt.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "removed",
       "title": "The crypt module was removed in Python 3.13",
@@ -19006,7 +19006,7 @@
     {
       "id": "python.module.imghdr.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "removed",
       "title": "The imghdr module was removed in Python 3.13",
@@ -19188,7 +19188,7 @@
     {
       "id": "python.module.mailcap.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "removed",
       "title": "The mailcap module was removed in Python 3.13",
@@ -19360,7 +19360,7 @@
     {
       "id": "python.module.msilib.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "removed",
       "title": "The msilib module was removed in Python 3.13",
@@ -19528,7 +19528,7 @@
     {
       "id": "python.module.nis.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "removed",
       "title": "The nis module was removed in Python 3.13",
@@ -19697,7 +19697,7 @@
     {
       "id": "python.module.nntplib.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "removed",
       "title": "The nntplib module was removed in Python 3.13",
@@ -19873,7 +19873,7 @@
     {
       "id": "python.module.ossaudiodev.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "removed",
       "title": "The ossaudiodev module was removed in Python 3.13",
@@ -20045,7 +20045,7 @@
     {
       "id": "python.module.pipes.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "removed",
       "title": "The pipes module was removed in Python 3.13",
@@ -20217,7 +20217,7 @@
     {
       "id": "python.module.sndhdr.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "removed",
       "title": "The sndhdr module was removed in Python 3.13",
@@ -20399,7 +20399,7 @@
     {
       "id": "python.module.spwd.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "removed",
       "title": "The spwd module was removed in Python 3.13",
@@ -20570,7 +20570,7 @@
     {
       "id": "python.module.sunau.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "removed",
       "title": "The sunau module was removed in Python 3.13",
@@ -20742,7 +20742,7 @@
     {
       "id": "python.module.telnetlib.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "removed",
       "title": "The telnetlib module was removed in Python 3.13",
@@ -20919,7 +20919,7 @@
     {
       "id": "python.module.uu.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "removed",
       "title": "The uu module was removed in Python 3.13",
@@ -21091,7 +21091,7 @@
     {
       "id": "python.module.xdrlib.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "removed",
       "title": "The xdrlib module was removed in Python 3.13",
@@ -21263,7 +21263,7 @@
     {
       "id": "python.module.lib2to3.removed",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13",
       "event": "removed",
       "title": "The lib2to3 module was removed in Python 3.13",
@@ -21447,7 +21447,7 @@
     {
       "id": "python.symbol.unittest.removed-aliases",
       "ecosystem": "python",
-      "purl": "pkg:generic/python",
+      "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12",
       "event": "removed",
       "title": "The deprecated unittest aliases have been removed",

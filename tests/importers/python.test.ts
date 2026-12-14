@@ -33,7 +33,7 @@ test("drafts the catch-all rule for the newest end-of-life release line in the r
   assert.equal(drafts.rules.length, 1);
   const rule = drafts.rules.find((rule) => rule.event === "end-of-life")!;
   assert.equal(rule.id, "python.runtime.eol-3.10-and-older");
-  assert.equal(rule.purl, "pkg:generic/python");
+  assert.equal(rule.purl, "pkg:github/python/cpython");
   assert.equal(rule.vers, "vers:pypi/<3.11");
   assert.equal(rule.event, "end-of-life");
   assert.equal(rule.title, "Python 3.10 and older are end-of-life");

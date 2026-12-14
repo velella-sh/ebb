@@ -32,7 +32,7 @@ test("every Rust rule cites an authoritative source", async () => {
 });
 
 test("Rust toolchains retain the support deadline for their release line", async () => {
-  const toolchains = (await rules()).filter((rule) => rule.purl === "pkg:generic/rust");
+  const toolchains = (await rules()).filter((rule) => rule.purl === "pkg:github/rust-lang/rust");
   assert.ok(toolchains.every((rule) => rule.event === "end-of-support"));
   for (const [version, deadlines] of [
     ["1.0.0", ["2026-10-01"]],

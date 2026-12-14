@@ -232,16 +232,19 @@ assert.equal(typeof mcp.McpServer, "function");
 await assert.rejects(() => import("@velella/ebb/mcp/format"), (err) => err?.code === "ERR_PACKAGE_PATH_NOT_EXPORTED");
 
 const dataRoot = new URL("./node_modules/@velella/ebb/", import.meta.url);
+const { decodeRegistry } = await import(new URL("dist/src/packed/compact-registry.js", dataRoot).href);
 for (const path of ${JSON.stringify(registryPaths)}) {
   const jsonFile = new URL(\`registry/\${path}\`, dataRoot);
   const registry = JSON.parse(await readFile(jsonFile, "utf8"));
   const imported = await import(\`@velella/ebb/registry/\${path}\`, { with: { type: "json" } });
   assert.deepEqual(imported.default, registry, path);
-  if (registry.schemaVersion === "ebb.registry.v2") {
-    const name = registry.ecosystem;
+  // The tarball stores ecosystem registries in the compact form; the data modules return the decoded full form.
+  if (registry.schemaVersion === "ebb.registry.v2" || registry.encoding === "ebb.registry.compact.v1") {
+    const full = decodeRegistry(registry);
+    const name = full.ecosystem;
     const module = await import(\`@velella/ebb/data/ecosystems/\${name}\`);
-    assert.deepEqual(structuredClone(module.rules), registry.rules, name);
-    assert.deepEqual(structuredClone(module.data), registry, name);
+    assert.deepEqual(structuredClone(module.rules), full.rules, name);
+    assert.deepEqual(structuredClone(module.data), full, name);
     if (registry.rules.length > 0) assert.notEqual(module.rules[0], imported.default.rules[0], name);
   }
 }

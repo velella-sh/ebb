@@ -8,7 +8,7 @@
     {
       "id": "terraform.cli.end-of-support-1.15",
       "ecosystem": "terraform",
-      "purl": "pkg:generic/terraform",
+      "purl": "pkg:github/hashicorp/terraform",
       "vers": "vers:semver/>=1.15.0|<1.16.0",
       "event": "end-of-support",
       "title": "Terraform CLI 1.15 is no longer a supported release line",
@@ -17,7 +17,7 @@
       "replacement": "Terraform 1.16 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/terraform",
+          "purl": "pkg:github/hashicorp/terraform",
           "name": "Terraform 1.17",
           "kind": "upgrade",
           "vers": "vers:semver/>=1.17.0|<1.18.0",
@@ -155,7 +155,7 @@
     {
       "id": "terraform.cli.end-of-support-1.14",
       "ecosystem": "terraform",
-      "purl": "pkg:generic/terraform",
+      "purl": "pkg:github/hashicorp/terraform",
       "vers": "vers:semver/>=1.14.0|<1.15.0",
       "event": "end-of-support",
       "title": "Terraform CLI 1.14 is no longer a supported release line",
@@ -164,7 +164,7 @@
       "replacement": "Terraform 1.15 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/terraform",
+          "purl": "pkg:github/hashicorp/terraform",
           "name": "Terraform 1.17",
           "kind": "upgrade",
           "vers": "vers:semver/>=1.17.0|<1.18.0",
@@ -302,7 +302,7 @@
     {
       "id": "terraform.cli.end-of-support-1.13",
       "ecosystem": "terraform",
-      "purl": "pkg:generic/terraform",
+      "purl": "pkg:github/hashicorp/terraform",
       "vers": "vers:semver/>=1.13.0|<1.14.0",
       "event": "end-of-support",
       "title": "Terraform CLI 1.13 is no longer a supported release line",
@@ -311,7 +311,7 @@
       "replacement": "Terraform 1.15 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/terraform",
+          "purl": "pkg:github/hashicorp/terraform",
           "name": "Terraform 1.17",
           "kind": "upgrade",
           "vers": "vers:semver/>=1.17.0|<1.18.0",
@@ -449,7 +449,7 @@
     {
       "id": "terraform.cli.end-of-support-1.12",
       "ecosystem": "terraform",
-      "purl": "pkg:generic/terraform",
+      "purl": "pkg:github/hashicorp/terraform",
       "vers": "vers:semver/>=1.12.0|<1.13.0",
       "event": "end-of-support",
       "title": "Terraform CLI 1.12 is no longer a supported release line",
@@ -458,7 +458,7 @@
       "replacement": "Terraform 1.15 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/terraform",
+          "purl": "pkg:github/hashicorp/terraform",
           "name": "Terraform 1.17",
           "kind": "upgrade",
           "vers": "vers:semver/>=1.17.0|<1.18.0",
@@ -596,7 +596,7 @@
     {
       "id": "terraform.cli.end-of-support-1.11",
       "ecosystem": "terraform",
-      "purl": "pkg:generic/terraform",
+      "purl": "pkg:github/hashicorp/terraform",
       "vers": "vers:semver/>=1.11.0|<1.12.0",
       "event": "end-of-support",
       "title": "Terraform CLI 1.11 is no longer a supported release line",
@@ -605,7 +605,7 @@
       "replacement": "Terraform 1.15 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/terraform",
+          "purl": "pkg:github/hashicorp/terraform",
           "name": "Terraform 1.17",
           "kind": "upgrade",
           "vers": "vers:semver/>=1.17.0|<1.18.0",
@@ -743,7 +743,7 @@
     {
       "id": "terraform.cli.end-of-support-1.10",
       "ecosystem": "terraform",
-      "purl": "pkg:generic/terraform",
+      "purl": "pkg:github/hashicorp/terraform",
       "vers": "vers:semver/>=1.10.0|<1.11.0",
       "event": "end-of-support",
       "title": "Terraform CLI 1.10 is no longer a supported release line",
@@ -752,7 +752,7 @@
       "replacement": "Terraform 1.15 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/terraform",
+          "purl": "pkg:github/hashicorp/terraform",
           "name": "Terraform 1.17",
           "kind": "upgrade",
           "vers": "vers:semver/>=1.17.0|<1.18.0",
@@ -890,7 +890,7 @@
     {
       "id": "terraform.syntax.interpolation-only",
       "ecosystem": "terraform",
-      "purl": "pkg:generic/terraform",
+      "purl": "pkg:github/hashicorp/terraform",
       "vers": "vers:semver/>=0.12.14",
       "event": "deprecated",
       "title": "Interpolation-only strings are deprecated",
@@ -1064,7 +1064,7 @@
     {
       "id": "terraform.function.list-map",
       "ecosystem": "terraform",
-      "purl": "pkg:generic/terraform",
+      "purl": "pkg:github/hashicorp/terraform",
       "vers": "vers:semver/>=0.15.0",
       "event": "removed",
       "title": "The list() and map() functions were removed in Terraform 0.15",
@@ -1245,7 +1245,7 @@
     {
       "id": "terraform.cli.end-of-support-1.0",
       "ecosystem": "terraform",
-      "purl": "pkg:generic/terraform",
+      "purl": "pkg:github/hashicorp/terraform",
       "vers": "vers:semver/>=1.0.0|<1.1.0",
       "event": "end-of-support",
       "title": "Terraform CLI 1.0 is no longer a supported release line",
@@ -1254,7 +1254,7 @@
       "replacement": "Terraform 1.16 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/terraform",
+          "purl": "pkg:github/hashicorp/terraform",
           "name": "Terraform 1.17",
           "kind": "upgrade",
           "vers": "vers:semver/>=1.17.0|<1.18.0",
@@ -1469,7 +1469,7 @@
     {
       "id": "terraform.cli.end-of-support-1.1",
       "ecosystem": "terraform",
-      "purl": "pkg:generic/terraform",
+      "purl": "pkg:github/hashicorp/terraform",
       "vers": "vers:semver/>=1.1.0|<1.2.0",
       "event": "end-of-support",
       "title": "Terraform CLI 1.1 is no longer a supported release line",
@@ -1478,7 +1478,7 @@
       "replacement": "Terraform 1.16 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/terraform",
+          "purl": "pkg:github/hashicorp/terraform",
           "name": "Terraform 1.17",
           "kind": "upgrade",
           "vers": "vers:semver/>=1.17.0|<1.18.0",
@@ -1693,7 +1693,7 @@
     {
       "id": "terraform.cli.end-of-support-1.2",
       "ecosystem": "terraform",
-      "purl": "pkg:generic/terraform",
+      "purl": "pkg:github/hashicorp/terraform",
       "vers": "vers:semver/>=1.2.0|<1.3.0",
       "event": "end-of-support",
       "title": "Terraform CLI 1.2 is no longer a supported release line",
@@ -1702,7 +1702,7 @@
       "replacement": "Terraform 1.16 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/terraform",
+          "purl": "pkg:github/hashicorp/terraform",
           "name": "Terraform 1.17",
           "kind": "upgrade",
           "vers": "vers:semver/>=1.17.0|<1.18.0",
@@ -1917,7 +1917,7 @@
     {
       "id": "terraform.cli.end-of-support-1.3",
       "ecosystem": "terraform",
-      "purl": "pkg:generic/terraform",
+      "purl": "pkg:github/hashicorp/terraform",
       "vers": "vers:semver/>=1.3.0|<1.4.0",
       "event": "end-of-support",
       "title": "Terraform CLI 1.3 is no longer a supported release line",
@@ -1926,7 +1926,7 @@
       "replacement": "Terraform 1.16 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/terraform",
+          "purl": "pkg:github/hashicorp/terraform",
           "name": "Terraform 1.17",
           "kind": "upgrade",
           "vers": "vers:semver/>=1.17.0|<1.18.0",
@@ -2141,7 +2141,7 @@
     {
       "id": "terraform.cli.end-of-support-1.4",
       "ecosystem": "terraform",
-      "purl": "pkg:generic/terraform",
+      "purl": "pkg:github/hashicorp/terraform",
       "vers": "vers:semver/>=1.4.0|<1.5.0",
       "event": "end-of-support",
       "title": "Terraform CLI 1.4 is no longer a supported release line",
@@ -2150,7 +2150,7 @@
       "replacement": "Terraform 1.16 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/terraform",
+          "purl": "pkg:github/hashicorp/terraform",
           "name": "Terraform 1.17",
           "kind": "upgrade",
           "vers": "vers:semver/>=1.17.0|<1.18.0",
@@ -2365,7 +2365,7 @@
     {
       "id": "terraform.cli.end-of-support-1.5",
       "ecosystem": "terraform",
-      "purl": "pkg:generic/terraform",
+      "purl": "pkg:github/hashicorp/terraform",
       "vers": "vers:semver/>=1.5.0|<1.6.0",
       "event": "end-of-support",
       "title": "Terraform CLI 1.5 is no longer a supported release line",
@@ -2374,7 +2374,7 @@
       "replacement": "Terraform 1.16 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/terraform",
+          "purl": "pkg:github/hashicorp/terraform",
           "name": "Terraform 1.17",
           "kind": "upgrade",
           "vers": "vers:semver/>=1.17.0|<1.18.0",
@@ -2589,7 +2589,7 @@
     {
       "id": "terraform.cli.end-of-support-1.6",
       "ecosystem": "terraform",
-      "purl": "pkg:generic/terraform",
+      "purl": "pkg:github/hashicorp/terraform",
       "vers": "vers:semver/>=1.6.0|<1.7.0",
       "event": "end-of-support",
       "title": "Terraform CLI 1.6 is no longer a supported release line",
@@ -2598,7 +2598,7 @@
       "replacement": "Terraform 1.16 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/terraform",
+          "purl": "pkg:github/hashicorp/terraform",
           "name": "Terraform 1.17",
           "kind": "upgrade",
           "vers": "vers:semver/>=1.17.0|<1.18.0",
@@ -2813,7 +2813,7 @@
     {
       "id": "terraform.cli.end-of-support-1.7",
       "ecosystem": "terraform",
-      "purl": "pkg:generic/terraform",
+      "purl": "pkg:github/hashicorp/terraform",
       "vers": "vers:semver/>=1.7.0|<1.8.0",
       "event": "end-of-support",
       "title": "Terraform CLI 1.7 is no longer a supported release line",
@@ -2822,7 +2822,7 @@
       "replacement": "Terraform 1.16 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/terraform",
+          "purl": "pkg:github/hashicorp/terraform",
           "name": "Terraform 1.17",
           "kind": "upgrade",
           "vers": "vers:semver/>=1.17.0|<1.18.0",
@@ -3037,7 +3037,7 @@
     {
       "id": "terraform.cli.end-of-support-1.8",
       "ecosystem": "terraform",
-      "purl": "pkg:generic/terraform",
+      "purl": "pkg:github/hashicorp/terraform",
       "vers": "vers:semver/>=1.8.0|<1.9.0",
       "event": "end-of-support",
       "title": "Terraform CLI 1.8 is no longer a supported release line",
@@ -3046,7 +3046,7 @@
       "replacement": "Terraform 1.16 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/terraform",
+          "purl": "pkg:github/hashicorp/terraform",
           "name": "Terraform 1.17",
           "kind": "upgrade",
           "vers": "vers:semver/>=1.17.0|<1.18.0",
@@ -3261,7 +3261,7 @@
     {
       "id": "terraform.cli.end-of-support-1.9",
       "ecosystem": "terraform",
-      "purl": "pkg:generic/terraform",
+      "purl": "pkg:github/hashicorp/terraform",
       "vers": "vers:semver/>=1.9.0|<1.10.0",
       "event": "end-of-support",
       "title": "Terraform CLI 1.9 is no longer a supported release line",
@@ -3270,7 +3270,7 @@
       "replacement": "Terraform 1.16 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/terraform",
+          "purl": "pkg:github/hashicorp/terraform",
           "name": "Terraform 1.17",
           "kind": "upgrade",
           "vers": "vers:semver/>=1.17.0|<1.18.0",

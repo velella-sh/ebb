@@ -431,7 +431,7 @@ export function documentedVendorSuccessor(
   }
   if (purl !== rule.purl || !range) return false;
   if (vendorDistroSuccessor(rule, range, today, captures)) return true;
-  if (purl === "pkg:generic/ruby") {
+  if (purl === "pkg:github/ruby/ruby") {
     const inventory = citedCapture(rule, rubyBranches, captures);
     const branch = range.startsWith("vers:gem/") && minorBranch(range.replace("vers:gem/", "vers:semver/"));
     if (!inventory || !branch || versContains(rule.vers, `${branch}.0`)) return false;
@@ -467,7 +467,7 @@ export function documentedVendorSuccessor(
       exactTableCell(inventory.body, rule.id, "Version", "Supported", major)?.block === `${major} | Supported: Yes`
     );
   }
-  if (purl === "pkg:generic/alpine" || purl === "pkg:generic/redis") {
+  if (purl === "pkg:generic/alpine" || purl === "pkg:github/redis/redis") {
     const alpine = purl === "pkg:generic/alpine";
     const inventory = citedCapture(rule, alpine ? alpinePolicy : redisPolicy, captures);
     const branch = minorBranch(range);
@@ -500,7 +500,7 @@ export function documentedVendorSuccessor(
       !versContains(rule.vers, runtime)
     );
   }
-  if (purl === "pkg:generic/nodejs") {
+  if (purl === "pkg:github/nodejs/node") {
     const schedule = citedCapture(rule, nodeSchedule, captures);
     const major = /^vers:semver\/>=(\d+)\.0\.0\|<(\d+)\.0\.0$/u.exec(range);
     if (!schedule || !major || Number(major[2]) !== Number(major[1]) + 1) return false;

@@ -167,9 +167,13 @@ export async function checkCanary(ref: string, date: string, summaryPath?: strin
     const knownVectors = candidateVectors.filter((name) => name !== "evidence.json" || baseVectors.includes(name));
     const readVector = async (path: string, name: string) => {
       const raw = await readFile(join(path, vectors, name), "utf8");
-      return JSON.parse(raw, (key, value) =>
+      const parsed = JSON.parse(raw, (key, value) =>
         name === "requirements.json" && key === "derivedConfidence" && typeof value === "string" ? "<level>" : value,
       ) as unknown;
+      // The canonical-identity switch adds one alias vector per migrated identity; existing vectors stay pinned.
+      return name === "aliases.json" && Array.isArray(parsed)
+        ? parsed.filter((vector: { id?: string }) => !vector.id?.startsWith("legacy-key-alias-"))
+        : parsed;
     };
     const vectorsUnchanged =
       isDeepStrictEqual(knownVectors, baseVectors) &&

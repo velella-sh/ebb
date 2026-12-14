@@ -48,7 +48,7 @@ test("drafts one end-of-life rule per eol release line from the recording", asyn
     ],
   );
   const eol32 = drafts.rules.find((rule) => rule.id === "ruby.runtime.eol-3.2")!;
-  assert.equal(eol32.purl, "pkg:generic/ruby");
+  assert.equal(eol32.purl, "pkg:github/ruby/ruby");
   assert.equal(eol32.vers, "vers:gem/>=3.2.0|<3.3.0");
   assert.equal(eol32.event, "end-of-life");
   assert.equal(eol32.title, "Ruby 3.2 is end-of-life");

@@ -38,7 +38,7 @@ test("drafts one end-of-life rule per release line whose end date has passed, fr
     ],
   );
   const eol20 = drafts.rules.find((rule) => rule.id === "nodejs.runtime.eol-20")!;
-  assert.equal(eol20.purl, "pkg:generic/nodejs");
+  assert.equal(eol20.purl, "pkg:github/nodejs/node");
   assert.equal(eol20.vers, "vers:semver/>=20.0.0|<21.0.0");
   assert.equal(eol20.event, "end-of-life");
   assert.equal(eol20.title, "Node.js 20 is end-of-life");

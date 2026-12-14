@@ -27,7 +27,16 @@ The published [`@velella/ebb@0.2.2` tarball](https://registry.npmjs.org/@velella
 
 ## Registry format in 0.2.5
 
-Starting in 0.2.5, the ecosystem documents under `registry/*.json` in the npm package will use a compact representation. For the full registry shape, import `data` or `rules` from `@velella/ebb/data/<ecosystem>`. The package root continues to return the same results. The repository registry files, static API, and signed data releases keep the full format.
+Starting in 0.2.5, the ecosystem documents under `registry/*.json` in the npm package use a compact representation. For the full registry shape, import `data` or `rules` from `@velella/ebb/data/<ecosystem>`. The package root continues to return the same results. The repository registry files, static API, and signed data releases keep the full format.
+
+`npm run size` measured the same staged package with the full and the compact format, using the registry that stores canonical PURLs:
+
+| Registry format | Packed bytes | Unpacked bytes | Files |
+| --- | ---: | ---: | ---: |
+| Full | 1,085,585 | 11,932,318 | 475 |
+| Compact | 1,119,960 | 10,146,420 | 475 |
+
+The compact format removes 1,785,898 unpacked bytes (15.0%). The packed tarball grows by 34,375 bytes (3.2%) because the staged compression sees less repetition in the compact text. Both figures stay inside the package budgets above.
 
 ## Package Contents
 

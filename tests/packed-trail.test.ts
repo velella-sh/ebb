@@ -9,6 +9,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { describe, it } from "node:test";
+import { decodeRegistry } from "../src/packed/compact-registry.js";
 import type { RegistryV2 } from "../src/registry.js";
 import type { rulesFor } from "../src/rules-for.js";
 import { NPM_FULL_COVERAGE, npmRegistryCoverage, type NpmPackedCheck } from "../tools/coverage/npm-full.js";
@@ -119,9 +120,7 @@ describe("archive references and the review trail in the packed package", () => 
       }
 
       const expanded = await readRegistriesRest(repoRoot);
-      const expandedRegistries = registriesRest.map(
-        (ecosystem) => JSON.parse(readFileSync(join(installed, "registry", `${ecosystem}.json`), "utf8")) as RegistryV2,
-      );
+      const expandedRegistries = registriesRest.map((ecosystem) => readInstalledRegistry(installed, ecosystem));
       assert.deepEqual(
         registryRestCoverage(
           expanded.measurements,
@@ -146,7 +145,7 @@ describe("archive references and the review trail in the packed package", () => 
         dependencyParents: Record<string, string>;
       };
       const selection = JSON.parse(readFileSync(join(repoRoot, NPM_SELECTION), "utf8")) as NpmSelection;
-      const packedNpm = JSON.parse(readFileSync(join(installed, "registry", "npm.json"), "utf8")) as RegistryV2;
+      const packedNpm = readInstalledRegistry(installed, "npm");
       assert.deepEqual(npmRegistryCoverage(selection, packedNpm), npm.registry);
       assert.ok(npm.packedChecks.some(({ kind }) => kind === "direct"));
       assert.ok(npm.packedChecks.some(({ kind }) => kind === "dependency"));
@@ -402,4 +401,78 @@ test("the packed reader preserves the verdicts and evidence of all refresh paths
   } finally {
     rmSync(temp, { recursive: true, force: true });
   }
+});
+
+/** The tarball ships compact registries; this returns the decoded full form that consumers see through the API. */
+function readInstalledRegistry(installed: string, ecosystem: string): RegistryV2 {
+  const raw = JSON.parse(readFileSync(join(installed, "registry", `${ecosystem}.json`), "utf8")) as unknown;
+  return decodeRegistry(raw) as RegistryV2;
+}
+
+describe("canonical and legacy PURLs in the packed package", () => {
+  it("returns identical results for legacy and canonical keys and reads the compact registry", async () => {
+    const temp = mkdtempSync(join(tmpdir(), "ebb-packed-identity-"));
+    try {
+      const tarball = packageTarball(repoRoot, temp);
+      const app = join(temp, "app");
+      mkdirSync(app);
+      writeFileSync(join(app, "package.json"), '{"name":"ebb-identity-consumer","private":true,"type":"module"}\n');
+      execFileSync(npmCmd, ["install", "--prefer-offline", "--no-audit", "--no-fund", tarball], {
+        cwd: app,
+        stdio: "pipe",
+      });
+      const installed = join(app, "node_modules", "@velella", "ebb");
+      const api = (await import(pathToFileURL(join(installed, "dist", "src", "index.js")).href)) as {
+        check: (purl: string, version: string, asOf?: string) => CheckResult;
+        rulesFor: typeof rulesFor;
+      };
+      const withoutVia = (result: CheckResult) => ({
+        ...result,
+        matches: result.matches.map(({ matchedVia: _matchedVia, ...match }) => match),
+      });
+
+      for (const [legacy, canonical, version, ecosystem] of [
+        ["pkg:generic/nodejs", "pkg:github/nodejs/node", "20.18.0", "nodejs"],
+        ["pkg:generic/python", "pkg:github/python/cpython", "3.10.19", "python"],
+        ["pkg:generic/deno", "pkg:github/denoland/deno", "1.46.0", "deno"],
+      ] as const) {
+        const fromCanonical = api.check(canonical, version, "2026-12-14");
+        const fromLegacy = api.check(legacy, version, "2026-12-14");
+        assert.notEqual(fromCanonical.status, "ok", canonical);
+        assert.ok(
+          fromCanonical.matches.every(({ matchedVia }) => matchedVia === undefined),
+          canonical,
+        );
+        assert.ok(
+          fromLegacy.matches.length > 0 && fromLegacy.matches.every(({ matchedVia }) => matchedVia === "alias"),
+        );
+        assert.deepEqual(withoutVia(fromLegacy), withoutVia(fromCanonical), legacy);
+        assert.ok(api.rulesFor(canonical).length > 0, canonical);
+        assert.deepEqual(api.rulesFor(legacy), api.rulesFor(canonical), legacy);
+
+        // The tarball carries the compact form; the data subpath still returns full rules with canonical keys.
+        const packed = JSON.parse(readFileSync(join(installed, "registry", `${ecosystem}.json`), "utf8")) as {
+          encoding?: string;
+          strings?: string[];
+        };
+        assert.equal(packed.encoding, "ebb.registry.compact.v1", ecosystem);
+        assert.ok(Array.isArray(packed.strings) && packed.strings.length > 0, ecosystem);
+        const data = (await import(
+          `${pathToFileURL(join(installed, "dist", "src", "data", "ecosystems", `${ecosystem}.js`)).href}`
+        )) as {
+          rules: { purl: string }[];
+        };
+        assert.ok(
+          data.rules.some(({ purl }) => purl === canonical),
+          canonical,
+        );
+        assert.ok(
+          data.rules.every(({ purl }) => purl !== legacy),
+          legacy,
+        );
+      }
+    } finally {
+      rmSync(temp, { recursive: true, force: true });
+    }
+  });
 });

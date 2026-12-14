@@ -49,7 +49,7 @@ async function readPackage(
   const { url, name } = evidenceFor(subject);
   const npm = subject.startsWith("pkg:npm/");
   const subjectScheme = npm ? "npm" : "pypi";
-  const runtimePurl = npm ? "pkg:generic/nodejs" : "pkg:generic/python";
+  const runtimePurl = npm ? "pkg:github/nodejs/node" : "pkg:github/python/cpython";
   const compare = versionScheme(subjectScheme).compare;
   let observed: [string, unknown[]][];
   try {

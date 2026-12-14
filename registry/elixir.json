@@ -8,7 +8,7 @@
     {
       "id": "elixir.runtime.eol-1.15",
       "ecosystem": "elixir",
-      "purl": "pkg:generic/elixir",
+      "purl": "pkg:github/elixir-lang/elixir",
       "vers": "vers:semver/>=1.15.0|<1.16.0",
       "event": "end-of-life",
       "title": "Elixir 1.15 no longer receives security updates",
@@ -17,7 +17,7 @@
       "replacement": "Elixir 1.16 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/elixir",
+          "purl": "pkg:github/elixir-lang/elixir",
           "name": "Elixir 1.17",
           "kind": "upgrade",
           "vers": "vers:semver/>=1.17.0|<1.18.0",
@@ -134,7 +134,7 @@
     {
       "id": "elixir.runtime.eol-1.14",
       "ecosystem": "elixir",
-      "purl": "pkg:generic/elixir",
+      "purl": "pkg:github/elixir-lang/elixir",
       "vers": "vers:semver/>=1.14.0|<1.15.0",
       "event": "end-of-life",
       "title": "Elixir 1.14 no longer receives security updates",
@@ -143,7 +143,7 @@
       "replacement": "Elixir 1.16 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/elixir",
+          "purl": "pkg:github/elixir-lang/elixir",
           "name": "Elixir 1.17",
           "kind": "upgrade",
           "vers": "vers:semver/>=1.17.0|<1.18.0",
@@ -260,7 +260,7 @@
     {
       "id": "elixir.erlang.eol-26",
       "ecosystem": "elixir",
-      "purl": "pkg:generic/erlang",
+      "purl": "pkg:github/erlang/otp",
       "vers": "vers:semver/>=26.0.0|<27.0.0",
       "event": "end-of-life",
       "title": "Erlang/OTP 26 no longer receives security updates",
@@ -269,7 +269,7 @@
       "replacement": "Erlang/OTP 27 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/erlang",
+          "purl": "pkg:github/erlang/otp",
           "name": "Erlang/OTP 27",
           "kind": "upgrade",
           "vers": "vers:semver/>=27.0.0|<28.0.0",
@@ -386,7 +386,7 @@
     {
       "id": "elixir.erlang.eol-25",
       "ecosystem": "elixir",
-      "purl": "pkg:generic/erlang",
+      "purl": "pkg:github/erlang/otp",
       "vers": "vers:semver/>=25.0.0|<26.0.0",
       "event": "end-of-life",
       "title": "Erlang/OTP 25 no longer receives security updates",
@@ -395,7 +395,7 @@
       "replacement": "Erlang/OTP 27 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/erlang",
+          "purl": "pkg:github/erlang/otp",
           "name": "Erlang/OTP 27",
           "kind": "upgrade",
           "vers": "vers:semver/>=27.0.0|<28.0.0",
@@ -730,7 +730,7 @@
     {
       "id": "elixir.erlang.eol-24",
       "ecosystem": "elixir",
-      "purl": "pkg:generic/erlang",
+      "purl": "pkg:github/erlang/otp",
       "vers": "vers:semver/>=24.0.0|<25.0.0",
       "event": "end-of-life",
       "title": "Erlang/OTP 24 no longer receives security updates",
@@ -739,7 +739,7 @@
       "replacement": "Erlang/OTP 27 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/erlang",
+          "purl": "pkg:github/erlang/otp",
           "name": "Erlang/OTP 27",
           "kind": "upgrade",
           "vers": "vers:semver/>=27.0.0|<28.0.0",
@@ -843,7 +843,7 @@
     {
       "id": "elixir.erlang.eol-23",
       "ecosystem": "elixir",
-      "purl": "pkg:generic/erlang",
+      "purl": "pkg:github/erlang/otp",
       "vers": "vers:semver/>=23.0.0|<24.0.0",
       "event": "end-of-life",
       "title": "Erlang/OTP 23 no longer receives security updates",
@@ -852,7 +852,7 @@
       "replacement": "Erlang/OTP 27 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/erlang",
+          "purl": "pkg:github/erlang/otp",
           "name": "Erlang/OTP 27",
           "kind": "upgrade",
           "vers": "vers:semver/>=27.0.0|<28.0.0",

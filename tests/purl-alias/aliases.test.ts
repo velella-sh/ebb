@@ -21,13 +21,15 @@ test("published aliases match the current audit and compiled resolver", async ()
   const validate = new Ajv2020({ strict: false }).compile(schema);
   assert.ok(validate(document), JSON.stringify(validate.errors));
   const rules = await registryRules(process.cwd());
+  const stored = new Set(rules.map(({ purl }) => purl));
+  const mappings = document.aliases.flatMap(({ purl, canonical }) => (canonical ? [[canonical, purl]] : []));
+  // Migrated identities are stored under the canonical key, so only unmigrated generic rows remain in the audit.
   const audited = auditGenericPurls(rules, [], readRepositoryReviews(process.cwd())).rows.flatMap(
     ({ purl, candidate }) => (candidate ? [[candidate, purl]] : []),
   );
-  const mappings = document.aliases.flatMap(({ purl, canonical }) => (canonical ? [[canonical, purl]] : []));
   assert.deepEqual(
-    mappings.filter(([alias]) => parsePurl(alias!).type !== "generic"),
     audited,
+    mappings.filter(([alias, legacy]) => parsePurl(alias!).type !== "generic" && stored.has(legacy!)),
   );
   assert.deepEqual(mappings, [...createCanonicalAliases()]);
   assert.equal(new Set(document.aliases.map(({ purl }) => purl)).size, document.aliases.length);
@@ -44,13 +46,20 @@ test("published aliases match the current audit and compiled resolver", async ()
       "eoldate-name-only-unmapped",
     ],
   );
-  const stored = new Set(rules.map(({ purl }) => purl));
   for (const { purl, checkedAt, canonical } of document.aliases) {
-    assert.ok(stored.has(purl));
     assert.ok(isIsoDate(checkedAt));
-    if (canonical) {
-      assert.equal(purlIdentity(canonical), canonical);
+    if (!canonical) {
+      assert.ok(stored.has(purl));
+      continue;
+    }
+    assert.equal(purlIdentity(canonical), canonical);
+    if (parsePurl(canonical).type === "generic") {
+      assert.ok(stored.has(purl));
       assert.ok(!stored.has(canonical), `alias would shadow a real registry PURL: ${canonical}`);
+    } else {
+      // The stored key switched to the canonical identity. The legacy key matches only through this table.
+      assert.ok(stored.has(canonical), `canonical PURL is not stored: ${canonical}`);
+      assert.ok(!stored.has(purl), `legacy key is still stored: ${purl}`);
     }
   }
   const first = document.aliases[0]!;
@@ -105,27 +114,29 @@ test("canonical and legacy PURLs report equivalent direct and batch results", as
   const version = "20.0.0";
   assert.ok(rulesFor(legacy).length > 0);
   assert.deepEqual(rulesFor(alias), rulesFor(legacy));
-  const direct = check(legacy, version);
+  const direct = check(alias, version);
   assert.notEqual(direct.status, "ok");
+  assert.ok(direct.matches.every((match) => match.matchedVia === undefined));
   const expected = { ...direct, matches: direct.matches.map((match) => ({ ...match, matchedVia: "alias" })) };
-  assert.deepEqual(check(alias, version), expected);
-  assert.deepEqual(browserCheck("pkg:github/NodeJS/Node@20.0.0#src", version), expected);
+  assert.deepEqual(check(legacy, version), expected);
+  assert.deepEqual(browserCheck("pkg:github/NodeJS/Node@20.0.0#src", version), direct);
   assert.deepEqual(
     checkAll([
       { purl: alias, version },
       { purl: legacy, version },
     ]).results,
-    [expected, direct],
+    [direct, expected],
   );
   assert.equal(check("pkg:github/nodejs/unknown", version).status, "ok");
-  const instance = createEbb({ ecosystems: [rulesFor(legacy)] });
+  const instance = createEbb({ ecosystems: [rulesFor(alias)] });
   assert.deepEqual(instance.rulesFor(alias), instance.rulesFor(legacy));
-  assert.equal(instance.check(alias, version).matches[0]?.matchedVia, "alias");
-  const canonicalRules = rulesFor(legacy)
-    .slice(0, 1)
-    .map((rule) => ({ ...rule, purl: alias }));
-  const isolated = createEbb({ ecosystems: [rulesFor(legacy), canonicalRules] });
+  assert.equal(instance.check(legacy, version).matches[0]?.matchedVia, "alias");
+  // Exact stored keys keep precedence when a data set carries both identities.
+  const legacyRules = rulesFor(alias).map((rule) => ({ ...rule, purl: legacy }));
+  const canonicalRules = rulesFor(alias).slice(0, 1);
+  const isolated = createEbb({ ecosystems: [legacyRules, canonicalRules] });
   assert.deepEqual(isolated.rulesFor(alias), canonicalRules);
+  assert.deepEqual(isolated.rulesFor(legacy), legacyRules);
   assert.equal(
     check("pkg:rpm/redhat/nodejs", version).matches.some(({ matchedVia }) => matchedVia),
     false,

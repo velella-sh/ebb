@@ -1357,7 +1357,7 @@
     {
       "id": "database.redis.end-of-life-7.0",
       "ecosystem": "database",
-      "purl": "pkg:generic/redis",
+      "purl": "pkg:github/redis/redis",
       "vers": "vers:semver/>=7.0.0|<7.1.0",
       "event": "end-of-life",
       "title": "Redis 7.0 is end-of-life",
@@ -1366,7 +1366,7 @@
       "replacement": "Redis 7.4 or later",
       "replacements": [
         {
-          "purl": "pkg:generic/redis",
+          "purl": "pkg:github/redis/redis",
           "name": "Redis 7.4",
           "kind": "upgrade",
           "vers": "vers:semver/>=7.4.0|<7.5.0",
@@ -7654,7 +7654,7 @@
     {
       "id": "database.redis.end-of-life-5.0",
       "ecosystem": "database",
-      "purl": "pkg:generic/redis",
+      "purl": "pkg:github/redis/redis",
       "vers": "vers:semver/>=5.0.0|<5.1.0",
       "event": "end-of-life",
       "title": "Redis 5.0 is end-of-life",
@@ -7785,7 +7785,7 @@
       },
       "replacements": [
         {
-          "purl": "pkg:generic/redis",
+          "purl": "pkg:github/redis/redis",
           "name": "Redis 6.2",
           "kind": "upgrade",
           "vers": "vers:semver/>=6.2.0|<6.3.0",
@@ -7796,7 +7796,7 @@
     {
       "id": "database.redis.end-of-life-6.0",
       "ecosystem": "database",
-      "purl": "pkg:generic/redis",
+      "purl": "pkg:github/redis/redis",
       "vers": "vers:semver/>=6.0.0|<6.1.0",
       "event": "end-of-life",
       "title": "Redis 6.0 is end-of-life",
@@ -7927,7 +7927,7 @@
       },
       "replacements": [
         {
-          "purl": "pkg:generic/redis",
+          "purl": "pkg:github/redis/redis",
           "name": "Redis 6.2",
           "kind": "upgrade",
           "vers": "vers:semver/>=6.2.0|<6.3.0",
@@ -9908,7 +9908,7 @@
     {
       "id": "database.redis.end-of-life-6.2",
       "ecosystem": "database",
-      "purl": "pkg:generic/redis",
+      "purl": "pkg:github/redis/redis",
       "vers": "vers:semver/>=6.2.0|<6.3.0",
       "event": "scheduled-end-of-life",
       "title": "Redis 6.2 reaches end of life on 2027-04-01",
@@ -10011,7 +10011,7 @@
       },
       "replacements": [
         {
-          "purl": "pkg:generic/redis",
+          "purl": "pkg:github/redis/redis",
           "name": "Redis 7.2",
           "kind": "upgrade",
           "vers": "vers:semver/>=7.2.0|<7.3.0"
@@ -10022,7 +10022,7 @@
     {
       "id": "database.redis.end-of-life-7.2",
       "ecosystem": "database",
-      "purl": "pkg:generic/redis",
+      "purl": "pkg:github/redis/redis",
       "vers": "vers:semver/>=7.2.0|<7.3.0",
       "event": "scheduled-end-of-life",
       "title": "Redis 7.2 reaches end of life on 2029-12-01",
@@ -10125,7 +10125,7 @@
       },
       "replacements": [
         {
-          "purl": "pkg:generic/redis",
+          "purl": "pkg:github/redis/redis",
           "name": "Redis 7.4",
           "kind": "upgrade",
           "vers": "vers:semver/>=7.4.0|<7.5.0"
@@ -10136,7 +10136,7 @@
     {
       "id": "database.redis.end-of-life-7.4",
       "ecosystem": "database",
-      "purl": "pkg:generic/redis",
+      "purl": "pkg:github/redis/redis",
       "vers": "vers:semver/>=7.4.0|<7.5.0",
       "event": "scheduled-end-of-life",
       "title": "Redis 7.4 reaches end of life on 2029-12-01",
@@ -10239,7 +10239,7 @@
       },
       "replacements": [
         {
-          "purl": "pkg:generic/redis",
+          "purl": "pkg:github/redis/redis",
           "name": "Redis 8.2",
           "kind": "upgrade",
           "vers": "vers:semver/>=8.2.0|<8.3.0"
@@ -10250,7 +10250,7 @@
     {
       "id": "database.redis.end-of-life-8.0",
       "ecosystem": "database",
-      "purl": "pkg:generic/redis",
+      "purl": "pkg:github/redis/redis",
       "vers": "vers:semver/>=8.0.0|<8.1.0",
       "event": "end-of-life",
       "title": "Redis 8.0 is end-of-life",
@@ -10353,7 +10353,7 @@
       },
       "replacements": [
         {
-          "purl": "pkg:generic/redis",
+          "purl": "pkg:github/redis/redis",
           "name": "Redis 8.2",
           "kind": "upgrade",
           "vers": "vers:semver/>=8.2.0|<8.3.0"
@@ -10364,7 +10364,7 @@
     {
       "id": "database.redis.end-of-life-8.2",
       "ecosystem": "database",
-      "purl": "pkg:generic/redis",
+      "purl": "pkg:github/redis/redis",
       "vers": "vers:semver/>=8.2.0|<8.3.0",
       "event": "scheduled-end-of-life",
       "title": "Redis 8.2 reaches end of life on 2030-09-01",
@@ -10467,7 +10467,7 @@
       },
       "replacements": [
         {
-          "purl": "pkg:generic/redis",
+          "purl": "pkg:github/redis/redis",
           "name": "Redis 8.8",
           "kind": "upgrade",
           "vers": "vers:semver/>=8.8.0|<8.9.0"
@@ -10478,7 +10478,7 @@
     {
       "id": "database.redis.end-of-life-8.4",
       "ecosystem": "database",
-      "purl": "pkg:generic/redis",
+      "purl": "pkg:github/redis/redis",
       "vers": "vers:semver/>=8.4.0|<8.5.0",
       "event": "end-of-life",
       "title": "Redis 8.4 is end-of-life",
@@ -10545,7 +10545,7 @@
       },
       "replacements": [
         {
-          "purl": "pkg:generic/redis",
+          "purl": "pkg:github/redis/redis",
           "name": "Newer release line",
           "kind": "upgrade",
           "vers": "vers:semver/>=8.5.0"
@@ -10555,7 +10555,7 @@
     {
       "id": "database.redis.end-of-life-8.6",
       "ecosystem": "database",
-      "purl": "pkg:generic/redis",
+      "purl": "pkg:github/redis/redis",
       "vers": "vers:semver/>=8.6.0|<8.7.0",
       "event": "end-of-life",
       "title": "Redis 8.6 is end-of-life",
@@ -10622,7 +10622,7 @@
       },
       "replacements": [
         {
-          "purl": "pkg:generic/redis",
+          "purl": "pkg:github/redis/redis",
           "name": "Newer release line",
           "kind": "upgrade",
           "vers": "vers:semver/>=8.7.0"
@@ -10632,7 +10632,7 @@
     {
       "id": "database.redis.end-of-life-8.8",
       "ecosystem": "database",
-      "purl": "pkg:generic/redis",
+      "purl": "pkg:github/redis/redis",
       "vers": "vers:semver/>=8.8.0|<8.9.0",
       "event": "scheduled-end-of-life",
       "title": "Redis 8.8 reaches end of life on 2027-01-29",

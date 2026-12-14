@@ -330,7 +330,7 @@ const alpinePolicy = "https://alpinelinux.org/releases/";
 const redisPolicy = "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/";
 
 test("documented successors for Node.js and Ruby need a supported, already released line", () => {
-  const node = rule("pkg:generic/nodejs", "vers:semver/>=18.0.0|<19.0.0", "end-of-life", [nodeSchedule]);
+  const node = rule("pkg:github/nodejs/node", "vers:semver/>=18.0.0|<19.0.0", "end-of-life", [nodeSchedule]);
   const schedule = capture(
     nodeSchedule,
     JSON.stringify({
@@ -340,7 +340,7 @@ test("documented successors for Node.js and Ruby need a supported, already relea
     }),
   );
   const succeed = (range: string, source = captures(schedule)) =>
-    documentedVendorSuccessor(node, "pkg:generic/nodejs", range, today, source);
+    documentedVendorSuccessor(node, "pkg:github/nodejs/node", range, today, source);
   assert.equal(succeed("vers:semver/>=22.0.0|<23.0.0"), true);
   assert.equal(succeed("vers:semver/>=24.0.0|<25.0.0"), false);
   assert.equal(succeed("vers:semver/>=20.0.0|<21.0.0"), false);
@@ -348,12 +348,12 @@ test("documented successors for Node.js and Ruby need a supported, already relea
   assert.equal(succeed("vers:semver/>=22.0.0|<23.0.0", captures(capture(nodeSchedule, "not json"))), false);
   assert.equal(succeed("vers:semver/>=22.0.0|<23.0.0", captures()), false);
 
-  const ruby = rule("pkg:generic/ruby", "vers:gem/>=3.1.0|<3.2.0", "end-of-life", [rubyBranches]);
+  const ruby = rule("pkg:github/ruby/ruby", "vers:gem/>=3.1.0|<3.2.0", "end-of-life", [rubyBranches]);
   const page = capture(
     rubyBranches,
     "<p>Ruby 3.4 status: normal maintenance release date: 2024-12-25</p><p>Ruby 3.5 status: preview release date: 2026-12-25</p>",
   );
-  const next = (range: string) => documentedVendorSuccessor(ruby, "pkg:generic/ruby", range, today, captures(page));
+  const next = (range: string) => documentedVendorSuccessor(ruby, "pkg:github/ruby/ruby", range, today, captures(page));
   assert.equal(next("vers:gem/>=3.4.0|<3.5.0"), true);
   assert.equal(next("vers:gem/>=3.5.0|<3.6.0"), false);
   assert.equal(next("vers:gem/>=3.1.0|<3.2.0"), false);
@@ -396,7 +396,7 @@ test("documented successors for SLES, Alpine and Redis read their lifecycle tabl
   assert.equal(alpineNext("vers:semver/>=3.23.0|<3.24.0"), false);
   assert.equal(alpineNext("vers:semver/>=3.17.0|<3.18.0"), false);
 
-  const redis = rule("pkg:generic/redis", "vers:semver/>=6.0.0|<6.1.0", "end-of-life", [redisPolicy]);
+  const redis = rule("pkg:github/redis/redis", "vers:semver/>=6.0.0|<6.1.0", "end-of-life", [redisPolicy]);
   const redisPage = capture(
     redisPolicy,
     table(
@@ -408,7 +408,7 @@ test("documented successors for SLES, Alpine and Redis read their lifecycle tabl
     ),
   );
   const redisNext = (range: string) =>
-    documentedVendorSuccessor(redis, "pkg:generic/redis", range, today, captures(redisPage));
+    documentedVendorSuccessor(redis, "pkg:github/redis/redis", range, today, captures(redisPage));
   assert.equal(redisNext("vers:semver/>=8.0.0|<8.1.0"), true);
   assert.equal(redisNext("vers:semver/>=7.0.0|<7.1.0"), false);
 });

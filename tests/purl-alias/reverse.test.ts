@@ -6,9 +6,12 @@ test("legacy lookups reach migrated keys and exact stored keys have precedence",
   const legacy = "pkg:generic/python";
   const canonical = "pkg:github/python/cpython";
   const version = "3.10.19";
-  const legacyRule = rulesFor(legacy).find(({ id }) => id === "python.runtime.eol-3.10-and-older");
-  assert.ok(legacyRule);
-  const canonicalRule = { ...legacyRule, purl: canonical };
+  const stored = rulesFor(legacy).find(({ id }) => id === "python.runtime.eol-3.10-and-older");
+  assert.ok(stored);
+  assert.equal(stored.purl, canonical);
+  // The repository stores canonical keys. Rebuild the former generic key to exercise exact-key precedence.
+  const legacyRule = { ...stored, purl: legacy };
+  const canonicalRule = { ...stored, purl: canonical };
   const migrated = createEbb({ ecosystems: [[canonicalRule]] });
   const result = migrated.check(legacy, version);
   assert.equal(result.matches[0]?.ruleId, legacyRule.id);

@@ -48,7 +48,7 @@ test("offline predictions expose evidence and do not set lifecycle status or ove
   assert.deepEqual(result, predictions(go)[0]);
   assert.equal(predictEol(go, "1.25.0"), null);
   assert.equal(predictEol("pkg:npm/unknown-prediction-fixture", "1.26.0"), null);
-  assert.equal(predictEol("pkg:generic/rust", "1.99.0"), null);
+  assert.equal(predictEol("pkg:github/rust-lang/rust", "1.99.0"), null);
   assert.equal(check(go, version, date).status, "ok");
   assert.equal(check(go, "1.25.0", date).status, "unsupported");
 });

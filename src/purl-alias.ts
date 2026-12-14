@@ -12,9 +12,13 @@ export function registeredRuleAlias(identity: string): string | undefined {
   return aliases.get(identity);
 }
 
-/** Resolves former generic service identities without broadening lookup's registered-type PURL matching. @internal */
+/** Resolves a legacy generic identity to its stored canonical or renamed identity, never the reverse. @internal */
 export function genericRuleAlias(identity: string): string | undefined {
   if (!identity.startsWith("pkg:generic/")) return undefined;
-  const alias = registeredRuleAlias(identity);
-  return alias?.startsWith("pkg:generic/") ? alias : undefined;
+  return registeredRuleAlias(identity);
+}
+
+/** True when both identities are equal or form one reviewed canonical/legacy pair. @internal */
+export function sameRuleIdentity(left: string, right: string): boolean {
+  return left === right || registeredRuleAlias(left) === right;
 }

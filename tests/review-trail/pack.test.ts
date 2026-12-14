@@ -27,7 +27,7 @@ test("the installed library, CLI and MCP expose the same evidence trail", () => 
     const script = `
       import assert from "node:assert/strict";
       import { sourcesOf, stale } from "@velella/ebb";
-      const registry = (await import("@velella/ebb/registry/npm.json", { with: { type: "json" } })).default;
+      const registry = (await import("@velella/ebb/data/npm")).data;
       const rule = registry.rules.find(({ id }) => id === ${JSON.stringify(id)});
       const source = sourcesOf(rule.id);
       const finding = stale({ asOf: "2029-01-01" }).stale.find(({ ruleId }) => ruleId === rule.id);

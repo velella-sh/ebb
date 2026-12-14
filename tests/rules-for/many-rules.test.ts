@@ -59,7 +59,7 @@ function assertMonotonicOldestFirst(rules: readonly Rule[], label: string): void
 }
 
 test("rulesFor returns full count, oldest-first order, and event filters for Node.js", async () => {
-  const purl = "pkg:generic/nodejs";
+  const purl = "pkg:github/nodejs/node";
   const expected = await readComponentRules("nodejs.json", purl);
   const actual = rulesFor(purl);
 
@@ -103,7 +103,7 @@ test("rulesFor returns full count, oldest-first order, and event filters for Nod
 });
 
 test("rulesFor returns full count, oldest-first order, and event filters for Python", async () => {
-  const purl = "pkg:generic/python";
+  const purl = "pkg:github/python/cpython";
   const expected = await readComponentRules("python.json", purl);
   const actual = rulesFor(purl);
 
