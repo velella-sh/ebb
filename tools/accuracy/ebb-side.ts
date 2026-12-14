@@ -9,6 +9,8 @@ export interface Mapping {
   policy: string | null;
   fields: Partial<Record<Field, LifecycleEvent[]>>;
   reason: string;
+  /** Exact package builds used to compare a distribution release's policy. */
+  packageVersions?: Record<string, string>;
 }
 
 export interface DatedRule {
@@ -86,7 +88,10 @@ export function ebbDates(
   return lookup(mapping.purl)
     .flatMap((rule) => {
       if (!events.includes(rule.event)) return [];
-      const date = ruleDate(rule, cycle, preferred);
+      const version = mapping.packageVersions?.[cycle.name];
+      const date = mapping.packageVersions
+        ? version && versContains(getCompiledVers(rule), version) && rule.deadline
+        : ruleDate(rule, cycle, preferred);
       return date ? [{ date, ruleId: rule.id, sources: rule.sources }] : [];
     })
     .sort((a, b) => a.ruleId.localeCompare(b.ruleId, "en"));

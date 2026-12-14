@@ -21,7 +21,7 @@ test("compares exact days and partial dates without guessing a day", () => {
 test("mapped product inventory is complete and replay has stable bytes", () => {
   const mapping = JSON.parse(readFileSync("tools/accuracy/mapping.json", "utf8")) as Record<string, Mapping>;
   const aliases = JSON.parse(readFileSync("registry/aliases.json", "utf8"));
-  assert.deepEqual(Object.keys(mapping).sort(), productIds(aliases));
+  assert.deepEqual(Object.keys(mapping).sort(), [...productIds(aliases), "rhel"].sort());
   assert.ok(Object.values(mapping).every(({ reason }) => reason.trim().length > 0));
   const products = ["nodejs", "php", "python"].map((id) =>
     parseProduct(id, readFileSync(`tests/fixtures/accuracy/${id}.json`)),

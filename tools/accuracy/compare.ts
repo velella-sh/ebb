@@ -98,7 +98,12 @@ export function compare(
               upstream,
               ebbPolicy: match.policy,
               upstreamPolicy: policy,
-              outcome: classifyDates((match.fields[field]?.length ?? 0) > 0, ebb, upstream),
+              outcome: classifyDates(
+                (match.fields[field]?.length ?? 0) > 0 &&
+                  (!match.packageVersions || cycle.name in match.packageVersions),
+                ebb,
+                upstream,
+              ),
             };
           }),
         );

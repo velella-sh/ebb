@@ -30,6 +30,7 @@
     "rails": "ba9a4d015b737a5f738ad2d704af2fab12aa85b58338105d84f8d01ae916b973",
     "react-native": "14c67c134facffabfe8c8c7f1d2dfe05d274395af43dc0ca43acc1477b8e07bc",
     "redis": "cc3905c130acb7974972672909d984f8c857621eedfd43195a72d6897a7c5e18",
+    "rhel": "1afc59e46d18092d06ace3d51e78c2553b6a69db651c8984e6c3df8691cc1178",
     "ruby": "eebfea67c5e1367667d0962a61b3d895873ffab04f3e117327e6c63e967db192",
     "spring-boot": "5633fc42c57d72cc8b41f3e40ea2c3957f59895fb37de659306c8bdddadb0d1a",
     "terraform": "266a6a7c71a32535a5850afce621b755e96b8cae64ef8672acb5340152623b7a",
@@ -66,6 +67,7 @@
     "rails",
     "react-native",
     "redis",
+    "rhel",
     "ruby",
     "spring-boot",
     "terraform",
@@ -15694,6 +15696,279 @@
       "upstream": null,
       "ebbPolicy": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
       "upstreamPolicy": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "rhel",
+      "cycle": "10",
+      "field": "eol",
+      "ebb": [
+        {
+          "date": "2035-05-31",
+          "ruleId": "distro.redhat.tar.eos-2035-05-31",
+          "sources": [
+            {
+              "title": "Red Hat Enterprise Linux life cycle",
+              "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/adf9901f3c2e1c46eaf85408176aaf0d6662295e79e35e78388e2dac67cf0164-c566288ba3c0ba6c9bd78d30bbd8560b007674305e7553164577ba14f0d96543",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Red Hat Enterprise Linux tar package records",
+              "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=tar&per_page=1000&page=1",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/1e72cdfcc0a26c5c7732e3ab09b5f55fa8bf7d8e1c9847682bd726a9fb925392-8c009b8bf155926ddf193bf0b67105237d61421bc8acd4f85ef3e1eb49937318",
+              "archivedAt": "2026-12-14"
+            }
+          ]
+        }
+      ],
+      "upstream": "2035-05-31",
+      "ebbPolicy": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "upstreamPolicy": "https://access.redhat.com/support/policy/updates/errata",
+      "outcome": "agree"
+    },
+    {
+      "product": "rhel",
+      "cycle": "10",
+      "field": "support",
+      "ebb": [],
+      "upstream": "2030-05-31",
+      "ebbPolicy": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "upstreamPolicy": "https://access.redhat.com/support/policy/updates/errata",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "rhel",
+      "cycle": "10",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": "2039-05-31",
+      "ebbPolicy": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "upstreamPolicy": "https://access.redhat.com/support/policy/updates/errata",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "rhel",
+      "cycle": "4",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2012-02-29",
+      "ebbPolicy": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "upstreamPolicy": "https://access.redhat.com/support/policy/updates/errata",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "rhel",
+      "cycle": "4",
+      "field": "support",
+      "ebb": [],
+      "upstream": "2009-03-31",
+      "ebbPolicy": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "upstreamPolicy": "https://access.redhat.com/support/policy/updates/errata",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "rhel",
+      "cycle": "4",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": "2017-03-31",
+      "ebbPolicy": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "upstreamPolicy": "https://access.redhat.com/support/policy/updates/errata",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "rhel",
+      "cycle": "5",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2017-03-31",
+      "ebbPolicy": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "upstreamPolicy": "https://access.redhat.com/support/policy/updates/errata",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "rhel",
+      "cycle": "5",
+      "field": "support",
+      "ebb": [],
+      "upstream": "2013-01-08",
+      "ebbPolicy": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "upstreamPolicy": "https://access.redhat.com/support/policy/updates/errata",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "rhel",
+      "cycle": "5",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": "2020-11-30",
+      "ebbPolicy": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "upstreamPolicy": "https://access.redhat.com/support/policy/updates/errata",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "rhel",
+      "cycle": "6",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2020-11-30",
+      "ebbPolicy": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "upstreamPolicy": "https://access.redhat.com/support/policy/updates/errata",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "rhel",
+      "cycle": "6",
+      "field": "support",
+      "ebb": [],
+      "upstream": "2016-05-10",
+      "ebbPolicy": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "upstreamPolicy": "https://access.redhat.com/support/policy/updates/errata",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "rhel",
+      "cycle": "6",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": "2024-06-30",
+      "ebbPolicy": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "upstreamPolicy": "https://access.redhat.com/support/policy/updates/errata",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "rhel",
+      "cycle": "7",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2024-06-30",
+      "ebbPolicy": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "upstreamPolicy": "https://access.redhat.com/support/policy/updates/errata",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "rhel",
+      "cycle": "7",
+      "field": "support",
+      "ebb": [],
+      "upstream": "2019-08-06",
+      "ebbPolicy": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "upstreamPolicy": "https://access.redhat.com/support/policy/updates/errata",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "rhel",
+      "cycle": "7",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": "2029-05-31",
+      "ebbPolicy": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "upstreamPolicy": "https://access.redhat.com/support/policy/updates/errata",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "rhel",
+      "cycle": "8",
+      "field": "eol",
+      "ebb": [
+        {
+          "date": "2029-05-31",
+          "ruleId": "distro.redhat.tar.eos-2029-05-31",
+          "sources": [
+            {
+              "title": "Red Hat Enterprise Linux life cycle",
+              "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/adf9901f3c2e1c46eaf85408176aaf0d6662295e79e35e78388e2dac67cf0164-c566288ba3c0ba6c9bd78d30bbd8560b007674305e7553164577ba14f0d96543",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Red Hat Enterprise Linux tar package records",
+              "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=tar&per_page=1000&page=1",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/1e72cdfcc0a26c5c7732e3ab09b5f55fa8bf7d8e1c9847682bd726a9fb925392-8c009b8bf155926ddf193bf0b67105237d61421bc8acd4f85ef3e1eb49937318",
+              "archivedAt": "2026-12-14"
+            }
+          ]
+        }
+      ],
+      "upstream": "2029-05-31",
+      "ebbPolicy": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "upstreamPolicy": "https://access.redhat.com/support/policy/updates/errata",
+      "outcome": "agree"
+    },
+    {
+      "product": "rhel",
+      "cycle": "8",
+      "field": "support",
+      "ebb": [],
+      "upstream": "2024-05-31",
+      "ebbPolicy": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "upstreamPolicy": "https://access.redhat.com/support/policy/updates/errata",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "rhel",
+      "cycle": "8",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": "2033-05-31",
+      "ebbPolicy": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "upstreamPolicy": "https://access.redhat.com/support/policy/updates/errata",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "rhel",
+      "cycle": "9",
+      "field": "eol",
+      "ebb": [
+        {
+          "date": "2032-05-31",
+          "ruleId": "distro.redhat.tar.eos-2032-05-31",
+          "sources": [
+            {
+              "title": "Red Hat Enterprise Linux life cycle",
+              "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/adf9901f3c2e1c46eaf85408176aaf0d6662295e79e35e78388e2dac67cf0164-c566288ba3c0ba6c9bd78d30bbd8560b007674305e7553164577ba14f0d96543",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Red Hat Enterprise Linux tar package records",
+              "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=tar&per_page=1000&page=1",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/1e72cdfcc0a26c5c7732e3ab09b5f55fa8bf7d8e1c9847682bd726a9fb925392-8c009b8bf155926ddf193bf0b67105237d61421bc8acd4f85ef3e1eb49937318",
+              "archivedAt": "2026-12-14"
+            }
+          ]
+        }
+      ],
+      "upstream": "2032-05-31",
+      "ebbPolicy": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "upstreamPolicy": "https://access.redhat.com/support/policy/updates/errata",
+      "outcome": "agree"
+    },
+    {
+      "product": "rhel",
+      "cycle": "9",
+      "field": "support",
+      "ebb": [],
+      "upstream": "2027-05-31",
+      "ebbPolicy": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "upstreamPolicy": "https://access.redhat.com/support/policy/updates/errata",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "rhel",
+      "cycle": "9",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": "2036-05-31",
+      "ebbPolicy": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "upstreamPolicy": "https://access.redhat.com/support/policy/updates/errata",
       "outcome": "not comparable"
     },
     {

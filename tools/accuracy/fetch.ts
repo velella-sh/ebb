@@ -16,6 +16,7 @@ export interface Cycle {
 export interface Product {
   product: string;
   sha256: string;
+  fetchedAt?: string;
   policy: string | null;
   cycles: Cycle[];
 }
@@ -81,8 +82,8 @@ export async function fetchProducts(ids: string[]): Promise<Snapshot> {
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const output = process.argv[2];
   if (!output) throw new Error("Usage: node dist/tools/accuracy/fetch.js <snapshot.json>");
-  const aliases = JSON.parse(await readFile("registry/aliases.json", "utf8"));
-  const snapshot = await fetchProducts(productIds(aliases));
+  const mapping = JSON.parse(await readFile("tools/accuracy/mapping.json", "utf8"));
+  const snapshot = await fetchProducts(Object.keys(mapping).sort());
   await writeFile(output, `${JSON.stringify(snapshot, null, 2)}\n`);
   for (const { product, cycles } of snapshot.products) console.log(`${product}: ${cycles.length}`);
 }
