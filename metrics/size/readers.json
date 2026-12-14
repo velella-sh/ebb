@@ -1,0 +1,33 @@
+{
+  "measuredAt": "2026-12-14",
+  "readers": {
+    "ebb-go": {
+      "repository": "velella-sh/ebb-go",
+      "version": "v0.1.1",
+      "inputCap": { "bytes": 16777216, "scope": "one document passed to LoadRegistry or LoadBundle", "configurable": false },
+      "failsAt": { "bytes": 16778424, "rules": 5375, "error": "Ebb document exceeds 16 MiB" },
+      "passesAt": { "bytes": 16775783, "rules": 5374 },
+      "peakResidentBytesAtLimit": 118669312
+    },
+    "ebb-python": {
+      "repository": "velella-sh/ebb-python",
+      "version": "0.1.1",
+      "inputCap": { "bytes": 16777216, "scope": "one document passed to load", "configurable": false },
+      "failsAt": { "bytes": 16778424, "rules": 5375, "error": "lifecycle data exceeds 16 MiB" },
+      "passesAt": { "bytes": 16775783, "rules": 5374 },
+      "peakResidentBytesAtLimit": 136839168
+    }
+  },
+  "method": "One synthetic npm registry from the seeded generator in bench/fixtures/scale.ts, rule count bisected at the cap, loaded by each reader at its published version.",
+  "comparison": {
+    "latestDataRelease": { "tag": "data-v2026.12.04", "bundleBytes": 2191156, "shareOfCap": 0.13 },
+    "projection": "metrics/size/projection-2026-12.json",
+    "projectedUnpackedBytes": {
+      "10000": { "full": 36257253, "compact": 26704678 },
+      "30000": { "full": 105189081, "compact": 70720873 },
+      "100000": { "full": 346473193, "compact": 222855186 }
+    },
+    "bytesPerRule": 3124,
+    "smallestProjectionOverCap": true
+  }
+}
