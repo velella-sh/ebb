@@ -41,8 +41,15 @@ export interface ReadinessInput {
   apiCheckPassed: boolean | null;
   safety: { weekEnding: string; quarantines: number; importersOff: number } | null;
   precision: { baselineDisagreements: number; candidateDisagreements: number } | null;
+  recoveryProof: RecoveryProof | null;
   closedEpics: number[];
   keys: AcceptanceKey[];
+}
+
+export interface RecoveryProof {
+  transient: { failedRun?: string; recoveredAttempt?: number; finalConclusion?: string };
+  known: { failedRun?: string; recoveredAttempt?: number; finalConclusion?: string };
+  comparison: { matches?: boolean; summaryRun?: string };
 }
 
 const day = 24 * 60 * 60 * 1_000;
@@ -135,6 +142,21 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
     });
   }
 
+  const proof = input.recoveryProof;
+  if (proof === null) conditions.push(missing("recovery-proof", "The recovery proof"));
+  else {
+    const recovered = (r: RecoveryProof["transient"]) =>
+      typeof r.failedRun === "string" && (r.recoveredAttempt ?? 0) >= 2 && r.finalConclusion === "success";
+    const ok = recovered(proof.transient) && recovered(proof.known) && proof.comparison.matches === true;
+    conditions.push({
+      id: "recovery-proof",
+      ok,
+      detail: ok
+        ? "Both forced failures recovered without a manual step and the summary matches the metrics."
+        : "The recovery proof is missing a run link, a recovery or a matching comparison.",
+    });
+  }
+
   const closed = new Set(input.closedEpics);
   const epics: EpicRow[] = input.keys.map((k) => {
     if (!closed.has(k.epic)) return { epic: k.epic, key: k.key, status: "deferred", reason: "Epic is not closed." };
@@ -200,6 +222,7 @@ export function collect(now: number, milestoneTitle: string, repository: string)
     return true;
   });
   const safety = attempt(() => JSON.parse(readFileSync("metrics/safety/summary.json", "utf8")));
+  const recoveryProof = attempt(() => JSON.parse(readFileSync("metrics/pipeline/recovery-proof.json", "utf8")));
   const closedEpics = keys.flatMap((k) => {
     const state = attempt(() => (gh("api", `repos/${repository}/issues/${k.epic}`) as { state: string }).state);
     return state === "closed" ? [k.epic] : [];
@@ -213,6 +236,7 @@ export function collect(now: number, milestoneTitle: string, repository: string)
     apiCheckPassed: apiCheckPassed === true ? true : false,
     safety,
     precision: safety,
+    recoveryProof,
     closedEpics,
     keys,
   };

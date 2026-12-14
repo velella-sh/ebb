@@ -15,6 +15,11 @@ const ready: ReadinessInput = {
   apiCheckPassed: true,
   safety: { weekEnding: new Date(now).toISOString().slice(0, 10), quarantines: 0, importersOff: 0 },
   precision: { baselineDisagreements: 18, candidateDisagreements: 18 },
+  recoveryProof: {
+    transient: { failedRun: "https://example.test/1", recoveredAttempt: 2, finalConclusion: "success" },
+    known: { failedRun: "https://example.test/2", recoveredAttempt: 2, finalConclusion: "success" },
+    comparison: { matches: true },
+  },
   closedEpics: [2152],
   keys: [
     { key: "purl-switch-9", epic: 2152, run: ["true"] },
@@ -43,6 +48,7 @@ test("each failed condition blocks the release and names its reason", () => {
     [{ apiCheckPassed: false }, "no-breaking-change"],
     [{ safety: { weekEnding: "2026-01-01", quarantines: 1, importersOff: 0 } }, "safety-checks"],
     [{ precision: { baselineDisagreements: 1, candidateDisagreements: 2 } }, "precision-gates"],
+    [{ recoveryProof: { ...ready.recoveryProof!, comparison: { matches: false } } }, "recovery-proof"],
   ];
   for (const [patch, id] of cases) {
     const report = evaluate({ ...ready, ...patch });
@@ -60,7 +66,8 @@ test("unreadable facts never count as passing", () => {
     scorecard: null,
     safety: null,
     precision: null,
+    recoveryProof: null,
   });
-  assert.equal(report.conditions.filter((c) => !c.ok).length, 5);
+  assert.equal(report.conditions.filter((c) => !c.ok).length, 6);
   assert.equal(report.ready, false);
 });
