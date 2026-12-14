@@ -132,6 +132,13 @@ assert.equal(rhelTar.matches[0]?.sources[0]?.url,
   "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux");
 assert.equal(root.check("pkg:rpm/redhat/tar", "0.0.0-0", "2026-12-14").matches.length, 0);
 
+const ubuntuTar = root.check("pkg:deb/ubuntu/tar", "1.35+dfsg-3ubuntu0.5", "2026-12-14");
+assert.equal(ubuntuTar.status, "scheduled");
+assert.equal(ubuntuTar.matches[0]?.date, "2029-05-31");
+assert.equal(ubuntuTar.matches[0]?.sources[0]?.url,
+  "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv");
+assert.equal(root.check("pkg:deb/ubuntu/tar", "0.0.0-0", "2026-12-14").matches.length, 0);
+
 // Replay the declarations from issue #626 using the installed resolver and bundled rules.
 const { buildForecast } = await import("@velella/ebb/forecast");
 const pins = [

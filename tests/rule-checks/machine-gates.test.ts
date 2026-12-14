@@ -12,12 +12,14 @@ import { loadRegistries } from "../../tools/check-sources.js";
 import { gateSets, gateVersion, requiredGates } from "../../tools/rule-checks/gates.js";
 import { recordMachineTrail } from "../../tools/rule-checks/machine/backfill.js";
 import { recordedClaimPointers, registryClaim, type Capture } from "../../tools/rule-checks/machine/claim.js";
+import { readGateEvidence } from "../../tools/rule-checks/machine/recording.js";
 import { machineGates } from "../../tools/rule-checks/machine/run.js";
 import {
   documentedVendorPhases,
   documentedVendorSuccessor,
   vendorClaim,
 } from "../../tools/rule-checks/machine/vendor.js";
+import { vendorFeedClaim } from "../../tools/rule-checks/machine/vendor-feed.js";
 import { gateTrailIssues } from "../../tools/rule-checks/trail.js";
 import type { Locators } from "../../tools/vendor-drift/locator.js";
 
@@ -125,7 +127,7 @@ test("the versioned map covers both rule kinds and dated claims", () => {
     "no-duplicate",
     "successor-valid",
   ];
-  assert.equal(gateVersion, "ebb-gates@17");
+  assert.equal(gateVersion, "ebb-gates@18");
   for (const kind of Object.keys(gateSets) as (keyof typeof gateSets)[]) {
     assert.deepEqual(requiredGates(kind, {}), undated);
     assert.deepEqual(requiredGates(kind, { deadline: at }), [...undated, "date-on-source"]);
@@ -250,6 +252,20 @@ test("Kubernetes removal evidence binds the API, removed version, release date a
   assert.equal(documentedVendorSuccessor(ingress, successor, "vers:semver/*", at, captures), false);
 });
 
+test("Ubuntu package claims require the archived lifecycle and every eligible series", async () => {
+  const distro = (await loadRegistries("registry")).find(({ name }) => name === "distro");
+  const tar = distro?.registry.rules.find(({ id }) => id === "distro.ubuntu.tar.eol-2029-05-31");
+  assert.ok(tar);
+  const captures = new Map((await readGateEvidence(".")).captures.map((entry) => [entry.url, entry]));
+  assert.equal(vendorFeedClaim(tar, captures)?.date, true);
+  assert.equal(vendorFeedClaim({ ...tar, deadline: "2029-06-01" }, captures), undefined);
+  assert.equal(vendorFeedClaim({ ...tar, vers: `${tar.vers}|0.0.0-0` }, captures), undefined);
+  const earlierSeries = tar.sources.find(({ url }) => url.endsWith("%2Fjammy"));
+  assert.ok(earlierSeries?.archiveUrl);
+  assert.ok(captures.delete(earlierSeries.archiveUrl));
+  assert.equal(vendorFeedClaim(tar, captures), undefined);
+});
+
 test("the Helm recovery batch replays the archived publisher flags", async () => {
   const rules = (await loadRegistries("registry")).flatMap(({ registry }) => registry.rules);
   const evaluate = await machineGates(".", rules, "2026-12-08");
@@ -301,6 +317,7 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/importers/adopt.ts",
   ];
   const digests: Record<string, string> = {
+    "ebb-gates@18": "a573ff930ce182783725f166070a8d9a7d6f419e5953b6afef1f7dcd8abee0e0",
     "ebb-gates@17": "e6912ac72d5693289760ae2e4f7cb770c29dcd3aec9839fb96a27b8b0ad08838",
     "ebb-gates@16": "41a381ab1045b71d19ad6da3165993a66dd95e7912f43b7bb76be2cc7518b3ec",
     "ebb-gates@15": "06dab9e4b76a581878ea7208a170cb56058733d6550ec8c7f8d4a88785b6d809",

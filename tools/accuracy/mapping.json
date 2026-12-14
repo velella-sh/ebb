@@ -236,6 +236,17 @@
     "fields": {},
     "reason": "Ebb tracks the official image and the policy covers support for Traefik Proxy releases."
   },
+  "ubuntu": {
+    "purl": "pkg:deb/ubuntu/tar",
+    "policy": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+    "fields": { "eol": ["end-of-life", "scheduled-end-of-life"] },
+    "packageVersions": {
+      "22.04": "1.34+dfsg-1ubuntu0.1.22.04.7",
+      "24.04": "1.35+dfsg-3ubuntu0.5",
+      "26.04": "1.35+dfsg-4ubuntu0.5"
+    },
+    "reason": "These Ubuntu tar source versions inherit their LTS release's standard server end-of-life date, which endoflife.date records as EOL. Extended maintenance is excluded."
+  },
   "vue": {
     "purl": "pkg:npm/vue",
     "policy": "https://vuejs.org/about/releases.html",

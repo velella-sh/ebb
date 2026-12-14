@@ -1,7 +1,7 @@
 import { isIsoDate } from "../../src/registry.js";
 import { SUPPORTED_SCHEMES } from "../../src/vers/schemes.js";
 import { isoDate } from "./canonical.js";
-import { fetchJson, ImporterError, type DraftRule, type Importer, type ImporterContext } from "./types.js";
+import { ImporterError, type DraftRule, type Importer, type ImporterContext } from "./types.js";
 
 /**
  * Lifecycle of distribution packages: Debian and Ubuntu (`pkg:deb`), Alpine (`pkg:apk`), and Red Hat
@@ -149,36 +149,74 @@ async function debianEvidence(context: ImporterContext, name: string, releases: 
 
 const UBUNTU_POCKETS = new Set(["Release", "Security", "Updates"]);
 const UBUNTU_STATUSES = new Set(["Published", "Superseded"]);
+const launchpad = "https://api.launchpad.net/1.0/ubuntu/";
+const ubuntuArchive = `${launchpad}+archive/primary`;
 
-async function ubuntuEvidence(context: ImporterContext, name: string, releases: DistroRelease[]): Promise<Evidence[]> {
+export function isUbuntuPackageUrl(url: string) {
+  const parsed = URL.parse(url);
+  return (
+    parsed !== null &&
+    url.startsWith(`${ubuntuArchive}?`) &&
+    parsed.searchParams.get("ws.op") === "getPublishedSources" &&
+    parsed.searchParams.get("exact_match") === "true"
+  );
+}
+
+/** Fetch or replay every page for every eligible series before assigning overlapping versions. */
+export function* ubuntuPackagePages(name: string, releases: DistroRelease[]): Generator<string, Evidence[], string> {
   const evidence: Evidence[] = [];
   for (const release of releases) {
-    const first =
-      "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources" +
+    const series = `${launchpad}${release.series}`;
+    let url: string | undefined =
+      `${ubuntuArchive}?ws.op=getPublishedSources` +
       `&source_name=${encodeURIComponent(name)}&exact_match=true&ws.size=300` +
-      `&distro_series=${encodeURIComponent(`https://api.launchpad.net/1.0/ubuntu/${release.series}`)}`;
-    const versions: string[] = [];
-    let url: string | undefined = first;
+      `&distro_series=${encodeURIComponent(series)}`;
+    const seen = new Set<string>();
     for (let page = 0; url && page < 10; page++) {
-      const body: {
-        entries?: { source_package_name?: string; source_package_version?: string; pocket?: string; status?: string }[];
-        next_collection_link?: string;
-      } = await fetchJson(context, url);
+      const query = new URL(url).searchParams;
+      if (
+        !isUbuntuPackageUrl(url) ||
+        query.get("source_name") !== name ||
+        query.get("distro_series") !== series ||
+        seen.has(url)
+      )
+        throw new ImporterError(`Unexpected Launchpad page for ${name}.`);
+      seen.add(url);
+      const body = JSON.parse(yield url) as {
+        entries?: {
+          source_package_name?: string;
+          source_package_version?: string;
+          distro_series_link?: string;
+          pocket?: string;
+          status?: string;
+        }[];
+        next_collection_link?: string | null;
+      };
       if (!Array.isArray(body.entries)) throw new ImporterError(`Unexpected Launchpad response for ${name}.`);
+      const versions: string[] = [];
       for (const entry of body.entries) {
         if (
           entry.source_package_name === name &&
+          (entry.distro_series_link === undefined || entry.distro_series_link === series) &&
           entry.source_package_version &&
           UBUNTU_POCKETS.has(entry.pocket ?? "") &&
           UBUNTU_STATUSES.has(entry.status ?? "")
         )
           versions.push(entry.source_package_version);
       }
-      url = body.next_collection_link;
+      evidence.push({ release, versions, url });
+      url = body.next_collection_link ?? undefined;
     }
-    evidence.push({ release, versions, url: first });
+    if (url) return [];
   }
   return evidence;
+}
+
+async function ubuntuEvidence(context: ImporterContext, name: string, releases: DistroRelease[]): Promise<Evidence[]> {
+  const pages = ubuntuPackagePages(name, releases);
+  let page = pages.next();
+  while (!page.done) page = pages.next(await context.fetchText(page.value));
+  return page.value;
 }
 
 export function apkbuildVersion(text: string): string | undefined {
@@ -316,7 +354,10 @@ export function packageDrafts(distro: DistroKey, name: string, evidence: Evidenc
       noSuccessor: { reason: "vendor-names-none" as const, source: lifecycle.url },
       sources: [
         { title: lifecycle.title, url: lifecycle.url },
-        ...(distro === "redhat" ? [...new Set(evidence.map(({ url }) => url))] : [...urls].sort()).map((url) => ({
+        ...(distro === "redhat" || distro === "ubuntu"
+          ? [...new Set(evidence.map(({ url }) => url))]
+          : [...urls].sort()
+        ).map((url) => ({
           title: `${distroName} ${name} package records`,
           url,
         })),

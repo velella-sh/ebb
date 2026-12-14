@@ -164,6 +164,206 @@
       "purl": "pkg:rpm/redhat/util-linux",
       "version": "2.40.2-11.el10_0.12",
       "rules": ["distro.redhat.util-linux.eos-2035-05-31"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/adduser",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:deb/ubuntu/adduser",
+      "version": "3.118ubuntu5",
+      "rules": ["distro.ubuntu.adduser.eol-2027-06-01"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/adduser",
+      "version": "3.137ubuntu1",
+      "rules": ["distro.ubuntu.adduser.eol-2029-05-31"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/adduser",
+      "version": "3.152ubuntu1",
+      "rules": ["distro.ubuntu.adduser.eol-2031-05-29"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/apt",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:deb/ubuntu/apt",
+      "version": "2.3.9",
+      "rules": ["distro.ubuntu.apt.eol-2027-06-01"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/apt",
+      "version": "2.7.3",
+      "rules": ["distro.ubuntu.apt.eol-2029-05-31"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/apt",
+      "version": "3.1.6ubuntu2",
+      "rules": ["distro.ubuntu.apt.eol-2031-05-29"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/base-passwd",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:deb/ubuntu/base-passwd",
+      "version": "3.5.51",
+      "rules": ["distro.ubuntu.base-passwd.eol-2027-06-01"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/base-passwd",
+      "version": "3.6.1",
+      "rules": ["distro.ubuntu.base-passwd.eol-2029-05-31"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/base-passwd",
+      "version": "3.6.7",
+      "rules": ["distro.ubuntu.base-passwd.eol-2031-05-29"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/coreutils",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:deb/ubuntu/coreutils",
+      "version": "8.32-4ubuntu2",
+      "rules": ["distro.ubuntu.coreutils.eol-2027-06-01"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/coreutils",
+      "version": "9.1-1ubuntu2",
+      "rules": ["distro.ubuntu.coreutils.eol-2029-05-31"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/coreutils",
+      "version": "9.5-1ubuntu4",
+      "rules": ["distro.ubuntu.coreutils.eol-2031-05-29"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/debconf",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:deb/ubuntu/debconf",
+      "version": "1.5.77",
+      "rules": ["distro.ubuntu.debconf.eol-2027-06-01"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/debconf",
+      "version": "1.5.82",
+      "rules": ["distro.ubuntu.debconf.eol-2029-05-31"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/debconf",
+      "version": "1.5.91",
+      "rules": ["distro.ubuntu.debconf.eol-2031-05-29"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/dpkg",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:deb/ubuntu/dpkg",
+      "version": "1.20.9ubuntu2",
+      "rules": ["distro.ubuntu.dpkg.eol-2027-06-01"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/dpkg",
+      "version": "1.22.0ubuntu1",
+      "rules": ["distro.ubuntu.dpkg.eol-2029-05-31"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/dpkg",
+      "version": "1.22.21ubuntu3",
+      "rules": ["distro.ubuntu.dpkg.eol-2031-05-29"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/findutils",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:deb/ubuntu/findutils",
+      "version": "4.10.0-3build1",
+      "rules": ["distro.ubuntu.findutils.eol-2031-05-29"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/findutils",
+      "version": "4.8.0-1ubuntu2",
+      "rules": ["distro.ubuntu.findutils.eol-2027-06-01"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/findutils",
+      "version": "4.9.0-5",
+      "rules": ["distro.ubuntu.findutils.eol-2029-05-31"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/grep",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:deb/ubuntu/grep",
+      "version": "3.11-2",
+      "rules": ["distro.ubuntu.grep.eol-2029-05-31"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/grep",
+      "version": "3.11-4build1",
+      "rules": ["distro.ubuntu.grep.eol-2031-05-29"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/grep",
+      "version": "3.7-0ubuntu1",
+      "rules": ["distro.ubuntu.grep.eol-2027-06-01"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/hostname",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:deb/ubuntu/hostname",
+      "version": "3.23+nmu1ubuntu1",
+      "rules": ["distro.ubuntu.hostname.eol-2029-05-31"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/hostname",
+      "version": "3.23ubuntu1",
+      "rules": ["distro.ubuntu.hostname.eol-2027-06-01"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/hostname",
+      "version": "3.25",
+      "rules": ["distro.ubuntu.hostname.eol-2031-05-29"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/tar",
+      "version": "0.0.0-0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:deb/ubuntu/tar",
+      "version": "1.34+dfsg-1.2ubuntu1",
+      "rules": ["distro.ubuntu.tar.eol-2029-05-31"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/tar",
+      "version": "1.34+dfsg-1build1",
+      "rules": ["distro.ubuntu.tar.eol-2027-06-01"]
+    },
+    {
+      "purl": "pkg:deb/ubuntu/tar",
+      "version": "1.35+dfsg-3.1build1",
+      "rules": ["distro.ubuntu.tar.eol-2031-05-29"]
     }
   ]
 }

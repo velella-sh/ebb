@@ -380,8 +380,10 @@ Packages are chosen by Debian popularity-contest rank: a binary package ranks on
 | Distribution | Published package rules |
 | --- | ---: |
 | Debian | 0 |
-| Ubuntu | 0 |
+| Ubuntu | 30 |
 | Alpine Linux | 0 |
 | Red Hat Enterprise Linux | 23 |
+
+The Ubuntu rules cover ten source packages across Ubuntu 22.04, 24.04, and 26.04 LTS. They pair exact Launchpad source versions with the server end-of-life dates from `distro-info-data`.
 
 The Red Hat rules cover ten packages across RHEL 8, 9, and 10 where Red Hat Security Data records the exact build. They use the end of Maintenance Support, excluding the optional Extended Life Cycle Support add-on.
