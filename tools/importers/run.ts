@@ -12,6 +12,7 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { glob, readFile, rename, writeFile } from "node:fs/promises";
+import { countingContext, type RequestCounter, summarize, writeSummary } from "./kit/summary.js";
 import { setTimeout as delay } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 
@@ -165,6 +166,8 @@ export interface ExecuteOptions {
   checkpoint?: { directory: string; key: string; cap: number };
   requestSpacingMs?: number;
   deferredEvidence?: boolean;
+  /** Counts requests and response bytes read by the importer; bodies are not kept. */
+  counter?: RequestCounter;
   /** Run date (YYYY-MM-DD). Defaults to today, or to the recording's date when replaying. */
   now?: string;
 }
@@ -187,8 +190,10 @@ export async function execute(
   importer: RegisteredImporter,
   options: ExecuteOptions = {},
 ): Promise<DraftRegistry | CompatibilityImporterOutput | ImageVariantsImporterOutput> {
-  const dispatch = (context: ImporterContext) =>
-    "format" in importer ? importer.import(context) : runImporter(importer, context);
+  const dispatch = (raw: ImporterContext) => {
+    const context = options.counter ? countingContext(raw, options.counter).context : raw;
+    return "format" in importer ? importer.import(context) : runImporter(importer, context);
+  };
   const run = async (context: ImporterContext) => {
     if (!options.sourceHash) return dispatch(context);
     const responses: string[] = [];
@@ -494,7 +499,9 @@ export async function main(argv: string[]): Promise<number> {
         : rustsecDb
           ? 1050
           : undefined;
+  const counter: RequestCounter = { requests: 0, bytes: 0 };
   const drafts = await execute(importer, {
+    counter,
     ...(directory && {
       checkpoint: {
         directory,
@@ -516,6 +523,9 @@ export async function main(argv: string[]): Promise<number> {
   const text = `${JSON.stringify(drafts, null, 2)}\n`;
   if (values.has("--out")) await writeFile(values.get("--out")!, text);
   else process.stdout.write(text);
+  // Compatibility and image-variant importers produce no draft rules, so they have nothing to summarize.
+  if (values.has("--summary") && "rules" in drafts)
+    await writeSummary(values.get("--summary")!, summarize(drafts as DraftRegistry, counter));
   if (cursorPath && nextNugetState) {
     const temporary = `${cursorPath}.${process.pid}.tmp`;
     await writeFile(temporary, JSON.stringify(nextNugetState) + "\n");

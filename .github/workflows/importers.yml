@@ -179,7 +179,7 @@ jobs:
           PYPI_RANKED: ${{ vars.EBB_PYPI_RANKED }}
           HELM_CHART: ${{ (!inputs.registry-scope || inputs.registry-scope == 'weekly') && inputs.helm-chart || '' }}
         run: |
-          args=("$IMPORTER" --out drafts.json)
+          args=("$IMPORTER" --out drafts.json --summary importer-summary.json)
           case "$IMPORTER" in
             distro-*|vendor-*) args+=(--source-hash source-hash --evidence-out registry-evidence.json) ;;
             dotnet-2|go-2|php-2|rust-2)
@@ -246,6 +246,14 @@ jobs:
               cp registry-evidence.json safety-observation/
             fi
           fi
+      - name: Keep the importer run summary
+        if: ${{ !cancelled() && steps.generate.outcome == 'success' && hashFiles('importer-summary.json') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ebb-importer-summary-${{ matrix.importer }}
+          path: importer-summary.json
+          if-no-files-found: ignore
+          retention-days: 14
       - name: Save successfully observed NuGet catalog progress
         if: matrix.importer == 'dotnet-2' && steps.generate.outcome == 'success'
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

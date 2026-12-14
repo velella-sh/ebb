@@ -1,0 +1,13 @@
+{
+  "profile": "ebb.scale.v1",
+  "version": 1,
+  "seed": 3755,
+  "rules": 100000,
+  "samples": 1000,
+  "asOf": "2026-12-14",
+  "source": "registry/*.json",
+  "output": {
+    "registries": "conformance/profiles/scale/<ecosystem>.json",
+    "vectors": "conformance/profiles/scale/vectors.json"
+  }
+}
