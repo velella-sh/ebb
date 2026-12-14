@@ -4,6 +4,7 @@ import { mkdirSync, readdirSync, readFileSync, statSync, writeFileSync } from "n
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
+import { buildScaleProfile } from "./conformance-scale.ts";
 
 const BLOCK = 512;
 
@@ -55,12 +56,26 @@ export function conformanceFiles(root: string): string[] {
   return files.map((path) => relative(root, path).split("\\").join("/")).sort();
 }
 
-export function buildArchive(root: string, output: string): string {
+// The scale profile is built here from the seeded generator and is never committed.
+export function scaleEntries(root: string): Buffer[] {
+  const { registries, vectors } = buildScaleProfile(root);
+  return [
+    ...[...registries].map(([ecosystem, registry]) =>
+      tarEntry(`conformance/profiles/scale/${ecosystem}.json`, Buffer.from(JSON.stringify(registry))),
+    ),
+    tarEntry("conformance/profiles/scale/vectors.json", Buffer.from(`${JSON.stringify(vectors, null, 1)}\n`)),
+  ];
+}
+
+export function buildArchive(root: string, output: string, options: { scale?: boolean } = {}): string {
   const { version } = JSON.parse(readFileSync(join(root, "package.json"), "utf8")) as { version: string };
   mkdirSync(output, { recursive: true });
   const name = `ebb-conformance-${version}.tar.gz`;
   const archive = join(output, name);
-  const entries = conformanceFiles(root).map((path) => tarEntry(path, readFileSync(join(root, path))));
+  const entries = [
+    ...conformanceFiles(root).map((path) => tarEntry(path, readFileSync(join(root, path)))),
+    ...(options.scale === false ? [] : scaleEntries(root)),
+  ];
   const tar = Buffer.concat([...entries, Buffer.alloc(BLOCK * 2)]);
   // Pad to a 10240-byte record, the tar default, so extractors see a conventional archive.
   const record = 20 * BLOCK;
@@ -76,8 +91,9 @@ export function buildArchive(root: string, output: string): string {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const output = process.argv[2];
-  if (!output) throw new Error("usage: conformance-asset <output-directory>");
+  const [output, flag] = process.argv.slice(2);
+  if (!output || (flag !== undefined && flag !== "--no-scale"))
+    throw new Error("usage: conformance-asset <output-directory> [--no-scale]");
   const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
-  buildArchive(root.endsWith("dist") ? resolve(root, "..") : root, output);
+  buildArchive(root.endsWith("dist") ? resolve(root, "..") : root, output, { scale: flag !== "--no-scale" });
 }
