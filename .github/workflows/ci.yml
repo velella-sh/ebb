@@ -29,7 +29,7 @@ jobs:
           node-version: "24"
           cache: npm
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium firefox webkit
+        run: ./node_modules/.bin/playwright install --with-deps chromium firefox webkit
       - name: Set up Deno
         uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
         with:
@@ -59,11 +59,11 @@ jobs:
         run: node_modules/.bin/api-extractor run --print-api-report-diff
       - name: Install the packed package and load it
         run: |
-          npm run pack:release --silent
           mkdir -p "$RUNNER_TEMP/consumer"
+          archive=$(npm run pack:release --silent -- "$RUNNER_TEMP/consumer")
           cd "$RUNNER_TEMP/consumer"
           npm init -y >/dev/null
-          npm install --no-audit --no-fund "$GITHUB_WORKSPACE"/velella-ebb-*.tgz
+          npm install --offline --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/consumer/$archive"
           node --input-type=module -e '
             const { bundledRules } = await import("@velella/ebb/bundled-rules");
             const { parsePurl } = await import("@velella/ebb/purl");
@@ -102,7 +102,7 @@ jobs:
           node-version: "22"
           cache: npm
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium firefox webkit
+        run: ./node_modules/.bin/playwright install --with-deps chromium firefox webkit
       - name: Set up Deno
         uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
         with:
@@ -158,7 +158,7 @@ jobs:
           node-version: "22"
           cache: npm
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium firefox webkit
+        run: ./node_modules/.bin/playwright install --with-deps chromium firefox webkit
       - name: Set up Deno
         uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed # v2
         with:

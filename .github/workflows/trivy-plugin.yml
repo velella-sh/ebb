@@ -4,17 +4,22 @@ on:
   release:
     types: [published]
   workflow_dispatch:
+  workflow_call:
 
 permissions:
   contents: read
 
 jobs:
   build-and-verify-plugin:
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'release' && startsWith(github.ref, 'refs/tags/v'))
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
     permissions:
+      attestations: write
       contents: write
+      id-token: write
     name: Build & Verify Trivy Plugin
     runs-on: ubuntu-latest
+    concurrency:
+      group: trivy-plugin-${{ github.ref }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -28,11 +33,13 @@ jobs:
 
       - name: Build plugin archive and checksum
         run: |
-          set -e
-          tar -czf ebb-trivy-plugin.tar.gz -C integrations/trivy plugin.yaml ebb.sh
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/trivy-release"
+          tar --sort=name --mtime="@$(git show -s --format=%ct)" --owner=0 --group=0 --numeric-owner \
+            -cf - -C integrations/trivy ebb.sh plugin.yaml | gzip -n \
+            > "$RUNNER_TEMP/trivy-release/ebb-trivy-plugin.tar.gz"
+          cd "$RUNNER_TEMP/trivy-release"
           sha256sum ebb-trivy-plugin.tar.gz > ebb-trivy-plugin.tar.gz.sha256
-          echo "Built ebb-trivy-plugin.tar.gz with checksum:"
-          cat ebb-trivy-plugin.tar.gz.sha256
 
       - name: Install pinned Trivy v0.77.0 with checksum
         run: |
@@ -45,7 +52,7 @@ jobs:
       - name: Install plugin from archive and run dry-run verification
         run: |
           set -e
-          trivy plugin install ./ebb-trivy-plugin.tar.gz
+          trivy plugin install "$RUNNER_TEMP/trivy-release/ebb-trivy-plugin.tar.gz"
           trivy plugin list
           npm ci
           npm run build
@@ -63,10 +70,22 @@ jobs:
             "$trivy_bin" ebb image alpine:3.14 > plugin-result.txt
           grep -F 'end-of-life' plugin-result.txt
 
-      - name: Upload plugin assets to release
-        if: github.event_name == 'release'
+      - name: Attest plugin assets
+        if: github.event_name != 'workflow_dispatch'
+        uses: ./.github/actions/release-provenance
+        with:
+          directory: ${{ runner.temp }}/trivy-release
+          signer-workflow: ${{ github.repository }}/.github/workflows/trivy-plugin.yml
+
+      - name: Upload signed plugin assets to release
+        if: startsWith(github.ref, 'refs/tags/v') && github.event_name != 'workflow_dispatch'
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RELEASE_TAG: ${{ github.ref_name }}
         run: |
+          cd "$RUNNER_TEMP/trivy-release"
+          for file in ebb-trivy-plugin.tar.gz ebb-trivy-plugin.tar.gz.sha256; do
+            cp release-provenance.sigstore.json "$file.sigstore.json"
+          done
+          gh release upload "$RELEASE_TAG" ebb-trivy-plugin.tar.gz*.sigstore.json --clobber
           gh release upload "$RELEASE_TAG" ebb-trivy-plugin.tar.gz ebb-trivy-plugin.tar.gz.sha256 --clobber

@@ -121,7 +121,7 @@ jobs:
       - name: Install the reference PEP 440 implementation
         run: |
           python3 -m venv "$RUNNER_TEMP/packaging-reference"
-          "$RUNNER_TEMP/packaging-reference/bin/python" -m pip install --quiet packaging==26.4
+          "$RUNNER_TEMP/packaging-reference/bin/python" -m pip install --quiet --require-hashes -r .github/requirements/packaging.txt
           echo "EBB_PACKAGING_PYTHON=$RUNNER_TEMP/packaging-reference/bin/python" >> "$GITHUB_ENV"
 
       - name: Test the exact tarball from a clean consumer
@@ -246,7 +246,7 @@ jobs:
         id: provenance
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          subject-path: npm-release/velella-ebb-${{ needs.prepare.outputs.version }}.tgz
+          subject-path: npm-release/*
 
       - name: Verify the originating workflow
         env:
@@ -255,16 +255,22 @@ jobs:
           BUNDLE: ${{ steps.provenance.outputs.bundle-path }}
         run: |
           tarball="velella-ebb-$VERSION.tgz"
-          cp "$BUNDLE" "npm-release/$tarball.sigstore.json"
           cd npm-release
-          gh attestation verify "$tarball" --bundle "$tarball.sigstore.json" \
-            --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml" \
-            --source-ref "$GITHUB_REF" --source-digest "$GITHUB_SHA"
+          for file in "$tarball" "$tarball.sha256" "size-and-scale-$VERSION.json"; do
+            gh attestation verify "$file" --bundle "$BUNDLE" \
+              --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml" \
+              --source-ref "$GITHUB_REF" --source-digest "$GITHUB_SHA"
+            cp "$BUNDLE" "$file.sigstore.json"
+          done
+          jq -ce '.dsseEnvelope | select(.payloadType == "application/vnd.in-toto+json" and (.signatures | length > 0))' \
+            "$BUNDLE" > "$tarball.intoto.jsonl"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: npm-provenance
-          path: npm-release/*.sigstore.json
+          path: |
+            npm-release/*.sigstore.json
+            npm-release/*.intoto.jsonl
           if-no-files-found: error
 
   # Isolated OIDC publish job: holds no repo checkout or npm token secret, only the
@@ -379,7 +385,10 @@ jobs:
             "$VERSION" "$packed" "$unpacked" "$files" | tee -a "$GITHUB_STEP_SUMMARY"
           npm init -y >/dev/null
           npm pkg set type=module
-          npm install "@velella/ebb@$VERSION" --save-exact --ignore-scripts --no-audit --no-fund
+          npm install --package-lock-only --save-exact --ignore-scripts --no-audit --no-fund "@velella/ebb@$VERSION"
+          digest=$(openssl dgst -sha512 -binary "$candidate" | openssl base64 -A)
+          test "$(jq -er '.packages["node_modules/@velella/ebb"].integrity' package-lock.json)" = "sha512-$digest"
+          npm ci --ignore-scripts --no-audit --no-fund
           cp "$GITHUB_WORKSPACE/tests/package-diet/kubernetes-helm.ts" .
           node --experimental-strip-types kubernetes-helm.ts | tee -a "$GITHUB_STEP_SUMMARY"
           cp "$GITHUB_WORKSPACE/tests/package-diet/helm-charts.ts" .
@@ -423,10 +432,15 @@ jobs:
           tag_name: ${{ env.TAG }}
           generate_release_notes: true
           body_path: ${{ runner.temp }}/ebb-release-notes.md
-          draft: false
+          draft: true
           prerelease: ${{ needs.prepare.outputs.prerelease == 'true' }}
           files: npm-release/*
           fail_on_unmatched_files: true
+
+      - name: Publish the staged GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false
 
       - name: Verify public GitHub release assets
         env:
@@ -486,3 +500,12 @@ jobs:
     with:
       tag: v${{ needs.prepare.outputs.version }}
       commit: ${{ needs.prepare.outputs.commit }}
+
+  trivy-plugin:
+    needs: release
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    permissions:
+      attestations: write
+      contents: write
+      id-token: write
+    uses: ./.github/workflows/trivy-plugin.yml

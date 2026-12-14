@@ -46,7 +46,7 @@ jobs:
           failure=0
           while IFS= read -r tag; do
             log="$RUNNER_TEMP/signature-audit.log"
-            if node --experimental-strip-types tools/scorecard/release-signatures.ts verify "$GITHUB_REPOSITORY" "$tag" >"$log" 2>&1; then
+            if node --experimental-strip-types tools/scorecard/release-signatures.ts verify-provenance "$GITHUB_REPOSITORY" "$tag" >"$log" 2>&1; then
               cat "$log"
               continue
             fi

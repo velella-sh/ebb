@@ -43,7 +43,7 @@ jobs:
           sed 's/2026-01-15/2026-02-29/' ../valid.json > '../invalid fixture.json'
           cd ..
           npm init -y >/dev/null
-          npm install "$RUNNER_TEMP/$archive" --ignore-scripts --no-audit --no-fund
+          npm install --offline "$RUNNER_TEMP/$archive" --ignore-scripts --no-audit --no-fund
       - name: Verify the packed command and its exit codes
         run: |
           npm exec --offline -- ebb validate valid.json --format json > valid-report.json

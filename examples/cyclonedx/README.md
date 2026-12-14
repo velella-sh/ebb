@@ -8,6 +8,8 @@ Software Bill of Materials (SBOM) generation is a key step in secure supply-chai
 
 Ebb has native built-in support for CycloneDX JSON documents in both its CLI and TypeScript API.
 
+The sample `bom.json` deliberately lists obsolete versions to exercise lifecycle warnings. It is not part of the npm package or data bundle. The adjacent `osv-scanner.toml` lists the individual OSV findings for the sample; there are no repository-wide vulnerability exceptions.
+
 ## Running with Ebb CLI
 
 Pass the SBOM directly to `ebb check-all`:

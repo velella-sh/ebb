@@ -84,7 +84,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: velella-sh/ebb@v0
+      - uses: velella-sh/ebb@6ec2f5d77f5cc672416b22481802a6d461d9b7df # v0.2.4
         with:
           purls: pkg:npm/request@2.88.2
           fail-on: none
@@ -92,11 +92,13 @@ jobs:
   record:
     name: Record the release evidence
     needs: [verify, outside-action]
-    if: needs.verify.outputs.ok == 'true'
+    if: github.ref == 'refs/heads/main' && needs.verify.outputs.ok == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
+      attestations: write
       contents: write
+      id-token: write
       pull-requests: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -109,29 +111,56 @@ jobs:
           node-version: '24'
       - run: npm ci
       - run: npm run build --silent
-      - name: Write the report and the metrics entry
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: Verify and record release evidence
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.verify.outputs.version }}
           TAG: ${{ needs.verify.outputs.tag }}
         run: |
           tarball="velella-ebb-$VERSION.tgz"
+          data_tag=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --limit 50 --json tagName --jq '[.[].tagName | select(startswith("data-v"))] | first')
+          test -n "$data_tag"
+          if [[ "$VERSION" == 0.2.5 ]]; then
+            node dist/tools/scorecard/release-signatures.js verify-provenance "$GITHUB_REPOSITORY" "$TAG"
+            node dist/tools/scorecard/release-signatures.js verify-provenance "$GITHUB_REPOSITORY" "$data_tag"
+            published_at=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json publishedAt --jq .publishedAt)
+            node dist/tools/scorecard/watch.js after-release "$published_at" metrics/scorecard/after-0.2.5.json
+            if [[ -f metrics/scorecard/after-0.2.5.json ]]; then
+              echo 'Scorecard: metrics/scorecard/after-0.2.5.json' >> "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$tarball" --dir "$RUNNER_TEMP"
-          data_tag=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 50 --json tagName --jq '[.[].tagName | select(startswith("data-v"))] | first')
+          mkdir "$RUNNER_TEMP/release-evidence"
+          node dist/tools/release/record.js "$VERSION" "$RUNNER_TEMP/$tarball" "${data_tag#data-v}" \
+            "$RUNNER_TEMP/release-evidence/release-check-report-$VERSION.json" "$TAG"
+      - name: Attest the verification report
+        uses: ./.github/actions/release-provenance
+        with:
+          directory: ${{ runner.temp }}/release-evidence
+      - name: Attach the signed verification report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ needs.verify.outputs.tag }}
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          cd "$RUNNER_TEMP/release-evidence"
           report="release-check-report-$VERSION.json"
-          node dist/tools/release/record.js "$VERSION" "$RUNNER_TEMP/$tarball" "${data_tag#data-v}" "$RUNNER_TEMP/$report"
-          gh release upload "$TAG" "$RUNNER_TEMP/$report" --repo "$GITHUB_REPOSITORY" --clobber
+          mv release-provenance.sigstore.json "$report.sigstore.json"
+          gh release upload "$TAG" "$report.sigstore.json" --repo "$GITHUB_REPOSITORY" --clobber
+          gh release upload "$TAG" "$report" --repo "$GITHUB_REPOSITORY" --clobber
       - name: Open the metrics pull request
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ needs.verify.outputs.version }}
         run: |
           branch="automation/release-evidence-v$VERSION"
-          git diff --quiet -- metrics/releases.json && exit 0
+          git add metrics/releases.json metrics/scorecard/
+          git diff --cached --quiet && exit 0
           gh auth setup-git
           git switch -c "$branch"
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
-            commit -am "Record the Ebb $VERSION release evidence"
+            commit -m "Record the Ebb $VERSION release evidence"
           git push --force-with-lease origin "HEAD:refs/heads/$branch"
           gh pr view "$branch" --repo "$GITHUB_REPOSITORY" --json state --jq .state | grep -qx OPEN ||
             gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \

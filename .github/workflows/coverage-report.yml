@@ -65,9 +65,8 @@ jobs:
       - name: Install the pinned historical verifier
         run: |
           mkdir "$RUNNER_TEMP/coverage-tools"
-          cd "$RUNNER_TEMP/coverage-tools"
-          npm init -y >/dev/null
-          npm install --no-audit --no-fund --save-exact @velella/ebb@0.2.0
+          cp .github/npm/historical/package*.json "$RUNNER_TEMP/coverage-tools/"
+          npm ci --prefix "$RUNNER_TEMP/coverage-tools" --ignore-scripts --no-audit --no-fund
       - name: Generate coverage from signed inputs
         env:
           GH_TOKEN: ${{ github.token }}

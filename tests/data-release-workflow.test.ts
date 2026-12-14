@@ -58,10 +58,11 @@ test("it releases on data tags and weekly schedule, and a manual run is a dry ru
   assert.equal(version?.env?.DRY_RUN, "${{ inputs.dry_run }}");
 });
 
-test("the release job can read source artifacts and has the existing publishing permissions", () => {
+test("the release job can read source artifacts and attest published payloads", () => {
   assert.deepEqual(workflow.permissions, { contents: "read" });
   assert.deepEqual(job.permissions, {
     actions: "read",
+    attestations: "write",
     contents: "write",
     "id-token": "write",
     issues: "write",

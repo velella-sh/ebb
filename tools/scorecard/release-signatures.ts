@@ -4,8 +4,11 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { isDeepStrictEqual } from "node:util";
 
 const suffix = ".sigstore.json";
+const provenance = `release-provenance${suffix}`;
+const envelope = "release-provenance.intoto.jsonl";
 const issuer = "https://token.actions.githubusercontent.com";
 const conformanceRecovery = "https://velella.sh/ebb/attestations/conformance-recovery/v1";
 const safeAsset = /^[a-zA-Z0-9][a-zA-Z0-9._+-]*$/;
@@ -42,7 +45,10 @@ export function planRelease(tag: string, listing: string[]): ReleasePlan {
     if (!unattestedConformance.has(version)) required.push(`ebb-conformance-${version}.tar.gz`);
   } else if (cutoffTag.test(tag) || scanTag.test(tag)) {
     kind = tag.startsWith("cutoff") ? "cutoff" : "repo-scan";
-    required = ["SHA256SUMS", ...listing.filter((name) => name !== "SHA256SUMS" && !name.endsWith(suffix))];
+    required = [
+      "SHA256SUMS",
+      ...listing.filter((name) => name !== "SHA256SUMS" && name !== envelope && !name.endsWith(suffix)),
+    ];
     if (required.length === 1) throw new Error(`${tag} has no report payloads`);
   } else {
     throw new Error(`Unknown release signing policy for ${tag}`);
@@ -52,7 +58,9 @@ export function planRelease(tag: string, listing: string[]): ReleasePlan {
   const assets = [
     ...new Set([
       ...required,
-      ...listing.filter((name) => name.endsWith(suffix)).map((name) => name.slice(0, -suffix.length)),
+      ...listing
+        .filter((name) => name !== provenance && name.endsWith(suffix))
+        .map((name) => name.slice(0, -suffix.length)),
     ]),
   ]
     .filter((name) => name !== skipped)
@@ -125,7 +133,7 @@ function verifyBlob(repo: string, tag: string, kind: Kind, cwd: string, name: st
   );
 }
 
-function verifyRelease(repo: string, tag: string, cwd: string, listing: string[]): void {
+function verifyRelease(repo: string, tag: string, cwd: string, listing: string[], strict: boolean): void {
   const plan = planRelease(tag, listing);
   if (plan.missing.length) throw new Error(`Missing release signatures or assets: ${plan.missing.join(", ")}`);
   download(
@@ -149,11 +157,70 @@ function verifyRelease(repo: string, tag: string, cwd: string, listing: string[]
     }
     for (const [name, digest] of hashes) checksum(cwd, name, digest);
   }
+  if (strict) verifyProvenance(repo, tag, cwd, listing, plan);
   console.log(`${tag}: verified ${plan.assets.length} signed assets`);
 }
 
+function verifyProvenance(repo: string, tag: string, cwd: string, listing: string[], plan: ReleasePlan): void {
+  const tarball = `velella-ebb-${tag.slice(1)}.tgz`;
+  const detached = plan.kind === "software" ? `${tarball}.intoto.jsonl` : envelope;
+  const payloads = listing.filter((name) => !name.endsWith(suffix) && name !== detached);
+  if (plan.kind === "software") {
+    const missing = payloads.filter((name) => !plan.assets.includes(name));
+    if (missing.length) throw new Error(`Missing build provenance for ${missing.join(", ")}`);
+    if (listing.includes(detached)) verifyEnvelope(repo, tag, cwd, detached, `${tarball}${suffix}`);
+    return; // Every software payload already passed its individual attestation check.
+  }
+
+  if (!listing.includes(provenance)) throw new Error(`${tag}: no original build provenance was published`);
+  const workflow = { data: "data-release", cutoff: "cutoff-record", "repo-scan": "repo-scan" }[plan.kind];
+  const ref = encodeURIComponent(`refs/tags/${tag}`);
+  const commit = command("gh", ["api", `repos/${repo}/commits/${ref}`, "--jq", ".sha"]).trim();
+  if (!/^[a-f0-9]{40}$/.test(commit)) throw new Error(`Could not resolve the source commit for ${tag}`);
+  download(repo, tag, cwd, [provenance, ...payloads.filter((name) => !plan.assets.includes(name))]);
+  for (const name of payloads) {
+    command(
+      "gh",
+      [
+        "attestation",
+        "verify",
+        name,
+        "--bundle",
+        provenance,
+        "--repo",
+        repo,
+        "--signer-workflow",
+        `${repo}/.github/workflows/${workflow}.yml`,
+        "--source-digest",
+        commit,
+      ],
+      cwd,
+    );
+  }
+  if (listing.includes(detached)) verifyEnvelope(repo, tag, cwd, detached, provenance);
+  console.log(`${tag}: verified build provenance for ${payloads.length} payloads`);
+}
+
+function verifyEnvelope(repo: string, tag: string, cwd: string, name: string, bundle: string): void {
+  download(repo, tag, cwd, [name]);
+  const { dsseEnvelope } = JSON.parse(readFileSync(join(cwd, bundle), "utf8")) as { dsseEnvelope?: object };
+  const exported: unknown = JSON.parse(readFileSync(join(cwd, name), "utf8"));
+  if (!dsseEnvelope || !isDeepStrictEqual(exported, dsseEnvelope))
+    throw new Error(`${name} does not match the verified provenance bundle`);
+}
+
 function verifySoftwareAsset(repo: string, tag: string, cwd: string, name: string): void {
-  const workflow = name.startsWith("ebb-conformance-") ? "conformance-asset.yml" : "release.yml";
+  const conformance =
+    name === `ebb-conformance-${tag.slice(1)}.tar.gz` || name === `ebb-conformance-${tag.slice(1)}.tar.gz.sha256`;
+  const report = name === `release-check-report-${tag.slice(1)}.json`;
+  const trivy = name === "ebb-trivy-plugin.tar.gz" || name === "ebb-trivy-plugin.tar.gz.sha256";
+  const workflow = conformance
+    ? "conformance-asset.yml"
+    : report
+      ? "release-verify.yml"
+      : trivy
+        ? "trivy-plugin.yml"
+        : "release.yml";
   const verify = [
     "attestation",
     "verify",
@@ -166,10 +233,10 @@ function verifySoftwareAsset(repo: string, tag: string, cwd: string, name: strin
     `${repo}/.github/workflows/${workflow}`,
   ];
   try {
-    command("gh", [...verify, "--source-ref", `refs/tags/${tag}`], cwd);
+    command("gh", [...verify, "--source-ref", report ? "refs/heads/main" : `refs/tags/${tag}`], cwd);
     return;
   } catch (error) {
-    if (name !== `ebb-conformance-${tag.slice(1)}.tar.gz`) throw error;
+    if (!conformance) throw error;
   }
 
   const verified = JSON.parse(
@@ -349,18 +416,20 @@ async function main(): Promise<void> {
     return;
   }
   if (
-    mode !== "verify" ||
+    (mode !== "verify" && mode !== "verify-provenance") ||
     !repo ||
     !safeRepository.test(repo) ||
     !tag ||
     ![dataTag, cutoffTag, scanTag, softwareTag].some((pattern) => pattern.test(tag))
   ) {
-    throw new Error("Usage: release-signatures.ts verify <owner/repo> <release tag> | check-cutoff | append-cutoff");
+    throw new Error(
+      "Usage: release-signatures.ts {verify|verify-provenance} <owner/repo> <release tag> | check-cutoff | append-cutoff",
+    );
   }
   const scratch = mkdtempSync(join(tmpdir(), "ebb-release-signatures-"));
   try {
     const listing = releaseAssets(repo, tag);
-    verifyRelease(repo, tag, scratch, listing);
+    verifyRelease(repo, tag, scratch, listing, mode === "verify-provenance");
   } finally {
     rmSync(scratch, { recursive: true, force: true });
   }

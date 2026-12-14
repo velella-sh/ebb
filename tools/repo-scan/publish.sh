@@ -4,6 +4,7 @@ set -euo pipefail
 raw=${1:?Supply the reviewed raw output directory}
 day=${2:?Supply the scan day}
 workflow_ref=${3:?Supply the workflow ref}
+staged=${4:?Supply the attested payload directory}
 [[ "$day" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]
 [[ "$GITHUB_REPOSITORY" == velella-sh/ebb && "$GITHUB_REF" == refs/heads/* ]]
 [[ "$workflow_ref" == "$GITHUB_REPOSITORY/.github/workflows/repo-scan.yml@$GITHUB_REF" ]]
@@ -11,11 +12,8 @@ workflow_ref=${3:?Supply the workflow ref}
 tag="repo-scan-$day"
 identity="https://github.com/$workflow_ref"
 issuer=https://token.actions.githubusercontent.com
-artifacts=(repos.json search.json syft.lock.json results.jsonl sample.json summary.json reviews.json)
-(
-  cd "$raw"
-  shasum -a 256 "${artifacts[@]}" > SHA256SUMS
-)
+# Use the same staged bytes the workflow attested before publication.
+mapfile -t artifacts < <(cd "$staged" && printf '%s\n' *.json *.jsonl | grep -vE '^release-provenance\.')
 artifacts+=(SHA256SUMS)
 
 if gh release view "$tag" >/dev/null 2>&1; then
@@ -23,10 +21,14 @@ if gh release view "$tag" >/dev/null 2>&1; then
   published=$(mktemp -d)
   trap 'rm -rf "$published"' EXIT
   gh release download "$tag" --dir "$published"
-  cmp "$raw/SHA256SUMS" "$published/SHA256SUMS"
+  cmp "$staged/SHA256SUMS" "$published/SHA256SUMS"
   (
     cd "$published"
     shasum -a 256 -c SHA256SUMS
+    for file in "${artifacts[@]}"; do
+      gh attestation verify "$file" --bundle release-provenance.sigstore.json --repo "$GITHUB_REPOSITORY" \
+        --signer-workflow "${workflow_ref%@*}" --source-ref "$GITHUB_REF" --source-digest "$GITHUB_SHA"
+    done
     for file in "${artifacts[@]}"; do
       cosign verify-blob --bundle "$file.sigstore.json" --certificate-oidc-issuer "$issuer" \
         --certificate-identity "$identity" "$file"
@@ -34,8 +36,9 @@ if gh release view "$tag" >/dev/null 2>&1; then
   )
 else
   (
-    cd "$raw"
-    assets=()
+    cd "$staged"
+    sha256sum --check --strict SHA256SUMS
+    assets=(release-provenance.sigstore.json release-provenance.intoto.jsonl)
     for file in "${artifacts[@]}"; do
       cosign sign-blob --yes --bundle "$file.sigstore.json" "$file"
       cosign verify-blob --bundle "$file.sigstore.json" --certificate-oidc-issuer "$issuer" \
