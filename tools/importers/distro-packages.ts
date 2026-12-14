@@ -209,7 +209,12 @@ async function alpineEvidence(context: ImporterContext, name: string, releases: 
   return evidence;
 }
 
-export function redhatVersions(body: string, name: string): { release: string; version: string }[] {
+const REDHAT_PAGE_SIZE = 1000;
+export const REDHAT_MAX_PAGES = 10;
+export const redhatPackageUrl = (name: string, page: number) =>
+  `https://access.redhat.com/hydra/rest/securitydata/cve.json?package=${encodeURIComponent(name)}&per_page=${REDHAT_PAGE_SIZE}&page=${page}`;
+
+function redhatPage(body: string, name: string) {
   const entries = JSON.parse(body) as { affected_packages?: string[] }[];
   if (!Array.isArray(entries)) throw new ImporterError(`Unexpected Red Hat security data for ${name}.`);
   const escaped = name.replace(/[.*+?^${}()|[\]\\]/gu, "\\$&");
@@ -220,22 +225,34 @@ export function redhatVersions(body: string, name: string): { release: string; v
       const match = pattern.exec(nevra);
       if (match) found.push({ release: `el${match[3]}`, version: `${match[1]}-${match[2]}` });
     }
-  return found;
+  return { versions: found, last: entries.length < REDHAT_PAGE_SIZE };
+}
+
+export function redhatEvidenceFromPages(
+  name: string,
+  releases: DistroRelease[],
+  bodies: readonly string[],
+): Evidence[] {
+  if (bodies.length > REDHAT_MAX_PAGES) return [];
+  const pages = bodies.map((body) => redhatPage(body, name));
+  if (!pages.at(-1)?.last || pages.slice(0, -1).some(({ last }) => last)) return [];
+  return pages.flatMap(({ versions }, index) =>
+    releases.map((release) => ({
+      release,
+      versions: versions.flatMap((entry) => (entry.release === release.series ? [entry.version] : [])),
+      url: redhatPackageUrl(name, index + 1),
+    })),
+  );
 }
 
 async function redhatEvidence(context: ImporterContext, name: string, releases: DistroRelease[]): Promise<Evidence[]> {
-  const base = `https://access.redhat.com/hydra/rest/securitydata/cve.json?package=${encodeURIComponent(name)}&per_page=1000`;
-  const found: { release: string; version: string }[] = [];
-  for (let page = 1; page <= 10; page++) {
-    const body = await context.fetchText(`${base}&page=${page}`);
-    found.push(...redhatVersions(body, name));
-    if ((JSON.parse(body) as unknown[]).length < 1000) break;
+  const bodies = [];
+  for (let page = 1; page <= REDHAT_MAX_PAGES; page++) {
+    const body = await context.fetchText(redhatPackageUrl(name, page));
+    bodies.push(body);
+    if (redhatPage(body, name).last) return redhatEvidenceFromPages(name, releases, bodies);
   }
-  return releases.map((release) => ({
-    release,
-    versions: found.flatMap((entry) => (entry.release === release.series ? [entry.version] : [])),
-    url: `${base}&page=1`,
-  }));
+  return [];
 }
 
 const collectors = {
@@ -293,13 +310,16 @@ export function packageDrafts(distro: DistroKey, name: string, evidence: Evidenc
       title: `${name} packages for ${label} ${phrase} on ${release.deadline}`,
       summary:
         `${lifecycle.title} gives ${release.deadline} as the ${phrase} date for ${label}. ` +
-        `The ${versions.length} ${name} package version${versions.length === 1 ? "" : "s"} that ${distroName} published to ` +
-        `${lines.length === 1 ? "that release" : "those releases"} are covered, from ${versions[0]} to ${versions.at(-1)}.`,
+        `This rule covers ${versions.length} ${name} package version${versions.length === 1 ? "" : "s"} recorded for ` +
+        `${lines.length === 1 ? "that release" : "those releases"}.`,
       severity: scheduled ? ("low" as const) : ("high" as const),
       noSuccessor: { reason: "vendor-names-none" as const, source: lifecycle.url },
       sources: [
         { title: lifecycle.title, url: lifecycle.url },
-        ...[...urls].sort().map((url) => ({ title: `${distroName} ${name} package records`, url })),
+        ...(distro === "redhat" ? [...new Set(evidence.map(({ url }) => url))] : [...urls].sort()).map((url) => ({
+          title: `${distroName} ${name} package records`,
+          url,
+        })),
       ],
     };
   });

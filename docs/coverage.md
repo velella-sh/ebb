@@ -377,4 +377,11 @@ The qualifiers `distro`, `arch` and `epoch` do not change which rule matches. Th
 
 Packages are chosen by Debian popularity-contest rank: a binary package ranks only when its name is also a source package. The importer takes at most ten packages per distribution, in rank order, that have recorded versions. The ranked candidates are in [`tools/importers/selection/distro-top.json`](https://github.com/velella-sh/ebb/blob/main/tools/importers/selection/distro-top.json), with the hashes of the popcon files they come from.
 
-Per-distribution rule counts are 0 until the `distro-packages` importer's rules pass the evidence gates. The registry is wired in but empty, and the tracking issues for each distribution say what is missing.
+| Distribution | Published package rules |
+| --- | ---: |
+| Debian | 0 |
+| Ubuntu | 0 |
+| Alpine Linux | 0 |
+| Red Hat Enterprise Linux | 23 |
+
+The Red Hat rules cover ten packages across RHEL 8, 9, and 10 where Red Hat Security Data records the exact build. They use the end of Maintenance Support, excluding the optional Extended Life Cycle Support add-on.

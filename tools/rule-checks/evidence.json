@@ -1,6 +1,61 @@
 {
   "captures": [
     {
+      "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=bash&per_page=1000&page=1",
+      "at": "2026-12-14",
+      "sha256": "d0f25db73936dd2454c5a92fd8926bb62bc6921c8ae561f63b98f44da63a790f"
+    },
+    {
+      "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=coreutils&per_page=1000&page=1",
+      "at": "2026-12-14",
+      "sha256": "ad3282215279bf2c38a1a58d290bbd12fa9177a95805eb9dc41cfbc4ce8d4031"
+    },
+    {
+      "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=cpio&per_page=1000&page=1",
+      "at": "2026-12-14",
+      "sha256": "24a1be748d37ec1218716bd3dfccafb5220bf85331ca895239ce45c58e2176e2"
+    },
+    {
+      "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=e2fsprogs&per_page=1000&page=1",
+      "at": "2026-12-14",
+      "sha256": "507dca83de7c69f0f7565276908514509b61361e0960f5488e9f5a1e94cdddda"
+    },
+    {
+      "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=gzip&per_page=1000&page=1",
+      "at": "2026-12-14",
+      "sha256": "1689274f931e4503403e37833f308fb5bbea4e078939154983d68737c8787f39"
+    },
+    {
+      "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=less&per_page=1000&page=1",
+      "at": "2026-12-14",
+      "sha256": "f13ed91de897c5dd0204dbb2e0cc65673a5edd02116c6b988b0d46889f8a1352"
+    },
+    {
+      "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=logrotate&per_page=1000&page=1",
+      "at": "2026-12-14",
+      "sha256": "afa5049b96fe3f6e04594373a2f3be74482c2ce17f52e2a0f96fd47306e26084"
+    },
+    {
+      "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=openssl&per_page=1000&page=1",
+      "at": "2026-12-14",
+      "sha256": "906d594fc7ef5ece2aa1efd8fed7b81a50fbebf0af3a004e7737f1c68e4d038c"
+    },
+    {
+      "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=tar&per_page=1000&page=1",
+      "at": "2026-12-14",
+      "sha256": "8c009b8bf155926ddf193bf0b67105237d61421bc8acd4f85ef3e1eb49937318"
+    },
+    {
+      "url": "https://access.redhat.com/hydra/rest/securitydata/cve.json?package=util-linux&per_page=1000&page=1",
+      "at": "2026-12-14",
+      "sha256": "5ee8eee7f55a4f58ae571f96b160093cd831efb0e95ce4377f2be8a2196c4e86"
+    },
+    {
+      "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "at": "2026-12-14",
+      "sha256": "c566288ba3c0ba6c9bd78d30bbd8560b007674305e7553164577ba14f0d96543"
+    },
+    {
       "url": "https://airbytehq.github.io/helm-charts/index.yaml",
       "sha256": "36f616bc815b47c6f293523660eee443d2c2d5eb424a4822fc77cf23126f1216",
       "at": "2026-12-08"
@@ -23480,6 +23535,72 @@
       "sha256": "c6436ae524c969492c9edc3ca2d2a6188f0ccee01fba410c61c219f1cebb280c",
       "at": "2026-12-12",
       "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a11d3dec89953fff16d47f29f97cd79cb7597f13/importer-evidence/registries-rest/2026-12-12/c6436ae524c969492c9edc3ca2d2a6188f0ccee01fba410c61c219f1cebb280c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/1e72cdfcc0a26c5c7732e3ab09b5f55fa8bf7d8e1c9847682bd726a9fb925392-8c009b8bf155926ddf193bf0b67105237d61421bc8acd4f85ef3e1eb49937318",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/1e72cdfcc0a26c5c7732e3ab09b5f55fa8bf7d8e1c9847682bd726a9fb925392-8c009b8bf155926ddf193bf0b67105237d61421bc8acd4f85ef3e1eb49937318",
+      "at": "2026-12-14",
+      "sha256": "8c009b8bf155926ddf193bf0b67105237d61421bc8acd4f85ef3e1eb49937318"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/219549d232157decc0ffbe8e3bba1d394321dc802992cdba27c7c84480eef170-afa5049b96fe3f6e04594373a2f3be74482c2ce17f52e2a0f96fd47306e26084",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/219549d232157decc0ffbe8e3bba1d394321dc802992cdba27c7c84480eef170-afa5049b96fe3f6e04594373a2f3be74482c2ce17f52e2a0f96fd47306e26084",
+      "at": "2026-12-14",
+      "sha256": "afa5049b96fe3f6e04594373a2f3be74482c2ce17f52e2a0f96fd47306e26084"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/2b0ab6dd64d5aa553fc8ff569a852c63a96b5b21968ba6ccb50d914305c70a46-1689274f931e4503403e37833f308fb5bbea4e078939154983d68737c8787f39",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/2b0ab6dd64d5aa553fc8ff569a852c63a96b5b21968ba6ccb50d914305c70a46-1689274f931e4503403e37833f308fb5bbea4e078939154983d68737c8787f39",
+      "at": "2026-12-14",
+      "sha256": "1689274f931e4503403e37833f308fb5bbea4e078939154983d68737c8787f39"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/30614e7813096c01fa4f89ce4f328c6af2668263b4b9639934e7b2497e655e32-f13ed91de897c5dd0204dbb2e0cc65673a5edd02116c6b988b0d46889f8a1352",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/30614e7813096c01fa4f89ce4f328c6af2668263b4b9639934e7b2497e655e32-f13ed91de897c5dd0204dbb2e0cc65673a5edd02116c6b988b0d46889f8a1352",
+      "at": "2026-12-14",
+      "sha256": "f13ed91de897c5dd0204dbb2e0cc65673a5edd02116c6b988b0d46889f8a1352"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/37cad5fa924d218b2a72e15ca6f5058fc7ed3fcd2b189b66b74b120b38bee52e-507dca83de7c69f0f7565276908514509b61361e0960f5488e9f5a1e94cdddda",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/37cad5fa924d218b2a72e15ca6f5058fc7ed3fcd2b189b66b74b120b38bee52e-507dca83de7c69f0f7565276908514509b61361e0960f5488e9f5a1e94cdddda",
+      "at": "2026-12-14",
+      "sha256": "507dca83de7c69f0f7565276908514509b61361e0960f5488e9f5a1e94cdddda"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/47535e9ac810def50a2ba05e644aade342c789f597525ca01c2702c83d567c37-d0f25db73936dd2454c5a92fd8926bb62bc6921c8ae561f63b98f44da63a790f",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/47535e9ac810def50a2ba05e644aade342c789f597525ca01c2702c83d567c37-d0f25db73936dd2454c5a92fd8926bb62bc6921c8ae561f63b98f44da63a790f",
+      "at": "2026-12-14",
+      "sha256": "d0f25db73936dd2454c5a92fd8926bb62bc6921c8ae561f63b98f44da63a790f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/4b1f18e73834d514beba5168b1e5387307c70d8c19b4aa293793189ef2c0d78b-906d594fc7ef5ece2aa1efd8fed7b81a50fbebf0af3a004e7737f1c68e4d038c",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/4b1f18e73834d514beba5168b1e5387307c70d8c19b4aa293793189ef2c0d78b-906d594fc7ef5ece2aa1efd8fed7b81a50fbebf0af3a004e7737f1c68e4d038c",
+      "at": "2026-12-14",
+      "sha256": "906d594fc7ef5ece2aa1efd8fed7b81a50fbebf0af3a004e7737f1c68e4d038c"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/9dfa2b669ab1d22f5cdcc3aa03d1919a521a10af94ba64ecad227ceecc2d5c79-5ee8eee7f55a4f58ae571f96b160093cd831efb0e95ce4377f2be8a2196c4e86",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/9dfa2b669ab1d22f5cdcc3aa03d1919a521a10af94ba64ecad227ceecc2d5c79-5ee8eee7f55a4f58ae571f96b160093cd831efb0e95ce4377f2be8a2196c4e86",
+      "at": "2026-12-14",
+      "sha256": "5ee8eee7f55a4f58ae571f96b160093cd831efb0e95ce4377f2be8a2196c4e86"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/adf9901f3c2e1c46eaf85408176aaf0d6662295e79e35e78388e2dac67cf0164-c566288ba3c0ba6c9bd78d30bbd8560b007674305e7553164577ba14f0d96543",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/adf9901f3c2e1c46eaf85408176aaf0d6662295e79e35e78388e2dac67cf0164-c566288ba3c0ba6c9bd78d30bbd8560b007674305e7553164577ba14f0d96543",
+      "at": "2026-12-14",
+      "sha256": "c566288ba3c0ba6c9bd78d30bbd8560b007674305e7553164577ba14f0d96543"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/dc80dde24d16764f89d3fb4a9b80adf40a53ee4182b9bb611859808011fc08b0-ad3282215279bf2c38a1a58d290bbd12fa9177a95805eb9dc41cfbc4ce8d4031",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/dc80dde24d16764f89d3fb4a9b80adf40a53ee4182b9bb611859808011fc08b0-ad3282215279bf2c38a1a58d290bbd12fa9177a95805eb9dc41cfbc4ce8d4031",
+      "at": "2026-12-14",
+      "sha256": "ad3282215279bf2c38a1a58d290bbd12fa9177a95805eb9dc41cfbc4ce8d4031"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/f3e835938230113619237caf6e59925445585d2ccdcd844a9a690519b6bd3be4-24a1be748d37ec1218716bd3dfccafb5220bf85331ca895239ce45c58e2176e2",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/a95a9afe928f823d556d89df4b53ca435d9693e7/importer-evidence/vendor-feeds/2026-12-14/f3e835938230113619237caf6e59925445585d2ccdcd844a9a690519b6bd3be4-24a1be748d37ec1218716bd3dfccafb5220bf85331ca895239ce45c58e2176e2",
+      "at": "2026-12-14",
+      "sha256": "24a1be748d37ec1218716bd3dfccafb5220bf85331ca895239ce45c58e2176e2"
     },
     {
       "url": "https://raw.githubusercontent.com/velella-sh/ebb/aa5aa2e19314c73adbe384b0107dea48308d61cc/importer-evidence/registries-rest/2026-12-09/28736a4743cd2d61521c294e69b79dc62fe0cbbfd620fc185529f3c07aa233ed",

@@ -1,12 +1,23 @@
 import { createHash } from "node:crypto";
 import type { RegistryV2Rule } from "../../../src/registry.js";
+import { parsePurl } from "../../../src/purl.js";
 import { versContains } from "../../../src/vers.js";
 import { sameClaim } from "../../importers/adopt.js";
 import { distroDrafts, distroImporters, distroSources, supportedDistroLines } from "../../importers/distros.js";
+import {
+  distroPackageSources,
+  packageDrafts,
+  redhatEvidenceFromPages,
+  redhatPackageUrl,
+  redhatReleases,
+} from "../../importers/distro-packages.js";
 import { vendorPageDrafts, vendorPageImporters, vendorPages } from "../../importers/vendor-page.js";
 import type { Capture } from "./claim.js";
 
-export const vendorFeeds = new Set([...distroImporters, ...vendorPageImporters].map(({ id }) => id));
+export const vendorFeeds = new Set([
+  "distro-packages",
+  ...[...distroImporters, ...vendorPageImporters].map(({ id }) => id),
+]);
 const vendorUrls = new Set(
   [...distroImporters, ...vendorPageImporters].flatMap(({ sources }) => sources.map(({ url }) => url)),
 );
@@ -17,7 +28,11 @@ export function vendorArchiveName(url: string, digest: string) {
 
 export function vendorArchiveMatches(source: string, capture: Capture) {
   return (
-    vendorUrls.has(source) &&
+    (vendorUrls.has(source) ||
+      source === distroPackageSources.redhat.url ||
+      /^https:\/\/access\.redhat\.com\/hydra\/rest\/securitydata\/cve\.json\?package=[\w.+%-]+&per_page=1000&page=(?:[1-9]|10)$/u.test(
+        source,
+      )) &&
     new RegExp(
       `^https://raw\\.githubusercontent\\.com/velella-sh/ebb/[a-f0-9]{40}/importer-evidence/vendor-feeds/\\d{4}-\\d{2}-\\d{2}/${vendorArchiveName(source, capture.sha256)}$`,
       "u",
@@ -25,7 +40,38 @@ export function vendorArchiveMatches(source: string, capture: Capture) {
   );
 }
 
+function redhatPackageClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  const { type, namespace, name } = parsePurl(rule.purl);
+  if (type !== "rpm" || namespace !== "redhat" || !rule.deadline) return;
+  const getArchive = (url: string) => {
+    const source = rule.sources.find((source) => source.url === url);
+    const capture = source?.archiveUrl && captures.get(source.archiveUrl);
+    return capture && vendorArchiveMatches(url, capture) ? capture : undefined;
+  };
+  const lifecycle = getArchive(distroPackageSources.redhat.url);
+  if (!lifecycle) return;
+  const pages = rule.sources
+    .filter(({ url }) => url !== distroPackageSources.redhat.url)
+    .map((_, index) => getArchive(redhatPackageUrl(name, index + 1)));
+  const bodies = pages.flatMap((page) => (page ? [page.body] : []));
+  if (bodies.length !== pages.length) return;
+  try {
+    const day = rule.event === "scheduled-end-of-life" ? rule.deadline : "9999-12-31";
+    const releases = redhatReleases(lifecycle.body, lifecycle.at);
+    const evidence = redhatEvidenceFromPages(name, releases, bodies);
+    if (packageDrafts("redhat", name, evidence, day).some((draft) => sameClaim(rule, draft)))
+      return {
+        authoritative: true,
+        date: true,
+        location: [lifecycle, ...pages].map((page) => page?.url).join(" and "),
+      };
+  } catch {
+    // An incomplete or malformed capture cannot establish the claim.
+  }
+}
+
 export function vendorFeedClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  if (rule.purl.startsWith("pkg:rpm/redhat/")) return redhatPackageClaim(rule, captures);
   for (const { url, archiveUrl } of rule.sources) {
     const capture = captures.get(archiveUrl ?? url);
     if (!capture || !rule.deadline) continue;

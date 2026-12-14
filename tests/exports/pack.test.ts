@@ -125,6 +125,13 @@ const deadlineOutput = execFileSync(
 );
 assert.ok(deadlineOutput.includes("Deadline: no date announced by the vendor"));
 
+const rhelTar = root.check("pkg:rpm/redhat/tar", "1.34-6.el9_1", "2026-12-14");
+assert.equal(rhelTar.status, "scheduled");
+assert.equal(rhelTar.matches[0]?.date, "2032-05-31");
+assert.equal(rhelTar.matches[0]?.sources[0]?.url,
+  "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux");
+assert.equal(root.check("pkg:rpm/redhat/tar", "0.0.0-0", "2026-12-14").matches.length, 0);
+
 // Replay the declarations from issue #626 using the installed resolver and bundled rules.
 const { buildForecast } = await import("@velella/ebb/forecast");
 const pins = [

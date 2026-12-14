@@ -4888,6 +4888,84 @@
       ]
     },
     {
+      "product": "rhel",
+      "sha256": "1afc59e46d18092d06ace3d51e78c2553b6a69db651c8984e6c3df8691cc1178",
+      "policy": "https://access.redhat.com/support/policy/updates/errata",
+      "cycles": [
+        {
+          "name": "10",
+          "released": "2025-05-20",
+          "latest": "10.3",
+          "dates": {
+            "eol": "2035-05-31",
+            "support": "2030-05-31",
+            "extendedSupport": "2039-05-31"
+          }
+        },
+        {
+          "name": "4",
+          "released": "2005-02-15",
+          "latest": "4.9",
+          "dates": {
+            "eol": "2012-02-29",
+            "support": "2009-03-31",
+            "extendedSupport": "2017-03-31"
+          }
+        },
+        {
+          "name": "5",
+          "released": "2007-03-15",
+          "latest": "5.11",
+          "dates": {
+            "eol": "2017-03-31",
+            "support": "2013-01-08",
+            "extendedSupport": "2020-11-30"
+          }
+        },
+        {
+          "name": "6",
+          "released": "2010-11-10",
+          "latest": "6.10",
+          "dates": {
+            "eol": "2020-11-30",
+            "support": "2016-05-10",
+            "extendedSupport": "2024-06-30"
+          }
+        },
+        {
+          "name": "7",
+          "released": "2014-06-10",
+          "latest": "7.9",
+          "dates": {
+            "eol": "2024-06-30",
+            "support": "2019-08-06",
+            "extendedSupport": "2029-05-31"
+          }
+        },
+        {
+          "name": "8",
+          "released": "2019-05-07",
+          "latest": "8.10",
+          "dates": {
+            "eol": "2029-05-31",
+            "support": "2024-05-31",
+            "extendedSupport": "2033-05-31"
+          }
+        },
+        {
+          "name": "9",
+          "released": "2022-05-18",
+          "latest": "9.9",
+          "dates": {
+            "eol": "2032-05-31",
+            "support": "2027-05-31",
+            "extendedSupport": "2036-05-31"
+          }
+        }
+      ],
+      "fetchedAt": "2026-12-14T15:13:15.321Z"
+    },
+    {
       "product": "ruby",
       "sha256": "eebfea67c5e1367667d0962a61b3d895873ffab04f3e117327e6c63e967db192",
       "policy": "https://www.ruby-lang.org/en/downloads/branches/",
