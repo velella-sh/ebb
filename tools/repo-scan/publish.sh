@@ -13,7 +13,7 @@ tag="repo-scan-$day"
 identity="https://github.com/$workflow_ref"
 issuer=https://token.actions.githubusercontent.com
 # Use the same staged bytes the workflow attested before publication.
-mapfile -t artifacts < <(cd "$staged" && printf '%s\n' *.json *.jsonl | grep -v '\.sigstore\.json$')
+mapfile -t artifacts < <(cd "$staged" && printf '%s\n' *.json *.jsonl | grep -vE '^release-provenance\.')
 artifacts+=(SHA256SUMS)
 
 if gh release view "$tag" >/dev/null 2>&1; then
@@ -38,7 +38,7 @@ else
   (
     cd "$staged"
     sha256sum --check --strict SHA256SUMS
-    assets=(release-provenance.sigstore.json)
+    assets=(release-provenance.sigstore.json release-provenance.intoto.jsonl)
     for file in "${artifacts[@]}"; do
       cosign sign-blob --yes --bundle "$file.sigstore.json" "$file"
       cosign verify-blob --bundle "$file.sigstore.json" --certificate-oidc-issuer "$issuer" \

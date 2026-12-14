@@ -4,9 +4,11 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
+import { isDeepStrictEqual } from "node:util";
 
 const suffix = ".sigstore.json";
 const provenance = `release-provenance${suffix}`;
+const envelope = "release-provenance.intoto.jsonl";
 const issuer = "https://token.actions.githubusercontent.com";
 const conformanceRecovery = "https://velella.sh/ebb/attestations/conformance-recovery/v1";
 const safeAsset = /^[a-zA-Z0-9][a-zA-Z0-9._+-]*$/;
@@ -43,7 +45,10 @@ export function planRelease(tag: string, listing: string[]): ReleasePlan {
     if (!unattestedConformance.has(version)) required.push(`ebb-conformance-${version}.tar.gz`);
   } else if (cutoffTag.test(tag) || scanTag.test(tag)) {
     kind = tag.startsWith("cutoff") ? "cutoff" : "repo-scan";
-    required = ["SHA256SUMS", ...listing.filter((name) => name !== "SHA256SUMS" && !name.endsWith(suffix))];
+    required = [
+      "SHA256SUMS",
+      ...listing.filter((name) => name !== "SHA256SUMS" && name !== envelope && !name.endsWith(suffix)),
+    ];
     if (required.length === 1) throw new Error(`${tag} has no report payloads`);
   } else {
     throw new Error(`Unknown release signing policy for ${tag}`);
@@ -157,10 +162,13 @@ function verifyRelease(repo: string, tag: string, cwd: string, listing: string[]
 }
 
 function verifyProvenance(repo: string, tag: string, cwd: string, listing: string[], plan: ReleasePlan): void {
-  const payloads = listing.filter((name) => !name.endsWith(suffix));
+  const tarball = `velella-ebb-${tag.slice(1)}.tgz`;
+  const detached = plan.kind === "software" ? `${tarball}.intoto.jsonl` : envelope;
+  const payloads = listing.filter((name) => !name.endsWith(suffix) && name !== detached);
   if (plan.kind === "software") {
     const missing = payloads.filter((name) => !plan.assets.includes(name));
     if (missing.length) throw new Error(`Missing build provenance for ${missing.join(", ")}`);
+    if (listing.includes(detached)) verifyEnvelope(repo, tag, cwd, detached, `${tarball}${suffix}`);
     return; // Every software payload already passed its individual attestation check.
   }
 
@@ -189,7 +197,16 @@ function verifyProvenance(repo: string, tag: string, cwd: string, listing: strin
       cwd,
     );
   }
+  if (listing.includes(detached)) verifyEnvelope(repo, tag, cwd, detached, provenance);
   console.log(`${tag}: verified build provenance for ${payloads.length} payloads`);
+}
+
+function verifyEnvelope(repo: string, tag: string, cwd: string, name: string, bundle: string): void {
+  download(repo, tag, cwd, [name]);
+  const { dsseEnvelope } = JSON.parse(readFileSync(join(cwd, bundle), "utf8")) as { dsseEnvelope?: object };
+  const exported: unknown = JSON.parse(readFileSync(join(cwd, name), "utf8"));
+  if (!dsseEnvelope || !isDeepStrictEqual(exported, dsseEnvelope))
+    throw new Error(`${name} does not match the verified provenance bundle`);
 }
 
 function verifySoftwareAsset(repo: string, tag: string, cwd: string, name: string): void {

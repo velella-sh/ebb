@@ -217,6 +217,7 @@ jobs:
         uses: ./.github/actions/release-provenance
         with:
           directory: ${{ runner.temp }}/scan-payloads
+          export-envelope: "true"
       - name: Sign the raw release and open or update the report pull request
         env:
           GH_TOKEN: ${{ github.token }}

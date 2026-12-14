@@ -49,6 +49,8 @@ test("workflow dependencies and CI install commands are pinned", async () => {
     } else if (path.endsWith(".sh")) {
       checkInstalls(await readFile(path, "utf8"), path);
     } else if (path.endsWith("/Dockerfile")) {
+      // This input models a tag-only lookup in Renovate. The test never builds or pulls it.
+      if (path === "tests/renovate/fixtures/docker/Dockerfile") continue;
       for (const [, image] of (await readFile(path, "utf8")).matchAll(/^FROM\s+(\S+)/gim)) {
         if (image !== "scratch") assert.match(image!, digest, path);
       }

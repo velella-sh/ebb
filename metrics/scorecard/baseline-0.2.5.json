@@ -371,7 +371,7 @@
         "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#pinned-dependencies",
         "short": "Determines if the project has declared and pinned the dependencies of its build process."
       },
-      "plan": "Pin external workflow dependencies by digest or lockfile integrity; document locally built artifacts consumed by smoke tests."
+      "plan": "Pin external workflow dependencies by digest or lockfile integrity; document locally built artifacts consumed by smoke tests. The tag-only Dockerfile in tests/renovate/fixtures/docker is input for a lookup-only test; a digest would switch Renovate to a different update path, and the test never pulls or runs the image."
     },
     {
       "name": "Packaging",

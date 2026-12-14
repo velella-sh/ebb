@@ -343,6 +343,7 @@ jobs:
         uses: ./.github/actions/release-provenance
         with:
           directory: out
+          export-envelope: "true"
 
       - name: Keep the files as an artifact
         if: steps.check_needed.outputs.needed == 'changed' || github.event_name != 'schedule'

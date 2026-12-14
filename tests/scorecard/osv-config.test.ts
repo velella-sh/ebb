@@ -6,7 +6,9 @@ const example = "examples/cyclonedx";
 const config = `${example}/osv-scanner.toml`;
 
 test("OSV exceptions identify only real example SBOM components outside the library and Renovate npm locks", () => {
-  assert.match(readFileSync("osv-scanner.toml", "utf8"), /^(?:\s*#[^\n]*)*\s*$/);
+  for (const line of readFileSync("osv-scanner.toml", "utf8").split("\n")) {
+    if (line.trim()) assert.ok(line.trimStart().startsWith("#"));
+  }
   const sections = readFileSync(config, "utf8").split("[[IgnoredVulns]]");
   assert.match(sections.shift() ?? "", /^#[^\n]*\s*$/);
   assert.ok(sections.length > 0);

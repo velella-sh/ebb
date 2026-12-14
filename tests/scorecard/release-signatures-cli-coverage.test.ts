@@ -164,8 +164,14 @@ test("the provenance audit verifies data payloads beyond the consumer signatures
   assert.match(missing.stderr, /no original build provenance/);
 
   const source = "a".repeat(40);
+  const envelope = { payloadType: "application/vnd.in-toto+json", payload: "signed statement" };
+  const assets = JSON.stringify([...legacy, "release-provenance.sigstore.json", "release-provenance.intoto.jsonl"]);
   const audited = await run(args, {
-    FAKE_ASSETS: JSON.stringify([...legacy, "release-provenance.sigstore.json"]),
+    FAKE_ASSETS: assets,
+    FAKE_FILES: JSON.stringify({
+      "release-provenance.sigstore.json": JSON.stringify({ dsseEnvelope: envelope }),
+      "release-provenance.intoto.jsonl": JSON.stringify(envelope),
+    }),
     FAKE_TAG_COMMIT: source,
   });
   assert.equal(audited.status, 0, audited.stderr);
@@ -173,6 +179,17 @@ test("the provenance audit verifies data payloads beyond the consumer signatures
   assert.equal(verifies.length, 3);
   assert.ok(verifies.some((line) => line.includes("verify SHA256SUMS --bundle release-provenance.sigstore.json")));
   assert.ok(verifies.every((line) => line.includes(`--source-digest ${source}`)));
+
+  const mismatch = await run(args, {
+    FAKE_ASSETS: assets,
+    FAKE_FILES: JSON.stringify({
+      "release-provenance.sigstore.json": JSON.stringify({ dsseEnvelope: envelope }),
+      "release-provenance.intoto.jsonl": JSON.stringify({ ...envelope, payload: "changed" }),
+    }),
+    FAKE_TAG_COMMIT: source,
+  });
+  assert.equal(mismatch.status, 1);
+  assert.match(mismatch.stderr, /does not match the verified provenance bundle/);
 });
 
 test("software releases verify build attestations per asset workflow", async () => {

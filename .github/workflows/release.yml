@@ -262,11 +262,15 @@ jobs:
               --source-ref "$GITHUB_REF" --source-digest "$GITHUB_SHA"
             cp "$BUNDLE" "$file.sigstore.json"
           done
+          jq -ce '.dsseEnvelope | select(.payloadType == "application/vnd.in-toto+json" and (.signatures | length > 0))' \
+            "$BUNDLE" > "$tarball.intoto.jsonl"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: npm-provenance
-          path: npm-release/*.sigstore.json
+          path: |
+            npm-release/*.sigstore.json
+            npm-release/*.intoto.jsonl
           if-no-files-found: error
 
   # Isolated OIDC publish job: holds no repo checkout or npm token secret, only the

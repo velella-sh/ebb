@@ -7,6 +7,9 @@ inputs:
   signer-workflow:
     description: Signing workflow path (required when called from a reusable workflow)
     default: ""
+  export-envelope:
+    description: Also export the signed in-toto envelope for release scanners
+    default: "false"
 runs:
   using: composite
   steps:
@@ -38,6 +41,7 @@ runs:
         CHECKSUMS: ${{ steps.subjects.outputs.checksums }}
         BUNDLE: ${{ steps.attest.outputs.bundle-path }}
         SIGNER_WORKFLOW: ${{ inputs.signer-workflow }}
+        EXPORT_ENVELOPE: ${{ inputs.export-envelope }}
         GH_TOKEN: ${{ github.token }}
       run: |
         cd "$DIRECTORY"
@@ -48,3 +52,7 @@ runs:
             --source-digest "$GITHUB_SHA"
         done < "$CHECKSUMS"
         cp "$BUNDLE" release-provenance.sigstore.json
+        if [[ "$EXPORT_ENVELOPE" == true ]]; then
+          jq -ce '.dsseEnvelope | select(.payloadType == "application/vnd.in-toto+json" and (.signatures | length > 0))' \
+            "$BUNDLE" > release-provenance.intoto.jsonl
+        fi
