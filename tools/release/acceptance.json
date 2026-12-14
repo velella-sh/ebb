@@ -1,0 +1,25 @@
+{
+  "keys": [
+    {
+      "key": "packed-consumer",
+      "epic": 2223,
+      "run": [
+        "node",
+        "--test",
+        "dist/tests/exports/pack.test.js",
+        "dist/tests/packed-trail.test.js",
+        "dist/tests/packed-check-statuses.test.js",
+        "dist/tests/packed-ci-surfaces.test.js"
+      ]
+    },
+    { "key": "purl-switch-9", "epic": 2152 },
+    { "key": "importer-kit-9", "epic": 2162 },
+    { "key": "workflow-consolidation-8", "epic": 2172 },
+    { "key": "api-freeze-check-7", "epic": 2181 },
+    { "key": "pipeline-health-7", "epic": 2189 },
+    { "key": "code-health-8", "epic": 2197 },
+    { "key": "precision-audit-7", "epic": 2206 },
+    { "key": "supply-chain-8", "epic": 2214 },
+    { "key": "readers-scale-7", "epic": 2232 }
+  ]
+}

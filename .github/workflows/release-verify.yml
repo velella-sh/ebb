@@ -1,0 +1,170 @@
+name: Verify release
+
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to verify, such as v0.2.5"
+        required: true
+        type: string
+      force_failure:
+        description: "Fork rehearsal: treat verification as failed to exercise the rollback"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-verify
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    name: Verify the published release
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event != 'pull_request')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      attestations: read
+    outputs:
+      version: ${{ steps.tag.outputs.version }}
+      tag: ${{ steps.tag.outputs.tag }}
+      ok: ${{ steps.run.outputs.ok }}
+    steps:
+      - name: Resolve the tag
+        id: tag
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          RUN_TAG: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          tag="${INPUT_TAG:-$RUN_TAG}"
+          [[ "$tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "::notice::$tag is not a plain release tag; nothing to verify."; exit 1; }
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ steps.tag.outputs.tag }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run build --silent
+      - name: Rerun the readiness report for the keys
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node dist/tools/release/ready.js "v${{ steps.tag.outputs.version }}" "$RUNNER_TEMP/readiness.md" || true
+      - name: Verify from a clean directory
+        id: run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE_FAILURE: ${{ inputs.force_failure }}
+        run: |
+          cp "$RUNNER_TEMP/readiness.md.json" readiness.json
+          status=0
+          node dist/tools/release/verify-published.js "${{ steps.tag.outputs.version }}" "$RUNNER_TEMP/verification.json" || status=$?
+          if [ "$FORCE_FAILURE" = true ]; then status=1; fi
+          jq -r '.results[] | "- " + (if .ok then "pass" else "FAIL" end) + " " + .name' "$RUNNER_TEMP/verification.json" >> "$GITHUB_STEP_SUMMARY" || true
+          [ "$status" -eq 0 ] && echo "ok=true" >> "$GITHUB_OUTPUT" || echo "ok=false" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: verification
+          path: ${{ runner.temp }}/verification.json
+          if-no-files-found: warn
+
+  outside-action:
+    name: Run the Action from a repository without a checkout
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: velella-sh/ebb@v0
+        with:
+          purls: pkg:npm/request@2.88.2
+          fail-on: none
+
+  record:
+    name: Record the release evidence
+    needs: [verify, outside-action]
+    if: needs.verify.outputs.ok == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run build --silent
+      - name: Write the report and the metrics entry
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.verify.outputs.version }}
+          TAG: ${{ needs.verify.outputs.tag }}
+        run: |
+          tarball="velella-ebb-$VERSION.tgz"
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$tarball" --dir "$RUNNER_TEMP"
+          data_tag=$(gh release list --repo "$GITHUB_REPOSITORY" --limit 50 --json tagName --jq '[.[].tagName | select(startswith("data-v"))] | first')
+          report="release-check-report-$VERSION.json"
+          node dist/tools/release/record.js "$VERSION" "$RUNNER_TEMP/$tarball" "${data_tag#data-v}" "$RUNNER_TEMP/$report"
+          gh release upload "$TAG" "$RUNNER_TEMP/$report" --repo "$GITHUB_REPOSITORY" --clobber
+      - name: Open the metrics pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          branch="automation/release-evidence-v$VERSION"
+          git diff --quiet -- metrics/releases.json && exit 0
+          gh auth setup-git
+          git switch -c "$branch"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -am "Record the Ebb $VERSION release evidence"
+          git push --force-with-lease origin "HEAD:refs/heads/$branch"
+          gh pr view "$branch" --repo "$GITHUB_REPOSITORY" --json state --jq .state | grep -qx OPEN ||
+            gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
+              --title "Record the Ebb $VERSION release evidence" --body "Automatic release check evidence for $VERSION."
+          gh pr merge "$branch" --repo "$GITHUB_REPOSITORY" --auto --squash
+
+  rollback:
+    name: Set the broken release aside
+    needs: verify
+    if: always() && needs.verify.outputs.ok == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # Deprecation needs a token with publish rights, kept as the NPM_TOKEN secret of the npm environment.
+    environment: npm
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          persist-credentials: true
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - run: npm run build --silent
+      - name: Deprecate the version, restore latest and v0
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+          VERSION: ${{ needs.verify.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          node dist/tools/release/rollback.js "$VERSION" "post-release verification failed in $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
