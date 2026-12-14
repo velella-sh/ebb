@@ -30,7 +30,7 @@ Evidence collected on 2026-12-13 for [release checklist #1957](https://github.co
 
 ## Package inventory
 
-The installed package has 2,944 rules. By `provenance.method`: 1,969 imported, 756 manual, 219 upstream. By confidence: 2,195 confirmed (74.56%), 742 likely, 7 tentative. Registry files with the most rules: dotnet 828, npm 324, kubernetes 294, php 270, go 209, database 196, python 187. The `dataVersion` and the automated merge and rollback counts were not recorded.
+The installed `0.2.3` package had 2,944 rules when checked on 2026-12-13. By `provenance.method`: 1,969 imported, 756 manual, 219 upstream. By confidence: 2,195 confirmed (74.56%), 742 likely, 7 tentative. Registry files with the most rules: dotnet 828, npm 324, kubernetes 294, php 270, go 209, database 196, python 187. The `dataVersion` and the automated merge and rollback counts were not recorded.
 
 Recorded `ebb-gates@3` failures across the packed rules: `claim-on-source` 906, `successor-valid` 270, `archive-verified` 249, `no-duplicate` 169, `no-conflict` 142, `range-sane` 67.
 
