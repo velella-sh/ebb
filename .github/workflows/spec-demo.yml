@@ -43,8 +43,9 @@ jobs:
           EBB_DEMO_DIR: ${{ runner.temp }}/ebb-spec-demo
         run: |
           mkdir -p "$EBB_DEMO_DIR"
-          GOBIN="$EBB_DEMO_DIR" go install github.com/velella-sh/ebb-go/cmd/ebb-conformance@v0.1.1
-          python -m pip install --only-binary=:all: velella-ebb==0.1.0
+          GOTOOLCHAIN=local go -C .github/go/spec-demo build -mod=readonly \
+            -o "$EBB_DEMO_DIR/ebb-conformance" github.com/velella-sh/ebb-go/cmd/ebb-conformance
+          python -m pip install --only-binary=:all: --require-hashes -r .github/requirements/spec-demo.txt
           curl --fail --silent --show-error \
             https://raw.githubusercontent.com/velella-sh/ebb-python/b5d13c25798ed06ef20da4b7908940e7a0d09201/conformance_adapter.py \
             --output "$EBB_DEMO_DIR/conformance_adapter.py"

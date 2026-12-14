@@ -85,7 +85,7 @@ jobs:
         id: attest
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          subject-path: ${{ runner.temp }}/conformance/${{ steps.provenance.outputs.archive }}
+          subject-path: ${{ runner.temp }}/conformance/${{ steps.provenance.outputs.archive }}*
           predicate-type: ${{ steps.provenance.outputs.predicate-type }}
           predicate-path: ${{ steps.provenance.outputs.predicate-path }}
       - name: Attach the archive, checksum and attestation to the release
@@ -96,9 +96,12 @@ jobs:
           PREDICATE_TYPE: ${{ steps.provenance.outputs.predicate-type || 'https://slsa.dev/provenance/v1' }}
         run: |
           cd "$RUNNER_TEMP/conformance"
-          cp "$BUNDLE" "$ASSET.sigstore.json"
-          gh attestation verify "$ASSET" --bundle "$ASSET.sigstore.json" --repo "$GITHUB_REPOSITORY" \
-            --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/conformance-asset.yml" \
-            --source-ref "$GITHUB_REF" --source-digest "$GITHUB_SHA" --predicate-type "$PREDICATE_TYPE"
+          for file in "$ASSET" "$ASSET.sha256"; do
+            gh attestation verify "$file" --bundle "$BUNDLE" --repo "$GITHUB_REPOSITORY" \
+              --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/conformance-asset.yml" \
+              --source-ref "$GITHUB_REF" --source-digest "$GITHUB_SHA" --predicate-type "$PREDICATE_TYPE"
+            cp "$BUNDLE" "$file.sigstore.json"
+          done
           gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber \
-            "$ASSET" "$ASSET.sha256" "$ASSET.sigstore.json"
+            "$ASSET.sigstore.json" "$ASSET.sha256.sigstore.json"
+          gh release upload "$TAG" --repo "$GITHUB_REPOSITORY" --clobber "$ASSET" "$ASSET.sha256"

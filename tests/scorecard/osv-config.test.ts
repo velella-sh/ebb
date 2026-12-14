@@ -6,6 +6,7 @@ const example = "examples/cyclonedx";
 const config = `${example}/osv-scanner.toml`;
 
 test("OSV exceptions identify only real example SBOM components outside the library and Renovate npm locks", () => {
+  assert.match(readFileSync("osv-scanner.toml", "utf8"), /^(?:\s*#[^\n]*)*\s*$/);
   const sections = readFileSync(config, "utf8").split("[[IgnoredVulns]]");
   assert.match(sections.shift() ?? "", /^#[^\n]*\s*$/);
   assert.ok(sections.length > 0);
@@ -13,7 +14,11 @@ test("OSV exceptions identify only real example SBOM components outside the libr
     components: { name: string; version: string }[];
   };
   const locked = new Set(
-    ["package-lock.json", "tests/renovate/runner/package-lock.json"].flatMap((file) => {
+    [
+      "package-lock.json",
+      "tests/renovate/runner/package-lock.json",
+      ...readdirSync(".github/npm").map((project) => `.github/npm/${project}/package-lock.json`),
+    ].flatMap((file) => {
       const lock = JSON.parse(readFileSync(file, "utf8")) as { packages: Record<string, { name?: string }> };
       return Object.entries(lock.packages).flatMap(([path, value]) => [path.split("node_modules/").at(-1), value.name]);
     }),
@@ -21,7 +26,7 @@ test("OSV exceptions identify only real example SBOM components outside the libr
   const seen = new Set<string>();
   for (const section of sections) {
     const entry =
-      /^\s*id = "([A-Z0-9a-z-]+)"\nreason = "examples\/cyclonedx\/bom\.json is example data for ([^"@]+)@([^"@]+)\."\s*$/u.exec(
+      /^\s*id = "([A-Z0-9a-z-]+)"\nreason = "examples\/cyclonedx\/bom\.json is a non-shipped lifecycle fixture for ([^"@]+)@([^"@]+)\."\s*$/u.exec(
         section,
       );
     assert.ok(entry?.[1] && entry[2] && entry[3], `Missing OSV example reason in ${config}`);

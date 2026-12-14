@@ -21,6 +21,7 @@ export type Exec = (step: Step) => { status: number | null; output: string };
 
 export function steps(version: string, repository: string, tag: string, clean: string): Step[] {
   const tarball = `velella-ebb-${version}.tgz`;
+  const github = join(clean, "github");
   return [
     {
       name: "npm install",
@@ -55,7 +56,11 @@ export function steps(version: string, repository: string, tag: string, clean: s
     { name: "npm audit signatures", argv: ["npm", "audit", "signatures"], cwd: clean },
     {
       name: "download release asset",
-      argv: ["gh", "release", "download", tag, "--repo", repository, "--pattern", `${tarball}*`, "--dir", clean],
+      argv: ["gh", "release", "download", tag, "--repo", repository, "--pattern", `${tarball}*`, "--dir", github],
+    },
+    {
+      name: "compare npm and GitHub bytes",
+      argv: ["cmp", join(clean, tarball), join(github, tarball)],
     },
     {
       name: "gh attestation verify",
@@ -63,11 +68,15 @@ export function steps(version: string, repository: string, tag: string, clean: s
         "gh",
         "attestation",
         "verify",
-        join(clean, tarball),
+        join(github, tarball),
         "--bundle",
-        join(clean, `${tarball}.sigstore.json`),
+        join(github, `${tarball}.sigstore.json`),
         "--repo",
         repository,
+        "--signer-workflow",
+        `${repository}/.github/workflows/release.yml`,
+        "--source-ref",
+        `refs/tags/${tag}`,
       ],
     },
     { name: "scorecard", argv: ["node", "--experimental-strip-types", "tools/scorecard/watch.ts", "gate"] },
