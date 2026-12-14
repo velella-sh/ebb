@@ -1,0 +1,26 @@
+[
+  {
+    "id": "expired-selection-pin",
+    "signature": "selection (?:pin|file) .*(?:expired|older than|stale)",
+    "action": "refresh-selection",
+    "sample": "Error: selection pin expired: the pinned selection is older than 14 days"
+  },
+  {
+    "id": "moved-source",
+    "signature": "(?:HTTP|status) (?:301|308|404|410)\\b.*(?:moved|gone|not found)|source (?:moved|relocated)",
+    "action": "source-heal",
+    "sample": "ImporterError: https://example.org/lifecycle returned HTTP 404 not found"
+  },
+  {
+    "id": "stale-cache-key",
+    "signature": "cache (?:key )?(?:mismatch|is stale|version)|checkpoint key does not match",
+    "action": "reset-cache",
+    "sample": "Error: checkpoint key does not match the selection; cache is stale"
+  },
+  {
+    "id": "changed-page-structure",
+    "signature": "(?:page|table|heading) structure (?:changed|not found)|expected (?:table|heading) .* not found",
+    "action": "switch-off",
+    "sample": "ImporterError: expected table \"Release schedule\" not found; page structure changed"
+  }
+]
