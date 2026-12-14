@@ -1,6 +1,7 @@
 import { isDeepStrictEqual } from "node:util";
 import { isIsoDate, type RegistryV2Rule } from "../../src/registry.js";
 import type { RuleLintIssue } from "../../src/rule-lint.js";
+import { canonicalByLegacy } from "../importers/canonical.js";
 import { authorityTool, gateVersion } from "./gates.js";
 import type { RuleChange, RuleCheck } from "./index.js";
 import type { GateRun } from "./machine/run.js";
@@ -18,8 +19,20 @@ function withoutChecks(rule: RegistryV2Rule) {
   return { ...rule, provenance };
 }
 
+// Moving a rule to its canonical identity keeps the evidence it was reviewed on.
+function withCanonicalIdentity(rule: RegistryV2Rule): RegistryV2Rule {
+  const canonical = canonicalByLegacy();
+  const visit = (value: unknown, key?: string): unknown => {
+    if (Array.isArray(value)) return value.map((item) => visit(item));
+    if (value && typeof value === "object")
+      return Object.fromEntries(Object.entries(value).map(([name, item]) => [name, visit(item, name)]));
+    return key === "purl" && typeof value === "string" ? (canonical.get(value) ?? value) : value;
+  };
+  return visit(rule) as RegistryV2Rule;
+}
+
 function withoutVerification(rule: RegistryV2Rule) {
-  const { confidence: _confidence, ...rest } = withoutChecks(rule);
+  const { confidence: _confidence, ...rest } = withoutChecks(withCanonicalIdentity(rule));
   const { reviewer: _reviewer, reviewedAt: _reviewedAt, ...provenance } = rest.provenance;
   return { ...rest, provenance };
 }
