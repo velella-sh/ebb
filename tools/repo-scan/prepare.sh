@@ -40,7 +40,7 @@ const [file, expected] = process.argv.slice(2);
 const actual = "sha512-" + createHash("sha512").update(readFileSync(file)).digest("base64");
 if (actual !== expected) throw new Error("Pinned Ebb package SHA-512 does not match");
 JS
-npm install --prefix "$tool_dir" --no-save --ignore-scripts --no-audit "$stage/$tgz"
+npm install --offline --prefix "$tool_dir" --no-save --ignore-scripts --no-audit "$stage/$tgz"
 if "$fixtures"; then
   echo "Prepared tools for fixture-only scans with bundled Ebb data."
   exit 0

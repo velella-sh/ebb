@@ -79,7 +79,7 @@ jobs:
       - name: Run moving major tag
         id: moving
         continue-on-error: true
-        uses: velella-sh/ebb@v0
+        uses: velella-sh/ebb@6ec2f5d77f5cc672416b22481802a6d461d9b7df # v0.2.4
         with:
           purls: pkg:npm/request@2.88.2
           fail-on: none
@@ -96,7 +96,7 @@ jobs:
       - name: Run legacy immutable tag
         id: legacy
         continue-on-error: true
-        uses: velella-sh/ebb@v0.2.1
+        uses: velella-sh/ebb@4ac7279ff938dd8f7e63526d1bc28da02f170fb2 # v0.2.1
         with:
           purls: pkg:npm/request@2.88.2
           fail-on: none
@@ -193,7 +193,7 @@ jobs:
       - name: Run Ebb from the released v0 tag
         id: check
         continue-on-error: true
-        uses: velella-sh/ebb@v0
+        uses: velella-sh/ebb@6ec2f5d77f5cc672416b22481802a6d461d9b7df # v0.2.4
         with:
           file: outside.cdx.json
           fail-on: end-of-life

@@ -175,6 +175,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
+      attestations: write
       contents: write
       id-token: write
       pull-requests: write
@@ -205,12 +206,24 @@ jobs:
             "$raw" "$SCAN_DAY" "$raw/reviews.json"
           cmp "$base-first/summary.json" "$raw/summary.json"
           cmp "$base-first/sample.json" "$raw/sample.json"
+      - name: Stage the raw release payloads and checksum
+        run: |
+          src="$RUNNER_TEMP/release"
+          staged="$RUNNER_TEMP/scan-payloads"
+          mkdir "$staged"
+          cp "$src"/{repos.json,search.json,syft.lock.json,results.jsonl,sample.json,summary.json,reviews.json} "$staged/"
+          (cd "$staged" && sha256sum -- *.json *.jsonl > SHA256SUMS)
+      - name: Attest the raw scan payloads
+        uses: ./.github/actions/release-provenance
+        with:
+          directory: ${{ runner.temp }}/scan-payloads
+          export-envelope: "true"
       - name: Sign the raw release and open or update the report pull request
         env:
           GH_TOKEN: ${{ github.token }}
           SCAN_DAY: ${{ needs.selection.outputs.day }}
           WORKFLOW_REF: ${{ github.workflow_ref }}
-        run: bash tools/repo-scan/publish.sh "$RUNNER_TEMP/release" "$SCAN_DAY" "$WORKFLOW_REF"
+        run: bash tools/repo-scan/publish.sh "$RUNNER_TEMP/release" "$SCAN_DAY" "$WORKFLOW_REF" "$RUNNER_TEMP/scan-payloads"
 
   report-failure:
     needs: [selection, scan, compare, publish]

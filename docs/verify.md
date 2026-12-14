@@ -31,6 +31,42 @@ Success requires `Verified OK` for both files. Replace the version when checking
 
 After verifying both signatures, compare the bundle's SHA-256 to the signed log's `bundleSha256` for that version. Consumers can use Ebb's [offline verification and chained release log](https://velella.sh/ebb/verify/#trust-model-and-verification) with a package version that supports the bundle's format.
 
+## Verify provenance and rebuild an attested data bundle
+
+For data releases that include `release-provenance.sigstore.json`, use the published tag to resolve the exact source commit. Run these commands in Bash with the GitHub CLI, Git, Node.js 24 and npm installed. Replace `VERSION` with the published data version, including its revision suffix if present.
+
+```bash
+set -euo pipefail
+repo=velella-sh/ebb
+version=VERSION
+tag="data-v$version"
+bundle="ebb-data-$version.json"
+work=$(mktemp -d)
+
+gh release download "$tag" --repo "$repo" --dir "$work" \
+  --pattern "$bundle" --pattern release-provenance.sigstore.json
+git clone --depth 1 --branch "$tag" "https://github.com/$repo.git" "$work/source"
+commit=$(git -C "$work/source" rev-parse HEAD)
+gh attestation verify "$work/$bundle" --bundle "$work/release-provenance.sigstore.json" \
+  --repo "$repo" --signer-workflow "$repo/.github/workflows/data-release.yml" \
+  --source-digest "$commit"
+
+cd "$work/source"
+npm ci
+npm run build --silent
+created_at=$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y-%m-%dT%H:%M:%SZ)
+sequence=$(node -p 'require(process.argv[1]).manifest.sequence' "$work/$bundle")
+args=()
+day=${created_at:0:10}
+day=${day//-/.}
+if [[ "$version" == "$day."* ]]; then args+=(--revision "${version#"$day."}"); fi
+node dist/tools/build-data-bundle.js --created-at "$created_at" --sequence "$sequence" \
+  "${args[@]}" --out "$work/rebuilt.json"
+cmp "$work/$bundle" "$work/rebuilt.json"
+```
+
+`cmp` exits successfully only when the two files are byte-identical. The sequence is taken from the attested bundle because it depends on the signed release log at publication. Per-ecosystem bundles use the same inputs plus `--ecosystem <name>`. Continue using Cosign for the consumer signature and the release log; provenance independently binds the published bytes to the builder and source commit.
+
 ## Verify an npm and GitHub package release
 
 Use the version from a [GitHub release](https://github.com/velella-sh/ebb/releases) that includes the npm tarball, its checksum and its `sigstore.json` attestation. In an empty directory containing no other packages, replace `PACKAGE_VERSION` with that release's version.
@@ -58,6 +94,10 @@ test "$(npm view "@velella/ebb@$version" dist.attestations.provenance.predicateT
 ```
 
 The [package release workflow](https://github.com/velella-sh/ebb/blob/main/.github/workflows/release.yml) checks the source commit as well as the workflow and release tag. It compares the bytes obtained from npm with the tarball it built. It also checks the latest signed data release with the Cosign commands above.
+
+The [release signature audit](https://github.com/velella-sh/ebb/actions/workflows/release-signatures.yml) checks the uploaded payloads, including checksum files and reports. The `.intoto.jsonl` asset is the signed envelope from the verified Sigstore bundle, exposed in the format Scorecard's release check recognizes. Recent releases made before full attestation may have valid signatures but lack original build provenance. Signing downloaded historical bytes cannot establish how those bytes were built.
+
+For the 0.2.5 supply-chain check, the release verification workflow records `metrics/scorecard/after-0.2.5.json` once the public [Scorecard API](https://api.securityscorecards.dev/projects/github.com/velella-sh/ebb) reports a run at or after publication. If the report says the public result is pending, rerun **Verify release** with tag `v0.2.5` after the API updates. Compare the result with `metrics/scorecard/baseline-0.2.5.json`; the snapshot includes the API's reason for each check below 10.
 
 ## Check a release candidate
 

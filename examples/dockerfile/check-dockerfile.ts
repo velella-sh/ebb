@@ -34,12 +34,13 @@ export function parseDockerfile(dockerfilePath: string): DockerBaseImage[] {
     const fromMatch = line.match(/^FROM\s+(?:--[a-z0-9=_-]+\s+)?([^\s]+)(?:\s+AS\s+[^\s]+)?/i);
     if (!fromMatch || !fromMatch[1]) continue;
 
-    const imageRef = fromMatch[1];
+    // A digest pins the bytes while the accompanying tag still gives the lifecycle version.
+    const imageRef = fromMatch[1].split("@", 1)[0]!;
     let image = imageRef;
     let tag = "latest";
 
-    const colonIdx = imageRef.indexOf(":");
-    if (colonIdx !== -1) {
+    const colonIdx = imageRef.lastIndexOf(":");
+    if (colonIdx > imageRef.lastIndexOf("/")) {
       image = imageRef.slice(0, colonIdx);
       tag = imageRef.slice(colonIdx + 1);
     }

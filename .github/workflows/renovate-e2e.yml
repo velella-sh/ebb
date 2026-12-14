@@ -45,7 +45,7 @@ jobs:
           RENOVATE_E2E: '1'
 
   latest:
-    name: Upstream example with latest Renovate
+    name: Upstream example with pinned Renovate
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -61,19 +61,9 @@ jobs:
         run: |
           set -eo pipefail
           {
-            release=$(npm view renovate@latest version dist.integrity --json)
-            version=$(jq -er '.version' <<< "$release")
-            integrity=$(jq -er '."dist.integrity" | select(startswith("sha512-"))' <<< "$release")
-            printf 'Renovate %s (%s)\n\n' "$version" "$integrity"
-            runner=$(mktemp -d "$RUNNER_TEMP/renovate.XXXXXX")
-            npm pack "renovate@$version" --ignore-scripts --silent --pack-destination "$runner"
-            tarball="$runner/renovate-$version.tgz"
-            digest=$(openssl dgst -sha512 -binary "$tarball" | openssl base64 -A)
-            if [ "sha512-$digest" != "$integrity" ]; then
-              printf 'Renovate tarball integrity check failed.\n' >&2
-              exit 1
-            fi
-            npm install --prefix "$runner" --ignore-scripts --no-audit --no-fund "$tarball"
+            runner="$GITHUB_WORKSPACE/tests/renovate/runner"
+            jq -r ' .packages["node_modules/renovate"] | "Renovate \(.version) (\(.integrity))"' "$runner/package-lock.json"
+            npm ci --prefix "$runner" --ignore-scripts --no-audit --no-fund
             npm ci
             npm run build --silent
             node dist/tools/static-api/index.js --created-at 2026-12-05T00:00:00Z
@@ -105,7 +95,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
-          title='Upstream example failed with latest Renovate'
+          title='Upstream example failed with pinned Renovate'
           log="$RUNNER_TEMP/renovate-weekly/renovate-weekly.log"
           body="$RUNNER_TEMP/renovate-weekly-issue.md"
           {
@@ -119,7 +109,7 @@ jobs:
             printf '\n[Workflow run](%s/%s/actions/runs/%s)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID"
           } > "$body"
           issue=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "in:title \"$title\"" \
-            --json number,title --jq 'map(select(.title == "Upstream example failed with latest Renovate")) | first | .number // empty')
+            --json number,title --jq 'map(select(.title == "Upstream example failed with pinned Renovate")) | first | .number // empty')
           if [ -n "$issue" ]; then
             gh issue edit "$issue" --repo "$GITHUB_REPOSITORY" --body-file "$body"
           else

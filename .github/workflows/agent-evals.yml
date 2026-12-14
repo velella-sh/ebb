@@ -78,19 +78,9 @@ jobs:
           node-version: 22
           cache: npm
       - name: Install pinned evaluation CLIs
-        env:
-          CLAUDE_VERSION: ${{ vars.EBB_MCP_EVAL_CLAUDE_VERSION }}
-          CODEX_VERSION: ${{ vars.EBB_MCP_EVAL_CODEX_VERSION }}
         run: |
-          for version in "$CLAUDE_VERSION" "$CODEX_VERSION"; do
-            if ! [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]; then
-              echo 'Both evaluation CLIs require exact version pins.' >&2
-              exit 1
-            fi
-          done
-          npm install --prefix "$RUNNER_TEMP/ebb-agent-cli" --no-audit --no-fund --save-exact \
-            "@anthropic-ai/claude-code@$CLAUDE_VERSION" "@openai/codex@$CODEX_VERSION"
-          echo "$RUNNER_TEMP/ebb-agent-cli/node_modules/.bin" >> "$GITHUB_PATH"
+          npm ci --prefix .github/npm/eval --no-audit --no-fund
+          echo "$GITHUB_WORKSPACE/.github/npm/eval/node_modules/.bin" >> "$GITHUB_PATH"
       - run: npm ci
       - run: npm run build
       - name: Record all MCP tool tasks in both real runners

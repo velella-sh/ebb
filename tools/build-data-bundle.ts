@@ -55,10 +55,11 @@ export async function main(argv: string[]): Promise<void> {
   const out = option(argv, "--out");
   if (out) {
     await mkdir(dirname(resolve(out)), { recursive: true });
-    await writeFile(resolve(out), text);
-    if (isGzip || out.endsWith(".gz")) {
-      const gzPath = out.endsWith(".gz") ? resolve(out) : `${resolve(out)}.gz`;
-      await writeFile(gzPath, compressBundle(text));
+    if (out.endsWith(".gz")) {
+      await writeFile(resolve(out), compressBundle(text));
+    } else {
+      await writeFile(resolve(out), text);
+      if (isGzip) await writeFile(`${resolve(out)}.gz`, compressBundle(text));
     }
   } else {
     process.stdout.write(text);
