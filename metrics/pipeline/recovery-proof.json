@@ -1,0 +1,39 @@
+{
+  "issue": 2196,
+  "recordedOn": "2026-12-14",
+  "repository": "https://github.com/arminazimi/ebb-recovery-proof",
+  "repositoryKind": "trimmed copy of velella-sh/ebb with only the pipeline tools and workflows, not a GitHub fork",
+  "transient": {
+    "forced": "importer job prints a network reset (ECONNRESET) on attempt 1",
+    "failedRun": "https://github.com/arminazimi/ebb-recovery-proof/actions/runs/49315608400",
+    "repairRun": "https://github.com/arminazimi/ebb-recovery-proof/actions/runs/49315645635",
+    "recoveredAttempt": 2,
+    "finalConclusion": "success",
+    "manualSteps": 0
+  },
+  "known": {
+    "forced": "reverify job finds a stale checkpoint cache (stale-cache-key)",
+    "failedRun": "https://github.com/arminazimi/ebb-recovery-proof/actions/runs/49317927144",
+    "repairRun": "https://github.com/arminazimi/ebb-recovery-proof/actions/runs/49317979264",
+    "fix": { "failure": "stale-cache-key", "action": "reset-cache" },
+    "recoveredAttempt": 2,
+    "finalConclusion": "success",
+    "manualSteps": 0
+  },
+  "comparison": {
+    "summaryRun": "https://github.com/arminazimi/ebb-recovery-proof/actions/runs/49318538036",
+    "summaryPullRequest": "https://github.com/arminazimi/ebb-recovery-proof/pull/7",
+    "matches": true,
+    "checked": [
+      { "workflow": "importers.yml", "runs": 2, "successRate": 50, "reruns": 1, "inMetrics": true },
+      { "workflow": "reverify.yml", "runs": 4, "successRate": 75, "reruns": 2, "inMetrics": true },
+      { "workflow": "seed.yml", "runs": 3, "successRate": 100, "reruns": 0, "inMetrics": true }
+    ],
+    "automaticFixes": { "summary": 1, "metricsFixesFile": 1 },
+    "note": "pipeline-health.yml itself: the metrics file lists 3 runs, the summary counts 2 finished runs because the run that built it was still in progress."
+  },
+  "defectsFoundAndFixed": [
+    "The fix record step used hashFiles on a path outside the workspace, so fixes were never recorded.",
+    "The metrics branch push used --force-with-lease without a tracking ref and was rejected when the branch already existed."
+  ]
+}

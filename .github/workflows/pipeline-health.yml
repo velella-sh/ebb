@@ -57,7 +57,7 @@ jobs:
           git add metrics/pipeline docs/data-releases.md
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
             commit -m 'Record pipeline health'
-          git push --force-with-lease origin "HEAD:refs/heads/$branch"
+          git push --force origin "HEAD:refs/heads/$branch"
           if ! gh pr view "$branch" --repo "$GITHUB_REPOSITORY" --json state --jq .state | grep -qx OPEN; then
             gh pr create --repo "$GITHUB_REPOSITORY" --base main --head "$branch" \
               --title 'Record pipeline health' \
@@ -86,11 +86,11 @@ jobs:
           RUN_ID: ${{ github.event.workflow_run.id }}
           RUN_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
           WORKFLOW_FILE: ${{ github.event.workflow_run.path }}
-        run: node dist/tools/pipeline/repair.js "$(basename "$WORKFLOW_FILE")" "$RUN_ID" "$RUN_ATTEMPT" "$RUNNER_TEMP/fix"
+        run: node dist/tools/pipeline/repair.js "$(basename "$WORKFLOW_FILE")" "$RUN_ID" "$RUN_ATTEMPT" "$GITHUB_WORKSPACE/.pipeline-fix"
       - name: Keep the fix record
-        if: ${{ hashFiles(format('{0}/fix/fix.json', runner.temp)) != '' }}
+        if: ${{ hashFiles('.pipeline-fix/fix.json') != '' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: ebb-pipeline-fix-${{ github.event.workflow_run.id }}-${{ github.event.workflow_run.run_attempt }}
-          path: ${{ runner.temp }}/fix/fix.json
+          path: .pipeline-fix/fix.json
           retention-days: 30
