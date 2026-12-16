@@ -12,6 +12,12 @@
     },
     "reason": "These exact Alpine coreutils builds inherit the EOL of their main repository branch. The community repository has a separate cutoff."
   },
+  "amazon-cdk": {
+    "purl": "pkg:npm/aws-cdk",
+    "policy": null,
+    "fields": {},
+    "reason": "CDK CLI versions and construct library release lines are distinct; comparable deadlines have not been established."
+  },
   "angular": {
     "purl": "pkg:npm/%40angular/core",
     "policy": "https://angular.dev/reference/releases",
@@ -26,6 +32,12 @@
     "policy": "https://docs.couchdb.org/en/stable/cve/index.html",
     "fields": {},
     "reason": "The cited security list does not define the historical end of each upstream release line."
+  },
+  "bootstrap": {
+    "purl": "pkg:npm/bootstrap",
+    "policy": null,
+    "fields": {},
+    "reason": "Equivalent upstream release-line deadlines have not been established."
   },
   "bun": {
     "purl": "pkg:github/oven-sh/bun",
@@ -66,6 +78,12 @@
     },
     "reason": "End of extended support is the last supported date; the mainstream cutoff ends active support."
   },
+  "dotnet": {
+    "purl": "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-x64",
+    "policy": null,
+    "fields": {},
+    "reason": "The upstream schedule covers .NET releases; equivalence with the specific runtime package rules has not been established."
+  },
   "drupal": {
     "purl": "pkg:docker/library/drupal",
     "policy": "https://www.drupal.org/about/core/policies/core-release-cycles/schedule",
@@ -87,11 +105,29 @@
     },
     "reason": "End of maintenance ends upstream support; active support ends when a line enters maintenance."
   },
+  "express": {
+    "purl": "pkg:npm/express",
+    "policy": null,
+    "fields": {},
+    "reason": "Equivalent upstream release-line deadlines have not been established."
+  },
   "go": {
     "purl": "pkg:docker/library/golang",
     "policy": "https://go.dev/doc/devel/release#policy",
     "fields": {},
     "reason": "The identifier registry joins the official Go image; the Go policy defines maintenance of the Go runtime."
+  },
+  "hibernate-orm": {
+    "purl": "pkg:maven/org.hibernate/hibernate-core",
+    "policy": null,
+    "fields": {},
+    "reason": "Equivalent upstream release-line deadlines have not been established."
+  },
+  "jquery": {
+    "purl": "pkg:npm/jquery",
+    "policy": null,
+    "fields": {},
+    "reason": "Equivalent upstream release-line deadlines have not been established."
   },
   "kubernetes": {
     "purl": "pkg:github/kubernetes/kubernetes",
@@ -143,6 +179,12 @@
       "support": ["end-of-active-support"]
     },
     "reason": "EOL is the last supported point of the major line; Maintenance LTS starts after Active LTS."
+  },
+  "nuxt": {
+    "purl": "pkg:npm/nuxt",
+    "policy": null,
+    "fields": {},
+    "reason": "Equivalent upstream release-line deadlines have not been established."
   },
   "php": {
     "purl": "pkg:generic/php",

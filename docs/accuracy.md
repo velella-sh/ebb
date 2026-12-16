@@ -45,7 +45,7 @@ Ebb bundled data 2026.12.04 · endoflife.date fetched 2026-12-05T00:06:21.327Z
 - Agreement including coarser dates was **88.8%** (87/98).
 - [Download the raw benchmark JSON](https://raw.githubusercontent.com/velella-sh/ebb/main/metrics/accuracy/2026-12.json).
 
-- Reproduce this report with `node dist/tools/accuracy/compare.js metrics/accuracy/endoflife-2026-12.json metrics/accuracy/2026-12.json` and `node dist/tools/accuracy/page.js metrics/accuracy/2026-12.json`.
+- Reproduce this report with `node dist/tools/accuracy/compare.js metrics/accuracy/endoflife-2026-12.json metrics/accuracy/2026-12.json --recorded` and `node dist/tools/accuracy/page.js metrics/accuracy/2026-12.json`.
 
 ### Outcomes
 

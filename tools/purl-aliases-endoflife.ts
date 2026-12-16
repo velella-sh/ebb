@@ -205,7 +205,7 @@ async function main() {
       ? { now: new Date(date), fetchText: () => readFile(values.input!, "utf8") }
       : liveContext(new Date(date));
     const products = readProducts(await fetchJson<unknown>(context, PRODUCTS_URL));
-    const merged = mergePublishedIdentifiers(products, keys, canonicalByPurl, existing.aliases, date);
+    const merged = mergePublishedIdentifiers(products, aliasKeys, canonicalByPurl, existing.aliases, date);
     aliases = merged.aliases;
     merged.notes.forEach((note) => console.error(note));
     if (values["products-output"]) {

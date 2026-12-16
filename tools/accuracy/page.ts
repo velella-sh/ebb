@@ -36,7 +36,7 @@ export function renderPage(page: string, report: Report, raw: string, triage: Ju
     `- Agreement including coarser dates was **${rate(counts.agree + counts["agree at coarser precision"], compared)}** (${counts.agree + counts["agree at coarser precision"]}/${compared}).`,
     `- [Download the raw benchmark JSON](https://raw.githubusercontent.com/velella-sh/ebb/main/metrics/accuracy/${raw}).`,
     "",
-    `- Reproduce this report with \`node dist/tools/accuracy/compare.js metrics/accuracy/endoflife-${raw} metrics/accuracy/${raw}\` and \`node dist/tools/accuracy/page.js metrics/accuracy/${raw}\`.`,
+    `- Reproduce this report with \`node dist/tools/accuracy/compare.js metrics/accuracy/endoflife-${raw} metrics/accuracy/${raw} --recorded\` and \`node dist/tools/accuracy/page.js metrics/accuracy/${raw}\`.`,
     "",
     "### Outcomes",
     "",

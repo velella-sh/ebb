@@ -50,7 +50,8 @@ export async function checkAccuracy(ref: string, summaryPath?: string) {
     const snapshot = join(temp, "snapshot.json");
     const report = join(temp, "candidate.json");
     await writeFile(snapshot, baseline.snapshot);
-    execFileSync(process.execPath, ["dist/tools/accuracy/compare.js", snapshot, report]);
+    // The baseline predates aliases added since it was captured. Verify its exact inventory and hashes below.
+    execFileSync(process.execPath, ["dist/tools/accuracy/compare.js", snapshot, report, "--recorded"]);
     const candidate = JSON.parse(await readFile(report, "utf8")) as Report;
     if (JSON.stringify(candidate.responseHashes) !== JSON.stringify(baseline.report.responseHashes))
       throw new Error("Recorded accuracy report and upstream snapshot do not match.");
