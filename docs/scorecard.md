@@ -10,23 +10,23 @@ The [release-trust roadmap](https://github.com/velella-sh/ebb/issues/669) sets a
 The weekly watcher records the [OpenSSF API response](https://api.securityscorecards.dev/projects/github.com/velella-sh/ebb) in `metrics/scorecard.json`. A dash means the engine could not score the check. The release workflow requires a public score of at least 7 and a report published in the past seven days.
 
 <!-- scorecard-table:start -->
-Score **7.5** for `92a5745`, published `2026-12-07T14:59:22Z`.
+Score **7.7** for `7849c70`, published `2026-12-15T02:02:44Z`.
 
 | Check | Score |
 | --- | ---: |
 | Binary-Artifacts | 10 |
-| Branch-Protection | 3 |
+| Branch-Protection | 4 |
 | CI-Tests | 10 |
 | CII-Best-Practices | 0 |
 | Code-Review | 0 |
-| Contributors | 6 |
+| Contributors | 10 |
 | Dangerous-Workflow | 10 |
 | Dependency-Update-Tool | 10 |
 | Fuzzing | 10 |
 | License | 10 |
 | Maintained | 0 |
 | Packaging | 10 |
-| Pinned-Dependencies | 8 |
+| Pinned-Dependencies | 9 |
 | SAST | 9 |
 | Security-Policy | 10 |
 | Signed-Releases | 8 |

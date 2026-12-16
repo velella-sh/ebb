@@ -6,7 +6,7 @@ permalink: /accuracy/
 
 # Lifecycle date benchmark
 
-This benchmark compares Ebb and endoflife.date by product, release cycle, and date field. The [method mapping](https://github.com/velella-sh/ebb/blob/main/tools/accuracy/mapping.json) chooses the Ebb identity, lifecycle events, and vendor policy for each product. It pins an exact `coreutils` build from Alpine's main repository and an exact RHEL `tar` build for each tested release. It records why a phase is excluded when the meanings cannot be aligned with confidence.
+This benchmark compares Ebb and endoflife.date by product, release cycle, and date field. The [method mapping](https://github.com/velella-sh/ebb/blob/main/tools/accuracy/mapping.json) chooses the Ebb identity, lifecycle events, and vendor policy for each product. It pins an exact `coreutils` build from Alpine's main repository and an exact Debian or RHEL `tar` build for each tested release. It records why a phase is excluded when the meanings cannot be aligned with confidence.
 
 The API's `eolFrom`, `eoasFrom`, and `eoesFrom` fields correspond to the benchmark's `eol`, `support`, and `extendedSupport` fields. The comparison uses the matching Ebb rules' deadlines and keeps their IDs and source links. For a rule covering several lines, only an explicit line deadline counts for an individual line. If Ebb returns conflicting dates, the row is not comparable. An absent date is missing evidence, and a row with no dates on either side is not comparable.
 
@@ -40,9 +40,9 @@ The initial merge gate replays the December snapshot against the registry after 
 
 Ebb bundled data 2026.12.04 · endoflife.date fetched 2026-12-05T00:06:21.327Z
 
-- Compared **95** of **1821** rows across **36** mapped products.
-- Exact-day agreement was **83.2%** (79/95).
-- Agreement including coarser dates was **88.4%** (84/95).
+- Compared **98** of **1875** rows across **37** mapped products.
+- Exact-day agreement was **83.7%** (82/98).
+- Agreement including coarser dates was **88.8%** (87/98).
 - [Download the raw benchmark JSON](https://raw.githubusercontent.com/velella-sh/ebb/main/metrics/accuracy/2026-12.json).
 
 - Reproduce this report with `node dist/tools/accuracy/compare.js metrics/accuracy/endoflife-2026-12.json metrics/accuracy/2026-12.json` and `node dist/tools/accuracy/page.js metrics/accuracy/2026-12.json`.
@@ -51,12 +51,12 @@ Ebb bundled data 2026.12.04 · endoflife.date fetched 2026-12-05T00:06:21.327Z
 
 | Outcome | Rows |
 | --- | ---: |
-| Agree | 79 |
+| Agree | 82 |
 | Agree at coarser precision | 5 |
 | Differ | 11 |
 | Missing in Ebb | 298 |
 | Missing in endoflife.date | 3 |
-| Not comparable | 1425 |
+| Not comparable | 1476 |
 
 ### Results by product
 
@@ -115,6 +115,14 @@ Ebb bundled data 2026.12.04 · endoflife.date fetched 2026-12-05T00:06:21.327Z
 | eol | 0 | 0 | 0 | 0 | 0 | 22 |
 | support | 0 | 0 | 0 | 0 | 0 | 22 |
 | extendedSupport | 0 | 0 | 0 | 0 | 0 | 22 |
+
+#### debian
+
+| Date field | Agree | Agree at coarser precision | Differ | Missing in Ebb | Missing in endoflife.date | Not comparable |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| eol | 3 | 0 | 0 | 0 | 0 | 15 |
+| support | 0 | 0 | 0 | 0 | 0 | 18 |
+| extendedSupport | 0 | 0 | 0 | 0 | 0 | 18 |
 
 #### deno
 

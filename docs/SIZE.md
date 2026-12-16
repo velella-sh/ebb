@@ -89,3 +89,5 @@ Reverifying another 178 backlog rules in #1862 increased the gzip all-rules resp
 The RHEL package cohort adds exact RPM build lists, source references, and review trails. With that cohort, the gzip all-rules response measured 550,916 bytes and the gzipped Worker bundle measured 538,312 bytes. Their limits are 554,000 bytes and 528 KiB, respectively.
 
 The Alpine package cohort raised those measurements to 557,185 bytes and 545,135 bytes. The corresponding limits are 560,500 bytes and 536 KiB.
+
+With the Debian package cohort, the gzip all-rules response and gzipped Worker bundle have limits of 565,500 bytes and 542 KiB, respectively.

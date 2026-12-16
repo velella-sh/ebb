@@ -8,11 +8,17 @@ import {
   alpinePackageEvidence,
   alpinePackageUrl,
   alpineReleases,
+  debianEvidenceFromBody,
+  debianPackageUrl,
+  debianReleases,
   distroPackageSources,
+  isUbuntuPackageUrl,
   packageDrafts,
   redhatEvidenceFromPages,
   redhatPackageUrl,
   redhatReleases,
+  ubuntuPackagePages,
+  ubuntuReleases,
 } from "../../importers/distro-packages.js";
 import { vendorPageDrafts, vendorPageImporters, vendorPages } from "../../importers/vendor-page.js";
 import type { Capture } from "./claim.js";
@@ -32,6 +38,8 @@ export function vendorArchiveName(url: string, digest: string) {
 export function vendorArchiveMatches(source: string, capture: Capture) {
   return (
     (vendorUrls.has(source) ||
+      isUbuntuPackageUrl(source) ||
+      /^https:\/\/sources\.debian\.org\/api\/src\/[a-z0-9][a-z0-9+.-]*\/$/u.test(source) ||
       source === distroPackageSources.redhat.url ||
       /^https:\/\/raw\.githubusercontent\.com\/alpinelinux\/aports\/\d+\.\d+-stable\/(?:main|community)\/[\w.+-]+\/APKBUILD$/u.test(
         source,
@@ -52,6 +60,24 @@ function citedVendorArchive(rule: RegistryV2Rule, url: string, captures: Readonl
   return capture && vendorArchiveMatches(url, capture) ? capture : undefined;
 }
 
+function debianPackageClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  const { name } = parsePurl(rule.purl);
+  if (!rule.deadline) return;
+  const lifecycle = citedVendorArchive(rule, distroPackageSources.debian.url, captures);
+  const versions = citedVendorArchive(rule, debianPackageUrl(name), captures);
+  if (!lifecycle || !versions) return;
+  try {
+    const day = rule.event === "scheduled-end-of-life" ? rule.deadline : "9999-12-31";
+    const releases = debianReleases(lifecycle.body, lifecycle.at);
+    const evidence = debianEvidenceFromBody(name, releases, versions.body);
+    if (packageDrafts("debian", name, evidence, day).some((draft) => sameClaim(rule, draft))) {
+      return { authoritative: true, date: true, location: `${lifecycle.url} and ${versions.url}` };
+    }
+  } catch {
+    // An incomplete or malformed capture cannot establish the claim.
+  }
+}
+
 function alpinePackageClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
   const { type, namespace, name } = parsePurl(rule.purl);
   if (type !== "apk" || namespace !== "alpine" || !rule.deadline) return;
@@ -70,6 +96,30 @@ function alpinePackageClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, 
     if (locations.length !== rule.sources.length) return;
     const day = rule.event === "scheduled-end-of-life" ? rule.deadline : "9999-12-31";
     if (packageDrafts("alpine", name, evidence, day).some((draft) => sameClaim(rule, draft)))
+      return { authoritative: true, date: true, location: locations.join(" and ") };
+  } catch {
+    // An incomplete or malformed capture cannot establish the claim.
+  }
+}
+
+function ubuntuPackageClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  const { type, namespace, name } = parsePurl(rule.purl);
+  if (type !== "deb" || namespace !== "ubuntu" || !rule.deadline) return;
+  const lifecycle = citedVendorArchive(rule, distroPackageSources.ubuntu.url, captures);
+  if (!lifecycle) return;
+  try {
+    const releases = ubuntuReleases(lifecycle.body, lifecycle.at);
+    const pages = ubuntuPackagePages(name, releases);
+    const locations = [lifecycle.url];
+    let page = pages.next();
+    while (!page.done) {
+      const capture = citedVendorArchive(rule, page.value, captures);
+      if (!capture) return;
+      locations.push(capture.url);
+      page = pages.next(capture.body);
+    }
+    const day = rule.event === "scheduled-end-of-life" ? rule.deadline : "9999-12-31";
+    if (packageDrafts("ubuntu", name, page.value, day).some((draft) => sameClaim(rule, draft)))
       return { authoritative: true, date: true, location: locations.join(" and ") };
   } catch {
     // An incomplete or malformed capture cannot establish the claim.
@@ -103,7 +153,9 @@ function redhatPackageClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, 
 }
 
 export function vendorFeedClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  if (rule.purl.startsWith("pkg:deb/debian/")) return debianPackageClaim(rule, captures);
   if (rule.purl.startsWith("pkg:apk/alpine/")) return alpinePackageClaim(rule, captures);
+  if (rule.purl.startsWith("pkg:deb/ubuntu/")) return ubuntuPackageClaim(rule, captures);
   if (rule.purl.startsWith("pkg:rpm/redhat/")) return redhatPackageClaim(rule, captures);
   for (const { url, archiveUrl } of rule.sources) {
     const capture = captures.get(archiveUrl ?? url);
