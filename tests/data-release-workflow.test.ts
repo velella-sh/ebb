@@ -59,7 +59,21 @@ test("it releases on data tags and weekly schedule, and a manual run is a dry ru
   assert.equal(workflow.on.schedule, undefined);
   assert.ok(schedule.on.schedule?.some(({ cron }) => cron === "17 5 * * 1"));
   assert.equal(schedule.jobs["data-release"]?.uses, "./.github/workflows/data-release.yml");
-  assert.equal(schedule.jobs["data-release"]?.needs, "wait-for-importers");
+  const order = [
+    "sources",
+    "reverify",
+    "review-trail",
+    "vendor-drift",
+    "wait-for-refresh",
+    "importers",
+    "wait-for-importers",
+    "data-release",
+  ];
+  for (const [index, name] of order.entries()) {
+    assert.ok(schedule.jobs[name], `${name} is part of the weekly schedule`);
+    assert.equal(schedule.jobs[name].needs, order[index - 1]);
+  }
+  assert.equal(schedule.jobs["data-release"]?.with?.source_run, "${{ github.run_id }}");
   const version = job.steps.find(({ id }) => id === "version");
   assert.equal(version?.if, "steps.check_needed.outputs.needed == 'changed' || github.event_name != 'schedule'");
   assert.equal(version?.env?.DRY_RUN, "${{ inputs.dry_run }}");

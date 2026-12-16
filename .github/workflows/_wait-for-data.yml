@@ -16,6 +16,7 @@ jobs:
       - name: Wait for each proposed data update to reach main
         env:
           GH_TOKEN: ${{ github.token }}
+          EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
         run: |
           set -euo pipefail
           started=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
@@ -35,14 +36,29 @@ jobs:
             page=$((page + 1))
           done
           for number in "${numbers[@]}"; do
+            updated_head=
             while :; do
-              status=$(gh api "repos/$GITHUB_REPOSITORY/pulls/$number" --jq 'if .merged then "merged" else .state end')
+              pr=$(gh pr view "$number" --repo "$GITHUB_REPOSITORY" \
+                --json state,headRefOid,mergeStateStatus,autoMergeRequest,mergeCommit)
+              status=$(jq -r .state <<< "$pr")
               case "$status" in
-                merged)
-                  printf 'Merged data: %s/%s/pull/%s\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$number" >> "$GITHUB_STEP_SUMMARY"
+                MERGED)
+                  merged=$(jq -er '.mergeCommit.oid' <<< "$pr")
+                  printf 'Merged data: %s/%s/pull/%s (%s)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$number" "$merged" \
+                    | tee -a "$GITHUB_STEP_SUMMARY"
                   break
                   ;;
-                open) sleep 30 ;;
+                OPEN)
+                  # Strict checks require a newer main after another data PR merges.
+                  # Updating with the data automation credential triggers those checks again.
+                  head=$(jq -r '.headRefOid' <<< "$pr")
+                  if [[ "$head" != "$updated_head" ]] && jq -e '.mergeStateStatus == "BEHIND" and .autoMergeRequest != null' <<< "$pr" >/dev/null; then
+                    GH_TOKEN="${EBB_AUTOMATION_TOKEN:?Data automation credential required to update a behind data pull request}" \
+                      gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$number/update-branch" -f expected_head_sha="$head"
+                    updated_head="$head"
+                  fi
+                  sleep 30
+                  ;;
                 *) echo "::error::Data pull request #$number closed without merging"; exit 1 ;;
               esac
             done

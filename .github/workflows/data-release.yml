@@ -61,7 +61,7 @@ jobs:
           fi
           printf 'Data release checkout: [%s](%s/%s/commit/%s)\n' \
             "$(git rev-parse HEAD)" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$(git rev-parse HEAD)" \
-            >> "$GITHUB_STEP_SUMMARY"
+            | tee -a "$GITHUB_STEP_SUMMARY"
 
       - uses: ./.github/actions/setup
         with:
