@@ -1,0 +1,140 @@
+{
+  "weekEnding": "2026-12-16",
+  "pipelines": [
+    {
+      "workflow": "action-canary.yml",
+      "runs": 1,
+      "successRate": 100,
+      "reruns": 0,
+      "medianSeconds": 187
+    },
+    {
+      "workflow": "aliases.yml",
+      "runs": 1,
+      "successRate": 100,
+      "reruns": 0,
+      "medianSeconds": 38
+    },
+    {
+      "workflow": "archive-sources.yml",
+      "runs": 1,
+      "successRate": 100,
+      "reruns": 0,
+      "medianSeconds": 294
+    },
+    {
+      "workflow": "codeql.yml",
+      "runs": 1,
+      "successRate": 100,
+      "reruns": 0,
+      "medianSeconds": 126
+    },
+    {
+      "workflow": "data-release.yml",
+      "runs": 1,
+      "successRate": 0,
+      "reruns": 0,
+      "medianSeconds": 492
+    },
+    {
+      "workflow": "declare-outreach.yml",
+      "runs": 1,
+      "successRate": 100,
+      "reruns": 0,
+      "medianSeconds": 23
+    },
+    {
+      "workflow": "deploy-site.yml",
+      "runs": 1,
+      "successRate": 100,
+      "reruns": 0,
+      "medianSeconds": 759
+    },
+    {
+      "workflow": "fuzz.yml",
+      "runs": 1,
+      "successRate": 100,
+      "reruns": 0,
+      "medianSeconds": 27
+    },
+    {
+      "workflow": "importers.yml",
+      "runs": 3,
+      "successRate": 0,
+      "reruns": 0,
+      "medianSeconds": 11514
+    },
+    {
+      "workflow": "pipeline-health.yml",
+      "runs": 1,
+      "successRate": 100,
+      "reruns": 0,
+      "medianSeconds": 336
+    },
+    {
+      "workflow": "quickstart-time.yml",
+      "runs": 1,
+      "successRate": 0,
+      "reruns": 0,
+      "medianSeconds": 111
+    },
+    {
+      "workflow": "release-signatures.yml",
+      "runs": 3,
+      "successRate": 0,
+      "reruns": 0,
+      "medianSeconds": 57
+    },
+    {
+      "workflow": "renovate-e2e.yml",
+      "runs": 1,
+      "successRate": 100,
+      "reruns": 0,
+      "medianSeconds": 51
+    },
+    {
+      "workflow": "reverify.yml",
+      "runs": 3,
+      "successRate": 100,
+      "reruns": 0,
+      "medianSeconds": 228
+    },
+    {
+      "workflow": "scorecard-watch.yml",
+      "runs": 1,
+      "successRate": 100,
+      "reruns": 0,
+      "medianSeconds": 35
+    },
+    {
+      "workflow": "scorecard.yml",
+      "runs": 1,
+      "successRate": 100,
+      "reruns": 0,
+      "medianSeconds": 49
+    },
+    {
+      "workflow": "sources.yml",
+      "runs": 3,
+      "successRate": 100,
+      "reruns": 0,
+      "medianSeconds": 368
+    },
+    {
+      "workflow": "tide-report.yml",
+      "runs": 1,
+      "successRate": 100,
+      "reruns": 0,
+      "medianSeconds": 10
+    },
+    {
+      "workflow": "vendor-drift.yml",
+      "runs": 1,
+      "successRate": 100,
+      "reruns": 0,
+      "medianSeconds": 207
+    }
+  ],
+  "automaticFixes": 0,
+  "importersOff": []
+}
