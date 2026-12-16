@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "stdout": "### Ebb Lifecycle Bridge Summary (trivy)\n\nTarget: target\nScanner: trivy (0.60.0)\n\n| Metric | Count |\n| :--- | :--- |\n| **Total Checked** | 0 |\n| ❌ **end-of-life** | 0 |\n| ❌ **deprecated** | 0 |\n| ❓ **unknown** | 0 |\n| ⚠️ **without purl** | 0 |\n\n> ⚠️ **Warning**: Trivy report was generated without --list-all-pkgs; only packages with detected vulnerabilities were reported (or package inventory was omitted).\n\nNo lifecycle issues (end-of-life or deprecated) detected.\n",
+  "stderr": ""
+}

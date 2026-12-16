@@ -9,7 +9,7 @@ export const ENDOFLIFE_API = "https://endoflife.date/api/v1/products";
  * Products drafted by this importer. `firstMajor` keeps weekly drafts to the lines the detector can
  * meet in a modern Compose or Terraform file; raise or lower it when the registry's range changes.
  */
-export const PRODUCTS = [
+const PRODUCTS = [
   { name: "mongodb", slug: "mongodb", label: "MongoDB Server", firstMajor: 4 },
   { name: "redis", slug: "redis", label: "Redis", firstMajor: 5 },
 ] as const;

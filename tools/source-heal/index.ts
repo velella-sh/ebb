@@ -10,7 +10,7 @@ import { findRelocatedSource } from "./relocate.js";
 
 export const SOURCE_HEAL_SCHEMA = "ebb.source-heal.v1" as const;
 
-export interface HealCandidate {
+interface HealCandidate {
   type: "relocated" | "archive";
   url: string;
   method: string;

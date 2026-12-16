@@ -17,9 +17,9 @@ import { packageMetadataUrl, purlFor, NPM_NAME } from "./npm.js";
 import { PYPI_NAME, normalizeProject } from "./pypi.js";
 import { fetchJson, ImporterError, type ImporterContext } from "./types.js";
 
-export const RELEASE_METADATA_SCHEMA = "ebb.release-metadata.v1" as const;
+const RELEASE_METADATA_SCHEMA = "ebb.release-metadata.v1" as const;
 
-export interface ReleaseMetadataRow {
+interface ReleaseMetadataRow {
   purl: string;
   source: { url: string; accessedAt: string };
   releases: { version: string; releasedAt: string }[];
@@ -68,7 +68,7 @@ function newest(releases: ReleaseMetadataRow["releases"], limit: number | undefi
   return limit === undefined ? sorted : sorted.slice(0, limit);
 }
 
-export function npmReleases(packument: NpmTimes, limit?: number): ReleaseMetadataRow["releases"] {
+function npmReleases(packument: NpmTimes, limit?: number): ReleaseMetadataRow["releases"] {
   const releases: ReleaseMetadataRow["releases"] = [];
   for (const version of Object.keys(packument.versions ?? {})) {
     const releasedAt = dayOf(packument.time?.[version]);
@@ -77,7 +77,7 @@ export function npmReleases(packument: NpmTimes, limit?: number): ReleaseMetadat
   return newest(releases, limit);
 }
 
-export function pypiReleases(json: PypiJson, limit?: number): ReleaseMetadataRow["releases"] {
+function pypiReleases(json: PypiJson, limit?: number): ReleaseMetadataRow["releases"] {
   const releases: ReleaseMetadataRow["releases"] = [];
   for (const [version, files] of Object.entries(json.releases ?? {})) {
     const days = files.map((file) => dayOf(file.upload_time_iso_8601)).filter((day): day is string => !!day);
@@ -87,7 +87,7 @@ export function pypiReleases(json: PypiJson, limit?: number): ReleaseMetadataRow
   return newest(releases, limit);
 }
 
-export async function npmRow(context: ImporterContext, name: string, limit?: number): Promise<ReleaseMetadataRow> {
+async function npmRow(context: ImporterContext, name: string, limit?: number): Promise<ReleaseMetadataRow> {
   if (!NPM_NAME.test(name)) throw new ImporterError(`Not an npm package name: ${name}`);
   const observedAt = isoDate(context.now);
   const url = packageMetadataUrl(name);
@@ -120,7 +120,7 @@ export async function npmRow(context: ImporterContext, name: string, limit?: num
   return row;
 }
 
-export async function pypiRow(context: ImporterContext, name: string, limit?: number): Promise<ReleaseMetadataRow> {
+async function pypiRow(context: ImporterContext, name: string, limit?: number): Promise<ReleaseMetadataRow> {
   if (!PYPI_NAME.test(name)) throw new ImporterError(`Not a PyPI project name: ${name}`);
   const normalized = normalizeProject(name);
   const url = `https://pypi.org/pypi/${normalized}/json`;

@@ -1,0 +1,5 @@
+{
+  "exit": 1,
+  "stdout": "✖ pkg:npm/request@2.88.2: deprecated\n  Rule: npm.package.request.deprecated\n  Lifecycle evidence: https://velella.sh/ebb/rules/npm-package-request-deprecated/\n  Confidence: tentative\n  Event: deprecated (2020-02-11)\n  Replacement: Native fetch or a maintained HTTP client\n  Sources:\n    - https://www.npmjs.com/package/request\n  Rule: osv.npm.request\n  Lifecycle evidence: https://velella.sh/ebb/rules/osv-npm-request/\n  Confidence: tentative\n  Event: deprecated\n  Sources:\n    - https://osv.dev/vulnerability/GHSA-p8p7-x288-28g6\n\nData: pinned (2026.12.04), 11d old (reviewed 2026-12-04)\n",
+  "stderr": ""
+}

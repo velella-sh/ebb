@@ -19,7 +19,7 @@ export interface KeyResult {
 
 export type Runner = (argv: string[], env: Record<string, string>) => { status: number | null; output: string };
 
-export function sha256(path: string): string {
+function sha256(path: string): string {
   return createHash("sha256").update(readFileSync(path)).digest("hex");
 }
 

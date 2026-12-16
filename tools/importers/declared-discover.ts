@@ -111,7 +111,7 @@ function liveSearch(token: string): ImporterContext {
 }
 
 /** Count the projects that publish a declaration today. This reads public registries and GitHub. */
-export async function baseline(out: string, limit?: number) {
+async function baseline(out: string, limit?: number) {
   const { autoCandidates, readSelection } = await import("./declared-candidates.js");
   const { declaredBaseline } = await import("./declared-validate.js");
   const { liveContext } = await import("./run.js");

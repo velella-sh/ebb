@@ -5,7 +5,7 @@ import type { DraftRule, Importer } from "./types.js";
 
 /** Machine-readable branch states that back https://www.php.net/supported-versions.php and eol.php. */
 export const PHP_BRANCHES_URL = "https://www.php.net/releases/branches.php";
-export const PHP_SUPPORTED_VERSIONS_URL = "https://www.php.net/supported-versions.php";
+const PHP_SUPPORTED_VERSIONS_URL = "https://www.php.net/supported-versions.php";
 
 /**
  * Release lines older than this are skipped so weekly drafts stay aligned with the curated PHP

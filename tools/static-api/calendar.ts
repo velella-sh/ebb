@@ -13,9 +13,9 @@ import { isIsoDate, type RegistryV2Rule } from "../../src/registry.js";
 import { addDays, addMonths } from "../../src/upcoming.js";
 
 /** Events older than this stay out of the aggregate feeds. */
-export const CALENDAR_LOOKBACK_DAYS = 30;
+const CALENDAR_LOOKBACK_DAYS = 30;
 /** How far ahead the aggregate feeds look, measured from the data date. */
-export const CALENDAR_AHEAD_MONTHS = 24;
+const CALENDAR_AHEAD_MONTHS = 24;
 
 export interface WriteCalendarsOptions {
   outDir: string;
@@ -26,7 +26,7 @@ export interface WriteCalendarsOptions {
   createdAt: string;
 }
 
-export function calendarFeedPath(purl: string): string {
+function calendarFeedPath(purl: string): string {
   return `calendar/${purlToApiPath(purl).replace(/\.json$/, ".ics")}`;
 }
 

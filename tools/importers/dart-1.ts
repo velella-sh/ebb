@@ -2,8 +2,8 @@ import { formatPurl } from "../../src/purl.js";
 import { fetchJson, ImporterError } from "./types.js";
 import type { DraftRule, Importer } from "./types.js";
 
-export const PUB_API = "https://pub.dev/api/packages";
-export const PUB_REPOSITORY_SPEC = "https://github.com/dart-lang/pub/blob/master/doc/repository-spec-v2.md";
+const PUB_API = "https://pub.dev/api/packages";
+const PUB_REPOSITORY_SPEC = "https://github.com/dart-lang/pub/blob/master/doc/repository-spec-v2.md";
 export const PUB_ACCEPT = "application/vnd.pub.v2+json";
 
 /** Direct packages selected for lifecycle review. Keep this small, sorted, and evidence-driven. */

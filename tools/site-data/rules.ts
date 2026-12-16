@@ -4,14 +4,14 @@ import { addDays } from "../../src/upcoming.js";
 import { deriveRuleSlug, type SlugTracker } from "./slug.js";
 import { buildRuleText } from "./text.js";
 
-export interface RuleLinks {
+interface RuleLinks {
   component: string;
   replacementComponent?: string | undefined;
   apiUrl: string;
   sourcePath: string;
 }
 
-export interface RuleDates {
+interface RuleDates {
   deadline?: string | null | undefined;
   announced?: string | null | undefined;
   observedAt?: string | null | undefined;
@@ -43,7 +43,7 @@ export interface RuleRecord {
 /**
  * Format migration guidance object into clean Markdown without modifying or shortening any text.
  */
-export function migrationToMarkdown(guidance: MigrationGuidance): string {
+function migrationToMarkdown(guidance: MigrationGuidance): string {
   const sections: string[] = [];
 
   if (guidance.constraints && guidance.constraints.length > 0) {

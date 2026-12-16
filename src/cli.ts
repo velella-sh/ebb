@@ -1,375 +1,17 @@
 #!/usr/bin/env node
-import { existsSync, readFileSync } from "node:fs";
-import { basename, join, resolve } from "node:path";
+import { basename, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { pathToFileURL } from "node:url";
-import { defaultCacheDirectory } from "./cache-paths.js";
-import type { VerifiedSigner } from "./verify.js";
-import type { CheckResult } from "./check.js";
-import type { RegistryV2Rule } from "./registry.js";
-import { resolveCandidateRules, statusFromMatches } from "./check-core.js";
-import type { CheckAllItem, CheckAllResult } from "./check-all.js";
 import { createColors, isColorSupported } from "./cli/format/color.js";
-import {
-  formatCheckAllText,
-  formatCheckText,
-  formatForecastText,
-  formatRecentText,
-  formatReplacementText,
-  formatRulesText,
-  formatUpcomingText,
-} from "./cli/format/text.js";
-import {
-  formatCheckAllMarkdown,
-  formatCheckMarkdown,
-  formatForecastMarkdown,
-  formatRecentMarkdown,
-  formatReplacementMarkdown,
-  formatRulesMarkdown,
-  formatStaleMarkdown,
-  formatUpcomingMarkdown,
-} from "./cli/format/markdown.js";
-import type { SyftCheckItem, SyftDocument } from "./xeol/index.js";
-import type { ScannerBridgeInput } from "./bridge/index.js";
 import { EbbError, type EbbErrorCode } from "./errors.js";
 import { wantsJson, writeCliError } from "./cli/errors.js";
 import { HELP_TEXT } from "./cli/help.js";
-import { formatPurl, parsePurl } from "./purl.js";
-import type { RuleEvent } from "./rules-for.js";
 import { VERSION } from "./version.js";
+import { commandOptions, type CliIo, type CommandContext } from "./cli/context.js";
 
-export interface CliIo {
-  stdout: { write(str: string): unknown };
-  stderr: { write(str: string): unknown };
-  stdin?: AsyncIterable<string | Buffer>;
-}
-
-export function extractPurlAndVersion(
-  purlInput: string,
-  explicitVersion?: string,
-): { purl: string; version?: string | undefined } {
-  const trimmed = purlInput.trim();
-  if (explicitVersion && explicitVersion.trim()) {
-    if (trimmed.toLowerCase().startsWith("pkg:")) {
-      try {
-        const parsed = parsePurl(trimmed);
-        delete parsed.version;
-        return { purl: formatPurl(parsed), version: explicitVersion.trim() };
-      } catch {
-        // Fall back to stripping after '@'
-        const atIdx = trimmed.lastIndexOf("@");
-        const clean = atIdx !== -1 ? trimmed.slice(0, atIdx) : trimmed;
-        return { purl: clean, version: explicitVersion.trim() };
-      }
-    }
-    return { purl: trimmed, version: explicitVersion.trim() };
-  }
-
-  if (trimmed.toLowerCase().startsWith("pkg:")) {
-    try {
-      const parsed = parsePurl(trimmed);
-      if (parsed.version) {
-        const ver = parsed.version;
-        delete parsed.version;
-        return { purl: formatPurl(parsed), version: ver };
-      }
-    } catch {
-      const atIdx = trimmed.lastIndexOf("@");
-      if (atIdx !== -1) {
-        return { purl: trimmed.slice(0, atIdx), version: trimmed.slice(atIdx + 1) || undefined };
-      }
-    }
-  }
-
-  return { purl: trimmed, version: undefined };
-}
-
-export function parseCheckAllInput(content: string): CheckAllItem[] {
-  const trimmed = content.trim();
-  if (!trimmed) return [];
-
-  if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
-    try {
-      const parsed = JSON.parse(trimmed) as unknown;
-      if (Array.isArray(parsed)) {
-        return parsed.map((item) => {
-          if (typeof item === "string") {
-            const { purl, version } = extractPurlAndVersion(item);
-            return { purl, version: version ?? "" };
-          }
-          if (typeof item === "object" && item !== null) {
-            const obj = item as Record<string, unknown>;
-            const purlStr = typeof obj.purl === "string" ? obj.purl : "";
-            const verStr = typeof obj.version === "string" ? obj.version : undefined;
-            const { purl, version } = extractPurlAndVersion(purlStr, verStr);
-            return { purl, version: version ?? "" };
-          }
-          return { purl: String(item), version: "" };
-        });
-      }
-      if (typeof parsed === "object" && parsed !== null) {
-        const obj = parsed as Record<string, unknown>;
-        if (Array.isArray(obj.components)) {
-          return obj.components
-            .filter(
-              (c): c is Record<string, unknown> => typeof c === "object" && c !== null && typeof c.purl === "string",
-            )
-            .map((c) => {
-              const purlStr = c.purl as string;
-              const verStr = typeof c.version === "string" ? c.version : undefined;
-              const { purl, version } = extractPurlAndVersion(purlStr, verStr);
-              return { purl, version: version ?? "" };
-            });
-        }
-        if (Array.isArray(obj.artifacts)) {
-          return obj.artifacts
-            .filter(
-              (a): a is Record<string, unknown> => typeof a === "object" && a !== null && typeof a.purl === "string",
-            )
-            .map((a) => {
-              const purlStr = a.purl as string;
-              const verStr = typeof a.version === "string" ? a.version : undefined;
-              const { purl, version } = extractPurlAndVersion(purlStr, verStr);
-              return { purl, version: version ?? "" };
-            });
-        }
-        if (Array.isArray(obj.packages)) {
-          const items: CheckAllItem[] = [];
-          for (const pkg of obj.packages) {
-            if (typeof pkg !== "object" || pkg === null) continue;
-            const pkgObj = pkg as Record<string, unknown>;
-            const verStr =
-              typeof pkgObj.versionInfo === "string"
-                ? pkgObj.versionInfo
-                : typeof pkgObj.version === "string"
-                  ? pkgObj.version
-                  : undefined;
-            let purlStr: string | undefined = typeof pkgObj.purl === "string" ? pkgObj.purl : undefined;
-            const externalRefs = (
-              Array.isArray(pkgObj.externalRefs)
-                ? pkgObj.externalRefs
-                : Array.isArray(pkgObj.externalRef)
-                  ? pkgObj.externalRef
-                  : []
-            ) as Array<Record<string, unknown>>;
-            for (const ref of externalRefs) {
-              if (typeof ref !== "object" || ref === null) continue;
-              const refType = String(ref.referenceType || ref.externalRefType || "");
-              const locator =
-                typeof ref.referenceLocator === "string"
-                  ? ref.referenceLocator
-                  : typeof ref.locator === "string"
-                    ? ref.locator
-                    : "";
-              if (refType.toLowerCase() === "purl" || locator.startsWith("pkg:")) {
-                purlStr = locator;
-                break;
-              }
-            }
-            if (purlStr) {
-              const { purl, version } = extractPurlAndVersion(purlStr, verStr);
-              items.push({ purl, version: version ?? "" });
-            }
-          }
-          if (items.length > 0) return items;
-        }
-        if (Array.isArray(obj["@graph"])) {
-          const items: CheckAllItem[] = [];
-          for (const elem of obj["@graph"]) {
-            if (typeof elem !== "object" || elem === null) continue;
-            const elemObj = elem as Record<string, unknown>;
-            const elemType = String(elemObj["@type"] || elemObj.type || "");
-            if (!elemType.includes("Package")) continue;
-            const verStr =
-              typeof elemObj.packageVersion === "string"
-                ? elemObj.packageVersion
-                : typeof elemObj.version === "string"
-                  ? elemObj.version
-                  : undefined;
-            let purlStr: string | undefined;
-            const externalRefs = (
-              Array.isArray(elemObj.externalRef)
-                ? elemObj.externalRef
-                : Array.isArray(elemObj.externalRefs)
-                  ? elemObj.externalRefs
-                  : []
-            ) as Array<Record<string, unknown>>;
-            for (const ref of externalRefs) {
-              if (typeof ref !== "object" || ref === null) continue;
-              const locator =
-                typeof ref.locator === "string"
-                  ? ref.locator
-                  : typeof ref.referenceLocator === "string"
-                    ? ref.referenceLocator
-                    : "";
-              if (locator.startsWith("pkg:")) {
-                purlStr = locator;
-                break;
-              }
-            }
-            if (purlStr) {
-              const { purl, version } = extractPurlAndVersion(purlStr, verStr);
-              items.push({ purl, version: version ?? "" });
-            }
-          }
-          if (items.length > 0) return items;
-        }
-      }
-    } catch {
-      // Fall through to newline parsing
-    }
-  }
-
-  const lines = trimmed.split("\n");
-  const items: CheckAllItem[] = [];
-  for (const rawLine of lines) {
-    const line = rawLine.trim();
-    if (!line || line.startsWith("#")) continue;
-    const { purl, version } = extractPurlAndVersion(line);
-    items.push({ purl, version: version ?? "" });
-  }
-  return items;
-}
-
-const SEVERITY_LEVELS: Record<string, number> = {
-  ok: 0,
-  scheduled: 1,
-  deprecated: 2,
-  unsupported: 3,
-  "end-of-life": 4,
-  removed: 5,
-  error: 6,
-};
-
-export function shouldFail(status: string, threshold: string = "deprecated"): boolean {
-  if (threshold === "none" || threshold === "never") {
-    return false;
-  }
-  const statusSev = SEVERITY_LEVELS[status] ?? 6;
-  const threshSev = SEVERITY_LEVELS[threshold] ?? 2;
-  return statusSev >= threshSev;
-}
-
-async function readStream(stream: AsyncIterable<string | Buffer>): Promise<string> {
-  const chunks: Buffer[] = [];
-  for await (const chunk of stream) {
-    chunks.push(typeof chunk === "string" ? Buffer.from(chunk) : chunk);
-  }
-  return Buffer.concat(chunks).toString("utf8");
-}
-
-const CONFIDENCE_RANKS: Record<string, number> = {
-  tentative: 1,
-  likely: 2,
-  confirmed: 3,
-};
-
-function filterResultByMinConfidence(result: CheckResult, minConfidence?: string): CheckResult {
-  if (!minConfidence) return result;
-  const minRank = CONFIDENCE_RANKS[minConfidence.toLowerCase()] ?? 1;
-  const filteredMatches = result.matches.filter((m) => (CONFIDENCE_RANKS[m.confidence ?? "likely"] ?? 1) >= minRank);
-  if (filteredMatches.length === 0) {
-    return {
-      ...result,
-      status: "ok",
-      matches: [],
-    };
-  }
-  return {
-    ...result,
-    status: statusFromMatches(filteredMatches),
-    matches: filteredMatches,
-  };
-}
-
-function filterCheckAllByMinConfidence(outcome: CheckAllResult, minConfidence?: string): CheckAllResult {
-  if (!minConfidence) return outcome;
-  const byStatus: Record<string, number> = {
-    ok: 0,
-    deprecated: 0,
-    unsupported: 0,
-    "end-of-life": 0,
-    removed: 0,
-    scheduled: 0,
-  };
-  const byEvent: Record<string, number> = {
-    deprecated: 0,
-    unsupported: 0,
-    "end-of-life": 0,
-    removed: 0,
-    scheduled: 0,
-  };
-
-  const results = outcome.results.map((entry) => {
-    if ("status" in entry && entry.status === "error") return entry;
-    const checkRes = filterResultByMinConfidence(entry as CheckResult, minConfidence);
-    if (checkRes.status === "ok") {
-      byStatus.ok = (byStatus.ok ?? 0) + 1;
-    } else {
-      byStatus[checkRes.status] = (byStatus[checkRes.status] ?? 0) + 1;
-      for (const m of checkRes.matches) {
-        byEvent[m.event] = (byEvent[m.event] ?? 0) + 1;
-      }
-    }
-    return checkRes;
-  });
-
-  return {
-    results,
-    summary: {
-      total: outcome.summary.total,
-      byStatus: byStatus as CheckAllResult["summary"]["byStatus"],
-      byEvent: byEvent as CheckAllResult["summary"]["byEvent"],
-      errors: outcome.summary.errors,
-    },
-  };
-}
-
-const sbomUsage = "Usage: ebb sbom enrich <file> [--out <file>] [--format cyclonedx|spdx] [--predictions]";
-
-async function runSbom(args: string[], io: CliIo): Promise<number> {
-  try {
-    const { values, positionals } = parseArgs({
-      args,
-      options: {
-        out: { type: "string" },
-        format: { type: "string" },
-        predictions: { type: "boolean" },
-        help: { type: "boolean", short: "h" },
-      },
-      allowPositionals: true,
-    });
-    if (values.help) {
-      io.stdout.write(`${sbomUsage}\n`);
-      return 0;
-    }
-    const [command, file] = positionals;
-    if (command !== "enrich" || !file || positionals.length !== 2) throw new EbbError("internal", sbomUsage);
-    const format = values.format;
-    if (format !== undefined && format !== "cyclonedx" && format !== "spdx") {
-      throw new EbbError("internal", "--format must be cyclonedx or spdx.");
-    }
-    if (values.out !== undefined && resolve(file) === resolve(values.out)) {
-      throw new EbbError("internal", "Choose an output path different from the input SBOM.");
-    }
-    const { enrichSbom } = await import("./sbom/index.js");
-    const input: unknown = JSON.parse(readFileSync(file, "utf8"));
-    const { document, summary } = enrichSbom(input, format, undefined, { predictions: values.predictions === true });
-    const output = `${JSON.stringify(document, null, 2)}\n`;
-    const report = `${JSON.stringify(summary)}\n`;
-    if (values.out !== undefined) {
-      const { writeAtomically } = await import("./data-update.js");
-      await writeAtomically(values.out, output);
-      io.stdout.write(report);
-    } else {
-      io.stdout.write(output);
-      io.stderr.write(report);
-    }
-    return 0;
-  } catch (error) {
-    return writeCliError(io.stderr, error, { exit: 2, remedy: sbomUsage });
-  }
-}
+export type { CliIo } from "./cli/context.js";
+export { extractPurlAndVersion, parseCheckAllInput } from "./cli/input.js";
+export { shouldFail } from "./cli/severity.js";
 
 export async function runCli(
   args: string[],
@@ -383,7 +25,10 @@ export async function runCli(
     const { runConformance } = await import("./conformance/cli.js");
     return runConformance(args.slice(1), io);
   }
-  if (args[0] === "sbom") return runSbom(args.slice(1), io);
+  if (args[0] === "sbom") {
+    const { runSbom } = await import("./cli/commands/sbom.js");
+    return runSbom(args.slice(1), io);
+  }
 
   const json = wantsJson(args);
   const fail = (error: unknown, exit?: 1 | 2, remedy?: string) =>
@@ -395,48 +40,11 @@ export async function runCli(
   const inputError = (code: EbbErrorCode, message: string, remedy?: string) =>
     fail(new EbbError(code, message), 2, remedy);
 
-  let parsed: ReturnType<typeof parseArgs>;
+  let parsed: { values: CommandContext["values"]; positionals: string[] };
   try {
     parsed = parseArgs({
       args,
-      options: {
-        json: { type: "boolean", default: false },
-        format: { type: "string" },
-        "as-of": { type: "string" },
-        "lts-only": { type: "boolean", default: false },
-        within: { type: "string" },
-        "fail-within": { type: "string" },
-        months: { type: "string" },
-        countdown: { type: "boolean", default: false },
-        "older-than": { type: "string" },
-        "max-age": { type: "string" },
-        ecosystem: { type: "string" },
-        purl: { type: "string" },
-        event: { type: "string" },
-        signature: { type: "string" },
-        "fail-on": { type: "string" },
-        "fail-on-eol-found": { type: "boolean", default: false },
-        lookahead: { type: "string" },
-        "min-confidence": { type: "string" },
-        check: { type: "boolean", default: false },
-        rollback: { type: "boolean", default: false },
-        "if-older-than": { type: "string" },
-        channel: { type: "string" },
-        "allow-downgrade": { type: "boolean", default: false },
-        "data-version": { type: "string" },
-        since: { type: "string" },
-        fetch: { type: "boolean", default: false },
-        color: { type: "boolean", default: false },
-        "no-color": { type: "boolean", default: false },
-        "no-hint": { type: "boolean", default: false },
-        offline: { type: "boolean", default: false },
-        from: { type: "string" },
-        quiet: { type: "boolean", short: "q", default: false },
-        "print-config": { type: "string" },
-        "self-test": { type: "boolean", default: false },
-        help: { type: "boolean", short: "h", default: false },
-        version: { type: "boolean", short: "v", default: false },
-      },
+      options: commandOptions,
       allowPositionals: true,
       strict: true,
     });
@@ -471,35 +79,8 @@ export async function runCli(
   }
 
   if (first === "mcp") {
-    if (typeof values["print-config"] === "string") {
-      const { printMcpConfig } = await import("./cli/mcp-config.js");
-      try {
-        io.stdout.write(printMcpConfig(values["print-config"]));
-        return 0;
-      } catch (err) {
-        return fail(err, 2);
-      }
-    }
-
-    if (values["self-test"]) {
-      const { runMcpSelfTest } = await import("./mcp/self-test.js");
-      const result = await runMcpSelfTest();
-      if (result.ok) {
-        io.stdout.write(`${result.line}\n`);
-        return 0;
-      }
-      return fail(new EbbError("data-unavailable", result.error ?? "MCP self-test failed."), 1);
-    }
-
-    const { McpServer, listenStdio } = await import("./mcp/index.js");
-    // serverInfo.version comes from the installed package.json inside McpServer.
-    const server = new McpServer();
-    listenStdio(server, {
-      input: process.stdin,
-      output: process.stdout,
-      exitOnClose: true,
-    });
-    return 0;
+    const { runMcp } = await import("./cli/commands/mcp.js");
+    return runMcp({ values, io, fail });
   }
 
   // Determine output format
@@ -577,935 +158,100 @@ export async function runCli(
       await emitStaleWarningIfNeeded();
     }
 
+    const context: CommandContext = {
+      first,
+      positionals,
+      values,
+      io,
+      json,
+      format,
+      enableColor,
+      colors,
+      noHint,
+      failOn,
+      minConfidence,
+      fail,
+      inputError,
+    };
+
     if (first === "check" || first.toLowerCase().startsWith("pkg:") || first.includes("/")) {
-      const { check } = await import("./check.js");
-      const { dataStatus } = await import("./data-status.js");
-      const isCheckSubcommand = first === "check";
-      const purlArg = isCheckSubcommand ? positionals[1] : first;
-      const versionArg = isCheckSubcommand ? positionals[2] : positionals[1];
-
-      if (!purlArg) {
-        return inputError("invalid-purl", "Missing package argument.", "Usage: ebb check <purl> [version]");
-      }
-
-      const { purl, version } = extractPurlAndVersion(purlArg, versionArg);
-      if (!version) {
-        return inputError("invalid-version", `Version is required for "${purlArg}".`);
-      }
-
-      const asOf = values["as-of"] as string | undefined;
-      const rawResult = check(purl, version, asOf);
-      const result = filterResultByMinConfidence(rawResult, minConfidence);
-      const maxAgeArg = values["max-age"] ? Number.parseInt(values["max-age"] as string, 10) : undefined;
-      const status = dataStatus({ now: asOf, maxAgeDays: maxAgeArg });
-
-      if (format === "json") {
-        io.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
-      } else if (format === "markdown") {
-        io.stdout.write(formatCheckMarkdown(purl, version, result, { noHint, dataStatus: status }));
-      } else {
-        const noDeadlineRuleIds = result.matches.some(({ date }) => !date)
-          ? new Set(
-              resolveCandidateRules(purl)
-                .filter(({ noDeadline }) => noDeadline !== undefined)
-                .map(({ id }) => id),
-            )
-          : undefined;
-        io.stdout.write(
-          formatCheckText(purl, version, result, { colors, noHint, dataStatus: status, noDeadlineRuleIds }),
-        );
-      }
-
-      return shouldFail(result.status, failOn) ? 1 : 0;
+      const { runCheck } = await import("./cli/commands/check.js");
+      return await runCheck(context);
     }
 
     if (first === "as-of") {
-      const { asOf } = await import("./as-of.js");
-      const { dataStatus } = await import("./data-status.js");
-      const dateArg = positionals[1];
-      const purlArg = positionals[2];
-      const versionArg = positionals[3];
-
-      if (!dateArg || !purlArg) {
-        return inputError("invalid-date", "Missing arguments.", "Usage: ebb as-of <YYYY-MM-DD> <purl> [version]");
-      }
-
-      const { purl, version } = extractPurlAndVersion(purlArg, versionArg);
-      if (!version) {
-        return inputError("invalid-version", `Version is required for "${purlArg}".`);
-      }
-
-      const client = asOf(dateArg);
-      const rawResult = client.check(purl, version);
-      const result = filterResultByMinConfidence(rawResult, minConfidence);
-      const maxAgeArg = values["max-age"] ? Number.parseInt(values["max-age"] as string, 10) : undefined;
-      const status = dataStatus({ now: dateArg, maxAgeDays: maxAgeArg });
-
-      if (format === "json") {
-        io.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
-      } else if (format === "markdown") {
-        io.stdout.write(formatCheckMarkdown(purl, version, result, { noHint, dataStatus: status }));
-      } else {
-        io.stdout.write(formatCheckText(purl, version, result, { colors, noHint, dataStatus: status }));
-      }
-
-      return shouldFail(result.status, failOn) ? 1 : 0;
+      const { runAsOf } = await import("./cli/commands/as-of.js");
+      return await runAsOf(context);
     }
 
     if (first === "check-all") {
-      const { ciNotice } = await import("./cli/ci-notices.js");
-      // pre-commit exports PRE_COMMIT=1 to hook entries.
-      if (process.env.PRE_COMMIT === "1") io.stderr.write(ciNotice("pre-commit-hook"));
-      if (format === "xeol-json") io.stderr.write(ciNotice("xeol-json"));
-      const { checkAll } = await import("./check-all.js");
-      const { dataStatus } = await import("./data-status.js");
-      const { formatCheckAllOpenMetrics } = await import("./cli/format/openmetrics.js");
-      const { isSyftDocument, readSyftDocument, mapLookahead, formatXeolJson } = await import("./xeol/index.js");
-      const fileArgs = positionals.slice(1);
-      const items: CheckAllItem[] = [];
-      const syftItems: SyftCheckItem[] = [];
-      let syftDoc: SyftDocument | undefined;
-
-      const processCheckAllContent = (content: string) => {
-        const trimmed = content.trim();
-        if (trimmed.startsWith("{")) {
-          try {
-            const parsed = JSON.parse(trimmed) as unknown;
-            if (isSyftDocument(parsed)) {
-              const res = readSyftDocument(parsed);
-              syftDoc = res.document;
-              for (const it of res.items) {
-                syftItems.push(it);
-                items.push({ purl: it.purl, version: it.version });
-              }
-              return;
-            }
-          } catch {
-            // Ignore parse failure and fall back
-          }
-        }
-        items.push(...parseCheckAllInput(content));
-      };
-
-      if (fileArgs.length === 1 && fileArgs[0] === "-") {
-        if (!io.stdin) {
-          return inputError(
-            "package-file-not-found",
-            "No stdin stream available.",
-            "Pass a readable file or provide input on stdin.",
-          );
-        }
-        const content = await readStream(io.stdin);
-        processCheckAllContent(content);
-      } else if (fileArgs.length > 0) {
-        for (const fileArg of fileArgs) {
-          try {
-            const content = readFileSync(resolve(process.cwd(), fileArg), "utf8");
-            processCheckAllContent(content);
-          } catch (err) {
-            return inputError(
-              "package-file-not-found",
-              `Reading file "${fileArg}": ${err instanceof Error ? err.message : String(err)}`,
-              "Check the file path, permissions, and contents.",
-            );
-          }
-        }
-      } else {
-        if (process.stdin.isTTY) {
-          return inputError(
-            "package-file-not-found",
-            "Missing input file or piped data.",
-            "Usage: ebb check-all <file...> or cat <file> | ebb check-all",
-          );
-        }
-        if (!io.stdin) {
-          return inputError(
-            "package-file-not-found",
-            "No stdin stream available.",
-            "Pass a readable file or provide input on stdin.",
-          );
-        }
-        const content = await readStream(io.stdin);
-        processCheckAllContent(content);
-      }
-      if (items.length === 0) {
-        if (format === "xeol-json") {
-          io.stdout.write(
-            formatXeolJson(
-              [],
-              {
-                results: [],
-                summary: {
-                  total: 0,
-                  byStatus: { ok: 0, deprecated: 0, unsupported: 0, "end-of-life": 0, removed: 0, scheduled: 0 },
-                  byEvent: { deprecated: 0, unsupported: 0, "end-of-life": 0, removed: 0, scheduled: 0 },
-                  errors: 0,
-                },
-              },
-              syftDoc,
-            ),
-          );
-        } else if (format === "json") {
-          io.stdout.write(
-            JSON.stringify(
-              {
-                results: [],
-                summary: {
-                  total: 0,
-                  byStatus: { ok: 0, deprecated: 0, unsupported: 0, "end-of-life": 0, removed: 0, scheduled: 0 },
-                  byEvent: { deprecated: 0, unsupported: 0, "end-of-life": 0, removed: 0, scheduled: 0 },
-                  errors: 0,
-                },
-              },
-              null,
-              2,
-            ) + "\n",
-          );
-        } else if (format === "markdown") {
-          io.stdout.write("No components found to check.\n");
-        } else if (format === "openmetrics") {
-          const maxAgeArg = values["max-age"] ? Number.parseInt(values["max-age"] as string, 10) : undefined;
-          const status = dataStatus({ now: values["as-of"] as string | undefined, maxAgeDays: maxAgeArg });
-          io.stdout.write(
-            formatCheckAllOpenMetrics(
-              [],
-              {
-                results: [],
-                summary: {
-                  total: 0,
-                  byStatus: { ok: 0, deprecated: 0, unsupported: 0, "end-of-life": 0, removed: 0, scheduled: 0 },
-                  byEvent: { deprecated: 0, unsupported: 0, "end-of-life": 0, removed: 0, scheduled: 0 },
-                  errors: 0,
-                },
-              },
-              { dataStatus: status, asOf: values["as-of"] as string | undefined },
-            ),
-          );
-        } else {
-          io.stdout.write("No components found to check.\n");
-        }
-        return 0;
-      }
-
-      let asOf = values["as-of"] as string | undefined;
-      if (values.lookahead) {
-        try {
-          const mapped = mapLookahead(values.lookahead as string, asOf);
-          if (mapped.asOf) {
-            asOf = mapped.asOf;
-          }
-        } catch (err) {
-          return fail(err, 2);
-        }
-      }
-      const effectiveAsOf = asOf ?? (format === "openmetrics" ? new Date().toISOString().slice(0, 10) : undefined);
-      const rawOutcome = checkAll(items, effectiveAsOf ? { asOf: effectiveAsOf } : undefined);
-      const outcome = filterCheckAllByMinConfidence(rawOutcome, minConfidence);
-      const maxAgeArg = values["max-age"] ? Number.parseInt(values["max-age"] as string, 10) : undefined;
-      const status = dataStatus({ now: asOf, maxAgeDays: maxAgeArg });
-
-      const effectiveSyftItems: SyftCheckItem[] =
-        syftItems.length > 0
-          ? syftItems
-          : items.map((it, idx) => ({
-              id: String(idx),
-              purl: it.purl,
-              version: it.version,
-              artifact: {
-                name: it.purl,
-                version: it.version,
-                type: "unknown",
-                purl: it.purl,
-              },
-            }));
-
-      if (format === "xeol-json") {
-        io.stdout.write(formatXeolJson(effectiveSyftItems, outcome, syftDoc));
-      } else if (format === "json") {
-        // The composite GitHub Action renders its summary from the same evaluation.
-        const report = process.env.EBB_ACTION_CONTEXT === "1" ? { ...outcome, items, dataStatus: status } : outcome;
-        io.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
-      } else if (format === "markdown") {
-        io.stdout.write(formatCheckAllMarkdown(items, outcome, { noHint, dataStatus: status, asOf }));
-      } else if (format === "openmetrics") {
-        io.stdout.write(formatCheckAllOpenMetrics(items, outcome, { dataStatus: status, asOf: effectiveAsOf }));
-      } else {
-        io.stdout.write(formatCheckAllText(items, outcome, { colors, noHint, dataStatus: status, asOf }));
-      }
-
-      // Check whether any status exceeds failOn threshold
-      let worstStatus = "ok";
-      if (outcome.summary.errors > 0) {
-        worstStatus = "error";
-      } else if (outcome.summary.byStatus.removed > 0) {
-        worstStatus = "removed";
-      } else if (outcome.summary.byStatus["end-of-life"] > 0) {
-        worstStatus = "end-of-life";
-      } else if (outcome.summary.byStatus.unsupported > 0) {
-        worstStatus = "unsupported";
-      } else if (outcome.summary.byStatus.deprecated > 0) {
-        worstStatus = "deprecated";
-      } else if (outcome.summary.byStatus.scheduled > 0) {
-        worstStatus = "scheduled";
-      }
-
-      let activeFailOn = failOn;
-      if (values["fail-on-eol-found"]) {
-        activeFailOn = "end-of-life";
-      }
-
-      return shouldFail(worstStatus, activeFailOn) ? 1 : 0;
+      const { runCheckAll } = await import("./cli/commands/check-all.js");
+      return await runCheckAll(context);
     }
 
     if (first === "bridge") {
-      const { formatBridgeMarkdown, mergeBridgeReport, readGrypeReport, readTrivyReport } = await import(
-        "./bridge/index.js"
-      );
-      const scanner = positionals[1]?.toLowerCase();
-      if (!scanner || (scanner !== "trivy" && scanner !== "grype")) {
-        return inputError(
-          "internal",
-          "Expected scanner name: trivy or grype.",
-          "Usage: ebb bridge <trivy|grype> <report|-> [--format json|markdown] [--fail-on <level>]",
-        );
-      }
-
-      const reportArg = positionals[2];
-      let content = "";
-      if (reportArg === "-" || (!reportArg && !process.stdin.isTTY)) {
-        if (!io.stdin) {
-          return inputError(
-            "package-file-not-found",
-            "No stdin stream available.",
-            "Pass a readable file or provide input on stdin.",
-          );
-        }
-        content = await readStream(io.stdin);
-      } else if (reportArg) {
-        try {
-          content = readFileSync(resolve(process.cwd(), reportArg), "utf8");
-        } catch (err) {
-          return inputError(
-            "package-file-not-found",
-            `Reading file "${reportArg}": ${err instanceof Error ? err.message : String(err)}`,
-            "Check the file path, permissions, and contents.",
-          );
-        }
-      } else {
-        return inputError(
-          "package-file-not-found",
-          "Missing report input file or piped data.",
-          "Usage: ebb bridge <trivy|grype> <report|->",
-        );
-      }
-
-      let parsedInput: ScannerBridgeInput;
-      try {
-        if (scanner === "trivy") {
-          parsedInput = readTrivyReport(content);
-        } else {
-          parsedInput = readGrypeReport(content);
-        }
-      } catch (err) {
-        return fail(err, 2);
-      }
-
-      const asOf = values["as-of"] as string | undefined;
-      const combined = mergeBridgeReport(parsedInput, { asOf });
-
-      if (format === "json") {
-        io.stdout.write(`${JSON.stringify(combined, null, 2)}\n`);
-      } else {
-        io.stdout.write(formatBridgeMarkdown(combined));
-      }
-
-      if (values["fail-on"]) {
-        const failThreshold = String(values["fail-on"]);
-        let worstStatus = "ok";
-        for (const item of combined.lifecycle) {
-          const itemStatus = item.status;
-          if (
-            itemStatus === "removed" ||
-            itemStatus === "end-of-life" ||
-            itemStatus === "unsupported" ||
-            itemStatus === "deprecated" ||
-            itemStatus === "scheduled"
-          ) {
-            const currentWorstRank = SEVERITY_LEVELS[worstStatus] ?? 0;
-            const itemRank = SEVERITY_LEVELS[itemStatus] ?? 0;
-            if (itemRank > currentWorstRank) {
-              worstStatus = itemStatus;
-            }
-          }
-        }
-        return shouldFail(worstStatus, failThreshold) ? 1 : 0;
-      }
-
-      return 0;
+      const { runBridge } = await import("./cli/commands/bridge.js");
+      return await runBridge(context);
     }
 
     if (first === "replacement" || first === "replace") {
-      const { replacementFor } = await import("./replacement.js");
-      const purlArg = positionals[1];
-      const versionArg = positionals[2];
-
-      if (!purlArg) {
-        return inputError("invalid-purl", "Missing package argument.", "Usage: ebb replacement <purl> [version]");
-      }
-
-      const { purl, version } = extractPurlAndVersion(purlArg, versionArg);
-      if (!version) {
-        return inputError("invalid-version", `Version is required for "${purlArg}".`);
-      }
-
-      const details = replacementFor(purl, version, { details: true });
-
-      if (format === "json") {
-        io.stdout.write(`${JSON.stringify({ purl, version, ...details }, null, 2)}\n`);
-      } else if (format === "markdown") {
-        io.stdout.write(formatReplacementMarkdown(purl, version, details));
-      } else {
-        io.stdout.write(formatReplacementText(purl, version, details));
-      }
-
-      return details.replacement ? 0 : 1;
+      const { runReplacement } = await import("./cli/commands/replacement.js");
+      return await runReplacement(context);
     }
 
     if (first === "versions") {
-      const { supportedVersions } = await import("./pick-version.js");
-      const { predictions } = await import("./predict.js");
-      const { formatVersionsMarkdown, formatVersionsText } = await import("./cli/format/versions.js");
-      const purlArg = positionals[1];
-      if (!purlArg) {
-        return inputError(
-          "invalid-purl",
-          "Missing package argument.",
-          "Usage: ebb versions <purl> [--as-of YYYY-MM-DD] [--lts-only]",
-        );
-      }
-
-      const asOfArg = typeof values["as-of"] === "string" ? values["as-of"] : undefined;
-      const ltsOnly = values["lts-only"] === true;
-      const result = supportedVersions(purlArg, {
-        ...(asOfArg === undefined ? {} : { asOf: asOfArg }),
-        ...(ltsOnly ? { ltsOnly: true } : {}),
-      });
-      const predicted = result.purl
-        ? predictions(result.purl).filter(({ dataVersion }) => dataVersion.replaceAll(".", "-") <= result.asOf)
-        : [];
-
-      if (format === "json") {
-        io.stdout.write(`${JSON.stringify(predicted.length ? { ...result, predicted } : result, null, 2)}\n`);
-      } else if (format === "markdown") {
-        io.stdout.write(formatVersionsMarkdown(result, predicted));
-      } else {
-        io.stdout.write(formatVersionsText(result, predicted, colors));
-      }
-
-      return 0;
+      const { runVersions } = await import("./cli/commands/versions.js");
+      return await runVersions(context);
     }
 
     if (first === "rules") {
-      const { rulesFor } = await import("./rules-for.js");
-      const purlArg = positionals[1];
-      if (!purlArg) {
-        return inputError("invalid-purl", "Missing package argument.", "Usage: ebb rules <purl> [--event <event>]");
-      }
-
-      const eventArg = typeof values.event === "string" ? (values.event as RuleEvent) : undefined;
-      const rules = rulesFor(purlArg, eventArg ? { event: eventArg } : undefined);
-
-      if (format === "json") {
-        io.stdout.write(`${JSON.stringify(rules, null, 2)}\n`);
-      } else if (format === "markdown") {
-        io.stdout.write(formatRulesMarkdown(purlArg, rules));
-      } else {
-        io.stdout.write(formatRulesText(purlArg, rules));
-      }
-
-      return 0;
+      const { runRules } = await import("./cli/commands/rules.js");
+      return await runRules(context);
     }
 
     if (first === "upcoming") {
-      const { upcoming } = await import("./upcoming.js");
-      const withinArg = typeof values.within === "string" ? values.within : undefined;
-      const ecoArg = typeof values.ecosystem === "string" ? values.ecosystem : undefined;
-      const purlArg = typeof values.purl === "string" ? values.purl : positionals[1];
-      const asOfArg = typeof values["as-of"] === "string" ? values["as-of"] : undefined;
-
-      if (format === "ical") {
-        const { toICal } = await import("./export/ical.js");
-        const icalText = toICal({
-          within: withinArg,
-          ecosystem: ecoArg,
-          purl: purlArg ? [purlArg] : undefined,
-          asOf: asOfArg,
-        });
-        io.stdout.write(icalText);
-        return 0;
-      }
-
-      const result = upcoming({
-        within: withinArg,
-        ecosystem: ecoArg,
-        purls: purlArg ? [purlArg] : undefined,
-        asOf: asOfArg,
-      });
-
-      if (values.countdown) {
-        const { buildCountdownRowsFromUpcoming, renderCountdownJson, runCountdown } = await import("./countdown.js");
-        const asOfDate = result.asOf;
-        const nowMs = Date.parse(`${asOfDate}T00:00:00Z`);
-        if (format === "json") {
-          const rows = buildCountdownRowsFromUpcoming(result.items, { now: nowMs });
-          io.stdout.write(`${renderCountdownJson(rows, nowMs)}\n`);
-        } else {
-          await runCountdown({
-            upcoming: result,
-            now: nowMs,
-            asOf: asOfDate,
-            color: enableColor,
-            noAnimation: !Boolean(process.stdout.isTTY),
-            io: {
-              isTTY: Boolean(process.stdout.isTTY),
-              write: (s) => io.stdout.write(s),
-              setInterval: (cb, ms) => setInterval(cb, ms),
-              clearInterval: (h) => clearInterval(h as ReturnType<typeof setInterval>),
-              onInterrupt: (h) => {
-                process.on("SIGINT", h);
-                return () => process.off("SIGINT", h);
-              },
-            },
-          });
-        }
-      } else if (format === "json") {
-        io.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
-      } else if (format === "markdown") {
-        io.stdout.write(formatUpcomingMarkdown(result));
-      } else if (format === "openmetrics") {
-        const maxAgeArg = values["max-age"] ? Number.parseInt(values["max-age"] as string, 10) : undefined;
-        const { dataStatus } = await import("./data-status.js");
-        const status = dataStatus({ now: result.asOf, maxAgeDays: maxAgeArg });
-        const { formatUpcomingOpenMetrics } = await import("./cli/format/openmetrics.js");
-        io.stdout.write(formatUpcomingOpenMetrics(result, { dataStatus: status, asOf: result.asOf }));
-      } else {
-        io.stdout.write(formatUpcomingText(result, { colors }));
-      }
-
-      if (typeof values["fail-within"] === "string") {
-        const { parseWithinWindow } = await import("./upcoming.js");
-        const parsedFail = parseWithinWindow(values["fail-within"] as string, result.asOf);
-        const hasFailing = result.items.some(
-          (item) => item.deadline >= result.asOf && item.deadline <= parsedFail.until,
-        );
-        return hasFailing ? 1 : 0;
-      }
-
-      return 0;
+      const { runUpcoming } = await import("./cli/commands/upcoming.js");
+      return await runUpcoming(context);
     }
 
     if (first === "forecast") {
-      const { DEFAULT_FORECAST_MONTHS, buildForecast } = await import("./forecast.js");
-      const asOfArg = (values["as-of"] as string | undefined) ?? new Date().toISOString().slice(0, 10);
-      let monthsArg = DEFAULT_FORECAST_MONTHS;
-      if (values.months) {
-        const m = Number.parseInt(values.months as string, 10);
-        if (!Number.isFinite(m) || m < 1) {
-          return inputError("internal", "Invalid months argument.", "Supply a positive integer.");
-        }
-        monthsArg = m;
-      }
-      const ecoArg = values.ecosystem as string | undefined;
-      const { BUNDLED_ECOSYSTEMS } = await import("./data/ecosystems.js");
-      const { loadEcosystemSync } = await import("./data/load.js");
-
-      const candidateRules: RegistryV2Rule[] = [];
-      if (ecoArg) {
-        const ecoLower = ecoArg.toLowerCase();
-        if ((BUNDLED_ECOSYSTEMS as readonly string[]).includes(ecoLower)) {
-          candidateRules.push(...loadEcosystemSync(ecoLower));
-        }
-      } else {
-        for (const eco of BUNDLED_ECOSYSTEMS) {
-          candidateRules.push(...loadEcosystemSync(eco));
-        }
-      }
-
-      const scan = { root: ".", findings: [] };
-      const forecastResult = buildForecast(scan, candidateRules, asOfArg, monthsArg);
-
-      if (format === "json") {
-        io.stdout.write(`${JSON.stringify(forecastResult, null, 2)}\n`);
-      } else if (format === "markdown") {
-        io.stdout.write(formatForecastMarkdown(forecastResult));
-      } else {
-        io.stdout.write(formatForecastText(forecastResult, { colors }));
-      }
-
-      return 0;
+      const { runForecast } = await import("./cli/commands/forecast.js");
+      return await runForecast(context);
     }
 
     if (first === "recent") {
-      const withinArg = typeof values.within === "string" ? values.within : undefined;
-      const ecoArg = typeof values.ecosystem === "string" ? values.ecosystem : undefined;
-      const purlArg = typeof values.purl === "string" ? values.purl : positionals[1];
-      const asOfArg = typeof values["as-of"] === "string" ? values["as-of"] : undefined;
-
-      const { recent } = await import("./recent.js");
-      const result = recent({
-        within: withinArg,
-        ecosystem: ecoArg,
-        purls: purlArg ? [purlArg] : undefined,
-        asOf: asOfArg,
-      });
-
-      if (format === "json") {
-        io.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
-      } else if (format === "markdown") {
-        io.stdout.write(formatRecentMarkdown(result));
-      } else {
-        io.stdout.write(formatRecentText(result, { colors }));
-      }
-
-      return 0;
+      const { runRecent } = await import("./cli/commands/recent.js");
+      return await runRecent(context);
     }
 
     if (first === "stale") {
-      const { formatStaleText, stale } = await import("./stale.js");
-      const asOfArg = typeof values["as-of"] === "string" ? values["as-of"] : undefined;
-      const olderThanArg = typeof values["older-than"] === "string" ? values["older-than"] : undefined;
-      const soonWithinArg = typeof values.within === "string" ? values.within : undefined;
-
-      const result = stale({
-        asOf: asOfArg,
-        olderThan: olderThanArg,
-        soonWithin: soonWithinArg,
-      });
-
-      if (format === "json") {
-        io.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
-      } else if (format === "markdown") {
-        io.stdout.write(formatStaleMarkdown(result));
-      } else {
-        io.stdout.write(formatStaleText(result));
-      }
-
-      return result.counts.stale > 0 ? 1 : 0;
+      const { runStale } = await import("./cli/commands/stale.js");
+      return await runStale(context);
     }
 
     if (first === "sources" || first === "sources-of") {
-      const { sourcesOf } = await import("./sources-of.js");
-      const { formatSourcesMarkdown, formatSourcesText } = await import("./cli/format/sources.js");
-      const ruleId = positionals[1];
-      if (!ruleId) {
-        return inputError("rule-not-found", "Missing rule id argument.", "Usage: ebb sources <rule-id>");
-      }
-
-      const asOfArg = typeof values["as-of"] === "string" ? values["as-of"] : undefined;
-      const result = sourcesOf(ruleId, { asOf: asOfArg });
-
-      if (format === "json") {
-        io.stdout.write(`${JSON.stringify(result, null, 2)}\n`);
-      } else if (format === "markdown") {
-        io.stdout.write(formatSourcesMarkdown(result));
-      } else {
-        io.stdout.write(formatSourcesText(result, { colors }));
-      }
-
-      return 0;
+      const { runSources } = await import("./cli/commands/sources.js");
+      return await runSources(context);
     }
 
     if (first === "verify") {
-      const { BUNDLE_FILE } = await import("./data-source.js");
-      const { verify, verifyArtifactSignature } = await import("./verify.js");
-      let fileArg = positionals[1];
-      if (!fileArg) {
-        const activeBundle = join(defaultCacheDirectory(), "current", BUNDLE_FILE);
-        if (existsSync(activeBundle)) {
-          fileArg = activeBundle;
-        } else {
-          return inputError(
-            "package-file-not-found",
-            "Missing file argument.",
-            "Usage: ebb verify <file> [--signature <sig-file>]",
-          );
-        }
-      }
-
-      const filePath = resolve(fileArg);
-      const signatureArg = typeof values.signature === "string" ? values.signature : undefined;
-      const sigPath = signatureArg ? resolve(signatureArg) : `${filePath}.sigstore.json`;
-
-      let fileBytes: Buffer;
-      try {
-        fileBytes = readFileSync(filePath);
-      } catch {
-        return inputError(
-          "package-file-not-found",
-          `Bundle file not found: ${filePath}`,
-          "Pass a readable file or provide input on stdin.",
-        );
-      }
-
-      let signatureJson: string;
-      try {
-        signatureJson = readFileSync(sigPath, "utf8");
-      } catch {
-        return inputError(
-          "package-file-not-found",
-          `Signature file not found: ${sigPath}`,
-          "Pass a readable file or provide input on stdin.",
-        );
-      }
-
-      try {
-        let isBundle = true;
-        let verifiedBundle: ReturnType<typeof verify> | undefined;
-        let verifiedSigner: VerifiedSigner;
-
-        try {
-          verifiedBundle = verify(fileBytes, signatureJson);
-          verifiedSigner = verifiedBundle.signer;
-        } catch (bundleErr) {
-          const msg = bundleErr instanceof Error ? bundleErr.message : String(bundleErr);
-          if (
-            msg.includes("not valid JSON") ||
-            msg.includes("must have a manifest") ||
-            msg.includes("Unsupported bundle format")
-          ) {
-            isBundle = false;
-            verifiedSigner = verifyArtifactSignature(fileBytes, signatureJson);
-          } else {
-            throw bundleErr;
-          }
-        }
-
-        if (format === "json") {
-          const out =
-            isBundle && verifiedBundle
-              ? {
-                  ok: true,
-                  file: fileArg,
-                  status: "valid",
-                  version: verifiedBundle.bundle.manifest.version,
-                  schemaVersion: verifiedBundle.bundle.manifest.schemaVersion,
-                  sequence: verifiedBundle.bundle.manifest.sequence ?? null,
-                  ecosystem: verifiedBundle.bundle.manifest.ecosystem ?? null,
-                  contentDigest: verifiedBundle.bundle.manifest.contentDigest,
-                  files: verifiedBundle.bundle.manifest.files.length,
-                  signer: {
-                    identity: verifiedSigner.identity,
-                    issuer: verifiedSigner.issuer,
-                  },
-                }
-              : {
-                  ok: true,
-                  file: fileArg,
-                  status: "valid",
-                  type: "artifact",
-                  signer: {
-                    identity: verifiedSigner.identity,
-                    issuer: verifiedSigner.issuer,
-                  },
-                };
-          io.stdout.write(`${JSON.stringify(out, null, 2)}\n`);
-        } else {
-          let text = `Verified: ${fileArg}\nStatus: valid\nSigner: ${verifiedSigner.identity}\nIssuer: ${verifiedSigner.issuer}\n`;
-          if (isBundle && verifiedBundle) {
-            text += `Version: ${verifiedBundle.bundle.manifest.version} (${verifiedBundle.bundle.manifest.schemaVersion})\n`;
-            if (verifiedBundle.bundle.manifest.sequence) {
-              text += `Sequence: ${verifiedBundle.bundle.manifest.sequence}\n`;
-            }
-            if (verifiedBundle.bundle.manifest.ecosystem) {
-              text += `Ecosystem: ${verifiedBundle.bundle.manifest.ecosystem}\n`;
-            }
-            text += `Digest: ${verifiedBundle.bundle.manifest.contentDigest}\n`;
-            text += `Files: ${verifiedBundle.bundle.manifest.files.length}\n`;
-          }
-          io.stdout.write(text);
-        }
-        return 0;
-      } catch (err) {
-        return writeCliError(json ? io.stdout : io.stderr, err, {
-          json,
-          exit: 2,
-          context: `Verification failed for ${fileArg}`,
-          remedy: "Check that the signature matches the input file and comes from the expected signer.",
-          legacyFields: { file: fileArg },
-        });
-      }
+      const { runVerify } = await import("./cli/commands/verify.js");
+      return await runVerify(context);
     }
 
     if (first === "update") {
-      const { rollback, update } = await import("./data-update.js");
-      const rollbackFlag = Boolean(values.rollback);
-      const checkFlag = Boolean(values.check);
-      const allowDowngrade = Boolean(values["allow-downgrade"]);
-      const channel = (values.channel as "stable" | "next" | undefined) ?? "stable";
-      const targetVersion = (values["data-version"] as string | undefined) ?? positionals[1];
-
-      try {
-        if (rollbackFlag) {
-          const res = await rollback();
-          if (format === "json") {
-            io.stdout.write(`${JSON.stringify(res, null, 2)}\n`);
-          } else {
-            io.stdout.write(
-              `✓ Rolled back data successfully:\n  Active: ${res.to.version} (${res.to.source})\n  Previous: ${res.from.version} (${res.from.source})\n`,
-            );
-          }
-          return 0;
-        }
-
-        const fromPath = values.from as string | undefined;
-        const signaturePath = values.signature as string | undefined;
-        const ifOlderThan = values["if-older-than"] as string | undefined;
-
-        const updateOpts: Parameters<typeof update>[0] = {
-          check: checkFlag,
-          allowDowngrade,
-          channel,
-          from: fromPath,
-          signature: signaturePath,
-          offline: Boolean(values.offline),
-          ifOlderThan,
-        };
-        if (targetVersion) {
-          updateOpts.version = targetVersion;
-        }
-        const res = await update(updateOpts);
-
-        if (format === "json") {
-          io.stdout.write(`${JSON.stringify(res, null, 2)}\n`);
-        } else {
-          if (res.skipped) {
-            io.stdout.write(`Skipped update check: cached data is newer than ${ifOlderThan}.\n`);
-          } else if (res.status === "up-to-date") {
-            const checkPrefix = ifOlderThan ? "Checked for updates: " : "";
-            io.stdout.write(`${checkPrefix}Data is already up to date (${res.to.version}, ${res.to.source}).\n`);
-          } else if (res.status === "update-available") {
-            io.stdout.write(
-              `Data update available: ${res.from.version} → ${res.to.version}.\nRun "ebb update" to download and apply.\n`,
-            );
-          } else if (res.status === "downloaded") {
-            io.stdout.write(`✓ Downloaded data version ${res.to.version} to cache (pinned).\n`);
-          } else {
-            const deltaStr = res.summary
-              ? ` (${res.summary.delta >= 0 ? `+${res.summary.delta}` : res.summary.delta} rules)`
-              : "";
-            const updatePrefix = ifOlderThan
-              ? "✓ Checked and updated data successfully:"
-              : "✓ Updated data successfully:";
-            io.stdout.write(
-              `${updatePrefix}\n  Active: ${res.to.version} (${res.to.source})${deltaStr}\n  Previous: ${res.from.version} (${res.from.source})\n  Digest: ${res.contentDigest ?? "n/a"}\n  Signer: ${res.signer?.identity ?? "n/a"}\n`,
-            );
-          }
-        }
-        return 0;
-      } catch (err) {
-        const legacyJson = json && !(err instanceof EbbError && err.code === "offline");
-        return writeCliError(legacyJson ? io.stdout : io.stderr, err, {
-          json,
-          exit: 1,
-          ...(legacyJson && { legacyFields: {} }),
-        });
-      }
+      const { runUpdate } = await import("./cli/commands/update.js");
+      return await runUpdate(context);
     }
 
     if (first === "diff") {
-      const { diff, formatDiffMarkdown, formatDiffText } = await import("./diff.js");
-      const sinceArg = values.since as string | undefined;
-      const fetchFlag = Boolean(values.fetch);
-      let fromArg = positionals[1];
-      let toArg = positionals[2];
-      if (sinceArg) {
-        fromArg = sinceArg;
-        toArg = toArg ?? "active";
-      }
-      const ecoArg = values.ecosystem as string | undefined;
-
-      try {
-        const res = await diff(fromArg, toArg, { ecosystem: ecoArg, since: sinceArg, fetch: fetchFlag });
-        if (format === "json") {
-          io.stdout.write(`${JSON.stringify(res, null, 2)}\n`);
-        } else if (format === "markdown") {
-          io.stdout.write(formatDiffMarkdown(res));
-        } else {
-          io.stdout.write(`${formatDiffText(res, { color: enableColor })}\n`);
-        }
-        return 0;
-      } catch (err) {
-        return writeCliError(json ? io.stdout : io.stderr, err, {
-          json,
-          exit: 2,
-          context: "Diff failed",
-          legacyFields: {},
-        });
-      }
+      const { runDiff } = await import("./cli/commands/diff.js");
+      return await runDiff(context);
     }
 
     if (first === "data-status" || first === "status" || first === "freshness") {
-      const { dataStatus } = await import("./data-status.js");
-      const nowArg = values["as-of"] as string | undefined;
-      const maxAgeArg = values["max-age"] ? Number.parseInt(values["max-age"] as string, 10) : undefined;
-      const status = dataStatus({ now: nowArg, maxAgeDays: maxAgeArg });
-
-      if (format === "json") {
-        io.stdout.write(`${JSON.stringify(status, null, 2)}\n`);
-        return status.stale ? 1 : 0;
-      }
-
-      if (format === "markdown") {
-        const rollbackText = status.hasRollback
-          ? status.rollbackVersion
-            ? `Yes (\`${status.rollbackVersion}\`)`
-            : "Yes"
-          : "No";
-        const mdLines: string[] = [
-          "### Ebb Lifecycle Data Status\n",
-          `- **Source:** \`${status.source}\` (\`${status.version}\`)`,
-          `- **Origin:** \`${status.origin ?? (status.source === "bundled" ? "package" : "cache")}\``,
-          `- **Cache Path:** \`${status.cachePath ?? status.cacheDirectory}\``,
-          `- **Rollback Available:** ${rollbackText}`,
-          `- **Reviewed Through:** \`${status.reviewedThrough}\``,
-          `- **Age:** ${status.ageDays} days`,
-          `- **Stale Threshold:** ${status.staleAfterDays} days`,
-          `- **Status:** ${status.stale ? "❌ Stale" : "✅ Fresh"}`,
-        ];
-        if (status.warnings.length > 0) {
-          mdLines.push("\n**Warnings:**");
-          for (const w of status.warnings) {
-            mdLines.push(`- ⚠️ ${w}`);
-          }
-        }
-        io.stdout.write(`${mdLines.join("\n")}\n`);
-        return status.stale ? 1 : 0;
-      }
-
-      const rollbackDesc = status.hasRollback
-        ? status.rollbackVersion
-          ? `yes (${status.rollbackVersion})`
-          : "yes"
-        : "no";
-      const lines: string[] = [
-        `Lifecycle data status:`,
-        `  Source:           ${status.source} (${status.version})`,
-        `  Origin:           ${status.origin ?? (status.source === "bundled" ? "package" : "cache")}`,
-        `  Cache path:       ${status.cachePath ?? status.cacheDirectory}`,
-        `  Rollback copy:    ${rollbackDesc}`,
-        `  Reviewed through: ${status.reviewedThrough}`,
-        `  Data age:         ${status.ageDays} days`,
-        `  Freshness limit:  ${status.staleAfterDays} days`,
-        `  Status:           ${status.stale ? colors.yellow("stale") : colors.green("fresh")}`,
-      ];
-      if (status.warnings.length > 0) {
-        lines.push(`  Warnings:`);
-        for (const w of status.warnings) {
-          lines.push(`    - ${colors.yellow(w)}`);
-        }
-      }
-      io.stdout.write(`${lines.join("\n")}\n`);
-      return status.stale ? 1 : 0;
+      const { runDataStatus } = await import("./cli/commands/data-status.js");
+      return await runDataStatus(context);
     }
 
     if (first === "cache") {

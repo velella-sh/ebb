@@ -44,7 +44,7 @@ async function save(file: string, value: unknown) {
   await rename(temp, file);
 }
 
-export function lifecycleFields(body: string, latest: boolean) {
+function lifecycleFields(body: string, latest: boolean) {
   const doc = JSON.parse(body) as NpmPackument & { version?: string; deprecated?: unknown };
   if (latest) return { name: doc.name, version: doc.version, deprecated: doc.deprecated };
   const tag = doc["dist-tags"]?.latest;

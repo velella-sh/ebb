@@ -3,7 +3,7 @@ import { join } from "node:path";
 import type { ComponentRecord } from "./components.js";
 import type { RuleRecord } from "./rules.js";
 
-export interface EcosystemCollectionItem {
+interface EcosystemCollectionItem {
   name: string;
   componentCount: number;
   recordIds: string[];
@@ -14,14 +14,14 @@ export interface EcosystemsCollection {
   ecosystems: EcosystemCollectionItem[];
 }
 
-export interface UpcomingEventItem {
+interface UpcomingEventItem {
   date: string;
   event: string;
   ruleId: string;
   componentId: string;
 }
 
-export interface UpcomingMonthGroup {
+interface UpcomingMonthGroup {
   month: string;
   events: UpcomingEventItem[];
 }
@@ -31,7 +31,7 @@ export interface UpcomingCollection {
   months: UpcomingMonthGroup[];
 }
 
-export interface ReleaseChangesItem {
+interface ReleaseChangesItem {
   version: string;
   date: string;
   added: string[];
@@ -133,7 +133,7 @@ export function generateUpcomingCollection(options: {
   };
 }
 
-export function parseChangelogReleases(changelogPath: string, existingRuleIds: Set<string>): ReleaseChangesItem[] {
+function parseChangelogReleases(changelogPath: string, existingRuleIds: Set<string>): ReleaseChangesItem[] {
   if (!existsSync(changelogPath)) {
     return [];
   }

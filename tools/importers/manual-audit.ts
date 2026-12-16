@@ -7,7 +7,7 @@ import { vendorPages } from "./vendor-page.js";
 import { distroImporters } from "./distros.js";
 import type { DraftRegistry } from "./types.js";
 
-export type ManualClass = "existing-importer" | "machine-feed" | "vendor-locator" | "no-automatable-source";
+type ManualClass = "existing-importer" | "machine-feed" | "vendor-locator" | "no-automatable-source";
 
 export interface ManualRow {
   id: string;

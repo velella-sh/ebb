@@ -16,12 +16,12 @@ import { PACKAGIST_SELECTION_FILE, parseSelection } from "./selection/packagist-
 import { fetchJson, ImporterError } from "./types.js";
 import type { DraftRule, Importer, ImporterContext, ImporterOutput } from "./types.js";
 
-export { abandonmentOf, isComposerPackageName };
+export { isComposerPackageName };
 
 /** Packagist's description of the Composer metadata this importer reads. */
-export const PACKAGIST_API_URL = "https://packagist.org/apidoc";
+const PACKAGIST_API_URL = "https://packagist.org/apidoc";
 /** Composer v2 metadata root. One package is `${PACKAGIST_METADATA_ROOT}/<vendor>/<name>.json`. */
-export const PACKAGIST_METADATA_ROOT = "https://repo.packagist.org/p2";
+const PACKAGIST_METADATA_ROOT = "https://repo.packagist.org/p2";
 
 const SOURCES = [
   { title: "Packagist API", url: PACKAGIST_API_URL },
@@ -33,7 +33,7 @@ export const metadataUrl = (name: string) => `${PACKAGIST_METADATA_ROOT}/${name}
 export const packagePageUrl = (name: string) => `https://packagist.org/packages/${name}`;
 
 /** Rule id for an abandoned package, matching the curated `php.package.<vendor>.<name>.abandoned` ids. */
-export function abandonedRuleId(name: string): string {
+function abandonedRuleId(name: string): string {
   const slug = name
     .toLowerCase()
     .replaceAll("/", ".")

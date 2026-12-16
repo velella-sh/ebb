@@ -103,6 +103,9 @@ test("workflow jobs declare permissions within the inventory's reviewed limits",
         allowed = limits.get("nuget-drafts.yml")?.[id === "dry-run" ? "draft" : id]?.permissions ?? {};
       if (file === "_e2e.yml") allowed = { contents: "read" };
       if (file === "_wait-for-data.yml") allowed = { actions: "read", "pull-requests": "read" };
+      // These jobs were introduced or extended after the inventory was recorded.
+      if (file === "mutation.yml" && id === "mutation") allowed = { contents: "read" };
+      if (file === "ci.yml" && id === "check") allowed = { ...allowed, actions: "read" }; // Reads main's flaky-test artifact.
       if (
         (file === "schedule.yml" || job.uses === "./.github/workflows/_e2e.yml") &&
         job.uses?.startsWith(`./${directory}/`)

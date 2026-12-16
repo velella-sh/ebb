@@ -3,11 +3,10 @@ import { isoDate } from "./canonical.js";
 import { fetchJson } from "./types.js";
 import type { DraftRule, Importer } from "./types.js";
 
-export const NODEJS_SCHEDULE_URL = "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json";
-export const PYTHON_RELEASE_CYCLE_URL = "https://peps.python.org/api/release-cycle.json";
-export const OFFICIAL_IMAGES_NODE_URL =
-  "https://raw.githubusercontent.com/docker-library/official-images/master/library/node";
-export const OFFICIAL_IMAGES_PYTHON_URL =
+const NODEJS_SCHEDULE_URL = "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json";
+const PYTHON_RELEASE_CYCLE_URL = "https://peps.python.org/api/release-cycle.json";
+const OFFICIAL_IMAGES_NODE_URL = "https://raw.githubusercontent.com/docker-library/official-images/master/library/node";
+const OFFICIAL_IMAGES_PYTHON_URL =
   "https://raw.githubusercontent.com/docker-library/official-images/master/library/python";
 
 const NODE_SOURCES = [

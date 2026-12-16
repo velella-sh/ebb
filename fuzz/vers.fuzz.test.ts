@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import fc from "fast-check";
 import { parseVers, VersError, versContains } from "../dist/src/vers.js";
+import { runs } from "./runs.ts";
 
 const seed = 1271;
 
@@ -16,7 +17,7 @@ test("invalid VERS strings produce VersError", () => {
         }
       }
     }),
-    { seed, numRuns: 1_000 },
+    { seed, numRuns: runs },
   );
 });
 
@@ -30,6 +31,6 @@ test("tightening a range can only remove matches", () => {
       assert.equal(matches, start <= major && major <= start + width);
       if (matches) assert.ok(versContains(broad, version));
     }),
-    { seed, numRuns: 1_000 },
+    { seed, numRuns: runs },
   );
 });
