@@ -73,5 +73,57 @@
     "githubDependentRepositories": 4,
     "npmDependentPackages": null,
     "documentedIntegrations": 7
+  },
+  {
+    "date": "2026-12-16",
+    "recordedAt": "2026-12-16T19:32:35.041Z",
+    "sources": {
+      "github": "https://api.github.com/repos/velella-sh/ebb",
+      "npmDownloads": "https://api.npmjs.org/downloads/point/last-week/@velella/ebb",
+      "release": "https://github.com/velella-sh/ebb/releases/tag/v0.2.4",
+      "verification": "https://velella.sh/ebb/release-verification/0.2.4/",
+      "npm": "https://registry.npmjs.org/%40velella%2Febb"
+    },
+    "stars": 1,
+    "forks": 3,
+    "npmLatest": "0.2.4",
+    "npmWeeklyDownloads": 1643,
+    "npmWeeklyDownloadWindow": {
+      "start": "2026-12-09",
+      "end": "2026-12-15"
+    },
+    "githubDependentRepositories": null,
+    "npmDependentPackages": null,
+    "documentedIntegrations": 7,
+    "verification": {
+      "status": "incomplete",
+      "commit": "6ec2f5d77f5cc672416b22481802a6d461d9b7df",
+      "ci": "https://github.com/velella-sh/ebb/actions/runs/49164708520",
+      "dataVersion": "0.2.4",
+      "ruleCount": 2944,
+      "scorecard": 7.6,
+      "assetSha256": {
+        "ebb-conformance-0.2.4.tar.gz": "176fa119fb3cf72ff32d26a2341785224ec8a7f8fd86f82788cf96ee64738492",
+        "ebb-conformance-0.2.4.tar.gz.sha256": "0abe6b0add189f227628a0e8d7dac31b22b3f9d14da4a76114142cb529527252",
+        "ebb-conformance-0.2.4.tar.gz.sigstore.json": "d09f2607cb2dab7480f6417334ad9e163ab9ba7dc4dc9d1950e8fa17af79a11a",
+        "size-and-scale-0.2.4.json": "9a13291a8d66cbc1523d77a828cdadbc49db07f52f8ac254461d2abb1f8d0745",
+        "velella-ebb-0.2.4.tgz": "af80b276bcae55aa2677de53b424e5f1cf7bec19a9975acb1f6fd8dd3e8de404",
+        "velella-ebb-0.2.4.tgz.sha256": "ca44002cecac39920fb62082a54ba9ecc5ad4b5c73d33309bed291e9fd1d0fa9",
+        "velella-ebb-0.2.4.tgz.sigstore.json": "659eab7dfe449bb5892fd34955a7b357e5f31a2e888681b3b1f2db182b8c3c0f"
+      },
+      "scenarios": {
+        "2072": "partial",
+        "2076": "partial",
+        "2079": "partial",
+        "2082": "unverified",
+        "2085": "partial",
+        "2088": "partial",
+        "2091": "partial",
+        "2095": "unverified",
+        "2098": "failed",
+        "2101": "partial",
+        "2104": "partial"
+      }
+    }
   }
 ]
