@@ -14428,6 +14428,11 @@
       "sha256": "475e72324cecc9f1126bcd71f9f7a19a1f4f60bcb5f243ebcdf93e22495094d3"
     },
     {
+      "url": "https://proxy.golang.org/github.com/anacrolix/torrent/@v/v1.66.1.mod",
+      "sha256": "27bf24d1d7a039743c91278482aab33cd8f2cddd49cfda624e50def834c39f23",
+      "at": "2026-12-16"
+    },
+    {
       "url": "https://proxy.golang.org/github.com/anchore/syft/@v/v1.57.2.mod",
       "at": "2026-12-09",
       "finalUrl": "https://proxy.golang.org/github.com/anchore/syft/@v/v1.57.2.mod",
@@ -23707,6 +23712,36 @@
       "sha256": "ef5eb626bb1d7d9700c897fba2fbe465028855136860e33065c1fbf267881e1a",
       "at": "2026-12-11",
       "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e295d0b215a82d9fb8c71a67ae064f31b25485e8/importer-evidence/npm-full/2026-12-11/ef5eb626bb1d7d9700c897fba2fbe465028855136860e33065c1fbf267881e1a.json"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/e3c2fd5e2f18ab5882a4c0e265327af85f86862f/importer-evidence/registries-rest/2026-12-16/27bf24d1d7a039743c91278482aab33cd8f2cddd49cfda624e50def834c39f23",
+      "sha256": "27bf24d1d7a039743c91278482aab33cd8f2cddd49cfda624e50def834c39f23",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e3c2fd5e2f18ab5882a4c0e265327af85f86862f/importer-evidence/registries-rest/2026-12-16/27bf24d1d7a039743c91278482aab33cd8f2cddd49cfda624e50def834c39f23"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/e3c2fd5e2f18ab5882a4c0e265327af85f86862f/importer-evidence/registries-rest/2026-12-16/42d499a1e3c383c509854ebf6f19f5824f176fd1a43a3e71a14d25b965c24f8d",
+      "sha256": "42d499a1e3c383c509854ebf6f19f5824f176fd1a43a3e71a14d25b965c24f8d",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e3c2fd5e2f18ab5882a4c0e265327af85f86862f/importer-evidence/registries-rest/2026-12-16/42d499a1e3c383c509854ebf6f19f5824f176fd1a43a3e71a14d25b965c24f8d"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/e3c2fd5e2f18ab5882a4c0e265327af85f86862f/importer-evidence/registries-rest/2026-12-16/9836ed7059e6b6be9d42e666c866deea8646d5815216fcf6216966074744cb1f",
+      "sha256": "9836ed7059e6b6be9d42e666c866deea8646d5815216fcf6216966074744cb1f",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e3c2fd5e2f18ab5882a4c0e265327af85f86862f/importer-evidence/registries-rest/2026-12-16/9836ed7059e6b6be9d42e666c866deea8646d5815216fcf6216966074744cb1f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/e3c2fd5e2f18ab5882a4c0e265327af85f86862f/importer-evidence/registries-rest/2026-12-16/cc5ba36c901ddceb1b5e99cb377b1375f00a3d58e180e341d01ab99c10a6d05b",
+      "sha256": "cc5ba36c901ddceb1b5e99cb377b1375f00a3d58e180e341d01ab99c10a6d05b",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e3c2fd5e2f18ab5882a4c0e265327af85f86862f/importer-evidence/registries-rest/2026-12-16/cc5ba36c901ddceb1b5e99cb377b1375f00a3d58e180e341d01ab99c10a6d05b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/e3c2fd5e2f18ab5882a4c0e265327af85f86862f/importer-evidence/registries-rest/2026-12-16/ffd5565927383401d5f79a9c5f4d77795706d3116b38ff13e7c77447b5434d3a",
+      "sha256": "ffd5565927383401d5f79a9c5f4d77795706d3116b38ff13e7c77447b5434d3a",
+      "at": "2026-12-16",
+      "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e3c2fd5e2f18ab5882a4c0e265327af85f86862f/importer-evidence/registries-rest/2026-12-16/ffd5565927383401d5f79a9c5f4d77795706d3116b38ff13e7c77447b5434d3a"
     },
     {
       "url": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/0090fba3e600c0f221b18510ddbda310e086e402da79bcc1a6028cfd0792d0e1.snapshot",
@@ -185903,8 +185938,8 @@
     ],
     "go.module.github.com.anacrolix.torrent.retracted": [
       {
-        "url": "https://proxy.golang.org/github.com/anacrolix/torrent/@v/v1.64.0.mod",
-        "sha256": "475e72324cecc9f1126bcd71f9f7a19a1f4f60bcb5f243ebcdf93e22495094d3",
+        "url": "https://proxy.golang.org/github.com/anacrolix/torrent/@v/v1.66.1.mod",
+        "sha256": "27bf24d1d7a039743c91278482aab33cd8f2cddd49cfda624e50def834c39f23",
         "pointer": "/retractions"
       }
     ],
