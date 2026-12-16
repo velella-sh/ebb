@@ -45,9 +45,8 @@ jobs:
         run: |
           echo "EBB_SITE_TOOLS=$RUNNER_TEMP/site-tools/node_modules" >> "$GITHUB_ENV"
           mkdir "$RUNNER_TEMP/site-tools"
-          cd "$RUNNER_TEMP/site-tools"
-          npm init -y >/dev/null
-          npm install --no-audit --no-fund --save-exact @velella/mizzen@0.2.13 @velella/lateen@0.2.8 @velella/ebb@0.2.0 playwright@1.65.1
+          cp .github/npm/site/package*.json "$RUNNER_TEMP/site-tools/"
+          npm ci --prefix "$RUNNER_TEMP/site-tools" --ignore-scripts --no-audit --no-fund
       - name: Install dependencies
         run: npm ci
       - name: Publish coverage tables into the docs
@@ -202,7 +201,7 @@ jobs:
           if (findings.length > 0) console.log(findings.join("\n"));
           process.exit(policy.ok && findings.length === 0 ? 0 : 1);
           EOF
-          (cd "$tools" && npx playwright install --with-deps chromium)
+          (cd "$tools" && ./node_modules/.bin/playwright install --with-deps chromium)
           node "$tools/site-checks.mjs" docs "$RUNNER_TEMP/site" "$RUNNER_TEMP/site-shots"
       - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1

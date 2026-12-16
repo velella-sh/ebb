@@ -110,15 +110,32 @@ export function behindMain(commit: string): number | null {
 
 async function run(): Promise<void> {
   const mode = process.argv[2];
-  if (mode !== "gate" && mode !== "watch") throw new Error("Usage: scorecard watch.ts gate | watch <alert-file>");
+  if (mode !== "gate" && mode !== "watch" && mode !== "after-release")
+    throw new Error("Usage: scorecard watch.ts gate | watch <alert-file> | after-release <published-at> <output>");
   const response = await fetch(endpoint, { signal: AbortSignal.timeout(30_000) });
   if (!response.ok) throw new Error(`OpenSSF API returned HTTP ${response.status}`);
-  const snapshot = snapshotFrom(await response.json());
+  const result = await response.json();
+  const snapshot = snapshotFrom(result);
   console.log(`OpenSSF Scorecard ${snapshot.score} for ${snapshot.commit} (${snapshot.date})`);
   for (const { name, score } of snapshot.checks) console.log(`${name}: ${score === -1 ? "unscored" : score}`);
   if (mode === "gate") {
     const failures = releaseFailures(snapshot, Date.now());
     if (failures.length) throw new Error(failures.join("\n"));
+    return;
+  }
+  if (mode === "after-release") {
+    const publishedAt = Date.parse(process.argv[3] ?? "");
+    const output = process.argv[4];
+    if (!Number.isFinite(publishedAt) || !output)
+      throw new Error("Expected a release publication date and output path");
+    if (Date.parse(snapshot.date) < publishedAt) {
+      console.log("The public Scorecard has not run since release publication. Rerun verification once it updates.");
+      return;
+    }
+    const checks = (result as { checks: (Check & { reason?: string })[] }).checks;
+    if (checks.some(({ score, reason }) => score < 10 && !reason?.trim()))
+      throw new Error("Scorecard did not supply a reason for every check below 10");
+    writeFileSync(output, `${JSON.stringify({ ...(result as object), source: endpoint }, null, 2)}\n`);
     return;
   }
   const alerts = process.argv[3];

@@ -70,14 +70,19 @@ test("plugin workflow builds for software releases and manual smoke tests but on
     on: Record<string, unknown>;
     jobs: Record<string, { if: string; steps: { name: string; if?: string }[] }>;
   };
-  assert.deepEqual(workflow.on, { release: { types: ["published"] }, workflow_dispatch: null });
+  assert.deepEqual(workflow.on, { release: { types: ["published"] }, workflow_dispatch: null, workflow_call: null });
 
   const job = workflow.jobs["build-and-verify-plugin"]!;
   assert.equal(
     job.if,
-    "github.event_name == 'workflow_dispatch' || (github.event_name == 'release' && startsWith(github.ref, 'refs/tags/v'))",
+    "github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')",
     "the job uses the software tag prefix refs/tags/v and excludes refs/tags/data-v",
   );
-  const upload = job.steps.find((step) => step.name === "Upload plugin assets to release");
-  assert.equal(upload?.if, "github.event_name == 'release'");
+  const attest = job.steps.findIndex((step) => step.name === "Attest plugin assets");
+  const upload = job.steps.findIndex((step) => step.name === "Upload signed plugin assets to release");
+  assert.ok(attest >= 0 && upload > attest);
+  assert.equal(
+    job.steps[upload]?.if,
+    "startsWith(github.ref, 'refs/tags/v') && github.event_name != 'workflow_dispatch'",
+  );
 });

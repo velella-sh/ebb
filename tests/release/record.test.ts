@@ -9,7 +9,12 @@ const evidence: ReleaseEvidence = {
   tarballSha256: "b".repeat(64),
   rules: { total: 3, byRegistry: { npm: 3 } },
   precision: { baselineDisagreements: 1, candidateDisagreements: 1 },
-  scorecard: { score: 7.5, commit: "c".repeat(40), date: "2026-12-07T00:00:00Z" },
+  scorecard: {
+    score: 7.5,
+    commit: "c".repeat(40),
+    date: "2026-12-07T00:00:00Z",
+    record: "metrics/scorecard/after-0.2.5.json",
+  },
   ciLinks: ["https://github.com/velella-sh/ebb/actions/runs/1"],
   recordedAt: "2026-12-14T00:00:00.000Z",
 };

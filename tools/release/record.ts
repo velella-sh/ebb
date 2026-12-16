@@ -13,7 +13,7 @@ export interface ReleaseEvidence {
   tarballSha256: string;
   rules: { total: number; byRegistry: Record<string, number> };
   precision: { baselineDisagreements: number; candidateDisagreements: number } | null;
-  scorecard: { score: number; commit: string; date: string } | null;
+  scorecard: { score: number; commit: string; date: string; record: string } | null;
   ciLinks: string[];
   recordedAt: string;
 }
@@ -50,21 +50,26 @@ export function countRules(directory: string): ReleaseEvidence["rules"] {
 }
 
 async function main(args: string[]): Promise<void> {
-  const [version, tarball, dataVersion, reportOut] = args;
-  if (!version || !tarball || !dataVersion || !reportOut)
-    throw new Error("Usage: record.ts <version> <tarball> <data-version> <report-out>");
+  const [version, tarball, dataVersion, reportOut, tag] = args;
+  if (!version || !tarball || !dataVersion || !reportOut || tag !== `v${version}`)
+    throw new Error("Usage: record.ts <version> <tarball> <data-version> <report-out> <tag>");
   const server = process.env["GITHUB_SERVER_URL"] ?? "https://github.com";
   const repository = process.env["GITHUB_REPOSITORY"] ?? "velella-sh/ebb";
   const run = process.env["GITHUB_RUN_ID"];
-  const scorecard = JSON.parse(await readFile("metrics/scorecard.json", "utf8")) as ReleaseEvidence["scorecard"] &
-    object;
+  const record = `metrics/scorecard/after-${version}.json`;
+  const scorecard = await readFile(record, "utf8").catch((error: NodeJS.ErrnoException) => {
+    if (error.code !== "ENOENT") throw error;
+    return null;
+  });
+  const score = scorecard ? (JSON.parse(scorecard) as { score: number; date: string; repo: { commit: string } }) : null;
+  const commit = execFileSync("git", ["rev-parse", `refs/tags/${tag}^{commit}`], { encoding: "utf8" }).trim();
   const safety = JSON.parse(await readFile("metrics/safety/summary.json", "utf8")) as {
     baselineDisagreements: number;
     candidateDisagreements: number;
   };
   const evidence: ReleaseEvidence = {
     version,
-    commit: execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim(),
+    commit,
     dataVersion,
     tarballSha256: createHash("sha256")
       .update(await readFile(tarball))
@@ -74,10 +79,10 @@ async function main(args: string[]): Promise<void> {
       baselineDisagreements: safety.baselineDisagreements,
       candidateDisagreements: safety.candidateDisagreements,
     },
-    scorecard: { score: scorecard.score, commit: scorecard.commit, date: scorecard.date },
+    scorecard: score ? { score: score.score, commit: score.repo.commit, date: score.date, record } : null,
     ciLinks: [
       ...(run ? [`${server}/${repository}/actions/runs/${run}`] : []),
-      `${server}/${repository}/commit/${execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim()}`,
+      `${server}/${repository}/commit/${commit}`,
     ],
     recordedAt: new Date().toISOString(),
   };

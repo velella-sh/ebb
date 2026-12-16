@@ -81,9 +81,8 @@ jobs:
           site_tools="$RUNNER_TEMP/tide-tools"
           mkdir "$site_tools"
           printf 'TIDE_SITE_TOOLS=%s/node_modules\n' "$site_tools" >> "$GITHUB_ENV"
-          cd "$site_tools"
-          npm init -y >/dev/null
-          npm install --no-audit --no-fund --save-exact @velella/mizzen@0.2.13 @velella/lateen@0.2.8 @velella/ebb@0.2.0
+          cp .github/npm/site/package*.json "$RUNNER_TEMP/tide-tools/"
+          npm ci --prefix "$RUNNER_TEMP/tide-tools" --ignore-scripts --no-audit --no-fund
       - name: Use the site’s signed data pin
         env:
           REQUESTED_MONTH: ${{ needs.period.outputs.month }}

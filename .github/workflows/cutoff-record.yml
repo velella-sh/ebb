@@ -65,7 +65,9 @@ jobs:
           digest=$(sha256sum "$data_dir/$bundle" | cut -d ' ' -f 1)
           args=()
           if [[ "$version" == 2026.11.11 ]]; then
-            npm install --prefix "$RUNNER_TEMP/cutoff-historical" --ignore-scripts --no-audit --no-fund @velella/ebb@0.2.0
+            mkdir "$RUNNER_TEMP/cutoff-historical"
+            cp .github/npm/historical/package*.json "$RUNNER_TEMP/cutoff-historical/"
+            npm ci --prefix "$RUNNER_TEMP/cutoff-historical" --ignore-scripts --no-audit --no-fund
             args+=(--historical-verifier "$RUNNER_TEMP/cutoff-historical/node_modules/@velella/ebb")
           fi
           node dist/evals/cutoff/month-questions.js --as-of "$as_of" --version "$version" --sha256 "$digest" \
@@ -85,6 +87,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 40
     permissions:
+      attestations: write
       contents: read
       id-token: write
     steps:
@@ -118,6 +121,11 @@ jobs:
         env:
           WORKFLOW_REF: ${{ github.workflow_ref }}
         run: bash evals/cutoff/sign-assets.sh sign recordings "https://github.com/${WORKFLOW_REF}"
+      - name: Attest the raw recording payloads
+        uses: ./.github/actions/release-provenance
+        with:
+          directory: recordings
+          export-envelope: "true"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: cutoff-monthly-output
@@ -149,12 +157,18 @@ jobs:
           WORKFLOW_REF: ${{ github.workflow_ref }}
         run: |
           bash evals/cutoff/sign-assets.sh verify recordings "https://github.com/${WORKFLOW_REF}"
+          for file in recordings/cutoff-*.json recordings/SHA256SUMS; do
+            [[ "$file" != *.sigstore.json ]] || continue
+            gh attestation verify "$file" --bundle recordings/release-provenance.sigstore.json \
+              --repo "$GITHUB_REPOSITORY" --signer-workflow "${WORKFLOW_REF%@*}" \
+              --source-ref "$GITHUB_REF" --source-digest "$GITHUB_SHA"
+          done
           tag="cutoff-$DATE"
           if ! gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
             gh release create "$tag" --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --latest=false \
               --title "Cutoff report raw data $DATE" \
               --notes "Signed raw replies, question sets and method for $DATE. Workflow: https://github.com/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID." \
-              recordings/cutoff-*.json recordings/cutoff-*.json.sigstore.json recordings/SHA256SUMS*
+              recordings/cutoff-*.json recordings/cutoff-*.json.sigstore.json recordings/SHA256SUMS* recordings/release-provenance.*
           else
             remote="$RUNNER_TEMP/cutoff-existing"
             gh release download "$tag" --repo "$GITHUB_REPOSITORY" --dir "$remote"

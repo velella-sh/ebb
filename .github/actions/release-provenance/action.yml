@@ -1,0 +1,58 @@
+name: Attest release payloads
+description: Sign build provenance for every payload in a staged release directory
+inputs:
+  directory:
+    description: Flat directory containing the release payloads and optional Sigstore signatures
+    required: true
+  signer-workflow:
+    description: Signing workflow path (required when called from a reusable workflow)
+    default: ""
+  export-envelope:
+    description: Also export the signed in-toto envelope for release scanners
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - name: List the exact subjects
+      id: subjects
+      shell: bash
+      env:
+        DIRECTORY: ${{ inputs.directory }}
+      run: |
+        list=$(mktemp "$RUNNER_TEMP/release-subjects.XXXXXX")
+        cd "$DIRECTORY"
+        for file in *; do
+          [[ -f "$file" && ! -L "$file" ]]
+          [[ "$file" =~ ^[a-zA-Z0-9][a-zA-Z0-9._+-]*$ ]]
+          [[ "$file" != *.sigstore.json ]] || continue
+          sha256sum -- "$file" >> "$list"
+        done
+        test -s "$list"
+        echo "checksums=$list" >> "$GITHUB_OUTPUT"
+    - name: Attest the subjects
+      id: attest
+      uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+      with:
+        subject-checksums: ${{ steps.subjects.outputs.checksums }}
+    - name: Verify every subject before publication
+      shell: bash
+      env:
+        DIRECTORY: ${{ inputs.directory }}
+        CHECKSUMS: ${{ steps.subjects.outputs.checksums }}
+        BUNDLE: ${{ steps.attest.outputs.bundle-path }}
+        SIGNER_WORKFLOW: ${{ inputs.signer-workflow }}
+        EXPORT_ENVELOPE: ${{ inputs.export-envelope }}
+        GH_TOKEN: ${{ github.token }}
+      run: |
+        cd "$DIRECTORY"
+        sha256sum --check --strict "$CHECKSUMS"
+        while read -r digest file; do
+          gh attestation verify "$file" --bundle "$BUNDLE" --repo "$GITHUB_REPOSITORY" \
+            --signer-workflow "${SIGNER_WORKFLOW:-${GITHUB_WORKFLOW_REF%@*}}" --source-ref "$GITHUB_REF" \
+            --source-digest "$GITHUB_SHA"
+        done < "$CHECKSUMS"
+        cp "$BUNDLE" release-provenance.sigstore.json
+        if [[ "$EXPORT_ENVELOPE" == true ]]; then
+          jq -ce '.dsseEnvelope | select(.payloadType == "application/vnd.in-toto+json" and (.signatures | length > 0))' \
+            "$BUNDLE" > release-provenance.intoto.jsonl
+        fi

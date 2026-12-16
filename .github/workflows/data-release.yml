@@ -30,6 +30,7 @@ jobs:
     timeout-minutes: 20
     permissions:
       actions: read
+      attestations: write
       contents: write
       id-token: write
       issues: write
@@ -219,7 +220,7 @@ jobs:
           REVISION: ${{ steps.version.outputs.revision }}
           SEQUENCE: ${{ steps.version.outputs.sequence }}
         run: |
-          gzip -k -9 "${BUNDLE}"
+          gzip -n -k -9 "${BUNDLE}"
           # Build per-ecosystem v2 bundles for package-manager ecosystems
           for eco in npm python rust go java dotnet ruby; do
             node dist/tools/build-data-bundle.js \
@@ -336,6 +337,13 @@ jobs:
             --certificate-oidc-issuer "${OIDC_ISSUER}" \
             --certificate-identity-regexp "${IDENTITY_PATTERN}" \
             out/DATASET-SHA256SUMS
+
+      - name: Attest every data release payload
+        if: steps.version.outputs.publish == 'true'
+        uses: ./.github/actions/release-provenance
+        with:
+          directory: out
+          export-envelope: "true"
 
       - name: Keep the files as an artifact
         if: steps.check_needed.outputs.needed == 'changed' || github.event_name != 'schedule'

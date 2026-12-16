@@ -156,6 +156,42 @@ test("data releases verify each asset with cosign", async () => {
   assert.ok(result.commands.some((line) => line.includes("data-release")));
 });
 
+test("the provenance audit verifies data payloads beyond the consumer signatures", async () => {
+  const args = ["verify-provenance", "owner/repo", "data-v2026.12.04"];
+  const legacy = [...signed(["ebb-data-2026.12.04.json", "release-log.jsonl"]), "SHA256SUMS"];
+  const missing = await run(args, { FAKE_ASSETS: JSON.stringify(legacy) });
+  assert.equal(missing.status, 1);
+  assert.match(missing.stderr, /no original build provenance/);
+
+  const source = "a".repeat(40);
+  const envelope = { payloadType: "application/vnd.in-toto+json", payload: "signed statement" };
+  const assets = JSON.stringify([...legacy, "release-provenance.sigstore.json", "release-provenance.intoto.jsonl"]);
+  const audited = await run(args, {
+    FAKE_ASSETS: assets,
+    FAKE_FILES: JSON.stringify({
+      "release-provenance.sigstore.json": JSON.stringify({ dsseEnvelope: envelope }),
+      "release-provenance.intoto.jsonl": JSON.stringify(envelope),
+    }),
+    FAKE_TAG_COMMIT: source,
+  });
+  assert.equal(audited.status, 0, audited.stderr);
+  const verifies = audited.commands.filter((line) => line.startsWith("gh attestation verify"));
+  assert.equal(verifies.length, 3);
+  assert.ok(verifies.some((line) => line.includes("verify SHA256SUMS --bundle release-provenance.sigstore.json")));
+  assert.ok(verifies.every((line) => line.includes(`--source-digest ${source}`)));
+
+  const mismatch = await run(args, {
+    FAKE_ASSETS: assets,
+    FAKE_FILES: JSON.stringify({
+      "release-provenance.sigstore.json": JSON.stringify({ dsseEnvelope: envelope }),
+      "release-provenance.intoto.jsonl": JSON.stringify({ ...envelope, payload: "changed" }),
+    }),
+    FAKE_TAG_COMMIT: source,
+  });
+  assert.equal(mismatch.status, 1);
+  assert.match(mismatch.stderr, /does not match the verified provenance bundle/);
+});
+
 test("software releases verify build attestations per asset workflow", async () => {
   const assets = JSON.stringify(signed(["velella-ebb-1.2.3.tgz", "ebb-conformance-1.2.3.tar.gz"]));
   const result = await run(["verify", "owner/repo", "v1.2.3"], { FAKE_ASSETS: assets });
