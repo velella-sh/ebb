@@ -1016,9 +1016,9 @@
           },
           {
             "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-05",
-            "tool": "manual-source-review@1"
+            "result": "fail",
+            "at": "2026-12-14",
+            "tool": "review-trail@c16e3c2b"
           },
           {
             "check": "schema",
@@ -1185,9 +1185,15 @@
           },
           {
             "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-14",
+            "tool": "review-trail@c16e3c2b"
+          },
+          {
+            "check": "date-on-source",
             "result": "fail",
-            "at": "2026-12-11",
-            "tool": "review-trail@11a55673"
+            "at": "2026-12-14",
+            "tool": "review-trail@c16e3c2b"
           },
           {
             "check": "schema",
@@ -1376,9 +1382,15 @@
           },
           {
             "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-14",
+            "tool": "review-trail@c16e3c2b"
+          },
+          {
+            "check": "date-on-source",
             "result": "fail",
-            "at": "2026-12-11",
-            "tool": "review-trail@11a55673"
+            "at": "2026-12-14",
+            "tool": "review-trail@c16e3c2b"
           },
           {
             "check": "schema",
@@ -3587,9 +3599,9 @@
           },
           {
             "check": "source-reachable",
-            "result": "fail",
-            "at": "2026-12-11",
-            "tool": "review-trail@11a55673"
+            "result": "pass",
+            "at": "2026-12-14",
+            "tool": "review-trail@c16e3c2b"
           },
           {
             "check": "schema",
@@ -5390,9 +5402,9 @@
         "checks": [
           {
             "check": "source-reachable",
-            "result": "fail",
-            "at": "2026-12-11",
-            "tool": "review-trail@11a55673"
+            "result": "pass",
+            "at": "2026-12-14",
+            "tool": "review-trail@c16e3c2b"
           },
           {
             "check": "schema",
@@ -5508,9 +5520,9 @@
         "checks": [
           {
             "check": "source-reachable",
-            "result": "fail",
-            "at": "2026-12-11",
-            "tool": "review-trail@11a55673"
+            "result": "pass",
+            "at": "2026-12-14",
+            "tool": "review-trail@c16e3c2b"
           },
           {
             "check": "schema",
