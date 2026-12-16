@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { cp, mkdir, readdir, readFile, symlink } from "node:fs/promises";
+import { cp, mkdir, readdir, readFile, symlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -57,6 +57,14 @@ test("a declared fixture package reaches the registry through the gates with no 
     );
   }
   await cp("DATA-CHANGELOG.md", join(root, "DATA-CHANGELOG.md"));
+  await writeFile(
+    join(root, "registry/declared.json"),
+    JSON.stringify({ schemaVersion: "ebb.declared.v1", entries: [] }),
+  );
+  const weeklyPath = join(root, "metrics/declared/weekly.json");
+  const laterWeek = { week: "2026-12-14", projects: 0 };
+  await mkdir(join(root, "metrics/declared"), { recursive: true });
+  await writeFile(weeklyPath, JSON.stringify({ schemaVersion: "ebb.declared-weekly.v1", weeks: [laterWeek] }));
 
   const recording = await readRecording("tests/importers/recordings/declared-pypi.json");
   const candidates = [{ ecosystem: "pypi", name: "Declared_Fixture", reason: "Synthetic fixture" }] as const;
@@ -86,8 +94,8 @@ test("a declared fixture package reaches the registry through the gates with no 
   assert.ok(rule.provenance.checks.every(({ result }: { result: string }) => result === "pass"));
   const cases = JSON.parse(await readFile(join(root, "cases/python.json"), "utf8"));
   assert.equal(cases.cases.filter(({ purl }: { purl: string }) => purl === rule.purl).length, 2);
-  const weekly = JSON.parse(await readFile(join(root, "metrics/declared/weekly.json"), "utf8"));
-  assert.equal(weekly.weeks.at(-1).week, "2026-12-07");
+  const weekly = JSON.parse(await readFile(weeklyPath, "utf8"));
+  assert.deepEqual(weekly.weeks, [{ week: "2026-12-07", projects: 1 }, laterWeek]);
 
   // The project drops its declaration: the first absence changes nothing, the second retires the rule.
   const registryBefore = (await registryRules(root)).filter(({ id }) => id === rule.id);
