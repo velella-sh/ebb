@@ -128,14 +128,17 @@ async function readSamples(): Promise<Map<string, string>> {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const [snapshotPath, output] = process.argv.slice(2);
-  if (!snapshotPath || !output)
-    throw new Error("Usage: node dist/tools/accuracy/compare.js <snapshot.json> <report.json>");
+  const [snapshotPath, output, mode, ...extra] = process.argv.slice(2);
+  if (!snapshotPath || !output || (mode !== undefined && mode !== "--recorded") || extra.length)
+    throw new Error("Usage: node dist/tools/accuracy/compare.js <snapshot.json> <report.json> [--recorded]");
   const snapshot = JSON.parse(await readFile(snapshotPath, "utf8")) as Snapshot;
   const mapping = JSON.parse(await readFile("tools/accuracy/mapping.json", "utf8")) as Record<string, Mapping>;
-  const aliases = JSON.parse(await readFile("registry/aliases.json", "utf8"));
-  for (const product of productIds(aliases)) {
-    if (!snapshot.products.some((record) => record.product === product)) throw new Error(`Snapshot missing ${product}`);
+  if (mode !== "--recorded") {
+    const aliases = JSON.parse(await readFile("registry/aliases.json", "utf8"));
+    for (const product of productIds(aliases)) {
+      if (!snapshot.products.some((record) => record.product === product))
+        throw new Error(`Snapshot missing ${product}`);
+    }
   }
   configureActiveData({ pinnedVersion: "bundled" });
   const result = compare(
