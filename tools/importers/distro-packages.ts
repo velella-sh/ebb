@@ -139,12 +139,13 @@ async function optionalText(context: ImporterContext, url: string): Promise<stri
   }
 }
 
-async function debianEvidence(context: ImporterContext, name: string, releases: DistroRelease[]): Promise<Evidence[]> {
-  const url = `https://sources.debian.org/api/src/${name}/`;
-  const text = await optionalText(context, url);
-  if (text === undefined) return [];
-  const body = JSON.parse(text) as { versions?: { version?: string; suites?: string[] }[] };
-  if (!Array.isArray(body.versions)) throw new ImporterError(`Unexpected Debian sources response for ${name}.`);
+export const debianPackageUrl = (name: string) => `https://sources.debian.org/api/src/${name}/`;
+
+export function debianEvidenceFromBody(name: string, releases: DistroRelease[], text: string): Evidence[] {
+  const body = JSON.parse(text) as { package?: string; versions?: { version?: string; suites?: string[] }[] };
+  if (body.package !== name || !Array.isArray(body.versions))
+    throw new ImporterError(`Unexpected Debian sources response for ${name}.`);
+  const url = debianPackageUrl(name);
   return releases.map((release) => {
     const suites = new Set([release.series, `${release.series}-security`, `${release.series}-updates`]);
     const versions = body.versions!.flatMap((entry) =>
@@ -152,6 +153,11 @@ async function debianEvidence(context: ImporterContext, name: string, releases: 
     );
     return { release, versions, url };
   });
+}
+
+async function debianEvidence(context: ImporterContext, name: string, releases: DistroRelease[]): Promise<Evidence[]> {
+  const text = await optionalText(context, debianPackageUrl(name));
+  return text === undefined ? [] : debianEvidenceFromBody(name, releases, text);
 }
 
 const UBUNTU_POCKETS = new Set(["Release", "Security", "Updates"]);

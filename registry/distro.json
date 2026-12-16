@@ -2919,6 +2919,1596 @@
       "confidence": "confirmed"
     },
     {
+      "id": "distro.debian.adduser.eol-2026-08-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/adduser",
+      "vers": "vers:deb/3.118+deb11u1",
+      "event": "end-of-life",
+      "title": "adduser packages for Debian 11 end of life on 2026-08-31",
+      "summary": "distro-info-data Debian releases gives 2026-08-31 as the end of life date for Debian 11. This rule covers 1 adduser package version recorded for that release.",
+      "severity": "high",
+      "deadline": "2026-08-31",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian adduser package records",
+          "url": "https://sources.debian.org/api/src/adduser/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/a7ae1278d210d77f677c4ced2d14d80e8ff46c9fbc1657cfdabaa9dbed2cb539-3885034be59faa2fe7124e798151af6d298aa8b3c9a4f8c69d44302c578bbcb7",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.adduser.eol-2028-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/adduser",
+      "vers": "vers:deb/3.134",
+      "event": "scheduled-end-of-life",
+      "title": "adduser packages for Debian 12 end of life on 2028-06-30",
+      "summary": "distro-info-data Debian releases gives 2028-06-30 as the end of life date for Debian 12. This rule covers 1 adduser package version recorded for that release.",
+      "severity": "low",
+      "deadline": "2028-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian adduser package records",
+          "url": "https://sources.debian.org/api/src/adduser/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/a7ae1278d210d77f677c4ced2d14d80e8ff46c9fbc1657cfdabaa9dbed2cb539-3885034be59faa2fe7124e798151af6d298aa8b3c9a4f8c69d44302c578bbcb7",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.adduser.eol-2030-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/adduser",
+      "vers": "vers:deb/3.152",
+      "event": "scheduled-end-of-life",
+      "title": "adduser packages for Debian 13 end of life on 2030-06-30",
+      "summary": "distro-info-data Debian releases gives 2030-06-30 as the end of life date for Debian 13. This rule covers 1 adduser package version recorded for that release.",
+      "severity": "low",
+      "deadline": "2030-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian adduser package records",
+          "url": "https://sources.debian.org/api/src/adduser/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/a7ae1278d210d77f677c4ced2d14d80e8ff46c9fbc1657cfdabaa9dbed2cb539-3885034be59faa2fe7124e798151af6d298aa8b3c9a4f8c69d44302c578bbcb7",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.apt.eol-2026-08-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/apt",
+      "vers": "vers:deb/2.2.4",
+      "event": "end-of-life",
+      "title": "apt packages for Debian 11 end of life on 2026-08-31",
+      "summary": "distro-info-data Debian releases gives 2026-08-31 as the end of life date for Debian 11. This rule covers 1 apt package version recorded for that release.",
+      "severity": "high",
+      "deadline": "2026-08-31",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian apt package records",
+          "url": "https://sources.debian.org/api/src/apt/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/1a4abfb438e8211d761e4f99cbb6d3fba32e8eada2ab8014bcc0f3f3e8982d91-8c7c4b2362ee2891aacf4a5f9734a7a9d782baf315916a2b89e6c3bd4d6dc6c5",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.apt.eol-2028-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/apt",
+      "vers": "vers:deb/2.6.1",
+      "event": "scheduled-end-of-life",
+      "title": "apt packages for Debian 12 end of life on 2028-06-30",
+      "summary": "distro-info-data Debian releases gives 2028-06-30 as the end of life date for Debian 12. This rule covers 1 apt package version recorded for that release.",
+      "severity": "low",
+      "deadline": "2028-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian apt package records",
+          "url": "https://sources.debian.org/api/src/apt/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/1a4abfb438e8211d761e4f99cbb6d3fba32e8eada2ab8014bcc0f3f3e8982d91-8c7c4b2362ee2891aacf4a5f9734a7a9d782baf315916a2b89e6c3bd4d6dc6c5",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.apt.eol-2030-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/apt",
+      "vers": "vers:deb/3.0.4",
+      "event": "scheduled-end-of-life",
+      "title": "apt packages for Debian 13 end of life on 2030-06-30",
+      "summary": "distro-info-data Debian releases gives 2030-06-30 as the end of life date for Debian 13. This rule covers 1 apt package version recorded for that release.",
+      "severity": "low",
+      "deadline": "2030-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian apt package records",
+          "url": "https://sources.debian.org/api/src/apt/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/1a4abfb438e8211d761e4f99cbb6d3fba32e8eada2ab8014bcc0f3f3e8982d91-8c7c4b2362ee2891aacf4a5f9734a7a9d782baf315916a2b89e6c3bd4d6dc6c5",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.base-passwd.eol-2026-08-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/base-passwd",
+      "vers": "vers:deb/3.5.51",
+      "event": "end-of-life",
+      "title": "base-passwd packages for Debian 11 end of life on 2026-08-31",
+      "summary": "distro-info-data Debian releases gives 2026-08-31 as the end of life date for Debian 11. This rule covers 1 base-passwd package version recorded for that release.",
+      "severity": "high",
+      "deadline": "2026-08-31",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian base-passwd package records",
+          "url": "https://sources.debian.org/api/src/base-passwd/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/3a20d25eadac4b90cb3bbfe813c4d46870a55fb337676853a0d4ed4afe0fb027-0133453fd5afb0cd6814252cc105ac4d8a6910e4dd44586254fa899750abb738",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.base-passwd.eol-2028-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/base-passwd",
+      "vers": "vers:deb/3.6.1",
+      "event": "scheduled-end-of-life",
+      "title": "base-passwd packages for Debian 12 end of life on 2028-06-30",
+      "summary": "distro-info-data Debian releases gives 2028-06-30 as the end of life date for Debian 12. This rule covers 1 base-passwd package version recorded for that release.",
+      "severity": "low",
+      "deadline": "2028-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian base-passwd package records",
+          "url": "https://sources.debian.org/api/src/base-passwd/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/3a20d25eadac4b90cb3bbfe813c4d46870a55fb337676853a0d4ed4afe0fb027-0133453fd5afb0cd6814252cc105ac4d8a6910e4dd44586254fa899750abb738",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.base-passwd.eol-2030-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/base-passwd",
+      "vers": "vers:deb/3.6.7",
+      "event": "scheduled-end-of-life",
+      "title": "base-passwd packages for Debian 13 end of life on 2030-06-30",
+      "summary": "distro-info-data Debian releases gives 2030-06-30 as the end of life date for Debian 13. This rule covers 1 base-passwd package version recorded for that release.",
+      "severity": "low",
+      "deadline": "2030-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian base-passwd package records",
+          "url": "https://sources.debian.org/api/src/base-passwd/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/3a20d25eadac4b90cb3bbfe813c4d46870a55fb337676853a0d4ed4afe0fb027-0133453fd5afb0cd6814252cc105ac4d8a6910e4dd44586254fa899750abb738",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.coreutils.eol-2026-08-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/coreutils",
+      "vers": "vers:deb/8.32-4",
+      "event": "end-of-life",
+      "title": "coreutils packages for Debian 11 end of life on 2026-08-31",
+      "summary": "distro-info-data Debian releases gives 2026-08-31 as the end of life date for Debian 11. This rule covers 1 coreutils package version recorded for that release.",
+      "severity": "high",
+      "deadline": "2026-08-31",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian coreutils package records",
+          "url": "https://sources.debian.org/api/src/coreutils/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/12ab99e519d959c515a70beaca060e442da4e44b0fde63e2b98040617f30e0c5-faa95d4f55cefbaa0a397f238dd43d1c0aa3099a4a500a1308d5e70c6210016c",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.coreutils.eol-2028-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/coreutils",
+      "vers": "vers:deb/9.1-1",
+      "event": "scheduled-end-of-life",
+      "title": "coreutils packages for Debian 12 end of life on 2028-06-30",
+      "summary": "distro-info-data Debian releases gives 2028-06-30 as the end of life date for Debian 12. This rule covers 1 coreutils package version recorded for that release.",
+      "severity": "low",
+      "deadline": "2028-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian coreutils package records",
+          "url": "https://sources.debian.org/api/src/coreutils/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/12ab99e519d959c515a70beaca060e442da4e44b0fde63e2b98040617f30e0c5-faa95d4f55cefbaa0a397f238dd43d1c0aa3099a4a500a1308d5e70c6210016c",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.coreutils.eol-2030-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/coreutils",
+      "vers": "vers:deb/9.7-3",
+      "event": "scheduled-end-of-life",
+      "title": "coreutils packages for Debian 13 end of life on 2030-06-30",
+      "summary": "distro-info-data Debian releases gives 2030-06-30 as the end of life date for Debian 13. This rule covers 1 coreutils package version recorded for that release.",
+      "severity": "low",
+      "deadline": "2030-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian coreutils package records",
+          "url": "https://sources.debian.org/api/src/coreutils/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/12ab99e519d959c515a70beaca060e442da4e44b0fde63e2b98040617f30e0c5-faa95d4f55cefbaa0a397f238dd43d1c0aa3099a4a500a1308d5e70c6210016c",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.debconf.eol-2026-08-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/debconf",
+      "vers": "vers:deb/1.5.77",
+      "event": "end-of-life",
+      "title": "debconf packages for Debian 11 end of life on 2026-08-31",
+      "summary": "distro-info-data Debian releases gives 2026-08-31 as the end of life date for Debian 11. This rule covers 1 debconf package version recorded for that release.",
+      "severity": "high",
+      "deadline": "2026-08-31",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian debconf package records",
+          "url": "https://sources.debian.org/api/src/debconf/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/ff252439eda35b1601baa7a87f0f1df7414fb40b2cf26d6bbe761d5b3614501c-3f650c4b05c88878467eaf17c42876cacdfa8176bdab3a114839c680f773993b",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.debconf.eol-2028-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/debconf",
+      "vers": "vers:deb/1.5.82",
+      "event": "scheduled-end-of-life",
+      "title": "debconf packages for Debian 12 end of life on 2028-06-30",
+      "summary": "distro-info-data Debian releases gives 2028-06-30 as the end of life date for Debian 12. This rule covers 1 debconf package version recorded for that release.",
+      "severity": "low",
+      "deadline": "2028-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian debconf package records",
+          "url": "https://sources.debian.org/api/src/debconf/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/ff252439eda35b1601baa7a87f0f1df7414fb40b2cf26d6bbe761d5b3614501c-3f650c4b05c88878467eaf17c42876cacdfa8176bdab3a114839c680f773993b",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.debconf.eol-2030-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/debconf",
+      "vers": "vers:deb/1.5.91",
+      "event": "scheduled-end-of-life",
+      "title": "debconf packages for Debian 13 end of life on 2030-06-30",
+      "summary": "distro-info-data Debian releases gives 2030-06-30 as the end of life date for Debian 13. This rule covers 1 debconf package version recorded for that release.",
+      "severity": "low",
+      "deadline": "2030-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian debconf package records",
+          "url": "https://sources.debian.org/api/src/debconf/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/ff252439eda35b1601baa7a87f0f1df7414fb40b2cf26d6bbe761d5b3614501c-3f650c4b05c88878467eaf17c42876cacdfa8176bdab3a114839c680f773993b",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.dpkg.eol-2026-08-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/dpkg",
+      "vers": "vers:deb/1.20.13",
+      "event": "end-of-life",
+      "title": "dpkg packages for Debian 11 end of life on 2026-08-31",
+      "summary": "distro-info-data Debian releases gives 2026-08-31 as the end of life date for Debian 11. This rule covers 1 dpkg package version recorded for that release.",
+      "severity": "high",
+      "deadline": "2026-08-31",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian dpkg package records",
+          "url": "https://sources.debian.org/api/src/dpkg/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/cd68c8baa14a7dfcf814fa7cd22413442072212e47f2b2e267858372d31c2e7d-1c265578913c5df285c9492d68570570342b0b55d691b6288519609e0827bf80",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.dpkg.eol-2028-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/dpkg",
+      "vers": "vers:deb/1.21.23",
+      "event": "scheduled-end-of-life",
+      "title": "dpkg packages for Debian 12 end of life on 2028-06-30",
+      "summary": "distro-info-data Debian releases gives 2028-06-30 as the end of life date for Debian 12. This rule covers 1 dpkg package version recorded for that release.",
+      "severity": "low",
+      "deadline": "2028-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian dpkg package records",
+          "url": "https://sources.debian.org/api/src/dpkg/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/cd68c8baa14a7dfcf814fa7cd22413442072212e47f2b2e267858372d31c2e7d-1c265578913c5df285c9492d68570570342b0b55d691b6288519609e0827bf80",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.dpkg.eol-2030-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/dpkg",
+      "vers": "vers:deb/1.22.22",
+      "event": "scheduled-end-of-life",
+      "title": "dpkg packages for Debian 13 end of life on 2030-06-30",
+      "summary": "distro-info-data Debian releases gives 2030-06-30 as the end of life date for Debian 13. This rule covers 1 dpkg package version recorded for that release.",
+      "severity": "low",
+      "deadline": "2030-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian dpkg package records",
+          "url": "https://sources.debian.org/api/src/dpkg/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/cd68c8baa14a7dfcf814fa7cd22413442072212e47f2b2e267858372d31c2e7d-1c265578913c5df285c9492d68570570342b0b55d691b6288519609e0827bf80",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.findutils.eol-2026-08-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/findutils",
+      "vers": "vers:deb/4.8.0-1",
+      "event": "end-of-life",
+      "title": "findutils packages for Debian 11 end of life on 2026-08-31",
+      "summary": "distro-info-data Debian releases gives 2026-08-31 as the end of life date for Debian 11. This rule covers 1 findutils package version recorded for that release.",
+      "severity": "high",
+      "deadline": "2026-08-31",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian findutils package records",
+          "url": "https://sources.debian.org/api/src/findutils/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/29f32bcf6dad633bab295848a9eb731f247cebaf75061cba5ad9008bdfae046b-89f5f00679d8e2abd85940793302bce3c00491d5a862b6e484c48ccf7bbfa113",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.findutils.eol-2028-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/findutils",
+      "vers": "vers:deb/4.9.0-4",
+      "event": "scheduled-end-of-life",
+      "title": "findutils packages for Debian 12 end of life on 2028-06-30",
+      "summary": "distro-info-data Debian releases gives 2028-06-30 as the end of life date for Debian 12. This rule covers 1 findutils package version recorded for that release.",
+      "severity": "low",
+      "deadline": "2028-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian findutils package records",
+          "url": "https://sources.debian.org/api/src/findutils/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/29f32bcf6dad633bab295848a9eb731f247cebaf75061cba5ad9008bdfae046b-89f5f00679d8e2abd85940793302bce3c00491d5a862b6e484c48ccf7bbfa113",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.findutils.eol-2030-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/findutils",
+      "vers": "vers:deb/4.10.0-3",
+      "event": "scheduled-end-of-life",
+      "title": "findutils packages for Debian 13 end of life on 2030-06-30",
+      "summary": "distro-info-data Debian releases gives 2030-06-30 as the end of life date for Debian 13. This rule covers 1 findutils package version recorded for that release.",
+      "severity": "low",
+      "deadline": "2030-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian findutils package records",
+          "url": "https://sources.debian.org/api/src/findutils/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/29f32bcf6dad633bab295848a9eb731f247cebaf75061cba5ad9008bdfae046b-89f5f00679d8e2abd85940793302bce3c00491d5a862b6e484c48ccf7bbfa113",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.grep.eol-2026-08-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/grep",
+      "vers": "vers:deb/3.6-1+deb11u1",
+      "event": "end-of-life",
+      "title": "grep packages for Debian 11 end of life on 2026-08-31",
+      "summary": "distro-info-data Debian releases gives 2026-08-31 as the end of life date for Debian 11. This rule covers 1 grep package version recorded for that release.",
+      "severity": "high",
+      "deadline": "2026-08-31",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian grep package records",
+          "url": "https://sources.debian.org/api/src/grep/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/a604d1d270b0c3fbbb0840fcb9c3b11c017bc8841797a710309fc72c2889d8f7-6628b068a0e1138d34d92b4fddd229697ce9e8b6cc8e863a13c7268f98de3779",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.grep.eol-2028-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/grep",
+      "vers": "vers:deb/3.8-5",
+      "event": "scheduled-end-of-life",
+      "title": "grep packages for Debian 12 end of life on 2028-06-30",
+      "summary": "distro-info-data Debian releases gives 2028-06-30 as the end of life date for Debian 12. This rule covers 1 grep package version recorded for that release.",
+      "severity": "low",
+      "deadline": "2028-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian grep package records",
+          "url": "https://sources.debian.org/api/src/grep/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/a604d1d270b0c3fbbb0840fcb9c3b11c017bc8841797a710309fc72c2889d8f7-6628b068a0e1138d34d92b4fddd229697ce9e8b6cc8e863a13c7268f98de3779",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.grep.eol-2030-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/grep",
+      "vers": "vers:deb/3.11-4",
+      "event": "scheduled-end-of-life",
+      "title": "grep packages for Debian 13 end of life on 2030-06-30",
+      "summary": "distro-info-data Debian releases gives 2030-06-30 as the end of life date for Debian 13. This rule covers 1 grep package version recorded for that release.",
+      "severity": "low",
+      "deadline": "2030-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian grep package records",
+          "url": "https://sources.debian.org/api/src/grep/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/a604d1d270b0c3fbbb0840fcb9c3b11c017bc8841797a710309fc72c2889d8f7-6628b068a0e1138d34d92b4fddd229697ce9e8b6cc8e863a13c7268f98de3779",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.hostname.eol-2026-08-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/hostname",
+      "vers": "vers:deb/3.23",
+      "event": "end-of-life",
+      "title": "hostname packages for Debian 11 end of life on 2026-08-31",
+      "summary": "distro-info-data Debian releases gives 2026-08-31 as the end of life date for Debian 11. This rule covers 1 hostname package version recorded for that release.",
+      "severity": "high",
+      "deadline": "2026-08-31",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian hostname package records",
+          "url": "https://sources.debian.org/api/src/hostname/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/12bf559daa3aa7ddb50b15af3f703aef7471c0f67e4ee945e4ffba97f336c5d0-ab4e7128ff5907db198847b471a40ea1ae5151a06d46aca4ea66af4899d86b46",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.hostname.eol-2028-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/hostname",
+      "vers": "vers:deb/3.23+nmu1",
+      "event": "scheduled-end-of-life",
+      "title": "hostname packages for Debian 12 end of life on 2028-06-30",
+      "summary": "distro-info-data Debian releases gives 2028-06-30 as the end of life date for Debian 12. This rule covers 1 hostname package version recorded for that release.",
+      "severity": "low",
+      "deadline": "2028-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian hostname package records",
+          "url": "https://sources.debian.org/api/src/hostname/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/12bf559daa3aa7ddb50b15af3f703aef7471c0f67e4ee945e4ffba97f336c5d0-ab4e7128ff5907db198847b471a40ea1ae5151a06d46aca4ea66af4899d86b46",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.hostname.eol-2030-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/hostname",
+      "vers": "vers:deb/3.25",
+      "event": "scheduled-end-of-life",
+      "title": "hostname packages for Debian 13 end of life on 2030-06-30",
+      "summary": "distro-info-data Debian releases gives 2030-06-30 as the end of life date for Debian 13. This rule covers 1 hostname package version recorded for that release.",
+      "severity": "low",
+      "deadline": "2030-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian hostname package records",
+          "url": "https://sources.debian.org/api/src/hostname/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/12bf559daa3aa7ddb50b15af3f703aef7471c0f67e4ee945e4ffba97f336c5d0-ab4e7128ff5907db198847b471a40ea1ae5151a06d46aca4ea66af4899d86b46",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.tar.eol-2026-08-31",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/tar",
+      "vers": "vers:deb/1.34+dfsg-1+deb11u1",
+      "event": "end-of-life",
+      "title": "tar packages for Debian 11 end of life on 2026-08-31",
+      "summary": "distro-info-data Debian releases gives 2026-08-31 as the end of life date for Debian 11. This rule covers 1 tar package version recorded for that release.",
+      "severity": "high",
+      "deadline": "2026-08-31",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian tar package records",
+          "url": "https://sources.debian.org/api/src/tar/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/001829b012c00452bfecf863bf7129a80bd32280147ccc377414a2f20589dd7c-10fc3ee6fd5fddc1653710ee0cb60d356161095125f05709ea7d61c25c001d57",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.tar.eol-2028-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/tar",
+      "vers": "vers:deb/1.34+dfsg-1.2+deb12u1",
+      "event": "scheduled-end-of-life",
+      "title": "tar packages for Debian 12 end of life on 2028-06-30",
+      "summary": "distro-info-data Debian releases gives 2028-06-30 as the end of life date for Debian 12. This rule covers 1 tar package version recorded for that release.",
+      "severity": "low",
+      "deadline": "2028-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian tar package records",
+          "url": "https://sources.debian.org/api/src/tar/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/001829b012c00452bfecf863bf7129a80bd32280147ccc377414a2f20589dd7c-10fc3ee6fd5fddc1653710ee0cb60d356161095125f05709ea7d61c25c001d57",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "distro.debian.tar.eol-2030-06-30",
+      "ecosystem": "distro",
+      "purl": "pkg:deb/debian/tar",
+      "vers": "vers:deb/1.35+dfsg-3.1",
+      "event": "scheduled-end-of-life",
+      "title": "tar packages for Debian 13 end of life on 2030-06-30",
+      "summary": "distro-info-data Debian releases gives 2030-06-30 as the end of life date for Debian 13. This rule covers 1 tar package version recorded for that release.",
+      "severity": "low",
+      "deadline": "2030-06-30",
+      "sources": [
+        {
+          "title": "distro-info-data Debian releases",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/5b3ec710458d319a6db23a712e4ac6e0212134a01df3996b4ac9cdf60c4670b1-3a233ab9700951def6fdd03bdd0e347ca4f3be89b0759cb8e6246a6ca3495b7b",
+          "archivedAt": "2026-12-14"
+        },
+        {
+          "title": "Debian tar package records",
+          "url": "https://sources.debian.org/api/src/tar/",
+          "accessedAt": "2026-12-16",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/81d6e751c172f91afb91475ce65c15fa3a2666e7/importer-evidence/vendor-feeds/2026-12-14/001829b012c00452bfecf863bf7129a80bd32280147ccc377414a2f20589dd7c-10fc3ee6fd5fddc1653710ee0cb60d356161095125f05709ea7d61c25c001d57",
+          "archivedAt": "2026-12-14"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "distro-packages",
+        "observedAt": "2026-12-14",
+        "reviewedAt": "2026-12-16",
+        "reviewer": "ebb-gates@19",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv"
+      },
+      "confidence": "confirmed"
+    },
+    {
       "id": "distro.redhat.bash.eos-2029-05-31",
       "ecosystem": "distro",
       "purl": "pkg:rpm/redhat/bash",
@@ -4182,19 +5772,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -4249,19 +5839,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -4316,19 +5906,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -4383,19 +5973,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -4450,19 +6040,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -4517,19 +6107,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -4584,19 +6174,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -4651,19 +6241,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -4718,19 +6308,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -4785,19 +6375,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -4852,19 +6442,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -4919,19 +6509,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -4986,19 +6576,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -5053,19 +6643,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -5120,19 +6710,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -5187,19 +6777,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -5254,19 +6844,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -5321,19 +6911,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -5388,19 +6978,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -5455,19 +7045,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -5522,19 +7112,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -5589,19 +7179,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -5656,19 +7246,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -5723,19 +7313,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -5790,19 +7380,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -5857,19 +7447,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -5924,19 +7514,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -5991,19 +7581,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -6058,19 +7648,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -6125,19 +7715,19 @@
         "importer": "distro-packages",
         "observedAt": "2026-12-14",
         "reviewedAt": "2026-12-16",
-        "reviewer": "ebb-gates@19",
+        "reviewer": "ebb-gates@20",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@19" },
+          { "check": "schema", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates@20" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-16", "tool": "ebb-gates-authority@15" }
         ]
       },

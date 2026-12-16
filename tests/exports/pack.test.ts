@@ -131,6 +131,13 @@ assert.equal(alpineCoreutils.matches[0]?.date, "2027-05-01");
 assert.equal(alpineCoreutils.matches[0]?.sources[0]?.url, "https://alpinelinux.org/releases.json");
 assert.equal(root.check("pkg:apk/alpine/coreutils", "0.0.0-r0", "2026-12-14").matches.length, 0);
 
+const debianTar = root.check("pkg:deb/debian/tar", "1.34+dfsg-1.2+deb12u1", "2026-12-14");
+assert.equal(debianTar.status, "scheduled");
+assert.equal(debianTar.matches[0]?.date, "2028-06-30");
+assert.equal(debianTar.matches[0]?.sources[0]?.url,
+  "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv");
+assert.equal(root.check("pkg:deb/debian/tar", "0.0.0-0", "2026-12-14").matches.length, 0);
+
 const rhelTar = root.check("pkg:rpm/redhat/tar", "1.34-6.el9_1", "2026-12-14");
 assert.equal(rhelTar.status, "scheduled");
 assert.equal(rhelTar.matches[0]?.date, "2032-05-31");

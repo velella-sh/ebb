@@ -14,12 +14,12 @@ import { recordMachineTrail } from "../../tools/rule-checks/machine/backfill.js"
 import { recordedClaimPointers, registryClaim, type Capture } from "../../tools/rule-checks/machine/claim.js";
 import { readGateEvidence } from "../../tools/rule-checks/machine/recording.js";
 import { machineGates } from "../../tools/rule-checks/machine/run.js";
+import { vendorFeedClaim } from "../../tools/rule-checks/machine/vendor-feed.js";
 import {
   documentedVendorPhases,
   documentedVendorSuccessor,
   vendorClaim,
 } from "../../tools/rule-checks/machine/vendor.js";
-import { vendorFeedClaim } from "../../tools/rule-checks/machine/vendor-feed.js";
 import { gateTrailIssues } from "../../tools/rule-checks/trail.js";
 import type { Locators } from "../../tools/vendor-drift/locator.js";
 
@@ -127,7 +127,7 @@ test("the versioned map covers both rule kinds and dated claims", () => {
     "no-duplicate",
     "successor-valid",
   ];
-  assert.equal(gateVersion, "ebb-gates@19");
+  assert.equal(gateVersion, "ebb-gates@20");
   for (const kind of Object.keys(gateSets) as (keyof typeof gateSets)[]) {
     assert.deepEqual(requiredGates(kind, {}), undated);
     assert.deepEqual(requiredGates(kind, { deadline: at }), [...undated, "date-on-source"]);
@@ -287,6 +287,23 @@ test("the Helm recovery batch replays the archived publisher flags", async () =>
   }
 });
 
+test("Debian package claims require both matching archives and the exact range and date", async () => {
+  const rules = (await loadRegistries("registry")).flatMap(({ registry }) => registry.rules);
+  const candidate = rules.find(({ id }) => id === "distro.debian.tar.eol-2028-06-30");
+  assert.ok(candidate);
+  const { captures } = await readGateEvidence(".");
+  const byUrl = new Map(captures.map((capture) => [capture.url, capture]));
+  assert.equal(vendorFeedClaim(candidate, byUrl)?.date, true);
+  assert.equal(vendorFeedClaim({ ...candidate, vers: "vers:deb/0.0.0-0" }, byUrl), undefined);
+  assert.equal(vendorFeedClaim({ ...candidate, deadline: "2028-07-01" }, byUrl), undefined);
+  for (const { archiveUrl } of candidate.sources) {
+    assert.ok(archiveUrl);
+    const missingArchive = new Map(byUrl);
+    missingArchive.delete(archiveUrl);
+    assert.equal(vendorFeedClaim(candidate, missingArchive), undefined);
+  }
+});
+
 test("changes to gate logic require a new version and fingerprint", async () => {
   const files = [
     "src/evidence-gates.ts",
@@ -317,7 +334,8 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/importers/adopt.ts",
   ];
   const digests: Record<string, string> = {
-    "ebb-gates@19": "6ff2cc85b1024a572500a5e3e5d42253568de838ac2ff7559054834a937277f4",
+    "ebb-gates@20": "215d0271c9f531c486e87a485a7481df99cf4564e46dc99d9b801fdbd3fa1e1c",
+    "ebb-gates@19": "63d618e4b55bc7fa5b144b4d06c2b27147e837df9282f0ec57193dd42a4422e5",
     "ebb-gates@18": "17e2c4e69cd4d4bbcbee6763cf1e836a1271e21ed148b7c364b53857dff96a23",
     "ebb-gates@17": "e6912ac72d5693289760ae2e4f7cb770c29dcd3aec9839fb96a27b8b0ad08838",
     "ebb-gates@16": "41a381ab1045b71d19ad6da3165993a66dd95e7912f43b7bb76be2cc7518b3ec",
