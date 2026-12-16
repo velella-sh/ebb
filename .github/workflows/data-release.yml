@@ -84,15 +84,16 @@ jobs:
           }
           SOURCE_RUN="$CYCLE_SOURCE_RUN"
           if [ -z "$SOURCE_RUN" ]; then
-            for workflow in sources.yml schedule.yml; do
+            candidates=$(for workflow in sources.yml schedule.yml; do
               gh run list --workflow "$workflow" --branch main --status completed --limit 20 \
-                --json databaseId --jq '.[].databaseId' || stop_release "Could not list source freshness runs."
-            done > "$RUNNER_TEMP/source-runs"
+                --json databaseId --jq '.[].databaseId' || exit 1
+            done) || stop_release "Could not list source freshness runs."
             while read -r candidate; do
+              [ -n "$candidate" ] || continue
               artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$candidate/artifacts?name=source-report" \
                 --jq '.artifacts[] | select(.expired | not) | .id') || stop_release "Could not look up the source report."
               if [ -n "$artifact" ]; then SOURCE_RUN="$candidate"; break; fi
-            done < <(sort -nur "$RUNNER_TEMP/source-runs")
+            done < <(printf '%s\n' "$candidates" | sort -nur)
           fi
           if ! [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]; then
             stop_release "No completed source freshness run on main."

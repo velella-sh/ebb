@@ -146,22 +146,25 @@ test("the weekly workflow runs every schedulable importer whose registry file ex
 test("the weekly NuGet catalog scan and manual ranked review use separate inputs", async () => {
   const { parse } = await import("yaml");
   const workflow = parse(await read(".github/workflows/nuget-drafts.yml"));
+  const reusable = parse(await read(".github/workflows/_importer.yml"));
   assert.equal(workflow.on.schedule, undefined);
   const weekly = await read(".github/workflows/importers.yml");
   assert.match(weekly, /--nuget-catalog-state .cache\/nuget-catalog\/state.json/);
   assert.ok(workflow.on.workflow_dispatch);
-  assert.deepEqual(workflow.jobs.draft.permissions, { contents: "read" });
+  assert.equal(workflow.jobs.propose.uses, "./.github/workflows/_importer.yml");
+  assert.equal(workflow.jobs.propose.with.importer, "dotnet-2");
+  assert.deepEqual(reusable.jobs.draft.permissions, { contents: "read" });
   assert.equal(workflow.jobs.publish, undefined);
   assert.ok(
-    workflow.jobs.draft.steps.some(({ run }: { run?: string }) =>
-      run?.includes("dotnet-2 --nuget-selection tools/importers/selection/nuget-top.json"),
+    reusable.jobs.draft.steps.some(({ run }: { run?: string }) =>
+      run?.includes("--nuget-selection tools/importers/selection/nuget-top.json"),
     ),
   );
   // Promotion goes through the pull request path and its required checks, never a direct push to main.
   assert.deepEqual(workflow.jobs.propose.permissions, { contents: "write", "pull-requests": "write" });
-  assert.equal(workflow.jobs.propose.needs, "draft");
-  const proposeSteps = workflow.jobs.propose.steps as { run?: string; uses?: string }[];
-  assert.ok(proposeSteps.some(({ run }) => run?.includes("tools/safety/promote.sh dotnet-2")));
+  assert.equal(reusable.jobs.propose.needs, "draft");
+  const proposeSteps = reusable.jobs.propose.steps as { run?: string; uses?: string }[];
+  assert.ok(proposeSteps.some(({ run }) => run?.includes('tools/safety/promote.sh "$IMPORTER"')));
   assert.ok(proposeSteps.some(({ uses }) => uses === "./.github/actions/importer-safety"));
   assert.ok(!proposeSteps.some(({ run }) => /git push\b.*\bmain\b/.test(run ?? "")));
 });
