@@ -1,4 +1,17 @@
 {
+  "alpine-linux": {
+    "purl": "pkg:apk/alpine/coreutils",
+    "policy": "https://alpinelinux.org/releases.json",
+    "fields": { "eol": ["end-of-life", "scheduled-end-of-life"] },
+    "packageVersions": {
+      "3.21": "9.5-r2",
+      "3.22": "9.7-r1",
+      "3.23": "9.8-r1",
+      "3.24": "9.11-r0",
+      "3.25": "9.11-r3"
+    },
+    "reason": "These exact Alpine coreutils builds inherit the EOL of their main repository branch. The community repository has a separate cutoff."
+  },
   "angular": {
     "purl": "pkg:npm/%40angular/core",
     "policy": "https://angular.dev/reference/releases",

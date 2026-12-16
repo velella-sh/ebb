@@ -381,8 +381,10 @@ Packages are chosen by Debian popularity-contest rank: a binary package ranks on
 | --- | ---: |
 | Debian | 30 |
 | Ubuntu | 0 |
-| Alpine Linux | 0 |
+| Alpine Linux | 36 |
 | Red Hat Enterprise Linux | 23 |
+
+The Alpine rules cover ten packages across Alpine 3.21–3.25, using the exact builds in archived APKBUILD files and the release feed's dates for each repository. `debconf`, `adduser`, `base-passwd`, and `hostname` had no usable package records and remain uncovered.
 
 The Debian rules cover ten source packages across Debian 11, 12, and 13. Each rule matches exact versions listed for that release by Debian Sources and uses the `distro-info-data` LTS cutoff, excluding commercial ELTS.
 

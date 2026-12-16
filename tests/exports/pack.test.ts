@@ -125,6 +125,12 @@ const deadlineOutput = execFileSync(
 );
 assert.ok(deadlineOutput.includes("Deadline: no date announced by the vendor"));
 
+const alpineCoreutils = root.check("pkg:apk/alpine/coreutils", "9.7-r1", "2026-12-14");
+assert.equal(alpineCoreutils.status, "scheduled");
+assert.equal(alpineCoreutils.matches[0]?.date, "2027-05-01");
+assert.equal(alpineCoreutils.matches[0]?.sources[0]?.url, "https://alpinelinux.org/releases.json");
+assert.equal(root.check("pkg:apk/alpine/coreutils", "0.0.0-r0", "2026-12-14").matches.length, 0);
+
 const debianTar = root.check("pkg:deb/debian/tar", "1.34+dfsg-1.2+deb12u1", "2026-12-14");
 assert.equal(debianTar.status, "scheduled");
 assert.equal(debianTar.matches[0]?.date, "2028-06-30");
