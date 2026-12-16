@@ -5,6 +5,9 @@ import { versContains } from "../../../src/vers.js";
 import { sameClaim } from "../../importers/adopt.js";
 import { distroDrafts, distroImporters, distroSources, supportedDistroLines } from "../../importers/distros.js";
 import {
+  debianEvidenceFromBody,
+  debianPackageUrl,
+  debianReleases,
   distroPackageSources,
   packageDrafts,
   redhatEvidenceFromPages,
@@ -29,6 +32,8 @@ export function vendorArchiveName(url: string, digest: string) {
 export function vendorArchiveMatches(source: string, capture: Capture) {
   return (
     (vendorUrls.has(source) ||
+      source === distroPackageSources.debian.url ||
+      /^https:\/\/sources\.debian\.org\/api\/src\/[a-z0-9][a-z0-9+.-]*\/$/u.test(source) ||
       source === distroPackageSources.redhat.url ||
       /^https:\/\/access\.redhat\.com\/hydra\/rest\/securitydata\/cve\.json\?package=[\w.+%-]+&per_page=1000&page=(?:[1-9]|10)$/u.test(
         source,
@@ -38,6 +43,28 @@ export function vendorArchiveMatches(source: string, capture: Capture) {
       "u",
     ).test(capture.url)
   );
+}
+
+function debianPackageClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  const { name } = parsePurl(rule.purl);
+  if (!rule.deadline) return;
+  const urls = [distroPackageSources.debian.url, debianPackageUrl(name)];
+  const [lifecycle, versions] = urls.map((url) => {
+    const archive = rule.sources.find((source) => source.url === url)?.archiveUrl;
+    const capture = archive && captures.get(archive);
+    return capture && vendorArchiveMatches(url, capture) ? capture : undefined;
+  });
+  if (!lifecycle || !versions) return;
+  try {
+    const day = rule.event === "scheduled-end-of-life" ? rule.deadline : "9999-12-31";
+    const releases = debianReleases(lifecycle.body, lifecycle.at);
+    const evidence = debianEvidenceFromBody(name, releases, versions.body);
+    if (packageDrafts("debian", name, evidence, day).some((draft) => sameClaim(rule, draft))) {
+      return { authoritative: true, date: true, location: `${lifecycle.url} and ${versions.url}` };
+    }
+  } catch {
+    // An incomplete or malformed capture cannot establish the claim.
+  }
 }
 
 function redhatPackageClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
@@ -71,6 +98,7 @@ function redhatPackageClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, 
 }
 
 export function vendorFeedClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  if (rule.purl.startsWith("pkg:deb/debian/")) return debianPackageClaim(rule, captures);
   if (rule.purl.startsWith("pkg:rpm/redhat/")) return redhatPackageClaim(rule, captures);
   for (const { url, archiveUrl } of rule.sources) {
     const capture = captures.get(archiveUrl ?? url);
