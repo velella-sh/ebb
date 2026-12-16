@@ -46,19 +46,19 @@ const commands = {
 } as const;
 
 export function cliGoldens(bin = "dist/src/bin.js", refresh = false): void {
-  const root = mkdtempSync(join(tmpdir(), "ebb-cli-golden-"));
-  const cache = join(root, "ebb-cache");
-  const bundle = join(cache, "data", version);
   const entry = resolve(bin);
-  const preload = join(root, "preload.mjs");
-  const source = pathToFileURL(join(dirname(entry), "data-source.js")).href;
-  const loader = pathToFileURL(join(dirname(entry), "data/load.js")).href;
   const sourceLock = readFileSync(join(directory, "sources.lock.json"), "utf8");
   const packageVersion = (
     JSON.parse(readFileSync(join(dirname(entry), "../../package.json"), "utf8")) as {
       version: string;
     }
   ).version;
+  const root = mkdtempSync(join(tmpdir(), "ebb-cli-golden-"));
+  const cache = join(root, "ebb-cache");
+  const bundle = join(cache, "data", version);
+  const preload = join(root, "preload.mjs");
+  const source = pathToFileURL(join(dirname(entry), "data-source.js")).href;
+  const loader = pathToFileURL(join(dirname(entry), "data/load.js")).href;
   const paths = [
     [join(bundle, "bundle.json"), `<tmp>/ebb-cache/data/${version}/bundle.json`],
     [join(root, "report.json"), "<tmp>/report.json"],
@@ -70,13 +70,16 @@ export function cliGoldens(bin = "dist/src/bin.js", refresh = false): void {
     const bytes = gunzipSync(readFileSync(`${published}.gz`));
     writeFileSync(
       preload,
-      `const RealDate = Date;
+      `import { Socket } from "node:net";
+const RealDate = Date;
 const now = RealDate.parse("2026-12-16T12:00:00Z");
 globalThis.Date = class extends RealDate {
   constructor(...args) { super(...(args.length ? args : [now])); }
   static now() { return now; }
 };
-globalThis.fetch = () => { throw new Error("Network disabled in CLI goldens"); };
+const offline = () => { throw new Error("Network disabled in CLI goldens"); };
+globalThis.fetch = offline;
+Socket.prototype.connect = offline;
 if (process.env.EBB_GOLDEN_PIN) {
   const { configureActiveData } = await import(${JSON.stringify(source)});
   configureActiveData({ pinnedVersion: ${JSON.stringify(version)} });
@@ -113,13 +116,14 @@ if (process.argv[2] === "sources") {
                 : [];
         const input =
           name === "mcp-stdio" ? '{"jsonrpc":"2.0","id":1,"method":"ping"}\n' : name === "check-all" ? `${purl}\n` : "";
-        const result = spawnSync(process.execPath, ["--import", preload, entry, ...args, ...format, ...extra], {
+        const result = spawnSync(process.execPath, [entry, ...args, ...format, ...extra], {
           encoding: "utf8",
           input,
           timeout: 15_000,
           env: {
             PATH: process.env.PATH,
             SystemRoot: process.env.SystemRoot,
+            NODE_OPTIONS: `--import=${pathToFileURL(preload).href}`,
             EBB_OFFLINE: "1",
             EBB_DATA_DIR: cache,
             EBB_GOLDEN_PIN: /^(cache-|help$|version$|validate|conformance-)/.test(name) ? "" : "1",
