@@ -49,6 +49,26 @@ test("reads the package version from an APKBUILD", () => {
   assert.equal(apkbuildVersion("pkgname=x\n"), undefined);
 });
 
+test("replays Alpine community rules using the repository cutoff and all cited APKBUILD captures", async () => {
+  const registry = JSON.parse(await readFile("registry/distro.json", "utf8")) as RegistryV2;
+  const rule = registry.rules.find(({ id }) => id === "distro.alpine.apt.eol-2027-05-01")!;
+  const captures = new Map(
+    await Promise.all(
+      rule.sources.map(async ({ archiveUrl, archivedAt }) => {
+        const url = archiveUrl!;
+        const body = await readFile(url.slice(url.indexOf("importer-evidence/")), "utf8");
+        return [url, { url, at: archivedAt!, body, sha256: createHash("sha256").update(body).digest("hex") }] as const;
+      }),
+    ),
+  );
+  assert.equal(rule.vers, "vers:apk/3.2.1-r0");
+  assert.equal(vendorFeedClaim(rule, captures)?.date, true);
+  assert.equal(vendorFeedClaim({ ...rule, deadline: "2028-11-01" }, captures), undefined);
+  assert.equal(vendorFeedClaim({ ...rule, vers: "vers:apk/3.2.1-r1" }, captures), undefined);
+  captures.delete(rule.sources[1]!.archiveUrl!);
+  assert.equal(vendorFeedClaim(rule, captures), undefined);
+});
+
 test("Red Hat package claims require both archived sources and the exact affected builds and date", async () => {
   const registry = JSON.parse(await readFile("registry/distro.json", "utf8")) as RegistryV2;
   const rule = registry.rules.find(({ id }) => id === "distro.redhat.bash.eos-2032-05-31")!;

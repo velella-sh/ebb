@@ -1,0 +1,60 @@
+# Contributor: Leonardo Arena <rnalrd@alpinelinux.org>
+# Maintainer: Natanael Copa <ncopa@alpinelinux.org>
+pkgname=gzip
+pkgver=1.15
+pkgrel=0
+pkgdesc="Popular data compression program"
+subpackages="$pkgname-doc"
+url="https://www.gnu.org/software/gzip/"
+arch="all"
+license="GPL-3.0-or-later"
+depends="less"
+checkdepends="diffutils grep perl"
+source="
+	https://ftp.gnu.org/gnu/gzip/gzip-$pkgver.tar.xz
+	0001-build-avoid-failure-to-build-on-linux-aarch64.patch
+	"
+
+# secfixes:
+#   1.15-r0:
+#     - CVE-2026-41991
+#   1.14-r3:
+#     - CVE-2026-41992
+#   1.12-r0:
+#     - CVE-2022-1271
+
+build() {
+	# avoid text relocation
+	export DEFS="NO_ASM"
+	./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
+		--prefix=/usr \
+		--mandir=/usr/share/man \
+		--infodir=/usr/share/info
+	make
+}
+
+check() {
+	make check
+}
+
+package() {
+	make DESTDIR=$pkgdir install
+
+	rm -rf "$pkgdir"/usr/lib/charset.alias
+	rmdir -p "$pkgdir"/usr/lib 2>/dev/null || true
+
+	mkdir -p "$pkgdir"/bin
+	local i; for i in gzip gunzip zcat; do
+		mv "$pkgdir"/usr/bin/$i "$pkgdir"/bin/
+	done
+
+	# http://bugs.alpinelinux.org/issues/4011
+	ln -sf /bin/gunzip "$pkgdir"/usr/bin/uncompress
+}
+
+sha512sums="
+4a2ff92df8a49e1bbcbf65c3a70434660ad02f084d1b453f7dcaa8ee84f248cc4bb06f62bd8e57fea1e05ba1275c7c584ce97a58856e4ca6105f6417c8efbc3c  gzip-1.15.tar.xz
+13affefadbf680b0846483ce66e335f1c19a7b1b72517fb62ab7d23d8a52b38e3a0aa99d672df4e858d8d2b7caee0f8df0fad33b6a4e66f1aee7fe4c8a4a20bf  0001-build-avoid-failure-to-build-on-linux-aarch64.patch
+"
