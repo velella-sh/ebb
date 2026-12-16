@@ -1,0 +1,91 @@
+# Contributor: Valery Kartel <valery.kartel@gmail.com>
+# Contributor: Michael Mason <ms13sp@gmail.com>
+# Maintainer: Patrycja Rosa <alpine@ptrcnull.me>
+pkgname=findutils
+pkgver=4.11.0
+pkgrel=2
+pkgdesc="GNU utilities for finding files"
+url="https://www.gnu.org/software/findutils/"
+arch="all"
+license="GPL-3.0-or-later"
+checkdepends="
+	coreutils
+	dejagnu
+	diffutils
+	"
+subpackages="
+	$pkgname-doc
+	$pkgname-locate:_locate
+	$pkgname-locate-doc:_locate_doc
+	"
+source="https://ftp.gnu.org/pub/gnu/findutils/findutils-$pkgver.tar.xz
+	skip-meaningless-pthread-rwlock-test_patch
+	skip-test-thread-optim2_patch
+	test-parse-datetime.patch
+	test-sigusr.patch
+	"
+
+prepare() {
+	default_prepare
+
+	case "$CARCH" in
+	riscv64)
+		patch gnulib-tests/test-pthread-rwlock.c \
+		"$srcdir"/skip-meaningless-pthread-rwlock-test_patch
+		;;
+	x86_64)
+		patch gnulib-tests/test-thread-optim2.c \
+		"$srcdir"/skip-test-thread-optim2_patch
+		;;
+	esac
+}
+
+build() {
+	CFLAGS="$CFLAGS -flto=auto" \
+	CXXFLAGS="$CXXFLAGS -flto=auto" \
+	./configure \
+		--build=$CBUILD \
+		--host=$CHOST \
+		--prefix=/usr \
+		--sysconfdir=/etc \
+		--localstatedir=/var \
+		--mandir=/usr/share/man \
+		--infodir=/usr/share/info
+	make
+}
+
+check() {
+	make check
+}
+
+package() {
+	make DESTDIR="$pkgdir" install
+	rm -rf "$pkgdir"/usr/lib
+	mv "$pkgdir"/usr/share/man/man1/locate.1 "$builddir"
+}
+
+_locate() {
+	pkgdesc="locate and updatedb from findutils"
+	# requires flags only findutils find supports, like -fstype
+	depends="$pkgname=$pkgver-r$pkgrel"
+
+	amove usr/libexec/frcode \
+		usr/bin/locate \
+		usr/bin/updatedb
+}
+
+_locate_doc() {
+	pkgdesc="locate and updatedb from findutils"
+	install -Dm644 "$builddir"/locate.1 \
+		-t "$pkgdir"/usr/share/man/man1
+	default_doc
+	install_if="docs $pkgname-locate=$pkgver-r$pkgrel"
+}
+
+sha512sums="
+1b667c5363b599135ceabab6b4b5388dbee6de4e7fa301f5dfefc854473e442fbfe7dda93a28a70505c026987acd375d13169f76d18da49d29c1fb2e09c83fef  findutils-4.11.0.tar.xz
+64a9f072140542b801f38e44ef7f98af693228d3d1dd3c5ed20f1b7b1ca003d4e5b16c891b36d0e64facca4077de28c7b4ac251c4dbac4dde136d31417072cbb  skip-meaningless-pthread-rwlock-test_patch
+ad27a32cefa01eb25d2e59584700f8ff9ea27542951f699d3acabe1e02809036ecf295376742ebb3d31afed641cd7dcae49b1bcf1418c08172b9d9a392ddfbc1  skip-test-thread-optim2_patch
+79571dc889afa5e6f01c9e1d4134df5e4112a410f24eb3e315645f6886a901780745abe49597d07c6409a3e3ecd3380b1721d86a684b7705c35767111c93bbf5  test-parse-datetime.patch
+8bf26c1f8fc1d701ada8371128a6a4d65e56e06296d92f5e06bcfba4999b97067507b2129593ab84fca944d69da204b25470e7fa331acdddf57f3b889be8f2b2  test-sigusr.patch
+"

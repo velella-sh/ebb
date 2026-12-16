@@ -2,6 +2,7 @@
   "ebbDataVersion": "2026.12.04",
   "fetchedAt": "2026-12-05T00:06:21.327Z",
   "responseHashes": {
+    "alpine-linux": "ad9eb01416e05f661d07e9e7dd206a7dc4d6cdc4d11b70fdcea722428e9c3639",
     "angular": "37db9513038d201ebc413fe4163028bac69255470a4e7b5264f9139779b7b5d0",
     "apache-couchdb": "5e5f09c7b18bbc8609bb5fb0625d7d1e101b0b8c1fa2bee58922a198d907e639",
     "bun": "dac458095e005355e55dc49d686ff518a74a1e821fb01938b0bc9768ab7f05c7",
@@ -39,6 +40,7 @@
     "zookeeper": "24f23fced8363c5538bacc4b50611b1b9294988dc070a830f8a232891da0c910"
   },
   "products": [
+    "alpine-linux",
     "angular",
     "apache-couchdb",
     "bun",
@@ -76,6 +78,1241 @@
     "zookeeper"
   ],
   "rows": [
+    {
+      "product": "alpine-linux",
+      "cycle": "2.1",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2012-11-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "2.1",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "2.1",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "2.2",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2013-05-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "2.2",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "2.2",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "2.3",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2013-11-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "2.3",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "2.3",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "2.4",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2014-05-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "2.4",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "2.4",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "2.5",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2014-11-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "2.5",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "2.5",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "2.6",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2015-05-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "2.6",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "2.6",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "2.7",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2015-11-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "2.7",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "2.7",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.0",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2016-05-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.0",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.0",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.1",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2016-11-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.1",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.1",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.10",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2021-05-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.10",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.10",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.11",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2021-11-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.11",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.11",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.12",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2022-05-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.12",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.12",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.13",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2022-11-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.13",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.13",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.14",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2023-05-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.14",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.14",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.15",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2023-11-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.15",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.15",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.16",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2024-05-23",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.16",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.16",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.17",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2024-11-22",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.17",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.17",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.18",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2025-05-09",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.18",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.18",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.19",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2025-11-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.19",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.19",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.2",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2017-05-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.2",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.2",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.20",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2026-04-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.20",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.20",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.21",
+      "field": "eol",
+      "ebb": [
+        {
+          "date": "2026-11-01",
+          "ruleId": "distro.alpine.coreutils.eol-2026-11-01",
+          "sources": [
+            {
+              "title": "Alpine Linux release branches",
+              "url": "https://alpinelinux.org/releases.json",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/2aaf307262274e0d4564d4ce4d0a5fc85e12ec5306b6a64713e48df72ed75114-fde261ab3a4fb98e1cc88ae9df7771aca545ec21416beebf1250bd9f18ccf9a1",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/d9df739cddc3caa6ac77aaa0a798d6609eac0523730963152403355ee4b29c84-906f5eae6d44827fcf9fa82c8fba3b97f23c75a821d51cc6a911ce18fb244e37",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.24-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/d84abe286df3abd7772c4bca0a815028b04c74ef8489bd7bf97736e589b2051c-bba704cf7370ba7fea168c20fc34eb802f07c591ac10d3ed196c5fb1f460c427",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.23-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/ee7ba0fbd288819ef533872da38989b37fc57d437516340b87cc74c5bd0dfd22-44ad29b75c5c9a8a38e190f5addd0663f127b4de40524495f6364b264ede68c1",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.22-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/ace93c5f4bc12bbe66dce154e8c1af3f66173b11bc1eac20fe4d357eed249a9f-496e69340a0d6e2e08af9724e21c18b298ebbdd7b2829f005363b390b88532f6",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.21-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/7db9d9f08ea1c71674cfac9bde3125db58b4012828483ceaeb993a84c95ee6a7-2325e5fdc831fd08bb71b2fc70dc128746fce8f5c166ebc0fa513877936e454b",
+              "archivedAt": "2026-12-14"
+            }
+          ]
+        }
+      ],
+      "upstream": "2026-11-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "agree"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.21",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.21",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.22",
+      "field": "eol",
+      "ebb": [
+        {
+          "date": "2027-05-01",
+          "ruleId": "distro.alpine.coreutils.eol-2027-05-01",
+          "sources": [
+            {
+              "title": "Alpine Linux release branches",
+              "url": "https://alpinelinux.org/releases.json",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/2aaf307262274e0d4564d4ce4d0a5fc85e12ec5306b6a64713e48df72ed75114-fde261ab3a4fb98e1cc88ae9df7771aca545ec21416beebf1250bd9f18ccf9a1",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/d9df739cddc3caa6ac77aaa0a798d6609eac0523730963152403355ee4b29c84-906f5eae6d44827fcf9fa82c8fba3b97f23c75a821d51cc6a911ce18fb244e37",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.24-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/d84abe286df3abd7772c4bca0a815028b04c74ef8489bd7bf97736e589b2051c-bba704cf7370ba7fea168c20fc34eb802f07c591ac10d3ed196c5fb1f460c427",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.23-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/ee7ba0fbd288819ef533872da38989b37fc57d437516340b87cc74c5bd0dfd22-44ad29b75c5c9a8a38e190f5addd0663f127b4de40524495f6364b264ede68c1",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.22-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/ace93c5f4bc12bbe66dce154e8c1af3f66173b11bc1eac20fe4d357eed249a9f-496e69340a0d6e2e08af9724e21c18b298ebbdd7b2829f005363b390b88532f6",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.21-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/7db9d9f08ea1c71674cfac9bde3125db58b4012828483ceaeb993a84c95ee6a7-2325e5fdc831fd08bb71b2fc70dc128746fce8f5c166ebc0fa513877936e454b",
+              "archivedAt": "2026-12-14"
+            }
+          ]
+        }
+      ],
+      "upstream": "2027-05-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "agree"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.22",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.22",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.23",
+      "field": "eol",
+      "ebb": [
+        {
+          "date": "2027-11-01",
+          "ruleId": "distro.alpine.coreutils.eol-2027-11-01",
+          "sources": [
+            {
+              "title": "Alpine Linux release branches",
+              "url": "https://alpinelinux.org/releases.json",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/2aaf307262274e0d4564d4ce4d0a5fc85e12ec5306b6a64713e48df72ed75114-fde261ab3a4fb98e1cc88ae9df7771aca545ec21416beebf1250bd9f18ccf9a1",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/d9df739cddc3caa6ac77aaa0a798d6609eac0523730963152403355ee4b29c84-906f5eae6d44827fcf9fa82c8fba3b97f23c75a821d51cc6a911ce18fb244e37",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.24-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/d84abe286df3abd7772c4bca0a815028b04c74ef8489bd7bf97736e589b2051c-bba704cf7370ba7fea168c20fc34eb802f07c591ac10d3ed196c5fb1f460c427",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.23-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/ee7ba0fbd288819ef533872da38989b37fc57d437516340b87cc74c5bd0dfd22-44ad29b75c5c9a8a38e190f5addd0663f127b4de40524495f6364b264ede68c1",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.22-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/ace93c5f4bc12bbe66dce154e8c1af3f66173b11bc1eac20fe4d357eed249a9f-496e69340a0d6e2e08af9724e21c18b298ebbdd7b2829f005363b390b88532f6",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.21-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/7db9d9f08ea1c71674cfac9bde3125db58b4012828483ceaeb993a84c95ee6a7-2325e5fdc831fd08bb71b2fc70dc128746fce8f5c166ebc0fa513877936e454b",
+              "archivedAt": "2026-12-14"
+            }
+          ]
+        }
+      ],
+      "upstream": "2027-11-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "agree"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.23",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.23",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.24",
+      "field": "eol",
+      "ebb": [
+        {
+          "date": "2028-06-01",
+          "ruleId": "distro.alpine.coreutils.eol-2028-06-01",
+          "sources": [
+            {
+              "title": "Alpine Linux release branches",
+              "url": "https://alpinelinux.org/releases.json",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/2aaf307262274e0d4564d4ce4d0a5fc85e12ec5306b6a64713e48df72ed75114-fde261ab3a4fb98e1cc88ae9df7771aca545ec21416beebf1250bd9f18ccf9a1",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/d9df739cddc3caa6ac77aaa0a798d6609eac0523730963152403355ee4b29c84-906f5eae6d44827fcf9fa82c8fba3b97f23c75a821d51cc6a911ce18fb244e37",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.24-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/d84abe286df3abd7772c4bca0a815028b04c74ef8489bd7bf97736e589b2051c-bba704cf7370ba7fea168c20fc34eb802f07c591ac10d3ed196c5fb1f460c427",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.23-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/ee7ba0fbd288819ef533872da38989b37fc57d437516340b87cc74c5bd0dfd22-44ad29b75c5c9a8a38e190f5addd0663f127b4de40524495f6364b264ede68c1",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.22-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/ace93c5f4bc12bbe66dce154e8c1af3f66173b11bc1eac20fe4d357eed249a9f-496e69340a0d6e2e08af9724e21c18b298ebbdd7b2829f005363b390b88532f6",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.21-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/7db9d9f08ea1c71674cfac9bde3125db58b4012828483ceaeb993a84c95ee6a7-2325e5fdc831fd08bb71b2fc70dc128746fce8f5c166ebc0fa513877936e454b",
+              "archivedAt": "2026-12-14"
+            }
+          ]
+        }
+      ],
+      "upstream": "2028-06-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "agree"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.24",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.24",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.25",
+      "field": "eol",
+      "ebb": [
+        {
+          "date": "2028-11-01",
+          "ruleId": "distro.alpine.coreutils.eol-2028-11-01",
+          "sources": [
+            {
+              "title": "Alpine Linux release branches",
+              "url": "https://alpinelinux.org/releases.json",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/2aaf307262274e0d4564d4ce4d0a5fc85e12ec5306b6a64713e48df72ed75114-fde261ab3a4fb98e1cc88ae9df7771aca545ec21416beebf1250bd9f18ccf9a1",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.25-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/d9df739cddc3caa6ac77aaa0a798d6609eac0523730963152403355ee4b29c84-906f5eae6d44827fcf9fa82c8fba3b97f23c75a821d51cc6a911ce18fb244e37",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.24-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/d84abe286df3abd7772c4bca0a815028b04c74ef8489bd7bf97736e589b2051c-bba704cf7370ba7fea168c20fc34eb802f07c591ac10d3ed196c5fb1f460c427",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.23-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/ee7ba0fbd288819ef533872da38989b37fc57d437516340b87cc74c5bd0dfd22-44ad29b75c5c9a8a38e190f5addd0663f127b4de40524495f6364b264ede68c1",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.22-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/ace93c5f4bc12bbe66dce154e8c1af3f66173b11bc1eac20fe4d357eed249a9f-496e69340a0d6e2e08af9724e21c18b298ebbdd7b2829f005363b390b88532f6",
+              "archivedAt": "2026-12-14"
+            },
+            {
+              "title": "Alpine Linux coreutils package records",
+              "url": "https://raw.githubusercontent.com/alpinelinux/aports/3.21-stable/main/coreutils/APKBUILD",
+              "accessedAt": "2026-12-14",
+              "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3269d123785190400afde202535ef7406f492f65/importer-evidence/vendor-feeds/2026-12-14/7db9d9f08ea1c71674cfac9bde3125db58b4012828483ceaeb993a84c95ee6a7-2325e5fdc831fd08bb71b2fc70dc128746fce8f5c166ebc0fa513877936e454b",
+              "archivedAt": "2026-12-14"
+            }
+          ]
+        }
+      ],
+      "upstream": "2028-11-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "agree"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.25",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.25",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.3",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2017-11-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.3",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.3",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.4",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2018-05-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.4",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.4",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.5",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2018-11-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.5",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.5",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.6",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2019-05-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.6",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.6",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.7",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2019-11-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.7",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.7",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.8",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2020-05-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.8",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.8",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.9",
+      "field": "eol",
+      "ebb": [],
+      "upstream": "2020-11-01",
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.9",
+      "field": "support",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
+    {
+      "product": "alpine-linux",
+      "cycle": "3.9",
+      "field": "extendedSupport",
+      "ebb": [],
+      "upstream": null,
+      "ebbPolicy": "https://alpinelinux.org/releases.json",
+      "upstreamPolicy": "https://alpinelinux.org/releases/",
+      "outcome": "not comparable"
+    },
     {
       "product": "angular",
       "cycle": "10",
