@@ -1,7 +1,7 @@
 import { isIsoDate } from "../../src/registry.js";
 import { SUPPORTED_SCHEMES } from "../../src/vers/schemes.js";
 import { isoDate } from "./canonical.js";
-import { fetchJson, ImporterError, type DraftRule, type Importer, type ImporterContext } from "./types.js";
+import { ImporterError, type DraftRule, type Importer, type ImporterContext } from "./types.js";
 
 /**
  * Lifecycle of distribution packages: Debian and Ubuntu (`pkg:deb`), Alpine (`pkg:apk`), and Red Hat
@@ -39,6 +39,7 @@ export interface DistroRelease {
   series: string;
   deadline: string;
   event: "end-of-life" | "end-of-support";
+  repository?: "main" | "community";
 }
 
 const MINIMUM = { debian: 11, ubuntu: 22, alpine: [3, 21], redhat: 8 } as const;
@@ -78,7 +79,12 @@ export function ubuntuReleases(body: string, today: string): DistroRelease[] {
 
 export function alpineReleases(body: string, today: string): DistroRelease[] {
   const feed = JSON.parse(body) as {
-    release_branches?: { rel_branch?: string; branch_date?: unknown; eol_date?: unknown }[];
+    release_branches?: {
+      rel_branch?: string;
+      branch_date?: unknown;
+      eol_date?: unknown;
+      repos?: { name?: string; eol_date?: unknown }[];
+    }[];
   };
   if (!Array.isArray(feed.release_branches)) throw new ImporterError("Missing Alpine release branches.");
   return feed.release_branches.flatMap((entry) => {
@@ -87,15 +93,16 @@ export function alpineReleases(body: string, today: string): DistroRelease[] {
     const [major = 0, minor = 0] = line.split(".").map(Number);
     if (major < MINIMUM.alpine[0] || (major === MINIMUM.alpine[0] && minor < MINIMUM.alpine[1])) return [];
     if (!isIsoDate(entry.branch_date) || entry.branch_date > today || !isIsoDate(entry.eol_date)) return [];
-    return [
-      {
-        distro: "alpine" as const,
-        line,
-        series: `${line}-stable`,
-        deadline: entry.eol_date,
-        event: "end-of-life" as const,
-      },
-    ];
+    const main: DistroRelease = {
+      distro: "alpine",
+      line,
+      series: `${line}-stable`,
+      deadline: entry.eol_date,
+      event: "end-of-life",
+      repository: "main",
+    };
+    const community = entry.repos?.find(({ name }) => name === "community")?.eol_date;
+    return isIsoDate(community) ? [main, { ...main, deadline: community, repository: "community" }] : [main];
   });
 }
 
@@ -132,12 +139,13 @@ async function optionalText(context: ImporterContext, url: string): Promise<stri
   }
 }
 
-async function debianEvidence(context: ImporterContext, name: string, releases: DistroRelease[]): Promise<Evidence[]> {
-  const url = `https://sources.debian.org/api/src/${name}/`;
-  const text = await optionalText(context, url);
-  if (text === undefined) return [];
-  const body = JSON.parse(text) as { versions?: { version?: string; suites?: string[] }[] };
-  if (!Array.isArray(body.versions)) throw new ImporterError(`Unexpected Debian sources response for ${name}.`);
+export const debianPackageUrl = (name: string) => `https://sources.debian.org/api/src/${name}/`;
+
+export function debianEvidenceFromBody(name: string, releases: DistroRelease[], text: string): Evidence[] {
+  const body = JSON.parse(text) as { package?: string; versions?: { version?: string; suites?: string[] }[] };
+  if (body.package !== name || !Array.isArray(body.versions))
+    throw new ImporterError(`Unexpected Debian sources response for ${name}.`);
+  const url = debianPackageUrl(name);
   return releases.map((release) => {
     const suites = new Set([release.series, `${release.series}-security`, `${release.series}-updates`]);
     const versions = body.versions!.flatMap((entry) =>
@@ -147,38 +155,81 @@ async function debianEvidence(context: ImporterContext, name: string, releases: 
   });
 }
 
+async function debianEvidence(context: ImporterContext, name: string, releases: DistroRelease[]): Promise<Evidence[]> {
+  const text = await optionalText(context, debianPackageUrl(name));
+  return text === undefined ? [] : debianEvidenceFromBody(name, releases, text);
+}
+
 const UBUNTU_POCKETS = new Set(["Release", "Security", "Updates"]);
 const UBUNTU_STATUSES = new Set(["Published", "Superseded"]);
+const launchpad = "https://api.launchpad.net/1.0/ubuntu/";
+const ubuntuArchive = `${launchpad}+archive/primary`;
 
-async function ubuntuEvidence(context: ImporterContext, name: string, releases: DistroRelease[]): Promise<Evidence[]> {
+export function isUbuntuPackageUrl(url: string) {
+  const parsed = URL.parse(url);
+  return (
+    parsed !== null &&
+    url.startsWith(`${ubuntuArchive}?`) &&
+    parsed.searchParams.get("ws.op") === "getPublishedSources" &&
+    parsed.searchParams.get("exact_match") === "true"
+  );
+}
+
+/** Fetch or replay every page for every eligible series before assigning overlapping versions. */
+export function* ubuntuPackagePages(name: string, releases: DistroRelease[]): Generator<string, Evidence[], string> {
   const evidence: Evidence[] = [];
   for (const release of releases) {
-    const first =
-      "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources" +
+    const series = `${launchpad}${release.series}`;
+    let url: string | undefined =
+      `${ubuntuArchive}?ws.op=getPublishedSources` +
       `&source_name=${encodeURIComponent(name)}&exact_match=true&ws.size=300` +
-      `&distro_series=${encodeURIComponent(`https://api.launchpad.net/1.0/ubuntu/${release.series}`)}`;
-    const versions: string[] = [];
-    let url: string | undefined = first;
+      `&distro_series=${encodeURIComponent(series)}`;
+    const seen = new Set<string>();
     for (let page = 0; url && page < 10; page++) {
-      const body: {
-        entries?: { source_package_name?: string; source_package_version?: string; pocket?: string; status?: string }[];
-        next_collection_link?: string;
-      } = await fetchJson(context, url);
+      const query = new URL(url).searchParams;
+      if (
+        !isUbuntuPackageUrl(url) ||
+        query.get("source_name") !== name ||
+        query.get("distro_series") !== series ||
+        seen.has(url)
+      )
+        throw new ImporterError(`Unexpected Launchpad page for ${name}.`);
+      seen.add(url);
+      const body = JSON.parse(yield url) as {
+        entries?: {
+          source_package_name?: string;
+          source_package_version?: string;
+          distro_series_link?: string;
+          pocket?: string;
+          status?: string;
+        }[];
+        next_collection_link?: string | null;
+      };
       if (!Array.isArray(body.entries)) throw new ImporterError(`Unexpected Launchpad response for ${name}.`);
+      const versions: string[] = [];
       for (const entry of body.entries) {
         if (
           entry.source_package_name === name &&
+          (entry.distro_series_link === undefined || entry.distro_series_link === series) &&
           entry.source_package_version &&
           UBUNTU_POCKETS.has(entry.pocket ?? "") &&
           UBUNTU_STATUSES.has(entry.status ?? "")
         )
           versions.push(entry.source_package_version);
       }
-      url = body.next_collection_link;
+      evidence.push({ release, versions, url });
+      url = body.next_collection_link ?? undefined;
     }
-    evidence.push({ release, versions, url: first });
+    if (url) return [];
   }
   return evidence;
+}
+
+async function ubuntuEvidence(context: ImporterContext, name: string, releases: DistroRelease[]): Promise<Evidence[]> {
+  const pages = ubuntuPackagePages(name, releases);
+  let page = pages.next();
+  while (!page.done) page = pages.next(await context.fetchText(page.value));
+  return page.value;
 }
 
 export function apkbuildVersion(text: string): string | undefined {
@@ -194,17 +245,24 @@ export function apkbuildVersion(text: string): string | undefined {
   return `${pkgver}-r${pkgrel}`;
 }
 
+export const alpinePackageUrl = (name: string, release: DistroRelease) =>
+  `https://raw.githubusercontent.com/alpinelinux/aports/${release.series}/${release.repository}/${name}/APKBUILD`;
+
+export function alpinePackageEvidence(name: string, release: DistroRelease, body: string): Evidence | undefined {
+  const version = apkbuildVersion(body);
+  if (!version || !body.split(/\r?\n/u).includes(`pkgname=${name}`)) return;
+  return { release, versions: [version], url: alpinePackageUrl(name, release) };
+}
+
 async function alpineEvidence(context: ImporterContext, name: string, releases: DistroRelease[]): Promise<Evidence[]> {
   const evidence: Evidence[] = [];
+  const mainBranches = new Set<string>();
   for (const release of releases) {
-    for (const repository of ["main", "community"]) {
-      const url = `https://raw.githubusercontent.com/alpinelinux/aports/${release.series}/${repository}/${name}/APKBUILD`;
-      const text = await optionalText(context, url);
-      if (text === undefined) continue;
-      const version = apkbuildVersion(text);
-      evidence.push({ release, versions: version ? [version] : [], url });
-      break;
-    }
+    if (release.repository === "community" && mainBranches.has(release.series)) continue;
+    const body = await optionalText(context, alpinePackageUrl(name, release));
+    if (body !== undefined && release.repository === "main") mainBranches.add(release.series);
+    const entry = body && alpinePackageEvidence(name, release, body);
+    if (entry) evidence.push(entry);
   }
   return evidence;
 }
@@ -298,7 +356,7 @@ export function packageDrafts(distro: DistroKey, name: string, evidence: Evidenc
     const phrase = release.event.replaceAll("-", " ");
     const lines = evidence
       .filter((entry) => entry.release.deadline === release.deadline && entry.versions.length > 0)
-      .map((entry) => entry.release.line);
+      .map(({ release }) => (release.repository ? `${release.line} ${release.repository}` : release.line));
     const label = `${distroName} ${[...new Set(lines)].join(", ")}`;
     return {
       id: `distro.${distro}.${name}.${release.event === "end-of-life" ? "eol" : "eos"}-${release.deadline}`,
@@ -316,7 +374,10 @@ export function packageDrafts(distro: DistroKey, name: string, evidence: Evidenc
       noSuccessor: { reason: "vendor-names-none" as const, source: lifecycle.url },
       sources: [
         { title: lifecycle.title, url: lifecycle.url },
-        ...(distro === "redhat" ? [...new Set(evidence.map(({ url }) => url))] : [...urls].sort()).map((url) => ({
+        ...(distro === "redhat" || distro === "alpine" || distro === "ubuntu"
+          ? [...new Set(evidence.map(({ url }) => url))]
+          : [...urls].sort()
+        ).map((url) => ({
           title: `${distroName} ${name} package records`,
           url,
         })),
