@@ -176,10 +176,65 @@
       "checkedAt": "2026-12-16"
     },
     {
+      "purl": "pkg:generic/bun",
+      "canonical": "pkg:github/oven-sh/bun",
+      "cpe": [],
+      "endoflife": "bun",
+      "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
+      "endoflifeSource": "https://endoflife.date/api/v1/products/bun/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "purl": "pkg:generic/deno",
+      "canonical": "pkg:github/denoland/deno",
+      "cpe": [
+        "cpe:/a:deno:deno",
+        "cpe:2.3:a:deno:deno"
+      ],
+      "endoflife": "deno",
+      "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
+      "endoflifeSource": "https://endoflife.date/api/v1/products/deno/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "purl": "pkg:generic/elixir",
+      "canonical": "pkg:github/elixir-lang/elixir",
+      "cpe": [],
+      "endoflife": "elixir",
+      "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
+      "endoflifeSource": "https://endoflife.date/api/v1/products/elixir/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "purl": "pkg:generic/erlang",
+      "canonical": "pkg:github/erlang/otp",
+      "cpe": [],
+      "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
+      "checkedAt": "2026-12-16"
+    },
+    {
       "purl": "pkg:generic/google-gke",
       "canonical": "pkg:generic/google-kubernetes-engine",
       "cpe": [],
       "source": "https://cloud.google.com/kubernetes-engine/docs/release-schedule",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "purl": "pkg:generic/helm",
+      "canonical": "pkg:github/helm/helm",
+      "cpe": [],
+      "source": "https://helm.sh/docs/v2/developers/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "purl": "pkg:generic/kubernetes",
+      "canonical": "pkg:github/kubernetes/kubernetes",
+      "cpe": [
+        "cpe:2.3:a:kubernetes:kubernetes"
+      ],
+      "endoflife": "kubernetes",
+      "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
+      "endoflifeSource": "https://endoflife.date/api/v1/products/kubernetes/",
       "checkedAt": "2026-12-16"
     },
     {
@@ -189,6 +244,13 @@
       ],
       "endoflife": "mysql",
       "source": "https://endoflife.date/api/v1/products/mysql/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "purl": "pkg:generic/nodejs",
+      "canonical": "pkg:github/nodejs/node",
+      "cpe": [],
+      "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
       "checkedAt": "2026-12-16"
     },
     {
@@ -209,6 +271,77 @@
       ],
       "endoflife": "postgresql",
       "source": "https://endoflife.date/api/v1/products/postgresql/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "purl": "pkg:generic/powershell",
+      "canonical": "pkg:github/powershell/powershell",
+      "cpe": [
+        "cpe:2.3:a:microsoft:powershell"
+      ],
+      "endoflife": "powershell",
+      "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
+      "endoflifeSource": "https://endoflife.date/api/v1/products/powershell/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "purl": "pkg:generic/python",
+      "canonical": "pkg:github/python/cpython",
+      "cpe": [
+        "cpe:/a:python:python",
+        "cpe:2.3:a:python:python"
+      ],
+      "endoflife": "python",
+      "source": "https://devguide.python.org/contrib/project/directory-structure/",
+      "endoflifeSource": "https://endoflife.date/api/v1/products/python/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "purl": "pkg:generic/redis",
+      "canonical": "pkg:github/redis/redis",
+      "cpe": [
+        "cpe:2.3:a:redis:redis"
+      ],
+      "endoflife": "redis",
+      "source": "https://redis.io/docs/latest/operate/oss_and_stack/",
+      "endoflifeSource": "https://endoflife.date/api/v1/products/redis/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "purl": "pkg:generic/ruby",
+      "canonical": "pkg:github/ruby/ruby",
+      "cpe": [
+        "cpe:/a:ruby-lang:ruby",
+        "cpe:2.3:a:ruby-lang:ruby"
+      ],
+      "endoflife": "ruby",
+      "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
+      "endoflifeSource": "https://endoflife.date/api/v1/products/ruby/",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "purl": "pkg:generic/rust",
+      "canonical": "pkg:github/rust-lang/rust",
+      "cpe": [],
+      "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "purl": "pkg:generic/sbt",
+      "canonical": "pkg:github/sbt/sbt",
+      "cpe": [],
+      "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
+      "checkedAt": "2026-12-16"
+    },
+    {
+      "purl": "pkg:generic/terraform",
+      "canonical": "pkg:github/hashicorp/terraform",
+      "cpe": [
+        "cpe:2.3:a:hashicorp:terraform"
+      ],
+      "endoflife": "terraform",
+      "source": "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json",
+      "endoflifeSource": "https://endoflife.date/api/v1/products/terraform/",
       "checkedAt": "2026-12-16"
     },
     {
