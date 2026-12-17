@@ -1,3 +1,4 @@
+import { liveContext } from "./kit/http.js";
 // Collects per-version publication dates (and npm's public download count) into the release-metadata table.
 // Maintainer tooling: it never runs in scans and never writes the registry on its own.
 //
@@ -153,13 +154,10 @@ async function main(): Promise<void> {
     options: { versions: { type: "string" }, out: { type: "string" }, now: { type: "string" } },
   });
   if (!positionals.length) throw new ImporterError("Give at least one npm:<name> or pypi:<name>.");
+  const live = liveContext(values.now ? new Date(`${values.now}T00:00:00Z`) : new Date());
   const context: ImporterContext = {
-    now: values.now ? new Date(`${values.now}T00:00:00Z`) : new Date(),
-    async fetchText(url) {
-      const response = await fetch(url, { headers: { accept: "application/json" }, redirect: "error" });
-      if (!response.ok) throw new ImporterError(`GET ${url} failed: HTTP ${response.status}`);
-      return response.text();
-    },
+    now: live.now,
+    fetchText: (url) => live.fetchText(url, { accept: "application/json", redirect: "error" }),
   };
   const limit = values.versions ? Number(values.versions) : undefined;
   const text = `${JSON.stringify(await importReleaseMetadata(context, positionals, limit), null, 2)}\n`;

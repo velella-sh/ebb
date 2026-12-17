@@ -1,3 +1,5 @@
+import { ImporterError } from "../importers/types.js";
+import { HttpBodyError, httpTransport, retryHttp, retrySeconds } from "../importers/kit/http.js";
 import { setTimeout as delay } from "node:timers/promises";
 import type { PackageRegistry, TopList, TopPackage } from "./top-lists.js";
 import { registryUrl } from "../importers/npm.js";
@@ -28,43 +30,44 @@ export async function readPublic(
   accept?: string,
   allowMissing = false,
   beforeRequest?: () => Promise<void>,
+  transport = httpTransport(),
 ): Promise<PublicResponse> {
-  for (let attempt = 0; ; attempt++) {
-    await beforeRequest?.();
-    let response: Response;
-    try {
-      response = await fetch(url, {
-        ...(accept ? { headers: { Accept: accept } } : {}),
-        redirect: "error",
-        signal: AbortSignal.timeout(30_000),
-      });
-    } catch (error) {
-      if (attempt < 2) {
-        await delay(1_000 * (attempt + 1));
-        continue;
-      }
-      throw new Error(`Request failed for ${url}.`, { cause: error });
-    }
-    if ((response.status === 429 || response.status >= 500) && attempt < 2) {
-      const header = response.headers.get("retry-after");
-      const seconds =
-        header === null ? 0 : /^\d+$/u.test(header) ? Number(header) : (Date.parse(header) - Date.now()) / 1000;
-      const wait = Math.max(2 ** attempt, Number.isFinite(seconds) ? seconds : 0);
-      await response.body?.cancel();
-      if (wait > 120) throw new Error(`HTTP ${response.status} for ${url}; Retry-After exceeds 120 seconds.`);
-      await delay(wait * 1_000);
-      continue;
-    }
-    if (!response.ok && !(allowMissing && response.status === 404)) {
-      await response.body?.cancel();
-      throw new Error(`HTTP ${response.status} for ${url}.`);
-    }
-    try {
-      return { body: await response.text(), status: response.status, fetchedAt: new Date().toISOString() };
-    } catch (error) {
-      throw new Error(`Could not read the response body from ${url}.`, { cause: error });
-    }
+  let result: Awaited<ReturnType<typeof transport.read>>;
+  try {
+    result = await retryHttp(
+      async () => {
+        await beforeRequest?.();
+        return transport.read(
+          url,
+          {
+            ...(accept ? { headers: { Accept: accept } } : {}),
+            redirect: "error",
+          },
+          30_000,
+          allowMissing,
+        );
+      },
+      {
+        attempts: 3,
+        wait: transport.wait,
+        retryBody: false,
+      },
+    );
+  } catch (error) {
+    if (error instanceof HttpBodyError || error instanceof ImporterError) throw error;
+    throw new Error(`Request failed for ${url}.`, { cause: error });
   }
+  const { response, body } = result;
+  if (
+    (response.status === 429 || response.status >= 500) &&
+    retrySeconds(response.headers.get("retry-after"), 0) > 120
+  ) {
+    throw new Error(`HTTP ${response.status} for ${url}; Retry-After exceeds 120 seconds.`);
+  }
+  if (!response.ok && !(allowMissing && response.status === 404)) {
+    throw new Error(`HTTP ${response.status} for ${url}.`);
+  }
+  return { body, status: response.status, fetchedAt: new Date().toISOString() };
 }
 
 function evidence(body: string, url: string): Record<string, unknown> {

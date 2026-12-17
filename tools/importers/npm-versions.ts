@@ -1,3 +1,5 @@
+import { measureHttpRun } from "./kit/metrics.js";
+import { responseHash } from "./kit/cache.js";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -304,6 +306,7 @@ async function main(args: string[]): Promise<void> {
       out: { type: "string" },
       record: { type: "string" },
       replay: { type: "string" },
+      "http-metrics": { type: "string" },
     },
   });
   const mode = values.mode;
@@ -314,36 +317,47 @@ async function main(args: string[]): Promise<void> {
   const selection = JSON.parse(await readFile(values.selection ?? NPM_SELECTION, "utf8")) as NpmSelection;
   validateSelection(selection, values.selection ? selection.packages?.length : undefined);
   if (values.replay && values.record) throw new Error("Choose --record or --replay.");
-  const live = values.replay ? undefined : await npmCache(values.cache ?? ".cache/npm-ranked");
+
   const names = selection.packages.map(({ name }) => name);
   const modes: ("latest" | "versions")[] = mode === "both" ? ["latest", "versions"] : [mode];
-  for (const kind of modes) {
-    const importer = npmSelectionImporter(kind, names, selection);
-    const recorder = live && (values.record || mode === "both") ? recordingContext(live) : undefined;
-    const result = await (values.replay
-      ? execute(importer, { replay: values.replay })
-      : runImporter(importer, recorder?.context ?? live!)
-    ).finally(async () => {
-      if (values.record && recorder) await writeRecording(values.record, recorder.recording(importer.id));
-    });
-    const output = JSON.stringify(result, null, 2) + "\n";
-    if (mode === "both") {
-      const directory = join(values.out!, importer.id);
-      await mkdir(directory, { recursive: true });
-      const recorded = recorder!.recording(importer.id);
-      const responses = recorded.responses.filter(
-        ({ url, body }) =>
-          body !== undefined && result.rules.some((rule) => recordsClaim(rule, url) || recordsSuccessor(rule, url)),
-      );
-      await Promise.all([
-        writeFile(join(directory, "source.json"), output),
-        writeFile(join(directory, "source-hash"), sourceHash(result) + "\n"),
-        writeFile(join(directory, "generation-status"), "success\n"),
-        writeRecording(join(directory, "registry-evidence.json"), { ...recorded, responses }),
-      ]);
-    } else if (values.out === undefined) process.stdout.write(output);
-    else await writeFile(values.out, output);
-  }
+  const ids = modes.map((kind) => (kind === "latest" ? "npm-deprecated" : "npm-deprecated-versions"));
+  await measureHttpRun(
+    values["http-metrics"],
+    ids,
+    responseHash(JSON.stringify(selection.packages)),
+    async (onRequest) => {
+      const live = values.replay
+        ? undefined
+        : await npmCache(values.cache ?? ".cache/npm-ranked", undefined, undefined, undefined, undefined, onRequest);
+      for (const kind of modes) {
+        const importer = npmSelectionImporter(kind, names, selection);
+        const recorder = live && (values.record || mode === "both") ? recordingContext(live) : undefined;
+        const result = await (values.replay
+          ? execute(importer, { replay: values.replay })
+          : runImporter(importer, recorder?.context ?? live!)
+        ).finally(async () => {
+          if (values.record && recorder) await writeRecording(values.record, recorder.recording(importer.id));
+        });
+        const output = JSON.stringify(result, null, 2) + "\n";
+        if (mode === "both") {
+          const directory = join(values.out!, importer.id);
+          await mkdir(directory, { recursive: true });
+          const recorded = recorder!.recording(importer.id);
+          const responses = recorded.responses.filter(
+            ({ url, body }) =>
+              body !== undefined && result.rules.some((rule) => recordsClaim(rule, url) || recordsSuccessor(rule, url)),
+          );
+          await Promise.all([
+            writeFile(join(directory, "source.json"), output),
+            writeFile(join(directory, "source-hash"), sourceHash(result) + "\n"),
+            writeFile(join(directory, "generation-status"), "success\n"),
+            writeRecording(join(directory, "registry-evidence.json"), { ...recorded, responses }),
+          ]);
+        } else if (values.out === undefined) process.stdout.write(output);
+        else await writeFile(values.out, output);
+      }
+    },
+  );
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {

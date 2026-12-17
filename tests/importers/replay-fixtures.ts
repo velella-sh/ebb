@@ -1,0 +1,125 @@
+import { readFile } from "node:fs/promises";
+import { createArchivedActionsImporter } from "../../tools/importers/actions-archived.js";
+import { declaredImporter } from "../../tools/importers/declared-drafts.js";
+import { NUGET_LEGACY_CANDIDATES } from "../../tools/importers/dotnet-candidates.js";
+import { nugetDeprecationImporterFor } from "../../tools/importers/dotnet-2.js";
+import { collectHelmEvidence, helmDeprecatedImporter } from "../../tools/importers/helm-deprecated.js";
+import { kubernetesGateImporter, type GateSnapshot } from "../../tools/importers/kubernetes-gates.js";
+import { npmDeprecatedImporter } from "../../tools/importers/npm.js";
+import { npmSelectionImporter } from "../../tools/importers/npm-versions.js";
+import { pypiInactive } from "../../tools/importers/pypi-inactive.js";
+import { createRunnerImagesImporter } from "../../tools/importers/runner-images.js";
+import { runtimeSupportImporter } from "../../tools/importers/runtime-support.js";
+import { terraformSchemaImporter } from "../../tools/importers/terraform-3.js";
+import type { ProviderSnapshot } from "../../tools/importers/terraform-schema.js";
+import { readRecording, replayContext } from "../../tools/importers/recording.js";
+import { runImporter } from "../../tools/importers/run.js";
+import type { RegisteredImporter } from "../../tools/importers/types.js";
+
+const recordings = "tests/importers/recordings";
+const read = (path: string) => readFile(path, "utf8");
+const json = async <T>(path: string) => JSON.parse(await read(path)) as T;
+
+/** Replay smaller recorded candidate pins through the same importer factories used by the CLI. */
+export async function replayFixture(registered: RegisteredImporter) {
+  const id = registered.id;
+  let importer = registered;
+  let path = `${recordings}/${id}.json`;
+  switch (id) {
+    case "actions-archived":
+      importer = createArchivedActionsImporter(async () => [
+        "actions-rs/toolchain",
+        "actions/checkout",
+        "actions/upload-release-asset",
+      ]);
+      break;
+    case "cle":
+      path = "tests/fixtures/cle/apache-maven.recording.json";
+      break;
+    case "declared":
+      importer = declaredImporter({
+        candidates: [{ ecosystem: "pypi", name: "Declared_Fixture", reason: "Synthetic fixture" }],
+        registryRules: [],
+      });
+      path = `${recordings}/declared-pypi.json`;
+      break;
+    case "dotnet-2":
+      importer = nugetDeprecationImporterFor([], [], NUGET_LEGACY_CANDIDATES);
+      break;
+    case "kubernetes-gates":
+      importer = kubernetesGateImporter(
+        await json<GateSnapshot>(`${recordings}/k8s-helm-removals/kubernetes-gates.json`),
+      );
+      break;
+    case "helm-deprecated": {
+      const publishers = { grafana: "https://grafana.github.io/helm-charts" };
+      importer = helmDeprecatedImporter((context) =>
+        collectHelmEvidence(
+          {
+            checkedAt: "2026-12-07",
+            repositories: publishers,
+            charts: [
+              ["grafana", "loki-stack", 1],
+              ["grafana", "promtail", 1],
+              ["grafana", "k8s-monitoring", 1],
+            ],
+          },
+          publishers,
+          context,
+        ),
+      );
+      break;
+    }
+    case "npm-deprecated":
+      importer = npmDeprecatedImporter;
+      break;
+    case "npm-deprecated-versions":
+      importer = npmSelectionImporter("versions", ["glob", "rimraf", "uuid"]);
+      break;
+    case "pypi-inactive":
+      importer = pypiInactive(["bleach", "click-plugins", "requests"]);
+      break;
+    case "runner-images":
+      importer = createRunnerImagesImporter([]);
+      break;
+    case "runtime-support":
+      importer = runtimeSupportImporter(["pkg:npm/%40npmcli/move-file", "pkg:pypi/goobook"]);
+      path = "tests/fixtures/compat/registry-recording.json";
+      break;
+    case "terraform-3":
+      importer = terraformSchemaImporter(
+        await Promise.all(
+          ["aws-5.100.0", "aws-6.0.0"].map((name) =>
+            json<ProviderSnapshot>(`tests/fixtures/terraform-schema/${name}.extract.json`),
+          ),
+        ),
+      );
+      break;
+  }
+  if (id.startsWith("managed-")) path = `${recordings}/managed-${id.split("-")[1]}.json`;
+  if (id.startsWith("distro-") && id !== "distro-packages") path = `${recordings}/distro-packages.json`;
+  if (
+    ["container-tags", "image-variants", "helm-deprecated", "kubernetes-gates", "terraform-3"].includes(id) ||
+    id.startsWith("vendor-") ||
+    id === "rustsec"
+  )
+    path = `${recordings}/kit/${id}.json`;
+  const recording = await readRecording(path);
+  const context = replayContext(recording);
+  const missing: string[] = [];
+  const strict = {
+    ...context,
+    async fetchText(url: string, options?: Parameters<typeof context.fetchText>[1]) {
+      try {
+        return await context.fetchText(url, options);
+      } catch (error) {
+        if ((error as Error).message.startsWith("No recorded response")) missing.push((error as Error).message);
+        throw error;
+      }
+    },
+  };
+  const drafts = "format" in importer ? await importer.import(strict) : await runImporter(importer, strict);
+  if (missing.length) throw new Error(missing.join("\n"));
+  const unused = new Set(context.unused());
+  return { drafts, used: recording.responses.filter((response) => !unused.has(response)) };
+}

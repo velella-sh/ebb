@@ -1,3 +1,4 @@
+import { liveContext } from "./kit/http.js";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -127,15 +128,12 @@ async function main(draftFile?: string, summaryFile?: string) {
   if (!draftFile) throw new Error("Usage: declared-run <drafts.json> [summary.md]");
   const drafts = JSON.parse(await readFile(draftFile, "utf8")) as DraftRegistry;
   if (drafts.importer !== "declared") throw new Error("Expected drafts from the declaration importer.");
+  const context = liveContext();
   const result = await runDeclared({
     root: process.cwd(),
     drafts,
     today: new Date().toISOString().slice(0, 10),
-    async fetchText(url) {
-      const response = await fetch(url, { redirect: "error", signal: AbortSignal.timeout(30_000) });
-      if (!response.ok) throw new Error(`GET ${url} failed: HTTP ${response.status}`);
-      return response.text();
-    },
+    fetchText: (url) => context.fetchText(url, { redirect: "error" }),
   });
   const failed = Object.entries(result.failed);
   const lines = [

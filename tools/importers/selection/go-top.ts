@@ -1,3 +1,4 @@
+import { httpTransport } from "../kit/http.js";
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
@@ -63,9 +64,10 @@ interface SearchResult {
 
 export async function refreshGoSelection(
   token: string,
-  fetcher = fetch,
+  fetcher?: typeof fetch,
   observedAt = new Date().toISOString().slice(0, 10),
 ) {
+  const transport = httpTransport({ request: fetcher });
   const search = new Map<string, string>();
   for (let page = 1; page <= SEARCH_LIMIT / 100; page++) {
     const url = new URL("https://api.github.com/search/repositories");
@@ -76,12 +78,12 @@ export async function refreshGoSelection(
       per_page: "100",
       page: String(page),
     }).toString();
-    const response = await fetcher(url, {
+    const { response, body } = await transport.read(url, {
       headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json" },
       signal: AbortSignal.timeout(20_000),
     });
     if (!response.ok) throw new Error(`Go repository search page ${page} failed: HTTP ${response.status}.`);
-    const pageData = (await response.json()) as SearchResult;
+    const pageData = JSON.parse(body) as SearchResult;
     if (pageData.incomplete_results || pageData.items.length !== 100)
       throw new Error(`Incomplete GitHub search page ${page}.`);
     for (const candidate of pageData.items) {
@@ -99,10 +101,10 @@ export async function refreshGoSelection(
       await delay(position * 250);
       const encodedBranch = branch.split("/").map(encodeURIComponent).join("/");
       const url = `https://raw.githubusercontent.com/${repository}/refs/heads/${encodedBranch}/go.mod`;
-      const response = await fetcher(url, { signal: AbortSignal.timeout(15_000) });
+      const { response, body } = await transport.read(url, { signal: AbortSignal.timeout(15_000) });
       if (response.status === 404 || response.status === 410) return { repository, branch };
       if (!response.ok) throw new Error(`${repository} root manifest failed: HTTP ${response.status}.`);
-      return { repository, branch, body: await response.text() };
+      return { repository, branch, body };
     });
     roots.push(...(await Promise.all(batch)));
     await delay(250);

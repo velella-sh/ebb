@@ -1,5 +1,6 @@
-import { createHash } from "node:crypto";
-import { appendFile, mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { httpTransport } from "./kit/http.js";
+import { candidateIsCurrent, readCache, responseHash, writeCache, type CandidateEntry } from "./kit/cache.js";
+import { appendFile, mkdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { readPublic } from "../coverage/top-flags.js";
@@ -11,37 +12,12 @@ const registry = "https://registry.npmjs.org";
 const downloads = "https://api.npmjs.org";
 export const NPM_WEEKLY_CAP = 15_000;
 const rotationWeeks = 12;
-const digest = (body: string) => createHash("sha256").update(body).digest("hex");
 
 interface Progress {
   cursor: number;
   target: number;
   week: number;
   changed: Record<string, number>;
-}
-
-interface Entry {
-  url: string;
-  sha256: string;
-  modified?: string;
-  cursor: number;
-  week: number;
-  status: number;
-  fields?: unknown;
-}
-
-async function readJson<T>(file: string): Promise<T | undefined> {
-  try {
-    return JSON.parse(await readFile(file, "utf8")) as T;
-  } catch (error) {
-    if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
-  }
-}
-
-async function save(file: string, value: unknown) {
-  const temp = `${file}.${process.pid}.tmp`;
-  await writeFile(temp, JSON.stringify(value));
-  await rename(temp, file);
 }
 
 function lifecycleFields(body: string, latest: boolean) {
@@ -73,28 +49,25 @@ export async function npmCache(
   cap = NPM_WEEKLY_CAP,
   read: typeof readPublic = readPublic,
   wait: (milliseconds: number) => Promise<void> = delay,
+  onRequest?: () => void,
 ) {
   await mkdir(directory, { recursive: true });
   const stateFile = join(directory, "changes.json");
   const week = Math.floor(now.getTime() / (7 * 86_400_000));
   let requests = 0;
-  let next = 0;
-  async function claimRequest(downloadLookup: boolean) {
+  const transport = httpTransport({ onRequest, spacing: (host) => (host === "api.npmjs.org" ? 1000 : 125), wait });
+  async function claimRequest() {
     if (requests >= cap)
       throw new ImporterError(`npm scan paused at the request cap (${cap}); resume with the same cache.`);
     requests++;
-    if (read === readPublic) {
-      const start = Math.max(Date.now(), next);
-      next = start + (downloadLookup ? 1000 : 125);
-      await wait(Math.max(0, start - Date.now()));
-    }
   }
   async function request(url: string, accept?: string, allowMissing = false) {
     const downloadLookup = url.startsWith(`${downloads}/`);
     for (let attempt = 0; ; attempt++) {
       try {
-        if (read === readPublic) return await read(url, accept, allowMissing, () => claimRequest(downloadLookup));
-        await claimRequest(downloadLookup);
+        if (read === readPublic) return await read(url, accept, allowMissing, claimRequest, transport);
+        await claimRequest();
+        onRequest?.();
         return await read(url, accept, allowMissing);
       } catch (error) {
         const message = error instanceof Error ? error.message : "";
@@ -116,13 +89,13 @@ export async function npmCache(
       .split("\n")
       .filter(Boolean),
   );
-  let state = await readJson<Progress>(stateFile);
+  let state = await readCache<Progress>(stateFile);
   if (!state || (state.week < week && state.cursor === state.target)) {
     const { update_seq } = JSON.parse((await request(replica)).body) as { update_seq: number };
     if (!Number.isSafeInteger(update_seq) || update_seq < (state?.cursor ?? 0))
       throw new Error("Invalid npm replication watermark.");
     state = { cursor: state?.cursor ?? update_seq, target: update_seq, week, changed: state?.changed ?? {} };
-    await save(stateFile, state);
+    await writeCache(stateFile, state);
   }
   const progress = state;
   while (progress.cursor < progress.target) {
@@ -148,7 +121,7 @@ export async function npmCache(
     }
     // The replication service may coalesce multiple revisions beyond the pinned watermark.
     progress.cursor = results.length < 10_000 ? progress.target : Math.min(last_seq, progress.target);
-    await save(stateFile, progress);
+    await writeCache(stateFile, progress);
   }
 
   const context: ImporterContext = {
@@ -157,19 +130,14 @@ export async function npmCache(
       const address = new URL(url);
       if (address.origin !== registry && address.origin !== downloads)
         throw new Error(`Unexpected npm importer URL: ${url}`);
-      const key = digest(url);
+      const key = responseHash(url);
       const file = join(directory, key);
-      const entry = await readJson<Entry>(file);
+      const entry = await readCache<CandidateEntry>(file);
       const packageRoute = address.origin === registry;
       const latest = packageRoute && address.pathname.endsWith("/latest");
       const name = decodeURIComponent(address.pathname.slice(1, latest ? -7 : undefined)).toLowerCase();
       const seq = Object.hasOwn(progress.changed, name) ? progress.changed[name]! : 0;
-      const rotation = Number.parseInt(key.slice(0, 6), 16) % rotationWeeks;
-      const rotate =
-        entry &&
-        entry.week < progress.week &&
-        (progress.week % rotationWeeks === rotation || progress.week - entry.week >= rotationWeeks);
-      if (entry && (!packageRoute || (entry.cursor >= seq && !rotate))) {
+      if (entry && (!packageRoute || candidateIsCurrent(entry, seq, progress.week, rotationWeeks))) {
         if (entry.status === 404) throw new ImporterError(`GET ${url} failed: HTTP 404`);
         return JSON.stringify(entry.fields);
       }
@@ -178,14 +146,14 @@ export async function npmCache(
         response.status === 404
           ? undefined
           : packageRoute
-            ? { ...lifecycleFields(response.body, latest), url, upstreamSha256: digest(response.body) }
+            ? { ...lifecycleFields(response.body, latest), url, upstreamSha256: responseHash(response.body) }
             : JSON.parse(response.body);
       const metadata =
         response.status === 404 || !packageRoute ? undefined : (JSON.parse(response.body) as NpmPackument);
       const modified = metadata?.time?.modified ?? metadata?.modified;
-      const observed: Entry = {
+      const observed: CandidateEntry = {
         url,
-        sha256: digest(response.body),
+        sha256: responseHash(response.body),
         ...(modified !== undefined && { modified }),
         cursor: progress.target,
         week: progress.week,
@@ -196,7 +164,7 @@ export async function npmCache(
         await appendFile(trackedFile, `${name}\n`);
         tracked.add(name);
       }
-      await save(file, observed);
+      await writeCache(file, observed);
       if (response.status === 404) throw new ImporterError(`GET ${url} failed: HTTP 404`);
       return JSON.stringify(fields);
     },

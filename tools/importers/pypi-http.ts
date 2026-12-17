@@ -1,11 +1,14 @@
-import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import { readCache, writeCache } from "./kit/cache.js";
+import { conditionalHeaders, httpTransport, responseValidators, retryHttp } from "./kit/http.js";
+import { mkdir } from "node:fs/promises";
 import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import type { ImporterContext } from "./types.js";
 import { ImporterError } from "./types.js";
 
 interface CachedResponse {
-  etag: string;
+  etag?: string;
+  modified?: string;
   body: string;
 }
 
@@ -38,33 +41,25 @@ function releaseBody(value: unknown): string {
 async function cacheEntry(directory: string, key: string): Promise<CachedResponse | undefined> {
   const path = join(directory, key);
   try {
-    const data = JSON.parse(await readFile(path, "utf8")) as CachedResponse;
-    return typeof data?.etag === "string" && typeof data.body === "string" ? data : undefined;
+    const data = await readCache<CachedResponse>(path);
+    return (typeof data?.etag === "string" || typeof data?.modified === "string") && typeof data.body === "string"
+      ? data
+      : undefined;
   } catch (error) {
-    if (error instanceof SyntaxError || (error as NodeJS.ErrnoException).code === "ENOENT") return undefined;
+    if (error instanceof SyntaxError) return undefined;
     throw error;
   }
-}
-
-function retrySeconds(retryAfter: string | null, attempt: number): number {
-  const seconds =
-    retryAfter === null
-      ? 0
-      : /^\d+$/u.test(retryAfter)
-        ? Number(retryAfter)
-        : (Date.parse(retryAfter) - Date.now()) / 1000;
-  return Math.max(2 ** attempt, Number.isNaN(seconds) ? 0 : seconds);
 }
 
 /** Serial PyPI reads with backoff and optional cross-run ETag revalidation. */
 export function pypiHttpContext(
   inner: ImporterContext,
   directory?: string,
-  request: typeof fetch = fetch,
+  request?: typeof fetch,
   wait: (milliseconds: number) => Promise<unknown> = delay,
   preserveClaims = false,
+  transport = httpTransport({ request, wait, spacing: () => 250 }),
 ): ImporterContext {
-  let lastStart = 0;
   return {
     now: inner.now,
     async fetchText(url, options) {
@@ -72,75 +67,70 @@ export function pypiHttpContext(
       if (!match || options?.body !== undefined) return inner.fetchText(url, options);
       const [, endpoint, name] = match;
       const key = `${preserveClaims ? "claims-" : ""}${endpoint}-${name}.json`;
-      const cached = directory && endpoint === "simple" ? await cacheEntry(directory, key) : undefined;
-      let error = "unable to load response";
-      for (let attempt = 0; attempt < 3; attempt++) {
-        const spacing = 250 - (Date.now() - lastStart);
-        if (spacing > 0) await wait(spacing);
-        lastStart = Date.now();
-        let response: Response;
-        try {
-          response = await request(url, {
-            redirect: "error",
-            signal: AbortSignal.timeout(15_000),
-            headers: {
-              accept: options?.accept ?? "application/json",
-              "user-agent": "ebb-importer (+https://github.com/velella-sh/ebb)",
-              ...(cached && { "if-none-match": cached.etag }),
+      const cached =
+        directory && endpoint === "simple" && !options?.refresh ? await cacheEntry(directory, key) : undefined;
+      let result: Awaited<ReturnType<typeof transport.read>>;
+      try {
+        result = await retryHttp(
+          () =>
+            transport.read(
+              url,
+              {
+                redirect: "error",
+                headers: {
+                  accept: options?.accept ?? "application/json",
+                  "user-agent": "ebb-importer (+https://github.com/velella-sh/ebb)",
+                  ...conditionalHeaders(cached),
+                },
+              },
+              15_000,
+            ),
+          {
+            attempts: 3,
+            wait,
+            onResponse(response, seconds, last) {
+              const failure = `GET ${url} failed: HTTP ${response.status}`;
+              if (response.status === 403) throw new ImporterError(`PyPI scan paused: ${failure}.`);
+              if (
+                (response.status === 429 || response.status >= 500) &&
+                (seconds > 120 || (last && response.status === 429))
+              ) {
+                throw new ImporterError(`PyPI scan paused: ${failure}; retry after ${seconds}s.`);
+              }
             },
-          });
-        } catch (failure) {
-          error = failure instanceof Error ? failure.message : String(failure);
-          if (attempt < 2) await wait(1000 * 2 ** attempt);
-          continue;
-        }
-        if (response.status === 304 && cached) return cached.body;
-        if (response.ok) {
-          let raw: string;
-          let value: unknown;
-          try {
-            raw = await response.text();
-            value = JSON.parse(raw);
-          } catch (failure) {
-            if (failure instanceof SyntaxError) throw new Error(`Response from ${url} is not valid JSON.`);
-            error = failure instanceof Error ? failure.message : String(failure);
-            if (attempt < 2) await wait(1000 * 2 ** attempt);
-            continue;
-          }
-          const compact = endpoint === "simple" ? projectStatusBody(value) : releaseBody(value);
-          const fields = value as {
-            "project-status"?: { status?: string };
-            info?: { classifiers?: string[] };
-          };
-          const status = fields["project-status"]?.status;
-          const flagged =
-            endpoint === "simple"
-              ? status === "archived" || status === "deprecated" || status === "quarantined"
-              : Array.isArray(fields.info?.classifiers) &&
-                fields.info.classifiers.includes("Development Status :: 7 - Inactive");
-          const body = preserveClaims && flagged ? raw : compact;
-          const etag = response.headers.get("etag");
-          if (directory && endpoint === "simple" && etag) {
-            await mkdir(directory, { recursive: true });
-            const path = join(directory, key);
-            const temporary = `${path}.${process.pid}.tmp`;
-            await writeFile(temporary, JSON.stringify({ etag, body }));
-            await rename(temporary, path);
-          }
-          return body;
-        }
-        error = `HTTP ${response.status}`;
-        await response.body?.cancel();
-        if (response.status === 403) throw new ImporterError(`PyPI scan paused: GET ${url} failed: ${error}.`);
-        if (response.status !== 429 && response.status < 500) break;
-        const seconds = retrySeconds(response.headers.get("retry-after"), attempt);
-        // A server-directed cooldown must not turn into requests for the next project.
-        if (seconds > 120 || (response.status === 429 && attempt === 2)) {
-          throw new ImporterError(`PyPI scan paused: GET ${url} failed: ${error}; retry after ${seconds}s.`);
-        }
-        if (attempt < 2) await wait(seconds * 1000);
+          },
+        );
+      } catch (error) {
+        if (error instanceof ImporterError) throw error;
+        throw new ImporterError(`GET ${url} failed: ${error instanceof Error ? error.message : String(error)}`);
       }
-      throw new ImporterError(`GET ${url} failed: ${error}`);
+      const { response, body: raw } = result;
+      if (response.status === 304 && cached) return cached.body;
+      if (!response.ok) throw new ImporterError(`GET ${url} failed: HTTP ${response.status}`);
+      let value: unknown;
+      try {
+        value = JSON.parse(raw);
+      } catch {
+        throw new Error(`Response from ${url} is not valid JSON.`);
+      }
+      const compact = endpoint === "simple" ? projectStatusBody(value) : releaseBody(value);
+      const fields = value as {
+        "project-status"?: { status?: string };
+        info?: { classifiers?: string[] };
+      };
+      const status = fields["project-status"]?.status;
+      const flagged =
+        endpoint === "simple"
+          ? status === "archived" || status === "deprecated" || status === "quarantined"
+          : Array.isArray(fields.info?.classifiers) &&
+            fields.info.classifiers.includes("Development Status :: 7 - Inactive");
+      const body = preserveClaims && flagged ? raw : compact;
+      const validators = responseValidators(response.headers);
+      if (directory && endpoint === "simple" && (validators.etag || validators.modified)) {
+        await mkdir(directory, { recursive: true });
+        await writeCache(join(directory, key), { ...validators, body });
+      }
+      return body;
     },
   };
 }

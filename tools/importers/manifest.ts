@@ -1,0 +1,388 @@
+import { pathToFileURL } from "node:url";
+import { writeFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
+import { archivedActionsImporter } from "./actions-archived.js";
+import { cleImporter } from "./cle.js";
+import { androidTargetSdkImporter } from "./android-1.js";
+import { ciImagesImporter } from "./ci-images-1.js";
+import { containerOfficialImagesImporter } from "./container.js";
+import { containerTagsImporter } from "./container-tags.js";
+import { cmakePolicyImporter } from "./cpp-1.js";
+import { dartDiscontinuedImporter } from "./dart-1.js";
+import { postgresqlVersioningImporter } from "./database-1.js";
+import { powershellLifecycleImporter } from "./shell-1.js";
+import { databaseVendorLifecycleImporter } from "./database-2.js";
+import { declaredImporter } from "./declared-drafts.js";
+import { dotnetReleasesImporter } from "./dotnet-1.js";
+import { nugetDeprecationImporter } from "./dotnet-2.js";
+import { endoflifeDateImporter } from "./endoflife.js";
+import { githubActionsRuntimeImporter } from "./github-actions.js";
+import { goModuleDeprecationImporter } from "./go-2.js";
+import { goReleasePolicyImporter } from "./go-1.js";
+import { javaJdkSupportImporter } from "./java-1.js";
+import { readCalendars } from "./managed-calendars.js";
+import { managedImporter } from "./managed-draft.js";
+import { mavenRelocationImporter } from "./java-2.js";
+import { kubernetesDeprecationGuideImporter } from "./kubernetes-1.js";
+import { selectedHelmImporter } from "./helm-deprecated.js";
+import { kubernetesGateImporter } from "./kubernetes-gates.js";
+import { kubernetesReleasesImporter } from "./kubernetes-2.js";
+import { rustToolchainImporter } from "./rust-1.js";
+import { rustSecImporter } from "./rustsec.js";
+import { rustYankedImporter } from "./rust-2.js";
+import { nodejsScheduleImporter } from "./nodejs.js";
+import { NPM_WEEKLY_CAP } from "./npm-cache.js";
+import { npmSelectionImporter } from "./npm-versions.js";
+import { NPM_SELECTION, validateSelection, type NpmSelection } from "./selection/npm-top.js";
+import { osvImporter } from "./osv.js";
+import { phpSupportedVersionsImporter } from "./php-1.js";
+import { phpPackagistAbandonedImporter } from "./php-2.js";
+import { pypiInactiveImporter } from "./pypi-inactive.js";
+import { pypiStatusImporter } from "./pypi.js";
+import { pythonReleaseCycleImporter } from "./python.js";
+import { rubyMaintenanceImporter } from "./ruby-1.js";
+import { runnerImagesImporter } from "./runner-images.js";
+import { awsLambdaRuntimesImporter } from "./serverless-1.js";
+import { gcloudFunctionsRuntimesImporter } from "./serverless-2.js";
+import { swiftAppStoreImporter } from "./swift-1.js";
+import { terraformCliImporter } from "./terraform-1.js";
+import { terraformProviderGuidesImporter } from "./terraform-2.js";
+import { terraformSchemaImporter } from "./terraform-3.js";
+import { runtimeSupportImporter } from "./runtime-support.js";
+import { imageVariantsImporter } from "./image-variants.js";
+import { distroImporters } from "./distros.js";
+import { distroPackagesImporter, type DistroSelection } from "./distro-packages.js";
+import { vendorPageImporters } from "./vendor-page.js";
+import type { RegisteredImporter } from "./types.js";
+
+const managedCalendars = await readCalendars();
+const npmSelection = JSON.parse(await readFile(NPM_SELECTION, "utf8")) as NpmSelection;
+validateSelection(npmSelection);
+const distroSelection = JSON.parse(
+  await readFile("tools/importers/selection/distro-top.json", "utf8"),
+) as DistroSelection;
+const npmCandidates = npmSelection.packages.map(({ name }) => name);
+const implementations: readonly RegisteredImporter[] = [
+  ...(["aws", "google", "azure"] as const).flatMap((vendor) =>
+    (["kubernetes", "database"] as const).map((registry) => managedImporter(vendor, registry, managedCalendars)),
+  ),
+  ...distroImporters,
+  distroPackagesImporter(distroSelection),
+  ...vendorPageImporters,
+  androidTargetSdkImporter,
+  ciImagesImporter,
+  cleImporter,
+  containerOfficialImagesImporter,
+  containerTagsImporter,
+  cmakePolicyImporter,
+  dartDiscontinuedImporter,
+  declaredImporter(),
+  postgresqlVersioningImporter,
+  databaseVendorLifecycleImporter,
+  dotnetReleasesImporter,
+  nugetDeprecationImporter,
+  endoflifeDateImporter,
+  githubActionsRuntimeImporter,
+  goModuleDeprecationImporter,
+  goReleasePolicyImporter,
+  imageVariantsImporter,
+  javaJdkSupportImporter,
+  mavenRelocationImporter,
+  kubernetesDeprecationGuideImporter,
+  kubernetesReleasesImporter,
+  kubernetesGateImporter(),
+  selectedHelmImporter,
+  nodejsScheduleImporter,
+  npmSelectionImporter("latest", npmCandidates, npmSelection),
+  npmSelectionImporter("versions", npmCandidates, npmSelection),
+  osvImporter,
+  phpSupportedVersionsImporter,
+  phpPackagistAbandonedImporter,
+  pypiInactiveImporter,
+  pypiStatusImporter,
+  pythonReleaseCycleImporter,
+  archivedActionsImporter,
+  runnerImagesImporter,
+  rubyMaintenanceImporter,
+  runtimeSupportImporter(),
+  rustToolchainImporter,
+  rustYankedImporter,
+  rustSecImporter,
+  awsLambdaRuntimesImporter,
+  gcloudFunctionsRuntimesImporter,
+  powershellLifecycleImporter,
+  swiftAppStoreImporter,
+  terraformCliImporter,
+  terraformProviderGuidesImporter,
+  terraformSchemaImporter([]),
+];
+
+interface Policy {
+  freshnessDays: number;
+  schedule?: "weekly-opt-in" | "monthly" | "manual";
+  requestCap?: number;
+  candidateSource?: string;
+  kind?: "registry-flag";
+}
+
+const policies: Record<string, Policy> = {
+  "actions-archived": {
+    freshnessDays: 30,
+    candidateSource: "selection/actions-top.json",
+    kind: "registry-flag",
+  },
+  "android-1": {
+    freshnessDays: 180,
+    schedule: "manual",
+  },
+  "ci-images-1": {
+    freshnessDays: 60,
+  },
+  cle: {
+    freshnessDays: 60,
+  },
+  "container-official-images": {
+    freshnessDays: 60,
+  },
+  "container-tags": {
+    freshnessDays: 30,
+    candidateSource: "pinned Docker official-images tree",
+  },
+  "cpp-1": {
+    freshnessDays: 180,
+  },
+  "dart-1": {
+    freshnessDays: 180,
+    kind: "registry-flag",
+  },
+  "database-1": {
+    freshnessDays: 90,
+  },
+  "database-2": {
+    freshnessDays: 90,
+  },
+  declared: {
+    freshnessDays: 7,
+    schedule: "weekly-opt-in",
+    candidateSource: "selection and tracked declarations",
+  },
+  "distro-alpine": {
+    freshnessDays: 60,
+  },
+  "distro-debian": {
+    freshnessDays: 60,
+  },
+  "distro-packages": {
+    freshnessDays: 60,
+    schedule: "manual",
+    candidateSource: "selection/distro-top.json",
+  },
+  "distro-ubuntu": {
+    freshnessDays: 60,
+  },
+  "dotnet-1": {
+    freshnessDays: 60,
+  },
+  "dotnet-2": {
+    freshnessDays: 30,
+    requestCap: 250000,
+    candidateSource: "NuGet catalog cursor and tracked registrations",
+    kind: "registry-flag",
+  },
+  "endoflife-date": {
+    freshnessDays: 60,
+  },
+  "github-actions-runtime": {
+    freshnessDays: 60,
+  },
+  "go-1": {
+    freshnessDays: 60,
+  },
+  "go-2": {
+    freshnessDays: 30,
+    candidateSource: "selection/go-top.json",
+    kind: "registry-flag",
+  },
+  "helm-deprecated": {
+    freshnessDays: 30,
+    candidateSource: "selection/helm-top.json",
+    kind: "registry-flag",
+  },
+  "image-variants": {
+    freshnessDays: 7,
+    candidateSource: "pinned Docker official-images tree",
+  },
+  "java-1": {
+    freshnessDays: 60,
+  },
+  "java-2": {
+    freshnessDays: 90,
+    requestCap: 1500,
+    candidateSource: "selection/maven-top.json",
+    kind: "registry-flag",
+  },
+  "kubernetes-1": {
+    freshnessDays: 60,
+  },
+  "kubernetes-2": {
+    freshnessDays: 60,
+    schedule: "manual",
+  },
+  "kubernetes-gates": {
+    freshnessDays: 60,
+    candidateSource: "pinned Kubernetes website",
+  },
+  "managed-aws-database": {
+    freshnessDays: 30,
+  },
+  "managed-aws-kubernetes": {
+    freshnessDays: 30,
+  },
+  "managed-azure-database": {
+    freshnessDays: 30,
+  },
+  "managed-azure-kubernetes": {
+    freshnessDays: 30,
+  },
+  "managed-google-database": {
+    freshnessDays: 30,
+  },
+  "managed-google-kubernetes": {
+    freshnessDays: 30,
+  },
+  "nodejs-schedule": {
+    freshnessDays: 60,
+  },
+  "npm-deprecated": {
+    freshnessDays: 90,
+    requestCap: NPM_WEEKLY_CAP,
+    candidateSource: "selection/npm-top.json",
+    kind: "registry-flag",
+  },
+  "npm-deprecated-versions": {
+    freshnessDays: 30,
+    requestCap: NPM_WEEKLY_CAP,
+    candidateSource: "selection/npm-top.json",
+    kind: "registry-flag",
+  },
+  osv: {
+    freshnessDays: 90,
+    candidateSource: "configured OSV package/version queries",
+  },
+  "php-1": {
+    freshnessDays: 60,
+  },
+  "php-2": {
+    freshnessDays: 30,
+    candidateSource: "Packagist package list and download floor",
+    kind: "registry-flag",
+  },
+  "pypi-inactive": {
+    freshnessDays: 30,
+    candidateSource: "selection/pypi-top.json",
+    kind: "registry-flag",
+  },
+  "pypi-status": {
+    freshnessDays: 90,
+    candidateSource: "selection/pypi-top.json",
+    kind: "registry-flag",
+  },
+  "python-release-cycle": {
+    freshnessDays: 60,
+  },
+  "ruby-1": {
+    freshnessDays: 60,
+  },
+  "runner-images": {
+    freshnessDays: 60,
+  },
+  "runtime-support": {
+    freshnessDays: 30,
+    schedule: "manual",
+    candidateSource: "configured npm and PyPI subjects",
+  },
+  "rust-1": {
+    freshnessDays: 60,
+  },
+  "rust-2": {
+    freshnessDays: 90,
+    candidateSource: "pinned RustSec database and crates.io index",
+    kind: "registry-flag",
+  },
+  rustsec: {
+    freshnessDays: 30,
+    candidateSource: "configured RustSec advisory IDs",
+  },
+  "serverless-1": {
+    freshnessDays: 180,
+  },
+  "serverless-2": {
+    freshnessDays: 180,
+  },
+  "shell-1": {
+    freshnessDays: 180,
+  },
+  "swift-1": {
+    freshnessDays: 180,
+  },
+  "terraform-1": {
+    freshnessDays: 180,
+  },
+  "terraform-2": {
+    freshnessDays: 180,
+    schedule: "manual",
+  },
+  "terraform-3": {
+    freshnessDays: 60,
+    schedule: "monthly",
+    candidateSource: "pinned provider schema extracts",
+  },
+  "vendor-rds-postgres": {
+    freshnessDays: 60,
+  },
+  "vendor-rhel": {
+    freshnessDays: 60,
+  },
+  "vendor-sles": {
+    freshnessDays: 60,
+  },
+};
+
+export const importerManifest = implementations.map((importer) => {
+  const policy = policies[importer.id];
+  if (!policy) throw new Error(`Missing manifest policy for ${importer.id}.`);
+  const format = "format" in importer ? importer.format : "rules";
+  const registryFile =
+    format === "rules"
+      ? `registry/${importer.ecosystem}.json`
+      : format === "compatibility"
+        ? "registry/tables/runtime-support.compat.json"
+        : "registry/tables/image-variants.json";
+  return {
+    id: importer.id,
+    kind: policy.kind ?? format,
+    registryFile,
+    schedule: policy.schedule ?? "weekly",
+    requestCap: policy.requestCap ?? 100_000,
+    candidateSource: policy.candidateSource ?? "configured authoritative sources",
+    freshnessDays: policy.freshnessDays,
+    importer,
+  } as const;
+});
+
+export const importerList = importerManifest.map(({ importer }) => importer);
+
+export function manifestFreshness() {
+  return {
+    maxAgeDays: Object.fromEntries(
+      Object.keys(policies)
+        .sort()
+        .map((id) => [id, policies[id]!.freshnessDays]),
+    ),
+  };
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  if (process.argv[2] !== "--write-freshness") throw new Error("Usage: manifest --write-freshness");
+  await writeFile("tools/importers/freshness.json", `${JSON.stringify(manifestFreshness(), null, 2)}\n`);
+}

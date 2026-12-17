@@ -1,0 +1,96 @@
+{
+  "schemaVersion": "ebb.importer-recording.v1",
+  "importer": "image-variants",
+  "recordedAt": "2026-12-07",
+  "synthetic": true,
+  "responses": [
+    {
+      "url": "https://api.github.com/repos/docker-library/official-images/commits/master",
+      "body": "{\"sha\": \"c788a3606c4d0231711ae26d9e6de137e60d1002\"}"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/alpine",
+      "error": "GET https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/alpine failed: HTTP 404"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/caddy",
+      "error": "GET https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/caddy failed: HTTP 404"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/clickhouse",
+      "error": "GET https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/clickhouse failed: HTTP 404"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/couchbase",
+      "error": "GET https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/couchbase failed: HTTP 404"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/couchdb",
+      "error": "GET https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/couchdb failed: HTTP 404"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/debian",
+      "error": "GET https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/debian failed: HTTP 404"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/drupal",
+      "error": "GET https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/drupal failed: HTTP 404"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/golang",
+      "error": "GET https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/golang failed: HTTP 404"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/mariadb",
+      "error": "GET https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/mariadb failed: HTTP 404"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/mysql",
+      "error": "GET https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/mysql failed: HTTP 404"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/node",
+      "body": "Maintainers: A <a@b.c>\n\nTags: 22\nDirectory: bookworm\n"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/php",
+      "error": "GET https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/php failed: HTTP 404"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/phpmyadmin",
+      "error": "GET https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/phpmyadmin failed: HTTP 404"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/postgres",
+      "error": "GET https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/postgres failed: HTTP 404"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/python",
+      "error": "GET https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/python failed: HTTP 404"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/redis",
+      "error": "GET https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/redis failed: HTTP 404"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/ruby",
+      "error": "GET https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/ruby failed: HTTP 404"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/tomcat",
+      "error": "GET https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/tomcat failed: HTTP 404"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/traefik",
+      "error": "GET https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/traefik failed: HTTP 404"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/ubuntu",
+      "error": "GET https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/ubuntu failed: HTTP 404"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/zookeeper",
+      "error": "GET https://raw.githubusercontent.com/docker-library/official-images/c788a3606c4d0231711ae26d9e6de137e60d1002/library/zookeeper failed: HTTP 404"
+    }
+  ]
+}

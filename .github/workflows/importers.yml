@@ -191,7 +191,7 @@ jobs:
           PYPI_RANKED: ${{ vars.EBB_PYPI_RANKED }}
           HELM_CHART: ${{ (!inputs.registry-scope || inputs.registry-scope == 'weekly') && inputs.helm-chart || '' }}
         run: |
-          args=("$IMPORTER" --out drafts.json --summary importer-summary.json)
+          args=("$IMPORTER" --out drafts.json --summary importer-summary.json --http-metrics importer-http.json)
           case "$IMPORTER" in
             distro-*|vendor-*) args+=(--source-hash source-hash --evidence-out registry-evidence.json) ;;
             dotnet-2|go-2|php-2|rust-2)
@@ -258,6 +258,13 @@ jobs:
               cp registry-evidence.json safety-observation/
             fi
           fi
+      - name: Keep importer HTTP metrics
+        if: ${{ !cancelled() && hashFiles('importer-http.json') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ebb-importer-http-${{ matrix.importer }}
+          path: importer-http.json
+          retention-days: 14
       - name: Keep the importer run summary
         if: ${{ !cancelled() && steps.generate.outcome == 'success' && hashFiles('importer-summary.json') != '' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -757,13 +764,20 @@ jobs:
       - name: Compare pinned library file hashes
         id: diff
         run: |
-          node dist/tools/importers/run.js image-variants --out image-variants.json
+          node dist/tools/importers/run.js image-variants --out image-variants.json --http-metrics importer-http.json
           jq -r '.notes[]' image-variants.json >> "$GITHUB_STEP_SUMMARY"
           current="$(jq -cS '.snapshot.files' registry/tables/image-variants.json)"
           draft="$(jq -cS '.table.snapshot.files' image-variants.json)"
           if [ "$current" != "$draft" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Keep image variant HTTP metrics
+        if: ${{ !cancelled() && hashFiles('importer-http.json') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ebb-importer-http-image-variants
+          path: importer-http.json
+          retention-days: 14
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: steps.diff.outputs.changed == 'true'
         with:
