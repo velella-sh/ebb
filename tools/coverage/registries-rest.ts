@@ -8,6 +8,7 @@ export const REGISTRIES_REST_PATH = "metrics/coverage/registries-rest.json";
 export const registriesRest = ["dotnet", "php", "go", "rust"] as const;
 type Ecosystem = (typeof registriesRest)[number];
 
+// Named in the inferred declaration of buildCoverage.
 export interface RegistryMeasurement {
   source: string;
   checked: number;

@@ -17,7 +17,7 @@ export const MAVEN_CANDIDATES: readonly string[] = [
   "xml-apis:xml-apis",
 ];
 
-export const MAVEN_TOP_PATH = "tools/importers/selection/maven-top.json";
+const MAVEN_TOP_PATH = "tools/importers/selection/maven-top.json";
 export const MAVEN_COORDINATE = /^[A-Za-z0-9][A-Za-z0-9._-]*$/u;
 
 export async function readMavenSelection(path = MAVEN_TOP_PATH) {

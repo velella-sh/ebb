@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import fc from "fast-check";
 import { formatPurl, parsePurl, PurlError } from "../dist/src/purl.js";
+import { runs } from "./runs.ts";
 
 const seed = 1271;
 const name = fc.stringMatching(/^[a-z][a-z0-9-]{0,20}$/);
@@ -15,7 +16,7 @@ test("normalised PURLs round-trip", () => {
       assert.deepEqual(parsePurl(normalised), parsePurl(purl));
       assert.equal(formatPurl(parsePurl(normalised)), normalised);
     }),
-    { seed, numRuns: 1_000 },
+    { seed, numRuns: runs },
   );
 });
 
@@ -30,6 +31,6 @@ test("invalid PURL strings produce PurlError", () => {
         }
       }
     }),
-    { seed, numRuns: 1_000 },
+    { seed, numRuns: runs },
   );
 });

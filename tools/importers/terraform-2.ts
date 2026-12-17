@@ -1,7 +1,7 @@
 import { ImporterError } from "./types.js";
 import type { Importer } from "./types.js";
 
-export const TERRAFORM_REGISTRY = "https://registry.terraform.io/";
+const TERRAFORM_REGISTRY = "https://registry.terraform.io/";
 
 /** Major-version upgrade guides to read, sorted by provider. Keep this small and evidence-driven. */
 export const PROVIDER_GUIDES = [

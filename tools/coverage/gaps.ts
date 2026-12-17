@@ -7,7 +7,7 @@ import { auditSuccessors, compareText, markdownText } from "../successors-audit.
 import { assessRuntime, type ExpectedRuntime } from "./runtimes.js";
 import { renderTopPackages, type TopPackageMetrics } from "./top-packages.js";
 
-export const productForm = "https://github.com/velella-sh/ebb/issues/new?template=new-product.yml";
+const productForm = "https://github.com/velella-sh/ebb/issues/new?template=new-product.yml";
 export const gapKinds = [
   "runtime-line",
   "text-successor",

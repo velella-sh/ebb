@@ -3,8 +3,8 @@ import type { DraftRule, Importer, ImporterContext } from "./types.js";
 import { OSV_CANDIDATES } from "./osv-candidates.js";
 import type { OsvCandidate } from "./osv-candidates.js";
 
-export const OSV_QUERY_URL = "https://api.osv.dev/v1/query";
-export const OSV_VULN_URL = (id: string) => `https://osv.dev/vulnerability/${encodeURIComponent(id)}`;
+const OSV_QUERY_URL = "https://api.osv.dev/v1/query";
+const OSV_VULN_URL = (id: string) => `https://osv.dev/vulnerability/${encodeURIComponent(id)}`;
 
 interface OsvEvent {
   introduced?: string;

@@ -4,7 +4,7 @@ import type { DraftRule, Importer } from "./types.js";
 
 export const LAMBDA_RUNTIMES_URL = "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html";
 const SOURCE = { title: "AWS Lambda runtimes", url: LAMBDA_RUNTIMES_URL };
-export const LAMBDA_SUPPORT_POLICY_URL = "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html";
+const LAMBDA_SUPPORT_POLICY_URL = "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html";
 const POLICY = { title: "AWS Lambda runtime support policy", url: LAMBDA_SUPPORT_POLICY_URL };
 
 const MONTHS: Record<string, string> = {

@@ -136,7 +136,14 @@ jobs:
           key: npm-metadata-v2-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: npm-metadata-v2-
       - name: Scan the ranking and its runtime dependencies
-        run: node dist/tools/importers/npm-versions.js --mode both --cache "$RUNNER_TEMP/npm-metadata" --out "$RUNNER_TEMP/npm-observations"
+        run: node dist/tools/importers/npm-versions.js --mode both --cache "$RUNNER_TEMP/npm-metadata" --out "$RUNNER_TEMP/npm-observations" --http-metrics importer-http.json
+      - name: Keep ranked npm HTTP metrics
+        if: ${{ !cancelled() && hashFiles('importer-http.json') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ebb-importer-http-npm-ranked
+          path: importer-http.json
+          retention-days: 14
       - name: Save incremental scan progress
         if: ${{ !cancelled() }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

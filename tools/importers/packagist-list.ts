@@ -80,9 +80,9 @@ export function replacementKind(value: string, names: ReadonlyMap<string, unknow
 }
 
 export const PACKAGIST_DOWNLOAD_FLOOR = 100_000;
-export const packagistStatsUrl = (name: string) => `https://packagist.org/packages/${name}/stats.json`;
+const packagistStatsUrl = (name: string) => `https://packagist.org/packages/${name}/stats.json`;
 
-export async function packagistDownloads(context: ImporterContext, name: string): Promise<number | undefined> {
+async function packagistDownloads(context: ImporterContext, name: string): Promise<number | undefined> {
   const url = packagistStatsUrl(name);
   try {
     const { downloads } = await fetchJson<{ downloads?: { total?: number } }>(context, url, {

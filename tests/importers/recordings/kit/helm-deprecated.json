@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "ebb.importer-recording.v1",
+  "importer": "helm-deprecated",
+  "recordedAt": "2026-12-07",
+  "synthetic": false,
+  "responses": [
+    {
+      "url": "https://grafana.github.io/helm-charts/index.yaml",
+      "body": "entries:\n  loki-stack:\n    - version: 2.10.3\n      created: 2025-10-31T19:31:08.533100673Z\n      deprecated: true\n  promtail:\n    - version: 6.17.1\n      created: 2025-10-31T19:25:03.238386449Z\n      deprecated: true\n  k8s-monitoring:\n    - version: 4.6.2\n      created: 2026-11-24T23:32:03.627509008Z\n    - version: 2.0.46\n      created: 2026-06-03T21:39:33.613301171Z\n      deprecated: true\n    - version: 1.6.54\n      created: 2026-06-03T20:22:47.929680801Z\n      deprecated: true\n  loki:\n    - version: 7.7.0\n      created: 2026-11-19T00:56:27.896842962Z\n"
+    }
+  ]
+}

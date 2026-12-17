@@ -15,7 +15,7 @@ interface ProjectRelease {
   info?: { name?: unknown; requires_dist?: unknown };
 }
 
-export const PYPI_SUPPORTED_PYTHON = ["3.11", "3.12", "3.13", "3.14"] as const;
+const PYPI_SUPPORTED_PYTHON = ["3.11", "3.12", "3.13", "3.14"] as const;
 
 export async function discoverPypiCandidates(
   seeds: readonly string[],

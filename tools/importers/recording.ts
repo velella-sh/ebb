@@ -8,7 +8,7 @@ import { isoDate } from "./canonical.js";
 import { ImporterError } from "./types.js";
 import type { FetchOptions, ImporterContext } from "./types.js";
 
-export const RECORDING_SCHEMA = "ebb.importer-recording.v1" as const;
+const RECORDING_SCHEMA = "ebb.importer-recording.v1" as const;
 
 export interface RecordedResponse {
   url: string;

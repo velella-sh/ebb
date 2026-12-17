@@ -23,7 +23,7 @@ import type { DeclaredCandidate } from "./declared-candidates.js";
 import { fetchJson } from "./types.js";
 import type { ImporterContext } from "./types.js";
 
-export type ValidatedDeclaration = {
+type ValidatedDeclaration = {
   declaration: Declaration;
   source: PinnedDeclarationSource;
 };
@@ -34,7 +34,7 @@ export interface GateResult {
   reason?: string;
 }
 
-export interface ReleaseResult {
+interface ReleaseResult {
   component: string;
   version: string;
   commit: string;
@@ -156,7 +156,7 @@ async function validateRelease(release: PinnedDeclarationRelease, checkedAt: str
 }
 
 /** Read every release and record each gate. Only a release that passes all of them yields a declaration. */
-export async function readReleaseResults(context: ImporterContext, candidates?: readonly DeclaredCandidate[]) {
+async function readReleaseResults(context: ImporterContext, candidates?: readonly DeclaredCandidate[]) {
   const npm = await readNpmDeclarationSources(context, candidates);
   const pypi = await readPyPiDeclarationSources(context, candidates);
   const notes = [...npm.notes, ...pypi.notes];

@@ -1,0 +1,1237 @@
+{
+  "baselineRevision": "c494768c8211cf58a810c8b6f1c3eaabefb8287b",
+  "measurement": {
+    "largestFiles": "Largest tracked JS/TS source file directly in each directory under src, tools, tests and fuzz. Declaration files are excluded.",
+    "lineCoverage": "LCOV from npm run test:coverage (Node 22.23.1), scoped to dist/src.",
+    "mutation": "Stryker Boolean, equality, logical and optional chaining mutations on compiled core modules (Node 24.22.3) using stryker.config.json.",
+    "flaky": "Tests observed passing on retry in a clean CI-style local run; the baseline completed without failures."
+  },
+  "lineCoverage": {
+    "before": {
+      "covered": 18546,
+      "total": 19138,
+      "percent": 96.91
+    },
+    "after": {
+      "covered": 18713,
+      "total": 19350,
+      "percent": 96.71
+    }
+  },
+  "mutation": {
+    "before": {
+      "check-core": {
+        "detected": 42,
+        "total": 119,
+        "percent": 35.29
+      },
+      "purl": {
+        "detected": 127,
+        "total": 156,
+        "percent": 81.41
+      },
+      "vers": {
+        "detected": 485,
+        "total": 725,
+        "percent": 66.9
+      },
+      "confidence": {
+        "detected": 34,
+        "total": 45,
+        "percent": 75.56
+      },
+      "registry": {
+        "detected": 341,
+        "total": 403,
+        "percent": 84.62
+      }
+    },
+    "after": {
+      "check-core": {
+        "detected": 42,
+        "total": 119,
+        "percent": 35.29
+      },
+      "purl": {
+        "detected": 127,
+        "total": 156,
+        "percent": 81.41
+      },
+      "vers": {
+        "detected": 485,
+        "total": 725,
+        "percent": 66.9
+      },
+      "confidence": {
+        "detected": 34,
+        "total": 45,
+        "percent": 75.56
+      },
+      "registry": {
+        "detected": 341,
+        "total": 403,
+        "percent": 84.62
+      }
+    }
+  },
+  "flakyCount": {
+    "before": 0,
+    "after": 0
+  },
+  "largestFileByDirectory": {
+    "fuzz": {
+      "before": {
+        "path": "fuzz/purl.fuzz.test.ts",
+        "lines": 35
+      },
+      "after": {
+        "path": "fuzz/input.fuzz.test.ts",
+        "lines": 116
+      }
+    },
+    "src": {
+      "before": {
+        "path": "src/cli.ts",
+        "lines": 1547
+      },
+      "after": {
+        "path": "src/registry.ts",
+        "lines": 786
+      }
+    },
+    "src/bridge": {
+      "before": {
+        "path": "src/bridge/grype.ts",
+        "lines": 200
+      },
+      "after": {
+        "path": "src/bridge/grype.ts",
+        "lines": 200
+      }
+    },
+    "src/cle": {
+      "before": {
+        "path": "src/cle/index.ts",
+        "lines": 317
+      },
+      "after": {
+        "path": "src/cle/index.ts",
+        "lines": 317
+      }
+    },
+    "src/cli": {
+      "before": {
+        "path": "src/cli/cache.ts",
+        "lines": 249
+      },
+      "after": {
+        "path": "src/cli/cache.ts",
+        "lines": 249
+      }
+    },
+    "src/cli/commands": {
+      "before": null,
+      "after": {
+        "path": "src/cli/commands/check-all.ts",
+        "lines": 230
+      }
+    },
+    "src/cli/format": {
+      "before": {
+        "path": "src/cli/format/markdown.ts",
+        "lines": 363
+      },
+      "after": {
+        "path": "src/cli/format/markdown.ts",
+        "lines": 363
+      }
+    },
+    "src/conformance": {
+      "before": {
+        "path": "src/conformance/producer.ts",
+        "lines": 116
+      },
+      "after": {
+        "path": "src/conformance/producer.ts",
+        "lines": 116
+      }
+    },
+    "src/data": {
+      "before": {
+        "path": "src/data/load.ts",
+        "lines": 261
+      },
+      "after": {
+        "path": "src/data/load.ts",
+        "lines": 261
+      }
+    },
+    "src/data-update": {
+      "before": null,
+      "after": {
+        "path": "src/data-update/apply.ts",
+        "lines": 365
+      }
+    },
+    "src/data/ecosystems": {
+      "before": {
+        "path": "src/data/ecosystems/index.ts",
+        "lines": 64
+      },
+      "after": {
+        "path": "src/data/ecosystems/index.ts",
+        "lines": 64
+      }
+    },
+    "src/export": {
+      "before": {
+        "path": "src/export/ical.ts",
+        "lines": 203
+      },
+      "after": {
+        "path": "src/export/ical.ts",
+        "lines": 203
+      }
+    },
+    "src/mcp": {
+      "before": {
+        "path": "src/mcp/server.ts",
+        "lines": 308
+      },
+      "after": {
+        "path": "src/mcp/server.ts",
+        "lines": 308
+      }
+    },
+    "src/mcp/resources": {
+      "before": {
+        "path": "src/mcp/resources/upcoming.ts",
+        "lines": 88
+      },
+      "after": {
+        "path": "src/mcp/resources/upcoming.ts",
+        "lines": 88
+      }
+    },
+    "src/mcp/tools": {
+      "before": {
+        "path": "src/mcp/tools/check_install.ts",
+        "lines": 324
+      },
+      "after": {
+        "path": "src/mcp/tools/check_install.ts",
+        "lines": 324
+      }
+    },
+    "src/openeox": {
+      "before": {
+        "path": "src/openeox/index.ts",
+        "lines": 159
+      },
+      "after": {
+        "path": "src/openeox/index.ts",
+        "lines": 159
+      }
+    },
+    "src/packed": {
+      "before": {
+        "path": "src/packed/packed-index.ts",
+        "lines": 48
+      },
+      "after": {
+        "path": "src/packed/packed-index.ts",
+        "lines": 48
+      }
+    },
+    "src/sbom": {
+      "before": {
+        "path": "src/sbom/read.ts",
+        "lines": 195
+      },
+      "after": {
+        "path": "src/sbom/read.ts",
+        "lines": 195
+      }
+    },
+    "src/validate": {
+      "before": {
+        "path": "src/validate/discover.ts",
+        "lines": 131
+      },
+      "after": {
+        "path": "src/validate/discover.ts",
+        "lines": 131
+      }
+    },
+    "src/verify": {
+      "before": {
+        "path": "src/verify/index.ts",
+        "lines": 1
+      },
+      "after": {
+        "path": "src/verify/index.ts",
+        "lines": 1
+      }
+    },
+    "src/vers": {
+      "before": {
+        "path": "src/vers/maven.ts",
+        "lines": 255
+      },
+      "after": {
+        "path": "src/vers/maven.ts",
+        "lines": 255
+      }
+    },
+    "src/xeol": {
+      "before": {
+        "path": "src/xeol/output.ts",
+        "lines": 212
+      },
+      "after": {
+        "path": "src/xeol/output.ts",
+        "lines": 212
+      }
+    },
+    "tests": {
+      "before": {
+        "path": "tests/data-update.test.ts",
+        "lines": 1546
+      },
+      "after": {
+        "path": "tests/data-update.test.ts",
+        "lines": 1546
+      }
+    },
+    "tests/accuracy": {
+      "before": {
+        "path": "tests/accuracy/fetch-coverage2.test.ts",
+        "lines": 85
+      },
+      "after": {
+        "path": "tests/accuracy/fetch-coverage2.test.ts",
+        "lines": 85
+      }
+    },
+    "tests/action-canary": {
+      "before": {
+        "path": "tests/action-canary/report.test.ts",
+        "lines": 90
+      },
+      "after": {
+        "path": "tests/action-canary/report.test.ts",
+        "lines": 90
+      }
+    },
+    "tests/agent-evals": {
+      "before": {
+        "path": "tests/agent-evals/tool-run-coverage.test.ts",
+        "lines": 124
+      },
+      "after": {
+        "path": "tests/agent-evals/tool-run-coverage.test.ts",
+        "lines": 124
+      }
+    },
+    "tests/archive-verify": {
+      "before": {
+        "path": "tests/archive-verify/verify.test.ts",
+        "lines": 113
+      },
+      "after": {
+        "path": "tests/archive-verify/verify.test.ts",
+        "lines": 113
+      }
+    },
+    "tests/bridge": {
+      "before": {
+        "path": "tests/bridge/cli.test.ts",
+        "lines": 122
+      },
+      "after": {
+        "path": "tests/bridge/cli.test.ts",
+        "lines": 122
+      }
+    },
+    "tests/browser": {
+      "before": {
+        "path": "tests/browser/browser.test.ts",
+        "lines": 207
+      },
+      "after": {
+        "path": "tests/browser/browser.test.ts",
+        "lines": 207
+      }
+    },
+    "tests/bun": {
+      "before": {
+        "path": "tests/bun/bun.test.ts",
+        "lines": 124
+      },
+      "after": {
+        "path": "tests/bun/bun.test.ts",
+        "lines": 124
+      }
+    },
+    "tests/cards": {
+      "before": {
+        "path": "tests/cards/output.test.ts",
+        "lines": 116
+      },
+      "after": {
+        "path": "tests/cards/output.test.ts",
+        "lines": 116
+      }
+    },
+    "tests/check": {
+      "before": {
+        "path": "tests/check/property.test.ts",
+        "lines": 370
+      },
+      "after": {
+        "path": "tests/check/property.test.ts",
+        "lines": 370
+      }
+    },
+    "tests/check-all": {
+      "before": {
+        "path": "tests/check-all/dedupe.test.ts",
+        "lines": 109
+      },
+      "after": {
+        "path": "tests/check-all/dedupe.test.ts",
+        "lines": 109
+      }
+    },
+    "tests/compat": {
+      "before": {
+        "path": "tests/compat/importer.test.ts",
+        "lines": 69
+      },
+      "after": {
+        "path": "tests/compat/importer.test.ts",
+        "lines": 69
+      }
+    },
+    "tests/confidence-assign": {
+      "before": {
+        "path": "tests/confidence-assign/assign.test.ts",
+        "lines": 39
+      },
+      "after": {
+        "path": "tests/confidence-assign/assign.test.ts",
+        "lines": 39
+      }
+    },
+    "tests/conformance": {
+      "before": {
+        "path": "tests/conformance/declaration.test.ts",
+        "lines": 122
+      },
+      "after": {
+        "path": "tests/conformance/declaration.test.ts",
+        "lines": 122
+      }
+    },
+    "tests/consumers/offing": {
+      "before": {
+        "path": "tests/consumers/offing/contract.test.ts",
+        "lines": 143
+      },
+      "after": {
+        "path": "tests/consumers/offing/contract.test.ts",
+        "lines": 143
+      }
+    },
+    "tests/coverage-report": {
+      "before": {
+        "path": "tests/coverage-report/top-packages-coverage.test.ts",
+        "lines": 433
+      },
+      "after": {
+        "path": "tests/coverage-report/top-packages-coverage.test.ts",
+        "lines": 433
+      }
+    },
+    "tests/cutoff": {
+      "before": {
+        "path": "tests/cutoff/report-coverage.test.ts",
+        "lines": 183
+      },
+      "after": {
+        "path": "tests/cutoff/report-coverage.test.ts",
+        "lines": 183
+      }
+    },
+    "tests/deadline-audit": {
+      "before": {
+        "path": "tests/deadline-audit/verified-dates.test.ts",
+        "lines": 278
+      },
+      "after": {
+        "path": "tests/deadline-audit/verified-dates.test.ts",
+        "lines": 278
+      }
+    },
+    "tests/declared": {
+      "before": {
+        "path": "tests/declared/find-candidates.test.ts",
+        "lines": 182
+      },
+      "after": {
+        "path": "tests/declared/find-candidates.test.ts",
+        "lines": 182
+      }
+    },
+    "tests/deno": {
+      "before": {
+        "path": "tests/deno/deno.test.ts",
+        "lines": 174
+      },
+      "after": {
+        "path": "tests/deno/deno.test.ts",
+        "lines": 174
+      }
+    },
+    "tests/docs-examples": {
+      "before": {
+        "path": "tests/docs-examples/terminal.test.ts",
+        "lines": 57
+      },
+      "after": {
+        "path": "tests/docs-examples/terminal.test.ts",
+        "lines": 57
+      }
+    },
+    "tests/edge": {
+      "before": {
+        "path": "tests/edge/edge.test.ts",
+        "lines": 134
+      },
+      "after": {
+        "path": "tests/edge/edge.test.ts",
+        "lines": 134
+      }
+    },
+    "tests/eoldate-compat": {
+      "before": {
+        "path": "tests/eoldate-compat/generate.test.ts",
+        "lines": 92
+      },
+      "after": {
+        "path": "tests/eoldate-compat/generate.test.ts",
+        "lines": 92
+      }
+    },
+    "tests/errors": {
+      "before": {
+        "path": "tests/errors/surfaces.test.ts",
+        "lines": 227
+      },
+      "after": {
+        "path": "tests/errors/surfaces.test.ts",
+        "lines": 227
+      }
+    },
+    "tests/exports": {
+      "before": {
+        "path": "tests/exports/pack.test.ts",
+        "lines": 307
+      },
+      "after": {
+        "path": "tests/exports/pack.test.ts",
+        "lines": 315
+      }
+    },
+    "tests/extended-support": {
+      "before": {
+        "path": "tests/extended-support/format.test.ts",
+        "lines": 92
+      },
+      "after": {
+        "path": "tests/extended-support/format.test.ts",
+        "lines": 92
+      }
+    },
+    "tests/fixtures/site-tool-island": {
+      "before": {
+        "path": "tests/fixtures/site-tool-island/release.js",
+        "lines": 18
+      },
+      "after": {
+        "path": "tests/fixtures/site-tool-island/release.js",
+        "lines": 18
+      }
+    },
+    "tests/gaps-to-rules": {
+      "before": {
+        "path": "tests/gaps-to-rules/tarball.test.ts",
+        "lines": 134
+      },
+      "after": {
+        "path": "tests/gaps-to-rules/tarball.test.ts",
+        "lines": 134
+      }
+    },
+    "tests/image-variants": {
+      "before": {
+        "path": "tests/image-variants/vectors.test.ts",
+        "lines": 118
+      },
+      "after": {
+        "path": "tests/image-variants/vectors.test.ts",
+        "lines": 118
+      }
+    },
+    "tests/importers": {
+      "before": {
+        "path": "tests/importers/swift-1.test.ts",
+        "lines": 443
+      },
+      "after": {
+        "path": "tests/importers/swift-1.test.ts",
+        "lines": 443
+      }
+    },
+    "tests/mcp": {
+      "before": {
+        "path": "tests/mcp/stdio-wait.ts",
+        "lines": 336
+      },
+      "after": {
+        "path": "tests/mcp/stdio-wait.ts",
+        "lines": 336
+      }
+    },
+    "tests/new-rule": {
+      "before": {
+        "path": "tests/new-rule/check.test.ts",
+        "lines": 98
+      },
+      "after": {
+        "path": "tests/new-rule/check.test.ts",
+        "lines": 98
+      }
+    },
+    "tests/offline": {
+      "before": {
+        "path": "tests/offline/no-network.test.ts",
+        "lines": 202
+      },
+      "after": {
+        "path": "tests/offline/no-network.test.ts",
+        "lines": 202
+      }
+    },
+    "tests/package-diet": {
+      "before": {
+        "path": "tests/package-diet/helm-charts.ts",
+        "lines": 124
+      },
+      "after": {
+        "path": "tests/package-diet/helm-charts.ts",
+        "lines": 124
+      }
+    },
+    "tests/pick-version": {
+      "before": {
+        "path": "tests/pick-version/coverage.test.ts",
+        "lines": 180
+      },
+      "after": {
+        "path": "tests/pick-version/coverage.test.ts",
+        "lines": 180
+      }
+    },
+    "tests/pipeline": {
+      "before": {
+        "path": "tests/pipeline/collect.test.ts",
+        "lines": 72
+      },
+      "after": {
+        "path": "tests/pipeline/collect.test.ts",
+        "lines": 72
+      }
+    },
+    "tests/pre-commit": {
+      "before": {
+        "path": "tests/pre-commit/manifest.test.ts",
+        "lines": 116
+      },
+      "after": {
+        "path": "tests/pre-commit/manifest.test.ts",
+        "lines": 116
+      }
+    },
+    "tests/predict": {
+      "before": {
+        "path": "tests/predict/models.test.ts",
+        "lines": 141
+      },
+      "after": {
+        "path": "tests/predict/models.test.ts",
+        "lines": 141
+      }
+    },
+    "tests/purl": {
+      "before": {
+        "path": "tests/purl/spec.test.ts",
+        "lines": 214
+      },
+      "after": {
+        "path": "tests/purl/spec.test.ts",
+        "lines": 214
+      }
+    },
+    "tests/purl-alias": {
+      "before": {
+        "path": "tests/purl-alias/endoflife-coverage.test.ts",
+        "lines": 201
+      },
+      "after": {
+        "path": "tests/purl-alias/endoflife-coverage.test.ts",
+        "lines": 201
+      }
+    },
+    "tests/quickstart": {
+      "before": {
+        "path": "tests/quickstart/quickstart-time-coverage.test.ts",
+        "lines": 203
+      },
+      "after": {
+        "path": "tests/quickstart/quickstart-time-coverage.test.ts",
+        "lines": 203
+      }
+    },
+    "tests/release": {
+      "before": {
+        "path": "tests/release/ready.test.ts",
+        "lines": 73
+      },
+      "after": {
+        "path": "tests/release/ready.test.ts",
+        "lines": 73
+      }
+    },
+    "tests/release-lines": {
+      "before": {
+        "path": "tests/release-lines/registry.test.ts",
+        "lines": 94
+      },
+      "after": {
+        "path": "tests/release-lines/registry.test.ts",
+        "lines": 94
+      }
+    },
+    "tests/release-metadata": {
+      "before": {
+        "path": "tests/release-metadata/release-metadata.test.ts",
+        "lines": 138
+      },
+      "after": {
+        "path": "tests/release-metadata/release-metadata.test.ts",
+        "lines": 138
+      }
+    },
+    "tests/renovate": {
+      "before": {
+        "path": "tests/renovate/lookup.ts",
+        "lines": 152
+      },
+      "after": {
+        "path": "tests/renovate/lookup.ts",
+        "lines": 152
+      }
+    },
+    "tests/repo-scan": {
+      "before": {
+        "path": "tests/repo-scan/select-coverage.test.ts",
+        "lines": 212
+      },
+      "after": {
+        "path": "tests/repo-scan/select-coverage.test.ts",
+        "lines": 212
+      }
+    },
+    "tests/result": {
+      "before": {
+        "path": "tests/result/docs.test.ts",
+        "lines": 98
+      },
+      "after": {
+        "path": "tests/result/docs.test.ts",
+        "lines": 98
+      }
+    },
+    "tests/review-trail": {
+      "before": {
+        "path": "tests/review-trail/review-trail-coverage.test.ts",
+        "lines": 207
+      },
+      "after": {
+        "path": "tests/review-trail/review-trail-coverage.test.ts",
+        "lines": 207
+      }
+    },
+    "tests/rule-checks": {
+      "before": {
+        "path": "tests/rule-checks/machine-gates.test.ts",
+        "lines": 812
+      },
+      "after": {
+        "path": "tests/rule-checks/machine-gates.test.ts",
+        "lines": 812
+      }
+    },
+    "tests/rules-for": {
+      "before": {
+        "path": "tests/rules-for/replacement-purl.test.ts",
+        "lines": 230
+      },
+      "after": {
+        "path": "tests/rules-for/replacement-purl.test.ts",
+        "lines": 230
+      }
+    },
+    "tests/safety": {
+      "before": {
+        "path": "tests/safety/importer-coverage2.test.ts",
+        "lines": 244
+      },
+      "after": {
+        "path": "tests/safety/importer-coverage2.test.ts",
+        "lines": 244
+      }
+    },
+    "tests/sbom": {
+      "before": {
+        "path": "tests/sbom/read.test.ts",
+        "lines": 292
+      },
+      "after": {
+        "path": "tests/sbom/read.test.ts",
+        "lines": 292
+      }
+    },
+    "tests/schema-evolution": {
+      "before": {
+        "path": "tests/schema-evolution/diff.test.ts",
+        "lines": 182
+      },
+      "after": {
+        "path": "tests/schema-evolution/diff.test.ts",
+        "lines": 182
+      }
+    },
+    "tests/schemas": {
+      "before": {
+        "path": "tests/schemas/v2-compat.test.ts",
+        "lines": 141
+      },
+      "after": {
+        "path": "tests/schemas/v2-compat.test.ts",
+        "lines": 141
+      }
+    },
+    "tests/scorecard": {
+      "before": {
+        "path": "tests/scorecard/release-signatures-cli-coverage.test.ts",
+        "lines": 298
+      },
+      "after": {
+        "path": "tests/scorecard/release-signatures-cli-coverage.test.ts",
+        "lines": 298
+      }
+    },
+    "tests/site-data": {
+      "before": {
+        "path": "tests/site-data/validate-coverage.test.ts",
+        "lines": 157
+      },
+      "after": {
+        "path": "tests/site-data/validate-coverage.test.ts",
+        "lines": 157
+      }
+    },
+    "tests/skills": {
+      "before": {
+        "path": "tests/skills/trigger.test.ts",
+        "lines": 216
+      },
+      "after": {
+        "path": "tests/skills/trigger.test.ts",
+        "lines": 216
+      }
+    },
+    "tests/source-heal": {
+      "before": {
+        "path": "tests/source-heal/index-coverage.test.ts",
+        "lines": 141
+      },
+      "after": {
+        "path": "tests/source-heal/index-coverage.test.ts",
+        "lines": 141
+      }
+    },
+    "tests/source-independence": {
+      "before": {
+        "path": "tests/source-independence/independence-coverage.test.ts",
+        "lines": 106
+      },
+      "after": {
+        "path": "tests/source-independence/independence-coverage.test.ts",
+        "lines": 106
+      }
+    },
+    "tests/spec": {
+      "before": {
+        "path": "tests/spec/requirements.test.ts",
+        "lines": 41
+      },
+      "after": {
+        "path": "tests/spec/requirements.test.ts",
+        "lines": 41
+      }
+    },
+    "tests/static-api": {
+      "before": {
+        "path": "tests/static-api/legacy-paths.test.ts",
+        "lines": 63
+      },
+      "after": {
+        "path": "tests/static-api/legacy-paths.test.ts",
+        "lines": 63
+      }
+    },
+    "tests/static-api-smoke": {
+      "before": {
+        "path": "tests/static-api-smoke/smoke-coverage.test.ts",
+        "lines": 218
+      },
+      "after": {
+        "path": "tests/static-api-smoke/smoke-coverage.test.ts",
+        "lines": 218
+      }
+    },
+    "tests/successors": {
+      "before": {
+        "path": "tests/successors/verified-replacements.test.ts",
+        "lines": 156
+      },
+      "after": {
+        "path": "tests/successors/verified-replacements.test.ts",
+        "lines": 156
+      }
+    },
+    "tests/thin-registries": {
+      "before": {
+        "path": "tests/thin-registries/tarball.test.ts",
+        "lines": 90
+      },
+      "after": {
+        "path": "tests/thin-registries/tarball.test.ts",
+        "lines": 90
+      }
+    },
+    "tests/upgrade-rules": {
+      "before": {
+        "path": "tests/upgrade-rules/api-rules.test.ts",
+        "lines": 52
+      },
+      "after": {
+        "path": "tests/upgrade-rules/api-rules.test.ts",
+        "lines": 52
+      }
+    },
+    "tests/validate": {
+      "before": {
+        "path": "tests/validate/report.test.ts",
+        "lines": 93
+      },
+      "after": {
+        "path": "tests/validate/report.test.ts",
+        "lines": 93
+      }
+    },
+    "tests/vendor-drift": {
+      "before": {
+        "path": "tests/vendor-drift/vendor-drift.test.ts",
+        "lines": 222
+      },
+      "after": {
+        "path": "tests/vendor-drift/vendor-drift.test.ts",
+        "lines": 222
+      }
+    },
+    "tests/vers": {
+      "before": {
+        "path": "tests/vers/spec.test.ts",
+        "lines": 239
+      },
+      "after": {
+        "path": "tests/vers/spec.test.ts",
+        "lines": 239
+      }
+    },
+    "tests/xeol-compat": {
+      "before": {
+        "path": "tests/xeol-compat/output.test.ts",
+        "lines": 211
+      },
+      "after": {
+        "path": "tests/xeol-compat/output.test.ts",
+        "lines": 211
+      }
+    },
+    "tools": {
+      "before": {
+        "path": "tools/check-sources.ts",
+        "lines": 1252
+      },
+      "after": {
+        "path": "tools/check-sources.ts",
+        "lines": 1252
+      }
+    },
+    "tools/accuracy": {
+      "before": {
+        "path": "tools/accuracy/compare.ts",
+        "lines": 159
+      },
+      "after": {
+        "path": "tools/accuracy/compare.ts",
+        "lines": 159
+      }
+    },
+    "tools/cards": {
+      "before": {
+        "path": "tools/cards/render.ts",
+        "lines": 179
+      },
+      "after": {
+        "path": "tools/cards/render.ts",
+        "lines": 179
+      }
+    },
+    "tools/conformance": {
+      "before": {
+        "path": "tools/conformance/edge-inventory.ts",
+        "lines": 163
+      },
+      "after": {
+        "path": "tools/conformance/edge-inventory.ts",
+        "lines": 163
+      }
+    },
+    "tools/coverage": {
+      "before": {
+        "path": "tools/coverage/actions.ts",
+        "lines": 461
+      },
+      "after": {
+        "path": "tools/coverage/actions.ts",
+        "lines": 461
+      }
+    },
+    "tools/declared": {
+      "before": {
+        "path": "tools/declared/find-candidates.ts",
+        "lines": 372
+      },
+      "after": {
+        "path": "tools/declared/find-candidates.ts",
+        "lines": 372
+      }
+    },
+    "tools/docs-examples": {
+      "before": {
+        "path": "tools/docs-examples/run-terminal.ts",
+        "lines": 135
+      },
+      "after": {
+        "path": "tools/docs-examples/run-terminal.ts",
+        "lines": 135
+      }
+    },
+    "tools/importers": {
+      "before": {
+        "path": "tools/importers/run.ts",
+        "lines": 545
+      },
+      "after": {
+        "path": "tools/importers/run.ts",
+        "lines": 545
+      }
+    },
+    "tools/importers/kit": {
+      "before": {
+        "path": "tools/importers/kit/summary.ts",
+        "lines": 104
+      },
+      "after": {
+        "path": "tools/importers/kit/summary.ts",
+        "lines": 104
+      }
+    },
+    "tools/importers/selection": {
+      "before": {
+        "path": "tools/importers/selection/helm-publishers.ts",
+        "lines": 582
+      },
+      "after": {
+        "path": "tools/importers/selection/helm-publishers.ts",
+        "lines": 582
+      }
+    },
+    "tools/pipeline": {
+      "before": {
+        "path": "tools/pipeline/collect.ts",
+        "lines": 239
+      },
+      "after": {
+        "path": "tools/pipeline/collect.ts",
+        "lines": 239
+      }
+    },
+    "tools/predict": {
+      "before": {
+        "path": "tools/predict/policies.ts",
+        "lines": 131
+      },
+      "after": {
+        "path": "tools/predict/policies.ts",
+        "lines": 131
+      }
+    },
+    "tools/release": {
+      "before": {
+        "path": "tools/release/ready.ts",
+        "lines": 263
+      },
+      "after": {
+        "path": "tools/release/ready.ts",
+        "lines": 263
+      }
+    },
+    "tools/repo-scan": {
+      "before": {
+        "path": "tools/repo-scan/select.ts",
+        "lines": 201
+      },
+      "after": {
+        "path": "tools/repo-scan/select.ts",
+        "lines": 201
+      }
+    },
+    "tools/rule-checks": {
+      "before": {
+        "path": "tools/rule-checks/trail.ts",
+        "lines": 97
+      },
+      "after": {
+        "path": "tools/rule-checks/trail.ts",
+        "lines": 97
+      }
+    },
+    "tools/rule-checks/machine": {
+      "before": {
+        "path": "tools/rule-checks/machine/vendor.ts",
+        "lines": 630
+      },
+      "after": {
+        "path": "tools/rule-checks/machine/vendor.ts",
+        "lines": 630
+      }
+    },
+    "tools/safety": {
+      "before": {
+        "path": "tools/safety/importer.ts",
+        "lines": 263
+      },
+      "after": {
+        "path": "tools/safety/importer.ts",
+        "lines": 263
+      }
+    },
+    "tools/schema-evolution": {
+      "before": {
+        "path": "tools/schema-evolution/diff.ts",
+        "lines": 315
+      },
+      "after": {
+        "path": "tools/schema-evolution/diff.ts",
+        "lines": 315
+      }
+    },
+    "tools/scorecard": {
+      "before": {
+        "path": "tools/scorecard/release-signatures.ts",
+        "lines": 443
+      },
+      "after": {
+        "path": "tools/scorecard/release-signatures.ts",
+        "lines": 443
+      }
+    },
+    "tools/site-data": {
+      "before": {
+        "path": "tools/site-data/pages.ts",
+        "lines": 316
+      },
+      "after": {
+        "path": "tools/site-data/pages.ts",
+        "lines": 316
+      }
+    },
+    "tools/source-heal": {
+      "before": {
+        "path": "tools/source-heal/index.ts",
+        "lines": 171
+      },
+      "after": {
+        "path": "tools/source-heal/index.ts",
+        "lines": 171
+      }
+    },
+    "tools/spec": {
+      "before": {
+        "path": "tools/spec/requirements.ts",
+        "lines": 221
+      },
+      "after": {
+        "path": "tools/spec/requirements.ts",
+        "lines": 221
+      }
+    },
+    "tools/static-api": {
+      "before": {
+        "path": "tools/static-api/generate.ts",
+        "lines": 977
+      },
+      "after": {
+        "path": "tools/static-api/generate.ts",
+        "lines": 977
+      }
+    },
+    "tools/vendor-drift": {
+      "before": {
+        "path": "tools/vendor-drift/publish.ts",
+        "lines": 180
+      },
+      "after": {
+        "path": "tools/vendor-drift/publish.ts",
+        "lines": 180
+      }
+    },
+    "tools/workflows": {
+      "before": {
+        "path": "tools/workflows/inventory.ts",
+        "lines": 139
+      },
+      "after": {
+        "path": "tools/workflows/inventory.ts",
+        "lines": 139
+      }
+    }
+  }
+}

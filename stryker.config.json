@@ -1,0 +1,17 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "testRunner": "command",
+  "coverageAnalysis": "off",
+  "concurrency": 4,
+  "timeoutMS": 10000,
+  "reporters": ["clear-text", "progress"],
+  "clearTextReporter": { "allowColor": false, "reportTests": false, "reportMutants": false },
+  "ignorePatterns": ["/coverage", "/metrics", "/tools/rule-checks", "*.map", "*.d.ts"],
+  "mutator": {
+    "excludedMutations": [
+      "ArithmeticOperator", "ArrayDeclaration", "ArrowFunction", "AssignmentOperator", "BlockStatement",
+      "ConditionalExpression", "EmptyExpression", "MethodExpression", "ObjectLiteral", "Regex",
+      "StringLiteral", "UnaryOperator", "UpdateOperator"
+    ]
+  }
+}

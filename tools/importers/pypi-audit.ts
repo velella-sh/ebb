@@ -5,7 +5,7 @@ import { isIsoDate } from "../../src/registry.js";
 import type { PypiObservation } from "../coverage/pypi-inactive.js";
 import type { TopList } from "../coverage/top-lists.js";
 import { discoverPypiCandidates, PYPI_CANDIDATES } from "./pypi-candidates.js";
-import { scanCheckpoint } from "./scan-checkpoint.js";
+import { scanCheckpoint } from "./kit/checkpoint.js";
 import { pypiHttpContext } from "./pypi-http.js";
 import { readPypiInactive } from "./pypi-inactive.js";
 import { readPypiStatus } from "./pypi.js";

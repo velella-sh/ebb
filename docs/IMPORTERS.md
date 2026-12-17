@@ -36,7 +36,7 @@ The weekly workflow logs disagreements between importers that describe the same 
 
 ### Freshness targets
 
-Every importer has a freshness target in [`tools/importers/freshness.json`](https://github.com/velella-sh/ebb/blob/main/tools/importers/freshness.json): the most days that may pass before a rule drafted from that source is reviewed again. Freshness is the newest `provenance.reviewedAt` among registry rules whose `provenance.importer` is that importer, measured from committed files only. The accuracy dashboard lists every source with its target, its age, and `met`, `missed`, or `no reviewed rules` (hand-written rules carry no importer, so a source with none shows that instead of a pass). The Monday `freshness` job in [`sources.yml`](https://github.com/velella-sh/ebb/blob/main/.github/workflows/sources.yml) runs `node dist/tools/importers/freshness.js` and opens one issue per missed source, carrying an `ebb-source-freshness` marker; a source with an open issue is not filed again, and at most 10 are open at once. The command exits with 10 on a miss; `--dry-run` prints without opening issues. To change a target, edit the JSON file in a pull request and say why; a new importer needs an entry, and a test fails without one.
+Every importer has a freshness target in [`tools/importers/freshness.json`](https://github.com/velella-sh/ebb/blob/main/tools/importers/freshness.json): the most days that may pass before a rule drafted from that source is reviewed again. Freshness is the newest `provenance.reviewedAt` among registry rules whose `provenance.importer` is that importer, measured from committed files only. The accuracy dashboard lists every source with its target, its age, and `met`, `missed`, or `no reviewed rules` (hand-written rules carry no importer, so a source with none shows that instead of a pass). The Monday `freshness` job in [`sources.yml`](https://github.com/velella-sh/ebb/blob/main/.github/workflows/sources.yml) runs `node dist/tools/importers/freshness.js` and opens one issue per missed source, carrying an `ebb-source-freshness` marker; a source with an open issue is not filed again, and at most 10 are open at once. The command exits with 10 on a miss; `--dry-run` prints without opening issues. To change a target, edit the manifest and regenerate the JSON as shown below. Explain the target change in the pull request.
 
 Promotion keeps the rule ID and importer attribution, records the source evidence, and replays the versioned gates against the proposed registry. The gate set records its identity and verification day for passing rules. The recorded outcomes determine confidence. Rules with failing checks remain drafts with reasons attached.
 
@@ -46,11 +46,45 @@ Do not remove a rule only because an importer stopped drafting it. A source can 
 
 ## The weekly run
 
-[`importers.yml`](https://github.com/velella-sh/ebb/actions/workflows/importers.yml) runs each Tuesday. NuGet and ranked Go have dedicated observations. The source jobs publish artifacts. The promotion job overlays each eligible rule on the registry, carries forward migration and usage fields, and writes the passing subset to a pull request on `importers/<importer-id>`. Auto-merge merges eligible pull requests after their required checks pass. A later usable observation replaces or closes that pull request. The workflow summary lists failures by gate, carried counts, quarantines and possible source withdrawals. Withdrawal requires independent evidence.
+[`importers.yml`](https://github.com/velella-sh/ebb/actions/workflows/importers.yml) runs as part of the Monday [data schedule](https://github.com/velella-sh/ebb/actions/workflows/schedule.yml). NuGet and ranked Go have dedicated observations. The source jobs publish artifacts. The promotion job overlays each eligible rule on the registry, carries forward migration and usage fields, and writes the passing subset to a pull request on `importers/<importer-id>`. Auto-merge merges eligible pull requests after their required checks pass. A later usable observation replaces or closes that pull request. The workflow summary lists failures by gate, carried counts, quarantines and possible source withdrawals. Withdrawal requires independent evidence.
 
 The versioned limits in `tools/safety/budget.ts` cap the per-run batch. An empty or failed response blocks the run. A publisher spike or an event mix shift holds the batch until a second run produces the same source hash. A rollback or three failed runs pauses an importer. An observation held for confirmation leaves the switch counters unchanged. Two clean dry runs restore it. The importer persists quarantine and switch state on `safety/state/<importer-id>`.
 
-The repository maintainer enables squash auto-merge and configures `EBB_DATA_AUTOMATION_TOKEN` for a dedicated identity with contents and pull-request write access whose PRs trigger Actions. The main ruleset requires CI, registry gates, offline accuracy and the canary without a bot bypass. Keep the existing history and schema rulesets active. Production acceptance records the scheduled run, its PR and merge commit, and the result of calling the packed package for a promoted rule. For an on-demand production check of the ranked npm path, dispatch `importers.yml` on the default branch with `npm-only=true`. It uses the Tuesday workflow’s acquisition, budgets and promotion gates and uploads one disposition report per npm importer.
+The repository maintainer enables squash auto-merge and configures `EBB_DATA_AUTOMATION_TOKEN` for a dedicated identity with contents and pull-request write access whose PRs trigger Actions. The main ruleset requires CI, registry gates, offline accuracy and the canary without a bot bypass. Keep the existing history and schema rulesets active. Production acceptance records the scheduled run, its PR and merge commit, and the result of calling the packed package for a promoted rule. For an on-demand production check of the ranked npm path, dispatch `importers.yml` on the default branch with `npm-only=true`. It uses the weekly workflow’s acquisition, budgets and promotion gates and uploads one disposition report per npm importer.
+
+## Shared importer kit
+
+Register implementations and policies in `tools/importers/manifest.ts`. The manifest supplies the CLI list,
+registry path, rule kind, candidate source, schedule, freshness target, and request cap. After editing a freshness target:
+
+```bash
+npm run build --silent
+node dist/tools/importers/manifest.js --write-freshness
+```
+
+Read sources through `ImporterContext.fetchText`. `tools/importers/kit/http.ts` handles transient retries,
+host spacing and cooldowns, ETag and Last-Modified revalidation, and SHA-256 receipts. Use `--http-receipts`
+with the draft runner for JSON Lines containing response URLs, statuses, and hashes. Use `--record` and
+`--replay` for body-level fixtures. The offline replay test covers every manifest entry and hashes the complete
+serialized drafts against the pre-kit baseline.
+
+The ranked workflows save a checkpoint of completed reads keyed by importer and selection pin. An exhausted
+budget fails the draft step so partial results cannot be promoted; the workflow still saves the checkpoint. A
+resumed run keeps the original observation date. The incremental npm cache keeps projected lifecycle fields and
+response hashes, follows the npm change feed, and rotates rechecks. PyPI revalidates compact Simple API
+responses across runs. Cache directories are runtime state and are excluded from committed artifacts.
+
+The baseline is `metrics/importers/inventory.json`. The weekly workflows retain `ebb-importer-http-*` artifacts
+with HTTP attempts, source acquisition duration, selection pin where available, and failure status. The two
+ranked npm modes share one measured acquisition. After the first complete scheduled run on `main`, collect:
+
+```bash
+gh run download "$RUN_ID" --pattern 'ebb-importer-http-*' --dir "$ARTIFACTS"
+node dist/tools/importers/kit/after-kit.js "$RUN_ID" "$ARTIFACTS"
+```
+
+Commit `metrics/importers/after-kit.json` and cite the scheduled run in the release check. Only compare like-for-like
+measurements with the same verified selection pin.
 
 ## The importers
 

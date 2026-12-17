@@ -3,7 +3,7 @@ import { setTimeout as sleep } from "node:timers/promises";
 import { isIsoDate } from "../src/registry.js";
 import { captureDay, matchesCaptureSource, replayTimestamp, validCaptureTimestamp } from "./archive-reference.js";
 
-export const CDX_URL = "https://web.archive.org/cdx/search/cdx";
+const CDX_URL = "https://web.archive.org/cdx/search/cdx";
 const DAY_MS = 86_400_000;
 
 export interface Capture {

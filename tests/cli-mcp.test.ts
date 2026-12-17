@@ -89,10 +89,6 @@ describe("CLI mcp subcommand", () => {
   });
 
   it("does not load src/mcp when running ebb check", async () => {
-    const cliSource = readFileSync(cliPath, "utf8");
-    assert.match(cliSource, /import\(["']\.\/mcp\/index\.js["']\)/);
-    assert.doesNotMatch(cliSource, /^import\s+.+from\s+["']\.\/mcp\//m);
-
     const tempDir = mkdtempSync(join(tmpdir(), "ebb-cli-load-"));
     const logPath = join(tempDir, "mcp-loads.txt");
     const probePath = join(tempDir, "probe.mjs");

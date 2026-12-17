@@ -4,7 +4,7 @@ import { normalizeProject, PYPI_NAME } from "../importers/pypi.js";
 import { readPublic } from "./top-flags.js";
 
 export const TOP_N = 1_000;
-export const catalogs = {
+const catalogs = {
   npm: ["ConorsCode/open-dependency-risk", "data/packages.json"],
   pypi: ["hugovk/top-pypi-packages", "top-pypi-packages-30-days.min.json"],
 } as const;

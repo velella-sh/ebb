@@ -12,7 +12,7 @@ export interface Counts {
   "registry files": number;
 }
 
-export function registryCounts(root: string): Counts {
+function registryCounts(root: string): Counts {
   const counts: Counts = { rules: 0, "reviewed rules": 0, "registry files": 0 };
   for (const file of readdirSync(join(root, "registry"))) {
     if (!file.endsWith(".json")) continue;

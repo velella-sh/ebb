@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "stdout": "{\n  \"scanner\": \"trivy\",\n  \"scannerVersion\": \"0.60.0\",\n  \"target\": \"target\",\n  \"counts\": {\n    \"checked\": 0,\n    \"endOfLife\": 0,\n    \"deprecated\": 0,\n    \"unknown\": 0,\n    \"withoutPurl\": 0,\n    \"end-of-life\": 0,\n    \"without-purl\": 0\n  },\n  \"lifecycle\": [],\n  \"warnings\": [\n    \"Trivy report was generated without --list-all-pkgs; only packages with detected vulnerabilities were reported (or package inventory was omitted).\"\n  ],\n  \"rawReport\": {\n    \"SchemaVersion\": 2,\n    \"Results\": []\n  }\n}\n",
+  "stderr": ""
+}

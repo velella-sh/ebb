@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { test } from "node:test";
 import { buildDataBundle, serializeDataBundle } from "../../src/data-bundle.js";
+import { cliGoldens } from "../../tools/refresh-cli-golden.js";
 import { packageTarball } from "../package-tarball.js";
 
 const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
@@ -62,10 +63,14 @@ test("every exported entry point installs and loads cleanly from a packed tarbal
     const registryPaths = (await readdir(registryDir)).filter((name) => name.endsWith(".json"));
     registryPaths.push(...(await readdir(join(registryDir, "tables"))).map((name) => `tables/${name}`));
     assert.ok(registryPaths.includes("github-actions-shas.json"), "the tarball ships the GitHub Actions SHA map");
-    // ./mcp is a public export; ./mcp/* is intentionally blocked (null).
-    const subpaths = (await collectJsModules(installedDistSrc)).filter(
-      (name) => name !== "mcp" && !name.startsWith("mcp/") && name !== "pick-version",
-    );
+    const privatePrefixes = Object.entries(exports)
+      .filter(([name, value]) => name.endsWith("*") && value === null)
+      .map(([name]) => name.slice(0, -1));
+    const subpaths = (await collectJsModules(installedDistSrc)).filter((name) => {
+      const path = `./${name}`;
+      // Explicit exports are exercised separately below. The catch-all applies to the remaining public files.
+      return !Object.hasOwn(exports, path) && !privatePrefixes.some((prefix) => path.startsWith(prefix));
+    });
     assert.ok(subpaths.length >= 40, `expected >= 40 dist/src subpaths in tarball, found ${subpaths.length}`);
 
     const verifyScript = join(appDir, "verify.mjs");
@@ -257,6 +262,8 @@ assert.ok(releaseTable.length < 262144, "release metadata table must stay within
 const mcp = await import("@velella/ebb/mcp");
 assert.equal(typeof mcp.McpServer, "function");
 await assert.rejects(() => import("@velella/ebb/mcp/format"), (err) => err?.code === "ERR_PACKAGE_PATH_NOT_EXPORTED");
+await assert.rejects(() => import("@velella/ebb/cli/commands/as-of"), (err) => err?.code === "ERR_PACKAGE_PATH_NOT_EXPORTED");
+await assert.rejects(() => import("@velella/ebb/data-update/download"), (err) => err?.code === "ERR_PACKAGE_PATH_NOT_EXPORTED");
 
 const dataRoot = new URL("./node_modules/@velella/ebb/", import.meta.url);
 const { decodeRegistry } = await import(new URL("dist/src/packed/compact-registry.js", dataRoot).href);
@@ -301,6 +308,7 @@ console.log(JSON.stringify({ verifiedSubpaths: subpaths.length }));
     });
     const parsed = JSON.parse(verifyStdout) as { verifiedSubpaths: number };
     assert.equal(parsed.verifiedSubpaths, subpaths.length);
+    cliGoldens(join(installedDistSrc, "bin.js"));
   } finally {
     await rm(tempRoot, { recursive: true, force: true });
   }

@@ -1,0 +1,5 @@
+{
+  "$schema": "https://velella.sh/ebb/schemas/lifecycle/declaration.schema.json",
+  "component": "pkg:npm/sample",
+  "lines": [{ "versions": "vers:npm/*", "endOfSupport": "2026-03-01" }]
+}
