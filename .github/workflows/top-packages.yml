@@ -1,8 +1,7 @@
 name: Monthly top-package coverage
 
 on:
-  schedule:
-    - cron: "31 10 5 * *"
+  workflow_call:
   workflow_dispatch:
 
 permissions: {}

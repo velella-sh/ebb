@@ -1,8 +1,12 @@
 name: Reverify lifecycle data
 
 on:
-  schedule:
-    - cron: "23 2 * * *"
+  workflow_call:
+    inputs:
+      report_only:
+        type: boolean
+      rule:
+        type: string
   workflow_dispatch:
     inputs:
       report_only:
@@ -29,6 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          ref: main
           fetch-depth: 0
           persist-credentials: false
       - uses: ./.github/actions/setup
@@ -37,7 +42,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          runs=$(gh run list --workflow reverify.yml --branch main --limit 20 --json databaseId,status --jq '.[] | select(.status == "completed") | .databaseId')
+          runs=$(gh run list --workflow schedule.yml --branch main --limit 20 --json databaseId,status --jq '.[] | select(.status == "completed") | .databaseId')
+          runs+=$'\n'$(gh run list --workflow reverify.yml --branch main --limit 20 --json databaseId,status --jq '.[] | select(.status == "completed") | .databaseId')
+          runs=$(printf '%s\n' "$runs" | sort -urn)
           for prior in $runs; do
             previous="$RUNNER_TEMP/previous/$prior"
             if gh run download "$prior" --name ebb-reverify --dir "$previous" &&

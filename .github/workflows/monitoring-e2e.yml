@@ -18,23 +18,21 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  prepare:
+    uses: ./.github/workflows/_e2e.yml
+
   monitoring-e2e:
     name: Prometheus & Grafana E2E
+    needs: prepare
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: ./.github/actions/setup
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
         with:
-          node-version: "22"
-          cache: npm
-
-      - name: Build and pack CLI
-        run: |
-          npm run build
-          npm run pack:release --silent
+          name: e2e-package-22
 
       - name: Validate Prometheus alerts with promtool
         run: |

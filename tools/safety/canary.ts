@@ -20,7 +20,7 @@ export interface CanaryQuery {
   version: string;
 }
 
-export function touchedPurls(before: RegistryV2Rule[], after: RegistryV2Rule[]): Set<string> {
+function touchedPurls(before: RegistryV2Rule[], after: RegistryV2Rule[]): Set<string> {
   const old = new Map(before.map((rule) => [rule.id, rule]));
   const touched = new Set<string>();
   for (const rule of after) {

@@ -16,7 +16,7 @@ const MONTHS: readonly { long: string; short: string }[] = [
 ];
 
 /** Builds regex patterns for a YYYY-MM-DD date across ISO, long-month, short-month, and day-first forms. */
-export function buildDatePatterns(isoDate: string): RegExp[] {
+function buildDatePatterns(isoDate: string): RegExp[] {
   const parts = isoDate.split("-");
   if (parts.length !== 3) return [];
   const year = parts[0]!;

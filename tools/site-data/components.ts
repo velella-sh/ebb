@@ -3,20 +3,20 @@ import type { RegistryV2Rule } from "../../src/registry.js";
 import { deriveComponentSlug, legacyRecordId, type SlugTracker } from "./slug.js";
 import { buildComponentText } from "./text.js";
 
-export interface ComponentLinks {
+interface ComponentLinks {
   rules: string[];
   lines: string[];
   apiUrl: string;
   sourcePath: string;
 }
 
-export interface ComponentDates {
+interface ComponentDates {
   earliestDeadline?: string | null | undefined;
   latestReview?: string | null | undefined;
   observedAt?: string | null | undefined;
 }
 
-export interface NextEvent {
+interface NextEvent {
   event: string;
   date: string;
 }
@@ -37,7 +37,7 @@ export interface ComponentRecord {
   links: ComponentLinks;
 }
 
-export function determineComponentStatus(rules: readonly RegistryV2Rule[], asOf: string): string {
+function determineComponentStatus(rules: readonly RegistryV2Rule[], asOf: string): string {
   // Check for whole-package deprecation
   const starDeprecated = rules.some(
     (r) => (r.vers === "*" || r.vers === "vers:*") && (r.event === "deprecated" || r.event === "end-of-life"),

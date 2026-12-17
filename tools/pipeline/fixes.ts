@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 
 /** Every action works on data or settings. None of them edits code. */
-export const actions = ["refresh-selection", "source-heal", "reset-cache", "switch-off"] as const;
+const actions = ["refresh-selection", "source-heal", "reset-cache", "switch-off"] as const;
 export type FixAction = (typeof actions)[number];
 
 export interface KnownFailure {

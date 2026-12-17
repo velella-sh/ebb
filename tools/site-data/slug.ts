@@ -8,7 +8,7 @@ export interface SlugLockFile {
   redirects?: Record<string, string> | undefined;
 }
 
-export function slugify(text: string): string {
+function slugify(text: string): string {
   return text
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
@@ -32,7 +32,7 @@ export function deriveLineSlug(componentSlug: string, lineId: string): string {
   return `${componentSlug}-line-${linePart}`;
 }
 
-export function baseOfSlug(slug: string): string {
+function baseOfSlug(slug: string): string {
   return slug.replace(/-\d+$/, "");
 }
 

@@ -3,7 +3,7 @@ import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
 
 export const maxReruns = 2;
-export const rerunDelayMs = 5 * 60_000;
+const rerunDelayMs = 5 * 60_000;
 
 export interface FailedJob {
   name: string;
@@ -114,7 +114,7 @@ export function ghRerunClient(repository: string): RerunClient {
 }
 
 /** Usage: rerun <run-id> <run-attempt> */
-export async function main(argv: string[]): Promise<number> {
+async function main(argv: string[]): Promise<number> {
   const [run, attempt] = argv.map(Number);
   if (!Number.isSafeInteger(run) || !Number.isSafeInteger(attempt)) throw new Error("Usage: rerun <run-id> <attempt>");
   const plan = await rerunIfTransient(ghRerunClient(process.env.GITHUB_REPOSITORY ?? "velella-sh/ebb"), run!, attempt!);

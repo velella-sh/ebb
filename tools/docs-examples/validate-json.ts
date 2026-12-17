@@ -17,7 +17,7 @@ const knownVersions: Record<string, string> = {
   "ebb.source-heal.v1": "source-heal.v1.schema.json",
 };
 
-export function suggestedSchema(value: unknown): string | undefined {
+function suggestedSchema(value: unknown): string | undefined {
   if (!value || typeof value !== "object" || Array.isArray(value)) return undefined;
   const object = value as Record<string, unknown>;
   if (typeof object.schemaVersion === "string" && Object.hasOwn(knownVersions, object.schemaVersion)) {

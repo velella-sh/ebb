@@ -2,7 +2,6 @@ import { parse as parseYaml } from "yaml";
 
 import { isoDate } from "./canonical.js";
 import { ACTION_CANDIDATES } from "./github-actions-candidates.js";
-import { ImporterError } from "./types.js";
 import type { DraftRule, Importer, ImporterContext } from "./types.js";
 
 /**
@@ -176,5 +175,3 @@ export const githubActionsRuntimeImporter: Importer = {
     return { rules, notes };
   },
 };
-
-export { ImporterError };

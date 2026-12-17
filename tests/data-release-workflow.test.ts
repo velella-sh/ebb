@@ -20,6 +20,7 @@ interface Step {
 interface Workflow {
   on: {
     schedule?: Array<{ cron: string }>;
+    workflow_call?: unknown;
     push?: { tags?: string[] };
     workflow_dispatch?: {
       inputs?: Record<string, { default?: boolean; type?: string }>;
@@ -31,6 +32,7 @@ interface Workflow {
     {
       "runs-on"?: string;
       if?: string;
+      needs?: string;
       uses?: string;
       permissions?: Record<string, string>;
       env?: Record<string, string>;
@@ -43,6 +45,7 @@ interface Workflow {
 
 const path = ".github/workflows/data-release.yml";
 const workflow = parse(await readFile(resolve(path), "utf8")) as Workflow;
+const schedule = parse(await readFile(".github/workflows/schedule.yml", "utf8")) as Workflow;
 const mirrorWorkflow = parse(await readFile(".github/workflows/dataset-publish.yml", "utf8")) as Workflow;
 const job = workflow.jobs.release!;
 const commands = job.steps.map((step) => step.run ?? "").join("\n");
@@ -52,7 +55,25 @@ test("it releases on data tags and weekly schedule, and a manual run is a dry ru
   assert.equal(workflow.on.workflow_dispatch?.inputs?.dry_run?.default, true);
   assert.equal(workflow.on.workflow_dispatch?.inputs?.dry_run?.type, "boolean");
   // data-release-4: weekly schedule
-  assert.ok(workflow.on.schedule && workflow.on.schedule.length > 0, "weekly schedule exists");
+  assert.ok(workflow.on.workflow_call);
+  assert.equal(workflow.on.schedule, undefined);
+  assert.ok(schedule.on.schedule?.some(({ cron }) => cron === "17 5 * * 1"));
+  assert.equal(schedule.jobs["data-release"]?.uses, "./.github/workflows/data-release.yml");
+  const order = [
+    "sources",
+    "reverify",
+    "review-trail",
+    "vendor-drift",
+    "wait-for-refresh",
+    "importers",
+    "wait-for-importers",
+    "data-release",
+  ];
+  for (const [index, name] of order.entries()) {
+    assert.ok(schedule.jobs[name], `${name} is part of the weekly schedule`);
+    assert.equal(schedule.jobs[name].needs, order[index - 1]);
+  }
+  assert.equal(schedule.jobs["data-release"]?.with?.source_run, "${{ github.run_id }}");
   const version = job.steps.find(({ id }) => id === "version");
   assert.equal(version?.if, "steps.check_needed.outputs.needed == 'changed' || github.event_name != 'schedule'");
   assert.equal(version?.env?.DRY_RUN, "${{ inputs.dry_run }}");
@@ -668,9 +689,16 @@ test("the source gate selects one completed main run and rejects missing, invali
     unrecorded: [],
   };
   const script = `gh() {
-    if [ "$*" = 'run list --workflow sources.yml --branch main --status completed --limit 1 --json databaseId --jq .[0].databaseId // empty' ]; then
+    if [ "$*" = 'run list --workflow sources.yml --branch main --status completed --limit 20 --json databaseId --jq .[].databaseId' ]; then
       if [ "$SCENARIO" = 'no-runs' ]; then return; fi
       echo 45211235089
+    elif [ "$*" = 'run list --workflow schedule.yml --branch main --status completed --limit 20 --json databaseId --jq .[].databaseId' ]; then
+      if [ "$SCENARIO" = 'no-runs' ]; then return; fi
+      echo 45211235090
+    elif [[ "$2" == *'/45211235090/artifacts?name=source-report' ]]; then
+      return 0
+    elif [[ "$2" == *'/45211235089/artifacts?name=source-report' ]]; then
+      echo 123
     elif [ "$1 $2 $3 $4 $5 $6" = 'run download 45211235089 --name source-report --dir' ]; then
       if [ "$SCENARIO" = 'no-artifact' ]; then return 1; fi
       cp source-report.json "$7/source-report.json"
@@ -685,6 +713,8 @@ test("the source gate selects one completed main run and rejects missing, invali
   const clear = runStep(cwd, script);
   assert.equal(clear.status, 0, clear.stderr);
   assert.match(clear.stdout, /45211235089 reported no date-changed findings/u);
+  const sameCycle = runStep(cwd, script, { CYCLE_SOURCE_RUN: "45211235089", SCENARIO: "no-runs" });
+  assert.equal(sameCycle.status, 0, sameCycle.stderr);
 
   for (const [scenario, content, expected] of [
     ["no-runs", JSON.stringify(report), /No completed source freshness run/u],

@@ -4,7 +4,7 @@
  * and one-sentence summaries (< 160 chars) without HTML or Markdown formatting.
  */
 
-export function sanitizePlainText(text: string): string {
+function sanitizePlainText(text: string): string {
   return text
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1") // replace markdown links [text](url) with text
     .replace(/[<>*_~`#|]/g, "") // strip angle brackets and markdown formatting characters

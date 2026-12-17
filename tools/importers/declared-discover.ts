@@ -1,3 +1,4 @@
+import { httpTransport } from "./kit/http.js";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -89,6 +90,7 @@ export async function discoverDeclarations(context: ImporterContext, schemaUrl =
 }
 
 function liveSearch(token: string): ImporterContext {
+  const transport = httpTransport();
   return {
     now: new Date(),
     async fetchText(url) {
@@ -96,7 +98,7 @@ function liveSearch(token: string): ImporterContext {
       if (`${request.origin}${request.pathname}` !== endpoint || request.username || request.password) {
         throw new ImporterError("The GitHub token can only be used for GitHub code search.");
       }
-      const response = await fetch(request, {
+      const { response, body } = await transport.read(request, {
         redirect: "error",
         headers: { authorization: `Bearer ${token}`, accept: "application/vnd.github+json" },
         signal: AbortSignal.timeout(30_000),
@@ -105,13 +107,13 @@ function liveSearch(token: string): ImporterContext {
         const limited = response.status === 429 || response.headers.get("x-ratelimit-remaining") === "0";
         throw new ImporterError(`GitHub code search failed: HTTP ${response.status}${limited ? " (rate limit)" : ""}.`);
       }
-      return JSON.stringify(publicSearchPage(await response.json(), Number(request.searchParams.get("page"))));
+      return JSON.stringify(publicSearchPage(JSON.parse(body), Number(request.searchParams.get("page"))));
     },
   };
 }
 
 /** Count the projects that publish a declaration today. This reads public registries and GitHub. */
-export async function baseline(out: string, limit?: number) {
+async function baseline(out: string, limit?: number) {
   const { autoCandidates, readSelection } = await import("./declared-candidates.js");
   const { declaredBaseline } = await import("./declared-validate.js");
   const { liveContext } = await import("./run.js");

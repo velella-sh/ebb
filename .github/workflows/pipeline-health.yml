@@ -8,6 +8,7 @@ on:
   workflow_dispatch:
   workflow_run:
     workflows:
+      - Data schedule
       - Lifecycle importers
       - Source freshness
       - Reverify lifecycle data

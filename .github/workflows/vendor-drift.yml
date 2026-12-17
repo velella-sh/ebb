@@ -1,8 +1,7 @@
 name: Vendor drift
 
 on:
-  schedule:
-    - cron: "47 6 * * 3" # Wednesdays, after Monday's source check
+  workflow_call:
   workflow_dispatch:
 
 permissions: {}

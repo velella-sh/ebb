@@ -15,8 +15,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  prepare:
+    uses: ./.github/workflows/_e2e.yml
+
   pre-commit-e2e:
     name: Pre-commit Hook E2E
+    needs: prepare
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -35,11 +39,12 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install dependencies & pinned pre-commit
-        run: |
-          npm ci
-          npm run build
-          python -m pip install --require-hashes -r .github/requirements/pre-commit.txt
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: e2e-package-22
+
+      - name: Install pinned pre-commit
+        run: python -m pip install --require-hashes -r .github/requirements/pre-commit.txt
 
       - name: Test pre-commit hook in clean repository
         run: |

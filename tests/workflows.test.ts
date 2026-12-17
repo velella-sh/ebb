@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { parse } from "yaml";
 
@@ -58,6 +58,69 @@ test("workflow dependencies and CI install commands are pinned", async () => {
       const lock = JSON.parse(await readFile(path, "utf8")) as { packages: Record<string, { integrity: string }> };
       for (const [name, entry] of Object.entries(lock.packages)) {
         if (name) assert.match(entry.integrity, /^sha512-/, `${path}: ${name}`);
+      }
+    }
+  }
+});
+
+test("an unpinned action is rejected", () => {
+  assert.throws(
+    () => checkWorkflow(parse("steps:\n  - uses: actions/checkout@v7"), "unpinned fixture"),
+    /unpinned fixture/,
+  );
+});
+
+type Permissions = Record<string, "none" | "read" | "write">;
+type Workflow = {
+  permissions?: Permissions;
+  jobs: Record<string, { permissions?: Permissions; uses?: string }>;
+};
+
+test("workflow jobs declare permissions within the inventory's reviewed limits", async () => {
+  const inventory = JSON.parse(await readFile("metrics/workflows/inventory.json", "utf8")) as {
+    workflows: { file: string; jobs: Record<string, { permissions: Permissions }> }[];
+  };
+  const limits = new Map(inventory.workflows.map(({ file, jobs }) => [file, jobs]));
+  const rank = { none: 0, read: 1, write: 2 };
+  const directory = ".github/workflows";
+  const workflows = new Map<string, Workflow>();
+  for (const file of (await readdir(directory)).filter((entry) => /\.ya?ml$/.test(entry))) {
+    const contents = await readFile(`${directory}/${file}`, "utf8");
+    workflows.set(file, parse(contents) as Workflow);
+  }
+  for (const [file, workflow] of workflows) {
+    assert.ok(
+      workflow.permissions && typeof workflow.permissions === "object",
+      `${file}: explicit permissions required`,
+    );
+    checkWorkflow(workflow, file);
+    for (const [id, job] of Object.entries(workflow.jobs)) {
+      const location = `${file}:${id}`;
+      const permissions = job.permissions ?? workflow.permissions;
+      assert.ok(permissions && typeof permissions === "object", `${location}: use explicit scopes`);
+      let allowed = limits.get(file)?.[id]?.permissions ?? {};
+      if (file === "_importer.yml")
+        allowed = limits.get("nuget-drafts.yml")?.[id === "dry-run" ? "draft" : id]?.permissions ?? {};
+      if (file === "_e2e.yml") allowed = { contents: "read" };
+      if (file === "_wait-for-data.yml") allowed = { actions: "read", "pull-requests": "read" };
+      // These jobs were introduced or extended after the inventory was recorded.
+      if (file === "mutation.yml" && id === "mutation") allowed = { contents: "read" };
+      if (file === "ci.yml" && id === "check") allowed = { ...allowed, actions: "read" }; // Reads main's flaky-test artifact.
+      if (
+        (file === "schedule.yml" || job.uses === "./.github/workflows/_e2e.yml") &&
+        job.uses?.startsWith(`./${directory}/`)
+      ) {
+        const callee = workflows.get(job.uses.slice(directory.length + 3));
+        assert.ok(callee, `${location}: missing reusable workflow`);
+        allowed = {};
+        for (const calledJob of Object.values(callee.jobs)) {
+          for (const [scope, level] of Object.entries(calledJob.permissions ?? callee.permissions ?? {})) {
+            if (rank[level] > rank[allowed[scope] ?? "none"]) allowed[scope] = level;
+          }
+        }
+      }
+      for (const [scope, level] of Object.entries(permissions)) {
+        assert.ok(rank[level] <= rank[allowed[scope] ?? "none"], `${location}: ${scope}: ${level} exceeds inventory`);
       }
     }
   }

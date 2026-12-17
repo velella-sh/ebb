@@ -41,4 +41,12 @@ Contributors and autonomous agents working on library or tool code should follow
 - No new runtime dependency without a reason in the pull request.
 - One change per pull request.
 
+## GitHub Actions
+
+`schedule.yml` owns the data schedules. The Monday run checks sources, reverifies rules, refreshes the review trail and scans for vendor drift. It waits for the verified refresh pull requests before running importers, then waits for their verified registry pull requests before building the data release from `main`. Daily source checks and the existing monthly selection jobs also enter through `schedule.yml`. Manual dispatchers remain available for targeted runs; the release check only counts a complete Monday run started by the scheduler.
+
+Use `_importer.yml` for standard draft or promotion jobs. Importers with specialized collection can publish an observation artifact for its promotion job. The original selection workflows hold ecosystem-specific ranking and review logic. End-to-end callers use `_e2e.yml` to build and install the packed package in a clean fixture repository; tool-specific assertions and release operations stay in the callers.
+
+When editing workflows, run `actionlint -shellcheck='' -pyflakes=''` and `npm run check`. Keep action references pinned to commit SHAs and give each job only the permissions its steps require. The baseline inventory in `metrics/workflows/inventory.json` records the 90-day run history and permission limits; `metrics/workflows/after.json` records the resulting layout and scheduled acceptance evidence. Generate a fresh baseline with `npm run build --silent` followed by `node dist/tools/workflows/inventory.js velella-sh/ebb <revision>`.
+
 By contributing you agree that your code is licensed under MIT and your data under CC BY 4.0, as the rest of the repository is.

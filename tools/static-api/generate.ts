@@ -27,7 +27,7 @@ import { generateOpenApi } from "./openapi.js";
 import { writeRenovateFeeds } from "./renovate.js";
 import { publishLifecycleSchemas } from "./schemas.js";
 
-export const API_SCHEMA_VERSION = "ebb.api.v1" as const;
+const API_SCHEMA_VERSION = "ebb.api.v1" as const;
 
 export interface GenerateStaticApiOptions {
   /** Root directory of the ebb repository. Defaults to process.cwd(). */

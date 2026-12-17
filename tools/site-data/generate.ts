@@ -38,7 +38,7 @@ export interface GenerateSiteDataResult {
 }
 
 /** Recursively sorts object keys alphabetically to guarantee deterministic JSON output. */
-export function sortKeys<T>(value: T): T {
+function sortKeys<T>(value: T): T {
   if (Array.isArray(value)) {
     return value.map(sortKeys) as unknown as T;
   }

@@ -12,14 +12,15 @@ import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
 import { join } from "node:path";
 import { glob, readFile, rename, writeFile } from "node:fs/promises";
+import { measureHttpRun } from "./kit/metrics.js";
+import { httpTransport, liveContext, type ResponseReceipt } from "./kit/http.js";
 import { countingContext, type RequestCounter, summarize, writeSummary } from "./kit/summary.js";
-import { setTimeout as delay } from "node:timers/promises";
 import { pathToFileURL } from "node:url";
 
 import { REGISTRY_V2_SCHEMA_VERSION, isIsoDate, registryV2Issues, validateRegistryV2 } from "../../src/registry.js";
 import type { RegistryV2Rule } from "../../src/registry.js";
 import { canonicalIdentityRule, canonicalRule, isoDate } from "./canonical.js";
-import { readRecording, recordingContext, replayContext, writeRecording } from "./recording.js";
+import { readRecording, recordingContext, redactCredentials, replayContext, writeRecording } from "./recording.js";
 import { ImporterError, DRAFT_REVIEWER } from "./types.js";
 import type {
   CompatibilityImporter,
@@ -97,60 +98,7 @@ export async function runImporter(importer: Importer, context: ImporterContext):
   };
 }
 
-/** A context that reads from the network, for maintainer runs and scheduled CI. */
-export function liveContext(now: Date = new Date(), timeoutMs = 30_000, githubToken?: string): ImporterContext {
-  return {
-    now,
-    async fetchText(url, options) {
-      const method = options?.body === undefined ? "GET" : "POST";
-      let failure = "no attempt";
-      for (let attempt = 0; attempt < 2; attempt++) {
-        try {
-          const followPermanentRedirect = options?.redirect === "same-origin";
-          const authenticateGitHub =
-            followPermanentRedirect && githubToken && new URL(url).origin === "https://api.github.com";
-          const request: RequestInit = {
-            method,
-            ...(options?.refresh && { cache: "reload" }),
-            redirect: followPermanentRedirect ? "manual" : "follow",
-            headers: {
-              "user-agent": "ebb-importer (+https://github.com/velella-sh/ebb)",
-              accept: options?.accept ?? "application/json,text/plain,text/html;q=0.8,*/*;q=0.5",
-              ...(authenticateGitHub ? { authorization: `Bearer ${githubToken}` } : {}),
-              ...(options?.body === undefined ? {} : { "content-type": "application/json" }),
-            },
-            ...(options?.body === undefined ? {} : { body: options.body }),
-            signal: AbortSignal.timeout(timeoutMs),
-          };
-          if (options?.redirect === "error") request.redirect = "error";
-          let response = await fetch(url, request);
-          if (followPermanentRedirect && (response.status === 301 || response.status === 308)) {
-            const location = response.headers.get("location");
-            if (location) {
-              const origin = new URL(url);
-              const target = new URL(location, origin);
-              if (
-                target.protocol === "https:" &&
-                target.origin === origin.origin &&
-                !target.username &&
-                !target.password
-              ) {
-                await response.body?.cancel();
-                response = await fetch(target, { ...request, redirect: "error" });
-              }
-            }
-          }
-          if (response.ok) return await response.text();
-          failure = `HTTP ${response.status}`;
-          if (response.status < 500) break;
-        } catch (error) {
-          failure = (error as Error).message.slice(0, 120);
-        }
-      }
-      throw new ImporterError(`${method} ${url} failed: ${failure}`);
-    },
-  };
-}
+export { liveContext };
 
 export interface ExecuteOptions {
   /** Read from the network and save everything read to this file. */
@@ -165,6 +113,9 @@ export interface ExecuteOptions {
   evidenceOut?: string;
   checkpoint?: { directory: string; key: string; cap: number };
   requestSpacingMs?: number;
+  requestCap?: number;
+  onRequest?: (() => void) | undefined;
+  onResponse?: ((receipt: ResponseReceipt) => void) | undefined;
   deferredEvidence?: boolean;
   /** Counts requests and response bytes read by the importer; bodies are not kept. */
   counter?: RequestCounter;
@@ -236,29 +187,24 @@ export async function execute(
   )
     ? (process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN)
     : undefined;
-  let live = liveContext(now, undefined, githubToken);
-  if (importer.id === "pypi-status" || importer.id === "pypi-inactive") {
+  const pypi = importer.id === "pypi-status" || importer.id === "pypi-inactive";
+  const transport = httpTransport({
+    ...(options.requestCap !== undefined && { cap: options.requestCap }),
+    spacing: (host) => {
+      if (pypi && host === "pypi.org") return 250;
+      if (importer.id === "rust-2" && host !== "crates.io") return 0;
+      return options.requestSpacingMs ?? 0;
+    },
+    onRequest: options.onRequest,
+    record: options.onResponse,
+  });
+  let live = liveContext(now, undefined, githubToken, transport);
+  if (pypi) {
     const { pypiHttpContext } = await import("./pypi-http.js");
-    live = pypiHttpContext(live, options.pypiCache, undefined, undefined, !!options.evidenceOut);
-  }
-  if (options.requestSpacingMs) {
-    const inner = live;
-    const spacing = options.requestSpacingMs;
-    let nextRequest = 0;
-    live = {
-      ...inner,
-      async fetchText(url, fetchOptions) {
-        if (importer.id === "rust-2" && !url.startsWith("https://crates.io/"))
-          return inner.fetchText(url, fetchOptions);
-        const start = Math.max(nextRequest, Date.now());
-        nextRequest = start + spacing;
-        if (start > Date.now()) await delay(start - Date.now());
-        return inner.fetchText(url, fetchOptions);
-      },
-    };
+    live = pypiHttpContext(live, options.pypiCache, undefined, undefined, !!options.evidenceOut, transport);
   }
   if (options.checkpoint) {
-    const { scanCheckpoint } = await import("./scan-checkpoint.js");
+    const { scanCheckpoint } = await import("./kit/checkpoint.js");
     const { directory, key, cap } = options.checkpoint;
     live = await scanCheckpoint(live, directory, key, cap);
   }
@@ -485,6 +431,7 @@ export async function main(argv: string[]): Promise<number> {
       encoding: "utf8",
     });
     const commitDate = isoDate(new Date(Number(committedAt) * 1_000));
+    selectionKey = commit;
     importer = kubernetesGateImporter(readGateDirectory(join(gateWebsite, GATE_FOLDER), commit, commitDate));
   }
 
@@ -500,25 +447,38 @@ export async function main(argv: string[]): Promise<number> {
           ? 1050
           : undefined;
   const counter: RequestCounter = { requests: 0, bytes: 0 };
-  const drafts = await execute(importer, {
-    counter,
-    ...(directory && {
-      checkpoint: {
-        directory,
-        key: `v1:${id}:${selectionKey}:${values.has("--evidence-out")}`,
-        cap: id === "java-2" ? 1_500 : cursorPath ? 250_000 : 100_000,
-      },
+  const { importerManifest } = await import("./manifest.js");
+  const requestCap = importerManifest.find((entry) => entry.id === id)!.requestCap;
+  const receiptsPath = values.get("--http-receipts");
+  const receipts: ResponseReceipt[] = [];
+  const drafts = await measureHttpRun(values.get("--http-metrics"), [id], selectionKey, (onRequest) =>
+    execute(importer, {
+      onRequest,
+      ...(receiptsPath && {
+        onResponse: (receipt) => receipts.push({ ...receipt, url: redactCredentials(receipt.url) }),
+      }),
+      requestCap,
+      counter,
+      ...(directory && {
+        checkpoint: {
+          directory,
+          key: `v1:${id}:${selectionKey}:${values.has("--evidence-out")}`,
+          cap: requestCap,
+        },
+      }),
+      ...(flags.has("--full-packagist") || flags.has("--go-closure") || cursorPath || rustsecDb
+        ? { deferredEvidence: true }
+        : {}),
+      ...(requestSpacingMs === undefined ? {} : { requestSpacingMs }),
+      ...(values.has("--evidence-out") ? { evidenceOut: values.get("--evidence-out")! } : {}),
+      ...(values.has("--source-hash") ? { sourceHash: values.get("--source-hash")! } : {}),
+      ...(values.has("--pypi-cache") ? { pypiCache: values.get("--pypi-cache")! } : {}),
+      ...(values.has("--record") ? { record: values.get("--record")! } : {}),
+      ...(values.has("--replay") ? { replay: values.get("--replay")! } : {}),
+      ...(values.has("--now") ? { now: values.get("--now")! } : {}),
     }),
-    ...(flags.has("--full-packagist") || flags.has("--go-closure") || cursorPath || rustsecDb
-      ? { deferredEvidence: true }
-      : {}),
-    ...(requestSpacingMs === undefined ? {} : { requestSpacingMs }),
-    ...(values.has("--evidence-out") ? { evidenceOut: values.get("--evidence-out")! } : {}),
-    ...(values.has("--source-hash") ? { sourceHash: values.get("--source-hash")! } : {}),
-    ...(values.has("--pypi-cache") ? { pypiCache: values.get("--pypi-cache")! } : {}),
-    ...(values.has("--record") ? { record: values.get("--record")! } : {}),
-    ...(values.has("--replay") ? { replay: values.get("--replay")! } : {}),
-    ...(values.has("--now") ? { now: values.get("--now")! } : {}),
+  ).finally(async () => {
+    if (receiptsPath) await writeFile(receiptsPath, receipts.map((receipt) => `${JSON.stringify(receipt)}\n`).join(""));
   });
   const text = `${JSON.stringify(drafts, null, 2)}\n`;
   if (values.has("--out")) await writeFile(values.get("--out")!, text);

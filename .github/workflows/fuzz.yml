@@ -1,13 +1,7 @@
-name: PURL and VERS parser properties
+name: Parser fuzzing
 
 on:
   pull_request:
-    paths:
-      - src/purl.ts
-      - src/vers.ts
-      - src/vers/**
-      - fuzz/**
-      - .github/workflows/fuzz.yml
   schedule:
     - cron: '41 5 * * 1'
   workflow_dispatch:
@@ -19,6 +13,8 @@ jobs:
   properties:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      EBB_FUZZ_LONG: ${{ github.event_name == 'pull_request' && '0' || '1' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -27,6 +23,5 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci
-      - run: npm run build
       - run: npm ci --prefix fuzz --ignore-scripts
-      - run: npm test --prefix fuzz
+      - run: npm run fuzz

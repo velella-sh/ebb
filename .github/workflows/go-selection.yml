@@ -1,8 +1,11 @@
 name: Ranked Go module review
 
 on:
-  schedule:
-    - cron: "31 5 1 * *"
+  workflow_call:
+    inputs:
+      mode:
+        type: string
+        default: selection
   workflow_dispatch:
     inputs:
       mode:

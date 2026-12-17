@@ -69,8 +69,13 @@ test("CLI reproduces the upstream subset offline and sends alias change notes to
     actual.aliases.flatMap(({ purl, endoflife }) => (endoflife ? [[purl, endoflife]] : [])),
     [
       ["pkg:docker/library/node", "nodejs"],
+      ["pkg:generic/python", "python"],
       ["pkg:github/python/cpython", "python"],
     ],
+  );
+  assert.equal(
+    actual.aliases.find(({ purl }) => purl === "pkg:generic/python")?.canonical,
+    "pkg:github/python/cpython",
   );
   assert.equal(
     execFileSync(process.execPath, [script, ...args], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }),

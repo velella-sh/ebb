@@ -16,7 +16,7 @@ import { releaseLineFromVers, ruleCoversLineRange } from "./rule-versions.js";
 import { parseVers, versContains, versionScheme } from "./vers.js";
 
 /** How far ahead an end date must sit before Ebb will recommend that line. */
-export const RECOMMEND_AFTER_DAYS = 180;
+const RECOMMEND_AFTER_DAYS = 180;
 
 /** `ended` is on or before the reference day, `ending` is later, `no-known-end` has no date. */
 export type ReleaseLineStatus = "ended" | "ending" | "no-known-end";

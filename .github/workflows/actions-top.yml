@@ -1,8 +1,7 @@
 name: Refresh Action repository selection
 
 on:
-  schedule:
-    - cron: "31 5 1 * *"
+  workflow_call:
   workflow_dispatch:
 
 permissions: {}

@@ -1,0 +1,55 @@
+import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { test } from "node:test";
+import { runTests, updateFlakes } from "../tools/flaky.js";
+
+test("a flaky test becomes overdue on day 14 and retires after a clean stretch", () => {
+  const retry = { test: { name: "test", passed_on_attempt: 1 } };
+  const first = updateFlakes({}, retry, "2026-12-01");
+  assert.equal(first.observed.length, 1);
+  assert.deepEqual(first.overdue, []);
+  const day13 = updateFlakes(first.history, retry, "2026-12-14");
+  assert.deepEqual(day13.overdue, []);
+  const day14 = updateFlakes(day13.history, retry, "2026-12-15");
+  assert.deepEqual(day14.overdue, ["test (test)"]);
+  const clean = { test: { name: "test", passed_on_attempt: 0 } };
+  assert.deepEqual(updateFlakes(day14.history, clean, "2026-12-28").history, day14.history);
+  assert.deepEqual(updateFlakes(day14.history, clean, "2026-12-29").history, {});
+});
+
+test("detects a fixture that fails once and still rejects a persistent failure", {
+  skip: !process.allowedNodeEnvironmentFlags.has("--test-rerun-failures"),
+}, () => {
+  const dir = mkdtempSync(join(tmpdir(), "ebb-flaky-test-"));
+  try {
+    const file = join(dir, "fixture.mjs");
+    const marker = join(dir, "first-attempt");
+    const history = join(dir, "history.json");
+    writeFileSync(history, "{}\n");
+    writeFileSync(
+      file,
+      `
+import { describe, it } from 'node:test';
+import { existsSync, writeFileSync } from 'node:fs';
+describe('fixture suite', () => it('fixture flake', () => {
+  if (existsSync(${JSON.stringify(marker)})) return;
+  writeFileSync(${JSON.stringify(marker)}, 'first');
+  throw new Error('first attempt');
+}));
+`,
+    );
+    assert.equal(runTests([file], { history, rerun: true, today: "2026-12-01" }), 0);
+    const flakes = Object.values(JSON.parse(readFileSync(history, "utf8")));
+    assert.deepEqual(flakes, [{ name: "fixture flake", firstSeen: "2026-12-01", lastSeen: "2026-12-01" }]);
+    writeFileSync(
+      file,
+      "import { test } from 'node:test';\ntest('fixture failure', () => { throw Error('always'); });\n",
+    );
+    assert.equal(runTests([file], { history, rerun: true }), 1);
+    assert.deepEqual(Object.values(JSON.parse(readFileSync(history, "utf8"))), flakes);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
+});

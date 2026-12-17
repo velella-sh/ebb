@@ -31,7 +31,7 @@ interface Registry {
   [key: string]: unknown;
 }
 
-export interface ScaleVector {
+interface ScaleVector {
   id: string;
   ecosystem: string;
   query: { purl: string; version: string; asOf: string };
@@ -71,7 +71,7 @@ function rename(rule: Rule, suffix: string): Rule {
 }
 
 // A version the rule's range includes, or undefined when the range has no simple lower bound.
-export function versionInRange(vers: string): string | undefined {
+function versionInRange(vers: string): string | undefined {
   const constraints = vers.slice(vers.indexOf("/") + 1).split("|");
   if (constraints.some((constraint) => constraint.startsWith("!="))) return undefined;
   const bound = constraints.find((constraint) => constraint.startsWith(">=") || /^=[^=<>]/u.test(constraint));

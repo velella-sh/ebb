@@ -1,0 +1,5 @@
+{
+  "exit": 0,
+  "stdout": "{\n  \"purl\": \"pkg:npm/request\",\n  \"version\": \"2.88.2\",\n  \"replacement\": \"Native fetch or a maintained HTTP client\",\n  \"replacements\": [\n    {\n      \"kind\": \"alternative\",\n      \"name\": \"undici\",\n      \"note\": \"Modern HTTP/1.1 client for Node.js\",\n      \"purl\": \"pkg:npm/undici\"\n    },\n    {\n      \"kind\": \"alternative\",\n      \"name\": \"axios\",\n      \"note\": \"Promise-based HTTP client\",\n      \"purl\": \"pkg:npm/axios\"\n    },\n    {\n      \"kind\": \"alternative\",\n      \"name\": \"got\",\n      \"note\": \"Human-friendly HTTP request library for Node.js\",\n      \"purl\": \"pkg:npm/got\"\n    }\n  ]\n}\n",
+  "stderr": ""
+}

@@ -173,7 +173,7 @@ export interface RunnerAnnouncementStatus {
   reason?: string;
 }
 
-export async function collectRunnerAnnouncements(
+async function collectRunnerAnnouncements(
   context: Parameters<Importer["import"]>[0],
   reviewed: readonly ReviewedAnnouncement[],
 ): Promise<{ rows: RunnerAnnouncementStatus[]; responses: Map<number, Announcement> }> {
@@ -285,7 +285,3 @@ export function createRunnerImagesImporter(reviewed = reviewedAnnouncements): Im
 }
 
 export const runnerImagesImporter = createRunnerImagesImporter();
-
-export async function runnerCoverageInputs(context: Parameters<Importer["import"]>[0]) {
-  return (await collectRunnerAnnouncements(context, reviewedAnnouncements)).rows;
-}

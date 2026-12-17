@@ -3,8 +3,14 @@ name: Source freshness
 # Record source health and publish gated time transitions and source repairs.
 
 on:
-  schedule:
-    - cron: "17 5 * * *"
+  workflow_call:
+    inputs:
+      report_only:
+        type: boolean
+      transitions_only:
+        type: boolean
+      managed_cycle:
+        type: boolean
   workflow_dispatch:
     inputs:
       report_only:
@@ -93,7 +99,7 @@ jobs:
           path: ${{ runner.temp }}/metrics/refresh/transitions.json
 
   freshness:
-    if: ${{ !inputs.report_only && !inputs.transitions_only }}
+    if: ${{ !inputs.report_only && !inputs.transitions_only && !inputs.managed_cycle }}
     name: importer freshness targets
     runs-on: ubuntu-latest
     timeout-minutes: 10

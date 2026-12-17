@@ -1,0 +1,43 @@
+name: Prepare an end-to-end package fixture
+
+on:
+  workflow_call:
+    inputs:
+      node-version:
+        type: string
+        default: '22'
+
+permissions: {}
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          node-version: ${{ inputs.node-version }}
+          cache: npm
+      - name: Pack and install in a clean consumer repository
+        run: |
+          npm run build --silent
+          archive=$(npm run pack:release --silent)
+          mkdir -p "$RUNNER_TEMP/e2e-fixture"
+          cp "$archive" "$RUNNER_TEMP/e2e-fixture/"
+          cd "$RUNNER_TEMP/e2e-fixture"
+          git init --quiet
+          npm init -y >/dev/null
+          npm install --offline --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/e2e-fixture/$archive"
+          ./node_modules/.bin/ebb --version
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: e2e-package-${{ inputs.node-version }}
+          path: |
+            dist/
+            *.tgz
+          if-no-files-found: error

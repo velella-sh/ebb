@@ -3,7 +3,7 @@ import { NUGET_PACKAGE_ID } from "./nuget-deprecation.js";
 import { fetchJson, ImporterError, type Importer, type ImporterContext } from "./types.js";
 
 export const NUGET_CATALOG_URL = "https://api.nuget.org/v3/catalog0/index.json";
-export const NUGET_DOWNLOAD_FLOOR = 10_000;
+const NUGET_DOWNLOAD_FLOOR = 10_000;
 // The existing ranked importer remains the historical baseline. The catalog scan starts at this onboarding boundary.
 export const NUGET_BOOTSTRAP_CURSOR = "2026-12-08T00:00:00Z";
 const MAX_PAGES = 128;
@@ -19,14 +19,14 @@ interface CatalogEntry {
   "nuget:id"?: string;
 }
 
-export function catalogTimestamp(value: string): string {
+function catalogTimestamp(value: string): string {
   const match = /^(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2})(?:\.(\d{1,7}))?Z$/u.exec(value);
   if (!match || !Number.isFinite(Date.parse(value)))
     throw new ImporterError(`Invalid NuGet commit timestamp: ${value}`);
   return `${match[1]}.${(match[2] ?? "").padEnd(7, "0")}Z`;
 }
 
-export async function nugetCatalogPackages(context: ImporterContext, after: string, limit = MAX_PAGES) {
+async function nugetCatalogPackages(context: ImporterContext, after: string, limit = MAX_PAGES) {
   const cursor = catalogTimestamp(after);
   const index = await fetchJson<{ items?: CatalogEntry[] }>(context, NUGET_CATALOG_URL, { redirect: "error" });
   if (!Array.isArray(index.items)) throw new ImporterError("NuGet catalog has no page index.");
@@ -57,7 +57,7 @@ export async function nugetCatalogPackages(context: ImporterContext, after: stri
   return { cursor: observed, ids: [...ids.values()].sort(), pageCount };
 }
 
-export async function nugetDownloads(context: ImporterContext, id: string): Promise<number> {
+async function nugetDownloads(context: ImporterContext, id: string): Promise<number> {
   const query = new URLSearchParams({ q: `packageid:${id}`, take: "20", prerelease: "true", semVerLevel: "2.0.0" });
   const result = await fetchJson<{ data?: { id?: string; totalDownloads?: number }[] }>(
     context,

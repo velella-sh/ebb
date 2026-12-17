@@ -18,8 +18,14 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  prepare:
+    uses: ./.github/workflows/_e2e.yml
+    with:
+      node-version: 24.23.0
+
   renovate-e2e:
     name: Renovate Preset and Feed E2E
+    needs: prepare
     if: github.event_name == 'push' || github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -34,10 +40,12 @@ jobs:
           cache-dependency-path: |
             package-lock.json
             tests/renovate/runner/package-lock.json
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: e2e-package-24.23.0
       - run: |
           npm ci
           npm ci --prefix tests/renovate/runner
-          npm run build --silent
           node dist/tools/static-api/index.js --created-at 2026-12-05T00:00:00Z
       - run: tests/renovate/runner/node_modules/.bin/renovate-config-validator --strict renovate/eol.json
       - run: node --test 'dist/tests/renovate/*.test.js'
@@ -46,6 +54,7 @@ jobs:
 
   latest:
     name: Upstream example with pinned Renovate
+    needs: prepare
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -56,6 +65,9 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24.23.0
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: e2e-package-24.23.0
       - name: Verify the exact npm release and replay the Markdown example
         shell: bash
         run: |
@@ -65,7 +77,6 @@ jobs:
             jq -r ' .packages["node_modules/renovate"] | "Renovate \(.version) (\(.integrity))"' "$runner/package-lock.json"
             npm ci --prefix "$runner" --ignore-scripts --no-audit --no-fund
             npm ci
-            npm run build --silent
             node dist/tools/static-api/index.js --created-at 2026-12-05T00:00:00Z
             RENOVATE_E2E=1 EBB_RENOVATE_RUNNER="$runner" node --test dist/tests/renovate/upstream-example.test.js
           } 2>&1 | tee "$RUNNER_TEMP/renovate-weekly.log"

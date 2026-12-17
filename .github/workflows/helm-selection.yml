@@ -1,8 +1,7 @@
 name: Monthly Helm chart selection
 
 on:
-  schedule:
-    - cron: "31 8 7 * *"
+  workflow_call:
   workflow_dispatch:
 
 permissions: {}

@@ -1,0 +1,65 @@
+name: Wait for this cycle's data pull requests
+
+on:
+  workflow_call:
+
+permissions: {}
+
+jobs:
+  wait:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    permissions:
+      actions: read
+      pull-requests: read
+    steps:
+      - name: Wait for each proposed data update to reach main
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
+        run: |
+          set -euo pipefail
+          started=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          page=1
+          numbers=()
+          while :; do
+            prs=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=all&base=main&sort=updated&direction=desc&per_page=100&page=$page")
+            mapfile -t found < <(jq -r --arg run "$run_url" --arg started "$started" '
+              .[] | select(.updated_at >= $started and .head.repo.full_name == .base.repo.full_name)
+              | select(.head.ref | test("^(data/refresh-|importers/)"))
+              | select((.body // "") | contains($run + ")")) | .number' <<< "$prs")
+            numbers+=("${found[@]}")
+            if jq -e --arg started "$started" 'length < 100 or .[-1].updated_at < $started' <<< "$prs" >/dev/null; then
+              break
+            fi
+            page=$((page + 1))
+          done
+          for number in "${numbers[@]}"; do
+            updated_head=
+            while :; do
+              pr=$(gh pr view "$number" --repo "$GITHUB_REPOSITORY" \
+                --json state,headRefOid,mergeStateStatus,autoMergeRequest,mergeCommit)
+              status=$(jq -r .state <<< "$pr")
+              case "$status" in
+                MERGED)
+                  merged=$(jq -er '.mergeCommit.oid' <<< "$pr")
+                  printf 'Merged data: %s/%s/pull/%s (%s)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$number" "$merged" \
+                    | tee -a "$GITHUB_STEP_SUMMARY"
+                  break
+                  ;;
+                OPEN)
+                  # Strict checks require a newer main after another data PR merges.
+                  # Updating with the data automation credential triggers those checks again.
+                  head=$(jq -r '.headRefOid' <<< "$pr")
+                  if [[ "$head" != "$updated_head" ]] && jq -e '.mergeStateStatus == "BEHIND" and .autoMergeRequest != null' <<< "$pr" >/dev/null; then
+                    GH_TOKEN="${EBB_AUTOMATION_TOKEN:?Data automation credential required to update a behind data pull request}" \
+                      gh api -X PUT "repos/$GITHUB_REPOSITORY/pulls/$number/update-branch" -f expected_head_sha="$head"
+                    updated_head="$head"
+                  fi
+                  sleep 30
+                  ;;
+                *) echo "::error::Data pull request #$number closed without merging"; exit 1 ;;
+              esac
+            done
+          done

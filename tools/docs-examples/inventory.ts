@@ -1,8 +1,8 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 
-export type Kind = "shell command" | "library code" | "JSON output" | "workflow YAML" | "other";
-export type Marker = { type: "illustrative" | "output" | "network" | "exit"; detail: string };
+type Kind = "shell command" | "library code" | "JSON output" | "workflow YAML" | "other";
+type Marker = { type: "illustrative" | "output" | "network" | "exit"; detail: string };
 
 export interface Block {
   file: string;

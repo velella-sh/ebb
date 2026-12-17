@@ -8,7 +8,7 @@ import { ruledPackages } from "../importers/declared-candidates.js";
 import { registryUrl } from "../importers/npm.js";
 import { supportTable } from "./draft.js";
 
-export interface PackageInput {
+interface PackageInput {
   registry: PackageRegistry;
   package: string;
   weeklyDownloads: number;
@@ -20,7 +20,7 @@ export interface ResolvedPackage extends PackageInput {
   registrySource: string;
 }
 
-export interface PolicyFile {
+interface PolicyFile {
   path: string;
   markdown: string;
   sourceUrl?: string;

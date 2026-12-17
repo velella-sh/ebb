@@ -1,0 +1,175 @@
+name: Data schedule
+
+on:
+  schedule:
+    - cron: "17 5 * * 1" # Full weekly cycle, Monday at 05:17 UTC
+    - cron: "17 5 * * 0,2-6" # Keep daily source health and reverification
+    - cron: "31 5 1 * *" # Go and GitHub Actions selections
+    - cron: "11 3 2 * *" # Packagist selection
+    - cron: "21 6 2 * *" # Terraform schema snapshots
+    - cron: "31 5 3 * *" # PyPI selection
+    - cron: "31 10 5 * *" # Top-package coverage
+    - cron: "31 7 6 * *" # npm selection
+    - cron: "31 8 6 * *" # NuGet selection
+    - cron: "31 8 7 * *" # Helm selection
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: data-schedule
+  cancel-in-progress: false
+
+jobs:
+  sources:
+    if: github.event_name == 'workflow_dispatch' || contains(fromJSON('["17 5 * * 1", "17 5 * * 0,2-6"]'), github.event.schedule)
+    permissions:
+      actions: write
+      contents: read
+    uses: ./.github/workflows/sources.yml
+    with:
+      managed_cycle: ${{ github.event.schedule == '17 5 * * 1' }}
+    secrets: inherit
+
+  reverify:
+    needs: sources
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/reverify.yml
+    secrets: inherit
+
+  review-trail:
+    needs: reverify
+    if: github.event.schedule == '17 5 * * 1'
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: write
+    uses: ./.github/workflows/review-trail.yml
+    with:
+      source_run: ${{ github.run_id }}
+    secrets: inherit
+
+  vendor-drift:
+    needs: review-trail
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/vendor-drift.yml
+    secrets: inherit
+
+  wait-for-refresh:
+    needs: vendor-drift
+    permissions:
+      actions: read
+      pull-requests: read
+    uses: ./.github/workflows/_wait-for-data.yml
+    secrets: inherit
+
+  importers:
+    needs: wait-for-refresh
+    permissions:
+      actions: read
+      contents: write
+      issues: write
+      pull-requests: write
+    uses: ./.github/workflows/importers.yml
+    secrets: inherit
+
+  wait-for-importers:
+    needs: importers
+    permissions:
+      actions: read
+      pull-requests: read
+    uses: ./.github/workflows/_wait-for-data.yml
+    secrets: inherit
+
+  data-release:
+    needs: wait-for-importers
+    permissions:
+      actions: read
+      attestations: write
+      contents: write
+      id-token: write
+      issues: write
+      pull-requests: write
+    uses: ./.github/workflows/data-release.yml
+    with:
+      source_run: ${{ github.run_id }}
+    secrets: inherit
+
+  go:
+    if: github.event.schedule == '31 5 1 * *'
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: ./.github/workflows/go-selection.yml
+    secrets: inherit
+
+  actions:
+    if: ${{ !cancelled() && github.event.schedule == '31 5 1 * *' }}
+    needs: go
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: ./.github/workflows/actions-top.yml
+    secrets: inherit
+
+  packagist:
+    if: github.event.schedule == '11 3 2 * *' && vars.EBB_PACKAGIST_RANKED == 'true'
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: ./.github/workflows/packagist-selection.yml
+    secrets: inherit
+
+  terraform:
+    if: github.event.schedule == '21 6 2 * *'
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: ./.github/workflows/terraform-schema.yml
+    secrets: inherit
+
+  pypi:
+    if: github.event.schedule == '31 5 3 * *' && vars.EBB_PYPI_RANKED != 'false'
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: ./.github/workflows/pypi-selection.yml
+    secrets: inherit
+
+  top-packages:
+    if: github.event.schedule == '31 10 5 * *'
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: ./.github/workflows/top-packages.yml
+    secrets: inherit
+
+  npm:
+    if: github.event.schedule == '31 7 6 * *' && vars.EBB_NPM_RANKED != 'false'
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: ./.github/workflows/npm-ranked.yml
+    with:
+      weekly: false
+    secrets: inherit
+
+  nuget:
+    if: github.event.schedule == '31 8 6 * *' && vars.EBB_NUGET_RANKED == 'true'
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: ./.github/workflows/nuget-selection.yml
+    secrets: inherit
+
+  helm:
+    if: github.event.schedule == '31 8 7 * *'
+    permissions:
+      contents: write
+      pull-requests: write
+    uses: ./.github/workflows/helm-selection.yml
+    secrets: inherit

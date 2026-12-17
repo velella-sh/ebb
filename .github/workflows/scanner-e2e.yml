@@ -15,8 +15,12 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  prepare:
+    uses: ./.github/workflows/_e2e.yml
+
   scanner-e2e:
     name: Scanner Bridge E2E (Trivy & Grype)
+    needs: prepare
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -29,10 +33,9 @@ jobs:
         with:
           node-version: 22
 
-      - name: Install dependencies & build
-        run: |
-          npm ci
-          npm run build
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: e2e-package-22
 
       - name: Install pinned Trivy v0.77.0 with checksums
         run: |

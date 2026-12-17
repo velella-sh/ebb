@@ -3,14 +3,14 @@ import type { RegistryV2Rule } from "../../src/registry.js";
 import { deriveLineSlug, type SlugTracker } from "./slug.js";
 import { buildLineText } from "./text.js";
 
-export interface LineLinks {
+interface LineLinks {
   component: string;
   rule: string;
   apiUrl: string;
   sourcePath: string;
 }
 
-export interface LineDates {
+interface LineDates {
   endDate?: string | null | undefined;
 }
 

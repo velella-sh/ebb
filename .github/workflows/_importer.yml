@@ -1,0 +1,148 @@
+name: Importer observation and promotion
+
+on:
+  workflow_call:
+    inputs:
+      importer:
+        required: true
+        type: string
+      observation:
+        description: Name of an observation artifact prepared by the caller
+        type: string
+      draft-artifact:
+        description: Override the generated observation artifact name
+        type: string
+      allow-missing:
+        description: Allow a matrix importer whose observation was skipped
+        type: boolean
+        default: false
+      promote:
+        description: Reconcile the verified pull request on main
+        type: boolean
+        default: false
+      dry-run:
+        description: Apply the gates and budget without updating refs or pull requests
+        type: boolean
+        default: false
+      persist-state:
+        type: boolean
+        default: true
+      candidates-only:
+        type: boolean
+        default: false
+
+permissions: {}
+
+jobs:
+  draft:
+    if: inputs.observation == ''
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 55
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          cache: npm
+      - run: npm run build --silent
+      - name: Generate an observation
+        id: source
+        env:
+          IMPORTER: ${{ inputs.importer }}
+        run: |
+          mkdir observation
+          args=()
+          if [[ "$IMPORTER" == dotnet-2 ]]; then
+            args+=(--nuget-selection tools/importers/selection/nuget-top.json)
+          fi
+          node dist/tools/importers/run.js "$IMPORTER" "${args[@]}" \
+            --out observation/source.json --source-hash observation/source-hash \
+            --evidence-out observation/registry-evidence.json
+      - name: Record the observation status
+        if: ${{ !cancelled() }}
+        env:
+          OUTCOME: ${{ steps.source.outcome }}
+        run: printf '%s\n' "$OUTCOME" > observation/generation-status
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: ${{ !cancelled() }}
+        with:
+          name: ${{ inputs.draft-artifact || format('safety-observation-{0}', inputs.importer) }}
+          path: observation
+          if-no-files-found: error
+
+  dry-run:
+    needs: draft
+    if: ${{ !cancelled() && inputs.dry-run }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: ${{ inputs.observation || inputs.draft-artifact || format('safety-observation-{0}', inputs.importer) }}
+          path: ${{ runner.temp }}/importer-safety
+      - uses: ./.github/actions/importer-safety
+        id: policy
+        with:
+          importer: ${{ inputs.importer }}
+          directory: ${{ runner.temp }}/importer-safety
+          persist-state: false
+      - name: Record the dry-run decision
+        env:
+          DECISION: ${{ steps.policy.outputs.decision }}
+        run: |
+          printf 'Promotion decision: %s\n' "$DECISION" >> "$GITHUB_STEP_SUMMARY"
+
+  propose:
+    needs: draft
+    if: ${{ !cancelled() && inputs.promote && !inputs.dry-run && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    concurrency:
+      group: importer-proposal-${{ inputs.importer }}-${{ github.ref_name }}
+      cancel-in-progress: false
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ github.ref }}
+          fetch-depth: 0
+      - name: Fetch the observation
+        id: observation
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        continue-on-error: ${{ inputs.allow-missing }}
+        with:
+          name: ${{ inputs.observation || inputs.draft-artifact || format('safety-observation-{0}', inputs.importer) }}
+          path: ${{ runner.temp }}/importer-safety
+      - uses: ./.github/actions/importer-safety
+        id: policy
+        if: steps.observation.outcome == 'success'
+        with:
+          importer: ${{ inputs.importer }}
+          directory: ${{ runner.temp }}/importer-safety
+          persist-state: ${{ inputs.persist-state }}
+      - name: Reconcile the verified registry pull request
+        if: steps.policy.outputs.decision == 'candidate' || (!inputs.candidates-only && steps.policy.outputs.decision != '')
+        env:
+          EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
+          IMPORTER: ${{ inputs.importer }}
+        run: bash tools/safety/promote.sh "$IMPORTER" "$RUNNER_TEMP/importer-safety"
+      - name: Publish ranked draft dispositions
+        if: >-
+          ${{ !cancelled() && steps.policy.outputs.decision != ''
+          && (startsWith(inputs.importer, 'npm-') || startsWith(inputs.importer, 'pypi-') || inputs.importer == 'java-2' || contains(fromJSON('["dotnet-2","go-2","php-2","rust-2"]'), inputs.importer)) }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: promotion-report-${{ inputs.importer }}
+          path: ${{ runner.temp }}/importer-safety/${{ startsWith(inputs.importer, 'npm-') && 'npm-promotion-report.json' || 'promotion-report.json' }}
+          if-no-files-found: ignore

@@ -7,7 +7,7 @@ export const POSTGRESQL_VERSIONING_URL = "https://www.postgresql.org/support/ver
 export const MAXIMUM_PAGE_BYTES = 512 * 1024;
 
 /** Majors older than this use the 9.x two-part numbering, which the registry does not cover. */
-export const FIRST_DRAFTED_MAJOR = 10;
+const FIRST_DRAFTED_MAJOR = 10;
 
 /** A supported major whose final release is closer than this is not offered as the replacement. */
 const REPLACEMENT_HORIZON_DAYS = 365;

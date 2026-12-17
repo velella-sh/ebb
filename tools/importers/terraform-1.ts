@@ -2,16 +2,16 @@ import { isoDate } from "./canonical.js";
 import { fetchJson } from "./types.js";
 import type { DraftRule, Importer, ImporterContext } from "./types.js";
 
-export const TERRAFORM_RELEASES_PAGE = "https://github.com/hashicorp/terraform/releases";
-export const TERRAFORM_SUPPORT_POLICY = "https://support.hashicorp.com/hc/en-us/articles/360021185113";
+const TERRAFORM_RELEASES_PAGE = "https://github.com/hashicorp/terraform/releases";
+const TERRAFORM_SUPPORT_POLICY = "https://support.hashicorp.com/hc/en-us/articles/360021185113";
 export const releaseUrl = (minor: number) =>
   `https://api.github.com/repos/hashicorp/terraform/releases/tags/v1.${minor}.0`;
 const GITHUB_JSON = "application/vnd.github+json";
 
 /** Release lines HashiCorp supports at once: the newest and the one before it. */
-export const SUPPORTED_LINES = 2;
+const SUPPORTED_LINES = 2;
 /** Safety bound on the probe for the newest 1.x line. */
-export const MAXIMUM_MINOR = 200;
+const MAXIMUM_MINOR = 200;
 
 interface ReleasePayload {
   tag_name?: unknown;

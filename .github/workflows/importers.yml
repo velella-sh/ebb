@@ -3,8 +3,18 @@ name: Lifecycle importers
 # Collects authoritative observations and proposes verified registry changes.
 # PR updates use the dedicated automation credential so required CI runs.
 on:
-  schedule:
-    - cron: "43 5 * * 2" # Tuesdays, 05:43 UTC, after the Monday source-freshness check
+  workflow_call:
+    inputs:
+      npm-only:
+        type: boolean
+      registry-scope:
+        type: string
+      k8s-helm-only:
+        type: boolean
+      helm-chart:
+        type: string
+      coverage-only:
+        type: boolean
   workflow_dispatch:
     inputs:
       npm-only:
@@ -41,6 +51,7 @@ jobs:
       contents: write
       pull-requests: write
     uses: ./.github/workflows/declared-importer.yml
+    secrets: inherit
 
   ranked-npm:
     if: ${{ (!inputs.registry-scope || inputs.registry-scope == 'weekly') && !inputs.coverage-only && !inputs.k8s-helm-only && !inputs.helm-chart }}
@@ -48,6 +59,7 @@ jobs:
       contents: write
       pull-requests: write
     uses: ./.github/workflows/npm-ranked.yml
+    secrets: inherit
     with:
       weekly: true
 
@@ -179,7 +191,7 @@ jobs:
           PYPI_RANKED: ${{ vars.EBB_PYPI_RANKED }}
           HELM_CHART: ${{ (!inputs.registry-scope || inputs.registry-scope == 'weekly') && inputs.helm-chart || '' }}
         run: |
-          args=("$IMPORTER" --out drafts.json --summary importer-summary.json)
+          args=("$IMPORTER" --out drafts.json --summary importer-summary.json --http-metrics importer-http.json)
           case "$IMPORTER" in
             distro-*|vendor-*) args+=(--source-hash source-hash --evidence-out registry-evidence.json) ;;
             dotnet-2|go-2|php-2|rust-2)
@@ -246,6 +258,13 @@ jobs:
               cp registry-evidence.json safety-observation/
             fi
           fi
+      - name: Keep importer HTTP metrics
+        if: ${{ !cancelled() && hashFiles('importer-http.json') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ebb-importer-http-${{ matrix.importer }}
+          path: importer-http.json
+          retention-days: 14
       - name: Keep the importer run summary
         if: ${{ !cancelled() && steps.generate.outcome == 'success' && hashFiles('importer-summary.json') != '' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
@@ -367,11 +386,6 @@ jobs:
     name: propose (${{ matrix.importer }})
     needs: [draft, ranked-npm]
     if: ${{ !cancelled() && ((inputs.registry-scope && inputs.registry-scope != 'weekly') || (!inputs.coverage-only && (!inputs.npm-only || needs.ranked-npm.result == 'success'))) }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    concurrency:
-      group: importer-proposal-${{ matrix.importer }}-${{ github.ref_name }}
-      cancel-in-progress: false
     permissions:
       contents: write
       pull-requests: write
@@ -395,46 +409,17 @@ jobs:
           "swift-1", "terraform-1",
           "distro-alpine", "distro-debian", "distro-ubuntu", "vendor-rhel", "vendor-sles", "vendor-rds-postgres"
           ]}') }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        # zizmor: ignore[artipacked] -- it pushes importer and safety state branches
-        with:
-          ref: ${{ github.ref }}
-          fetch-depth: 0
-      - name: Fetch the importer observation
-        id: observation
-        if: >-
-          github.ref == 'refs/heads/main'
-          && (!inputs.registry-scope || inputs.registry-scope == 'weekly' || inputs.registry-scope == 'expanded' || inputs.registry-scope == matrix.importer)
-          && (!inputs.helm-chart || (inputs.registry-scope && inputs.registry-scope != 'weekly') || matrix.importer == 'helm-deprecated')
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-        continue-on-error: true
-        with:
-          name: safety-observation-${{ matrix.importer }}
-          path: ${{ runner.temp }}/importer-safety
-      - uses: ./.github/actions/importer-safety
-        id: policy
-        if: steps.observation.outcome == 'success'
-        with:
-          importer: ${{ matrix.importer }}
-          directory: ${{ runner.temp }}/importer-safety
-          persist-state: ${{ (inputs.registry-scope && inputs.registry-scope != 'weekly') || !inputs.helm-chart }}
-      - name: Reconcile the verified registry pull request
-        if: steps.policy.outputs.decision == 'candidate' || (!inputs.helm-chart && steps.policy.outputs.decision != '')
-        env:
-          EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
-          IMPORTER: ${{ matrix.importer }}
-        run: bash tools/safety/promote.sh "$IMPORTER" "$RUNNER_TEMP/importer-safety"
-
-      - name: Publish ranked draft dispositions
-        if: >-
-          ${{ !cancelled() && steps.policy.outputs.decision != ''
-          && (startsWith(matrix.importer, 'npm-') || startsWith(matrix.importer, 'pypi-') || matrix.importer == 'java-2' || contains(fromJSON('["dotnet-2","go-2","php-2","rust-2"]'), matrix.importer)) }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: promotion-report-${{ matrix.importer }}
-          path: ${{ runner.temp }}/importer-safety/${{ startsWith(matrix.importer, 'npm-') && 'npm-promotion-report.json' || 'promotion-report.json' }}
-          if-no-files-found: ignore
+    uses: ./.github/workflows/_importer.yml
+    with:
+      importer: ${{ matrix.importer }}
+      observation: safety-observation-${{ matrix.importer }}
+      allow-missing: true
+      promote: >-
+        ${{ (!inputs.registry-scope || inputs.registry-scope == 'weekly' || inputs.registry-scope == 'expanded' || inputs.registry-scope == matrix.importer)
+          && (!inputs.helm-chart || (inputs.registry-scope && inputs.registry-scope != 'weekly') || matrix.importer == 'helm-deprecated') }}
+      persist-state: ${{ (inputs.registry-scope && inputs.registry-scope != 'weekly') || !inputs.helm-chart }}
+      candidates-only: ${{ inputs.helm-chart != '' }}
+    secrets: inherit
 
   candidates:
     if: ${{ (!inputs.registry-scope || inputs.registry-scope == 'weekly') && !inputs.npm-only && !inputs.k8s-helm-only && !inputs.helm-chart && github.ref != 'refs/heads/main' }}
@@ -779,13 +764,20 @@ jobs:
       - name: Compare pinned library file hashes
         id: diff
         run: |
-          node dist/tools/importers/run.js image-variants --out image-variants.json
+          node dist/tools/importers/run.js image-variants --out image-variants.json --http-metrics importer-http.json
           jq -r '.notes[]' image-variants.json >> "$GITHUB_STEP_SUMMARY"
           current="$(jq -cS '.snapshot.files' registry/tables/image-variants.json)"
           draft="$(jq -cS '.table.snapshot.files' image-variants.json)"
           if [ "$current" != "$draft" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Keep image variant HTTP metrics
+        if: ${{ !cancelled() && hashFiles('importer-http.json') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ebb-importer-http-image-variants
+          path: importer-http.json
+          retention-days: 14
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         if: steps.diff.outputs.changed == 'true'
         with:

@@ -1,0 +1,23 @@
+{
+  "before": {
+    "workflowCount": 61,
+    "cronCount": 34,
+    "duplicatedStepSequences": 25
+  },
+  "after": {
+    "workflowCount": 65,
+    "cronCount": 30,
+    "duplicatedStepSequences": 27
+  },
+  "removedWorkflows": [],
+  "retainedWithoutSuccessfulRuns": {
+    "accuracy-bench.yml": "Active scheduled benchmark and fork fixture entry point",
+    "actions-top.yml": "Monthly selection retained in central schedule",
+    "agent-evals.yml": "Manual benchmark entry point",
+    "dataset-publish.yml": "Called by data-release.yml",
+    "packagist-selection.yml": "Opt-in monthly schedule and manual recovery",
+    "pypi-selection.yml": "Monthly selection and manual recovery",
+    "stale-rules.yml": "Current manual reverification dispatcher supersedes the failed scheduled report"
+  },
+  "weeklyCycle": null
+}

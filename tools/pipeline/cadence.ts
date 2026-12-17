@@ -10,9 +10,7 @@ export interface Cadence {
 }
 
 export const cadences: Cadence[] = [
-  { workflow: "importers.yml", everyHours: 8 * 24 },
-  { workflow: "sources.yml", everyHours: 8 * 24 },
-  { workflow: "reverify.yml", everyHours: 8 * 24 },
+  { workflow: "schedule.yml", everyHours: 36 },
   { workflow: "pipeline-health.yml", everyHours: 36 },
 ];
 

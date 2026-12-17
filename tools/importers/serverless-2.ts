@@ -5,7 +5,7 @@ import type { DraftRule, Importer } from "./types.js";
 
 export const GCLOUD_RUNTIME_SUPPORT_URL = "https://cloud.google.com/functions/docs/runtime-support";
 /** Force the English document; without `hl=en` Google may serve a translated page whose headers no longer match. */
-export const GCLOUD_RUNTIME_SUPPORT_FETCH_URL = `${GCLOUD_RUNTIME_SUPPORT_URL}?hl=en`;
+const GCLOUD_RUNTIME_SUPPORT_FETCH_URL = `${GCLOUD_RUNTIME_SUPPORT_URL}?hl=en`;
 const SOURCE = { title: "Cloud Run functions runtime support", url: GCLOUD_RUNTIME_SUPPORT_URL };
 
 const IDENTIFIER = /^[a-z][a-z0-9]*$/i;
@@ -46,7 +46,7 @@ function cellsOf(rowHtml: string): string[] {
  * one data row whose third cell is a runtime identifier. Avoids relying on English header labels
  * (translated pages rename "Runtime ID" / "Decommission").
  */
-export function isRuntimeScheduleTable(tableHtml: string): boolean {
+function isRuntimeScheduleTable(tableHtml: string): boolean {
   const rows = rowsOf(tableHtml);
   if (rows.length < 2) return false;
   if (cellsOf(rows[0]!).length < 7) return false;
@@ -60,7 +60,7 @@ export function isRuntimeScheduleTable(tableHtml: string): boolean {
  * Parse one language schedule table. Columns: Runtime, Generation, Runtime ID, Stacks,
  * Runtime base image, Deprecation, Decommission.
  */
-export function parseGCloudRuntimeTable(tableHtml: string): GCloudRuntimeRow[] {
+function parseGCloudRuntimeTable(tableHtml: string): GCloudRuntimeRow[] {
   const rows: GCloudRuntimeRow[] = [];
   for (const row of rowsOf(tableHtml).slice(1)) {
     const cells = cellsOf(row);

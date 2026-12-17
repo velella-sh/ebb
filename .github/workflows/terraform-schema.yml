@@ -1,8 +1,7 @@
 name: Terraform provider schemas
 
 on:
-  schedule:
-    - cron: '21 6 2 * *'
+  workflow_call:
   workflow_dispatch:
   pull_request:
     paths:
@@ -167,26 +166,12 @@ jobs:
   propose:
     needs: coverage
     if: ${{ !cancelled() && needs.coverage.result != 'skipped' && github.ref == 'refs/heads/main' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
     permissions:
       contents: write
       pull-requests: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        # zizmor: ignore[artipacked] -- it pushes the importer branch with the checkout token
-        with:
-          fetch-depth: 0
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-        with:
-          name: terraform-observation
-          path: ${{ runner.temp }}/terraform-safety
-      - uses: ./.github/actions/importer-safety
-        id: safety
-        with:
-          importer: terraform-3
-          directory: ${{ runner.temp }}/terraform-safety
-      - name: Reconcile the verified registry pull request
-        env:
-          EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
-        run: bash tools/safety/promote.sh terraform-3 "$RUNNER_TEMP/terraform-safety"
+    uses: ./.github/workflows/_importer.yml
+    with:
+      importer: terraform-3
+      observation: terraform-observation
+      promote: true
+    secrets: inherit

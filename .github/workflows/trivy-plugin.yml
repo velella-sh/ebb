@@ -10,8 +10,13 @@ permissions:
   contents: read
 
 jobs:
+  prepare:
+    if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+    uses: ./.github/workflows/_e2e.yml
+
   build-and-verify-plugin:
     if: github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/v')
+    needs: prepare
     permissions:
       attestations: write
       contents: write
@@ -30,6 +35,10 @@ jobs:
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 22
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: e2e-package-22
 
       - name: Build plugin archive and checksum
         run: |
@@ -54,8 +63,6 @@ jobs:
           set -e
           trivy plugin install "$RUNNER_TEMP/trivy-release/ebb-trivy-plugin.tar.gz"
           trivy plugin list
-          npm ci
-          npm run build
           trivy_bin=$(command -v trivy)
           stub="$RUNNER_TEMP/ebb-plugin-smoke-bin"
           mkdir -p "$stub"

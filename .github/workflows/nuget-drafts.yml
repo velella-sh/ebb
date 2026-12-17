@@ -1,7 +1,12 @@
 name: Review ranked NuGet registrations
 
 on:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: Apply the gates and budget without updating refs or pull requests
+        type: boolean
+        default: false
 
 permissions: {}
 
@@ -10,71 +15,14 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  draft:
-    runs-on: ubuntu-latest
-    timeout-minutes: 55
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: ./.github/actions/setup
-        with:
-          cache: npm
-      - run: npm run build --silent
-      - name: Read all pinned registrations
-        id: source
-        run: |
-          node dist/tools/importers/run.js dotnet-2 --nuget-selection tools/importers/selection/nuget-top.json --out drafts.json --source-hash source-hash --evidence-out registry-evidence.json
-      - name: Record the NuGet observation
-        if: ${{ !cancelled() }}
-        env:
-          OUTCOME: ${{ steps.source.outcome }}
-        run: |
-          mkdir -p observation
-          printf '%s\n' "$OUTCOME" > observation/generation-status
-          if [[ "$OUTCOME" == success ]]; then
-            cp drafts.json observation/source.json
-            cp source-hash registry-evidence.json observation/
-          fi
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        if: ${{ !cancelled() }}
-        with:
-          name: nuget-observation
-          path: observation
-          if-no-files-found: error
-
   propose:
-    name: propose (dotnet-2)
-    needs: draft
-    if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    concurrency:
-      group: importer-proposal-dotnet-2-${{ github.ref_name }}
-      cancel-in-progress: false
     permissions:
       contents: write
       pull-requests: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        # zizmor: ignore[artipacked] -- it pushes importer and safety state branches
-        with:
-          ref: ${{ github.ref }}
-          fetch-depth: 0
-      - name: Fetch the importer observation
-        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
-        with:
-          name: nuget-observation
-          path: ${{ runner.temp }}/importer-safety
-      - uses: ./.github/actions/importer-safety
-        id: policy
-        with:
-          importer: dotnet-2
-          directory: ${{ runner.temp }}/importer-safety
-      - name: Reconcile the verified registry pull request
-        if: steps.policy.outputs.decision != ''
-        env:
-          EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
-        run: bash tools/safety/promote.sh dotnet-2 "$RUNNER_TEMP/importer-safety"
+    uses: ./.github/workflows/_importer.yml
+    with:
+      importer: dotnet-2
+      draft-artifact: nuget-observation
+      promote: true
+      dry-run: ${{ inputs.dry_run || github.repository != 'velella-sh/ebb' }}
+    secrets: inherit

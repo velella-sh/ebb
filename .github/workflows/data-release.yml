@@ -6,8 +6,12 @@ name: Data release
 # Push a tag named data-vYYYY.MM.DD (or data-vYYYY.MM.DD.N for a second bundle on the same day) to release.
 # Manual runs on main build and sign a dry-run artifact by default. Set dry_run to false to publish.
 on:
-  schedule:
-    - cron: "0 7 * * 3" # Wednesdays, 07:00 UTC, after the Monday source check and Tuesday importers
+  workflow_call:
+    inputs:
+      source_run:
+        description: Run containing the source report for this cycle
+        required: true
+        type: string
   push:
     tags: ["data-v*"]
   workflow_dispatch:
@@ -44,6 +48,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          ref: ${{ inputs.source_run && 'refs/heads/main' || github.ref }}
           persist-credentials: false
           fetch-depth: 0
 
@@ -54,6 +59,9 @@ jobs:
             echo "Scheduled and manual data release runs require the main branch." >&2
             exit 1
           fi
+          printf 'Data release checkout: [%s](%s/%s/commit/%s)\n' \
+            "$(git rev-parse HEAD)" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$(git rev-parse HEAD)" \
+            | tee -a "$GITHUB_STEP_SUMMARY"
 
       - uses: ./.github/actions/setup
         with:
@@ -67,15 +75,27 @@ jobs:
       - name: Quality gate - source report date-changed
         env:
           GH_TOKEN: ${{ github.token }}
+          CYCLE_SOURCE_RUN: ${{ inputs.source_run }}
         run: |
           stop_release() {
             printf '### Release stopped\n%s\n' "$1" >> "$GITHUB_STEP_SUMMARY"
             printf 'Gate failed: %s\n' "$1" >&2
             exit 1
           }
-          SOURCE_RUN=$(gh run list --workflow sources.yml --branch main --status completed --limit 1 \
-            --json databaseId --jq '.[0].databaseId // empty') || stop_release "Could not list source freshness runs."
+          SOURCE_RUN="$CYCLE_SOURCE_RUN"
           if [ -z "$SOURCE_RUN" ]; then
+            candidates=$(for workflow in sources.yml schedule.yml; do
+              gh run list --workflow "$workflow" --branch main --status completed --limit 20 \
+                --json databaseId --jq '.[].databaseId' || exit 1
+            done) || stop_release "Could not list source freshness runs."
+            while read -r candidate; do
+              [ -n "$candidate" ] || continue
+              artifact=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$candidate/artifacts?name=source-report" \
+                --jq '.artifacts[] | select(.expired | not) | .id') || stop_release "Could not look up the source report."
+              if [ -n "$artifact" ]; then SOURCE_RUN="$candidate"; break; fi
+            done < <(printf '%s\n' "$candidates" | sort -nur)
+          fi
+          if ! [[ "$SOURCE_RUN" =~ ^[0-9]+$ ]]; then
             stop_release "No completed source freshness run on main."
           fi
           REPORT_DIR=$(mktemp -d)

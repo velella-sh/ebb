@@ -4,12 +4,6 @@
 import { containsDate } from "../source-date.js";
 import { WAYBACK_AVAILABILITY_BASE } from "../archive-sources.js";
 
-export interface WaybackSnapshot {
-  url: string;
-  timestamp: string;
-  status: string;
-}
-
 export interface ArchiveMatchResult {
   found: boolean;
   archiveUrl?: string | undefined;

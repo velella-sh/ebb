@@ -21,7 +21,7 @@ export interface WriteRenovateFeedsOptions {
   createdAt: string;
 }
 
-export interface RenovateFeedInfo {
+interface RenovateFeedInfo {
   purl: string;
   path: string;
   url: string;
@@ -30,7 +30,7 @@ export interface RenovateFeedInfo {
   bytes: number;
 }
 
-export interface OmittedComponentInfo {
+interface OmittedComponentInfo {
   purl: string;
   reason: string;
 }
@@ -41,7 +41,7 @@ export interface WriteRenovateFeedsResult {
   totalRawBytes: number;
 }
 
-export function renovateFeedPath(purl: string): string {
+function renovateFeedPath(purl: string): string {
   return `renovate/${purlToApiPath(purl)}`;
 }
 

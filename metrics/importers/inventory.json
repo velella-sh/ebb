@@ -1,0 +1,2444 @@
+{
+  "requestMetric": "Logical importer reads reported by retained summary artifacts; null means unmeasured.",
+  "durationMetric": "GitHub Actions job elapsed time; ranked npm jobs may cover both modes.",
+  "runs": [
+    {
+      "id": "49693286060",
+      "url": "https://github.com/velella-sh/ebb/actions/runs/49693286060",
+      "headSha": "f81fadd471eb93b1fb7977b923332b00a2e77b72",
+      "startedAt": "2026-12-16T01:30:12Z",
+      "durationMs": 18841000,
+      "conclusion": "failure"
+    },
+    {
+      "id": "48114915929",
+      "url": "https://github.com/velella-sh/ebb/actions/runs/48114915929",
+      "headSha": "cfc9b27995eeb1cfc5308f2120a836c24752e51d",
+      "startedAt": "2026-12-08T17:09:55Z",
+      "durationMs": 1478000,
+      "conclusion": "failure"
+    },
+    {
+      "id": "46777977954",
+      "url": "https://github.com/velella-sh/ebb/actions/runs/46777977954",
+      "headSha": "98b7a9a5ebabc322f58723917a7320c2ba66c1e9",
+      "startedAt": "2026-12-02T00:20:09Z",
+      "durationMs": 700000,
+      "conclusion": "failure"
+    },
+    {
+      "id": "45436626127",
+      "url": "https://github.com/velella-sh/ebb/actions/runs/45436626127",
+      "headSha": "7880056324ada1d17009e6b224775447856684ea",
+      "startedAt": "2026-11-24T16:23:48Z",
+      "durationMs": 669000,
+      "conclusion": "failure"
+    }
+  ],
+  "importers": [
+    {
+      "id": "actions-archived",
+      "schedule": "weekly",
+      "hosts": [
+        "api.github.com",
+        "docs.github.com"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 778,
+          "durationMs": 245000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 38000,
+          "conclusion": "failure"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "android-1",
+      "schedule": "manual",
+      "hosts": [
+        "developer.android.com"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "ci-images-1",
+      "schedule": "weekly",
+      "hosts": [
+        "github.com"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 32000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 28000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 18000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 22000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "cle",
+      "schedule": "weekly",
+      "hosts": [
+        "release-catalog.apache.org"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 42000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 25000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "container-official-images",
+      "schedule": "weekly",
+      "hosts": [
+        "devguide.python.org",
+        "github.com",
+        "nodejs.org",
+        "peps.python.org"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 4,
+          "durationMs": 32000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 30000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 28000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 20000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "container-tags",
+      "schedule": "weekly",
+      "hosts": [
+        "api.github.com",
+        "github.com",
+        "raw.githubusercontent.com",
+        "web.archive.org"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 29,
+          "durationMs": 41000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 30000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "cpp-1",
+      "schedule": "weekly",
+      "hosts": [
+        "cmake.org"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 3,
+          "durationMs": 43000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 28000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 16000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 19000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "dart-1",
+      "schedule": "weekly",
+      "hosts": [
+        "github.com",
+        "pub.dev"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 31000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 32000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 27000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 21000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "database-1",
+      "schedule": "weekly",
+      "hosts": [
+        "www.postgresql.org"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 32000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 30000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 21000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 22000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "database-2",
+      "schedule": "weekly",
+      "hosts": [
+        "endoflife.date"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 2,
+          "durationMs": 35000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 26000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 27000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 22000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "declared",
+      "schedule": "weekly-opt-in",
+      "hosts": [
+        "api.github.com",
+        "pypi.org",
+        "raw.githubusercontent.com",
+        "registry.npmjs.org"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": null,
+          "durationMs": 243000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 56000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "distro-alpine",
+      "schedule": "weekly",
+      "hosts": [
+        "alpinelinux.org"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 35000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "distro-debian",
+      "schedule": "weekly",
+      "hosts": [
+        "salsa.debian.org"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 26000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "distro-packages",
+      "schedule": "manual",
+      "hosts": [
+        "access.redhat.com",
+        "alpinelinux.org",
+        "api.launchpad.net",
+        "gitlab.alpinelinux.org",
+        "salsa.debian.org",
+        "sources.debian.org"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "distro-ubuntu",
+      "schedule": "weekly",
+      "hosts": [
+        "salsa.debian.org"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 34000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "dotnet-1",
+      "schedule": "weekly",
+      "hosts": [
+        "dotnet.microsoft.com",
+        "dotnetcli.blob.core.windows.net"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 31000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 25000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 24000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 21000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "dotnet-2",
+      "schedule": "weekly",
+      "hosts": [
+        "api.nuget.org",
+        "learn.microsoft.com"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": "NuGet catalog cursor",
+      "checkpoint": "ranked request checkpoint",
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 18983,
+          "durationMs": 2038000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 24000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 26000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "endoflife-date",
+      "schedule": "weekly",
+      "hosts": [
+        "endoflife.date"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 24,
+          "durationMs": 43000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 32000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 31000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 40000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "github-actions-runtime",
+      "schedule": "weekly",
+      "hosts": [
+        "docs.github.com",
+        "github.blog"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 127,
+          "durationMs": 43000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 36000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 31000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 30000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "go-1",
+      "schedule": "weekly",
+      "hosts": [
+        "go.dev"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 31000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 24000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 22000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 25000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "go-2",
+      "schedule": "weekly",
+      "hosts": [
+        "go.dev",
+        "proxy.golang.org"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": "ranked request checkpoint",
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 8477,
+          "durationMs": 1055000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 24000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 24000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 34000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "helm-deprecated",
+      "schedule": "weekly",
+      "hosts": [
+        "1password.github.io",
+        "abcdesktopio.github.io",
+        "adwerx.github.io",
+        "aekondratiev.github.io",
+        "airbytehq.github.io",
+        "anatolek.github.io",
+        "andrenarchy.github.io",
+        "ansible-community.github.io",
+        "anza-labs.github.io",
+        "apecloud.github.io",
+        "aquasecurity.github.io",
+        "argoproj.github.io",
+        "arldka.github.io",
+        "atlassian.github.io",
+        "aureq.github.io",
+        "aws.github.io",
+        "axelixlabs.github.io",
+        "azure.github.io",
+        "backube.github.io",
+        "bedag.github.io",
+        "beeinventor.github.io",
+        "beluga-cloud.github.io",
+        "bitnami.github.io",
+        "blakeblackshear.github.io",
+        "bokysan.github.io",
+        "borispolonsky.github.io",
+        "bryopsida.github.io",
+        "caas-team.github.io",
+        "carlosjgp.github.io",
+        "cetic.github.io",
+        "chartmuseum.github.io",
+        "charts.jetstack.io",
+        "chatwoot.github.io",
+        "cloudhippie.github.io",
+        "cloudnativeapp.github.io",
+        "code-server-boilerplates.github.io",
+        "codecentric.github.io",
+        "community-charts.github.io",
+        "cortexproject.github.io",
+        "couchbase-partners.github.io",
+        "crowdsecurity.github.io",
+        "democratic-csi.github.io",
+        "dependencytrack.github.io",
+        "djjudas21.github.io",
+        "douban.github.io",
+        "duyet.github.io",
+        "ealenn.github.io",
+        "enapter.github.io",
+        "ethpandaops.github.io",
+        "eugenmayer.github.io",
+        "evryfs.github.io",
+        "external-secrets.github.io",
+        "f3k-tech.github.io",
+        "falcosecurity.github.io",
+        "fission.github.io",
+        "flagsmith.github.io",
+        "fluent.github.io",
+        "fluxcd-community.github.io",
+        "frain-dev.github.io",
+        "gadsme.github.io",
+        "geek-cookbook.github.io",
+        "getredash.github.io",
+        "gissilabs.github.io",
+        "gocd.github.io",
+        "gogatekeeper.github.io",
+        "gopaddle-io.github.io",
+        "grafana-community.github.io",
+        "grafana.github.io",
+        "groundhog2k.github.io",
+        "guerzon.github.io",
+        "haproxytech.github.io",
+        "helm.elastic.co",
+        "helm.releases.hashicorp.com",
+        "heywood8.github.io",
+        "hivemq.github.io",
+        "icoretech.github.io",
+        "inspektor-gadget.github.io",
+        "intel.github.io",
+        "isindir.github.io",
+        "isotoma.github.io",
+        "istio-release.storage.googleapis.com",
+        "itzg.github.io",
+        "jaegertracing.github.io",
+        "jitsi-contrib.github.io",
+        "jkroepke.github.io",
+        "jouve.github.io",
+        "jp-gouin.github.io",
+        "k8s-home-lab.github.io",
+        "k8tz.github.io",
+        "kedacore.github.io",
+        "kokuwaio.github.io",
+        "kube-vip.github.io",
+        "kubelauncher.github.io",
+        "kubereboot.github.io",
+        "kubernetes-sigs.github.io",
+        "kubernetes.github.io",
+        "kumahq.github.io",
+        "kuoss.github.io",
+        "kvaps.github.io",
+        "kyverno.github.io",
+        "langfuse.github.io",
+        "litmuschaos.github.io",
+        "maastrichtu-ids.github.io",
+        "maikumori.github.io",
+        "mailu.github.io",
+        "massdriver-cloud.github.io",
+        "meilisearch.github.io",
+        "memgraph.github.io",
+        "microsoft.github.io",
+        "mkhpalm.github.io",
+        "mojo2600.github.io",
+        "mongodb.github.io",
+        "monicahq.github.io",
+        "mrnim94.github.io",
+        "mysql.github.io",
+        "naps.github.io",
+        "nats-io.github.io",
+        "nautobot.github.io",
+        "netrisai.github.io",
+        "neuvector.github.io",
+        "nextcloud.github.io",
+        "nimbolus.github.io",
+        "novumrgi.github.io",
+        "oauth2-proxy.github.io",
+        "olehrgf.github.io",
+        "one-acre-fund.github.io",
+        "oobeyaio.github.io",
+        "open-telemetry.github.io",
+        "openbao.github.io",
+        "opencost.github.io",
+        "opensearch-project.github.io",
+        "openspeedtest.github.io",
+        "ortelius.github.io",
+        "ot-container-kit.github.io",
+        "oteemo.github.io",
+        "otwld.github.io",
+        "oxyno-zeta.github.io",
+        "pfisterer.github.io",
+        "platform9-community.github.io",
+        "pmint93.github.io",
+        "pmoscode-helm.github.io",
+        "portainer.github.io",
+        "postfinance.github.io",
+        "prefapp.github.io",
+        "prefecthq.github.io",
+        "privatebin.github.io",
+        "prometheus-community.github.io",
+        "promptlylabs.github.io",
+        "puppetlabs.github.io",
+        "qdrant.github.io",
+        "raw.githubusercontent.com",
+        "repo.broadcom.com",
+        "rlex.github.io",
+        "rocketchat.github.io",
+        "runatlantis.github.io",
+        "schwarzit.github.io",
+        "seaweedfs.github.io",
+        "semaphoreui.github.io",
+        "sentry-kubernetes.github.io",
+        "sigstore.github.io",
+        "skyhook-io.github.io",
+        "snowplow-devops.github.io",
+        "sonatype.github.io",
+        "start-codex.github.io",
+        "steve.hipwell.xyz",
+        "suda.github.io",
+        "sumologic.github.io",
+        "trinodb.github.io",
+        "twin.github.io",
+        "twingate.github.io",
+        "victoriametrics.github.io",
+        "vllm-project.github.io",
+        "vmware-tanzu.github.io",
+        "vsphere-tmm.github.io",
+        "waldo-vision.github.io",
+        "weaviate.github.io",
+        "yandex-cloud.github.io",
+        "ygqygq2.github.io",
+        "yonahd.github.io",
+        "zabbix-community.github.io",
+        "zekker6.github.io"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 184,
+          "durationMs": 69000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 57000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "image-variants",
+      "schedule": "weekly",
+      "hosts": [
+        "api.github.com",
+        "raw.githubusercontent.com"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": null,
+          "durationMs": 26000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 31000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 32000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "java-1",
+      "schedule": "weekly",
+      "hosts": [
+        "adoptium.net",
+        "www.oracle.com"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 2,
+          "durationMs": 34000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 26000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 24000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 28000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "java-2",
+      "schedule": "weekly",
+      "hosts": [
+        "repo.maven.apache.org",
+        "repo1.maven.org"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": "ranked request checkpoint",
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 248,
+          "durationMs": 48000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 34000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 25000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 26000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "kubernetes-1",
+      "schedule": "weekly",
+      "hosts": [
+        "kubernetes.io"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 37000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 30000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 17000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 20000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "kubernetes-2",
+      "schedule": "manual",
+      "hosts": [
+        "kubernetes.io"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "kubernetes-gates",
+      "schedule": "weekly",
+      "hosts": [
+        "kubernetes.io"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 0,
+          "durationMs": 27000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 38000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "managed-aws-database",
+      "schedule": "weekly",
+      "hosts": [
+        "docs.aws.amazon.com"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 7,
+          "durationMs": 28000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 24000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "managed-aws-kubernetes",
+      "schedule": "weekly",
+      "hosts": [
+        "docs.aws.amazon.com"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 43000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 26000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "managed-azure-database",
+      "schedule": "weekly",
+      "hosts": [
+        "learn.microsoft.com"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 3,
+          "durationMs": 30000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 29000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "managed-azure-kubernetes",
+      "schedule": "weekly",
+      "hosts": [
+        "learn.microsoft.com"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 26000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 24000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "managed-google-database",
+      "schedule": "weekly",
+      "hosts": [
+        "docs.cloud.google.com"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 26000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 30000,
+          "conclusion": "failure"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "managed-google-kubernetes",
+      "schedule": "weekly",
+      "hosts": [
+        "docs.cloud.google.com"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 32000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 24000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "nodejs-schedule",
+      "schedule": "weekly",
+      "hosts": [
+        "raw.githubusercontent.com"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 27000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 22000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 21000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 25000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "npm-deprecated",
+      "schedule": "weekly",
+      "hosts": [
+        "api.npmjs.org",
+        "docs.npmjs.com",
+        "registry.npmjs.org",
+        "replicate.npmjs.com"
+      ],
+      "retry": "public registry read retry and npm pacing",
+      "cache": "npm incremental change feed and rotating recheck",
+      "checkpoint": "persistent candidate observations",
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": null,
+          "durationMs": 62000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 185000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 33000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 33000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "npm-deprecated-versions",
+      "schedule": "weekly",
+      "hosts": [
+        "api.npmjs.org",
+        "docs.npmjs.com",
+        "registry.npmjs.org",
+        "replicate.npmjs.com"
+      ],
+      "retry": "public registry read retry and npm pacing",
+      "cache": "npm incremental change feed and rotating recheck",
+      "checkpoint": "persistent candidate observations",
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": null,
+          "durationMs": 62000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 203000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "osv",
+      "schedule": "weekly",
+      "hosts": [
+        "api.osv.dev",
+        "google.github.io",
+        "ossf.github.io"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 2,
+          "durationMs": 30000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 26000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 21000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 19000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "php-1",
+      "schedule": "weekly",
+      "hosts": [
+        "www.php.net"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 38000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 35000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 36000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 16000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "php-2",
+      "schedule": "weekly",
+      "hosts": [
+        "packagist.org",
+        "repo.packagist.org"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": "ranked request checkpoint",
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": null,
+          "durationMs": 6780000,
+          "conclusion": "failure"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 47000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 22000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 32000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "pypi-inactive",
+      "schedule": "weekly",
+      "hosts": [
+        "docs.pypi.org",
+        "pypi.org"
+      ],
+      "retry": "PyPI backoff and cooldown",
+      "cache": "compact Simple API ETag cache",
+      "checkpoint": "ranked request checkpoint",
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 31728,
+          "durationMs": 4079000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 1285000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "pypi-status",
+      "schedule": "weekly",
+      "hosts": [
+        "packaging.python.org",
+        "pypi.org"
+      ],
+      "retry": "PyPI backoff and cooldown",
+      "cache": "compact Simple API ETag cache",
+      "checkpoint": "ranked request checkpoint",
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 31590,
+          "durationMs": 7953000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 1292000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 29000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 25000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "python-release-cycle",
+      "schedule": "weekly",
+      "hosts": [
+        "peps.python.org"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 35000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 23000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 30000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 19000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "ruby-1",
+      "schedule": "weekly",
+      "hosts": [
+        "www.ruby-lang.org"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 33000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 35000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 22000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 18000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "runner-images",
+      "schedule": "weekly",
+      "hosts": [
+        "api.github.com",
+        "github.com",
+        "raw.githubusercontent.com"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 13,
+          "durationMs": 45000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 37000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "runtime-support",
+      "schedule": "manual",
+      "hosts": [
+        "pypi.org",
+        "registry.npmjs.org"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "rust-1",
+      "schedule": "weekly",
+      "hosts": [
+        "github.com",
+        "www.rust-lang.org"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 30000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 30000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 32000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 26000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "rust-2",
+      "schedule": "weekly",
+      "hosts": [
+        "crates.io",
+        "index.crates.io"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": "ranked request checkpoint",
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 528,
+          "durationMs": 299000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "rustsec",
+      "schedule": "weekly",
+      "hosts": [
+        "api.osv.dev"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 33000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 25000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "serverless-1",
+      "schedule": "weekly",
+      "hosts": [
+        "docs.aws.amazon.com"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 2,
+          "durationMs": 28000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 22000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 22000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 21000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "serverless-2",
+      "schedule": "weekly",
+      "hosts": [
+        "cloud.google.com"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 27000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 34000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 22000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 21000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "shell-1",
+      "schedule": "weekly",
+      "hosts": [
+        "learn.microsoft.com"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 33000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 35000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 26000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 26000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "swift-1",
+      "schedule": "weekly",
+      "hosts": [
+        "developer.apple.com"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 37000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 21000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 22000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 23000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "terraform-1",
+      "schedule": "weekly",
+      "hosts": [
+        "github.com",
+        "support.hashicorp.com"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 19,
+          "durationMs": 29000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": 37000,
+          "conclusion": "success"
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": 30000,
+          "conclusion": "success"
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": 24000,
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": "terraform-2",
+      "schedule": "manual",
+      "hosts": [
+        "github.com",
+        "registry.terraform.io"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "terraform-3",
+      "schedule": "monthly",
+      "hosts": [
+        "registry.terraform.io"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "vendor-rds-postgres",
+      "schedule": "weekly",
+      "hosts": [
+        "docs.aws.amazon.com"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 28000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "vendor-rhel",
+      "schedule": "weekly",
+      "hosts": [
+        "access.redhat.com"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 32000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    },
+    {
+      "id": "vendor-sles",
+      "schedule": "weekly",
+      "hosts": [
+        "www.suse.com"
+      ],
+      "retry": "runner retry on transport and server errors",
+      "cache": null,
+      "checkpoint": null,
+      "testStyle": "offline source fixtures and importer assertions",
+      "weekly": [
+        {
+          "run": "49693286060",
+          "requests": 1,
+          "durationMs": 27000,
+          "conclusion": "success"
+        },
+        {
+          "run": "48114915929",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "46777977954",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        },
+        {
+          "run": "45436626127",
+          "requests": null,
+          "durationMs": null,
+          "conclusion": null
+        }
+      ]
+    }
+  ]
+}

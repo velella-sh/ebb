@@ -1,8 +1,7 @@
 name: Monthly NuGet selection
 
 on:
-  schedule:
-    - cron: "31 8 6 * *"
+  workflow_call:
   workflow_dispatch:
 
 permissions: {}

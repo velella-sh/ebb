@@ -11,7 +11,7 @@ import type { Capture } from "./rule-checks/machine/claim.js";
 export type Attempt = { day: string; withdrawal?: string };
 
 /** Positive evidence of an npm withdrawal requires a complete package response. */
-export function withdrawnNpmClaim(rule: RegistryV2Rule, observation: Capture): boolean {
+function withdrawnNpmClaim(rule: RegistryV2Rule, observation: Capture): boolean {
   if (
     rule.event !== "deprecated" ||
     rule.deadline ||
@@ -65,7 +65,7 @@ export async function storeWithdrawal(root: string, rule: RegistryV2Rule, previo
 }
 
 /** The recorded observation that a project's release no longer publishes a declaration. */
-export const declarationAbsence = (component: string, commit: string) =>
+const declarationAbsence = (component: string, commit: string) =>
   `${JSON.stringify({ component, commit, declaration: "absent" })}\n`;
 
 export async function storeDeclarationWithdrawal(

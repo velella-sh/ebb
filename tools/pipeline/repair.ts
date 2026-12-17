@@ -10,7 +10,7 @@ const gh = async (args: string[]) => (await exec("gh", args, { maxBuffer: 16 * 1
 
 /** The importer a failed matrix job ran, from its job name such as `draft (go-2)`. */
 export function importerOf(job: FailedJob): string | undefined {
-  return /^draft \(([a-z0-9-]+)\)$/u.exec(job.name)?.[1];
+  return /(?:^| \/ )draft \(([a-z0-9-]+)\)$/u.exec(job.name)?.[1];
 }
 
 const selectionWorkflow = (importer: string): string | undefined =>

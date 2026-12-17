@@ -1,6 +1,5 @@
 import { createCanonicalAliases } from "../../src/purl-alias-data.js";
 import { formatPurl, parsePurl, purlIdentity } from "../../src/purl.js";
-import type { RegistryV2Rule } from "../../src/registry.js";
 
 const FIELD_ORDER = [
   "id",
@@ -70,5 +69,3 @@ export function canonicalIdentityRule<Rule extends { purl: string; replacements?
 export function isoDate(date: Date): string {
   return date.toISOString().slice(0, 10);
 }
-
-export type { RegistryV2Rule };

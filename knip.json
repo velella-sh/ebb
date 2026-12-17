@@ -1,0 +1,34 @@
+{
+  "$schema": "https://unpkg.com/knip@6.56.2/schema.json",
+  "project": ["{src,tools,tests,bench,conformance,evals,action}/**/*.{ts,cts,mts,js,mjs,cjs}"],
+  "entry": [
+    "tests/**/*.test.ts",
+    "tests/fixtures/site-tool-island/release.js",
+    "tests/importers/fake-npm-preload.ts",
+    "tests/package-diet/{helm-charts,kubernetes-helm}.ts",
+    "tests/quickstart/trace-hook.ts",
+    "bench/{baseline,check-all,cold-start,mcp-start,rules-for,scale}.bench.ts",
+    "bench/run.ts",
+    "conformance/adapters/*.ts",
+    "evals/cutoff/run.ts",
+    "examples/**/*.ts",
+    "tools/{annotate-jsr-types,build-data-bundle,build-ecosystem-modules,build-llms,conformance-asset,conformance-validator,data-release-source-report,errors-audit,eval-agents,flaky,github-actions-shas,mcp-start-ci-check,mutation,new-rule,refresh-cli-golden,size-projection,sync-patch-version,verify-packed-archives}.ts",
+    "tools/conformance/{capture-distribution,edge-inventory}.ts",
+    "tools/importers/{audit-drafts,container-tags-capture,managed,nuget-audit}.ts",
+    "tools/repo-scan/pin-data.ts",
+    "tools/rule-checks/release-lines.ts",
+    "tools/safety/{checks,revert}.ts",
+    "tools/vendor-drift/{publish,scan}.ts",
+    "tools/workflows/inventory.ts"
+  ],
+  "ignoreIssues": {
+    "bench/check.bench.ts": ["exports"],
+    "evals/**": ["exports", "types"],
+    "fuzz/**": ["unlisted"],
+    "tools/coverage/registries-rest.ts": ["types"],
+    "tools/rule-checks/machine/claim.ts": ["exports"],
+    "tools/importers/container-tags.ts": ["exports"],
+    "tools/importers/distro-packages.ts": ["exports", "types"]
+  },
+  "include": ["files", "dependencies", "devDependencies", "unlisted", "unresolved", "exports", "types"]
+}

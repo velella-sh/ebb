@@ -1,8 +1,7 @@
 name: Packagist download selection
 
 on:
-  schedule:
-    - cron: "11 3 2 * *"
+  workflow_call:
   workflow_dispatch:
 
 permissions: {}
