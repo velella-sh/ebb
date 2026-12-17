@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { packRelease } from "../pack-minify.js";
 
 type Target = string | null | { [condition: string]: Target };
@@ -15,16 +15,16 @@ function targetFiles(target: Target): string[] {
     : [];
 }
 
-export function subpathsContract() {
+export function subpathsContract(tarball?: string) {
   const stage = mkdtempSync(join(tmpdir(), "ebb-subpaths-"));
   try {
-    const { filename } = packRelease({ destination: stage });
-    execFileSync("tar", ["-xzf", join(stage, filename)], { cwd: stage });
+    const archive = tarball ? resolve(tarball) : join(stage, packRelease({ destination: stage }).filename);
+    execFileSync("tar", ["-xzf", archive], { cwd: stage });
     const cwd = join(stage, "package");
     const { name, exports }: { name: string; exports: Record<string, Target> } = JSON.parse(
       readFileSync(join(cwd, "package.json"), "utf8"),
     );
-    const files = execFileSync("tar", ["-tzf", join(stage, filename)], { encoding: "utf8" })
+    const files = execFileSync("tar", ["-tzf", archive], { encoding: "utf8" })
       .trimEnd()
       .split("\n")
       .map((file) => `./${file.slice("package/".length)}`);

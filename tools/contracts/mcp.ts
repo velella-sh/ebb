@@ -42,10 +42,10 @@ export async function mcpContract(server = new McpServer()) {
       }),
     ),
     resources: Object.fromEntries(
-      resources.map(({ uri, mimeType }) => {
+      resources.map(({ uri, name, mimeType }) => {
         const contentSchema = server.getResource(uri)?.contentSchema;
         if (mimeType === "application/json" && !contentSchema) throw new Error(`Missing content schema for ${uri}`);
-        return [uri, { mimeType, ...(contentSchema && { contentSchema: withoutDescriptions(contentSchema) }) }];
+        return [uri, { name, mimeType, ...(contentSchema && { contentSchema: withoutDescriptions(contentSchema) }) }];
       }),
     ),
   };

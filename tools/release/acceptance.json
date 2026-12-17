@@ -18,6 +18,7 @@
     {
       "key": "api-freeze-check-7",
       "epic": 2181,
+      "fixtureRun": "https://github.com/velella-sh/ebb/actions/runs/50043250094/job/154270595715",
       "run": ["node", "--test", "dist/tests/contracts/*.test.js"]
     },
     { "key": "pipeline-health-7", "epic": 2189 },

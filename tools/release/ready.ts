@@ -9,6 +9,8 @@ export interface AcceptanceKey {
   epic: number;
   /** Command that runs the key against the candidate. Absent until the epic ships one. */
   run?: string[];
+  /** Public CI evidence for a fixture that must be rejected. */
+  fixtureRun?: string;
 }
 
 export interface Condition {
@@ -162,7 +164,10 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
     if (!closed.has(k.epic)) return { epic: k.epic, key: k.key, status: "deferred", reason: "Epic is not closed." };
     if (!k.run?.length)
       return { epic: k.epic, key: k.key, status: "deferred", reason: "No runnable check is defined." };
-    return { epic: k.epic, key: k.key, status: "usable", reason: "Epic is closed and the key can run." };
+    const reason = k.fixtureRun
+      ? `Epic is closed and the key can run. [Fixture CI run](${k.fixtureRun}).`
+      : "Epic is closed and the key can run.";
+    return { epic: k.epic, key: k.key, status: "usable", reason };
   });
 
   return { ready: conditions.every((c) => c.ok), version: input.version, conditions, epics };
