@@ -9,6 +9,13 @@
       "medianSeconds": 187
     },
     {
+      "workflow": "aliases.yml",
+      "runs": 1,
+      "successRate": 100,
+      "reruns": 0,
+      "medianSeconds": 38
+    },
+    {
       "workflow": "archive-sources.yml",
       "runs": 1,
       "successRate": 100,
@@ -23,11 +30,25 @@
       "medianSeconds": 126
     },
     {
+      "workflow": "data-release.yml",
+      "runs": 1,
+      "successRate": 0,
+      "reruns": 0,
+      "medianSeconds": 492
+    },
+    {
       "workflow": "declare-outreach.yml",
       "runs": 1,
       "successRate": 100,
       "reruns": 0,
       "medianSeconds": 23
+    },
+    {
+      "workflow": "deploy-site.yml",
+      "runs": 1,
+      "successRate": 100,
+      "reruns": 0,
+      "medianSeconds": 759
     },
     {
       "workflow": "fuzz.yml",
@@ -38,14 +59,28 @@
     },
     {
       "workflow": "importers.yml",
-      "runs": 1,
+      "runs": 3,
       "successRate": 0,
       "reruns": 0,
       "medianSeconds": 11514
     },
     {
+      "workflow": "pipeline-health.yml",
+      "runs": 1,
+      "successRate": 100,
+      "reruns": 0,
+      "medianSeconds": 336
+    },
+    {
+      "workflow": "quickstart-time.yml",
+      "runs": 1,
+      "successRate": 0,
+      "reruns": 0,
+      "medianSeconds": 111
+    },
+    {
       "workflow": "release-signatures.yml",
-      "runs": 2,
+      "runs": 3,
       "successRate": 0,
       "reruns": 0,
       "medianSeconds": 57
@@ -59,7 +94,7 @@
     },
     {
       "workflow": "reverify.yml",
-      "runs": 2,
+      "runs": 3,
       "successRate": 100,
       "reruns": 0,
       "medianSeconds": 228
@@ -80,7 +115,7 @@
     },
     {
       "workflow": "sources.yml",
-      "runs": 2,
+      "runs": 3,
       "successRate": 100,
       "reruns": 0,
       "medianSeconds": 368
@@ -91,6 +126,13 @@
       "successRate": 100,
       "reruns": 0,
       "medianSeconds": 10
+    },
+    {
+      "workflow": "vendor-drift.yml",
+      "runs": 1,
+      "successRate": 100,
+      "reruns": 0,
+      "medianSeconds": 207
     }
   ],
   "automaticFixes": 0,
