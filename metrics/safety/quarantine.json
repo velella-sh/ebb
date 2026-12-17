@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "lastRun": 49840150730,
+  "lastRun": 50044735137,
   "events": [
     {
       "at": "2026-12-11T22:54:28.151Z",
@@ -176,13 +176,31 @@
       "reasons": [
         "publisher spike: www.nuget.org"
       ]
+    },
+    {
+      "at": "2026-12-17T15:11:29.964Z",
+      "run": "50044735137",
+      "event": "dropped",
+      "hash": "e1a289c43097aad5e15f9f350f58a0820fedceb19c915a17fb9c6990cbf84bd5",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
+    },
+    {
+      "at": "2026-12-17T15:11:29.964Z",
+      "run": "50044735137",
+      "event": "held",
+      "hash": "e1a289c43097aad5e15f9f350f58a0820fedceb19c915a17fb9c6990cbf84bd5",
+      "reasons": [
+        "publisher spike: www.nuget.org"
+      ]
     }
   ],
   "resumeAfterFailures": {
     "changed": "dotnet.package.asynckeyedlock.deprecated-2-0-0"
   },
   "pending": {
-    "hash": "57db004da9f4228dc3ada87428811e2bb22333ef81699317c5d25d119c4595b1",
+    "hash": "e1a289c43097aad5e15f9f350f58a0820fedceb19c915a17fb9c6990cbf84bd5",
     "confirmed": false
   }
 }
