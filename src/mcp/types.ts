@@ -92,5 +92,7 @@ export interface McpResourceResult {
 
 export interface McpResource {
   definition: McpResourceDefinition;
+  /** Schema of the decoded JSON resource, when provided. */
+  contentSchema?: Record<string, unknown>;
   handler: (uri: string) => Promise<McpResourceResult> | McpResourceResult;
 }

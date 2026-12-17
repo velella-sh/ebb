@@ -55,6 +55,14 @@ jobs:
 
       - run: npm ci
       - run: npm run check
+      - name: Reject unannounced public contract breaks since the last release
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
+            jq '[.[][] | select(.draft == false and .prerelease == false) | .tag_name]' > "$RUNNER_TEMP/ebb-releases.json"
+          node dist/tools/contracts/check.js --release "$RUNNER_TEMP/ebb-releases.json"
       - name: Verify packed evidence and lifecycle refresh verdicts
         run: node --test dist/tests/packed-trail.test.js
       - run: npm run api:check

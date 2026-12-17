@@ -1,14 +1,23 @@
 ---
 title: "API stability and entry points"
-description: "Every @velella/ebb package entry point, what api/ebb.api.md locks in CI, and how pre-1.0 deprecation works."
+description: "The five public Ebb contracts, how CI checks them, and how pre-1.0 deprecation works."
 layout: doc
 permalink: /api-stability/
 ---
 
-`@velella/ebb` exposes a single locked TypeScript entry point at the package root (`@velella/ebb`), alongside temporary `"./*"` subpath exports kept for `0.x` compatibility and experimental helpers.
+## Five public contracts
 
-> [!IMPORTANT]
-> The root entry point `@velella/ebb` is strictly locked in CI by `api/ebb.api.md`. Any unreviewed signature or export diff fails CI.
+| Contract | What CI checks |
+| --- | --- |
+| Root TypeScript API | [The API Extractor report](https://github.com/velella-sh/ebb/blob/main/api/ebb.api.md) records exported names and signatures from `@velella/ebb`. `npm run api:check` fails if the build and checked-in report differ. |
+| JSON schemas | [First-party schemas](https://github.com/velella-sh/ebb/tree/main/schemas) are compared to the stable release baseline by the existing schema compatibility job. Fixture tests validate command output using the published [result schema](https://github.com/velella-sh/ebb/blob/main/schemas/result.v1.schema.json) and [CLI output schemas](https://github.com/velella-sh/ebb/blob/main/schemas/cli-output.v1.schema.json). |
+| CLI | [CLI snapshot](https://github.com/velella-sh/ebb/blob/main/api/cli.contract.json) records the dispatcher and aliases, parser flags, types, defaults, exit codes, and schema references for JSON output. Help wording is outside the snapshot. |
+| MCP | [MCP snapshot](https://github.com/velella-sh/ebb/blob/main/api/mcp.contract.json) records tool names, input and structured output schemas, and resource URIs, MIME types, and JSON content schemas from the live registrations. Descriptions are outside the snapshot. |
+| Package subpaths | [Subpath snapshot](https://github.com/velella-sh/ebb/blob/main/api/subpaths.contract.json) records the npm export map and runtime export names resolved under Node ESM from the packed package, including wildcard matches. It does not freeze subpath type signatures or implementation behavior. |
+
+Run `npm run contracts` to refresh the CLI, MCP, and subpath snapshots together. The **Public contracts** CI job compares the PR snapshots to the base and shows each change; fixture tests also verify the generated snapshots independently. The release check compares to the most recent earlier published stable package release reachable from the tag. A release with no snapshots serves as the bootstrap baseline for newly added snapshots.
+
+Additive changes, such as a new optional CLI flag, pass the compatibility comparison. Removals (including aliases), incompatible changes, and changes the comparison cannot establish as additive are breaking. For these three snapshots, a break requires an exact `file` and JSON `pointer` in the [`contracts` section of the deprecation register](https://github.com/velella-sh/ebb/blob/main/schemas/deprecations.json). Commit the announcement with a description, replacement, `announcedIn`, and `removeIn`. The same entry must be present in that earlier published stable release, and the candidate's `package.json` version must be at least `removeIn`. The root report and JSON schemas keep their own checks.
 
 ## What the API report enforces
 
@@ -20,7 +29,7 @@ What that check **does** enforce:
 
 What that check **does not** promise:
 
-- **No subpaths are locked.** Nothing under `@velella/ebb/*` is checked by `api/ebb.api.md`. Tests verify that legacy `0.1.0` subpaths resolve and load, not that internal types or non-root exports stay unchanged.
+- **Subpath types and signatures are outside the root report.** The separate subpath snapshot tracks runtime names.
 - **No CommonJS support.** `require("@velella/ebb")` maps to [`src/cjs-error.cts`](https://github.com/velella-sh/ebb/blob/main/src/cjs-error.cts) and throws an explicit ESM-only error directing callers to dynamic `import("@velella/ebb")`.
 - **Pre-`1.0` status.** While the package version is `0.x`, reviewed PRs can still update `api/ebb.api.md` when needed.
 - **Field-level `@experimental` tags.** Inside `CheckResult` and `CheckMatch`, `asOf` and `daysLeft` carry `@experimental` JSDoc tags (see [Result model](result-model.md)) and may still evolve before `1.0`; API Extractor records their TypeScript types, not their runtime invariants.
@@ -115,7 +124,7 @@ Every source module shipped in `0.1.0` resolves in `0.x` via `"./*"` so existing
 - Only operations that may do network I/O use an asynchronous interface. Local queries are synchronous.
 - Document each public type and its members, and use one current name for each type. List any older names in the deprecation table.
 
-Build the declarations and run `node dist/tools/api-audit.js` for the Markdown inventory or add `--json` for structured output. The inventory includes experimental declarations, including the internal implementation of `supportedVersions` in `pick-version`; the root entry point remains the compatibility contract.
+Build the declarations and run `node dist/tools/api-audit.js` for the Markdown inventory or add `--json` for structured output. The inventory includes experimental declarations, including the internal implementation of `supportedVersions` in `pick-version`.
 
 ## Lookup identity behavior
 

@@ -208,6 +208,7 @@
     "format:check": "biome format .",
     "api": "npm run build --silent && mkdir -p api && api-extractor run --local",
     "api:check": "npm run build --silent && api-extractor run --print-api-report-diff",
+    "contracts": "npm run build --silent && node dist/tools/contracts/snapshots.js --write",
     "lint:rules": "npm run build --silent && node dist/tools/changed-rules.js --all",
     "check": "npm run format:check && npm test && node dist/tools/changed-rules.js --upstream",
     "bench": "npm run build --silent && node --input-type=module -e \"import { runAllBenchmarks } from './bench/run.ts'; runAllBenchmarks();\" && node dist/tools/mcp-start-ci-check.js",

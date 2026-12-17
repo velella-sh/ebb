@@ -47,6 +47,28 @@ export const commandOptions = {
   version: { type: "boolean", short: "v", default: false },
 } as const;
 
+export const validateOptions = {
+  kind: { type: "string" },
+  format: { type: "string", default: "text" },
+  help: { type: "boolean", short: "h" },
+} as const;
+
+export const conformanceOptions = {
+  report: { type: "string", default: "conformance-report.json" },
+  schemes: { type: "string" },
+  profiles: { type: "string" },
+  vectors: { type: "string" },
+} as const;
+
+export const sbomOptions = {
+  out: { type: "string" },
+  format: { type: "string" },
+  predictions: { type: "boolean" },
+  help: { type: "boolean", short: "h" },
+} as const;
+
+export const outputDefaults = { format: "text", "fail-on": "deprecated" } as const;
+
 export interface CommandContext {
   first: string;
   positionals: string[];

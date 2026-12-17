@@ -50,6 +50,34 @@ export const upcomingResource: McpResource = {
     description: "Scheduled software deprecation and end-of-life dates that have not yet occurred.",
     mimeType: "application/json",
   },
+  contentSchema: {
+    type: "object",
+    required: ["asOf", "count", "events"],
+    properties: {
+      asOf: { type: "string" },
+      count: { type: "integer" },
+      events: {
+        type: "array",
+        items: {
+          type: "object",
+          required: ["ruleId", "purl", "event", "deadline", "daysLeft", "replacement", "sources", "reviewedAt"],
+          properties: {
+            ruleId: { type: "string" },
+            purl: { type: "string" },
+            event: { type: "string" },
+            deadline: { type: "string" },
+            daysLeft: { type: "integer" },
+            replacement: { type: ["string", "null"] },
+            sources: {
+              type: "array",
+              items: { type: "object", required: ["url"], properties: { url: { type: "string" } } },
+            },
+            reviewedAt: { type: ["string", "null"] },
+          },
+        },
+      },
+    },
+  },
   handler: (rawUri: string): McpResourceResult => {
     let asOf: string | undefined;
     let within: string | undefined;

@@ -4,6 +4,7 @@ import { stat } from "node:fs/promises";
 import { basename, relative, resolve } from "node:path";
 import { parseArgs } from "node:util";
 import type { CliIo } from "../cli.js";
+import { validateOptions } from "../cli/context.js";
 import { producerIssues } from "../conformance/producer.js";
 import { discover, locate, readSource, type Diagnostic } from "./discover.js";
 import { standaloneValidators } from "./issues.js";
@@ -19,11 +20,7 @@ export async function runValidate(args: string[], io: CliIo): Promise<number> {
     const { values, positionals } = parseArgs({
       args,
       allowPositionals: true,
-      options: {
-        kind: { type: "string" },
-        format: { type: "string", default: "text" },
-        help: { type: "boolean", short: "h" },
-      },
+      options: validateOptions,
     });
     if (values.help) {
       io.stdout.write(usage);

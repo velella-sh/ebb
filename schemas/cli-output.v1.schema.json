@@ -1,0 +1,235 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/velella-sh/ebb/schemas/cli-output.v1.schema.json",
+  "title": "Ebb CLI JSON outputs",
+  "description": "Select the output definition named for the command in api/cli.contract.json.",
+  "$defs": {
+    "count": { "type": "integer", "minimum": 0 },
+    "nullableString": { "type": ["string", "null"] },
+    "strings": { "type": "array", "items": { "type": "string" } },
+    "signer": {
+      "type": "object",
+      "required": ["identity", "issuer"],
+      "properties": { "identity": { "type": "string" }, "issuer": { "type": "string" } }
+    },
+    "error": {
+      "type": "object",
+      "required": ["code", "message", "fix", "docs"],
+      "properties": {
+        "code": { "type": "string" }, "message": { "type": "string" }, "fix": { "type": "string" },
+        "docs": { "type": "string" }, "ok": { "const": false }, "error": { "type": "string" }, "file": { "type": "string" }
+      }
+    },
+    "check-all": {
+      "type": "object",
+      "required": ["results", "summary"],
+      "properties": {
+        "results": { "type": "array", "items": { "anyOf": [
+          { "$ref": "result.v1.schema.json" },
+          { "type": "object", "required": ["status", "index", "code", "message"], "properties": {
+            "status": { "const": "error" }, "index": { "$ref": "#/$defs/count" }, "code": { "type": "string" }, "message": { "type": "string" }
+          } }
+        ] } },
+        "summary": {
+          "type": "object", "required": ["total", "byStatus", "byEvent", "errors"],
+          "properties": {
+            "total": { "$ref": "#/$defs/count" }, "errors": { "$ref": "#/$defs/count" },
+            "byStatus": { "type": "object", "additionalProperties": { "$ref": "#/$defs/count" } },
+            "byEvent": { "type": "object", "additionalProperties": { "$ref": "#/$defs/count" } }
+          }
+        }
+      }
+    },
+    "bridge": {
+      "type": "object", "required": ["scanner", "target", "counts", "lifecycle", "warnings", "rawReport"],
+      "properties": {
+        "scanner": { "enum": ["trivy", "grype"] }, "scannerVersion": { "type": "string" }, "target": { "type": "string" },
+        "counts": { "type": "object", "additionalProperties": { "$ref": "#/$defs/count" } },
+        "lifecycle": { "type": "array", "items": { "type": "object" } }, "warnings": { "$ref": "#/$defs/strings" }, "rawReport": { "type": "object" }
+      }
+    },
+    "replacement": {
+      "type": "object", "required": ["purl", "version", "replacement", "replacements"],
+      "properties": {
+        "purl": { "type": "string" }, "version": { "type": "string" }, "replacement": { "$ref": "#/$defs/nullableString" },
+        "replacements": { "$ref": "rule.v2.schema.json#/properties/replacements" }
+      }
+    },
+    "versions": {
+      "type": "object", "required": ["purl", "asOf", "lines", "recommendation", "reason", "complete", "notes"],
+      "properties": {
+        "purl": { "type": "string" }, "asOf": { "type": "string" }, "reason": { "type": "string" }, "complete": { "type": "boolean" }, "notes": { "$ref": "#/$defs/strings" },
+        "recommendation": { "type": ["object", "null"], "required": ["lineId", "reason"], "properties": { "lineId": { "type": "string" }, "reason": { "type": "string" } } },
+        "lines": { "type": "array", "items": {
+          "type": "object", "required": ["id", "vers", "status", "endDate", "ruleId", "event"],
+          "properties": {
+            "id": { "type": "string" }, "vers": { "type": "string" }, "status": { "type": "string" },
+            "endDate": { "$ref": "#/$defs/nullableString" }, "ruleId": { "type": "string" }, "event": { "type": "string" }
+          }
+        } },
+        "predicted": { "type": "array", "items": { "type": "object" } }
+      }
+    },
+    "rules": { "type": "array", "items": { "$ref": "rule.v2.schema.json" } },
+    "event": {
+      "type": "object", "required": ["ruleId", "purl", "ecosystem", "event", "title", "severity", "deadline", "estimated", "replacement", "sources", "reviewedAt"],
+      "properties": {
+        "ruleId": { "type": "string" }, "purl": { "type": "string" }, "ecosystem": { "type": "string" }, "event": { "type": "string" },
+        "title": { "type": "string" }, "severity": { "type": "string" }, "deadline": { "type": "string" }, "estimated": { "type": "boolean" },
+        "replacement": { "$ref": "#/$defs/nullableString" }, "reviewedAt": { "$ref": "#/$defs/nullableString" },
+        "sources": { "$ref": "rule.v2.schema.json#/properties/sources" }, "datePrecision": { "enum": ["day", "month"] },
+        "daysLeft": { "type": "integer" }, "daysAgo": { "type": "integer" }
+      }
+    },
+    "upcoming": {
+      "type": "object", "required": ["asOf", "within", "until", "count", "items"],
+      "properties": {
+        "asOf": { "type": "string" }, "within": { "type": "string" }, "until": { "type": "string" }, "count": { "$ref": "#/$defs/count" },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/event", "required": ["daysLeft"] } }
+      }
+    },
+    "recent": {
+      "type": "object", "required": ["asOf", "within", "since", "count", "items"],
+      "properties": {
+        "asOf": { "type": "string" }, "within": { "type": "string" }, "since": { "type": "string" }, "count": { "$ref": "#/$defs/count" },
+        "items": { "type": "array", "items": { "$ref": "#/$defs/event", "required": ["daysAgo"] } }
+      }
+    },
+    "forecast": {
+      "type": "object", "required": ["schemaVersion", "root", "today", "until", "months", "groups", "affecting", "total"],
+      "properties": {
+        "schemaVersion": { "type": "string" }, "root": { "type": "string" }, "today": { "type": "string" }, "until": { "type": "string" },
+        "months": { "$ref": "#/$defs/count" }, "affecting": { "$ref": "#/$defs/count" }, "total": { "$ref": "#/$defs/count" },
+        "groups": { "type": "array", "items": {
+          "type": "object", "required": ["month", "events"], "properties": {
+            "month": { "type": "string" }, "events": { "type": "array", "items": {
+              "type": "object", "required": ["date", "ruleId", "ecosystem", "title", "severity", "source", "findings"],
+              "properties": {
+                "date": { "type": "string" }, "ruleId": { "type": "string" }, "ecosystem": { "type": "string" }, "title": { "type": "string" },
+                "severity": { "type": "string" }, "source": { "type": "string" }, "findings": { "type": "array", "items": { "type": "object" } }
+              }
+            } }
+          }
+        } }
+      }
+    },
+    "stale-finding": {
+      "type": "object", "required": ["ruleId", "ecosystem", "title", "reviewedAt", "reviewer", "ageDays", "maxReviewAgeDays", "daysUntilStale", "purl"],
+      "properties": {
+        "ruleId": { "type": "string" }, "ecosystem": { "type": "string" }, "title": { "type": "string" }, "reviewedAt": { "type": "string" },
+        "reviewer": { "type": "string" }, "ageDays": { "type": "integer" }, "maxReviewAgeDays": { "type": "integer" },
+        "daysUntilStale": { "type": "integer" }, "purl": { "type": "string" }, "reviewDue": { "type": "string" }, "checks": { "type": "object" }
+      }
+    },
+    "stale": {
+      "type": "object", "required": ["schemaVersion", "asOf", "olderThan", "soonWithin", "stale", "staleSoon", "counts"],
+      "properties": {
+        "schemaVersion": { "type": "string" }, "asOf": { "type": "string" }, "olderThan": { "$ref": "#/$defs/nullableString" }, "soonWithin": { "type": "string" },
+        "stale": { "type": "array", "items": { "$ref": "#/$defs/stale-finding" } }, "staleSoon": { "type": "array", "items": { "$ref": "#/$defs/stale-finding" } },
+        "counts": { "type": "object", "required": ["stale", "staleSoon", "fresh", "total"], "additionalProperties": { "$ref": "#/$defs/count" } }
+      }
+    },
+    "sources": {
+      "type": "object", "required": ["ruleId", "ecosystem", "purl", "event", "title", "summary", "severity", "reviewer", "reviewedAt", "observedAt", "sources"],
+      "properties": {
+        "ruleId": { "type": "string" }, "ecosystem": { "type": "string" }, "purl": { "type": "string" }, "event": { "type": "string" }, "title": { "type": "string" },
+        "summary": { "type": "string" }, "severity": { "type": "string" }, "reviewer": { "$ref": "#/$defs/nullableString" },
+        "reviewedAt": { "$ref": "#/$defs/nullableString" }, "observedAt": { "$ref": "#/$defs/nullableString" },
+        "sources": { "type": "array", "items": { "type": "object", "required": ["url"], "properties": { "url": { "type": "string" }, "status": { "type": "string" }, "health": { "type": "string" } } } }
+      }
+    },
+    "verify": {
+      "type": "object", "required": ["ok", "file", "status", "signer"],
+      "properties": {
+        "ok": { "const": true }, "file": { "type": "string" }, "status": { "const": "valid" }, "signer": { "$ref": "#/$defs/signer" },
+        "type": { "const": "artifact" }, "version": { "type": "string" }, "schemaVersion": { "type": "string" }, "sequence": { "type": ["integer", "null"] },
+        "ecosystem": { "$ref": "#/$defs/nullableString" }, "contentDigest": { "type": "string" }, "files": { "$ref": "#/$defs/count" }
+      },
+      "anyOf": [{ "required": ["type"] }, { "required": ["version", "schemaVersion", "sequence", "ecosystem", "contentDigest", "files"] }]
+    },
+    "update-target": {
+      "type": "object", "required": ["source", "version"], "properties": { "source": { "type": "string" }, "version": { "type": "string" } }
+    },
+    "update": {
+      "type": "object", "required": ["schemaVersion", "status", "from", "to"],
+      "properties": {
+        "schemaVersion": { "type": "string" }, "status": { "type": "string" }, "from": { "$ref": "#/$defs/update-target" }, "to": { "$ref": "#/$defs/update-target" },
+        "createdAt": { "$ref": "#/$defs/nullableString" }, "contentDigest": { "$ref": "#/$defs/nullableString" }, "signer": { "anyOf": [{ "$ref": "#/$defs/signer" }, { "type": "null" }] },
+        "rules": { "type": "object", "additionalProperties": {
+          "type": "object", "required": ["before", "after"], "properties": { "before": { "type": ["integer", "null"], "minimum": 0 }, "after": { "$ref": "#/$defs/count" } }
+        } },
+        "summary": { "type": "object", "required": ["totalBefore", "totalAfter", "delta"], "properties": {
+          "totalBefore": { "$ref": "#/$defs/count" }, "totalAfter": { "$ref": "#/$defs/count" }, "delta": { "type": "integer" }
+        } },
+        "cacheDirectory": { "type": "string" }, "skipped": { "type": "boolean" }
+      }
+    },
+    "diff-target": {
+      "type": "object", "required": ["description"], "properties": { "description": { "type": "string" }, "version": { "type": "string" } }
+    },
+    "diff": {
+      "type": "object", "required": ["schemaVersion", "from", "to", "summary", "added", "changed", "removed", "renamed"],
+      "properties": {
+        "schemaVersion": { "type": "string" }, "from": { "$ref": "#/$defs/diff-target" }, "to": { "$ref": "#/$defs/diff-target" },
+        "summary": { "type": "object", "required": ["totalFrom", "totalTo", "added", "changed", "removed", "renamed", "byEcosystem", "byEvent"],
+          "properties": {
+            "totalFrom": { "$ref": "#/$defs/count" }, "totalTo": { "$ref": "#/$defs/count" }, "added": { "$ref": "#/$defs/count" },
+            "changed": { "$ref": "#/$defs/count" }, "removed": { "$ref": "#/$defs/count" }, "renamed": { "$ref": "#/$defs/count" },
+            "byEcosystem": { "type": "object" }, "byEvent": { "type": "object" }
+          }
+        },
+        "added": { "$ref": "#/$defs/rules" }, "removed": { "$ref": "#/$defs/rules" },
+        "changed": { "type": "array", "items": { "type": "object", "required": ["id", "changes", "fromRule", "toRule"] } },
+        "renamed": { "type": "array", "items": { "type": "object", "required": ["fromId", "toId", "changes", "fromRule", "toRule"] } }
+      }
+    },
+    "data-status": {
+      "type": "object", "required": ["schemaVersion", "source", "version", "createdAt", "contentDigest", "reviewedThrough", "ageDays", "ageBasis", "staleAfterDays", "stale", "signer", "cacheDirectory", "warnings"],
+      "properties": {
+        "schemaVersion": { "type": "string" }, "source": { "enum": ["bundled", "cache", "pinned"] }, "version": { "type": "string" },
+        "createdAt": { "$ref": "#/$defs/nullableString" }, "contentDigest": { "$ref": "#/$defs/nullableString" }, "reviewedThrough": { "type": "string" },
+        "ageDays": { "type": "integer" }, "ageBasis": { "enum": ["createdAt", "reviewedThrough"] }, "staleAfterDays": { "type": "integer" },
+        "stale": { "type": "boolean" }, "signer": { "anyOf": [{ "$ref": "#/$defs/signer" }, { "type": "null" }] }, "cacheDirectory": { "type": "string" },
+        "warnings": { "$ref": "#/$defs/strings" }, "origin": { "enum": ["package", "cache"] }, "cachePath": { "type": "string" },
+        "hasRollback": { "type": "boolean" }, "rollbackVersion": { "$ref": "#/$defs/nullableString" }
+      }
+    },
+    "cache-info": {
+      "type": "object", "required": ["cacheDirectory", "empty"],
+      "properties": {
+        "cacheDirectory": { "type": "string" }, "empty": { "type": "boolean" }, "version": { "$ref": "#/$defs/nullableString" },
+        "createdAt": { "$ref": "#/$defs/nullableString" }, "fetchedAt": { "$ref": "#/$defs/nullableString" }, "totalSize": { "$ref": "#/$defs/count" },
+        "files": { "type": "array", "items": {
+          "type": "object", "required": ["path", "size"], "properties": { "path": { "type": "string" }, "size": { "$ref": "#/$defs/count" } }
+        } }
+      },
+      "if": { "properties": { "empty": { "const": false } } },
+      "then": { "required": ["version", "createdAt", "fetchedAt", "totalSize", "files"] }
+    },
+    "release-log": {
+      "type": "object", "required": ["schemaVersion", "releases"],
+      "properties": {
+        "schemaVersion": { "type": "string" }, "count": { "$ref": "#/$defs/count" },
+        "releases": { "type": "array", "items": {
+          "type": "object", "required": ["schemaVersion", "index", "version", "contentDigest", "bundleSha256", "createdAt", "previous", "hash"],
+          "properties": {
+            "schemaVersion": { "const": "ebb.data-release-log.v1" }, "index": { "type": "integer", "minimum": 1 },
+            "version": { "type": "string" }, "contentDigest": { "type": "string" }, "bundleSha256": { "type": "string" },
+            "createdAt": { "type": "string" }, "previous": { "type": "string" }, "hash": { "type": "string" }
+          }
+        } }
+      }
+    },
+    "validate": {
+      "type": "object", "required": ["valid", "file", "diagnostics"],
+      "properties": {
+        "valid": { "type": "boolean" }, "file": { "type": "string" }, "diagnostics": { "type": "array", "items": {
+          "type": "object", "required": ["id", "pointer", "file", "line", "message"],
+          "properties": {
+            "id": { "type": "string" }, "pointer": { "type": "string" }, "file": { "type": "string" }, "line": { "type": "integer" }, "message": { "type": "string" }
+          }
+        } }
+      }
+    }
+  }
+}

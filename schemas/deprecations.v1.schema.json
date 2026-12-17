@@ -5,6 +5,22 @@
   "required": ["entries", "frozen"],
   "additionalProperties": false,
   "properties": {
+    "contracts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["file", "pointer", "description", "replacement", "announcedIn", "removeIn"],
+        "additionalProperties": false,
+        "properties": {
+          "file": { "enum": ["api/cli.contract.json", "api/mcp.contract.json", "api/subpaths.contract.json"] },
+          "pointer": { "type": "string", "pattern": "^(?:/(?:[^~/]|~[01])*)*$" },
+          "description": { "type": "string", "minLength": 1 },
+          "replacement": { "type": "string", "minLength": 1 },
+          "announcedIn": { "$ref": "#/$defs/version" },
+          "removeIn": { "$ref": "#/$defs/version" }
+        }
+      }
+    },
     "entries": {
       "type": "array",
       "uniqueItems": true,

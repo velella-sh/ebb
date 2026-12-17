@@ -16,14 +16,56 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  contracts:
+    name: Public contracts
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm run build --silent
+      - name: Compare public snapshots with the pull request base
+        if: github.event_name == 'pull_request'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/releases?per_page=100" |
+            jq '[.[][] | select(.draft == false and .prerelease == false) | .tag_name]' > "$RUNNER_TEMP/ebb-releases.json"
+          report="$RUNNER_TEMP/ebb-contracts.txt"
+          status=0
+          node dist/tools/contracts/check.js "$BASE" "$RUNNER_TEMP/ebb-releases.json" > "$report" 2>&1 || status=$?
+          cat "$report"
+          {
+            echo '### Public contract changes'
+            echo '```text'
+            cat "$report"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit "$status"
+      - name: Verify snapshots and fixture outputs
+        if: ${{ !cancelled() }}
+        run: node --test "dist/tests/contracts/*.test.js"
+
   check:
     name: check (node 24)
+    needs: contracts
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
       contents: read
       actions: read
     steps:
+      - name: Require public contract checks
+        if: needs.contracts.result != 'success'
+        run: exit 1
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false

@@ -26,6 +26,7 @@ interface SurfaceDeprecation {
 
 interface Register {
   entries: Deprecation[];
+  contracts?: (Omit<Deprecation, "schema"> & { file: string })[];
   surfaces?: SurfaceDeprecation[];
   frozen: string[];
 }
@@ -48,6 +49,15 @@ export function parseRegister(value: unknown): Register {
     }
   }
   const surfaceIds = new Set<string>();
+  const contractPointers = new Set<string>();
+  for (const entry of value.contracts ?? []) {
+    const key = `${entry.file}#${entry.pointer}`;
+    if (contractPointers.has(key)) throw new Error(`Duplicate contract deprecation ${key}.`);
+    contractPointers.add(key);
+    if (compareStrictSemver(entry.announcedIn, entry.removeIn) >= 0) {
+      throw new Error(`Removal version for ${key} must follow its announcement version.`);
+    }
+  }
   for (const surface of value.surfaces ?? []) {
     if (surfaceIds.has(surface.id)) throw new Error(`Duplicate surface deprecation ${surface.id}.`);
     surfaceIds.add(surface.id);

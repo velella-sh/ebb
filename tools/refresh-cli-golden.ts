@@ -45,7 +45,17 @@ const commands = {
   "mcp-stdio": ["mcp"],
 } as const;
 
-export function cliGoldens(bin = "dist/src/bin.js", refresh = false): void {
+export function cliGoldens(
+  bin = "dist/src/bin.js",
+  refresh = false,
+  checkOutput?: (fixture: {
+    name: string;
+    command: string;
+    exit: number | null;
+    stdout: string;
+    stderr: string;
+  }) => void,
+): void {
   const entry = resolve(bin);
   const sourceLock = readFileSync(join(directory, "sources.lock.json"), "utf8");
   const packageVersion = (
@@ -94,6 +104,7 @@ if (process.argv[2] === "sources") {
     );
     for (const [name, args] of Object.entries(commands)) {
       for (const json of [false, true]) {
+        if (checkOutput && !json) continue;
         if (name === "validate-json-flag" && json) continue;
         mkdirSync(bundle, { recursive: true });
         writeFileSync(join(bundle, "bundle.json"), bytes);
@@ -144,7 +155,9 @@ if (process.argv[2] === "sources") {
         };
         const actual = `${JSON.stringify({ exit: result.status, stdout: normalize(result.stdout), stderr: normalize(result.stderr) }, null, 2)}\n`;
         const file = join(directory, `${name}.${json ? "json" : "text"}.golden.json`);
-        if (refresh) {
+        if (checkOutput) {
+          checkOutput({ name, command: args[0], exit: result.status, stdout: result.stdout, stderr: result.stderr });
+        } else if (refresh) {
           writeFileSync(file, actual);
         } else if (readFileSync(file, "utf8") !== actual) {
           throw new Error(`${file} differs:\n${actual}`);

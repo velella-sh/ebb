@@ -1,4 +1,5 @@
 import { wantsJson, writeCliError } from "../cli/errors.js";
+import { conformanceOptions } from "../cli/context.js";
 import { EbbError } from "../errors.js";
 import { readFile, writeFile } from "node:fs/promises";
 import { parseArgs } from "node:util";
@@ -40,12 +41,7 @@ export async function runConformance(
     }
     const { values } = parseArgs({
       args: args.slice(1, end),
-      options: {
-        report: { type: "string", default: "conformance-report.json" },
-        schemes: { type: "string" },
-        profiles: { type: "string" },
-        vectors: { type: "string" },
-      },
+      options: conformanceOptions,
     });
     const profiles = values.profiles?.split(",").filter(Boolean);
     const defaultVectors = ["matching", "events", "predictions", "aliases", "vers-edges", "dates", "replacements"];

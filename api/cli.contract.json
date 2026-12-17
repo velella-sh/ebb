@@ -1,0 +1,436 @@
+{
+  "commands": {
+    "as-of": {
+      "exitCodes": [
+        0,
+        1,
+        2
+      ],
+      "json": "result.v1",
+      "parser": "main"
+    },
+    "bridge": {
+      "exitCodes": [
+        0,
+        1,
+        2
+      ],
+      "json": "cli-output.v1#/$defs/bridge",
+      "parser": "main"
+    },
+    "cache": {
+      "exitCodes": [
+        0,
+        2
+      ],
+      "json": "cli-output.v1#/$defs/cache-info",
+      "parser": "main",
+      "subcommands": {
+        "clear": {
+          "verdict": true
+        },
+        "info": {
+          "json": "cli-output.v1#/$defs/cache-info"
+        },
+        "path": {}
+      }
+    },
+    "check": {
+      "exitCodes": [
+        0,
+        1,
+        2
+      ],
+      "json": "result.v1",
+      "parser": "main"
+    },
+    "check-all": {
+      "exitCodes": [
+        0,
+        1,
+        2
+      ],
+      "json": "cli-output.v1#/$defs/check-all",
+      "parser": "main"
+    },
+    "conformance": {
+      "exitCodes": [
+        0,
+        1,
+        2
+      ],
+      "options": {
+        "help": {
+          "short": "h",
+          "type": "boolean"
+        }
+      },
+      "subcommands": {
+        "consumer": {
+          "options": {
+            "profiles": {
+              "type": "string"
+            },
+            "report": {
+              "default": "conformance-report.json",
+              "type": "string"
+            },
+            "schemes": {
+              "type": "string"
+            },
+            "vectors": {
+              "type": "string"
+            }
+          }
+        },
+        "producer": {}
+      }
+    },
+    "data-status": {
+      "exitCodes": [
+        0,
+        1,
+        2
+      ],
+      "json": "cli-output.v1#/$defs/data-status",
+      "parser": "main"
+    },
+    "diff": {
+      "exitCodes": [
+        0,
+        2
+      ],
+      "json": "cli-output.v1#/$defs/diff",
+      "parser": "main"
+    },
+    "forecast": {
+      "exitCodes": [
+        0,
+        2
+      ],
+      "json": "cli-output.v1#/$defs/forecast",
+      "parser": "main"
+    },
+    "freshness": {
+      "exitCodes": [
+        0,
+        1,
+        2
+      ],
+      "json": "cli-output.v1#/$defs/data-status",
+      "parser": "main"
+    },
+    "help": {
+      "exitCodes": [
+        0,
+        2
+      ],
+      "parser": "main"
+    },
+    "mcp": {
+      "exitCodes": [
+        0,
+        1,
+        2
+      ],
+      "parser": "main"
+    },
+    "recent": {
+      "exitCodes": [
+        0,
+        2
+      ],
+      "json": "cli-output.v1#/$defs/recent",
+      "parser": "main"
+    },
+    "release-log": {
+      "exitCodes": [
+        0,
+        1,
+        2
+      ],
+      "json": "cli-output.v1#/$defs/release-log",
+      "parser": "main"
+    },
+    "replace": {
+      "exitCodes": [
+        0,
+        1,
+        2
+      ],
+      "json": "cli-output.v1#/$defs/replacement",
+      "parser": "main"
+    },
+    "replacement": {
+      "exitCodes": [
+        0,
+        1,
+        2
+      ],
+      "json": "cli-output.v1#/$defs/replacement",
+      "parser": "main"
+    },
+    "rules": {
+      "exitCodes": [
+        0,
+        2
+      ],
+      "json": "cli-output.v1#/$defs/rules",
+      "parser": "main"
+    },
+    "sbom": {
+      "exitCodes": [
+        0,
+        2
+      ],
+      "options": {
+        "format": {
+          "type": "string"
+        },
+        "help": {
+          "short": "h",
+          "type": "boolean"
+        },
+        "out": {
+          "type": "string"
+        },
+        "predictions": {
+          "type": "boolean"
+        }
+      },
+      "subcommands": {
+        "enrich": {}
+      }
+    },
+    "sources": {
+      "exitCodes": [
+        0,
+        2
+      ],
+      "json": "cli-output.v1#/$defs/sources",
+      "parser": "main"
+    },
+    "sources-of": {
+      "exitCodes": [
+        0,
+        2
+      ],
+      "json": "cli-output.v1#/$defs/sources",
+      "parser": "main"
+    },
+    "stale": {
+      "exitCodes": [
+        0,
+        1,
+        2
+      ],
+      "json": "cli-output.v1#/$defs/stale",
+      "parser": "main"
+    },
+    "status": {
+      "exitCodes": [
+        0,
+        1,
+        2
+      ],
+      "json": "cli-output.v1#/$defs/data-status",
+      "parser": "main"
+    },
+    "upcoming": {
+      "exitCodes": [
+        0,
+        1,
+        2
+      ],
+      "json": "cli-output.v1#/$defs/upcoming",
+      "parser": "main"
+    },
+    "update": {
+      "exitCodes": [
+        0,
+        1,
+        2
+      ],
+      "json": "cli-output.v1#/$defs/update",
+      "parser": "main"
+    },
+    "validate": {
+      "exitCodes": [
+        0,
+        1,
+        2
+      ],
+      "jsonFormat": "cli-output.v1#/$defs/validate",
+      "options": {
+        "format": {
+          "default": "text",
+          "type": "string"
+        },
+        "help": {
+          "short": "h",
+          "type": "boolean"
+        },
+        "kind": {
+          "type": "string"
+        }
+      }
+    },
+    "verify": {
+      "exitCodes": [
+        0,
+        2
+      ],
+      "json": "cli-output.v1#/$defs/verify",
+      "parser": "main"
+    },
+    "version": {
+      "exitCodes": [
+        0,
+        2
+      ],
+      "parser": "main"
+    },
+    "versions": {
+      "exitCodes": [
+        0,
+        2
+      ],
+      "json": "cli-output.v1#/$defs/versions",
+      "parser": "main"
+    }
+  },
+  "jsonError": "cli-output.v1#/$defs/error",
+  "options": {
+    "allow-downgrade": {
+      "default": false,
+      "type": "boolean"
+    },
+    "as-of": {
+      "type": "string"
+    },
+    "channel": {
+      "type": "string"
+    },
+    "check": {
+      "default": false,
+      "type": "boolean"
+    },
+    "color": {
+      "default": false,
+      "type": "boolean"
+    },
+    "countdown": {
+      "default": false,
+      "type": "boolean"
+    },
+    "data-version": {
+      "type": "string"
+    },
+    "ecosystem": {
+      "type": "string"
+    },
+    "event": {
+      "type": "string"
+    },
+    "fail-on": {
+      "type": "string"
+    },
+    "fail-on-eol-found": {
+      "default": false,
+      "type": "boolean"
+    },
+    "fail-within": {
+      "type": "string"
+    },
+    "fetch": {
+      "default": false,
+      "type": "boolean"
+    },
+    "format": {
+      "type": "string"
+    },
+    "from": {
+      "type": "string"
+    },
+    "help": {
+      "default": false,
+      "short": "h",
+      "type": "boolean"
+    },
+    "if-older-than": {
+      "type": "string"
+    },
+    "json": {
+      "default": false,
+      "type": "boolean"
+    },
+    "lookahead": {
+      "type": "string"
+    },
+    "lts-only": {
+      "default": false,
+      "type": "boolean"
+    },
+    "max-age": {
+      "type": "string"
+    },
+    "min-confidence": {
+      "type": "string"
+    },
+    "months": {
+      "type": "string"
+    },
+    "no-color": {
+      "default": false,
+      "type": "boolean"
+    },
+    "no-hint": {
+      "default": false,
+      "type": "boolean"
+    },
+    "offline": {
+      "default": false,
+      "type": "boolean"
+    },
+    "older-than": {
+      "type": "string"
+    },
+    "print-config": {
+      "type": "string"
+    },
+    "purl": {
+      "type": "string"
+    },
+    "quiet": {
+      "default": false,
+      "short": "q",
+      "type": "boolean"
+    },
+    "rollback": {
+      "default": false,
+      "type": "boolean"
+    },
+    "self-test": {
+      "default": false,
+      "type": "boolean"
+    },
+    "signature": {
+      "type": "string"
+    },
+    "since": {
+      "type": "string"
+    },
+    "version": {
+      "default": false,
+      "short": "v",
+      "type": "boolean"
+    },
+    "within": {
+      "type": "string"
+    }
+  },
+  "outputDefaults": {
+    "fail-on": "deprecated",
+    "format": "text"
+  }
+}

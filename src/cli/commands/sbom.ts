@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { EbbError } from "../../errors.js";
 import { writeCliError } from "../errors.js";
-import type { CliIo } from "../context.js";
+import { sbomOptions, type CliIo } from "../context.js";
 
 const sbomUsage = "Usage: ebb sbom enrich <file> [--out <file>] [--format cyclonedx|spdx] [--predictions]";
 
@@ -11,12 +11,7 @@ export async function runSbom(args: string[], io: CliIo): Promise<number> {
   try {
     const { values, positionals } = parseArgs({
       args,
-      options: {
-        out: { type: "string" },
-        format: { type: "string" },
-        predictions: { type: "boolean" },
-        help: { type: "boolean", short: "h" },
-      },
+      options: sbomOptions,
       allowPositionals: true,
     });
     if (values.help) {

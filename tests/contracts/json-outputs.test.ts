@@ -1,0 +1,140 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { describe, it, test } from "node:test";
+import { Ajv2020, type AnySchema } from "ajv/dist/2020.js";
+import { McpServer } from "../../src/mcp/index.js";
+import type {
+  McpResourceDefinition,
+  McpResourceResult,
+  McpToolDefinition,
+  McpToolResult,
+} from "../../src/mcp/types.js";
+import { commands, standaloneCommands } from "../../src/cli/contract.js";
+import { cliGoldens } from "../../tools/refresh-cli-golden.js";
+import { rpc } from "../../tools/contracts/mcp.js";
+
+const ajv = new Ajv2020({ strict: false, validateFormats: false, allErrors: true });
+
+function validateJson(schema: AnySchema, value: unknown, label: string): void {
+  const validate = ajv.compile(schema);
+  assert.ok(validate(value), `${label}: ${ajv.errorsText(validate.errors)}`);
+}
+
+test("every CLI command with JSON output validates against its named schema", () => {
+  for (const name of ["result.v1", "rule.v2", "cli-output.v1"]) {
+    ajv.addSchema(JSON.parse(readFileSync(`schemas/${name}.schema.json`, "utf8")));
+  }
+  const schemaUrl = (reference: string) => {
+    const [name, pointer] = reference.split("#");
+    return `https://github.com/velella-sh/ebb/schemas/${name}.schema.json${pointer ? `#${pointer}` : ""}`;
+  };
+  const contracts = new Map(
+    Object.entries(commands).flatMap(([name, command]) => (command.json ? [[name, command.json]] : [])),
+  );
+  contracts.set("validate", standaloneCommands.validate.jsonFormat);
+  const seen = new Set<string>();
+  cliGoldens(undefined, false, ({ name, command, exit, stdout, stderr }) => {
+    const reference = contracts.get(command);
+    if (!reference || name === "cache-path" || name === "cache-clear") return;
+    if (name === "update") {
+      assert.equal(exit, 1);
+      validateJson({ $ref: schemaUrl("cli-output.v1#/$defs/error") }, JSON.parse(stderr), name);
+      return;
+    }
+    assert.ok(exit === 0 || exit === 1, `${name} failed: ${stderr}`);
+    validateJson({ $ref: schemaUrl(reference) }, JSON.parse(stdout), name);
+    seen.add(command);
+  });
+  assert.deepEqual(seen, new Set(contracts.keys()));
+});
+
+describe("MCP tool structured output and outputSchema validation", () => {
+  const server = new McpServer();
+
+  it("every registered tool declares an outputSchema", async () => {
+    const resp = await server.handleMessage({
+      jsonrpc: "2.0",
+      id: 1,
+      method: "tools/list",
+    });
+
+    assert.ok(resp && resp.result);
+    const tools = (resp.result as { tools: McpToolDefinition[] }).tools;
+    assert.equal(tools.length, 10);
+    assert.deepEqual(tools.map((tool) => tool.name).sort(), toolCalls.map((fixture) => fixture.name).sort());
+
+    for (const tool of tools) {
+      assert.ok(tool.outputSchema, `Tool "${tool.name}" must declare an outputSchema in its tool definition`);
+      assert.equal(tool.outputSchema.type, "object", `Tool "${tool.name}" outputSchema must be of type object`);
+    }
+  });
+
+  const toolCalls: Array<{ name: string; args: Record<string, unknown> }> = [
+    { name: "check", args: { purl: "pkg:npm/request@2.88.2" } },
+    { name: "check_all", args: { items: ["pkg:npm/request@2.88.2"] } },
+    { name: "check_install", args: { command: "npm install request@2.88.2" } },
+    { name: "diff", args: { from: "bundled", to: "active", format: "json" } },
+    { name: "pick_version", args: { purl: "node", as_of: "2026-11-15" } },
+    { name: "predict_eol", args: { purl: "pkg:generic/golang", version: "1.26.0" } },
+    { name: "replacement_for", args: { purl: "pkg:npm/request", version: "2.88.2" } },
+    {
+      name: "runtime_support",
+      args: { purl: "pkg:pypi/django", version: "5.1.3", runtimePurl: "pkg:generic/python", runtimeVersion: "3.13" },
+    },
+    { name: "sources_of", args: { ruleId: "npm.package.request.deprecated" } },
+    { name: "upcoming", args: { as_of: "2026-01-01" } },
+  ];
+
+  for (const { name, args } of toolCalls) {
+    it(`validates structuredContent of tool "${name}" against its declared outputSchema`, async () => {
+      const listResp = await server.handleMessage({
+        jsonrpc: "2.0",
+        id: `list-${name}`,
+        method: "tools/list",
+      });
+      const tools = (listResp?.result as { tools: McpToolDefinition[] }).tools;
+      const toolDef = tools.find((t) => t.name === name);
+      assert.ok(toolDef && toolDef.outputSchema);
+
+      validateJson(toolDef.inputSchema, args, `input of ${name}`);
+
+      const callResp = await server.handleMessage({
+        jsonrpc: "2.0",
+        id: `call-${name}`,
+        method: "tools/call",
+        params: { name, arguments: args },
+      });
+
+      assert.ok(callResp && callResp.result);
+      const toolResult = callResp.result as McpToolResult;
+      assert.equal(toolResult.isError, false);
+
+      // 1. Text output must be preserved for older clients
+      assert.ok(toolResult.content.length > 0);
+      assert.equal(toolResult.content[0]?.type, "text");
+      assert.ok((toolResult.content[0]?.text.length ?? 0) > 0);
+
+      // 2. Structured content must be returned
+      assert.ok(toolResult.structuredContent, `Tool "${name}" must return structuredContent next to text content`);
+
+      // 3. Structured content must validate against declared outputSchema
+      validateJson(toolDef.outputSchema, toolResult.structuredContent, `output of ${name}`);
+    });
+  }
+
+  it("validates each JSON resource's decoded content", async () => {
+    const { resources } = (await rpc(server, "resources/list")) as { resources: McpResourceDefinition[] };
+    for (const { uri, mimeType } of resources) {
+      if (mimeType !== "application/json") continue;
+      const schema = server.getResource(uri)?.contentSchema;
+      assert.ok(schema, `Missing content schema for ${uri}`);
+      const { contents } = (await rpc(server, "resources/read", { uri })) as McpResourceResult;
+      assert.ok(contents.length > 0);
+      for (const content of contents) {
+        assert.equal(content.mimeType, mimeType);
+        assert.ok(content.text);
+        validateJson(schema, JSON.parse(content.text), uri);
+      }
+    }
+  });
+});
