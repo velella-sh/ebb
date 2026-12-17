@@ -37,6 +37,7 @@ export const commandOptions = {
   fetch: { type: "boolean", default: false },
   color: { type: "boolean", default: false },
   "no-color": { type: "boolean", default: false },
+  "no-hint": { type: "boolean", default: false },
   offline: { type: "boolean", default: false },
   from: { type: "string" },
   quiet: { type: "boolean", short: "q", default: false },
