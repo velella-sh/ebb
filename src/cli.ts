@@ -99,7 +99,7 @@ export async function runCli(
     noColor: Boolean(values["no-color"]),
   });
   const colors = createColors(enableColor);
-  const noHint = Boolean(values["no-hint"]);
+  const noHint = false;
   const failOn = values["fail-on"] ?? outputDefaults["fail-on"];
   const minConfidence = values["min-confidence"] as string | undefined;
   if (minConfidence !== undefined) {
