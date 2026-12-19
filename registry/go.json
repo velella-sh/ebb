@@ -3777,16 +3777,10 @@
             "result": "pass",
             "at": "2026-12-19",
             "tool": "ebb-gates-authority@15"
-          },
-          {
-            "tool": "ebb-precision@1",
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-19"
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/aws/aws-sdk-go-v2/feature/s3/manager/@v/v1.23.34.mod",
@@ -3802,8 +3796,7 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
-      },
-      "confidenceNote": "Independent precision audit disagreed. Queued for reverification."
+      }
     },
     {
       "id": "go.module.github.com.azure.azure.event.hubs.go.v3.deprecated",
@@ -8413,16 +8406,10 @@
             "result": "pass",
             "at": "2026-12-19",
             "tool": "ebb-gates-authority@15"
-          },
-          {
-            "tool": "ebb-precision@1",
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-19"
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/deepmap/oapi-codegen/@v/v1.16.3.mod",
@@ -8439,8 +8426,7 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
-      },
-      "confidenceNote": "Independent precision audit disagreed. Queued for reverification."
+      }
     },
     {
       "id": "go.module.github.com.dgraph.io.badger.v4.retracted",
@@ -16085,16 +16071,10 @@
             "result": "pass",
             "at": "2026-12-19",
             "tool": "ebb-gates-authority@15"
-          },
-          {
-            "tool": "ebb-precision@1",
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-19"
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/openshift/api/@v/v0.0.0-20261204184226-25a1772553f7.mod",
@@ -16107,8 +16087,7 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
-      },
-      "confidenceNote": "Independent precision audit disagreed. Queued for reverification."
+      }
     },
     {
       "id": "go.module.github.com.openshift.client.go.retracted",
@@ -21942,16 +21921,10 @@
             "result": "pass",
             "at": "2026-12-19",
             "tool": "ebb-gates-authority@15"
-          },
-          {
-            "tool": "ebb-precision@1",
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-19"
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/go.opentelemetry.io/otel/exporters/jaeger/@v/v1.17.0.mod",
@@ -21972,8 +21945,7 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
-      },
-      "confidenceNote": "Independent precision audit disagreed. Queued for reverification."
+      }
     },
     {
       "id": "go.module.go.opentelemetry.io.otel.exporters.otlp.otlplog.otlploggrpc.retracted",

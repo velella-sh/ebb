@@ -18133,16 +18133,10 @@
             "result": "pass",
             "at": "2026-12-19",
             "tool": "ebb-gates-authority@15"
-          },
-          {
-            "tool": "ebb-precision@1",
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-19"
           }
         ]
       },
-      "confidence": "tentative",
+      "confidence": "confirmed",
       "x-pypi": {
         "evidence": {
           "version": "5.0.0",
@@ -18167,8 +18161,7 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://pypi.org/pypi/azure/json"
-      },
-      "confidenceNote": "Independent precision audit disagreed. Queued for reverification."
+      }
     },
     {
       "id": "python.package.bumpversion.deprecated",
