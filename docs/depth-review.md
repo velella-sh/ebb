@@ -26,7 +26,7 @@ The [date benchmark](accuracy.md) compares aligned dates, including agreement at
 
 ## Maintenance and automation
 
-[Successor evidence](https://github.com/velella-sh/ebb/blob/6edd7425ad883deaf73f6b44a72577c25398ad94/metrics/coverage/successors.json) shows 1566 structured successors at v0.2.7 and 1579 in the candidate. Another 1147 rules have evidence of absence and 338 remain unresolved. The unresolved count measures outstanding review work. Maintainer hours and monetary costs are unavailable.
+On 2026-12-19, [successor evidence](https://github.com/velella-sh/ebb/blob/6edd7425ad883deaf73f6b44a72577c25398ad94/metrics/coverage/successors.json) showed 1566 structured successors at v0.2.7 and 1579 in the candidate. Another 1147 rules have evidence of absence and 338 remain unresolved. The unresolved count measures outstanding review work. Maintainer hours and monetary costs are unavailable.
 
 The [weekly pipeline summary](https://github.com/velella-sh/ebb/blob/6edd7425ad883deaf73f6b44a72577c25398ad94/metrics/pipeline/summary.json) ending 2026-12-19 reports 48 runs, 0 reruns, 0 automatic repairs and 1 disabled importer. Per-release automation costs are unavailable.
 

@@ -126,7 +126,7 @@ The [date benchmark](accuracy.md) compares aligned dates, including agreement at
 
 ## Maintenance and automation
 
-[Successor evidence](${metrics}/coverage/successors.json) shows ${review.previous} structured successors at v0.2.7 and ${review.structured} in the candidate. Another ${review.sourcedAbsence} rules have evidence of absence and ${review.unresolved} remain unresolved. The unresolved count measures outstanding review work. Maintainer hours and monetary costs are unavailable.
+On 2026-12-19, [successor evidence](${metrics}/coverage/successors.json) showed ${review.previous} structured successors at v0.2.7 and ${review.structured} in the candidate. Another ${review.sourcedAbsence} rules have evidence of absence and ${review.unresolved} remain unresolved. The unresolved count measures outstanding review work. Maintainer hours and monetary costs are unavailable.
 
 The [weekly pipeline summary](${metrics}/pipeline/summary.json) ending ${review.weekEnding} reports ${review.runs} runs, ${review.reruns} reruns, ${review.automaticFixes} automatic repairs and ${review.disabled} disabled importer. Per-release automation costs are unavailable.
 
