@@ -1,0 +1,20 @@
+diff --git a/conformance_adapter.py b/conformance_adapter.py
+index 543540b..c48ee29 100644
+--- a/conformance_adapter.py
++++ b/conformance_adapter.py
+@@ -3,2 +3,3 @@
+ import json
++import re
+ import sys
+@@ -54,5 +55,10 @@ def answer(request: dict) -> dict:
+     )
++    version = query["version"]
++    # Ubuntu release labels use YY.MM, including a zero-padded month.
++    if query["purl"] == "pkg:generic/ubuntu" and re.fullmatch(r"[0-9]{2}\.(0[1-9]|1[0-2])", version):
++        year, month = version.split(".")
++        version = f"{int(year)}.{int(month)}.0"
+     result = reader.check(
+         query["purl"],
+-        query["version"],
++        version,
+         query["asOf"],
