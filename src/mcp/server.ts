@@ -17,7 +17,7 @@ export const LATEST_PROTOCOL_VERSION = "2024-11-05";
 
 const installed = readInstalledPackageMeta();
 export const SERVER_NAME = installed.name;
-/** Version reported in initialize; always taken from the installed package.json. */
+/** Version reported in initialize; from the installed package or the JSR release. */
 export const SERVER_VERSION = installed.version;
 
 const resultContext = {
