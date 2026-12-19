@@ -62,6 +62,11 @@ jobs:
             (.tampered | "\(.sha256)  \(.file)")
           ' capture.json > checksums.txt
           sha256sum --strict --check checksums.txt
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: conformance-candidate
+          path: ${{ runner.temp }}/conformance/ebb-conformance-*.tar.gz*
+          if-no-files-found: error
   publish:
     if: ((github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == format('refs/tags/{0}', inputs.tag) && startsWith(inputs.tag, 'v')) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')
     runs-on: ubuntu-latest

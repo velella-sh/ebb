@@ -29,11 +29,15 @@ A consumer that offers a historical projection MUST interpret `asOf` as a valid 
 
 An explicit reference day MUST be a real Gregorian calendar day written `YYYY-MM-DD`. A timestamp with a time, UTC designator, or numeric offset is invalid. The consumer MUST report invalid input for malformed or impossible reference days. A rule whose `provenance.observedAt` equals `asOf` is visible to the historical projection. [Proposal 0008](https://velella.sh/ebb/spec/proposals/0008-calendar-days/)
 
+The portable adapter represents invalid input here as `invalid-date`, with null event and deadline and an empty list of rule IDs. This includes timestamps at midnight UTC.
+
 For example, the Ebb historical projection for Node.js 22 retains `scheduled` on 29 April 2027 and returns a projected `end-of-life` on 30 April 2027. Both evaluate the unchanged `scheduled-end-of-life` source rule. A fixed-snapshot evaluation continues to show its stored scheduled event and uses its deadline for the countdown.
 
 ### ELF-MATCH-06
 
 A consumer MAY use a published, reviewed alias table to resolve different PURLs for the same component. It MUST preserve the data's stored PURL, version range and rule ID when evaluating an alias. For example, Ebb can look up `pkg:github/nodejs/node` against the stored identity `pkg:generic/nodejs`. CPE and endoflife.date product metadata are optional; consumers may ignore them. [Alias table and identifier policy](https://velella.sh/ebb/identifiers/)
+
+In the reviewed alias profile, a matching rule for the queried identity takes precedence over a rule reached through an alias. The `alias-prefers-direct-rule` example returns only the direct match.
 
 ### ELF-MATCH-07
 
