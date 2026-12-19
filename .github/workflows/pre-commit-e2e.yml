@@ -54,7 +54,8 @@ jobs:
           HOOK_REPO=$(mktemp -d)
           git clone --quiet "$GITHUB_WORKSPACE" "$HOOK_REPO"
           cp -R "$GITHUB_WORKSPACE/dist" "$HOOK_REPO/dist"
-          git -C "$HOOK_REPO" add -f dist
+          cp "$GITHUB_WORKSPACE"/registry/*.json "$HOOK_REPO/registry/"
+          git -C "$HOOK_REPO" add -f dist registry/*.json
           git -C "$HOOK_REPO" -c user.name="Ebb E2E Test" -c user.email="test@velella.sh" \
             commit --quiet -m "Package the workflow build"
           HOOK_COMMIT=$(git -C "$HOOK_REPO" rev-parse HEAD)
