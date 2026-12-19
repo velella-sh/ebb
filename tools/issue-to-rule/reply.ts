@@ -15,7 +15,15 @@ export function api(path: string, data?: object, method = "POST") {
     execFileSync(
       "gh",
       ["api", "repos/" + process.env.GITHUB_REPOSITORY + "/" + path, ...(data ? ["-X", method, "--input", "-"] : [])],
-      { input: JSON.stringify(data), encoding: "utf8", maxBuffer: 16000000 },
+      {
+        input: JSON.stringify(data),
+        encoding: "utf8",
+        maxBuffer: 16000000,
+        env:
+          path.startsWith("issues/") && process.env.EBB_ISSUE_TOKEN
+            ? { ...process.env, GH_TOKEN: process.env.EBB_ISSUE_TOKEN }
+            : process.env,
+      },
     ),
   );
 }

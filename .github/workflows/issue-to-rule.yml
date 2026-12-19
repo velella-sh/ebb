@@ -4,6 +4,7 @@ on:
     types: [opened, edited, labeled, reopened]
 permissions:
   contents: read
+  issues: write
 concurrency:
   group: issue-rule-${{ github.event.issue.number }}
   cancel-in-progress: false
@@ -26,4 +27,5 @@ jobs:
       - run: npm run build --silent
       - env:
           GH_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
+          EBB_ISSUE_TOKEN: ${{ github.token }}
         run: node dist/tools/issue-to-rule/open.js

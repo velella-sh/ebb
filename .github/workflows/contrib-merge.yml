@@ -54,7 +54,7 @@ jobs:
       contents: read
       pull-requests: read
       actions: read
-      issues: read
+      issues: write
       checks: write
       statuses: read
     env:
@@ -95,6 +95,7 @@ jobs:
         if: steps.inspect.outputs.eligible == 'true'
         env:
           GH_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
+          EBB_ISSUE_TOKEN: ${{ github.token }}
         run: node dist/tools/contrib/merge.js publish
       - name: Prepare bot provenance on updated main
         if: steps.merge.outputs.merged && !steps.merge.outputs.issue

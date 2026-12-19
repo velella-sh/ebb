@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { existsSync, appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { origin, verifyIssue } from "../issue-to-rule/verify.js";
-import { comment, resolution } from "../issue-to-rule/reply.js";
+import { api as issueApi, comment, resolution } from "../issue-to-rule/reply.js";
 import { history } from "../precision/report.js";
 import { git } from "../safety/git.js";
 import { ledger, remaining } from "./author.js";
@@ -153,7 +153,7 @@ function publish(number: number, head: string) {
     const body = resolution(decision.ids[0], merged.sha, decision.carried);
     if (body && origin(pr.head.ref).issue.number === decision.issue) {
       comment(decision.issue, body);
-      api("issues/" + decision.issue, { state: "closed", state_reason: "completed" }, "PATCH");
+      issueApi("issues/" + decision.issue, { state: "closed", state_reason: "completed" }, "PATCH");
     }
   }
   appendFileSync(process.env.GITHUB_OUTPUT!, "merged=" + merged.sha + "\n");
