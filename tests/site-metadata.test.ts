@@ -105,7 +105,7 @@ test("built lifecycle pages publish unique canonical metadata and generated shar
       assert.equal(data.name, decoded(title));
       assert.equal(data.description, description);
       assert.equal(data.version, process.env.EBB_SITE_VERSION);
-      assert.equal(data.identifier, isProduct ? "pkg:generic/nodejs" : "nodejs.runtime.eol-20");
+      assert.equal(data.identifier, isProduct ? "pkg:github/nodejs/node" : "nodejs.runtime.eol-20");
     }
     if (route.startsWith("products/by-")) {
       const lists = structured.filter((entry) => entry["@type"] === "ItemList");
