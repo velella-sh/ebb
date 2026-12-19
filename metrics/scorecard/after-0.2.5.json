@@ -1,0 +1,471 @@
+{
+  "date": "2026-12-19T12:56:50Z",
+  "repo": {
+    "name": "github.com/velella-sh/ebb",
+    "commit": "5f37a3e7b65c4391b1276d493fa7208cbf569638"
+  },
+  "scorecard": {
+    "version": "v5.7.0",
+    "commit": "d7552fb3cdc05e9f6426177d3328887304fce554"
+  },
+  "score": 7.8,
+  "checks": [
+    {
+      "name": "Maintained",
+      "score": 0,
+      "reason": "project was created within the last 90 days. Please review its contents carefully",
+      "details": [
+        "Warn: Repository was created within the last 90 days."
+      ],
+      "documentation": {
+        "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#maintained",
+        "short": "Determines if the project is \"actively maintained\"."
+      }
+    },
+    {
+      "name": "Dependency-Update-Tool",
+      "score": 10,
+      "reason": "update tool detected",
+      "details": [
+        "Info: detected update tool: Dependabot: .github/dependabot.yml:1"
+      ],
+      "documentation": {
+        "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#dependency-update-tool",
+        "short": "Determines if the project uses a dependency update tool."
+      }
+    },
+    {
+      "name": "Code-Review",
+      "score": 0,
+      "reason": "Found 0/20 approved changesets -- score normalized to 0",
+      "details": null,
+      "documentation": {
+        "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#code-review",
+        "short": "Determines if the project requires human code review before pull requests (aka merge requests) are merged."
+      }
+    },
+    {
+      "name": "Security-Policy",
+      "score": 10,
+      "reason": "security policy file detected",
+      "details": [
+        "Info: security policy file detected: .github/SECURITY.md:1",
+        "Info: Found linked content: .github/SECURITY.md:1",
+        "Info: Found disclosure, vulnerability, and/or timelines in security policy: .github/SECURITY.md:1",
+        "Info: Found text in security policy: .github/SECURITY.md:1"
+      ],
+      "documentation": {
+        "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#security-policy",
+        "short": "Determines if the project has published a security policy."
+      }
+    },
+    {
+      "name": "Dangerous-Workflow",
+      "score": 10,
+      "reason": "no dangerous workflow patterns detected",
+      "details": null,
+      "documentation": {
+        "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#dangerous-workflow",
+        "short": "Determines if the project's GitHub Action workflows avoid dangerous patterns."
+      }
+    },
+    {
+      "name": "CII-Best-Practices",
+      "score": 5,
+      "reason": "badge detected: Passing",
+      "details": null,
+      "documentation": {
+        "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#cii-best-practices",
+        "short": "Determines if the project has an OpenSSF (formerly CII) Best Practices Badge."
+      }
+    },
+    {
+      "name": "Signed-Releases",
+      "score": 8,
+      "reason": "5 out of the last 5 releases have a total of 6 signed artifacts.",
+      "details": [
+        "Info: signed release artifact: size-and-scale-0.2.5.json.sigstore.json: https://github.com/velella-sh/ebb/releases/tag/v0.2.5",
+        "Info: signed release artifact: ebb-conformance-0.2.4.tar.gz.sigstore.json: https://github.com/velella-sh/ebb/releases/tag/v0.2.4",
+        "Info: signed release artifact: ebb-conformance-0.2.3.tar.gz.sigstore.json: https://github.com/velella-sh/ebb/releases/tag/v0.2.3",
+        "Info: signed release artifact: ebb-conformance-0.2.2.tar.gz.sigstore.json: https://github.com/velella-sh/ebb/releases/tag/v0.2.2",
+        "Info: signed release artifact: repos.json.sigstore.json: https://github.com/velella-sh/ebb/releases/tag/repo-scan-2026-12-05",
+        "Info: provenance for release artifact: velella-ebb-0.2.5.tgz.intoto.jsonl: https://github.com/velella-sh/ebb/releases/tag/v0.2.5",
+        "Warn: release artifact v0.2.4 does not have provenance: https://api.github.com/repos/velella-sh/ebb/releases/480823483",
+        "Warn: release artifact v0.2.3 does not have provenance: https://api.github.com/repos/velella-sh/ebb/releases/480393281",
+        "Warn: release artifact v0.2.2 does not have provenance: https://api.github.com/repos/velella-sh/ebb/releases/472129622",
+        "Warn: release artifact repo-scan-2026-12-05 does not have provenance: https://api.github.com/repos/velella-sh/ebb/releases/470307762"
+      ],
+      "documentation": {
+        "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#signed-releases",
+        "short": "Determines if the project cryptographically signs release artifacts."
+      }
+    },
+    {
+      "name": "Token-Permissions",
+      "score": 10,
+      "reason": "GitHub workflow tokens follow principle of least privilege",
+      "details": [
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/_e2e.yml:17",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/_importer.yml:119",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/_importer.yml:161",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/_importer.yml:422",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/_importer.yml:46",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/_importer.yml:88",
+        "Info: jobLevel 'pull-requests' permission set to 'read': .github/workflows/_wait-for-data.yml:19",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/_wait-for-data.yml:18",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/accuracy-bench.yml:89",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/accuracy-bench.yml:115",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/accuracy-bench.yml:24",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/action-canary.yml:144",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/action-canary.yml:193",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/actions-top.yml:39",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/actions-top.yml:19",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/aliases.yml:23",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/archive-sources.yml:26",
+        "Info: jobLevel 'pull-requests' permission set to 'read': .github/workflows/archive-sources.yml:27",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/archive-sources.yml:94",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/ci.yml:63",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/ci.yml:64",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/ci.yml:227",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/codeql.yml:17",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/codeql.yml:18",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/conformance-asset.yml:69",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/conformance-asset.yml:70",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/coverage-report.yml:34",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/coverage-report.yml:35",
+        "Info: jobLevel 'issues' permission set to 'read': .github/workflows/coverage-report.yml:36",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/coverage-report.yml:121",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/cutoff-record.yml:91",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/cutoff-record.yml:142",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/cutoff-report.yml:45",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/data-release.yml:40",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/data-release.yml:38",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/data-release.yml:583",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/data-revert.yml:85",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/declare-outreach.yml:20",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/declared-importer.yml:16",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/deploy-site.yml:33",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/deploy-site.yml:34",
+        "Info: jobLevel 'issues' permission set to 'read': .github/workflows/deploy-site.yml:35",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/ebb-action.yml:166",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/ebb-action.yml:167",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/ebb-action.yml:133",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/ebb-action.yml:132",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/go-selection.yml:32",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/go-selection.yml:54",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/go-selection.yml:84",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/helm-selection.yml:40",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/helm-selection.yml:18",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/importers.yml:529",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/importers.yml:51",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/importers.yml:73",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/importers.yml:349",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/importers.yml:757",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/importers.yml:59",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/importers.yml:615",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/importers.yml:659",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/importers.yml:801",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/importers.yml:390",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/importers.yml:433",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/importers.yml:500",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/npm-ranked.yml:88",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/npm-ranked.yml:31",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/npm-ranked.yml:73",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/nuget-drafts.yml:20",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/nuget-selection.yml:47",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/nuget-selection.yml:19",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/packagist-selection.yml:19",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/packagist-selection.yml:49",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/pipeline-health.yml:29",
+        "Warn: jobLevel 'actions' permission set to 'write': .github/workflows/pipeline-health.yml:31",
+        "Warn: jobLevel 'actions' permission set to 'write': .github/workflows/pipeline-health.yml:75",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/pipeline-health.yml:73",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/pypi-selection.yml:19",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/pypi-selection.yml:48",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/quickstart-time.yml:225",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/release-prepare.yml:34",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/release-prepare.yml:78",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/release-prepare.yml:129",
+        "Warn: jobLevel 'actions' permission set to 'write': .github/workflows/release-prepare.yml:130",
+        "Info: jobLevel 'checks' permission set to 'read': .github/workflows/release-prepare.yml:131",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/release-signatures.yml:22",
+        "Info: jobLevel 'attestations' permission set to 'read': .github/workflows/release-signatures.yml:23",
+        "Info: jobLevel 'attestations' permission set to 'read': .github/workflows/release-verify.yml:34",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/release-verify.yml:33",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/release-verify.yml:100",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/release-verify.yml:181",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/release.yml:33",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/release.yml:239",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/release.yml:295",
+        "Info: jobLevel 'attestations' permission set to 'read': .github/workflows/release.yml:333",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/release.yml:331",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/release.yml:500",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/release.yml:501",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/release.yml:514",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/repo-scan.yml:38",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/repo-scan.yml:68",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/repo-scan.yml:67",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/repo-scan.yml:116",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/repo-scan.yml:179",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/review-trail.yml:29",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/review-trail.yml:30",
+        "Warn: jobLevel 'actions' permission set to 'write': .github/workflows/schedule.yml:27",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/schedule.yml:28",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/schedule.yml:107",
+        "Info: jobLevel 'pull-requests' permission set to 'read': .github/workflows/schedule.yml:108",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/schedule.yml:73",
+        "Info: jobLevel 'pull-requests' permission set to 'read': .github/workflows/schedule.yml:74",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/schedule.yml:211",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/schedule.yml:219",
+        "Warn: jobLevel 'actions' permission set to 'write': .github/workflows/schedule.yml:123",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/schedule.yml:159",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/schedule.yml:160",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/schedule.yml:45",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/schedule.yml:46",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/schedule.yml:53",
+        "Info: jobLevel 'pull-requests' permission set to 'read': .github/workflows/schedule.yml:54",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/schedule.yml:186",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/schedule.yml:81",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/schedule.yml:82",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/schedule.yml:235",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/schedule.yml:253",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/schedule.yml:195",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/schedule.yml:97",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/schedule.yml:98",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/schedule.yml:63",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/schedule.yml:62",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/schedule.yml:89",
+        "Info: jobLevel 'pull-requests' permission set to 'read': .github/workflows/schedule.yml:90",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/schedule.yml:37",
+        "Info: jobLevel 'pull-requests' permission set to 'read': .github/workflows/schedule.yml:38",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/schedule.yml:203",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/schedule.yml:227",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/schedule.yml:245",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/scorecard-watch.yml:20",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/scorecard.yml:19",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/sign-release-assets.yml:40",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/sources.yml:107",
+        "Warn: jobLevel 'actions' permission set to 'write': .github/workflows/sources.yml:108",
+        "Warn: jobLevel 'actions' permission set to 'write': .github/workflows/stale-rules.yml:13",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/terraform-schema.yml:170",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/tide-report.yml:29",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/tide-report.yml:67",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/tide-report.yml:139",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/top-packages.yml:18",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/top-packages.yml:53",
+        "Warn: jobLevel 'contents' permission set to 'write': .github/workflows/trivy-plugin.yml:22",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/vendor-drift.yml:55",
+        "Info: jobLevel 'actions' permission set to 'read': .github/workflows/vendor-drift.yml:18",
+        "Info: jobLevel 'contents' permission set to 'read': .github/workflows/vendor-drift.yml:19",
+        "Info: found token with 'none' permissions: .github/workflows/_e2e.yml:1",
+        "Info: found token with 'none' permissions: .github/workflows/_importer.yml:1",
+        "Info: found token with 'none' permissions: .github/workflows/_wait-for-data.yml:1",
+        "Info: found token with 'none' permissions: .github/workflows/accuracy-bench.yml:1",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/action-canary.yml:15",
+        "Info: found token with 'none' permissions: .github/workflows/actions-top.yml:1",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/agent-evals.yml:20",
+        "Info: found token with 'none' permissions: .github/workflows/aliases.yml:1",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/archive-sources.yml:14",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/badges.yml:8",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/bench.yml:11",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/ci.yml:12",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/codeql.yml:12",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/conformance-asset.yml:37",
+        "Info: found token with 'none' permissions: .github/workflows/coverage-report.yml:1",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/cutoff-record.yml:17",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/cutoff-report.yml:7",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/data-release.yml:27",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/data-revert.yml:14",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/dataset-publish.yml:19",
+        "Info: found token with 'none' permissions: .github/workflows/declare-outreach.yml:1",
+        "Info: found token with 'none' permissions: .github/workflows/declared-importer.yml:1",
+        "Info: found token with 'none' permissions: .github/workflows/deploy-site.yml:1",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/docs-examples.yml:31",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/ebb-action.yml:21",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/fuzz.yml:10",
+        "Info: found token with 'none' permissions: .github/workflows/go-selection.yml:1",
+        "Info: found token with 'none' permissions: .github/workflows/helm-selection.yml:1",
+        "Info: found token with 'none' permissions: .github/workflows/importers.yml:1",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/monitoring-e2e.yml:14",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/mutation.yml:9",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/new-product-triage.yml:8",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/new-rule-check.yml:7",
+        "Info: found token with 'none' permissions: .github/workflows/npm-ranked.yml:1",
+        "Info: found token with 'none' permissions: .github/workflows/nuget-drafts.yml:1",
+        "Info: found token with 'none' permissions: .github/workflows/nuget-selection.yml:1",
+        "Info: found token with 'none' permissions: .github/workflows/packagist-selection.yml:1",
+        "Info: found token with 'none' permissions: .github/workflows/pipeline-health.yml:1",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/pre-commit-e2e.yml:11",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/precision.yml:8",
+        "Info: found token with 'none' permissions: .github/workflows/pypi-selection.yml:1",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/quickstart-time.yml:20",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/release-prepare.yml:21",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/release-signatures.yml:12",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/release-verify.yml:20",
+        "Info: found token with 'none' permissions: .github/workflows/release.yml:1",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/renovate-e2e.yml:14",
+        "Info: found token with 'none' permissions: .github/workflows/repo-scan.yml:1",
+        "Info: topLevel 'actions' permission set to 'read': .github/workflows/reverify.yml:21",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/reverify.yml:22",
+        "Info: topLevel 'actions' permission set to 'read': .github/workflows/review-trail.yml:17",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/review-trail.yml:18",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/rule-evidence-review.yml:15",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/rules.yml:37",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/scanner-e2e.yml:11",
+        "Info: found token with 'none' permissions: .github/workflows/schedule.yml:1",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/schema-evolution.yml:7",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/scorecard-watch.yml:9",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/scorecard.yml:11",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/sign-release-assets.yml:12",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/sources.yml:26",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/spec-demo.yml:21",
+        "Info: found token with 'none' permissions: .github/workflows/stale-rules.yml:1",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/terraform-schema.yml:15",
+        "Info: found token with 'none' permissions: .github/workflows/tide-report.yml:1",
+        "Info: found token with 'none' permissions: .github/workflows/top-packages.yml:1",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/trivy-plugin.yml:10",
+        "Info: topLevel 'contents' permission set to 'read': .github/workflows/validate-action.yml:21",
+        "Info: found token with 'none' permissions: .github/workflows/vendor-drift.yml:1"
+      ],
+      "documentation": {
+        "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#token-permissions",
+        "short": "Determines if the project's workflows follow the principle of least privilege."
+      }
+    },
+    {
+      "name": "Binary-Artifacts",
+      "score": 10,
+      "reason": "no binaries found in the repo",
+      "details": null,
+      "documentation": {
+        "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#binary-artifacts",
+        "short": "Determines if the project has generated executable (binary) artifacts in the source repository."
+      }
+    },
+    {
+      "name": "Packaging",
+      "score": 10,
+      "reason": "packaging workflow detected",
+      "details": [
+        "Info: Project packages its releases by way of GitHub Actions.: .github/workflows/release.yml:325"
+      ],
+      "documentation": {
+        "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#packaging",
+        "short": "Determines if the project is published as a package that others can easily download, install, easily update, and uninstall."
+      }
+    },
+    {
+      "name": "Pinned-Dependencies",
+      "score": 10,
+      "reason": "all dependencies are pinned",
+      "details": [
+        "Info: 309 out of 309 GitHub-owned GitHubAction dependencies pinned",
+        "Info:  30 out of  30 third-party GitHubAction dependencies pinned",
+        "Info:   3 out of   3 containerImage dependencies pinned",
+        "Info:  52 out of  52 npmCommand dependencies pinned",
+        "Info:   2 out of   2 pipCommand dependencies pinned"
+      ],
+      "documentation": {
+        "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#pinned-dependencies",
+        "short": "Determines if the project has declared and pinned the dependencies of its build process."
+      }
+    },
+    {
+      "name": "License",
+      "score": 10,
+      "reason": "license file detected",
+      "details": [
+        "Info: project has a license file: LICENSE:0",
+        "Info: FSF or OSI recognized license: MIT License: LICENSE:0"
+      ],
+      "documentation": {
+        "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#license",
+        "short": "Determines if the project has defined a license."
+      }
+    },
+    {
+      "name": "SAST",
+      "score": 9,
+      "reason": "SAST tool detected but not run on all commits",
+      "details": [
+        "Info: SAST configuration detected: CodeQL",
+        "Warn: 29 commits out of 30 are checked with a SAST tool"
+      ],
+      "documentation": {
+        "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#sast",
+        "short": "Determines if the project uses static code analysis."
+      }
+    },
+    {
+      "name": "Vulnerabilities",
+      "score": 10,
+      "reason": "0 existing vulnerabilities detected",
+      "details": null,
+      "documentation": {
+        "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#vulnerabilities",
+        "short": "Determines if the project has open, known unfixed vulnerabilities."
+      }
+    },
+    {
+      "name": "Fuzzing",
+      "score": 10,
+      "reason": "project is fuzzed",
+      "details": [
+        "Info: TypeScriptPropertyBasedTesting integration found: fuzz/input.fuzz.test.ts:4",
+        "Info: TypeScriptPropertyBasedTesting integration found: fuzz/purl.fuzz.test.ts:3",
+        "Info: TypeScriptPropertyBasedTesting integration found: fuzz/vers.fuzz.test.ts:3",
+        "Info: TypeScriptPropertyBasedTesting integration found: fuzz/input.fuzz.test.ts:4",
+        "Info: TypeScriptPropertyBasedTesting integration found: fuzz/purl.fuzz.test.ts:3",
+        "Info: TypeScriptPropertyBasedTesting integration found: fuzz/vers.fuzz.test.ts:3"
+      ],
+      "documentation": {
+        "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#fuzzing",
+        "short": "Determines if the project uses fuzzing."
+      }
+    },
+    {
+      "name": "Branch-Protection",
+      "score": 3,
+      "reason": "branch protection is not maximal on development and all release branches",
+      "details": [
+        "Info: 'allow deletion' disabled on branch 'main'",
+        "Info: 'force pushes' disabled on branch 'main'",
+        "Info: 'branch protection settings apply to administrators' is required to merge on branch 'main'",
+        "Warn: 'stale review dismissal' is disabled on branch 'main'",
+        "Warn: branch 'main' does not require approvers",
+        "Warn: codeowners review is not required on branch 'main'",
+        "Warn: 'last push approval' is disabled on branch 'main'",
+        "Warn: 'up-to-date branches' is disabled on branch 'main'",
+        "Info: status check found to merge onto on branch 'main'",
+        "Info: PRs are required in order to make changes on branch 'main'"
+      ],
+      "documentation": {
+        "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#branch-protection",
+        "short": "Determines if the default and release branches are protected with GitHub's branch protection settings."
+      }
+    },
+    {
+      "name": "Contributors",
+      "score": 10,
+      "reason": "project has 3 contributing companies or organizations -- score normalized to 10",
+      "details": [
+        "Info: found contributions from: GoFarsi, velella, velella-sh"
+      ],
+      "documentation": {
+        "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#contributors",
+        "short": "Determines if the project has a set of contributors from multiple organizations (e.g., companies)."
+      }
+    },
+    {
+      "name": "CI-Tests",
+      "score": 10,
+      "reason": "30 out of 30 merged PRs checked by a CI test -- score normalized to 10",
+      "details": null,
+      "documentation": {
+        "url": "https://github.com/ossf/scorecard/blob/d7552fb3cdc05e9f6426177d3328887304fce554/docs/checks.md#ci-tests",
+        "short": "Determines if the project runs tests before pull requests are merged."
+      }
+    }
+  ],
+  "source": "https://api.securityscorecards.dev/projects/github.com/velella-sh/ebb"
+}
