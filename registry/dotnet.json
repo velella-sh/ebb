@@ -94495,7 +94495,7 @@
         "reviewers": [
           "claude-agent"
         ],
-        "method": "manual",
+        "method": "imported",
         "checks": [
           {
             "check": "schema",
@@ -94563,7 +94563,9 @@
             "at": "2026-12-19",
             "tool": "ebb-gates-authority@15"
           }
-        ]
+        ],
+        "importer": "contrib",
+        "importerVersion": "1"
       },
       "noDeadline": {
         "reason": "vendor-gives-no-date",

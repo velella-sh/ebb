@@ -2,6 +2,8 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { gateConfidence } from "../../src/confidence.js";
 import { validateRegistryV2, type RegistryV2Rule } from "../../src/registry.js";
+import { MANUAL_AUDIT } from "../importers/adopt.js";
+import { verifyManualAudit, type ManualAudit } from "../importers/manual-audit.js";
 import { renderPromotion } from "../importers/promote.js";
 import { registryRules } from "../rules/rule-cases.js";
 import { recordMachineTrail } from "../rule-checks/machine/backfill.js";
@@ -9,6 +11,26 @@ import { machineGates, type GateRun } from "../rule-checks/machine/run.js";
 import { changedFiles, git } from "../safety/git.js";
 import { indexedRule } from "./verify.js";
 import { ledger } from "./author.js";
+
+export function transferAudit(audit: ManualAudit & { measuredAt: string }, ids: string[], today: string) {
+  const transferred = audit.remaining.filter((row) => ids.includes(row.id));
+  const previous = audit.adopted.filter((row) => ids.includes(row.id) && row.importer !== "contrib");
+  if (!transferred.length && !previous.length) return audit;
+  for (const row of transferred) audit.counts[row.class]--;
+  audit.adopted = audit.adopted.filter((row) => !previous.includes(row));
+  for (const row of [...transferred, ...previous]) {
+    audit.adopted.push({
+      ...row,
+      draftId: row.id,
+      importer: "contrib",
+      evidence: "The contribution workflow verified the source and replayed the required gates.",
+    });
+  }
+  audit.remaining = audit.remaining.filter((row) => !ids.includes(row.id));
+  audit.at = today;
+  audit.measuredAt = today;
+  return audit;
+}
 
 export function stamp(
   original: string,
@@ -48,4 +70,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     const original = readFileSync(path, "utf8");
     writeFileSync(path, stamp(original, row.ids, today, rules, evaluate));
   }
+  const original = readFileSync(MANUAL_AUDIT, "utf8");
+  const audit = transferAudit(JSON.parse(original), row.ids, today);
+  verifyManualAudit(
+    audit,
+    rules.filter((rule) => rule.provenance.method === "manual"),
+  );
+  const updated = JSON.stringify(audit, null, 2) + "\n";
+  if (original !== updated) writeFileSync(MANUAL_AUDIT, updated);
 }

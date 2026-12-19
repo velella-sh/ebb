@@ -1,8 +1,8 @@
 {
   "schemaVersion": "ebb.metrics.v1",
-  "measuredAt": "2026-12-09",
+  "measuredAt": "2026-12-19",
   "commit": null,
-  "at": "2026-12-09",
+  "at": "2026-12-19",
   "target": 798,
   "baseline": 823,
   "baselineCounts": {
@@ -15,7 +15,7 @@
     "existing-importer": 57,
     "machine-feed": 10,
     "vendor-locator": 307,
-    "no-automatable-source": 382
+    "no-automatable-source": 381
   },
   "adopted": [
     {
@@ -620,6 +620,15 @@
       "source": "https://cloud.google.com/functions/docs/runtime-support",
       "class": "existing-importer",
       "evidence": "serverless-2 reproduced the exact lifecycle claim. Required evidence gates passed."
+    },
+    {
+      "id": "dotnet.ef6-6.0",
+      "registry": "registry/dotnet.json",
+      "source": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md",
+      "class": "no-automatable-source",
+      "evidence": "The contribution workflow verified the source and replayed the required gates.",
+      "draftId": "dotnet.ef6-6.0",
+      "importer": "contrib"
     }
   ],
   "remaining": [
@@ -1665,13 +1674,6 @@
       "source": "https://learn.microsoft.com/en-us/dotnet/core/compatibility/serialization/9.0/binaryformatter-removal",
       "class": "no-automatable-source",
       "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
-    },
-    {
-      "id": "dotnet.ef6-6.0",
-      "registry": "registry/dotnet.json",
-      "source": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md",
-      "class": "no-automatable-source",
-      "evidence": "The Microsoft policy gate replays the existing undated claim. No verified importer enumerates these rules."
     },
     {
       "id": "dotnet.ef6-6.1",
