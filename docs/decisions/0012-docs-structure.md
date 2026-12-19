@@ -221,6 +221,7 @@ templates intentionally repeat headings.
 | helm-charts.md | Kept in Standard and contribute · [/helm-charts/](/helm-charts/) |
 | pep440.md | Kept in Check dependencies · [/pep440/](/pep440/) |
 | read-cle-openeox.md | Reached from this map · [/read-cle-openeox/](/read-cle-openeox/) |
+| depth-review.md | [Depth-first roadmap review](/depth-review/) from the release checklist |
 | release-verification-0.2.2.md | Reached from this map · [/release-verification/0.2.2/](/release-verification/0.2.2/) |
 | release-verification-0.2.3.md | Reached from this map · [/release-verification/0.2.3/](/release-verification/0.2.3/) |
 | release-verification-0.2.4.md | Reached from this map · [/release-verification/0.2.4/](/release-verification/0.2.4/) |
