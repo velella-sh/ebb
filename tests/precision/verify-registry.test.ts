@@ -35,6 +35,7 @@ const fixtures = [
   ["pypi-status", "pypi/demo", "pypi/*", "This project is archived"],
   ["pypi-inactive", "pypi/demo", "pypi/*", "7 - Inactive"],
   ["go-2", "golang/demo", "golang/v1.0.0", "module demo\nretract v1.0.0"],
+  ["go-2", "golang/demo", "golang/v3.9.0%2Bincompatible", "module demo\nretract v3.9.0+incompatible"],
   ["rust-2", "cargo/demo", "cargo/*", "demo unmaintained use other", "other"],
   ["java-2", "maven/a/demo", "maven/*", "<relocation><groupId>b</groupId></relocation>", "b:demo"],
 ] as const;

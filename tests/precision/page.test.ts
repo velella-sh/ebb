@@ -46,3 +46,24 @@ test("published cells include unreachable rules and detect stale values", (t) =>
   check(html, report);
   assert.throws(() => check(html.replace("50.0%", "51.0%"), report));
 });
+
+test("the release comparison and candidate page use the same matched cohorts and safety decisions", async () => {
+  const { history } = await import("../../tools/precision/report.js");
+  const { comparison } = await import("../../tools/precision/page.js");
+  const { readFile } = await import("node:fs/promises");
+  const reports = await history();
+  const latest = reports.at(-1)!;
+  const first = reports[0]!;
+  for (const group of first.baseline!.groups) {
+    assert.deepEqual(first.groups.find((g) => g.importer === group.importer)?.ids, group.ids);
+  }
+  const rows = comparison(reports);
+  assert.equal(rows.length, latest.groups.length);
+  for (const row of rows) {
+    if (row.threshold === undefined) continue;
+    assert.ok(row.threshold >= 0.9);
+    assert.equal(row.gate, row.precision < row.threshold ? "Hold" : "Pass");
+    if (row.gate === "Hold") assert.equal(row.pause, "below precision floor");
+  }
+  assert.ok((await readFile("docs/accuracy.md", "utf8")).includes(render(latest, reports)));
+});

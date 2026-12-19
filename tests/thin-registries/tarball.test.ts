@@ -9,6 +9,7 @@ import { readCases, registryRules } from "../../tools/rules/rule-cases.js";
 import { packageTarball } from "../package-tarball.js";
 
 const baseline = {
+  ruby: 19,
   osv: 2,
   scala: 3,
   swift: 3,
@@ -42,6 +43,22 @@ for (const { name, count, cases } of inventory) {
     assert.deepEqual(ids(check(purl, version)), rules, purl + "@" + version + " / package");
     assert.deepEqual(ids(local.check(purl, version)), localRules, purl + "@" + version + " / " + name);
   }
+}
+const samples = [
+  ["gem/paperclip", "6.1.0", "deprecated", null, "ruby.gem.paperclip.deprecated", "https://raw.githubusercontent.com/thoughtbot/paperclip/master/README.md", "gem/base64", "0.2.0"],
+  ["generic/ios-sdk", "17.5.0", "unsupported", "2025-04-24", "swift.app-store.ios-sdk-17", "https://developer.apple.com/news/?id=9s0rgdy9", "swift/github.com/apple/swift-numerics", "1.0.0"],
+  ["generic/cmake", "3.5.0", "deprecated", "2024-11-06", "cpp.cmake.policy-below-3.10.deprecated", "https://cmake.org/cmake/help/latest/release/3.31.html", "generic/cmake-module/find-zlib", "4.0.0"],
+  ["maven/com.android.billingclient/billing", "9.0.0", "scheduled", "2028-08-31", "android.play-billing.version-9", "https://developer.android.com/google/play/billing/deprecation-faq", "maven/com.android.billingclient/billing-ktx", "7.0.0"],
+  ["generic/scala", "3.8.0", "unsupported", "2026-09-03", "scala.runtime.eos-3.8", "https://www.scala-lang.org/development/", "maven/org.scala-lang/scala-library", "2.13.12"],
+  ["github/elixir-lang/elixir", "1.15.0", "end-of-life", "2026-06-03", "elixir.runtime.eol-1.15", "https://github.com/elixir-lang/elixir/security/policy", "hex/phoenix", "1.7.0"],
+];
+for (const [component, version, status, date, id, url, gap, gapVersion] of samples) {
+  const result = check("pkg:" + component, version, "2026-12-19");
+  assert.equal(result.status, status, component);
+  assert.deepEqual(result.matches.map(m => [m.ruleId, m.date]), [[id, date]], component);
+  assert.ok(result.matches[0].sources.some(s => s.url === url && s.archiveUrl && s.accessedAt), id);
+  const uncovered = check("pkg:" + gap, gapVersion, "2026-12-19");
+  assert.deepEqual([uncovered.status, uncovered.coverage, uncovered.matches], ["ok", "none", []], gap);
 }
 assert.equal(check("pkg:npm/request", "2.88.2").status, "deprecated");
 `;

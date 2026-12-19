@@ -9,6 +9,34 @@ See the [coverage gaps](https://velella.sh/ebb/gaps/) for evidence-backed work a
 
 The [coverage inventories](https://velella.sh/ebb/coverage-inventories/) record primary evidence, support-policy gaps and proposed batches for the next review.
 
+## Six registries checked from the installed package
+
+On 2026-12-19 the [offline package test](https://github.com/velella-sh/ebb/blob/main/tests/thin-registries/tarball.test.ts) replayed 82 cases covering all 57 rules in these registries. The first count is from [v0.2.7](https://github.com/velella-sh/ebb/tree/v0.2.7/registry). The second is from the candidate tarball. The weekly signed snapshot below has its own publication date.
+
+| Registry | Rules before → after | Distinct PURLs | Cases | Covered example and status on December 19 | Uncovered example |
+| --- | ---: | ---: | ---: | --- | --- |
+| Ruby | 19 → 20 | 4 | 27 | [Paperclip](https://github.com/thoughtbot/paperclip/blob/7b87df19e2766bca5ade1452ffd7b23d6b38301b/README.md) 6.1.0 · deprecated, no date | base64 0.2.0 |
+| Swift | 6 → 6 | 3 | 10 | [iOS SDK](https://developer.apple.com/news/?id=9s0rgdy9) 17.5.0 · unsupported for submission since 2025-04-24 | apple/swift-numerics 1.0.0 |
+| Scala | 9 → 9 | 2 | 13 | [Scala](https://www.scala-lang.org/development/) 3.8.0 · unsupported since 2026-09-03 | org.scala-lang/scala-library 2.13.12 |
+| Android | 7 → 7 | 2 | 9 | [Play Billing](https://developer.android.com/google/play/billing/deprecation-faq) 9.0.0 · scheduled for 2028-08-31 | billing-ktx 7.0.0 |
+| Elixir | 7 → 7 | 3 | 9 | [Elixir](https://github.com/elixir-lang/elixir/security/policy) 1.15.0 · end-of-life since 2026-06-03 | Hex phoenix 1.7.0 |
+| C++ | 8 → 8 | 6 | 14 | [CMake policy compatibility](https://cmake.org/cmake/help/latest/release/3.31.html) 3.5.0 · deprecated since 2024-11-06 | FindZLIB in CMake 4.0.0 |
+
+Each uncovered query returned `status: "ok"`, `coverage: "none"` and zero matches. Support remains unknown. The test checks the exact rule, date and source URL for each covered example. Historical rules can still have tentative evidence. The new Paperclip notice passed all ten required gates and the authority check. It applies to every version of the original gem. The maintained fork kt-paperclip is a separate package.
+
+### Which packages to review next
+
+The [December gap scan](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/unmatched-types.json) found 431 identities without an importer. Rank the [excluded packages](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/gap-excluded.jsonl) by distinct repositories, then sightings, then PURL. Ruby accounts for 398 identities and 631 sightings. Start with base64, benchmark and bigdecimal, each seen four times across three repositories. Swift accounts for 28 identities and 29 sightings. Start with swift-numerics, seen twice in one repository. The other five identities are unrelated generic components. For the four registries without a directly attributable gap sample, the table prioritizes smaller component inventories first. Shared Maven coordinates alone cannot establish Android or Scala ownership.
+
+* **Ruby** — `ruby-1` reads branch status and end dates. A [yank](https://guides.rubygems.org/removing-a-published-gem/) concerns an individual release. Use maintainer notices for gem-wide deprecations. Reviewing the kt-paperclip gap identified the original gem's notice. It leaves the fork's gap open.
+* **Swift** — `swift-1` reads Apple's Xcode submission floors. A SwiftPM dependency needs its own maintainer notice or declaration. SDK requirements say nothing about package retirement.
+* **Scala** — Compare the maintainer's support guarantees with [stable releases](https://www.scala-lang.org/download/all.html). Check LTS separately. A Maven relocation describes artifact coordinates only.
+* **Android** — Replay `android-1` against captured Google Play requirements for the applicable form factor. Billing uses its own major-version table. Keep the optional extension deadline separate.
+* **Elixir** — Review the security window against stable releases. For Hex, check the exact release's [retirement reason and message](https://hex.hexdocs.pm/Mix.Tasks.Hex.Retire.html) before mapping an event.
+* **C++** — `cpp-1` tracks CMake policy floors. Generator and module changes need explicit release notes. A policy warning cannot retire a C++ library.
+
+The [importer manifest](https://github.com/velella-sh/ebb/blob/main/tools/importers/manifest.ts) and [validated declarations](https://github.com/velella-sh/ebb/blob/main/registry/declared.json) supply no additional eligible package batch for these six. The [declaration scan](https://github.com/velella-sh/ebb/blob/main/metrics/declared/baseline.json) found zero valid declarations among 10,585 reads. The [December 19 audit](https://github.com/velella-sh/ebb/blob/main/metrics/precision/2026-12-19.json) sampled one android-1 rule and could not verify it. The other three named importers have no sample. None has the four weekly samples required for a [precision floor](/accuracy/). No importer was activated. The [change budget](https://github.com/velella-sh/ebb/blob/main/tools/safety/budget.ts) allows one addition per registry at these sizes. Ruby used one manual addition.
+
 ## How top-package coverage is measured
 
 Each monthly measurement checks the first 1,000 distinct normalized names in each ranking. npm uses a pinned [public npm download ranking](https://github.com/ConorsCode/open-dependency-risk/blob/main/data/README.md). The source ranks a candidate pool from npm search and a curated seed list using npm’s weekly download counts. The reported coverage describes that sample. PyPI uses the pinned [30-day download export](https://github.com/hugovk/top-pypi-packages) documented in the [coverage inventories](https://velella.sh/ebb/coverage-inventories/). Each ranking snapshot records its source revision, fetch time and SHA-256. The two ranking dates can differ from the flag-check date.

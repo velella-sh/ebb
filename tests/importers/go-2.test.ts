@@ -63,6 +63,17 @@ test("only a Deprecated paragraph adjacent to the module directive is authoritat
   assert.equal(drafts.rules[0]!.replacement, "example.com/new/module");
   assert.match(drafts.rules[0]!.summary, /Continue migration there/);
   assert.match(drafts.notes[0]!, /^No Deprecated comment at @latest:/);
+  const alternatives = await runImporter(goModuleDeprecationImporter, {
+    ...context,
+    async fetchText(url) {
+      return (await context.fetchText(url)).replace(
+        "example.com/new/module instead",
+        "example.com/one or example.com/two",
+      );
+    },
+  });
+  assert.equal(alternatives.rules.length, 1);
+  assert.equal(alternatives.rules[0]!.replacement, undefined);
 });
 
 test("a changed policy page fails closed instead of guessing deprecations", async () => {

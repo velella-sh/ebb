@@ -243,7 +243,7 @@ export const checkInstallTool: McpTool = {
   definition: {
     name: "check_install",
     description:
-      'Call before running an install command. Parses package manager commands (npm, pnpm, yarn, bun, pip, cargo, go) and checks every package against lifecycle rules. Example: {"command":"npm install request@2.88.2"}.',
+      'Call before running an install command. Checks packages parsed from npm, pnpm, yarn, bun, pip, cargo or go commands without executing them or resolving dependencies. Example: {"command":"npm install request@2.88.2"}.',
     inputSchema: {
       type: "object",
       properties: {

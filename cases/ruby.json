@@ -114,6 +114,26 @@
       "purl": "pkg:gem/rails",
       "version": "8.2.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:gem/json",
+      "version": "2.17.1.1",
+      "rules": ["ruby.gem.json.yanked-2.17.1.1"]
+    },
+    {
+      "purl": "pkg:gem/json",
+      "version": "2.17.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:gem/paperclip",
+      "version": "6.1.0",
+      "rules": ["ruby.gem.paperclip.deprecated"]
+    },
+    {
+      "purl": "pkg:gem/kt-paperclip",
+      "version": "8.0.1",
+      "rules": []
     }
   ]
 }

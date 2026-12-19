@@ -1,9 +1,15 @@
-import { unlinkSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { symlinkSync, unlinkSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
 import { type Outcome, runNode, skip, withConsumer } from "./consumer.js";
 import { type Block, inventory } from "./inventory.js";
 
 export function runLibrary(blocks: readonly Block[], cwd: string): Outcome[] {
+  // Expose only the two pinned example dependencies to the temporary consumer.
+  if (blocks.some((block) => block.file === join("docs", "migrations.md"))) {
+    for (const name of ["lru-cache", "uuid"]) {
+      symlinkSync(resolve("node_modules", name), join(cwd, "node_modules", name), "junction");
+    }
+  }
   return blocks
     .filter((block) => block.kind === "library code")
     .map((block, index) => {

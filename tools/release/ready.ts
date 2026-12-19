@@ -280,7 +280,7 @@ export function collect(now: number, milestoneTitle: string, repository: string)
   const keys = allKeys.filter((k) => {
     if (version === "0.2.6") return k.epic >= 2295 && k.epic <= 2304;
     if (version === "0.2.7") return roadmap.includes(k.epic) || outsideCases.has(k.epic) || k.epic === 2296;
-    if (outsideCases.has(k.epic)) return version === "0.2.8";
+    if (k.epic === 2463 || outsideCases.has(k.epic)) return version === "0.2.8";
     return k.epic < 2295 || k.epic === 2298 || k.epic === 2299;
   });
   const publicEvidence: Condition[] = [];

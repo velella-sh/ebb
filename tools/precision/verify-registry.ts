@@ -109,7 +109,7 @@ export async function verifyRegistry(rule: Rule, read: Read): Promise<Verdict | 
         rule.vers
           .slice("vers:golang/".length)
           .split("|")
-          .every((v) => ranges.includes(v))
+          .every((v) => ranges.includes(decodeURIComponent(v)))
         ? "agree"
         : "disagree";
     }

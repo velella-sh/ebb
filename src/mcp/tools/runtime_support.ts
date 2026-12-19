@@ -8,7 +8,7 @@ export const runtimeSupportTool: McpTool = {
   definition: {
     name: "runtime_support",
     description:
-      'Call to find the first known framework version compatible with a runtime, or to check a specific release. Example: {"purl":"pkg:pypi/django","runtimePurl":"pkg:generic/python","runtimeVersion":"3.13"}.',
+      'Call to check a framework version against a runtime. Omit version to find the lowest known compatible release. Missing evidence yields unknown. Example: {"purl":"pkg:pypi/django","runtimePurl":"pkg:generic/python","runtimeVersion":"3.13"}.',
     inputSchema: {
       type: "object",
       properties: {

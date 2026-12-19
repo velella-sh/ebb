@@ -6,24 +6,24 @@ import { McpServer } from "../../src/mcp/index.js";
 
 const EXPECTED_SNAPSHOT: Record<string, string> = {
   check:
-    'Call before installing or upgrading a package or runtime version. Checks against known end-of-life and deprecation dates. Example: {"purl":"pkg:npm/request@2.88.2"}.',
+    'Call before installing or upgrading a specific version. Pass a versioned PURL or supply version separately. Matches include sources and available migration guidance. Unknown coverage does not establish support. Example: {"purl":"pkg:npm/request@2.88.2"}.',
   check_all:
-    'Call before installing or auditing multiple packages or dependencies in batch. Checks each against known end-of-life and deprecation dates. Example: {"items":["pkg:npm/request@2.88.2","node@18.0.0"]}.',
+    'Call to audit multiple versions. Supply versioned PURLs or objects with purl and version. Results preserve input order, including individual errors. Example: {"items":["pkg:npm/request@2.88.2",{"purl":"node","version":"18.0.0"}]}.',
   check_install:
-    'Call before running an install command. Parses package manager commands (npm, pnpm, yarn, bun, pip, cargo, go) and checks every package against lifecycle rules. Example: {"command":"npm install request@2.88.2"}.',
-  diff: 'Call to compare two lifecycle data versions, dates, files, or active data and inspect added, changed, or removed rules. Example: {"from":"2026.10.01","to":"active"}.',
+    'Call before running an install command. Checks packages parsed from npm, pnpm, yarn, bun, pip, cargo or go commands without executing them or resolving dependencies. Example: {"command":"npm install request@2.88.2"}.',
+  diff: 'Call to compare lifecycle datasets. Reports added, changed, renamed and removed rules. Text defaults to Markdown. Use format json for JSON text. Example: {"from":"bundled","to":"active"}.',
   pick_version:
-    'Call before choosing a runtime or a major version. Returns known release lines, the recommended line, and whether coverage is complete. Example: {"purl":"node","as_of":"2026-11-15"}.',
+    'Call before choosing a runtime or a major version. Compare known release lines, sources and coverage gaps. A recommendation may be absent. Example: {"purl":"node","as_of":"2026-11-15"}.',
   predict_eol:
-    'Call when an unannounced end-of-life date needs a planning estimate. Returns a predicted range, confidence and sources. Example: {"purl":"pkg:generic/golang","version":"1.26.0"}.',
+    'Call for a planning estimate when no end date has been announced. Returns a range with confidence and sources, or null if no estimate applies. Example: {"purl":"pkg:generic/golang","version":"1.26.0"}.',
   replacement_for:
-    'Call when a component is deprecated or end-of-life to find recommended migration targets or alternatives. Example: {"purl":"pkg:npm/request","version":"2.88.2"}.',
+    'Call for migration options for a specific version. Distinguishes successors, alternatives, upgrades and documented absence. Inspect structured matches for sources and migration steps. Example: {"purl":"pkg:npm/request","version":"2.88.2"}.',
   runtime_support:
-    'Call to find the first known framework version compatible with a runtime, or to check a specific release. Example: {"purl":"pkg:pypi/django","runtimePurl":"pkg:generic/python","runtimeVersion":"3.13"}.',
+    'Call to check a framework version against a runtime. Omit version to find the lowest known compatible release. Missing evidence yields unknown. Example: {"purl":"pkg:pypi/django","runtimePurl":"pkg:generic/python","runtimeVersion":"3.13"}.',
   sources_of:
-    'Call to inspect authoritative sources, archive snapshot URLs, health status, and review provenance for a lifecycle rule. Example: {"ruleId":"npm.package.request.deprecated"}.',
+    'Call with a rule ID to inspect citations, recorded source health, available archives, review history and migration guidance. Example: {"ruleId":"npm.package.request.deprecated"}.',
   upcoming:
-    'Call before planning upgrades to list scheduled deprecation and end-of-life deadlines within a time window. Example: {"within":"90d","ecosystem":"npm"}.',
+    'Call to plan upgrades within a window (default 90 days). Returns dated events and sources. When datePrecision is month, display the year and month only. Example: {"within":"60d","ecosystem":"python","as_of":"2027-10-01"}.',
 };
 
 describe("MCP tool descriptions", () => {

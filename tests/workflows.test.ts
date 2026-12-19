@@ -123,6 +123,7 @@ test("workflow jobs declare permissions within the inventory's reviewed limits",
         allowed = { ...allowed, issues: "read", checks: "read" };
         if (file !== "release-prepare.yml") allowed.actions = "read";
       }
+      if (file === "deploy-site.yml" && id === "merged") allowed = { "pull-requests": "read" };
       if (file === "jsr-recovery.yml" && id === "publish")
         allowed = { contents: "read", attestations: "read", "id-token": "write" };
       if (file === "release-verify.yml" && id === "close-milestone") allowed = { issues: "write" };
@@ -331,4 +332,17 @@ test("scheduled importer observations are read-only and promotion requires main 
     declared.steps.at(-1).if,
     "github.ref_name == github.event.repository.default_branch && vars.EBB_DECLARED_WEEKLY == 'true'",
   );
+});
+
+test("Pages deploys from the main push only after confirming its merged pull request", async () => {
+  const { on, jobs } = parse(await readFile(".github/workflows/deploy-site.yml", "utf8"));
+  assert.deepEqual(Object.keys(on), ["push"]);
+  assert.deepEqual(on.push.branches, ["main"]);
+  assert.ok(on.push.paths.includes("docs/**"));
+  assert.equal(jobs.build.needs, "merged");
+  assert.equal(jobs.build.if, "needs.merged.outputs.confirmed == 'true'");
+  assert.equal(jobs.deploy.needs, "build");
+  assert.equal(jobs.deploy.if, "github.ref == 'refs/heads/main'");
+  const lookup = jobs.merged.steps[0].run;
+  assert.match(lookup, /\.base.ref == "main" and \.merged_at != null and \.merge_commit_sha == \$sha/);
 });

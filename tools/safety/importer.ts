@@ -249,7 +249,7 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
       reasons: ["source failure"],
     }));
   }
-  const next = nextSwitch(previous, day, clean, rollback);
+  const next = precisionSwitch(audits, importer, nextSwitch(previous, day, clean, rollback))!;
   switches[importer] = next;
   state.events.push(...events);
   state.lastRun = Number(run);

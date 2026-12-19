@@ -201,6 +201,7 @@ templates intentionally repeat headings.
 | stale.md | Merged into [/freshness/#stale-rule-review](/freshness/#stale-rule-review) |
 | static-api.md | Kept in Integrate · [/static-api/](/static-api/) |
 | successors.md | Reached from this map · [/successors/](/successors/) |
+| migrations.md | Check dependencies · [/migrations/](/migrations/) |
 | tide-report.md | Reached from this map · [/tide-report/](/tide-report/) |
 | tide-report/2026-12.md | Reached from this map · [/tide-report/2026-12/](/tide-report/2026-12/) |
 | trust.md | Merged into [/verify/](/verify/) |

@@ -29,3 +29,27 @@ test("only new rules of a low precision importer are held after calibration", ()
   assert.equal(candidate.carried.added, 1);
   assert.equal(candidate.batch.changed.length, 1);
 });
+
+import { precisionGate } from "../../tools/safety/precision-gate.js";
+import { precisionSwitch } from "../../tools/precision/route.js";
+import { nextSwitch } from "../../tools/safety/switches.js";
+
+test("the absolute floor applies immediately and clean runs cannot override it", () => {
+  const audit = (n: number) => ({
+    date: "2026-12-19",
+    seed: "test",
+    groups: [
+      summarize(
+        "demo",
+        100,
+        new Map(Array.from({ length: 100 }, (_, i) => [String(i), i < n ? "agree" : "unverified"] as const)),
+      ),
+    ],
+  });
+  assert.equal(precisionGate([audit(90)], "demo")?.paused, false);
+  const low = [audit(89)];
+  let state = precisionSwitch(low, "demo");
+  for (let i = 0; i < 3; i++) state = precisionSwitch(low, "demo", nextSwitch(state, "2026-12-20", true));
+  assert.equal(state?.status, "off");
+  assert.equal(precisionGate([...Array(4).fill(audit(100)), audit(95)], "demo")?.paused, true);
+});

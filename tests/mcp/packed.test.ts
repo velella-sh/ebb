@@ -4,6 +4,8 @@ import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync, wr
 import { tmpdir } from "node:os";
 import { basename, join, resolve } from "node:path";
 import { describe, it } from "node:test";
+import { McpServer, type McpToolResult } from "../../src/mcp/index.js";
+import { rpc } from "../../tools/contracts/mcp.js";
 import { packageTarball } from "../package-tarball.js";
 import { StdioJsonRpcSession } from "./stdio-wait.js";
 
@@ -13,6 +15,28 @@ const rootPkg = JSON.parse(readFileSync(resolve(repoRoot, "package.json"), "utf8
   name: string;
   version: string;
 };
+
+// The release excludes registry/sources.lock.json. Only source health and its
+// status alias depend on that local monitoring file for these example calls.
+function comparableResult(result: McpToolResult) {
+  const text = result.content[0]!.text;
+  return JSON.parse(
+    JSON.stringify(
+      {
+        text: text.startsWith("{") ? JSON.parse(text) : text,
+        structuredContent: result.structuredContent,
+      },
+      (_key, value) => {
+        if (value?.url && value.health !== undefined) {
+          assert.equal(value.health, value.status);
+          const { health, status, ...citation } = value;
+          return citation;
+        }
+        return value;
+      },
+    ),
+  );
+}
 
 function expectedTarballName(version: string): string {
   // npm pack renames @scope/name@version → scope-name-version.tgz
@@ -25,7 +49,7 @@ function listNonNodeModulesEntries(appDir: string): string[] {
 }
 
 describe("MCP packed tarball stdio", () => {
-  it("installs the packed package and runs ebb mcp initialize + check over stdio", async () => {
+  it("installs the packed package and checks every advertised tool over stdio", async () => {
     const tempRoot = mkdtempSync(join(tmpdir(), "ebb-packed-mcp-"));
     let child: ChildProcessWithoutNullStreams | undefined;
     let session: StdioJsonRpcSession | undefined;
@@ -120,6 +144,22 @@ describe("MCP packed tarball stdio", () => {
         Object.fromEntries(available.result.tools.map(({ name, description }) => [name, description])),
         snapshot,
       );
+
+      const candidate = new McpServer();
+      assert.deepEqual(available.result, await rpc(candidate, "tools/list"));
+      // Replay every published example against both the candidate and the installed wire protocol.
+      for (const { name, description } of available.result.tools) {
+        const example = /Example: (.+)\.$/u.exec(description);
+        assert.ok(example, name);
+        const params = { name, arguments: JSON.parse(example[1]!) };
+        const id = "example-" + name;
+        session.write({ jsonrpc: "2.0", id, method: "tools/call", params });
+        const response = (await session.waitForResponse(id)) as { result: McpToolResult };
+        assert.equal(response.result.isError, false, name);
+        assert.ok(response.result.structuredContent, name);
+        const expected = (await rpc(candidate, "tools/call", params)) as McpToolResult;
+        assert.deepEqual(comparableResult(response.result), comparableResult(expected), name);
+      }
 
       session.write({
         jsonrpc: "2.0",
@@ -310,7 +350,13 @@ describe("MCP packed tarball stdio", () => {
       };
       assert.equal(absence.result.isError, false);
       assert.deepEqual(JSON.parse(absence.result.content[0]!.text), expectedAbsence);
-      assert.deepEqual(absence.result.structuredContent, {
+      const { matches, sourceUrls, ...context } = absence.result.structuredContent as {
+        matches: Array<{ noSuccessor?: typeof noSuccessor }>;
+        sourceUrls: string[];
+      };
+      assert.deepEqual(matches[0]?.noSuccessor, noSuccessor);
+      assert.ok(sourceUrls.includes(noSuccessor.source));
+      assert.deepEqual(context, {
         ...expectedAbsence,
         asOf: new Date().toISOString().slice(0, 10),
         dataVersion: installedPkg.version,

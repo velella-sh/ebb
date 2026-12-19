@@ -1,3 +1,4 @@
+import { precisionGate } from "../safety/precision-gate.js";
 import type { RegistryV2Rule } from "../../src/registry.js";
 import type { Report } from "./report.js";
 import type { ImporterSwitch } from "../safety/switches.js";
@@ -20,6 +21,18 @@ export function precisionSwitch(
 ): ImporterSwitch | undefined {
   const last = reports.at(-1),
     prior = reports.at(-2);
+  if (last && precisionGate(reports, owner)?.paused) {
+    if (previous?.status === "off" && previous.precisionDay === last.date && !previous.cleanRuns) return previous;
+    return {
+      ...previous,
+      status: "off",
+      reason: "below precision floor",
+      day: last.date,
+      precisionDay: last.date,
+      failures: 0,
+      cleanRuns: 0,
+    };
+  }
   if (!last || !prior || owner === "manual" || previous?.precisionDay === last.date) return previous;
   const week = (r: Report) => Math.floor((Date.parse(r.date) - 4 * 86400000) / 604800000);
   if (

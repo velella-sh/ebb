@@ -142,3 +142,22 @@ test("one npm scan writes separate evidence and status files for latest and vers
     assert.deepEqual(JSON.parse(read(prefix + "registry-evidence.json")).responses, []);
   }
 });
+
+test("latest npm replacement cannot cover versions naming a different successor", async () => {
+  const result = await runImporter(npmSelectionImporter("latest", ["demo"]), {
+    now: new Date("2026-12-19"),
+    async fetchText(url) {
+      if (url !== packageMetadataUrl("demo")) throw new ImporterError("HTTP 404");
+      return JSON.stringify({
+        name: "demo",
+        "dist-tags": { latest: "2.0.0" },
+        versions: {
+          "1.0.0": { deprecated: "Use first instead" },
+          "2.0.0": { deprecated: "Use second instead" },
+        },
+      });
+    },
+  });
+  assert.equal(result.rules.length, 0);
+  assert.match(result.notes.join(" "), /disagree about the replacement/);
+});
