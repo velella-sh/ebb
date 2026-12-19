@@ -80,7 +80,7 @@ The [paired measurements](https://github.com/velella-sh/ebb/blob/main/metrics/si
 
 ```sh
 npm ci
-npm run bench:scale -- /tmp/scale-$(git rev-parse HEAD).json
+npm run bench:scale -- "$(mktemp -d)/scale-$(git rev-parse HEAD).json"
 npm run size
 node dist/tools/safety/canary.js 1eae7998b3251d410cd0dda22e7f712fda10691e 2026-12-19
 ```

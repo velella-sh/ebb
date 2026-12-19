@@ -77,7 +77,7 @@ These results describe the patched adapters only. Neither upstream repository wa
 
 ### Replay the candidate
 
-Build Ebb at the linked candidate commit with `npm ci && npm run build`. Run `node --experimental-strip-types tools/conformance/conformance-asset.ts /tmp/candidate`, verify the checksum and extract the archive there. Apply the linked patches in the respective clean reader checkouts with `git apply --unidiff-zero /path/to/go.patch` and `git apply /path/to/python.patch`. Build Go with `go build -o /tmp/go-reader ./cmd/ebb-conformance`. Set `PYTHONPATH` to the Python checkout's absolute `src` directory.
+Build Ebb at the linked candidate commit with `npm ci && npm run build`. Create a temporary directory with `candidate=$(mktemp -d)`. Run `node --experimental-strip-types tools/conformance/conformance-asset.ts "$candidate"`, verify the checksum and extract the archive there. Apply the linked patches in the respective clean reader checkouts with `git apply --unidiff-zero /path/to/go.patch` and `git apply /path/to/python.patch`. Build Go with `go build -o "$candidate/go-reader" ./cmd/ebb-conformance`. Set `PYTHONPATH` to the Python checkout's absolute `src` directory.
 
 From Ebb, run the following for each reader. Set `SCHEMES` to `semver,npm,pep440,pypi` for Python, append `,golang` for Go, and append `,golang,maven,gem` to the Python list for TypeScript. Set `ADAPTER` to the executable Go binary, or an executable wrapper running `python3 /path/to/conformance_adapter.py` or `node dist/conformance/adapters/ebb-js.js`. For TypeScript add `replacements` to both lists.
 
@@ -85,7 +85,7 @@ From Ebb, run the following for each reader. Set `SCHEMES` to `semver,npm,pep440
 profiles=historical-projection,ebb.prediction.v1,purl-aliases
 for suite in matching events aliases dates predictions vers-edges extension-fields; do
   node dist/src/bin.js conformance consumer --schemes "$SCHEMES" --profiles "$profiles" \
-    --vectors "/tmp/candidate/conformance/vectors/$suite.json" -- "$ADAPTER" || exit 1
+    --vectors "$candidate/conformance/vectors/$suite.json" -- "$ADAPTER" || exit 1
 done
 ```
 
