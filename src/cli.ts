@@ -169,9 +169,16 @@ export async function runCli(
     };
 
     const command = findCommand(first);
-    if (command) return await (await command.load())(context);
-
-    return inputError("internal", `Unknown command "${first}".`, 'Run "ebb --help" for usage.');
+    if (!command) return inputError("internal", `Unknown command "${first}".`, 'Run "ebb --help" for usage.');
+    const exit = await (await command.load())(context);
+    // Keep structured input errors parseable as one JSON document on stderr.
+    if (command.deprecated && exit !== 2) {
+      const { replacement, removeIn } = command.deprecated;
+      io.stderr.write(
+        `Notice: ebb ${first} is deprecated and will be removed in ${removeIn}. Use ebb ${replacement} instead.\n`,
+      );
+    }
+    return exit;
   } catch (err) {
     return fail(err, 2);
   } finally {

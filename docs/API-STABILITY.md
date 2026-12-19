@@ -5,6 +5,19 @@ layout: doc
 permalink: /api-stability/
 ---
 
+## CLI aliases in 0.2.7
+
+Ebb 0.2.7 deprecates four CLI aliases. Update scripts before 0.4.0 by replacing only the command name. Keep the arguments, flags and exit-code handling unchanged.
+
+| Old invocation | Supported invocation |
+| --- | --- |
+| `ebb replace pkg:npm/request@2.88.2` | `ebb replacement pkg:npm/request@2.88.2` |
+| `ebb sources-of npm.package.request.deprecated` | `ebb sources npm.package.request.deprecated` |
+| `ebb status --json` | `ebb data-status --json` |
+| `ebb freshness --max-age 7` | `ebb data-status --max-age 7` |
+
+Until removal, completed alias queries print a migration notice on stderr. Stdout, verdicts and JSON input errors keep their existing formats. The [surface review](https://github.com/velella-sh/ebb/blob/main/api/surfaces.md) records the decisions for CLI, MCP, outputs and package imports.
+
 ## V1 retirement
 
 Ebb 0.2.7 retires `ebb.data-bundle.v1` and the standalone `ebb.rule.v1` schema announced in 0.2.6.

@@ -97,6 +97,38 @@
       "replacement": "DATA_BUNDLE_V2_SCHEMA_VERSION",
       "announcedIn": "0.2.6",
       "removeIn": "0.2.7"
+    },
+    {
+      "file": "api/cli.contract.json",
+      "pointer": "/commands/replace",
+      "description": "CLI alias ebb replace",
+      "replacement": "ebb replacement",
+      "announcedIn": "0.2.7",
+      "removeIn": "0.4.0"
+    },
+    {
+      "file": "api/cli.contract.json",
+      "pointer": "/commands/sources-of",
+      "description": "CLI alias ebb sources-of",
+      "replacement": "ebb sources",
+      "announcedIn": "0.2.7",
+      "removeIn": "0.4.0"
+    },
+    {
+      "file": "api/cli.contract.json",
+      "pointer": "/commands/status",
+      "description": "CLI alias ebb status",
+      "replacement": "ebb data-status",
+      "announcedIn": "0.2.7",
+      "removeIn": "0.4.0"
+    },
+    {
+      "file": "api/cli.contract.json",
+      "pointer": "/commands/freshness",
+      "description": "CLI alias ebb freshness",
+      "replacement": "ebb data-status",
+      "announcedIn": "0.2.7",
+      "removeIn": "0.4.0"
     }
   ],
   "surfaces": [

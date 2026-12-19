@@ -21,8 +21,10 @@ const escape = (name: string) => name.replaceAll("~", "~0").replaceAll("/", "~1"
 const record = (value: unknown): Record<string, unknown> | undefined =>
   value !== null && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : undefined;
 
-function isAdditiveMember(file: string, parent: string, value: unknown): boolean {
+function isAdditiveMember(file: string, parent: string, key: string, value: unknown): boolean {
   if (file.endsWith("/cli.contract.json")) {
+    if (key === "deprecated" && /^\/commands\/[^/]+$/u.test(parent) && typeof record(value)?.replacement === "string")
+      return true;
     return /^\/(?:commands|options)$/u.test(parent) || /\/(?:subcommands|options)$/u.test(parent);
   }
   if (file.endsWith("/subpaths.contract.json")) {
@@ -48,7 +50,8 @@ export function diffContract(file: string, before: unknown, after: unknown): Cha
         if (!Object.hasOwn(b, key)) compare(a[key], undefined, child);
         else if (!Object.hasOwn(a, key)) {
           const optional = key !== "required" || (Array.isArray(b[key]) && b[key].length === 0);
-          const additive = (optional && isAdditiveMember(file, pointer, b[key])) || (key === "required" && optional);
+          const additive =
+            (optional && isAdditiveMember(file, pointer, key, b[key])) || (key === "required" && optional);
           changes.push({
             file,
             pointer: child,
