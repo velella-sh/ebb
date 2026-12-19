@@ -1,0 +1,271 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "infrastructure",
+  "rules": [
+    {
+      "id": "infrastructure.minio.end-of-active-support",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/minio",
+      "vers": "vers:semver/*",
+      "event": "end-of-active-support",
+      "title": "MinIO Community Edition entered maintenance mode",
+      "summary": "MinIO announced maintenance-only development for the Community Edition on 2025-12-03. The announcement allows review of critical security fixes case by case.",
+      "severity": "medium",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "MinIO Community Edition maintenance announcement",
+          "url": "https://github.com/minio/minio/commit/27742d469462e1561c776f88ca7a1f26816d69e2",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260917143735/https://github.com/minio/minio/commit/27742d469462e1561c776f88ca7a1f26816d69e2",
+          "archivedAt": "2026-09-17"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-28",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ],
+        "reviewers": [
+          "claude-agent"
+        ]
+      },
+      "deadline": "2025-12-03",
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/minio-aistor",
+          "name": "MinIO AIStor",
+          "kind": "alternative",
+          "note": "The maintenance-mode notice points users to MinIO AIStor for enterprise support and actively maintained versions."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "The MinIO repository commit is the only official document found that states Community Edition entered maintenance mode."
+      }
+    },
+    {
+      "id": "infrastructure.minio-community-binary.end-of-support",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/minio-community-binary",
+      "vers": "vers:semver/*",
+      "event": "end-of-support",
+      "title": "MinIO Community Edition legacy binaries no longer receive updates",
+      "summary": "MinIO says historical precompiled Community Edition releases remain available for reference and no longer receive updates. Its statement gives no binary support cutoff date.",
+      "severity": "high",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "MinIO Community Edition: Legacy binary releases",
+          "url": "https://github.com/minio/minio/blob/master/README.md#legacy-binary-releases",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260827180202/https://github.com/minio/minio/blob/master/README.md",
+          "archivedAt": "2026-08-27"
+        },
+        {
+          "title": "MinIO Community Edition binary release example",
+          "url": "https://github.com/minio/minio/releases/tag/RELEASE.2025-09-07T16-13-09Z",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20251219083235/https://github.com/minio/minio/releases/tag/RELEASE.2025-09-07T16-13-09Z",
+          "archivedAt": "2025-12-19"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-28",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ],
+        "reviewers": [
+          "claude-agent"
+        ]
+      },
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/minio-aistor",
+          "name": "MinIO AIStor Free",
+          "kind": "alternative",
+          "note": "The MinIO README lists AIStor Free as a full-featured standalone edition for community use under a free license."
+        },
+        {
+          "purl": "pkg:generic/minio-aistor",
+          "name": "MinIO AIStor Enterprise",
+          "kind": "alternative",
+          "note": "The MinIO README lists AIStor Enterprise as the distributed edition with commercial support."
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://github.com/minio/minio/blob/master/README.md#legacy-binary-releases",
+        "checkedAt": "2026-12-06"
+      }
+    }
+  ]
+}

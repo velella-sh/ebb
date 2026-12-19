@@ -1,3 +1,4 @@
+import { writeRegistry } from "../build/registry-shards.js";
 import { history } from "../precision/report.js";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -260,7 +261,7 @@ async function retireRule({
   const path = join("registry", `${name}.json`);
   const registry = JSON.parse(await readFile(path, "utf8"));
   registry.rules = (registry.rules as RegistryV2Rule[]).filter(({ id }) => id !== rule.id);
-  await writeFile(path, `${JSON.stringify(registry, null, 2)}\n`);
+  writeRegistry(path, `${JSON.stringify(registry, null, 2)}\n`);
   const file = join("cases", `${name}.json`);
   const cases = await optionalJson<{ cases: { rules: string[] }[] } | null>(file, null);
   if (cases) {

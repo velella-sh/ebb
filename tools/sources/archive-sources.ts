@@ -1,3 +1,4 @@
+import { writeRegistry, isSharded } from "../build/registry-shards.js";
 import { readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -203,6 +204,7 @@ export async function backfillArchiveUrls(options: BackfillOptions = {}) {
 }
 
 async function writeRegistryDocument(path: string, value: unknown): Promise<void> {
+  if (isSharded(path)) return writeRegistry(path, JSON.stringify(value, null, 2) + "\n");
   const temporary = `${path}.${process.pid}.tmp`;
   try {
     await writeFile(temporary, `${JSON.stringify(value, null, 2)}\n`);

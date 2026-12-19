@@ -1,3 +1,4 @@
+import { writeRegistry } from "../build/registry-shards.js";
 import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { createRequire } from "node:module";
@@ -129,11 +130,13 @@ export async function addRule(
       const target = join(root, path);
       saved.set(target, await previous(target));
       await mkdir(dirname(target), { recursive: true });
-      await writeFile(target, content);
+      if (path === registryPath) writeRegistry(target, content);
+      else await writeFile(target, content);
     }
   } catch (error) {
     for (const [target, original] of saved) {
       if (original === undefined) await rm(target, { force: true });
+      else if (target === join(root, registryPath)) writeRegistry(target, original);
       else await writeFile(target, original);
     }
     throw error;

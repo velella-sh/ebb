@@ -1,0 +1,338 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "dotnet",
+  "freshness": {
+    "maxReviewAgeDays": 90
+  },
+  "rules": [
+    {
+      "id": "dotnet.api.binaryformatter.deprecated",
+      "usageScope": "source",
+      "ecosystem": "dotnet",
+      "purl": "pkg:generic/dotnet",
+      "vers": "vers:semver/>=5.0.0|<9.0.0",
+      "event": "deprecated",
+      "title": "BinaryFormatter serialization methods are obsolete",
+      "summary": ".NET 5 marked BinaryFormatter.Serialize and BinaryFormatter.Deserialize obsolete under SYSLIB0011. Later releases tightened enforcement before .NET 9 removed the implementation.",
+      "severity": "medium",
+      "replacement": "Migrate to an appropriate serializer, such as System.Text.Json.",
+      "sources": [
+        {
+          "title": "BinaryFormatter serialization methods are obsolete and prohibited in ASP.NET apps",
+          "url": "https://learn.microsoft.com/en-us/dotnet/core/compatibility/core-libraries/5.0/binaryformatter-serialization-obsolete",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://raw.githubusercontent.com/dotnet/docs/156931bb4ec1e81b028c76ea983553f2e9778bdd/docs/core/compatibility/serialization/5.0/binaryformatter-serialization-obsolete.md",
+          "archivedAt": "2026-03-29"
+        },
+        {
+          "title": ".NET 5.0.0 release record",
+          "url": "https://github.com/dotnet/core/blob/main/release-notes/5.0/5.0.0/5.0.0.md",
+          "archiveUrl": "https://raw.githubusercontent.com/dotnet/core/8c8e5836c343f854b65437dfedb13598d3aa3707/release-notes/5.0/5.0.0/5.0.0.md",
+          "archivedAt": "2025-01-14",
+          "accessedAt": "2026-12-05"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-02",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "review-trail@11a55673"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ],
+        "reviewers": [
+          "codex-agent",
+          "claude-agent"
+        ]
+      },
+      "usage": [
+        {
+          "kind": "call",
+          "language": "csharp",
+          "module": "System.Runtime.Serialization.Formatters.Binary",
+          "targets": [
+            "BinaryFormatter.Serialize",
+            "BinaryFormatter.Deserialize"
+          ]
+        }
+      ],
+      "x-usage": {
+        "scope": "source"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2020-11-10",
+      "replacements": [
+        {
+          "purl": "pkg:generic/dotnet/System.Text.Json",
+          "name": "System.Text.Json (JsonSerializer)",
+          "kind": "alternative",
+          "note": "Named in the .NET 5 compatibility notice as a replacement for BinaryFormatter."
+        },
+        {
+          "purl": "pkg:generic/dotnet/XmlSerializer",
+          "name": "XmlSerializer",
+          "kind": "alternative",
+          "note": "Named in the .NET 5 compatibility notice as a replacement for BinaryFormatter."
+        }
+      ]
+    },
+    {
+      "id": "dotnet.api.binaryformatter.removed",
+      "usageScope": "source",
+      "ecosystem": "dotnet",
+      "purl": "pkg:generic/dotnet",
+      "vers": "vers:semver/>=9.0.0",
+      "event": "removed",
+      "title": "The in-box BinaryFormatter implementation is removed",
+      "summary": "Starting in .NET 9, the in-box BinaryFormatter implementation always throws PlatformNotSupportedException on use. The API remains callable but the implementation was removed.",
+      "severity": "high",
+      "replacement": "Migrate to an appropriate serializer, such as System.Text.Json.",
+      "sources": [
+        {
+          "title": "In-box BinaryFormatter implementation removed and always throws",
+          "url": "https://learn.microsoft.com/en-us/dotnet/core/compatibility/serialization/9.0/binaryformatter-removal",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://raw.githubusercontent.com/dotnet/docs/020cd4a325f2f29d82412789c9d679f2940272ae/docs/core/compatibility/serialization/9.0/binaryformatter-removal.md",
+          "archivedAt": "2025-12-03"
+        },
+        {
+          "title": ".NET 9.0.0 release record",
+          "url": "https://github.com/dotnet/core/blob/main/release-notes/9.0/9.0.0/9.0.0.md",
+          "archiveUrl": "https://raw.githubusercontent.com/dotnet/core/1e25f89d8062c1bb82b1fed90f29b5ee8b10e716/release-notes/9.0/9.0.0/9.0.0.md",
+          "archivedAt": "2026-08-26",
+          "accessedAt": "2026-12-05"
+        },
+        {
+          "title": "BinaryFormatter migration guide",
+          "url": "https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-migration-guide/",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261115125138/https://learn.microsoft.com/en-us/dotnet/standard/serialization/binaryformatter-migration-guide/",
+          "archivedAt": "2026-11-15"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-02",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "review-trail@11a55673"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ],
+        "reviewers": [
+          "codex-agent",
+          "claude-agent"
+        ]
+      },
+      "usage": [
+        {
+          "kind": "call",
+          "language": "csharp",
+          "module": "System.Runtime.Serialization.Formatters.Binary",
+          "targets": [
+            "BinaryFormatter.Serialize",
+            "BinaryFormatter.Deserialize"
+          ]
+        }
+      ],
+      "x-usage": {
+        "scope": "source"
+      },
+      "confidence": "likely",
+      "confidenceNote": "Vendor date checked. Human review pending.",
+      "deadline": "2024-11-12",
+      "replacements": [
+        {
+          "purl": "pkg:generic/dotnet/System.Text.Json",
+          "name": "System.Text.Json",
+          "kind": "alternative",
+          "note": "One of four serializers the .NET migration guide recommends in place of BinaryFormatter (JSON)."
+        },
+        {
+          "purl": "pkg:generic/dotnet/DataContractSerializer",
+          "name": "DataContractSerializer",
+          "kind": "alternative",
+          "note": "Recommended by the .NET migration guide (XML)."
+        },
+        {
+          "purl": "pkg:nuget/MessagePack",
+          "name": "MessagePack",
+          "kind": "alternative",
+          "note": "Recommended by the .NET migration guide (binary)."
+        },
+        {
+          "purl": "pkg:nuget/protobuf-net",
+          "name": "protobuf-net",
+          "kind": "alternative",
+          "note": "Recommended by the .NET migration guide (binary)."
+        }
+      ]
+    }
+  ]
+}

@@ -35,7 +35,7 @@ If the source is vague about versions, the event, or a date, open an issue inste
 
 ## Automatic review for outside forks
 
-Automatic merges start when the v0.2.5 milestone closes. Open a ready PR against main that changes only existing `registry/<ecosystem>.json` files. Keep the registry metadata and existing IDs intact. Submit additions or corrections with a passing review trail. The matching cases and evidence needed for offline replay must already exist on main. When a change needs new cases, a new source, a removal or code, include the necessary files and use ordinary review.
+Automatic merges start when the v0.2.5 milestone closes. Open a ready PR against main that changes only existing `registry/<ecosystem>.json` files or [numbered registry shards](docs/RULES.md#registry-ownership). Keep the registry metadata and existing IDs intact. Submit additions or corrections with a passing review trail. The matching cases and evidence needed for offline replay must already exist on main. When a change needs new cases, a new source, a removal or code, include the necessary files and use ordinary review.
 
 The verifier checks the entire diff, refreshes the reviewed source and archive URLs, and reruns evidence, change limits, accuracy and canary checks. A failed or unavailable source leaves the PR open. Inspect **Contribution evidence**, correct the issue and push again. Each new head requires fresh verification.
 

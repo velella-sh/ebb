@@ -1,0 +1,4271 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "database",
+  "freshness": {
+    "maxReviewAgeDays": 90
+  },
+  "rules": [
+    {
+      "id": "database.azure-postgresql.standard-support-ended-11-to-13",
+      "ecosystem": "database",
+      "purl": "pkg:generic/azure-database-postgresql",
+      "vers": "vers:semver/>=11.0.0|<14.0.0",
+      "event": "end-of-support",
+      "title": "Azure Database for PostgreSQL 11, 12, and 13 are past standard support",
+      "summary": "The Azure Database for PostgreSQL version policy lists 2026-07-31 as the standard support end date for PostgreSQL 11, 12, and 13. After that date Azure offers only time-boxed Extended Support, and it does not allow new servers on those major versions.",
+      "severity": "high",
+      "replacement": "PostgreSQL 14 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-database-postgresql",
+          "name": "Azure PostgreSQL 15",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=15.0.0|<16.0.0",
+          "note": "Microsoft lists standard support through 2027-11-11. Check required major-upgrade steps."
+        }
+      ],
+      "deadline": "2026-07-31",
+      "sources": [
+        {
+          "title": "Azure Database for PostgreSQL version policy",
+          "url": "https://learn.microsoft.com/azure/postgresql/flexible-server/concepts-version-policy",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261026000000/https://learn.microsoft.com/azure/postgresql/flexible-server/concepts-version-policy",
+          "archivedAt": "2026-10-26"
+        },
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-26",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "The version argument on azurerm_postgresql_flexible_server and azurerm_postgresql_server names the major version; changing it alone does not move an existing server or its data.",
+          "Azure applies a major version upgrade through its managed upgrade operation. Take a backup or point-in-time restore point first, and do not treat changing version back as a rollback.",
+          "Azure Extended Support keeps the server running after the standard support end date, but it is time-boxed and does not replace moving to a supported major."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the server",
+            "instructions": "Take a verified backup or point-in-time restore point of every Azure Database for PostgreSQL server reported, before changing its major version.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-server",
+            "title": "Upgrade the server to a supported major",
+            "instructions": "Upgrade the server to PostgreSQL 14 or later with Azure's major version upgrade, or restore the backup into a new flexible server on the replacement major and move the application connection string to it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change version in every azurerm_postgresql_flexible_server and azurerm_postgresql_server block that runs this database, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and extensions",
+            "instructions": "Update PostgreSQL drivers, ORMs, extensions, and Azure networking or identity settings that assume the old major version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform validate",
+            "purpose": "Check that the Terraform configuration is valid with the new version argument."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the version change is intended and is the only server change."
+          },
+          {
+            "command": "az postgres flexible-server list --query \"[].{name:name, version:version}\"",
+            "purpose": "Confirm each reported flexible server now reports a supported PostgreSQL major version."
+          },
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm any local Compose service that mirrors this database is valid and uses a PostgreSQL image tag that matches the replacement."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "database.azure-mysql.standard-support-ended-5.7",
+      "ecosystem": "database",
+      "purl": "pkg:generic/azure-database-mysql",
+      "vers": "vers:semver/>=5.7.0|<5.8.0",
+      "event": "end-of-support",
+      "title": "Azure Database for MySQL 5.7 is past standard support",
+      "summary": "The Azure Database for MySQL version support policy lists 2026-09-30 as the standard support end date for MySQL 5.7. Azure moves the server to paid Extended Support on 2026-10-01; the MySQL community retired 5.7 on 2023-10-31. The mysql.com lifecycle page refuses automated requests (HTTP 403), so the community date is taken from the endoflife.date record for MySQL.",
+      "severity": "high",
+      "replacement": "MySQL 8.0 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-database-mysql",
+          "name": "Azure MySQL 8.4",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.4.0|<8.5.0",
+          "note": "Microsoft lists the Azure MySQL 8.4 line as generally available. Check upgrade steps from MySQL 5.7."
+        }
+      ],
+      "deadline": "2026-09-30",
+      "sources": [
+        {
+          "title": "Azure Database for MySQL version support policy",
+          "url": "https://learn.microsoft.com/en-us/azure/mysql/concepts-version-policy",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20260217080714/https://learn.microsoft.com/en-us/azure/mysql/concepts-version-policy",
+          "archivedAt": "2026-02-17"
+        },
+        {
+          "title": "MySQL supported platforms and lifecycle",
+          "url": "https://www.mysql.com/support/supportedplatforms/database.html",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261124083251/https://www.mysql.com/support/supportedplatforms/database.html",
+          "archivedAt": "2026-11-24"
+        },
+        {
+          "title": "endoflife.date: MySQL",
+          "url": "https://endoflife.date/mysql",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261006100709/https://endoflife.date/mysql",
+          "archivedAt": "2026-10-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-07",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "review-trail@11a55673"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "The version argument on azurerm_mysql_flexible_server and azurerm_mysql_server names the major version; changing it alone does not upgrade an existing server or its data.",
+          "Upgrade through Azure's managed operation or restore into a new server on the replacement version. A failed upgrade is not reversed by changing version back.",
+          "Azure Extended Support keeps MySQL 5.7 running after the standard support end date, but it is time-boxed and may be charged."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the server",
+            "instructions": "Take a verified backup or point-in-time restore point of every Azure Database for MySQL server reported, before changing its version.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-server",
+            "title": "Upgrade the server to a supported version",
+            "instructions": "Upgrade the server to MySQL 8.0 or later through Azure's managed upgrade, or restore the backup into a new flexible server on the replacement version and move the application connection string.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change version in every azurerm_mysql_flexible_server and azurerm_mysql_server block that runs this database, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and authentication",
+            "instructions": "Update MySQL drivers, ORMs, and users that rely on mysql_native_password; MySQL 8.4 uses caching_sha2_password by default.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform validate",
+            "purpose": "Check that the Terraform configuration is valid with the new version argument."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the version change is intended and is the only server change."
+          },
+          {
+            "command": "az mysql flexible-server list --query \"[].{name:name, version:version}\"",
+            "purpose": "Confirm each reported flexible server now reports a supported MySQL version."
+          },
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm any local Compose service that mirrors this database is valid and uses a MySQL image tag that matches the replacement."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "database.google-cloud-sql-postgresql.extended-support-9.6-to-12",
+      "ecosystem": "database",
+      "purl": "pkg:generic/google-cloud-sql-postgresql",
+      "vers": "vers:semver/>=9.6.0|<13.0.0",
+      "event": "end-of-support",
+      "title": "Cloud SQL for PostgreSQL 9.6 through 12 are in extended support",
+      "summary": "The Cloud SQL for PostgreSQL version policy lists PostgreSQL 9.6, 10, 11, and 12 with extended support starting 2025-02-01 and deprecation on 2028-02-01. The PostgreSQL community no longer supports those majors, and Cloud SQL charges for extended support.",
+      "severity": "high",
+      "replacement": "PostgreSQL 14 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-sql-postgresql",
+          "name": "Cloud SQL PostgreSQL 15",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=15.0.0|<16.0.0",
+          "note": "Google lists standard support through 2028-02-01. Check supported intermediate major upgrades."
+        }
+      ],
+      "deadline": "2025-02-01",
+      "sources": [
+        {
+          "title": "Cloud SQL for PostgreSQL database versions and version policies",
+          "url": "https://cloud.google.com/sql/docs/postgres/db-versions",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20251203083258/https://cloud.google.com/sql/docs/postgres/db-versions",
+          "archivedAt": "2025-12-03"
+        },
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-26",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Cloud SQL moves an instance to extended support when the PostgreSQL community reaches end of life. Extended support is time-boxed to three years and is charged from 2025-05-01.",
+          "Changing database_version can upgrade the instance in place or recreate it, depending on the target. Read the plan before applying and take a backup first.",
+          "A major version upgrade cannot be reversed by changing database_version back; restore the backup instead."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the instance",
+            "instructions": "Take an on-demand backup of every Cloud SQL for PostgreSQL instance reported, before changing its major version.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-instance",
+            "title": "Upgrade the instance",
+            "instructions": "Upgrade the instance to PostgreSQL 14 or later with Cloud SQL's in-place major version upgrade, or restore the backup into a new instance on the replacement major and move the application connection string.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change database_version in every google_sql_database_instance and google_sql_source_representation_instance block that runs this database, using the POSTGRES_ prefix for the replacement major.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and extensions",
+            "instructions": "Update PostgreSQL drivers, ORMs, extensions, and any maintenance or backup automation that names the old major version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform validate",
+            "purpose": "Check that the Terraform configuration is valid with the new database_version."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the database_version change is intended and is the only instance change."
+          },
+          {
+            "command": "gcloud sql instances list --format=\"table(name,databaseVersion)\"",
+            "purpose": "Confirm each reported instance now reports a supported PostgreSQL database version."
+          },
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm any local Compose service that mirrors this database is valid and uses a PostgreSQL image tag that matches the replacement."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "database.google-cloud-sql-postgresql.extended-support-13",
+      "ecosystem": "database",
+      "purl": "pkg:generic/google-cloud-sql-postgresql",
+      "vers": "vers:semver/>=13.0.0|<14.0.0",
+      "event": "end-of-support",
+      "title": "Cloud SQL for PostgreSQL 13 is in extended support",
+      "summary": "The Cloud SQL for PostgreSQL version policy lists PostgreSQL 13 with extended support starting 2026-02-01 and deprecation on 2029-02-01. The PostgreSQL community no longer supports 13, and Cloud SQL charges for extended support.",
+      "severity": "high",
+      "replacement": "PostgreSQL 14 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-sql-postgresql",
+          "name": "Cloud SQL PostgreSQL 15",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=15.0.0|<16.0.0",
+          "note": "Google lists standard support through 2028-02-01. Check supported intermediate major upgrades."
+        }
+      ],
+      "deadline": "2026-02-01",
+      "sources": [
+        {
+          "title": "Cloud SQL for PostgreSQL database versions and version policies",
+          "url": "https://cloud.google.com/sql/docs/postgres/db-versions",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20251203083258/https://cloud.google.com/sql/docs/postgres/db-versions",
+          "archivedAt": "2025-12-03"
+        },
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-26",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Cloud SQL moves an instance to extended support when the PostgreSQL community reaches end of life. Extended support is time-boxed to three years and is charged.",
+          "Changing database_version can upgrade the instance in place or recreate it, depending on the target. Read the plan before applying and take a backup first.",
+          "A major version upgrade cannot be reversed by changing database_version back; restore the backup instead."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the instance",
+            "instructions": "Take an on-demand backup of every Cloud SQL for PostgreSQL 13 instance reported, before changing its major version.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-instance",
+            "title": "Upgrade the instance",
+            "instructions": "Upgrade the instance to PostgreSQL 14 or later with Cloud SQL's in-place major version upgrade, or restore the backup into a new instance on the replacement major and move the application connection string.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change database_version in every google_sql_database_instance and google_sql_source_representation_instance block that runs this database, using the POSTGRES_ prefix for the replacement major.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and extensions",
+            "instructions": "Update PostgreSQL drivers, ORMs, extensions, and any maintenance or backup automation that names PostgreSQL 13.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform validate",
+            "purpose": "Check that the Terraform configuration is valid with the new database_version."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the database_version change is intended and is the only instance change."
+          },
+          {
+            "command": "gcloud sql instances list --format=\"table(name,databaseVersion)\"",
+            "purpose": "Confirm each reported instance now reports a supported PostgreSQL database version."
+          },
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm any local Compose service that mirrors this database is valid and uses a PostgreSQL image tag that matches the replacement."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "database.google-cloud-sql-mysql.extended-support-5.6-to-5.7",
+      "ecosystem": "database",
+      "purl": "pkg:generic/google-cloud-sql-mysql",
+      "vers": "vers:semver/>=5.6.0|<5.8.0",
+      "event": "end-of-support",
+      "title": "Cloud SQL for MySQL 5.6 and 5.7 are in extended support",
+      "summary": "The Cloud SQL for MySQL version policy lists MySQL 5.6 and 5.7 with extended support starting 2025-02-01 and deprecation on 2028-02-01. Oracle no longer supports those release series, and Cloud SQL charges for extended support. The mysql.com lifecycle page refuses automated requests (HTTP 403), so the upstream dates are taken from the endoflife.date record for MySQL.",
+      "severity": "high",
+      "replacement": "MySQL 8.0 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-sql-mysql",
+          "name": "Cloud SQL MySQL 8.4",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.4.0|<8.5.0",
+          "note": "Google names MySQL 8.4 as its default Cloud SQL major line. Check the required intermediate upgrade path."
+        }
+      ],
+      "deadline": "2025-02-01",
+      "sources": [
+        {
+          "title": "Cloud SQL for MySQL database versions and version policies",
+          "url": "https://cloud.google.com/sql/docs/mysql/db-versions",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20251110182205/https://cloud.google.com/sql/docs/mysql/db-versions",
+          "archivedAt": "2025-11-10"
+        },
+        {
+          "title": "MySQL supported platforms and lifecycle",
+          "url": "https://www.mysql.com/support/supportedplatforms/database.html",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261124083251/https://www.mysql.com/support/supportedplatforms/database.html",
+          "archivedAt": "2026-11-24"
+        },
+        {
+          "title": "endoflife.date: MySQL",
+          "url": "https://endoflife.date/mysql",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261006100709/https://endoflife.date/mysql",
+          "archivedAt": "2026-10-06"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-07",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Cloud SQL moves an instance to extended support when the MySQL community reaches end of life. Extended support is time-boxed to three years and is charged.",
+          "Changing database_version can upgrade the instance in place or recreate it, depending on the target. Read the plan before applying and take a backup first.",
+          "A major version upgrade cannot be reversed by changing database_version back; restore the backup instead."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the instance",
+            "instructions": "Take an on-demand backup of every Cloud SQL for MySQL instance reported, before changing its major version.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-instance",
+            "title": "Upgrade the instance",
+            "instructions": "Upgrade the instance to MySQL 8.0 or later with Cloud SQL's in-place major version upgrade, or restore the backup into a new instance on the replacement major and move the application connection string.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change database_version in every google_sql_database_instance and google_sql_source_representation_instance block that runs this database, using the MYSQL_ prefix for the replacement major.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and authentication",
+            "instructions": "Update MySQL drivers, ORMs, and users that rely on mysql_native_password; MySQL 8.4 uses caching_sha2_password by default.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform validate",
+            "purpose": "Check that the Terraform configuration is valid with the new database_version."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the database_version change is intended and is the only instance change."
+          },
+          {
+            "command": "gcloud sql instances list --format=\"table(name,databaseVersion)\"",
+            "purpose": "Confirm each reported instance now reports a supported MySQL database version."
+          },
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm any local Compose service that mirrors this database is valid and uses a MySQL image tag that matches the replacement."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "database.aws-rds-postgres.end-of-support-9.6",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-rds/postgres",
+      "vers": "vers:intdot/>=9.6|<9.7",
+      "event": "end-of-support",
+      "title": "RDS for PostgreSQL 9.6 is past end of standard support",
+      "summary": "AWS ended standard support for RDS for PostgreSQL 9.6 on 2022-04-30. RDS Extended Support was not offered for this version, so it receives no further RDS security or bug fixes. Upgrade to PostgreSQL 15 or later.",
+      "severity": "high",
+      "replacement": "PostgreSQL 15 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS PostgreSQL 15",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=15|<16",
+          "note": "AWS lists standard support for RDS PostgreSQL 15 through February 2028. Check available and valid upgrade targets."
+        }
+      ],
+      "deadline": "2022-04-30",
+      "sources": [
+        {
+          "title": "Release calendars for Amazon RDS for PostgreSQL",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+          "archivedAt": "2026-12-02"
+        },
+        {
+          "title": "Using Amazon RDS Extended Support",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261202122442/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
+          "archivedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "aws-rds",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "A major version upgrade on RDS or Aurora is a separate maintenance action; RDS does not apply it automatically, and changing the engine version back is not a rollback.",
+          "Take a snapshot before a major version upgrade: the change cannot be undone in place.",
+          "Extended Support keeps the instance or cluster running past the end of standard support for a fee; it does not replace moving to a supported major."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Take a snapshot",
+            "instructions": "Take a manual RDS snapshot of every reported instance or cluster and verify that it can be restored.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-engine",
+            "title": "Upgrade to a supported major",
+            "instructions": "Upgrade with ModifyDBInstance or ModifyDBCluster and AllowMajorVersionUpgrade, or restore the snapshot into a new instance or cluster on PostgreSQL 15 or later and move the application connection string to it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change engine_version in every aws_db_instance, aws_rds_cluster, Compose, and Helm value that runs this database, not only the reported object.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and extensions",
+            "instructions": "Update database drivers, ORMs, extensions, and parameter groups that assume the old major version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is intended and is the only database change."
+          },
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm any local Compose service that mirrors this database is valid and uses an image tag that matches PostgreSQL 15 or later."
+          },
+          {
+            "command": "aws rds describe-db-instances --query \"DBInstances[?Engine=='postgres'].[DBInstanceIdentifier,EngineVersion]\" --output table",
+            "purpose": "Confirm each reported DB instance now reports a supported engine version."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.aws-rds-postgres.end-of-support-10",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-rds/postgres",
+      "vers": "vers:intdot/>=10|<11",
+      "event": "end-of-support",
+      "title": "RDS for PostgreSQL 10 is past end of standard support",
+      "summary": "AWS ended support for RDS for PostgreSQL 10 on 2023-04-17. RDS Extended Support was not offered for this version, so it receives no further RDS security or bug fixes. Upgrade to PostgreSQL 15 or later.",
+      "severity": "high",
+      "replacement": "PostgreSQL 15 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS PostgreSQL 15",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=15|<16",
+          "note": "AWS lists standard support for RDS PostgreSQL 15 through February 2028. Check available and valid upgrade targets."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Using Amazon RDS Extended Support",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261202122442/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
+          "archivedAt": "2026-12-02"
+        },
+        {
+          "title": "AWS announcement of the RDS PostgreSQL 10 end-of-life date",
+          "url": "https://aws.amazon.com/blogs/database/upgrade-amazon-aurora-postgresql-and-amazon-rds-for-postgresql-version-10/",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260804140700/https://aws.amazon.com/blogs/database/upgrade-amazon-aurora-postgresql-and-amazon-rds-for-postgresql-version-10/",
+          "archivedAt": "2026-08-04"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "aws-rds",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-12-11",
+            "tool": "review-trail@11a55673"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "review-trail@11a55673"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "A major version upgrade on RDS or Aurora is a separate maintenance action; RDS does not apply it automatically, and changing the engine version back is not a rollback.",
+          "Take a snapshot before a major version upgrade: the change cannot be undone in place.",
+          "Extended Support keeps the instance or cluster running past the end of standard support for a fee; it does not replace moving to a supported major."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Take a snapshot",
+            "instructions": "Take a manual RDS snapshot of every reported instance or cluster and verify that it can be restored.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-engine",
+            "title": "Upgrade to a supported major",
+            "instructions": "Upgrade with ModifyDBInstance or ModifyDBCluster and AllowMajorVersionUpgrade, or restore the snapshot into a new instance or cluster on PostgreSQL 15 or later and move the application connection string to it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change engine_version in every aws_db_instance, aws_rds_cluster, Compose, and Helm value that runs this database, not only the reported object.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and extensions",
+            "instructions": "Update database drivers, ORMs, extensions, and parameter groups that assume the old major version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is intended and is the only database change."
+          },
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm any local Compose service that mirrors this database is valid and uses an image tag that matches PostgreSQL 15 or later."
+          },
+          {
+            "command": "aws rds describe-db-instances --query \"DBInstances[?Engine=='postgres'].[DBInstanceIdentifier,EngineVersion]\" --output table",
+            "purpose": "Confirm each reported DB instance now reports a supported engine version."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
+      "deadline": "2023-04-17"
+    },
+    {
+      "id": "database.aws-rds-postgres.end-of-support-11",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-rds/postgres",
+      "vers": "vers:intdot/>=11|<12",
+      "event": "end-of-support",
+      "title": "RDS for PostgreSQL 11 is past end of standard support",
+      "summary": "AWS ended standard support for RDS for PostgreSQL 11 on 2024-02-29. RDS Extended Support may keep it running for a fee through 2027-03-31. Upgrade to PostgreSQL 15 or later.",
+      "severity": "high",
+      "replacement": "PostgreSQL 15 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS PostgreSQL 15",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=15|<16",
+          "note": "AWS lists standard support for RDS PostgreSQL 15 through February 2028. Check available and valid upgrade targets."
+        }
+      ],
+      "deadline": "2024-02-29",
+      "sources": [
+        {
+          "title": "Release calendars for Amazon RDS for PostgreSQL",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+          "archivedAt": "2026-12-02"
+        },
+        {
+          "title": "Using Amazon RDS Extended Support",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261202122442/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
+          "archivedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "aws-rds",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "A major version upgrade on RDS or Aurora is a separate maintenance action; RDS does not apply it automatically, and changing the engine version back is not a rollback.",
+          "Take a snapshot before a major version upgrade: the change cannot be undone in place.",
+          "Extended Support keeps the instance or cluster running past the end of standard support for a fee; it does not replace moving to a supported major."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Take a snapshot",
+            "instructions": "Take a manual RDS snapshot of every reported instance or cluster and verify that it can be restored.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-engine",
+            "title": "Upgrade to a supported major",
+            "instructions": "Upgrade with ModifyDBInstance or ModifyDBCluster and AllowMajorVersionUpgrade, or restore the snapshot into a new instance or cluster on PostgreSQL 15 or later and move the application connection string to it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change engine_version in every aws_db_instance, aws_rds_cluster, Compose, and Helm value that runs this database, not only the reported object.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and extensions",
+            "instructions": "Update database drivers, ORMs, extensions, and parameter groups that assume the old major version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is intended and is the only database change."
+          },
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm any local Compose service that mirrors this database is valid and uses an image tag that matches PostgreSQL 15 or later."
+          },
+          {
+            "command": "aws rds describe-db-instances --query \"DBInstances[?Engine=='postgres'].[DBInstanceIdentifier,EngineVersion]\" --output table",
+            "purpose": "Confirm each reported DB instance now reports a supported engine version."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.aws-rds-postgres.end-of-support-12",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-rds/postgres",
+      "vers": "vers:intdot/>=12|<13",
+      "event": "end-of-support",
+      "title": "RDS for PostgreSQL 12 is past end of standard support",
+      "summary": "AWS ended standard support for RDS for PostgreSQL 12 on 2025-02-28. RDS Extended Support may keep it running for a fee through 2028-02-29. Upgrade to PostgreSQL 15 or later.",
+      "severity": "high",
+      "replacement": "PostgreSQL 15 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS PostgreSQL 15",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=15|<16",
+          "note": "AWS lists standard support for RDS PostgreSQL 15 through February 2028. Check available and valid upgrade targets."
+        }
+      ],
+      "deadline": "2025-02-28",
+      "sources": [
+        {
+          "title": "Release calendars for Amazon RDS for PostgreSQL",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+          "archivedAt": "2026-12-02"
+        },
+        {
+          "title": "Using Amazon RDS Extended Support",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261202122442/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
+          "archivedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "aws-rds",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "A major version upgrade on RDS or Aurora is a separate maintenance action; RDS does not apply it automatically, and changing the engine version back is not a rollback.",
+          "Take a snapshot before a major version upgrade: the change cannot be undone in place.",
+          "Extended Support keeps the instance or cluster running past the end of standard support for a fee; it does not replace moving to a supported major."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Take a snapshot",
+            "instructions": "Take a manual RDS snapshot of every reported instance or cluster and verify that it can be restored.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-engine",
+            "title": "Upgrade to a supported major",
+            "instructions": "Upgrade with ModifyDBInstance or ModifyDBCluster and AllowMajorVersionUpgrade, or restore the snapshot into a new instance or cluster on PostgreSQL 15 or later and move the application connection string to it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change engine_version in every aws_db_instance, aws_rds_cluster, Compose, and Helm value that runs this database, not only the reported object.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and extensions",
+            "instructions": "Update database drivers, ORMs, extensions, and parameter groups that assume the old major version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is intended and is the only database change."
+          },
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm any local Compose service that mirrors this database is valid and uses an image tag that matches PostgreSQL 15 or later."
+          },
+          {
+            "command": "aws rds describe-db-instances --query \"DBInstances[?Engine=='postgres'].[DBInstanceIdentifier,EngineVersion]\" --output table",
+            "purpose": "Confirm each reported DB instance now reports a supported engine version."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.aws-rds-postgres.end-of-support-13",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-rds/postgres",
+      "vers": "vers:intdot/>=13|<14",
+      "event": "end-of-support",
+      "title": "RDS for PostgreSQL 13 is past end of standard support",
+      "summary": "AWS ended standard support for RDS for PostgreSQL 13 on 2026-02-28. RDS Extended Support may keep it running for a fee through 2029-02-28. Upgrade to PostgreSQL 15 or later.",
+      "severity": "high",
+      "replacement": "PostgreSQL 15 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS PostgreSQL 15",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=15|<16",
+          "note": "AWS lists standard support for RDS PostgreSQL 15 through February 2028. Check available and valid upgrade targets."
+        }
+      ],
+      "deadline": "2026-02-28",
+      "sources": [
+        {
+          "title": "Release calendars for Amazon RDS for PostgreSQL",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+          "archivedAt": "2026-12-02"
+        },
+        {
+          "title": "Using Amazon RDS Extended Support",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261202122442/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
+          "archivedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "aws-rds",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "A major version upgrade on RDS or Aurora is a separate maintenance action; RDS does not apply it automatically, and changing the engine version back is not a rollback.",
+          "Take a snapshot before a major version upgrade: the change cannot be undone in place.",
+          "Extended Support keeps the instance or cluster running past the end of standard support for a fee; it does not replace moving to a supported major."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Take a snapshot",
+            "instructions": "Take a manual RDS snapshot of every reported instance or cluster and verify that it can be restored.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-engine",
+            "title": "Upgrade to a supported major",
+            "instructions": "Upgrade with ModifyDBInstance or ModifyDBCluster and AllowMajorVersionUpgrade, or restore the snapshot into a new instance or cluster on PostgreSQL 15 or later and move the application connection string to it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change engine_version in every aws_db_instance, aws_rds_cluster, Compose, and Helm value that runs this database, not only the reported object.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and extensions",
+            "instructions": "Update database drivers, ORMs, extensions, and parameter groups that assume the old major version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is intended and is the only database change."
+          },
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm any local Compose service that mirrors this database is valid and uses an image tag that matches PostgreSQL 15 or later."
+          },
+          {
+            "command": "aws rds describe-db-instances --query \"DBInstances[?Engine=='postgres'].[DBInstanceIdentifier,EngineVersion]\" --output table",
+            "purpose": "Confirm each reported DB instance now reports a supported engine version."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.aws-rds-postgres.scheduled-end-of-support-14",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-rds/postgres",
+      "vers": "vers:intdot/>=14|<15",
+      "event": "scheduled-end-of-life",
+      "title": "RDS for PostgreSQL 14 reaches end of standard support on 2027-02-28",
+      "summary": "AWS ends standard support for RDS for PostgreSQL 14 on 2027-02-28. RDS Extended Support may keep it running for a fee through 2030-02-28. Upgrade to PostgreSQL 16 or later before then.",
+      "severity": "low",
+      "replacement": "PostgreSQL 16 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17",
+          "note": "AWS lists standard support for RDS PostgreSQL 16 through February 2029. Check available and valid upgrade targets."
+        }
+      ],
+      "deadline": "2027-02-28",
+      "sources": [
+        {
+          "title": "Release calendars for Amazon RDS for PostgreSQL",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+          "archivedAt": "2026-12-02"
+        },
+        {
+          "title": "Using Amazon RDS Extended Support",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261202122442/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
+          "archivedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-19",
+        "reviewer": "ebb-gates@20",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "aws-rds",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates-authority@15"
+          },
+          {
+            "tool": "ebb-precision@1",
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-19"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "A major version upgrade on RDS or Aurora is a separate maintenance action; RDS does not apply it automatically, and changing the engine version back is not a rollback.",
+          "Take a snapshot before a major version upgrade: the change cannot be undone in place.",
+          "Extended Support keeps the instance or cluster running past the end of standard support for a fee; it does not replace moving to a supported major."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Take a snapshot",
+            "instructions": "Take a manual RDS snapshot of every reported instance or cluster and verify that it can be restored.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-engine",
+            "title": "Upgrade to a supported major",
+            "instructions": "Upgrade with ModifyDBInstance or ModifyDBCluster and AllowMajorVersionUpgrade, or restore the snapshot into a new instance or cluster on PostgreSQL 16 or later and move the application connection string to it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change engine_version in every aws_db_instance, aws_rds_cluster, Compose, and Helm value that runs this database, not only the reported object.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and extensions",
+            "instructions": "Update database drivers, ORMs, extensions, and parameter groups that assume the old major version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is intended and is the only database change."
+          },
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm any local Compose service that mirrors this database is valid and uses an image tag that matches PostgreSQL 16 or later."
+          },
+          {
+            "command": "aws rds describe-db-instances --query \"DBInstances[?Engine=='postgres'].[DBInstanceIdentifier,EngineVersion]\" --output table",
+            "purpose": "Confirm each reported DB instance now reports a supported engine version."
+          }
+        ]
+      },
+      "confidence": "tentative",
+      "confidenceNote": "Independent precision audit disagreed. Queued for reverification."
+    },
+    {
+      "id": "database.aws-rds-postgres.scheduled-end-of-support-15",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-rds/postgres",
+      "vers": "vers:intdot/>=15|<16",
+      "event": "scheduled-end-of-life",
+      "title": "RDS for PostgreSQL 15 standard support ends on 2028-02-29",
+      "summary": "AWS lists 2028-02-29 as the end of standard support for the PostgreSQL 15 major engine version. Individual minor releases can lose standard support earlier.",
+      "severity": "low",
+      "deadline": "2028-02-29",
+      "sources": [
+        {
+          "title": "Release calendars for Amazon RDS for PostgreSQL",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+          "archivedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-02",
+        "reviewedAt": "2026-12-19",
+        "reviewer": "ebb-gates@20",
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates-authority@15"
+          },
+          {
+            "tool": "ebb-precision@1",
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-19"
+          }
+        ],
+        "reviewers": [
+          "claude-agent"
+        ],
+        "importer": "vendor-rds-postgres"
+      },
+      "confidence": "tentative",
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/postgres",
+          "name": "Amazon RDS PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17",
+          "note": "AWS lists standard support for RDS PostgreSQL 16 through February 2029. Check available and valid upgrade targets."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "confidenceNote": "Independent precision audit disagreed. Queued for reverification."
+    },
+    {
+      "id": "database.aws-rds-postgres.end-of-extended-support-15",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-rds/postgres",
+      "vers": "vers:intdot/>=15|<16",
+      "event": "end-of-extended-support",
+      "title": "RDS for PostgreSQL 15 Extended Support ends on 2031-02-28",
+      "summary": "AWS schedules paid Extended Support for enrolled PostgreSQL 15 databases from 2028-03-01 through 2031-02-28 at the major engine version level. AWS has yet to designate a PostgreSQL 15 minor release as eligible.",
+      "severity": "low",
+      "deadline": "2031-02-28",
+      "sources": [
+        {
+          "title": "Release calendars for Amazon RDS for PostgreSQL",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261202215258/https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html",
+          "archivedAt": "2026-12-02"
+        },
+        {
+          "title": "Amazon RDS Extended Support with Amazon RDS",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://web.archive.org/web/20261202122442/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
+          "archivedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-02",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@14",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@14"
+          }
+        ],
+        "reviewers": [
+          "claude-agent"
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.aws.amazon.com/AmazonRDS/latest/PostgreSQLReleaseNotes/postgresql-release-calendar.html"
+      }
+    },
+    {
+      "id": "database.aws-rds-mysql.end-of-support-5.7",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-rds/mysql",
+      "vers": "vers:intdot/>=5.7|<5.8",
+      "event": "end-of-support",
+      "title": "RDS for MySQL 5.7 is past end of standard support",
+      "summary": "AWS ended standard support for RDS for MySQL 5.7 on 2024-02-29. RDS Extended Support may keep it running for a fee through 2029-06-30. Upgrade to MySQL 8.0 or later.",
+      "severity": "high",
+      "replacement": "MySQL 8.0 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/mysql",
+          "name": "RDS for MySQL 8.4",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=8.4|<8.5",
+          "note": "Amazon RDS lists MySQL 8.4. Check required intermediate major upgrades and pick a supported engine version in your region."
+        }
+      ],
+      "deadline": "2024-02-29",
+      "sources": [
+        {
+          "title": "MySQL on Amazon RDS versions",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261124050639/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
+          "archivedAt": "2026-11-24"
+        },
+        {
+          "title": "Amazon RDS Extended Support",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261202122442/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
+          "archivedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "aws-rds",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "A major version upgrade on RDS or Aurora is a separate maintenance action; RDS does not apply it automatically, and changing the engine version back is not a rollback.",
+          "Take a snapshot before a major version upgrade: the change cannot be undone in place.",
+          "Extended Support keeps the instance or cluster running past the end of standard support for a fee; it does not replace moving to a supported major."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Take a snapshot",
+            "instructions": "Take a manual RDS snapshot of every reported instance or cluster and verify that it can be restored.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-engine",
+            "title": "Upgrade to a supported major",
+            "instructions": "Upgrade with ModifyDBInstance or ModifyDBCluster and AllowMajorVersionUpgrade, or restore the snapshot into a new instance or cluster on MySQL 8.0 or later and move the application connection string to it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change engine_version in every aws_db_instance, aws_rds_cluster, Compose, and Helm value that runs this database, not only the reported object.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and extensions",
+            "instructions": "Update database drivers, ORMs, extensions, and parameter groups that assume the old major version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is intended and is the only database change."
+          },
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm any local Compose service that mirrors this database is valid and uses an image tag that matches MySQL 8.0 or later."
+          },
+          {
+            "command": "aws rds describe-db-instances --query \"DBInstances[?Engine=='mysql'].[DBInstanceIdentifier,EngineVersion]\" --output table",
+            "purpose": "Confirm each reported DB instance now reports a supported engine version."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.aws-rds-mysql.end-of-support-8.0",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-rds/mysql",
+      "vers": "vers:intdot/>=8.0|<8.1",
+      "event": "end-of-support",
+      "title": "RDS for MySQL 8.0 is past end of standard support",
+      "summary": "AWS ended standard support for RDS for MySQL 8.0 on 2026-07-31. RDS Extended Support may keep it running for a fee through 2029-07-31. Upgrade to MySQL 8.4 or later.",
+      "severity": "high",
+      "replacement": "MySQL 8.4 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-rds/mysql",
+          "name": "RDS for MySQL 8.4",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=8.4|<8.5",
+          "note": "Amazon RDS lists MySQL 8.4. Check required intermediate major upgrades and pick a supported engine version in your region."
+        }
+      ],
+      "deadline": "2026-07-31",
+      "sources": [
+        {
+          "title": "MySQL on Amazon RDS versions",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261124050639/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/MySQL.Concepts.VersionMgmt.html",
+          "archivedAt": "2026-11-24"
+        },
+        {
+          "title": "Amazon RDS Extended Support",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261202122442/https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/extended-support.html",
+          "archivedAt": "2026-12-02"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "aws-rds",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "A major version upgrade on RDS or Aurora is a separate maintenance action; RDS does not apply it automatically, and changing the engine version back is not a rollback.",
+          "Take a snapshot before a major version upgrade: the change cannot be undone in place.",
+          "Extended Support keeps the instance or cluster running past the end of standard support for a fee; it does not replace moving to a supported major."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Take a snapshot",
+            "instructions": "Take a manual RDS snapshot of every reported instance or cluster and verify that it can be restored.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-engine",
+            "title": "Upgrade to a supported major",
+            "instructions": "Upgrade with ModifyDBInstance or ModifyDBCluster and AllowMajorVersionUpgrade, or restore the snapshot into a new instance or cluster on MySQL 8.4 or later and move the application connection string to it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change engine_version in every aws_db_instance, aws_rds_cluster, Compose, and Helm value that runs this database, not only the reported object.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and extensions",
+            "instructions": "Update database drivers, ORMs, extensions, and parameter groups that assume the old major version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is intended and is the only database change."
+          },
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm any local Compose service that mirrors this database is valid and uses an image tag that matches MySQL 8.4 or later."
+          },
+          {
+            "command": "aws rds describe-db-instances --query \"DBInstances[?Engine=='mysql'].[DBInstanceIdentifier,EngineVersion]\" --output table",
+            "purpose": "Confirm each reported DB instance now reports a supported engine version."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.aws-aurora-postgresql.end-of-support-11",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "vers": "vers:intdot/>=11|<12",
+      "event": "end-of-support",
+      "title": "Aurora PostgreSQL 11 is past end of standard support",
+      "summary": "AWS ended standard support for Aurora PostgreSQL 11 on 2024-02-29. RDS Extended Support may keep it running for a fee through 2027-03-31. Upgrade to Aurora PostgreSQL 15 or later.",
+      "severity": "high",
+      "replacement": "Aurora PostgreSQL 15 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Aurora PostgreSQL 15",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=15|<16",
+          "note": "AWS lists standard support for Aurora PostgreSQL 15 through February 2028. Check available and valid upgrade targets."
+        }
+      ],
+      "deadline": "2024-02-29",
+      "sources": [
+        {
+          "title": "Release calendars for Aurora PostgreSQL",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Using Amazon RDS Extended Support with Amazon Aurora",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261117022905/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html",
+          "archivedAt": "2026-11-17"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "aws-rds",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "A major version upgrade on RDS or Aurora is a separate maintenance action; RDS does not apply it automatically, and changing the engine version back is not a rollback.",
+          "Take a snapshot before a major version upgrade: the change cannot be undone in place.",
+          "Extended Support keeps the instance or cluster running past the end of standard support for a fee; it does not replace moving to a supported major."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Take a snapshot",
+            "instructions": "Take a manual RDS snapshot of every reported instance or cluster and verify that it can be restored.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-engine",
+            "title": "Upgrade to a supported major",
+            "instructions": "Upgrade with ModifyDBInstance or ModifyDBCluster and AllowMajorVersionUpgrade, or restore the snapshot into a new instance or cluster on Aurora PostgreSQL 15 or later and move the application connection string to it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change engine_version in every aws_db_instance, aws_rds_cluster, Compose, and Helm value that runs this database, not only the reported object.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and extensions",
+            "instructions": "Update database drivers, ORMs, extensions, and parameter groups that assume the old major version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is intended and is the only database change."
+          },
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm any local Compose service that mirrors this database is valid and uses an image tag that matches Aurora PostgreSQL 15 or later."
+          },
+          {
+            "command": "aws rds describe-db-clusters --query \"DBClusters[?Engine=='aurora-postgresql'].[DBClusterIdentifier,EngineVersion]\" --output table",
+            "purpose": "Confirm each reported DB cluster now reports a supported engine version."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.aws-aurora-postgresql.end-of-support-12",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "vers": "vers:intdot/>=12|<13",
+      "event": "end-of-support",
+      "title": "Aurora PostgreSQL 12 is past end of standard support",
+      "summary": "AWS ended standard support for Aurora PostgreSQL 12 on 2025-02-28. RDS Extended Support may keep it running for a fee through 2028-02-29. Upgrade to Aurora PostgreSQL 15 or later.",
+      "severity": "high",
+      "replacement": "Aurora PostgreSQL 15 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Aurora PostgreSQL 15",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=15|<16",
+          "note": "AWS lists standard support for Aurora PostgreSQL 15 through February 2028. Check available and valid upgrade targets."
+        }
+      ],
+      "deadline": "2025-02-28",
+      "sources": [
+        {
+          "title": "Release calendars for Aurora PostgreSQL",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Using Amazon RDS Extended Support with Amazon Aurora",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261117022905/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html",
+          "archivedAt": "2026-11-17"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "aws-rds",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "A major version upgrade on RDS or Aurora is a separate maintenance action; RDS does not apply it automatically, and changing the engine version back is not a rollback.",
+          "Take a snapshot before a major version upgrade: the change cannot be undone in place.",
+          "Extended Support keeps the instance or cluster running past the end of standard support for a fee; it does not replace moving to a supported major."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Take a snapshot",
+            "instructions": "Take a manual RDS snapshot of every reported instance or cluster and verify that it can be restored.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-engine",
+            "title": "Upgrade to a supported major",
+            "instructions": "Upgrade with ModifyDBInstance or ModifyDBCluster and AllowMajorVersionUpgrade, or restore the snapshot into a new instance or cluster on Aurora PostgreSQL 15 or later and move the application connection string to it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change engine_version in every aws_db_instance, aws_rds_cluster, Compose, and Helm value that runs this database, not only the reported object.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and extensions",
+            "instructions": "Update database drivers, ORMs, extensions, and parameter groups that assume the old major version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is intended and is the only database change."
+          },
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm any local Compose service that mirrors this database is valid and uses an image tag that matches Aurora PostgreSQL 15 or later."
+          },
+          {
+            "command": "aws rds describe-db-clusters --query \"DBClusters[?Engine=='aurora-postgresql'].[DBClusterIdentifier,EngineVersion]\" --output table",
+            "purpose": "Confirm each reported DB cluster now reports a supported engine version."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.aws-aurora-postgresql.end-of-support-13",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "vers": "vers:intdot/>=13|<14",
+      "event": "end-of-support",
+      "title": "Aurora PostgreSQL 13 is past end of standard support",
+      "summary": "AWS ended standard support for Aurora PostgreSQL 13 on 2026-02-28. RDS Extended Support may keep it running for a fee through 2029-02-28. Upgrade to Aurora PostgreSQL 15 or later.",
+      "severity": "high",
+      "replacement": "Aurora PostgreSQL 15 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Aurora PostgreSQL 15",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=15|<16",
+          "note": "AWS lists standard support for Aurora PostgreSQL 15 through February 2028. Check available and valid upgrade targets."
+        }
+      ],
+      "deadline": "2026-02-28",
+      "sources": [
+        {
+          "title": "Release calendars for Aurora PostgreSQL",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Using Amazon RDS Extended Support with Amazon Aurora",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261117022905/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html",
+          "archivedAt": "2026-11-17"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "aws-rds",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "A major version upgrade on RDS or Aurora is a separate maintenance action; RDS does not apply it automatically, and changing the engine version back is not a rollback.",
+          "Take a snapshot before a major version upgrade: the change cannot be undone in place.",
+          "Extended Support keeps the instance or cluster running past the end of standard support for a fee; it does not replace moving to a supported major."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Take a snapshot",
+            "instructions": "Take a manual RDS snapshot of every reported instance or cluster and verify that it can be restored.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-engine",
+            "title": "Upgrade to a supported major",
+            "instructions": "Upgrade with ModifyDBInstance or ModifyDBCluster and AllowMajorVersionUpgrade, or restore the snapshot into a new instance or cluster on Aurora PostgreSQL 15 or later and move the application connection string to it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change engine_version in every aws_db_instance, aws_rds_cluster, Compose, and Helm value that runs this database, not only the reported object.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and extensions",
+            "instructions": "Update database drivers, ORMs, extensions, and parameter groups that assume the old major version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is intended and is the only database change."
+          },
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm any local Compose service that mirrors this database is valid and uses an image tag that matches Aurora PostgreSQL 15 or later."
+          },
+          {
+            "command": "aws rds describe-db-clusters --query \"DBClusters[?Engine=='aurora-postgresql'].[DBClusterIdentifier,EngineVersion]\" --output table",
+            "purpose": "Confirm each reported DB cluster now reports a supported engine version."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.aws-aurora-postgresql.scheduled-end-of-support-14",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-aurora/postgresql",
+      "vers": "vers:intdot/>=14|<15",
+      "event": "scheduled-end-of-life",
+      "title": "Aurora PostgreSQL 14 reaches end of standard support on 2027-02-28",
+      "summary": "AWS ends standard support for Aurora PostgreSQL 14 on 2027-02-28. RDS Extended Support may keep it running for a fee through 2030-02-28. Upgrade to Aurora PostgreSQL 16 or later before then.",
+      "severity": "low",
+      "replacement": "Aurora PostgreSQL 16 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/postgresql",
+          "name": "Aurora PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=16|<17",
+          "note": "AWS lists standard support for Aurora PostgreSQL 16 through February 2029. Check available and valid upgrade targets."
+        }
+      ],
+      "deadline": "2027-02-28",
+      "sources": [
+        {
+          "title": "Release calendars for Aurora PostgreSQL",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261129073710/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraPostgreSQLReleaseNotes/aurorapostgresql-release-calendar.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Using Amazon RDS Extended Support with Amazon Aurora",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://web.archive.org/web/20261117022905/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html",
+          "archivedAt": "2026-11-17"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-19",
+        "reviewer": "ebb-gates@20",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "aws-rds",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates-authority@15"
+          },
+          {
+            "tool": "ebb-precision@1",
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-19"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "A major version upgrade on RDS or Aurora is a separate maintenance action; RDS does not apply it automatically, and changing the engine version back is not a rollback.",
+          "Take a snapshot before a major version upgrade: the change cannot be undone in place.",
+          "Extended Support keeps the instance or cluster running past the end of standard support for a fee; it does not replace moving to a supported major."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Take a snapshot",
+            "instructions": "Take a manual RDS snapshot of every reported instance or cluster and verify that it can be restored.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-engine",
+            "title": "Upgrade to a supported major",
+            "instructions": "Upgrade with ModifyDBInstance or ModifyDBCluster and AllowMajorVersionUpgrade, or restore the snapshot into a new instance or cluster on Aurora PostgreSQL 16 or later and move the application connection string to it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change engine_version in every aws_db_instance, aws_rds_cluster, Compose, and Helm value that runs this database, not only the reported object.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and extensions",
+            "instructions": "Update database drivers, ORMs, extensions, and parameter groups that assume the old major version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is intended and is the only database change."
+          },
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm any local Compose service that mirrors this database is valid and uses an image tag that matches Aurora PostgreSQL 16 or later."
+          },
+          {
+            "command": "aws rds describe-db-clusters --query \"DBClusters[?Engine=='aurora-postgresql'].[DBClusterIdentifier,EngineVersion]\" --output table",
+            "purpose": "Confirm each reported DB cluster now reports a supported engine version."
+          }
+        ]
+      },
+      "confidence": "tentative",
+      "confidenceNote": "Independent precision audit disagreed. Queued for reverification."
+    },
+    {
+      "id": "database.aws-aurora-mysql.end-of-support-5.6",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-aurora/mysql",
+      "vers": "vers:intdot/>=5.6|<5.7",
+      "event": "end-of-support",
+      "title": "Aurora MySQL version 1 is past end of standard support",
+      "summary": "AWS ended standard support for Aurora MySQL version 1 (MySQL 5.6 compatible) on 2023-02-28. RDS Extended Support was not offered for this version, so it receives no further Aurora security or bug fixes. Upgrade to Aurora MySQL version 3 (MySQL 8.0 compatible) or later.",
+      "severity": "high",
+      "replacement": "Aurora MySQL version 3 (MySQL 8.0 compatible) or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/mysql",
+          "name": "Aurora MySQL 8.4",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=8.4|<8.5",
+          "note": "AWS maps this Aurora engine line to MySQL 8.4. Check supported migration steps or an available compatible restoration path."
+        }
+      ],
+      "deadline": "2023-02-28",
+      "sources": [
+        {
+          "title": "Release calendars for Amazon Aurora MySQL",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261129073711/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Using Amazon RDS Extended Support with Amazon Aurora",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261117022905/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html",
+          "archivedAt": "2026-11-17"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "aws-rds",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "A major version upgrade on RDS or Aurora is a separate maintenance action; RDS does not apply it automatically, and changing the engine version back is not a rollback.",
+          "Take a snapshot before a major version upgrade: the change cannot be undone in place.",
+          "Extended Support keeps the instance or cluster running past the end of standard support for a fee; it does not replace moving to a supported major."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Take a snapshot",
+            "instructions": "Take a manual RDS snapshot of every reported instance or cluster and verify that it can be restored.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-engine",
+            "title": "Upgrade to a supported major",
+            "instructions": "Upgrade with ModifyDBInstance or ModifyDBCluster and AllowMajorVersionUpgrade, or restore the snapshot into a new instance or cluster on Aurora MySQL version 3 (MySQL 8.0 compatible) or later and move the application connection string to it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change engine_version in every aws_db_instance, aws_rds_cluster, Compose, and Helm value that runs this database, not only the reported object.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and extensions",
+            "instructions": "Update database drivers, ORMs, extensions, and parameter groups that assume the old major version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is intended and is the only database change."
+          },
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm any local Compose service that mirrors this database is valid and uses an image tag that matches Aurora MySQL version 3 (MySQL 8.0 compatible) or later."
+          },
+          {
+            "command": "aws rds describe-db-clusters --query \"DBClusters[?Engine=='aurora-mysql'].[DBClusterIdentifier,EngineVersion]\" --output table",
+            "purpose": "Confirm each reported DB cluster now reports a supported engine version."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "database.aws-aurora-mysql.end-of-support-5.7",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-aurora/mysql",
+      "vers": "vers:intdot/>=5.7|<5.8",
+      "event": "end-of-support",
+      "title": "Aurora MySQL version 2 is past end of standard support",
+      "summary": "AWS ended standard support for Aurora MySQL version 2 (MySQL 5.7 compatible) on 2024-10-31. RDS Extended Support may keep it running for a fee through 2029-06-30. Upgrade to Aurora MySQL version 3 (MySQL 8.0 compatible) or later.",
+      "severity": "high",
+      "replacement": "Aurora MySQL version 3 (MySQL 8.0 compatible) or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-aurora/mysql",
+          "name": "Aurora MySQL 8.4",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=8.4|<8.5",
+          "note": "AWS maps this Aurora engine line to MySQL 8.4. Check supported migration steps or an available compatible restoration path."
+        }
+      ],
+      "deadline": "2024-10-31",
+      "sources": [
+        {
+          "title": "Release calendars for Amazon Aurora MySQL",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261129073711/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Using Amazon RDS Extended Support with Amazon Aurora",
+          "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261117022905/https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/extended-support.html",
+          "archivedAt": "2026-11-17"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "aws-rds",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "review-trail@11a55673"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "review-trail@11a55673"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "A major version upgrade on RDS or Aurora is a separate maintenance action; RDS does not apply it automatically, and changing the engine version back is not a rollback.",
+          "Take a snapshot before a major version upgrade: the change cannot be undone in place.",
+          "Extended Support keeps the instance or cluster running past the end of standard support for a fee; it does not replace moving to a supported major."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Take a snapshot",
+            "instructions": "Take a manual RDS snapshot of every reported instance or cluster and verify that it can be restored.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-engine",
+            "title": "Upgrade to a supported major",
+            "instructions": "Upgrade with ModifyDBInstance or ModifyDBCluster and AllowMajorVersionUpgrade, or restore the snapshot into a new instance or cluster on Aurora MySQL version 3 (MySQL 8.0 compatible) or later and move the application connection string to it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change engine_version in every aws_db_instance, aws_rds_cluster, Compose, and Helm value that runs this database, not only the reported object.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and extensions",
+            "instructions": "Update database drivers, ORMs, extensions, and parameter groups that assume the old major version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is intended and is the only database change."
+          },
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm any local Compose service that mirrors this database is valid and uses an image tag that matches Aurora MySQL version 3 (MySQL 8.0 compatible) or later."
+          },
+          {
+            "command": "aws rds describe-db-clusters --query \"DBClusters[?Engine=='aurora-mysql'].[DBClusterIdentifier,EngineVersion]\" --output table",
+            "purpose": "Confirm each reported DB cluster now reports a supported engine version."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "database.aws-elasticache-redis.end-of-support-4",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-elasticache/redis",
+      "vers": "vers:intdot/>=4|<5",
+      "event": "end-of-support",
+      "title": "ElastiCache for Redis OSS 4 is past end of standard support",
+      "summary": "AWS ended standard support for ElastiCache for Redis OSS 4 on 2026-01-31. RDS Extended Support may keep it running for a fee through 2029-01-31. Upgrade to Valkey or Redis OSS 7.1 or later.",
+      "severity": "high",
+      "replacement": "Valkey or Redis OSS 7.1 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-elasticache/redis",
+          "name": "ElastiCache Redis OSS 7.1",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=7.1|<7.2",
+          "note": "AWS lists Redis OSS 7.1 for serverless caches and node-based clusters. Check configuration and valid engine upgrade targets."
+        }
+      ],
+      "deadline": "2026-01-31",
+      "sources": [
+        {
+          "title": "Engine versions and upgrading in ElastiCache",
+          "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/engine-versions.html",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261128113334/https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/engine-versions.html",
+          "archivedAt": "2026-11-28"
+        },
+        {
+          "title": "ElastiCache Extended Support",
+          "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/extended-support.html",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261113111056/https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/extended-support.html",
+          "archivedAt": "2026-11-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "aws-rds",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "An ElastiCache engine upgrade is an in-place modification; the cache is unavailable while nodes are replaced, and restoring a cluster-mode-disabled cache over a newer engine is not a rollback.",
+          "Take a manual backup before the change and verify that it can be restored.",
+          "Extended Support keeps the cache running past the end of standard support for a fee; it does not replace moving to Valkey or Redis OSS 7.1 or later."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Take a backup",
+            "instructions": "Take a manual ElastiCache backup of every reported cluster and verify that it can be restored.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-engine",
+            "title": "Upgrade the engine",
+            "instructions": "Modify the cache cluster or replication group to a supported engine version, or create a new cache on Valkey or Redis OSS 7.1 or later and move clients to it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change engine_version in every aws_elasticache_cluster and aws_elasticache_replication_group block, Compose service, and Helm value that runs this cache.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and parameter groups",
+            "instructions": "Update Redis clients, connection strings, and parameter groups that assume the old engine version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is intended and is the only cache change."
+          },
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm any local Compose service that mirrors this cache is valid and uses an image tag that matches Valkey or Redis OSS 7.1 or later."
+          },
+          {
+            "command": "aws elasticache describe-cache-clusters --query \"CacheClusters[?Engine=='redis'].[CacheClusterId,EngineVersion]\" --output table",
+            "purpose": "Confirm each reported cache cluster now reports a supported Redis OSS engine version."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "database.aws-elasticache-redis.end-of-support-5",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-elasticache/redis",
+      "vers": "vers:intdot/>=5|<6",
+      "event": "end-of-support",
+      "title": "ElastiCache for Redis OSS 5 is past end of standard support",
+      "summary": "AWS ended standard support for ElastiCache for Redis OSS 5 on 2026-01-31. RDS Extended Support may keep it running for a fee through 2029-01-31. Upgrade to Valkey or Redis OSS 7.1 or later.",
+      "severity": "high",
+      "replacement": "Valkey or Redis OSS 7.1 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-elasticache/redis",
+          "name": "ElastiCache Redis OSS 7.1",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=7.1|<7.2",
+          "note": "AWS lists Redis OSS 7.1 for serverless caches and node-based clusters. Check configuration and valid engine upgrade targets."
+        }
+      ],
+      "deadline": "2026-01-31",
+      "sources": [
+        {
+          "title": "Engine versions and upgrading in ElastiCache",
+          "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/engine-versions.html",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261128113334/https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/engine-versions.html",
+          "archivedAt": "2026-11-28"
+        },
+        {
+          "title": "ElastiCache Extended Support",
+          "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/extended-support.html",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261113111056/https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/extended-support.html",
+          "archivedAt": "2026-11-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "aws-rds",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "An ElastiCache engine upgrade is an in-place modification; the cache is unavailable while nodes are replaced, and restoring a cluster-mode-disabled cache over a newer engine is not a rollback.",
+          "Take a manual backup before the change and verify that it can be restored.",
+          "Extended Support keeps the cache running past the end of standard support for a fee; it does not replace moving to Valkey or Redis OSS 7.1 or later."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Take a backup",
+            "instructions": "Take a manual ElastiCache backup of every reported cluster and verify that it can be restored.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-engine",
+            "title": "Upgrade the engine",
+            "instructions": "Modify the cache cluster or replication group to a supported engine version, or create a new cache on Valkey or Redis OSS 7.1 or later and move clients to it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change engine_version in every aws_elasticache_cluster and aws_elasticache_replication_group block, Compose service, and Helm value that runs this cache.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and parameter groups",
+            "instructions": "Update Redis clients, connection strings, and parameter groups that assume the old engine version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is intended and is the only cache change."
+          },
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm any local Compose service that mirrors this cache is valid and uses an image tag that matches Valkey or Redis OSS 7.1 or later."
+          },
+          {
+            "command": "aws elasticache describe-cache-clusters --query \"CacheClusters[?Engine=='redis'].[CacheClusterId,EngineVersion]\" --output table",
+            "purpose": "Confirm each reported cache cluster now reports a supported Redis OSS engine version."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "database.aws-elasticache-redis.scheduled-end-of-support-6",
+      "ecosystem": "database",
+      "purl": "pkg:generic/aws-elasticache/redis",
+      "vers": "vers:intdot/>=6|<7",
+      "event": "scheduled-end-of-life",
+      "title": "ElastiCache for Redis OSS 6 reaches end of standard support on 2027-01-31",
+      "summary": "AWS ends standard support for ElastiCache for Redis OSS 6 on 2027-01-31. RDS Extended Support may keep it running for a fee through 2030-01-31. Upgrade to Valkey or Redis OSS 7.1 or later before then.",
+      "severity": "low",
+      "replacement": "Valkey or Redis OSS 7.1 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/aws-elasticache/redis",
+          "name": "ElastiCache Redis OSS 7.1",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=7.1|<7.2",
+          "note": "AWS lists Redis OSS 7.1 for serverless caches and node-based clusters. Check configuration and valid engine upgrade targets."
+        }
+      ],
+      "deadline": "2027-01-31",
+      "sources": [
+        {
+          "title": "Engine versions and upgrading in ElastiCache",
+          "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/engine-versions.html",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261128113334/https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/engine-versions.html",
+          "archivedAt": "2026-11-28"
+        },
+        {
+          "title": "ElastiCache Extended Support",
+          "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/extended-support.html",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261113111056/https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/extended-support.html",
+          "archivedAt": "2026-11-13"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "aws-rds",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "An ElastiCache engine upgrade is an in-place modification; the cache is unavailable while nodes are replaced, and restoring a cluster-mode-disabled cache over a newer engine is not a rollback.",
+          "Take a manual backup before the change and verify that it can be restored.",
+          "Extended Support keeps the cache running past the end of standard support for a fee; it does not replace moving to Valkey or Redis OSS 7.1 or later."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Take a backup",
+            "instructions": "Take a manual ElastiCache backup of every reported cluster and verify that it can be restored.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-engine",
+            "title": "Upgrade the engine",
+            "instructions": "Modify the cache cluster or replication group to a supported engine version, or create a new cache on Valkey or Redis OSS 7.1 or later and move clients to it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change engine_version in every aws_elasticache_cluster and aws_elasticache_replication_group block, Compose service, and Helm value that runs this cache.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and parameter groups",
+            "instructions": "Update Redis clients, connection strings, and parameter groups that assume the old engine version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is intended and is the only cache change."
+          },
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm any local Compose service that mirrors this cache is valid and uses an image tag that matches Valkey or Redis OSS 7.1 or later."
+          },
+          {
+            "command": "aws elasticache describe-cache-clusters --query \"CacheClusters[?Engine=='redis'].[CacheClusterId,EngineVersion]\" --output table",
+            "purpose": "Confirm each reported cache cluster now reports a supported Redis OSS engine version."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    }
+  ]
+}

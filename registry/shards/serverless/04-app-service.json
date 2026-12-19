@@ -1,0 +1,2955 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "serverless",
+  "freshness": {
+    "maxReviewAgeDays": 90
+  },
+  "rules": [
+    {
+      "id": "serverless.azure-app-service.node-below-18",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/azure-app-service/node",
+      "vers": "vers:semver/<18.0.0",
+      "event": "end-of-life",
+      "title": "App Service Node.js stacks older than 18 are no longer supported",
+      "summary": "Azure App Service follows the community support timeline for each language stack: past the end-of-support date the app keeps running, but the platform stops providing security patches or related support for that runtime version. Node.js 16 and every earlier release reached end of life upstream before 2023-09-11, so a NODE|16 or older app runs an unpatched runtime.",
+      "severity": "critical",
+      "replacement": "App Service Node.js 20 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-app-service/node",
+          "name": "App Service Node.js 24",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=24.0.0|<25.0.0",
+          "note": "Microsoft recommends Node.js 24 for App Service. Check the OS and use a 64-bit app under this runtime."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Language Runtime Support Policy - Azure App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123174406/https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "archivedAt": "2026-11-23"
+        },
+        {
+          "title": "Node.js End-of-life",
+          "url": "https://nodejs.org/en/about/eol",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261129163841/https://nodejs.org/en/about/eol",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Node.js runtime configuration",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261110182602/https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs",
+          "archivedAt": "2026-11-10"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "review-trail@11a55673"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "App Service follows the community end-of-support date for each language stack and stops providing security patches and related support for that runtime version past the date.",
+          "The platform controls the minor and patch version of a managed stack, so raising the stack version is the only way to get a patched runtime.",
+          "The stack is declared in siteConfig.linuxFxVersion on Linux and siteConfig.windowsFxVersion on Windows; both are set with az webapp config set."
+        ],
+        "steps": [
+          {
+            "id": "raise-app-service-stack",
+            "title": "Raise the App Service language stack",
+            "instructions": "Set node to a supported stack version (see the replacement) with az webapp config set --linux-fx-version or --windows-fx-version, then redeploy the app.",
+            "targets": "all"
+          },
+          {
+            "id": "align-stack-declaration",
+            "title": "Align the stack declaration",
+            "instructions": "Change the same stack in the deployment source too - the siteConfig resource in an Azure Resource Manager template, the azurerm_linux_web_app linux_fx_version or azurerm_windows_web_app windows_fx_version in Terraform, and the Bicep equivalent - so the next deployment does not reset node.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "az webapp config show --resource-group <group> --name <app> --query linuxFxVersion",
+            "purpose": "Confirm the app reports the new stack version."
+          },
+          {
+            "command": "az webapp restart --resource-group <group> --name <app> && az webapp log tail --resource-group <group> --name <app>",
+            "purpose": "Restart the app and watch the startup log for runtime errors on the new stack."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+        "checkedAt": "2026-12-06"
+      }
+    },
+    {
+      "id": "serverless.azure-app-service.node-18",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/azure-app-service/node",
+      "vers": "vers:semver/>=18.0.0|<19.0.0",
+      "event": "end-of-life",
+      "title": "App Service Node.js 18 stack is past end of support",
+      "summary": "Azure App Service follows the community support timeline for each language stack: past the end-of-support date the app keeps running, but the platform stops providing security patches or related support for that runtime version. The Node.js release schedule ended support for Node.js 18 on 2025-04-30, so a NODE|18 app no longer receives a patched runtime.",
+      "severity": "high",
+      "replacement": "App Service Node.js 20 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-app-service/node",
+          "name": "App Service Node.js 24",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=24.0.0|<25.0.0",
+          "note": "Microsoft recommends Node.js 24 for App Service. Check the OS and use a 64-bit app under this runtime."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Language Runtime Support Policy - Azure App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261123174406/https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "archivedAt": "2026-11-23"
+        },
+        {
+          "title": "Node.js End-of-life",
+          "url": "https://nodejs.org/en/about/eol",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261129163841/https://nodejs.org/en/about/eol",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Node.js runtime configuration",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261110182602/https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs",
+          "archivedAt": "2026-11-10"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "App Service follows the community end-of-support date for each language stack and stops providing security patches and related support for that runtime version past the date.",
+          "The platform controls the minor and patch version of a managed stack, so raising the stack version is the only way to get a patched runtime.",
+          "The stack is declared in siteConfig.linuxFxVersion on Linux and siteConfig.windowsFxVersion on Windows; both are set with az webapp config set."
+        ],
+        "steps": [
+          {
+            "id": "raise-app-service-stack",
+            "title": "Raise the App Service language stack",
+            "instructions": "Set node to a supported stack version (see the replacement) with az webapp config set --linux-fx-version or --windows-fx-version, then redeploy the app.",
+            "targets": "all"
+          },
+          {
+            "id": "align-stack-declaration",
+            "title": "Align the stack declaration",
+            "instructions": "Change the same stack in the deployment source too - the siteConfig resource in an Azure Resource Manager template, the azurerm_linux_web_app linux_fx_version or azurerm_windows_web_app windows_fx_version in Terraform, and the Bicep equivalent - so the next deployment does not reset node.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "az webapp config show --resource-group <group> --name <app> --query linuxFxVersion",
+            "purpose": "Confirm the app reports the new stack version."
+          },
+          {
+            "command": "az webapp restart --resource-group <group> --name <app> && az webapp log tail --resource-group <group> --name <app>",
+            "purpose": "Restart the app and watch the startup log for runtime errors on the new stack."
+          }
+        ]
+      },
+      "deadline": "2025-04-30",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "serverless.azure-app-service.node-20",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/azure-app-service/node",
+      "vers": "vers:semver/>=20.0.0|<21.0.0",
+      "event": "end-of-life",
+      "title": "App Service Node.js 20 stack is past end of support",
+      "summary": "Azure App Service follows the community support timeline for each language stack: past the end-of-support date the app keeps running, but the platform stops providing security patches or related support for that runtime version. The Node.js release schedule ended support for Node.js 20 on 2026-04-30, so a NODE|20 app no longer receives a patched runtime.",
+      "severity": "high",
+      "replacement": "App Service Node.js 22 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-app-service/node",
+          "name": "App Service Node.js 24",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=24.0.0|<25.0.0",
+          "note": "Microsoft recommends Node.js 24 for App Service. Check the OS and use a 64-bit app under this runtime."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Language Runtime Support Policy - Azure App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261123174406/https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "archivedAt": "2026-11-23"
+        },
+        {
+          "title": "Node.js End-of-life",
+          "url": "https://nodejs.org/en/about/eol",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261129163841/https://nodejs.org/en/about/eol",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Node.js runtime configuration",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261110182602/https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs",
+          "archivedAt": "2026-11-10"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "App Service follows the community end-of-support date for each language stack and stops providing security patches and related support for that runtime version past the date.",
+          "The platform controls the minor and patch version of a managed stack, so raising the stack version is the only way to get a patched runtime.",
+          "The stack is declared in siteConfig.linuxFxVersion on Linux and siteConfig.windowsFxVersion on Windows; both are set with az webapp config set."
+        ],
+        "steps": [
+          {
+            "id": "raise-app-service-stack",
+            "title": "Raise the App Service language stack",
+            "instructions": "Set node to a supported stack version (see the replacement) with az webapp config set --linux-fx-version or --windows-fx-version, then redeploy the app.",
+            "targets": "all"
+          },
+          {
+            "id": "align-stack-declaration",
+            "title": "Align the stack declaration",
+            "instructions": "Change the same stack in the deployment source too - the siteConfig resource in an Azure Resource Manager template, the azurerm_linux_web_app linux_fx_version or azurerm_windows_web_app windows_fx_version in Terraform, and the Bicep equivalent - so the next deployment does not reset node.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "az webapp config show --resource-group <group> --name <app> --query linuxFxVersion",
+            "purpose": "Confirm the app reports the new stack version."
+          },
+          {
+            "command": "az webapp restart --resource-group <group> --name <app> && az webapp log tail --resource-group <group> --name <app>",
+            "purpose": "Restart the app and watch the startup log for runtime errors on the new stack."
+          }
+        ]
+      },
+      "deadline": "2026-04-30",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "serverless.azure-app-service.node-22",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/azure-app-service/node",
+      "vers": "vers:semver/>=22.0.0|<23.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "App Service Node.js 22 stack is scheduled to leave support",
+      "summary": "Azure App Service follows the community support timeline for each language stack: past the end-of-support date the app keeps running, but the platform stops providing security patches or related support for that runtime version. The Node.js release schedule announces the end of support for Node.js 22 on 2027-04-30, so plan the NODE|22 stack upgrade before that date.",
+      "severity": "low",
+      "replacement": "App Service Node.js 24 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-app-service/node",
+          "name": "App Service Node.js 24",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=24.0.0|<25.0.0",
+          "note": "Microsoft recommends Node.js 24 for App Service. Check the OS and use a 64-bit app under this runtime."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Language Runtime Support Policy - Azure App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261123174406/https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "archivedAt": "2026-11-23"
+        },
+        {
+          "title": "Node.js End-of-life",
+          "url": "https://nodejs.org/en/about/eol",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261129163841/https://nodejs.org/en/about/eol",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Node.js runtime configuration",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261110182602/https://learn.microsoft.com/en-us/azure/app-service/configure-language-nodejs",
+          "archivedAt": "2026-11-10"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "App Service follows the community end-of-support date for each language stack and stops providing security patches and related support for that runtime version past the date.",
+          "The platform controls the minor and patch version of a managed stack, so raising the stack version is the only way to get a patched runtime.",
+          "The stack is declared in siteConfig.linuxFxVersion on Linux and siteConfig.windowsFxVersion on Windows; both are set with az webapp config set."
+        ],
+        "steps": [
+          {
+            "id": "raise-app-service-stack",
+            "title": "Raise the App Service language stack",
+            "instructions": "Set node to a supported stack version (see the replacement) with az webapp config set --linux-fx-version or --windows-fx-version, then redeploy the app.",
+            "targets": "all"
+          },
+          {
+            "id": "align-stack-declaration",
+            "title": "Align the stack declaration",
+            "instructions": "Change the same stack in the deployment source too - the siteConfig resource in an Azure Resource Manager template, the azurerm_linux_web_app linux_fx_version or azurerm_windows_web_app windows_fx_version in Terraform, and the Bicep equivalent - so the next deployment does not reset node.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "az webapp config show --resource-group <group> --name <app> --query linuxFxVersion",
+            "purpose": "Confirm the app reports the new stack version."
+          },
+          {
+            "command": "az webapp restart --resource-group <group> --name <app> && az webapp log tail --resource-group <group> --name <app>",
+            "purpose": "Restart the app and watch the startup log for runtime errors on the new stack."
+          }
+        ]
+      },
+      "deadline": "2027-04-30",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "serverless.azure-app-service.python-below-3-10",
+      "releaseLineDeadlines": {
+        "3.8": "2024-10-01",
+        "3.9": "2025-10-01"
+      },
+      "calendarSequence": 1,
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/azure-app-service/python",
+      "vers": "vers:semver/<3.10.0",
+      "event": "end-of-life",
+      "title": "App Service Python stacks older than 3.10 are past end of life",
+      "summary": "Microsoft retired Python 3.8 on App Service on 2024-10-01 and Python 3.9 on 2025-10-01. It says apps can still run after their runtime reaches the end of support, when security patches and related support end.",
+      "severity": "high",
+      "replacement": "App Service Python 3.11 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-app-service/python",
+          "name": "App Service Python 3.12",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=3.12.0|<3.13.0",
+          "note": "Microsoft documents Python 3.12 on App Service for Linux. Check dependency compatibility."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Language Runtime Support Policy - Azure App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261123174406/https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "archivedAt": "2026-11-23"
+        },
+        {
+          "title": "Microsoft lifecycle retirement dates for 2024",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2024",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260427075346/https://learn.microsoft.com/en-us/lifecycle/end-of-support/end-of-support-2024",
+          "archivedAt": "2026-04-27"
+        },
+        {
+          "title": "Azure end-of-life service inventory",
+          "url": "https://raw.githubusercontent.com/Azure/EOL/main/service_list.json",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260805150841if_/https://raw.githubusercontent.com/Azure/EOL/main/service_list.json",
+          "archivedAt": "2026-08-05"
+        },
+        {
+          "title": "Azure App Service Python runtime example",
+          "url": "https://learn.microsoft.com/en-us/azure/developer/python/configure-python-web-app-on-app-service",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20260123213225/https://learn.microsoft.com/en-us/azure/developer/python/configure-python-web-app-on-app-service",
+          "archivedAt": "2026-01-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-12-11",
+            "tool": "review-trail@11a55673"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "App Service follows the community end-of-support date for each language stack and stops providing security patches and related support for that runtime version past the date.",
+          "The platform controls the minor and patch version of a managed stack, so raising the stack version is the only way to get a patched runtime.",
+          "The stack is declared in siteConfig.linuxFxVersion on Linux and siteConfig.windowsFxVersion on Windows; both are set with az webapp config set."
+        ],
+        "steps": [
+          {
+            "id": "raise-app-service-stack",
+            "title": "Raise the App Service language stack",
+            "instructions": "Set python to a supported stack version (see the replacement) with az webapp config set --linux-fx-version or --windows-fx-version, then redeploy the app.",
+            "targets": "all"
+          },
+          {
+            "id": "align-stack-declaration",
+            "title": "Align the stack declaration",
+            "instructions": "Change the same stack in the deployment source too - the siteConfig resource in an Azure Resource Manager template, the azurerm_linux_web_app linux_fx_version or azurerm_windows_web_app windows_fx_version in Terraform, and the Bicep equivalent - so the next deployment does not reset python.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "az webapp config show --resource-group <group> --name <app> --query linuxFxVersion",
+            "purpose": "Confirm the app reports the new stack version."
+          },
+          {
+            "command": "az webapp restart --resource-group <group> --name <app> && az webapp log tail --resource-group <group> --name <app>",
+            "purpose": "Restart the app and watch the startup log for runtime errors on the new stack."
+          }
+        ]
+      },
+      "deadline": "2025-10-01",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "3.8": "2024-10-01",
+        "3.9": "2025-10-01"
+      },
+      "x-ical": {
+        "sequence": 1
+      }
+    },
+    {
+      "id": "serverless.azure-app-service.python-3-10",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/azure-app-service/python",
+      "vers": "vers:semver/>=3.10.0|<3.11.0",
+      "event": "end-of-life",
+      "title": "App Service Python 3.10 stack is past end of life",
+      "summary": "Azure App Service follows the community support timeline for each language stack: past the end-of-support date the app keeps running, but the platform stops providing security patches or related support for that runtime version. The Python release cycle ended support for Python 3.10 on 2026-10-01, so a PYTHON|3.10 app no longer receives a patched runtime.",
+      "severity": "high",
+      "replacement": "App Service Python 3.11 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-app-service/python",
+          "name": "App Service Python 3.12",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=3.12.0|<3.13.0",
+          "note": "Microsoft documents Python 3.12 on App Service for Linux. Check dependency compatibility."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Language Runtime Support Policy - Azure App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261123174406/https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "archivedAt": "2026-11-23"
+        },
+        {
+          "title": "Status of Python versions",
+          "url": "https://devguide.python.org/versions/",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261128223941/https://devguide.python.org/versions/",
+          "archivedAt": "2026-11-28"
+        },
+        {
+          "title": "Azure App Service Python runtime example",
+          "url": "https://learn.microsoft.com/en-us/azure/developer/python/configure-python-web-app-on-app-service",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20260123213225/https://learn.microsoft.com/en-us/azure/developer/python/configure-python-web-app-on-app-service",
+          "archivedAt": "2026-01-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "App Service follows the community end-of-support date for each language stack and stops providing security patches and related support for that runtime version past the date.",
+          "The platform controls the minor and patch version of a managed stack, so raising the stack version is the only way to get a patched runtime.",
+          "The stack is declared in siteConfig.linuxFxVersion on Linux and siteConfig.windowsFxVersion on Windows; both are set with az webapp config set."
+        ],
+        "steps": [
+          {
+            "id": "raise-app-service-stack",
+            "title": "Raise the App Service language stack",
+            "instructions": "Set python to a supported stack version (see the replacement) with az webapp config set --linux-fx-version or --windows-fx-version, then redeploy the app.",
+            "targets": "all"
+          },
+          {
+            "id": "align-stack-declaration",
+            "title": "Align the stack declaration",
+            "instructions": "Change the same stack in the deployment source too - the siteConfig resource in an Azure Resource Manager template, the azurerm_linux_web_app linux_fx_version or azurerm_windows_web_app windows_fx_version in Terraform, and the Bicep equivalent - so the next deployment does not reset python.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "az webapp config show --resource-group <group> --name <app> --query linuxFxVersion",
+            "purpose": "Confirm the app reports the new stack version."
+          },
+          {
+            "command": "az webapp restart --resource-group <group> --name <app> && az webapp log tail --resource-group <group> --name <app>",
+            "purpose": "Restart the app and watch the startup log for runtime errors on the new stack."
+          }
+        ]
+      },
+      "deadline": "2026-10-01",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "serverless.azure-app-service.php-below-8-0",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/azure-app-service/php",
+      "vers": "vers:semver/<8.0.0",
+      "event": "end-of-life",
+      "title": "App Service PHP stacks older than 8.0 are past end of life",
+      "summary": "Azure App Service follows the community support timeline for each language stack: past the end-of-support date the app keeps running, but the platform stops providing security patches or related support for that runtime version. PHP 7.4, the newest release in this range, reached end of life on 2022-11-28, so a PHP|7.4 or older app runs an unpatched runtime.",
+      "severity": "high",
+      "replacement": "App Service PHP 8.3 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-app-service/php",
+          "name": "App Service PHP 8.4",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.4.0|<8.5.0",
+          "note": "Microsoft patches the built-in PHP 8.4 Linux stack. Migrate Windows apps to a Linux plan or a separately maintained runtime."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Language Runtime Support Policy - Azure App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261123174406/https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "archivedAt": "2026-11-23"
+        },
+        {
+          "title": "PHP: End-of-Life Versions",
+          "url": "https://www.php.net/eol.php",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261129093837/https://www.php.net/eol.php",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Azure App Service supported PHP stacks and patches",
+          "url": "https://azure.github.io/AppService/2026/11/19/php-security-release-app-service-linux.html",
+          "accessedAt": "2026-11-28"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "App Service follows the community end-of-support date for each language stack and stops providing security patches and related support for that runtime version past the date.",
+          "The platform controls the minor and patch version of a managed stack, so raising the stack version is the only way to get a patched runtime.",
+          "The stack is declared in siteConfig.linuxFxVersion on Linux and siteConfig.windowsFxVersion on Windows; both are set with az webapp config set."
+        ],
+        "steps": [
+          {
+            "id": "raise-app-service-stack",
+            "title": "Raise the App Service language stack",
+            "instructions": "Set php to a supported stack version (see the replacement) with az webapp config set --linux-fx-version or --windows-fx-version, then redeploy the app.",
+            "targets": "all"
+          },
+          {
+            "id": "align-stack-declaration",
+            "title": "Align the stack declaration",
+            "instructions": "Change the same stack in the deployment source too - the siteConfig resource in an Azure Resource Manager template, the azurerm_linux_web_app linux_fx_version or azurerm_windows_web_app windows_fx_version in Terraform, and the Bicep equivalent - so the next deployment does not reset php.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "az webapp config show --resource-group <group> --name <app> --query linuxFxVersion",
+            "purpose": "Confirm the app reports the new stack version."
+          },
+          {
+            "command": "az webapp restart --resource-group <group> --name <app> && az webapp log tail --resource-group <group> --name <app>",
+            "purpose": "Restart the app and watch the startup log for runtime errors on the new stack."
+          }
+        ]
+      },
+      "deadline": "2022-11-28",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "serverless.azure-app-service.php-8-0",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/azure-app-service/php",
+      "vers": "vers:semver/>=8.0.0|<8.1.0",
+      "event": "end-of-life",
+      "title": "App Service PHP 8.0 stack is past end of life",
+      "summary": "Azure App Service follows the community support timeline for each language stack: past the end-of-support date the app keeps running, but the platform stops providing security patches or related support for that runtime version. php.net lists PHP 8.0 as end-of-life since 2023-11-26, so a PHP|8.0 app no longer receives a patched runtime.",
+      "severity": "high",
+      "replacement": "App Service PHP 8.3 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-app-service/php",
+          "name": "App Service PHP 8.4",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.4.0|<8.5.0",
+          "note": "Microsoft patches the built-in PHP 8.4 Linux stack. Migrate Windows apps to a Linux plan or a separately maintained runtime."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Language Runtime Support Policy - Azure App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261123174406/https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "archivedAt": "2026-11-23"
+        },
+        {
+          "title": "PHP: End-of-Life Versions",
+          "url": "https://www.php.net/eol.php",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261129093837/https://www.php.net/eol.php",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Azure App Service supported PHP stacks and patches",
+          "url": "https://azure.github.io/AppService/2026/11/19/php-security-release-app-service-linux.html",
+          "accessedAt": "2026-11-28"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "App Service follows the community end-of-support date for each language stack and stops providing security patches and related support for that runtime version past the date.",
+          "The platform controls the minor and patch version of a managed stack, so raising the stack version is the only way to get a patched runtime.",
+          "The stack is declared in siteConfig.linuxFxVersion on Linux and siteConfig.windowsFxVersion on Windows; both are set with az webapp config set."
+        ],
+        "steps": [
+          {
+            "id": "raise-app-service-stack",
+            "title": "Raise the App Service language stack",
+            "instructions": "Set php to a supported stack version (see the replacement) with az webapp config set --linux-fx-version or --windows-fx-version, then redeploy the app.",
+            "targets": "all"
+          },
+          {
+            "id": "align-stack-declaration",
+            "title": "Align the stack declaration",
+            "instructions": "Change the same stack in the deployment source too - the siteConfig resource in an Azure Resource Manager template, the azurerm_linux_web_app linux_fx_version or azurerm_windows_web_app windows_fx_version in Terraform, and the Bicep equivalent - so the next deployment does not reset php.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "az webapp config show --resource-group <group> --name <app> --query linuxFxVersion",
+            "purpose": "Confirm the app reports the new stack version."
+          },
+          {
+            "command": "az webapp restart --resource-group <group> --name <app> && az webapp log tail --resource-group <group> --name <app>",
+            "purpose": "Restart the app and watch the startup log for runtime errors on the new stack."
+          }
+        ]
+      },
+      "deadline": "2023-11-26",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "serverless.azure-app-service.php-8-1",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/azure-app-service/php",
+      "vers": "vers:semver/>=8.1.0|<8.2.0",
+      "event": "end-of-life",
+      "title": "App Service PHP 8.1 stack is past end of life",
+      "summary": "Azure App Service follows the community support timeline for each language stack: past the end-of-support date the app keeps running, but the platform stops providing security patches or related support for that runtime version. php.net lists PHP 8.1 as end-of-life since 2025-12-31, so a PHP|8.1 app no longer receives a patched runtime.",
+      "severity": "high",
+      "replacement": "App Service PHP 8.3 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-app-service/php",
+          "name": "App Service PHP 8.4",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.4.0|<8.5.0",
+          "note": "Microsoft patches the built-in PHP 8.4 Linux stack. Migrate Windows apps to a Linux plan or a separately maintained runtime."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Language Runtime Support Policy - Azure App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261123174406/https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "archivedAt": "2026-11-23"
+        },
+        {
+          "title": "PHP: End-of-Life Versions",
+          "url": "https://www.php.net/eol.php",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261129093837/https://www.php.net/eol.php",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "Azure App Service supported PHP stacks and patches",
+          "url": "https://azure.github.io/AppService/2026/11/19/php-security-release-app-service-linux.html",
+          "accessedAt": "2026-11-28"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "App Service follows the community end-of-support date for each language stack and stops providing security patches and related support for that runtime version past the date.",
+          "The platform controls the minor and patch version of a managed stack, so raising the stack version is the only way to get a patched runtime.",
+          "The stack is declared in siteConfig.linuxFxVersion on Linux and siteConfig.windowsFxVersion on Windows; both are set with az webapp config set."
+        ],
+        "steps": [
+          {
+            "id": "raise-app-service-stack",
+            "title": "Raise the App Service language stack",
+            "instructions": "Set php to a supported stack version (see the replacement) with az webapp config set --linux-fx-version or --windows-fx-version, then redeploy the app.",
+            "targets": "all"
+          },
+          {
+            "id": "align-stack-declaration",
+            "title": "Align the stack declaration",
+            "instructions": "Change the same stack in the deployment source too - the siteConfig resource in an Azure Resource Manager template, the azurerm_linux_web_app linux_fx_version or azurerm_windows_web_app windows_fx_version in Terraform, and the Bicep equivalent - so the next deployment does not reset php.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "az webapp config show --resource-group <group> --name <app> --query linuxFxVersion",
+            "purpose": "Confirm the app reports the new stack version."
+          },
+          {
+            "command": "az webapp restart --resource-group <group> --name <app> && az webapp log tail --resource-group <group> --name <app>",
+            "purpose": "Restart the app and watch the startup log for runtime errors on the new stack."
+          }
+        ]
+      },
+      "deadline": "2025-12-31",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "serverless.azure-app-service.dotnet-below-6-0",
+      "releaseLineDeadlines": {
+        "3.0": "2020-03-03",
+        "3.1": "2022-12-13",
+        "5.0": "2022-05-10"
+      },
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/azure-app-service/dotnet",
+      "vers": "vers:semver/<6.0.0",
+      "event": "end-of-life",
+      "title": "App Service .NET stacks older than 6.0 are past end of support",
+      "summary": "Azure App Service follows the community support timeline for each language stack: past the end-of-support date the app keeps running, but the platform stops providing security patches or related support for that runtime version. .NET Core 3.1 was the last release in this group to leave support, on 2022-12-13, so a DOTNETCORE|3.1 or older app runs an unpatched runtime.",
+      "severity": "high",
+      "replacement": "App Service .NET 8 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-app-service/dotnet",
+          "name": "App Service .NET 10",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=10.0.0|<11.0.0",
+          "note": "Microsoft documents the .NET 10 App Service runtime for Linux and Windows. Check deployment platform requirements."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Language Runtime Support Policy - Azure App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261123174406/https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "archivedAt": "2026-11-23"
+        },
+        {
+          "title": ".NET and ASP.NET Core Support Policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261202195343/https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "archivedAt": "2026-12-02"
+        },
+        {
+          "title": "Deploy .NET 10 to App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/quickstart-dotnetcore",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261029153031/https://learn.microsoft.com/en-us/azure/app-service/quickstart-dotnetcore",
+          "archivedAt": "2026-10-29"
+        },
+        {
+          "title": "App Service general availability of .NET Core 3.1",
+          "url": "https://azure.github.io/AppService/2020/04/16/Announcing-.NET-Core-3.1-LTS-Generally-Available-on-App-Service.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260719031815/https://azure.github.io/AppService/2020/04/16/Announcing-.NET-Core-3.1-LTS-Generally-Available-on-App-Service.html",
+          "archivedAt": "2026-07-19"
+        },
+        {
+          "title": "App Service migration from .NET Core 3.1 to .NET 5",
+          "url": "https://azure.github.io/AppService/2021/04/14/Migrating-your-dotnet-31-applications-to-dotnet-5.html",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20260616160001/https://azure.github.io/AppService/2021/04/14/Migrating-your-dotnet-31-applications-to-dotnet-5.html",
+          "archivedAt": "2026-06-16"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-12-11",
+            "tool": "review-trail@11a55673"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "App Service follows the community end-of-support date for each language stack and stops providing security patches and related support for that runtime version past the date.",
+          "The platform controls the minor and patch version of a managed stack, so raising the stack version is the only way to get a patched runtime.",
+          "The stack is declared in siteConfig.linuxFxVersion on Linux and siteConfig.windowsFxVersion on Windows; both are set with az webapp config set."
+        ],
+        "steps": [
+          {
+            "id": "raise-app-service-stack",
+            "title": "Raise the App Service language stack",
+            "instructions": "Set dotnet to a supported stack version (see the replacement) with az webapp config set --linux-fx-version or --windows-fx-version, then redeploy the app.",
+            "targets": "all"
+          },
+          {
+            "id": "align-stack-declaration",
+            "title": "Align the stack declaration",
+            "instructions": "Change the same stack in the deployment source too - the siteConfig resource in an Azure Resource Manager template, the azurerm_linux_web_app linux_fx_version or azurerm_windows_web_app windows_fx_version in Terraform, and the Bicep equivalent - so the next deployment does not reset dotnet.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "az webapp config show --resource-group <group> --name <app> --query linuxFxVersion",
+            "purpose": "Confirm the app reports the new stack version."
+          },
+          {
+            "command": "az webapp restart --resource-group <group> --name <app> && az webapp log tail --resource-group <group> --name <app>",
+            "purpose": "Restart the app and watch the startup log for runtime errors on the new stack."
+          }
+        ]
+      },
+      "deadline": "2022-12-13",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "3.0": "2020-03-03",
+        "3.1": "2022-12-13",
+        "5.0": "2022-05-10"
+      }
+    },
+    {
+      "id": "serverless.azure-app-service.dotnet-6-0",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/azure-app-service/dotnet",
+      "vers": "vers:semver/>=6.0.0|<7.0.0",
+      "event": "end-of-support",
+      "title": "App Service .NET 6 stack is past end of support",
+      "summary": "Azure App Service follows the community support timeline for each language stack: past the end-of-support date the app keeps running, but the platform stops providing security patches or related support for that runtime version. The .NET support policy ended support for .NET 6 on 2024-11-12, so a DOTNETCORE|6.0 app no longer receives a patched runtime.",
+      "severity": "high",
+      "replacement": "App Service .NET 8 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-app-service/dotnet",
+          "name": "App Service .NET 10",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=10.0.0|<11.0.0",
+          "note": "Microsoft documents the .NET 10 App Service runtime for Linux and Windows. Check deployment platform requirements."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Language Runtime Support Policy - Azure App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261123174406/https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "archivedAt": "2026-11-23"
+        },
+        {
+          "title": ".NET and ASP.NET Core Support Policy",
+          "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20211125162314/https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+          "archivedAt": "2021-11-25"
+        },
+        {
+          "title": "Deploy .NET 10 to App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/quickstart-dotnetcore",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261029153031/https://learn.microsoft.com/en-us/azure/app-service/quickstart-dotnetcore",
+          "archivedAt": "2026-10-29"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "App Service follows the community end-of-support date for each language stack and stops providing security patches and related support for that runtime version past the date.",
+          "The platform controls the minor and patch version of a managed stack, so raising the stack version is the only way to get a patched runtime.",
+          "The stack is declared in siteConfig.linuxFxVersion on Linux and siteConfig.windowsFxVersion on Windows; both are set with az webapp config set."
+        ],
+        "steps": [
+          {
+            "id": "raise-app-service-stack",
+            "title": "Raise the App Service language stack",
+            "instructions": "Set dotnet to a supported stack version (see the replacement) with az webapp config set --linux-fx-version or --windows-fx-version, then redeploy the app.",
+            "targets": "all"
+          },
+          {
+            "id": "align-stack-declaration",
+            "title": "Align the stack declaration",
+            "instructions": "Change the same stack in the deployment source too - the siteConfig resource in an Azure Resource Manager template, the azurerm_linux_web_app linux_fx_version or azurerm_windows_web_app windows_fx_version in Terraform, and the Bicep equivalent - so the next deployment does not reset dotnet.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "az webapp config show --resource-group <group> --name <app> --query linuxFxVersion",
+            "purpose": "Confirm the app reports the new stack version."
+          },
+          {
+            "command": "az webapp restart --resource-group <group> --name <app> && az webapp log tail --resource-group <group> --name <app>",
+            "purpose": "Restart the app and watch the startup log for runtime errors on the new stack."
+          }
+        ]
+      },
+      "deadline": "2024-11-12",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "serverless.azure-app-service.dotnet-7-0",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/azure-app-service/dotnet",
+      "vers": "vers:semver/>=7.0.0|<8.0.0",
+      "event": "end-of-support",
+      "title": "App Service .NET 7 stack is past end of support",
+      "summary": "Azure App Service follows the community support timeline for each language stack: past the end-of-support date the app keeps running, but the platform stops providing security patches or related support for that runtime version. The .NET support policy ended support for .NET 7 on 2024-05-14, so a DOTNETCORE|7.0 app no longer receives a patched runtime.",
+      "severity": "high",
+      "replacement": "App Service .NET 8 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-app-service/dotnet",
+          "name": "App Service .NET 10",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=10.0.0|<11.0.0",
+          "note": "Microsoft documents the .NET 10 App Service runtime for Linux and Windows. Check deployment platform requirements."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Language Runtime Support Policy - Azure App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261123174406/https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "archivedAt": "2026-11-23"
+        },
+        {
+          "title": ".NET and ASP.NET Core Support Policy",
+          "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20211125162314/https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+          "archivedAt": "2021-11-25"
+        },
+        {
+          "title": "Deploy .NET 10 to App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/quickstart-dotnetcore",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261029153031/https://learn.microsoft.com/en-us/azure/app-service/quickstart-dotnetcore",
+          "archivedAt": "2026-10-29"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "App Service follows the community end-of-support date for each language stack and stops providing security patches and related support for that runtime version past the date.",
+          "The platform controls the minor and patch version of a managed stack, so raising the stack version is the only way to get a patched runtime.",
+          "The stack is declared in siteConfig.linuxFxVersion on Linux and siteConfig.windowsFxVersion on Windows; both are set with az webapp config set."
+        ],
+        "steps": [
+          {
+            "id": "raise-app-service-stack",
+            "title": "Raise the App Service language stack",
+            "instructions": "Set dotnet to a supported stack version (see the replacement) with az webapp config set --linux-fx-version or --windows-fx-version, then redeploy the app.",
+            "targets": "all"
+          },
+          {
+            "id": "align-stack-declaration",
+            "title": "Align the stack declaration",
+            "instructions": "Change the same stack in the deployment source too - the siteConfig resource in an Azure Resource Manager template, the azurerm_linux_web_app linux_fx_version or azurerm_windows_web_app windows_fx_version in Terraform, and the Bicep equivalent - so the next deployment does not reset dotnet.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "az webapp config show --resource-group <group> --name <app> --query linuxFxVersion",
+            "purpose": "Confirm the app reports the new stack version."
+          },
+          {
+            "command": "az webapp restart --resource-group <group> --name <app> && az webapp log tail --resource-group <group> --name <app>",
+            "purpose": "Restart the app and watch the startup log for runtime errors on the new stack."
+          }
+        ]
+      },
+      "deadline": "2024-05-14",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "serverless.azure-app-service.dotnet-8-0",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/azure-app-service/dotnet",
+      "vers": "vers:semver/>=8.0.0|<9.0.0",
+      "event": "end-of-support",
+      "title": "Azure App Service ended support for .NET 8 on 2026-11-10",
+      "summary": "Azure App Service follows the community support timeline for its runtime stacks. .NET 8 reached end of support on November 10, 2026. Apps using .NET 8 continue to run, but Azure App Service no longer provides security patches or related support for that runtime.",
+      "severity": "low",
+      "replacement": "App Service .NET 10 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-app-service/dotnet",
+          "name": "App Service .NET 10",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=10.0.0|<11.0.0",
+          "note": "Microsoft documents the .NET 10 App Service runtime for Linux and Windows. Check deployment platform requirements."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Language runtime support policy for Azure App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "archiveUrl": "https://web.archive.org/web/20261123174406id_/https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "archivedAt": "2026-11-23",
+          "accessedAt": "2026-12-09"
+        },
+        {
+          "title": ".NET releases index and end-of-support dates",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "archiveUrl": "https://raw.githubusercontent.com/dotnet/core/3e3ae8f925f839e60c74295b871de8b95b5b5baf/release-notes/releases-index.json",
+          "archivedAt": "2026-12-08",
+          "accessedAt": "2026-12-09"
+        },
+        {
+          "title": "Deploy .NET 10 to Azure App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/quickstart-dotnetcore",
+          "archiveUrl": "https://web.archive.org/web/20261208145225id_/https://learn.microsoft.com/en-us/azure/app-service/quickstart-dotnetcore",
+          "archivedAt": "2026-12-08",
+          "accessedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@5",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-12-11",
+            "tool": "review-trail@11a55673"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@5"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@5"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "App Service follows the community end-of-support date for each language stack and stops providing security patches and related support for that runtime version past the date.",
+          "The platform controls the minor and patch version of a managed stack, so raising the stack version is the only way to get a patched runtime.",
+          "The stack is declared in siteConfig.linuxFxVersion on Linux and siteConfig.windowsFxVersion on Windows; both are set with az webapp config set."
+        ],
+        "steps": [
+          {
+            "id": "raise-app-service-stack",
+            "title": "Raise the App Service language stack",
+            "instructions": "Set dotnet to a supported stack version (see the replacement) with az webapp config set --linux-fx-version or --windows-fx-version, then redeploy the app.",
+            "targets": "all"
+          },
+          {
+            "id": "align-stack-declaration",
+            "title": "Align the stack declaration",
+            "instructions": "Change the same stack in the deployment source too - the siteConfig resource in an Azure Resource Manager template, the azurerm_linux_web_app linux_fx_version or azurerm_windows_web_app windows_fx_version in Terraform, and the Bicep equivalent - so the next deployment does not reset dotnet.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "az webapp config show --resource-group <group> --name <app> --query linuxFxVersion",
+            "purpose": "Confirm the app reports the new stack version."
+          },
+          {
+            "command": "az webapp restart --resource-group <group> --name <app> && az webapp log tail --resource-group <group> --name <app>",
+            "purpose": "Restart the app and watch the startup log for runtime errors on the new stack."
+          }
+        ]
+      },
+      "deadline": "2026-11-10",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "serverless.azure-app-service.dotnet-isolated-6-0",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/azure-app-service/dotnet-isolated",
+      "vers": "vers:semver/>=6.0.0|<7.0.0",
+      "event": "end-of-support",
+      "title": "App Service .NET 6.0 isolated stack is past end of support",
+      "summary": "Azure App Service follows the community support timeline for each language stack, and the .NET isolated stack tracks the .NET release it hosts: past its end-of-support date the app keeps running, but the platform stops providing security patches or related support for that runtime version. The .NET support policy ended support for .NET 6 on 2024-11-12, so a DOTNET-ISOLATED|6.0 app no longer receives a patched runtime.",
+      "severity": "high",
+      "replacement": "App Service .NET 8 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-app-service/dotnet-isolated",
+          "name": "App Service .NET 10 isolated worker",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=10.0.0|<11.0.0",
+          "note": "Microsoft lists .NET 10 for Azure Functions isolated workers. Check the plan, OS, and Functions runtime before changing stacks."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Language Runtime Support Policy - Azure App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261123174406/https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "archivedAt": "2026-11-23"
+        },
+        {
+          "title": ".NET and ASP.NET Core Support Policy",
+          "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20211125162314/https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+          "archivedAt": "2021-11-25"
+        },
+        {
+          "title": "Azure Functions runtime and worker support",
+          "url": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-versions",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261029051503/https://learn.microsoft.com/en-us/azure/azure-functions/functions-versions",
+          "archivedAt": "2026-10-29"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "App Service follows the community end-of-support date for each language stack and stops providing security patches and related support for that runtime version past the date.",
+          "The platform controls the minor and patch version of a managed stack, so raising the stack version is the only way to get a patched runtime.",
+          "The stack is declared in siteConfig.linuxFxVersion on Linux and siteConfig.windowsFxVersion on Windows; both are set with az webapp config set."
+        ],
+        "steps": [
+          {
+            "id": "raise-app-service-stack",
+            "title": "Raise the App Service language stack",
+            "instructions": "Set dotnet-isolated to a supported stack version (see the replacement) with az webapp config set --linux-fx-version or --windows-fx-version, then redeploy the app.",
+            "targets": "all"
+          },
+          {
+            "id": "align-stack-declaration",
+            "title": "Align the stack declaration",
+            "instructions": "Change the same stack in the deployment source too - the siteConfig resource in an Azure Resource Manager template, the azurerm_linux_web_app linux_fx_version or azurerm_windows_web_app windows_fx_version in Terraform, and the Bicep equivalent - so the next deployment does not reset dotnet-isolated.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "az webapp config show --resource-group <group> --name <app> --query linuxFxVersion",
+            "purpose": "Confirm the app reports the new stack version."
+          },
+          {
+            "command": "az webapp restart --resource-group <group> --name <app> && az webapp log tail --resource-group <group> --name <app>",
+            "purpose": "Restart the app and watch the startup log for runtime errors on the new stack."
+          }
+        ]
+      },
+      "deadline": "2024-11-12",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "serverless.azure-app-service.dotnet-isolated-7-0",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/azure-app-service/dotnet-isolated",
+      "vers": "vers:semver/>=7.0.0|<8.0.0",
+      "event": "end-of-support",
+      "title": "App Service .NET 7.0 isolated stack is past end of support",
+      "summary": "Azure App Service follows the community support timeline for each language stack, and the .NET isolated stack tracks the .NET release it hosts: past its end-of-support date the app keeps running, but the platform stops providing security patches or related support for that runtime version. The .NET support policy ended support for .NET 7 on 2024-05-14, so a DOTNET-ISOLATED|7.0 app no longer receives a patched runtime.",
+      "severity": "high",
+      "replacement": "App Service .NET 8 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-app-service/dotnet-isolated",
+          "name": "App Service .NET 10 isolated worker",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=10.0.0|<11.0.0",
+          "note": "Microsoft lists .NET 10 for Azure Functions isolated workers. Check the plan, OS, and Functions runtime before changing stacks."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Language Runtime Support Policy - Azure App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261123174406/https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "archivedAt": "2026-11-23"
+        },
+        {
+          "title": ".NET and ASP.NET Core Support Policy",
+          "url": "https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20211125162314/https://dotnet.microsoft.com/platform/support/policy/dotnet-core",
+          "archivedAt": "2021-11-25"
+        },
+        {
+          "title": "Azure Functions runtime and worker support",
+          "url": "https://learn.microsoft.com/en-us/azure/azure-functions/functions-versions",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261029051503/https://learn.microsoft.com/en-us/azure/azure-functions/functions-versions",
+          "archivedAt": "2026-10-29"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "App Service follows the community end-of-support date for each language stack and stops providing security patches and related support for that runtime version past the date.",
+          "The platform controls the minor and patch version of a managed stack, so raising the stack version is the only way to get a patched runtime.",
+          "The stack is declared in siteConfig.linuxFxVersion on Linux and siteConfig.windowsFxVersion on Windows; both are set with az webapp config set."
+        ],
+        "steps": [
+          {
+            "id": "raise-app-service-stack",
+            "title": "Raise the App Service language stack",
+            "instructions": "Set dotnet-isolated to a supported stack version (see the replacement) with az webapp config set --linux-fx-version or --windows-fx-version, then redeploy the app.",
+            "targets": "all"
+          },
+          {
+            "id": "align-stack-declaration",
+            "title": "Align the stack declaration",
+            "instructions": "Change the same stack in the deployment source too - the siteConfig resource in an Azure Resource Manager template, the azurerm_linux_web_app linux_fx_version or azurerm_windows_web_app windows_fx_version in Terraform, and the Bicep equivalent - so the next deployment does not reset dotnet-isolated.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "az webapp config show --resource-group <group> --name <app> --query linuxFxVersion",
+            "purpose": "Confirm the app reports the new stack version."
+          },
+          {
+            "command": "az webapp restart --resource-group <group> --name <app> && az webapp log tail --resource-group <group> --name <app>",
+            "purpose": "Restart the app and watch the startup log for runtime errors on the new stack."
+          }
+        ]
+      },
+      "deadline": "2024-05-14",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "serverless.azure-app-service.java-7-and-older",
+      "releaseLineDeadlines": {
+        "7": "2022-07-29"
+      },
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/azure-app-service/java",
+      "vers": "vers:semver/<8.0.0",
+      "event": "end-of-life",
+      "title": "App Service Java 7 and earlier stacks are retired",
+      "summary": "Community support for Java 7 ended on 2022-07-29 and Azure App Service retired Java 7, so a JAVA|7 or older app runs a runtime the platform no longer patches. App Service provides and supports OpenJDK builds for Java 8 and later.",
+      "severity": "high",
+      "replacement": "App Service Java 8 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-app-service/java",
+          "name": "App Service Java 17",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=17.0.0|<18.0.0",
+          "note": "Microsoft lists a Java 17 App Service stack. Check the OS, server, and regional runtime offerings."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Language Runtime Support Policy - Azure App Service",
+          "url": "https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "accessedAt": "2026-12-05",
+          "archiveUrl": "https://web.archive.org/web/20261123174406/https://learn.microsoft.com/en-us/azure/app-service/language-support-policy",
+          "archivedAt": "2026-11-23"
+        },
+        {
+          "title": "Temurin Support",
+          "url": "https://adoptium.net/support/",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261126225529/https://adoptium.net/support/",
+          "archivedAt": "2026-11-26"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-12-05",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "App Service follows the community end-of-support date for each language stack and stops providing security patches and related support for that runtime version past the date.",
+          "The platform controls the minor and patch version of a managed stack, so raising the stack version is the only way to get a patched runtime.",
+          "The stack is declared in siteConfig.linuxFxVersion on Linux and siteConfig.windowsFxVersion on Windows; both are set with az webapp config set."
+        ],
+        "steps": [
+          {
+            "id": "raise-app-service-stack",
+            "title": "Raise the App Service language stack",
+            "instructions": "Set java to a supported stack version (see the replacement) with az webapp config set --linux-fx-version or --windows-fx-version, then redeploy the app.",
+            "targets": "all"
+          },
+          {
+            "id": "align-stack-declaration",
+            "title": "Align the stack declaration",
+            "instructions": "Change the same stack in the deployment source too - the siteConfig resource in an Azure Resource Manager template, the azurerm_linux_web_app linux_fx_version or azurerm_windows_web_app windows_fx_version in Terraform, and the Bicep equivalent - so the next deployment does not reset java.",
+            "targets": "declaration"
+          }
+        ],
+        "verification": [
+          {
+            "command": "az webapp config show --resource-group <group> --name <app> --query linuxFxVersion",
+            "purpose": "Confirm the app reports the new stack version."
+          },
+          {
+            "command": "az webapp restart --resource-group <group> --name <app> && az webapp log tail --resource-group <group> --name <app>",
+            "purpose": "Restart the app and watch the startup log for runtime errors on the new stack."
+          }
+        ]
+      },
+      "deadline": "2022-07-29",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "x-release-line-deadlines": {
+        "7": "2022-07-29"
+      }
+    }
+  ]
+}

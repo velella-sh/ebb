@@ -1,3 +1,4 @@
+import { writeRegistry } from "../../build/registry-shards.js";
 import { metric } from "../../metrics/header.js";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -91,7 +92,7 @@ export async function writeMachineTrails(
         /\{\n\s+"check": "[^"]+",\n\s+"result": "[^"]+",\n\s+"at": "[^"]+",\n\s+"tool": "ebb-gates(?:-authority)?@[^"]+"\n\s+\}/g,
         (entry) => entry.replace(/\n\s*/g, " "),
       );
-      await writeFile(join(root, path), `${content}\n`);
+      writeRegistry(join(root, path), `${content}\n`);
     }
   }
   const summary = {

@@ -1,0 +1,1455 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "infrastructure",
+  "rules": [
+    {
+      "id": "infrastructure.linux.lts-eol-5.10",
+      "endOfLifeMonth": "2026-12",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/linux",
+      "vers": "vers:semver/>=5.10.0|<5.11.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Upstream Linux 5.10 LTS projected end of life",
+      "summary": "Kernel.org projects end of life for its upstream Linux 5.10 LTS line in December 2026. The project may extend this schedule.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "The Linux Kernel Archives: Active kernel releases",
+          "url": "https://www.kernel.org/releases.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261117160824/https://www.kernel.org/releases.html",
+          "archivedAt": "2026-11-17"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-28",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ],
+        "reviewers": [
+          "claude-agent"
+        ]
+      },
+      "deadline": "2026-12-31",
+      "x-infrastructure": {
+        "endOfLifeMonth": "2026-12"
+      },
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/linux",
+          "name": "Linux 6.1 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=6.1.0|<6.2.0",
+          "note": "kernel.org lists 6.1 as a longterm kernel with projected EOL Dec 2027; projected dates are not fixed."
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "kernel.org is the sole upstream publisher of Linux LTS projected end-of-life dates."
+      }
+    },
+    {
+      "id": "infrastructure.linux.lts-eol-5.15",
+      "endOfLifeMonth": "2026-12",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/linux",
+      "vers": "vers:semver/>=5.15.0|<5.16.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Upstream Linux 5.15 LTS projected end of life",
+      "summary": "Kernel.org projects end of life for its upstream Linux 5.15 LTS line in December 2026. The project may extend this schedule.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "The Linux Kernel Archives: Active kernel releases",
+          "url": "https://www.kernel.org/releases.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261117160824/https://www.kernel.org/releases.html",
+          "archivedAt": "2026-11-17"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-28",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ],
+        "reviewers": [
+          "claude-agent"
+        ]
+      },
+      "deadline": "2026-12-31",
+      "x-infrastructure": {
+        "endOfLifeMonth": "2026-12"
+      },
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/linux",
+          "name": "Linux 6.1 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=6.1.0|<6.2.0",
+          "note": "kernel.org lists 6.1 as a longterm kernel with projected EOL Dec 2027; projected dates are not fixed."
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "kernel.org is the sole upstream publisher of Linux LTS projected end-of-life dates."
+      }
+    },
+    {
+      "id": "infrastructure.linux.lts-eol-6.1",
+      "endOfLifeMonth": "2027-12",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/linux",
+      "vers": "vers:semver/>=6.1.0|<6.2.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Upstream Linux 6.1 LTS projected end of life",
+      "summary": "Kernel.org projects end of life for its upstream Linux 6.1 LTS line in December 2027. The project may extend this schedule.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "The Linux Kernel Archives: Active kernel releases",
+          "url": "https://www.kernel.org/releases.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261117160824/https://www.kernel.org/releases.html",
+          "archivedAt": "2026-11-17"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-28",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ],
+        "reviewers": [
+          "claude-agent"
+        ]
+      },
+      "deadline": "2027-12-31",
+      "x-infrastructure": {
+        "endOfLifeMonth": "2027-12"
+      },
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/linux",
+          "name": "Linux 6.6 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=6.6.0|<6.7.0",
+          "note": "kernel.org lists 6.6 as a longterm kernel with projected EOL Dec 2027; projected dates are not fixed."
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "kernel.org is the sole upstream publisher of Linux LTS projected end-of-life dates."
+      }
+    },
+    {
+      "id": "infrastructure.linux.lts-eol-6.6",
+      "endOfLifeMonth": "2027-12",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/linux",
+      "vers": "vers:semver/>=6.6.0|<6.7.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Upstream Linux 6.6 LTS projected end of life",
+      "summary": "Kernel.org projects end of life for its upstream Linux 6.6 LTS line in December 2027. The project may extend this schedule.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "The Linux Kernel Archives: Active kernel releases",
+          "url": "https://www.kernel.org/releases.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261117160824/https://www.kernel.org/releases.html",
+          "archivedAt": "2026-11-17"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-28",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ],
+        "reviewers": [
+          "claude-agent"
+        ]
+      },
+      "deadline": "2027-12-31",
+      "x-infrastructure": {
+        "endOfLifeMonth": "2027-12"
+      },
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/linux",
+          "name": "Linux 6.12 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=6.12.0|<6.13.0",
+          "note": "kernel.org lists 6.12 as a longterm kernel with projected EOL Dec 2028; projected dates are not fixed."
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "kernel.org is the sole upstream publisher of Linux LTS projected end-of-life dates."
+      }
+    },
+    {
+      "id": "infrastructure.linux.lts-eol-6.12",
+      "endOfLifeMonth": "2028-12",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/linux",
+      "vers": "vers:semver/>=6.12.0|<6.13.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Upstream Linux 6.12 LTS projected end of life",
+      "summary": "Kernel.org projects end of life for its upstream Linux 6.12 LTS line in December 2028. The project may extend this schedule.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "The Linux Kernel Archives: Active kernel releases",
+          "url": "https://www.kernel.org/releases.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261117160824/https://www.kernel.org/releases.html",
+          "archivedAt": "2026-11-17"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-28",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ],
+        "reviewers": [
+          "claude-agent"
+        ]
+      },
+      "deadline": "2028-12-31",
+      "x-infrastructure": {
+        "endOfLifeMonth": "2028-12"
+      },
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/linux",
+          "name": "Linux 6.18 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=6.18.0|<6.19.0",
+          "note": "kernel.org lists 6.18 as a longterm kernel with projected EOL Dec 2028; projected dates are not fixed. It shares the 6.12 projected EOL."
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "kernel.org is the sole upstream publisher of Linux LTS projected end-of-life dates."
+      }
+    },
+    {
+      "id": "infrastructure.linux.lts-eol-6.18",
+      "endOfLifeMonth": "2028-12",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/linux",
+      "vers": "vers:semver/>=6.18.0|<6.19.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Upstream Linux 6.18 LTS projected end of life",
+      "summary": "Kernel.org projects end of life for its upstream Linux 6.18 LTS line in December 2028. The project may extend this schedule.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "The Linux Kernel Archives: Active kernel releases",
+          "url": "https://www.kernel.org/releases.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261117160824/https://www.kernel.org/releases.html",
+          "archivedAt": "2026-11-17"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-28",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ],
+        "reviewers": [
+          "claude-agent"
+        ]
+      },
+      "deadline": "2028-12-31",
+      "x-infrastructure": {
+        "endOfLifeMonth": "2028-12"
+      },
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded, no second official document or sole-publisher explanation is recorded.",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.kernel.org/releases.html"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "kernel.org is the sole upstream publisher of Linux LTS projected end-of-life dates."
+      }
+    },
+    {
+      "id": "infrastructure.linux-cip.slts-eol-4.4",
+      "endOfLifeMonth": "2027-01",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/linux-cip",
+      "vers": "vers:semver/>=4.4.0-0|<4.5.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "CIP Linux 4.4 SLTS projected end of life",
+      "summary": "The Civil Infrastructure Platform projects end of its 4.4 SLTS line in January 2027. This schedule covers the corresponding CIP build and its real-time variant when listed by CIP.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "Civil Infrastructure Platform: Kernel maintainership",
+          "url": "https://wiki.linuxfoundation.org/civilinfrastructureplatform/start#kernel_maintainership",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20260310180710/https://wiki.linuxfoundation.org/civilinfrastructureplatform/start",
+          "archivedAt": "2026-03-10"
+        },
+        {
+          "title": "Civil Infrastructure Platform: CIP kernel schedule",
+          "url": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/master/cip-kernel.yml",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/c6065b45f0b031f1cc09bad61bd642f80f68ffc9/cip-kernel.yml",
+          "archivedAt": "2026-07-24"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-28",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ],
+        "reviewers": [
+          "claude-agent"
+        ]
+      },
+      "deadline": "2027-01-31",
+      "x-infrastructure": {
+        "endOfLifeMonth": "2027-01"
+      },
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/linux-cip",
+          "name": "Linux CIP SLTS 4.19",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=4.19.0|<4.20.0",
+          "note": "The CIP kernel lifecycle file projects Phase 2 maintenance of 4.19 until 2029-01-01. End dates are projected, not fixed."
+        }
+      ]
+    },
+    {
+      "id": "infrastructure.linux-cip.slts-eol-4.19",
+      "endOfLifeMonth": "2029-01",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/linux-cip",
+      "vers": "vers:semver/>=4.19.0-0|<4.20.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "CIP Linux 4.19 SLTS projected end of life",
+      "summary": "The Civil Infrastructure Platform projects end of its 4.19 SLTS line in January 2029. This schedule covers the corresponding CIP build and its real-time variant when listed by CIP.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "Civil Infrastructure Platform: Kernel maintainership",
+          "url": "https://wiki.linuxfoundation.org/civilinfrastructureplatform/start#kernel_maintainership",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20260310180710/https://wiki.linuxfoundation.org/civilinfrastructureplatform/start",
+          "archivedAt": "2026-03-10"
+        },
+        {
+          "title": "Civil Infrastructure Platform: CIP kernel schedule",
+          "url": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/master/cip-kernel.yml",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/c6065b45f0b031f1cc09bad61bd642f80f68ffc9/cip-kernel.yml",
+          "archivedAt": "2026-07-24"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-28",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ],
+        "reviewers": [
+          "claude-agent"
+        ]
+      },
+      "deadline": "2029-01-31",
+      "x-infrastructure": {
+        "endOfLifeMonth": "2029-01"
+      },
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/linux-cip",
+          "name": "Linux CIP SLTS 5.10",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=5.10.0|<5.11.0",
+          "note": "The CIP kernel lifecycle file projects Phase 2 maintenance of 5.10 until 2031-01-01. End dates are projected, not fixed."
+        }
+      ]
+    },
+    {
+      "id": "infrastructure.linux-cip.slts-eol-5.10",
+      "endOfLifeMonth": "2031-01",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/linux-cip",
+      "vers": "vers:semver/>=5.10.0-0|<5.11.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "CIP Linux 5.10 SLTS projected end of life",
+      "summary": "The Civil Infrastructure Platform projects end of its 5.10 SLTS line in January 2031. This schedule covers the corresponding CIP build and its real-time variant when listed by CIP.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "Civil Infrastructure Platform: Kernel maintainership",
+          "url": "https://wiki.linuxfoundation.org/civilinfrastructureplatform/start#kernel_maintainership",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20260310180710/https://wiki.linuxfoundation.org/civilinfrastructureplatform/start",
+          "archivedAt": "2026-03-10"
+        },
+        {
+          "title": "Civil Infrastructure Platform: CIP kernel schedule",
+          "url": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/master/cip-kernel.yml",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/c6065b45f0b031f1cc09bad61bd642f80f68ffc9/cip-kernel.yml",
+          "archivedAt": "2026-07-24"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-28",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ],
+        "reviewers": [
+          "claude-agent"
+        ]
+      },
+      "deadline": "2031-01-31",
+      "x-infrastructure": {
+        "endOfLifeMonth": "2031-01"
+      },
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/linux-cip",
+          "name": "Linux CIP SLTS 6.1",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=6.1.0|<6.2.0",
+          "note": "The CIP kernel lifecycle file projects Phase 2 maintenance of 6.1 until 2033-08-01. End dates are projected, not fixed."
+        }
+      ]
+    },
+    {
+      "id": "infrastructure.linux-cip.slts-eol-6.1",
+      "endOfLifeMonth": "2033-08",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/linux-cip",
+      "vers": "vers:semver/>=6.1.0-0|<6.2.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "CIP Linux 6.1 SLTS projected end of life",
+      "summary": "The Civil Infrastructure Platform projects end of its 6.1 SLTS line in August 2033. This schedule covers the corresponding CIP build and its real-time variant when listed by CIP.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "Civil Infrastructure Platform: Kernel maintainership",
+          "url": "https://wiki.linuxfoundation.org/civilinfrastructureplatform/start#kernel_maintainership",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20260310180710/https://wiki.linuxfoundation.org/civilinfrastructureplatform/start",
+          "archivedAt": "2026-03-10"
+        },
+        {
+          "title": "Civil Infrastructure Platform: CIP kernel schedule",
+          "url": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/master/cip-kernel.yml",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/c6065b45f0b031f1cc09bad61bd642f80f68ffc9/cip-kernel.yml",
+          "archivedAt": "2026-07-24"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-28",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ],
+        "reviewers": [
+          "claude-agent"
+        ]
+      },
+      "deadline": "2033-08-31",
+      "x-infrastructure": {
+        "endOfLifeMonth": "2033-08"
+      },
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/linux-cip",
+          "name": "Linux CIP SLTS 6.12",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=6.12.0|<6.13.0",
+          "note": "The CIP kernel lifecycle file projects Phase 2 maintenance of 6.12 until 2035-06-01. End dates are projected, not fixed."
+        }
+      ]
+    },
+    {
+      "id": "infrastructure.linux-cip.slts-eol-6.12",
+      "endOfLifeMonth": "2035-06",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/linux-cip",
+      "vers": "vers:semver/>=6.12.0-0|<6.13.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "CIP Linux 6.12 SLTS projected end of life",
+      "summary": "The Civil Infrastructure Platform projects end of its 6.12 SLTS line in June 2035. This schedule covers the corresponding CIP build and its real-time variant when listed by CIP.",
+      "severity": "low",
+      "confidence": "likely",
+      "sources": [
+        {
+          "title": "Civil Infrastructure Platform: Kernel maintainership",
+          "url": "https://wiki.linuxfoundation.org/civilinfrastructureplatform/start#kernel_maintainership",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20260310180710/https://wiki.linuxfoundation.org/civilinfrastructureplatform/start",
+          "archivedAt": "2026-03-10"
+        },
+        {
+          "title": "Civil Infrastructure Platform: CIP kernel schedule",
+          "url": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/master/cip-kernel.yml",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/c6065b45f0b031f1cc09bad61bd642f80f68ffc9/cip-kernel.yml",
+          "archivedAt": "2026-07-24"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-28",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ],
+        "reviewers": [
+          "claude-agent"
+        ]
+      },
+      "deadline": "2035-06-30",
+      "x-infrastructure": {
+        "endOfLifeMonth": "2035-06"
+      },
+      "confidenceNote": "Recorded evidence: no passing date check, source pointer, or recorded absence of a deadline, no human reviewer is recorded.",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://gitlab.com/cip-project/cip-lifecycle/-/raw/master/cip-kernel.yml"
+      }
+    }
+  ]
+}

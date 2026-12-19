@@ -1,0 +1,1557 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "database",
+  "freshness": {
+    "maxReviewAgeDays": 90
+  },
+  "rules": [
+    {
+      "id": "database.postgresql.end-of-life-10",
+      "ecosystem": "database",
+      "purl": "pkg:generic/postgresql",
+      "vers": "vers:semver/>=10.0.0|<11.0.0",
+      "event": "end-of-life",
+      "title": "PostgreSQL 10 is no longer a supported major version",
+      "summary": "The PostgreSQL Global Development Group lists 10 as unsupported: its final release was on 2022-11-10, so it receives no further bug or security fixes.",
+      "severity": "high",
+      "replacement": "PostgreSQL 15 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/postgresql",
+          "name": "PostgreSQL 15",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=15|<16",
+          "note": "The PostgreSQL versioning policy lists major 15 as supported through 2027-11-11. Follow the major-upgrade procedure."
+        }
+      ],
+      "deadline": "2022-11-10",
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-29"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-29",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "database-1"
+      },
+      "migration": {
+        "constraints": [
+          "A PostgreSQL data directory written by one major version cannot be started by another. Changing the image tag of a service that has a volume will fail or, worse, start with an empty database.",
+          "Upgrade with pg_upgrade or a dump and restore (pg_dumpall, then psql), and move to a supported major in one planned change instead of one major at a time unless the tool you use requires it.",
+          "For managed databases, engine_version changes do not apply major upgrades unless allow_major_version_upgrade is set; plan the maintenance window before applying."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup or snapshot of every PostgreSQL instance in the reported files before changing any version. A major version change is not reversible by changing the version back.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the database cluster",
+            "instructions": "Run the upgrade with pg_upgrade or restore a dump into a new instance on the target major version. On a managed database, upgrade through a snapshot restore or a reviewed engine_version change with allow_major_version_upgrade.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in Compose files, or engine_version in Terraform, to the release in the replacement. Do this in every file and environment that runs this database, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ORMs, CI service containers, and local setup documentation that assume the old PostgreSQL version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended PostgreSQL image tag after the change."
+          },
+          {
+            "command": "terraform validate",
+            "purpose": "Check that the Terraform configuration is valid with the new engine_version."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is the only database change, and that it is intended."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The PostgreSQL Global Development Group publishes its major version EOL dates in its official versioning policy table."
+      }
+    },
+    {
+      "id": "database.postgresql.end-of-life-11",
+      "ecosystem": "database",
+      "purl": "pkg:generic/postgresql",
+      "vers": "vers:semver/>=11.0.0|<12.0.0",
+      "event": "end-of-life",
+      "title": "PostgreSQL 11 is no longer a supported major version",
+      "summary": "The PostgreSQL Global Development Group lists 11 as unsupported: its final release was on November 9, 2023, so it receives no further bug or security fixes. A database image tag or managed engine_version on this line runs unsupported software.",
+      "severity": "high",
+      "replacement": "PostgreSQL 16 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/postgresql",
+          "name": "PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=16.0.0|<17.0.0",
+          "note": "PostgreSQL lists major 16 as supported through 2028-11-09. Follow its major-upgrade procedure."
+        }
+      ],
+      "deadline": "2023-11-09",
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "endoflife.date: PostgreSQL",
+          "url": "https://endoflife.date/postgresql",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261130113639/https://endoflife.date/postgresql",
+          "archivedAt": "2026-11-30"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-22",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "database-1"
+      },
+      "migration": {
+        "constraints": [
+          "A PostgreSQL data directory written by one major version cannot be started by another. Changing the image tag of a service that has a volume will fail or, worse, start with an empty database.",
+          "Upgrade with pg_upgrade or a dump and restore (pg_dumpall, then psql), and move to a supported major in one planned change instead of one major at a time unless the tool you use requires it.",
+          "For managed databases, engine_version changes do not apply major upgrades unless allow_major_version_upgrade is set; plan the maintenance window before applying."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup or snapshot of every PostgreSQL instance in the reported files before changing any version. A major version change is not reversible by changing the version back.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the database cluster",
+            "instructions": "Run the upgrade with pg_upgrade or restore a dump into a new instance on the target major version. On a managed database, upgrade through a snapshot restore or a reviewed engine_version change with allow_major_version_upgrade.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in Compose files, or engine_version in Terraform, to the release in the replacement. Do this in every file and environment that runs this database, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ORMs, CI service containers, and local setup documentation that assume the old PostgreSQL version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended PostgreSQL image tag after the change."
+          },
+          {
+            "command": "terraform validate",
+            "purpose": "Check that the Terraform configuration is valid with the new engine_version."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is the only database change, and that it is intended."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The PostgreSQL Global Development Group publishes its major version EOL dates in its official versioning policy table."
+      }
+    },
+    {
+      "id": "database.postgresql.end-of-life-12",
+      "ecosystem": "database",
+      "purl": "pkg:generic/postgresql",
+      "vers": "vers:semver/>=12.0.0|<13.0.0",
+      "event": "end-of-life",
+      "title": "PostgreSQL 12 is no longer a supported major version",
+      "summary": "The PostgreSQL Global Development Group lists 12 as unsupported: its final release was on November 21, 2024, so it receives no further bug or security fixes. A database image tag or managed engine_version on this line runs unsupported software.",
+      "severity": "high",
+      "replacement": "PostgreSQL 16 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/postgresql",
+          "name": "PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=16.0.0|<17.0.0",
+          "note": "PostgreSQL lists major 16 as supported through 2028-11-09. Follow its major-upgrade procedure."
+        }
+      ],
+      "deadline": "2024-11-21",
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "endoflife.date: PostgreSQL",
+          "url": "https://endoflife.date/postgresql",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261130113639/https://endoflife.date/postgresql",
+          "archivedAt": "2026-11-30"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-22",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "database-1"
+      },
+      "migration": {
+        "constraints": [
+          "A PostgreSQL data directory written by one major version cannot be started by another. Changing the image tag of a service that has a volume will fail or, worse, start with an empty database.",
+          "Upgrade with pg_upgrade or a dump and restore (pg_dumpall, then psql), and move to a supported major in one planned change instead of one major at a time unless the tool you use requires it.",
+          "For managed databases, engine_version changes do not apply major upgrades unless allow_major_version_upgrade is set; plan the maintenance window before applying."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup or snapshot of every PostgreSQL instance in the reported files before changing any version. A major version change is not reversible by changing the version back.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the database cluster",
+            "instructions": "Run the upgrade with pg_upgrade or restore a dump into a new instance on the target major version. On a managed database, upgrade through a snapshot restore or a reviewed engine_version change with allow_major_version_upgrade.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in Compose files, or engine_version in Terraform, to the release in the replacement. Do this in every file and environment that runs this database, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ORMs, CI service containers, and local setup documentation that assume the old PostgreSQL version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended PostgreSQL image tag after the change."
+          },
+          {
+            "command": "terraform validate",
+            "purpose": "Check that the Terraform configuration is valid with the new engine_version."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is the only database change, and that it is intended."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The PostgreSQL Global Development Group publishes its major version EOL dates in its official versioning policy table."
+      }
+    },
+    {
+      "id": "database.postgresql.end-of-life-13",
+      "ecosystem": "database",
+      "purl": "pkg:generic/postgresql",
+      "vers": "vers:semver/>=13.0.0|<14.0.0",
+      "event": "end-of-life",
+      "title": "PostgreSQL 13 is no longer a supported major version",
+      "summary": "The PostgreSQL Global Development Group lists 13 as unsupported: its final release was on November 13, 2025, so it receives no further bug or security fixes. A database image tag or managed engine_version on this line runs unsupported software.",
+      "severity": "high",
+      "replacement": "PostgreSQL 16 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/postgresql",
+          "name": "PostgreSQL 16",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=16.0.0|<17.0.0",
+          "note": "PostgreSQL lists major 16 as supported through 2028-11-09. Follow its major-upgrade procedure."
+        }
+      ],
+      "deadline": "2025-11-13",
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261129021120/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-29"
+        },
+        {
+          "title": "endoflife.date: PostgreSQL",
+          "url": "https://endoflife.date/postgresql",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261130113639/https://endoflife.date/postgresql",
+          "archivedAt": "2026-11-30"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-22",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "database-1"
+      },
+      "migration": {
+        "constraints": [
+          "A PostgreSQL data directory written by one major version cannot be started by another. Changing the image tag of a service that has a volume will fail or, worse, start with an empty database.",
+          "Upgrade with pg_upgrade or a dump and restore (pg_dumpall, then psql), and move to a supported major in one planned change instead of one major at a time unless the tool you use requires it.",
+          "For managed databases, engine_version changes do not apply major upgrades unless allow_major_version_upgrade is set; plan the maintenance window before applying."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup or snapshot of every PostgreSQL instance in the reported files before changing any version. A major version change is not reversible by changing the version back.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the database cluster",
+            "instructions": "Run the upgrade with pg_upgrade or restore a dump into a new instance on the target major version. On a managed database, upgrade through a snapshot restore or a reviewed engine_version change with allow_major_version_upgrade.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in Compose files, or engine_version in Terraform, to the release in the replacement. Do this in every file and environment that runs this database, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ORMs, CI service containers, and local setup documentation that assume the old PostgreSQL version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended PostgreSQL image tag after the change."
+          },
+          {
+            "command": "terraform validate",
+            "purpose": "Check that the Terraform configuration is valid with the new engine_version."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is the only database change, and that it is intended."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The PostgreSQL Global Development Group publishes its major version EOL dates in its official versioning policy table."
+      }
+    },
+    {
+      "id": "database.postgresql.end-of-life-14",
+      "ecosystem": "database",
+      "purl": "pkg:generic/postgresql",
+      "vers": "vers:semver/>=14.0.0|<15.0.0",
+      "event": "end-of-life",
+      "title": "PostgreSQL 14 is end-of-life",
+      "summary": "The PostgreSQL Global Development Group lists 14 as unsupported following its final release on 2026-11-12. The community no longer issues bug or security fixes for this major version.",
+      "severity": "high",
+      "replacement": "PostgreSQL 16 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/postgresql",
+          "name": "PostgreSQL 15",
+          "kind": "upgrade",
+          "vers": "vers:intdot/>=15|<16",
+          "note": "The PostgreSQL versioning policy lists major 15 as supported through 2027-11-11. Follow the major-upgrade procedure."
+        }
+      ],
+      "deadline": "2026-11-12",
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-13",
+          "archiveUrl": "https://web.archive.org/web/20261130141315/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-30"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-24",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-gates@15",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates-authority@15"
+          }
+        ],
+        "importer": "database-1"
+      },
+      "migration": {
+        "constraints": [
+          "A PostgreSQL data directory written by one major version cannot be started by another. Changing the image tag of a service that has a volume will fail or, worse, start with an empty database.",
+          "Upgrade with pg_upgrade or a dump and restore (pg_dumpall, then psql), and move to a supported major in one planned change instead of one major at a time unless the tool you use requires it.",
+          "For managed databases, engine_version changes do not apply major upgrades unless allow_major_version_upgrade is set; plan the maintenance window before applying."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup or snapshot of every PostgreSQL instance in the reported files before changing any version. A major version change is not reversible by changing the version back.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the database cluster",
+            "instructions": "Run the upgrade with pg_upgrade or restore a dump into a new instance on the target major version. On a managed database, upgrade through a snapshot restore or a reviewed engine_version change with allow_major_version_upgrade.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in Compose files, or engine_version in Terraform, to the release in the replacement. Do this in every file and environment that runs this database, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ORMs, CI service containers, and local setup documentation that assume the old PostgreSQL version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended PostgreSQL image tag after the change."
+          },
+          {
+            "command": "terraform validate",
+            "purpose": "Check that the Terraform configuration is valid with the new engine_version."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is the only database change, and that it is intended."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The PostgreSQL Global Development Group publishes its major version EOL dates in its official versioning policy table."
+      }
+    },
+    {
+      "id": "database.postgresql.end-of-life-15",
+      "ecosystem": "database",
+      "purl": "pkg:generic/postgresql",
+      "vers": "vers:semver/>=15.0.0|<16.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "PostgreSQL 15 reaches end of life on 2027-11-11",
+      "summary": "The PostgreSQL Global Development Group lists 2027-11-11 as the final release date for major version 15. Community bug and security fixes end after that release.",
+      "severity": "low",
+      "deadline": "2027-11-11",
+      "replacement": "PostgreSQL 16",
+      "replacements": [
+        {
+          "purl": "pkg:generic/postgresql",
+          "vers": "vers:semver/>=16.0.0|<17.0.0-0",
+          "name": "PostgreSQL 16",
+          "kind": "upgrade",
+          "note": "Use pg_upgrade or dump and reload for the major upgrade."
+        }
+      ],
+      "sources": [
+        {
+          "title": "PostgreSQL versioning policy",
+          "url": "https://www.postgresql.org/support/versioning/",
+          "accessedAt": "2026-12-13",
+          "archiveUrl": "https://web.archive.org/web/20261130141315/https://www.postgresql.org/support/versioning/",
+          "archivedAt": "2026-11-30"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-02",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-gates@15",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The PostgreSQL Global Development Group publishes its major version EOL dates in its official versioning policy table."
+      }
+    },
+    {
+      "id": "database.mysql.end-of-life-5.7",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mysql",
+      "vers": "vers:semver/>=5.7.0|<5.8.0",
+      "event": "end-of-life",
+      "title": "MySQL 5.7 is end-of-life",
+      "summary": "MySQL 5.7 reached end of life on 2023-10-31 and no longer receives security or bug fixes from Oracle. The mysql.com lifecycle page could not be read when this rule was reviewed (it refuses automated requests), so the date is taken from the endoflife.date record for MySQL.",
+      "severity": "high",
+      "replacement": "MySQL 8.4 LTS or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mysql",
+          "name": "MySQL 8.4 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.4.0|<8.5.0",
+          "note": "Oracle recommends MySQL 8.4 LTS. Review the supported upgrade path and back up data."
+        }
+      ],
+      "deadline": "2023-10-31",
+      "sources": [
+        {
+          "title": "MySQL supported platforms and lifecycle",
+          "url": "https://www.mysql.com/support/supportedplatforms/database.html",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261124083251/https://www.mysql.com/support/supportedplatforms/database.html",
+          "archivedAt": "2026-11-24"
+        },
+        {
+          "title": "endoflife.date: MySQL",
+          "url": "https://endoflife.date/mysql",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261006100709/https://endoflife.date/mysql",
+          "archivedAt": "2026-10-06"
+        },
+        {
+          "title": "MySQL release retirement and upgrade notices",
+          "url": "https://www.mysql.com/support/eol-notice.html",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261116134458/https://www.mysql.com/support/eol-notice.html",
+          "archivedAt": "2026-11-16"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-07",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "review-trail@11a55673"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "MySQL does not support skipping major release lines on upgrade. MySQL 5.7 must move to 8.0 before 8.4; 8.0 can move to 8.4 in place.",
+          "A MySQL data directory is upgraded by the new server on first start and cannot be started by the old version again, so a backup is the only way back.",
+          "For managed databases, engine_version changes do not apply major upgrades unless allow_major_version_upgrade is set; plan the maintenance window before applying."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup or snapshot of every MySQL instance in the reported files before changing any version. A major version change is not reversible by changing the version back.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the database server",
+            "instructions": "Run mysqlcheck or the MySQL Shell upgrade checker against the old server, fix what it reports, then start the target version on the same data directory, or restore a logical dump into a new instance. On a managed database, upgrade through a snapshot restore or a reviewed engine_version change with allow_major_version_upgrade.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in Compose files, or engine_version in Terraform, to the release in the replacement. Do this in every file and environment that runs this database, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ORMs, CI service containers, and local setup documentation that assume the old MySQL version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended MySQL image tag after the change."
+          },
+          {
+            "command": "terraform validate",
+            "purpose": "Check that the Terraform configuration is valid with the new engine_version."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is the only database change, and that it is intended."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "database.mysql.end-of-life-8.0",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mysql",
+      "vers": "vers:semver/>=8.0.0|<8.1.0",
+      "event": "end-of-life",
+      "title": "MySQL 8.0 is end-of-life",
+      "summary": "MySQL 8.0 reached end of life on 2026-04-30 and no longer receives security or bug fixes from Oracle. The mysql.com lifecycle page could not be read when this rule was reviewed (it refuses automated requests), so the date is taken from the endoflife.date record for MySQL.",
+      "severity": "high",
+      "replacement": "MySQL 8.4 LTS or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mysql",
+          "name": "MySQL 8.4 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.4.0|<8.5.0",
+          "note": "Oracle recommends MySQL 8.4 LTS. Review the supported upgrade path and back up data."
+        }
+      ],
+      "deadline": "2026-04-30",
+      "sources": [
+        {
+          "title": "MySQL supported platforms and lifecycle",
+          "url": "https://www.mysql.com/support/supportedplatforms/database.html",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261124083251/https://www.mysql.com/support/supportedplatforms/database.html",
+          "archivedAt": "2026-11-24"
+        },
+        {
+          "title": "endoflife.date: MySQL",
+          "url": "https://endoflife.date/mysql",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261006100709/https://endoflife.date/mysql",
+          "archivedAt": "2026-10-06"
+        },
+        {
+          "title": "MySQL release retirement and upgrade notices",
+          "url": "https://www.mysql.com/support/eol-notice.html",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20261116134458/https://www.mysql.com/support/eol-notice.html",
+          "archivedAt": "2026-11-16"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-07",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "review-trail@11a55673"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "MySQL does not support skipping major release lines on upgrade. MySQL 5.7 must move to 8.0 before 8.4; 8.0 can move to 8.4 in place.",
+          "A MySQL data directory is upgraded by the new server on first start and cannot be started by the old version again, so a backup is the only way back.",
+          "For managed databases, engine_version changes do not apply major upgrades unless allow_major_version_upgrade is set; plan the maintenance window before applying."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup or snapshot of every MySQL instance in the reported files before changing any version. A major version change is not reversible by changing the version back.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the database server",
+            "instructions": "Run mysqlcheck or the MySQL Shell upgrade checker against the old server, fix what it reports, then start the target version on the same data directory, or restore a logical dump into a new instance. On a managed database, upgrade through a snapshot restore or a reviewed engine_version change with allow_major_version_upgrade.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in Compose files, or engine_version in Terraform, to the release in the replacement. Do this in every file and environment that runs this database, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ORMs, CI service containers, and local setup documentation that assume the old MySQL version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended MySQL image tag after the change."
+          },
+          {
+            "command": "terraform validate",
+            "purpose": "Check that the Terraform configuration is valid with the new engine_version."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the engine_version change is the only database change, and that it is intended."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "database.redis.end-of-life-7.0",
+      "ecosystem": "database",
+      "purl": "pkg:github/redis/redis",
+      "vers": "vers:semver/>=7.0.0|<7.1.0",
+      "event": "end-of-life",
+      "title": "Redis 7.0 is end-of-life",
+      "summary": "Redis 7.0 reached end of life on 2024-07-29 and no longer receives fixes from the vendor: the Redis Open Source supported-versions table drops it, and 7.0.15 from 2024-01-09 is the last patch for the line.",
+      "severity": "high",
+      "replacement": "Redis 7.4 or later",
+      "replacements": [
+        {
+          "purl": "pkg:github/redis/redis",
+          "name": "Redis 7.4",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.4.0|<7.5.0",
+          "note": "The Redis release policy lists 7.4 in extended maintenance through 2029-12-01."
+        }
+      ],
+      "deadline": "2024-07-29",
+      "sources": [
+        {
+          "title": "Redis Open Source version management",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261030180244/https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "archivedAt": "2026-10-30"
+        },
+        {
+          "title": "endoflife.date: Redis",
+          "url": "https://endoflife.date/redis",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261117223524/https://endoflife.date/redis",
+          "archivedAt": "2026-11-17"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-29",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Redis persists data in RDB snapshots and the AOF log; a dataset written by a newer server cannot be read by an older one, so a backup taken before the upgrade is the only way back.",
+          "Replication and ACL behavior changed across the 7.x minor lines; read the release notes for every minor you cross and move traffic to an upgraded replica before switching over.",
+          "Changing a Compose image tag restarts the container but does not migrate data: point the new version at the existing volume, or restore the backup into a fresh one.",
+          "Managed Redis services such as ElastiCache and Memorystore name their own engine version and are not matched by this rule; check their support policy separately."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified RDB snapshot (BGSAVE) or copy the AOF and its directory for every Redis instance in the reported files before changing any version. Keep the backup until the new version serves traffic without errors.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-server",
+            "title": "Upgrade the Redis server",
+            "instructions": "Start the target Redis version against the existing data directory on a staging instance, or as a replica of the current server, and check the log and INFO for load errors. On Compose, change the image tag and confirm the container starts with the same volume.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in every Compose file that runs Redis, including overrides, to the release in the replacement. Do this in every environment, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update Redis client libraries, ACL users that depend on renamed commands, and CI service containers or local setup documentation that assume the old Redis version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended Redis image tag after the change."
+          },
+          {
+            "command": "redis-cli INFO server",
+            "purpose": "Confirm redis_version on the running server reports the target release."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired Redis version line."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Redis publishes its version support lifecycle dates in its official version management documentation."
+      }
+    }
+  ]
+}

@@ -1,0 +1,440 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-19",
+  "commit": "53a1fd7983f89a72f82d909ee31ebf35ce14ad14",
+  "limitBytes": 921600,
+  "asOf": "2026-12-19",
+  "baseline": {
+    "android": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 7,
+      "orderedIds": "dce14e619c988342934ba62b2e34697a56459ee61f61e26bd36a2fd68df532b2",
+      "document": "0f5136e8fad6e5a711f178f09f8ba728dd6a3c79223e29d79b1c3a9366b5de77",
+      "cases": 7,
+      "verdicts": "1dea838de00fdd49fe0d3f1f700099d56a0915635296415f89cdf4dcf19a2adf",
+      "sourceBytes": 42598
+    },
+    "ci-images": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 5,
+      "orderedIds": "63bfb1ca0b2908cc702a6696493169993328800084ef064fcb1f8da4823bc32b",
+      "document": "b377471628fc9050d522f4e78a2d7c5f70e8a02c9c58892f81dfb946a7e11a11",
+      "cases": 9,
+      "verdicts": "f34ed2dfef412c41983f7318da1df6808e09e9410a7b7935300a96af2045a111",
+      "sourceBytes": 29043
+    },
+    "container": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 94,
+      "orderedIds": "175925834582faf82525312b7f00cd80e9b485f0a4df45f3669cb8e21c57727c",
+      "document": "248116c4d9509c8d1837a16dfc6c826bf05b495f2590336f6e87b5da9c69b486",
+      "cases": 168,
+      "verdicts": "6b97297af233c69086ab30bc4256f609a5692a29d7d1138e4a4f5d45872fd4bd",
+      "sourceBytes": 442903
+    },
+    "cpp": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 8,
+      "orderedIds": "aa6ffa9b4b40f5c6c013df93e570bac655f667289a8e99246369aa25d39b368f",
+      "document": "32560bb757e4e3c97e64c9fb7a1e7419fd076f77127a0707d013cf5d5863465e",
+      "cases": 14,
+      "verdicts": "edc282a64ce06a6e95d4799d7bf92d941d12d8ba576aa4d1f54587245a6306f1",
+      "sourceBytes": 39800
+    },
+    "dart": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 15,
+      "orderedIds": "0a217fbe3f1fd72924f6bd16fa05de5dbcc90b9bd9af9648c8abe9b0b0ba0974",
+      "document": "fc477c9163eb0825a8b06a7ab310558df04cfe8b6bea5d4c69d4245a603852f4",
+      "cases": 21,
+      "verdicts": "1da7c64be7b544a090f3e4b993819d7dd3f6da4795ae0d2a1edf1c69bdbb3c0b",
+      "sourceBytes": 99446
+    },
+    "database": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 196,
+      "orderedIds": "6f473f364d5163706c04d0855a69fc4b78db7f655758668ca9518e2e63e33c8c",
+      "document": "d2a288ad126414d8a060d50fcf2d4c29709cba514f58592637b4d86dca903d57",
+      "cases": 200,
+      "verdicts": "3ef71de8e2909902ee91cae93bdc4017bfc0d920ce43a4a13f835b82e7843420",
+      "sourceBytes": 801695
+    },
+    "deno": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 8,
+      "orderedIds": "93493c65e1620ff199580a43e1cc3f9bd505c5304fbc7edfd6d4418bea529206",
+      "document": "7858d0c3a8c75e348eb2a377a17d4188344c1acef61e1008287f27415b2359d6",
+      "cases": 16,
+      "verdicts": "d69bab762373532b101b7566ac4849bcbe88f38a6c56983cbbcaedd6385824d3",
+      "sourceBytes": 33413
+    },
+    "distro": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 119,
+      "orderedIds": "fc28a47f05373ac73f5fed90e6e591bc352c5e61db5fe30ce57d2cade23c6cd1",
+      "document": "2536c853b17fb394337ad33cb194919fcbcc2ae49fa00d2ef6a8ad489f77c5bd",
+      "cases": 159,
+      "verdicts": "f47115dc8236913e536cc4dca8b19dd79afb7bcc3b65838b4ef5157a10dae3d5",
+      "sourceBytes": 516476
+    },
+    "dotnet": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 828,
+      "orderedIds": "cb91d927d97d7b5679b4e6638ec9c1e2d69ac67d1ead3c5dc2e9b0bc999fa163",
+      "document": "fbb2afd9d26d2e2f9a464e0cdf81b07025aed12d25b71a92b923ebefbef87b67",
+      "cases": 1438,
+      "verdicts": "777f4844fd9bb27ccf5accaf88b129ee3df83de9943d5428ae4d1d9cd2326d8c",
+      "sourceBytes": 3470328
+    },
+    "elixir": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 7,
+      "orderedIds": "9c6bd9924685c3f6560d5b52eb674bbf9171d37009ac6f7b56d39163b2f73d55",
+      "document": "222f6c4dab49f5ef28dc443fa4cf6b5344f342694ee28d72c646931481014aa0",
+      "cases": 9,
+      "verdicts": "8548681ac755093fddae8156c123f623acb15e05f7d4d54310dfcf64c817c212",
+      "sourceBytes": 36752
+    },
+    "github-actions": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 120,
+      "orderedIds": "49ffd5ddd5c19a326c7d4fb0553b6e8bbb5cdd58f10b55782121e63419456c94",
+      "document": "31352936efe766393e3fc7a0a04b0164f0e13dd1682a3361dd913c2e209f6803",
+      "cases": 167,
+      "verdicts": "c3f6990bd7eea30e6ea8d590ebfb260d975a0ba8a9928c28b4a3834933d0685d",
+      "sourceBytes": 544492
+    },
+    "go": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 209,
+      "orderedIds": "3e139c3e7629db4b48fdb3d7ae0c216a72aa50589c22411c03198c9b2c54d547",
+      "document": "72d42ee83f41f161df1734b802f0360ac86ece976f01491557f178d60061f511",
+      "cases": 377,
+      "verdicts": "cde4a673adb7f91c6fb1a825b9c0150f79b46a61b74fdf05f3c2388ba4b982ea",
+      "sourceBytes": 798870
+    },
+    "helm-charts": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 40,
+      "orderedIds": "545ffedb200203c63ffa5a19ec642594369172c58994719d724805b0dda1e79a",
+      "document": "bfafc6dc84c0f0af7cccd4201c66aec41033b06741913d14c8d2f8caf57a95d2",
+      "cases": 59,
+      "verdicts": "623b79a7c798839ac1cd2b8c11b71a6a627837f46bd46cd491ccd15a17eeff45",
+      "sourceBytes": 135909
+    },
+    "infrastructure": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 22,
+      "orderedIds": "46bddd54bd71ec768f442390890537d4c8d41701220ced730174ec8ad68ee516",
+      "document": "b21029f4535ce1ce8df9db6dad68fbd26862f1a5b2be479f08850a31524a3023",
+      "cases": 30,
+      "verdicts": "75ceb824f2f92c61ccd5080250d2283dda0a1936cc1c5883fb9e2603f8e26fcf",
+      "sourceBytes": 81670
+    },
+    "java": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 52,
+      "orderedIds": "388bfeb18e429adbb9aa1061f11c27ea081936227ac8701b010d5ec223204e5c",
+      "document": "16869fd63516984ab37f2b491f96a7313e09950b7cfbf030efeeb61865de4a8d",
+      "cases": 63,
+      "verdicts": "985201baee1abe5c8463a6037a471374a03119b21dfe634a5120a3bbe3b29f10",
+      "sourceBytes": 223659
+    },
+    "kubernetes": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 254,
+      "orderedIds": "ec7d4522d962043c5ecd75e67fbc885e654a6c038403b5d6ae08fdb5b8ab5937",
+      "document": "9311e7476b01cf89e131755879b219dba267908af32426159e7e7e21024f2fe8",
+      "cases": 439,
+      "verdicts": "b10fa8958e19ffd362f1c04f8fac7837cb32c76b92ad3b546c0b39fa31366136",
+      "sourceBytes": 1117694
+    },
+    "nodejs": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 83,
+      "orderedIds": "505d436f101f281ff65fc04ca0d7b0b3af07d180d5c7718570ba7d4926072001",
+      "document": "319e58422050ee8996ffb7229db9abfcdbb3deb5a2d326175fa03d1a767c7415",
+      "cases": 18,
+      "verdicts": "ac670184c22f8ab85529dc2fffeb2678c3fc39227255aa5394046e95bd486bc8",
+      "sourceBytes": 381072
+    },
+    "npm": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 324,
+      "orderedIds": "8c5432534abcac5f19d1f02af75b0cf6fc5dfff7cab47d5efa64e6839ff95ab5",
+      "document": "9cd0bab11877d2af05478990ed42317a58a2917e7392d5842197796f7fbbd3ea",
+      "cases": 605,
+      "verdicts": "0f8528b504160ad2de70ccfa70c4f466f828761b7c512b6261e7af4c74ea18a6",
+      "sourceBytes": 1452379
+    },
+    "osv": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 2,
+      "orderedIds": "a34e34bcfdbaea4c1771014eac1ec0de0af624e1a97890c2082b28576fc6c6df",
+      "document": "e7595e967cb786b951e8c0088275c6734aa8cbe931ea8e24609fe69757de12be",
+      "cases": 4,
+      "verdicts": "3a6fe3c87872b53ee3089cfab82eb97b2295a4871e9d3d8d7b3a9d3089018d0c",
+      "sourceBytes": 7713
+    },
+    "php": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 270,
+      "orderedIds": "c95b825ba2717f56b0fb52bc32900cae1cb831942430c3b57a18b7a608970b59",
+      "document": "82d1968c66b3250a3253ade249f06ad2946450ef9081c2d4d536b5691ed22042",
+      "cases": 279,
+      "verdicts": "c9efb95a545dd22ff3c612a943a4614e8bf84dce4d59c5de0f32894a9f9b5309",
+      "sourceBytes": 1031780
+    },
+    "python": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 187,
+      "orderedIds": "ffc4099112736f476e3795f05b9764d0eaf3c2d5db24ede8a0ce9b54e09cd9c2",
+      "document": "435069fa40e2b49d897c610305d1ac2a80767b455b83b5470761fee30bc8ece6",
+      "cases": 154,
+      "verdicts": "8f9fe45653adcf06cd6be4b25ae384d4b317f3829c17e3216bee7e06af3fc3a4",
+      "sourceBytes": 849485
+    },
+    "ruby": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 19,
+      "orderedIds": "d8caa6b34ae9882476cac1a749045b0ae50b48a16f93b2573bd155bbe9457e0a",
+      "document": "726633c7da1cd590a7cce672c81685dfb818153e67a9eb7b92b2cf3e6ce36648",
+      "cases": 23,
+      "verdicts": "f7532025a063c9b23a86e9ff2c97191799146849e794139ec1c06c648391d2d2",
+      "sourceBytes": 89519
+    },
+    "rust": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 11,
+      "orderedIds": "9758bddc5f04137c04e8cc7ab61098b7b84e351415522482ec171873a4363e80",
+      "document": "aab641ff19f7c093d819c69a53a0ad76ddde911f38bd318e140a0e545f675694",
+      "cases": 22,
+      "verdicts": "c6be9cd3b67563cb8a13bf21a1467ce228cea0b297483a04b9e4259e4df7b7fd",
+      "sourceBytes": 46571
+    },
+    "scala": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 9,
+      "orderedIds": "4424cdc6f145b4e0b7dd371ae3e0069660fbd035889e621e541a7f669e878149",
+      "document": "aeca5de039ca99e0ec420573335232fe05b4f806dcc5b00c7b51444f6408fb45",
+      "cases": 13,
+      "verdicts": "cf2ba7a62fe580d1b7beba5b0da35ca226526b0e423c0faea7e5a09724b90bde",
+      "sourceBytes": 47873
+    },
+    "serverless": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 138,
+      "orderedIds": "72121d7810e3ea95c637d60735f6809763b4cafcd4211f7fcc9543cfa03792d8",
+      "document": "f6d2e26b43008395e69001a9a5d3282951b37e1d4fa7c310e561736c73ccba80",
+      "cases": 147,
+      "verdicts": "2d5b1f2196baa7119337b2aa6771fba8adc4473117081b164238a4e07e489dd5",
+      "sourceBytes": 793025
+    },
+    "shell": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 8,
+      "orderedIds": "de2c7700c786b997f7c668856d34ab0be933e29a64457df8b65b649bdfc49932",
+      "document": "c26af9d70fba6c58d39c0ff0d7b0984073913b2ec711455477984800e897e223",
+      "cases": 11,
+      "verdicts": "0619d66dda2c15bcd15ed97e26f238e4daf7fe4e1b68f24feac4b4e3625242e5",
+      "sourceBytes": 50926
+    },
+    "swift": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 6,
+      "orderedIds": "44b8d9a114ed0de17de652104f682b230a9c306d7f26aeb91857bd4400bd419a",
+      "document": "f7e57ba9b43ac14aaa4b08f8e1d4aead3d76219795460ba1545acf2527c404ab",
+      "cases": 10,
+      "verdicts": "01df141e9f9c66c78ee776b852803b29254dfa83c7ae0fa9f4ffe8ff6532b994",
+      "sourceBytes": 31288
+    },
+    "terraform": {
+      "exports": [
+        "data",
+        "default",
+        "ecosystem",
+        "rules"
+      ],
+      "rules": 23,
+      "orderedIds": "5fb56aad354b7354128309c0c4da975528f9c8d6185740cbd8876bc0aba7a063",
+      "document": "e43b4aa849f682004ea8aa0f255199d3d36e9a1f20bbb1e3cfc5aa526e0799ef",
+      "cases": 54,
+      "verdicts": "6354185bbc707ef9c9a71728852f827aef873ce8731dbcd4f866101a58277ae0",
+      "sourceBytes": 163693
+    }
+  },
+  "shards": {
+    "registry/shards/database/01-engines.json": 59356,
+    "registry/shards/database/02-hosted.json": 163770,
+    "registry/shards/database/03-engines.json": 152417,
+    "registry/shards/database/04-hosted.json": 26187,
+    "registry/shards/database/05-engines.json": 95127,
+    "registry/shards/database/06-managed.json": 412368,
+    "registry/shards/database/07-engines.json": 13856,
+    "registry/shards/dotnet/01-runtime.json": 83174,
+    "registry/shards/dotnet/02-nuget.json": 41006,
+    "registry/shards/dotnet/03-api.json": 11115,
+    "registry/shards/dotnet/04-nuget.json": 670683,
+    "registry/shards/dotnet/05-nuget.json": 665121,
+    "registry/shards/dotnet/06-nuget.json": 666820,
+    "registry/shards/dotnet/07-nuget.json": 753378,
+    "registry/shards/dotnet/08-nuget.json": 578202,
+    "registry/shards/dotnet/09-ef6.json": 19004,
+    "registry/shards/dotnet/10-nuget.json": 4299,
+    "registry/shards/infrastructure/01-helm.json": 16996,
+    "registry/shards/infrastructure/02-odoo.json": 23019,
+    "registry/shards/infrastructure/03-linux.json": 46823,
+    "registry/shards/infrastructure/04-minio.json": 8967,
+    "registry/shards/kubernetes/01-api.json": 318572,
+    "registry/shards/kubernetes/02-helm.json": 12046,
+    "registry/shards/kubernetes/03-releases.json": 57055,
+    "registry/shards/kubernetes/04-hosted.json": 126018,
+    "registry/shards/kubernetes/05-feature-gates.json": 694083,
+    "registry/shards/kubernetes/06-managed.json": 78671,
+    "registry/shards/npm/01-packages.json": 806512,
+    "registry/shards/npm/02-packages.json": 686141,
+    "registry/shards/php/01-runtime.json": 83363,
+    "registry/shards/php/02-packagist.json": 492303,
+    "registry/shards/php/03-packagist.json": 470292,
+    "registry/shards/serverless/01-lambda.json": 304457,
+    "registry/shards/serverless/02-cloud-functions.json": 179388,
+    "registry/shards/serverless/03-app-engine.json": 195606,
+    "registry/shards/serverless/04-app-service.json": 115609,
+    "registry/shards/serverless/05-azure-functions.json": 13299
+  }
+}

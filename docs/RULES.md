@@ -34,7 +34,7 @@ If the notice is vague about versions, the event, or a date, do not guess: say s
 
 ### 2. Write the rule
 
-Run `npm run new-rule` and supply the evidence you collected. To work by hand, use a nearby rule in `registry/<ecosystem>.json` or [the complete rule below](#a-complete-rule). Give the rule a new `id` and set every field from the source. The left column is what to avoid leaving behind; the right column is what the submitted `npm.package.request.deprecated` rule uses:
+Run `npm run new-rule` and supply the evidence you collected. To work by hand, use a nearby rule in the [owning registry](#registry-ownership) or [the complete rule below](#a-complete-rule). Give the rule a new `id` and set every field from the source. The left column is what to avoid leaving behind; the right column is what the submitted `npm.package.request.deprecated` rule uses:
 
 | Copied or placeholder value | The `request` rule |
 |---|---|
@@ -82,7 +82,7 @@ In a pull request, [`rules.yml`](https://github.com/velella-sh/ebb/blob/main/.gi
 ### 5. Open the pull request
 
 :::terminal
-$ git add registry/npm.json cases/npm.json
+$ git add registry/shards/npm cases/npm.json
 $ git commit -m "feat(rules): add npm.package.request.deprecated"
 :::
 
@@ -161,6 +161,26 @@ Put the evidence link in the description. The versioned gates record verificatio
 ```
 
 A second, smaller example lives in [`examples/registry.v2.example.json`](https://github.com/velella-sh/ebb/blob/main/examples/registry.v2.example.json). The bundled files in `registry/` are the best reference for each ecosystem.
+
+## Registry ownership
+
+Choose the ecosystem whose component the notice affects. A package follows its package registry. A runtime or API follows its platform. A hosted support window belongs to the hosted product even when the vendor names an upstream runtime. Keep the same ID, ecosystem and relative position for corrections. Use the existing PURL and cases to distinguish related products.
+
+| Owner | Source groups under `registry/shards/<owner>/` |
+|---|---|
+| dotnet | .NET runtime, NuGet packages, platform APIs and Entity Framework 6 |
+| npm | npm packages, including symbols in those packages. Node.js runtime notices stay in nodejs. |
+| php | PHP runtime and Packagist packages |
+| kubernetes | Kubernetes APIs, Helm use of those APIs, releases, feature gates and managed cluster windows |
+| database | Engine schedules and provider-specific database support, including managed Redis |
+| serverless | Lambda, Cloud Functions, App Engine, App Service and Azure Functions runtime windows |
+| infrastructure | Helm CLI, Odoo, Linux kernel and MinIO. Individual charts belong to helm-charts and distribution releases to distro. |
+
+Other ecosystems use `registry/<ecosystem>.json`. The [post-0.2.6 inventory](https://github.com/velella-sh/ebb/blob/main/metrics/registry/layout.json) records all source sizes. The 900 KiB (921,600 UTF-8 bytes) limit leaves room above Python (849,485 bytes) and splits the four largest sources, starting with PHP (1,031,780 bytes). The three smaller mixed groups separate independent service schedules.
+
+Each shard is a complete v2 document. Keep the headers identical within one directory. Two-digit prefixes set public iteration order, so a group can span multiple files. Split at a rule boundary before exceeding the limit. Append new groups after existing ones to preserve order. Importers keep corrections in place and append new IDs to the last part. Move additions into a new numbered part when their service differs.
+
+Run `npm run build` after checkout or editing shards. It assembles ignored `registry/<ecosystem>.json` files for existing tools, generated modules and package exports. Edit and stage the numbered sources. The next build overwrites edits to the assembled files. The npm package ships only the assembled registries. No public export changes are scheduled for 0.2.8.
 
 ## The registry file
 

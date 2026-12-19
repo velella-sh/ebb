@@ -1,0 +1,2260 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "dotnet",
+  "freshness": {
+    "maxReviewAgeDays": 90
+  },
+  "rules": [
+    {
+      "id": "dotnet.runtime.end-of-support-11.0",
+      "ecosystem": "dotnet",
+      "purl": "pkg:generic/dotnet",
+      "vers": "vers:semver/>=11.0.0|<11.1.0",
+      "event": "scheduled-end-of-life",
+      "title": ".NET 11 reaches end of support on 2028-11-14",
+      "summary": ".NET 11 (Standard Term Support) is scheduled to reach end of support on 2028-11-14 per the official .NET support policy. Microsoft will stop shipping security and quality fixes for that line after that date.",
+      "severity": "low",
+      "deadline": "2028-11-14",
+      "sources": [
+        {
+          "title": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
+        },
+        {
+          "title": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-15",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Move the project files, global.json, CI images, and container base images to the same release line; a mix hides the old runtime.",
+          "Read the breaking-changes list of each release between the old and new line before raising the target.",
+          "This line is still supported today; the rule is a warning ahead of the announced date, so plan the move before it."
+        ],
+        "steps": [
+          {
+            "id": "raise-target-framework",
+            "title": "Raise the target framework",
+            "instructions": "Change the reported TargetFramework (or TargetFrameworks entry) from the 11.0 line to a supported LTS line (see the replacement), for example net10.0.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-sdk-pin",
+            "title": "Raise the SDK pin",
+            "instructions": "Update the sdk version in global.json to an SDK of the same supported line, or remove the pin if the repository does not need one.",
+            "targets": "all"
+          },
+          {
+            "id": "align-ci-and-images",
+            "title": "Align CI and container images",
+            "instructions": "Update setup-dotnet versions in CI and the mcr.microsoft.com/dotnet images in Dockerfiles to the new line.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet --list-sdks && dotnet --list-runtimes",
+            "purpose": "Confirm the SDK and runtime in use are the intended supported release."
+          },
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test every project on the new target."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core"
+      }
+    },
+    {
+      "id": "dotnet.runtime.end-of-support-10.0",
+      "ecosystem": "dotnet",
+      "purl": "pkg:generic/dotnet",
+      "vers": "vers:semver/>=10.0.0|<10.1.0",
+      "event": "scheduled-end-of-life",
+      "title": ".NET 10 reaches end of support on 2028-11-14",
+      "summary": ".NET 10 (Long Term Support) is scheduled to reach end of support on 2028-11-14 per the official .NET support policy. Microsoft will stop shipping security and quality fixes for that line after that date.",
+      "severity": "low",
+      "deadline": "2028-11-14",
+      "lts": true,
+      "x-release-line": {
+        "lts": {
+          "source": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "pointer": "/releases-index/1/release-type"
+        }
+      },
+      "sources": [
+        {
+          "title": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
+        },
+        {
+          "title": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-15",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-gates@15",
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Move the project files, global.json, CI images, and container base images to the same release line; a mix hides the old runtime.",
+          "Read the breaking-changes list of each release between the old and new line before raising the target.",
+          "This line is still supported today; the rule is a warning ahead of the announced date, so plan the move before it."
+        ],
+        "steps": [
+          {
+            "id": "raise-target-framework",
+            "title": "Raise the target framework",
+            "instructions": "Change the reported TargetFramework (or TargetFrameworks entry) from the 10.0 line to a supported LTS line (see the replacement), for example net10.0.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-sdk-pin",
+            "title": "Raise the SDK pin",
+            "instructions": "Update the sdk version in global.json to an SDK of the same supported line, or remove the pin if the repository does not need one.",
+            "targets": "all"
+          },
+          {
+            "id": "align-ci-and-images",
+            "title": "Align CI and container images",
+            "instructions": "Update setup-dotnet versions in CI and the mcr.microsoft.com/dotnet images in Dockerfiles to the new line.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet --list-sdks && dotnet --list-runtimes",
+            "purpose": "Confirm the SDK and runtime in use are the intended supported release."
+          },
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test every project on the new target."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core"
+      }
+    },
+    {
+      "id": "dotnet.runtime.end-of-support-9.0",
+      "ecosystem": "dotnet",
+      "purl": "pkg:generic/dotnet",
+      "vers": "vers:semver/>=9.0.0|<9.1.0",
+      "event": "end-of-support",
+      "title": ".NET 9 is no longer supported",
+      "summary": ".NET 9 (Standard Term Support) reached the end of its support on 2026-11-10. Microsoft no longer ships security or quality fixes for it. The same line applies to the SDK that carries it, so a global.json pinning an SDK 9.0.x is reported too.",
+      "severity": "high",
+      "replacement": ".NET 10 (LTS), or the newest supported .NET release",
+      "replacements": [
+        {
+          "purl": "pkg:generic/dotnet",
+          "name": ".NET 10 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=10.0.0|<11.0.0",
+          "note": "Use the latest .NET 10 servicing patch. Microsoft lists support through 2028-11-14."
+        }
+      ],
+      "deadline": "2026-11-10",
+      "sources": [
+        {
+          "title": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
+        },
+        {
+          "title": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-10",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Move the project files, global.json, CI images, and container base images to the same release line; a mix hides the old runtime.",
+          "Read the breaking-changes list of each release between the old and new line before raising the target.",
+          "This line is still supported today; the rule is a warning ahead of the announced date, so plan the move before it."
+        ],
+        "steps": [
+          {
+            "id": "raise-target-framework",
+            "title": "Raise the target framework",
+            "instructions": "Change the reported TargetFramework (or TargetFrameworks entry) from the 9.0 line to a line that will still be supported after 2026-11-10, for example net10.0.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-sdk-pin",
+            "title": "Raise the SDK pin",
+            "instructions": "Update the sdk version in global.json to an SDK of the same supported line, or remove the pin if the repository does not need one.",
+            "targets": "all"
+          },
+          {
+            "id": "align-ci-and-images",
+            "title": "Align CI and container images",
+            "instructions": "Update setup-dotnet versions in CI and the mcr.microsoft.com/dotnet images in Dockerfiles to the new line.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet --list-sdks && dotnet --list-runtimes",
+            "purpose": "Confirm the SDK and runtime in use are the intended supported release."
+          },
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test every project on the new target."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "dotnet.runtime.end-of-support-8.0",
+      "ecosystem": "dotnet",
+      "purl": "pkg:generic/dotnet",
+      "vers": "vers:semver/>=8.0.0|<8.1.0",
+      "event": "end-of-support",
+      "title": ".NET 8 is no longer supported",
+      "summary": ".NET 8 (Long Term Support) reached the end of its support on 2026-11-10. Microsoft no longer ships security or quality fixes for it. The same line applies to the SDK that carries it, so a global.json pinning an SDK 8.0.x is reported too.",
+      "severity": "high",
+      "replacement": ".NET 10 (LTS), or the newest supported .NET release",
+      "replacements": [
+        {
+          "purl": "pkg:generic/dotnet",
+          "name": ".NET 10 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=10.0.0|<11.0.0",
+          "note": "Use the latest .NET 10 servicing patch. Microsoft lists support through 2028-11-14."
+        }
+      ],
+      "deadline": "2026-11-10",
+      "lts": true,
+      "x-release-line": {
+        "lts": {
+          "source": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "pointer": "/releases-index/3/release-type"
+        }
+      },
+      "sources": [
+        {
+          "title": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
+        },
+        {
+          "title": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-10",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-gates@15",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Move the project files, global.json, CI images, and container base images to the same release line; a mix hides the old runtime.",
+          "Read the breaking-changes list of each release between the old and new line before raising the target.",
+          "This line is still supported today; the rule is a warning ahead of the announced date, so plan the move before it."
+        ],
+        "steps": [
+          {
+            "id": "raise-target-framework",
+            "title": "Raise the target framework",
+            "instructions": "Change the reported TargetFramework (or TargetFrameworks entry) from the 8.0 line to a line that will still be supported after 2026-11-10, for example net10.0.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-sdk-pin",
+            "title": "Raise the SDK pin",
+            "instructions": "Update the sdk version in global.json to an SDK of the same supported line, or remove the pin if the repository does not need one.",
+            "targets": "all"
+          },
+          {
+            "id": "align-ci-and-images",
+            "title": "Align CI and container images",
+            "instructions": "Update setup-dotnet versions in CI and the mcr.microsoft.com/dotnet images in Dockerfiles to the new line.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet --list-sdks && dotnet --list-runtimes",
+            "purpose": "Confirm the SDK and runtime in use are the intended supported release."
+          },
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test every project on the new target."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "dotnet.runtime.end-of-support-7.0",
+      "ecosystem": "dotnet",
+      "purl": "pkg:generic/dotnet",
+      "vers": "vers:semver/>=7.0.0|<7.1.0",
+      "event": "end-of-support",
+      "title": ".NET 7 is no longer supported",
+      "summary": ".NET 7 (Standard Term Support) reached the end of its support on 2024-05-14. Microsoft no longer ships security or quality fixes for it. The same line applies to the SDK that carries it, so a global.json pinning an SDK 7.0.x is reported too.",
+      "severity": "high",
+      "replacement": ".NET 10 (LTS), or the newest supported .NET release",
+      "replacements": [
+        {
+          "purl": "pkg:generic/dotnet",
+          "name": ".NET 10 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=10.0.0|<11.0.0",
+          "note": "Use the latest .NET 10 servicing patch. Microsoft lists support through 2028-11-14."
+        }
+      ],
+      "deadline": "2024-05-14",
+      "sources": [
+        {
+          "title": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
+        },
+        {
+          "title": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-17",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Move the project files, global.json, CI images, and container base images to the same release line; a mix hides the old runtime.",
+          "Read the breaking-changes list of each release between the old and new line before raising the target."
+        ],
+        "steps": [
+          {
+            "id": "raise-target-framework",
+            "title": "Raise the target framework",
+            "instructions": "Change the reported TargetFramework (or TargetFrameworks entry) from the 7.0 line to a supported one, for example net10.0.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-sdk-pin",
+            "title": "Raise the SDK pin",
+            "instructions": "Update the sdk version in global.json to an SDK of the same supported line, or remove the pin if the repository does not need one.",
+            "targets": "all"
+          },
+          {
+            "id": "align-ci-and-images",
+            "title": "Align CI and container images",
+            "instructions": "Update setup-dotnet versions in CI and the mcr.microsoft.com/dotnet images in Dockerfiles to the new line.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet --list-sdks && dotnet --list-runtimes",
+            "purpose": "Confirm the SDK and runtime in use are the intended supported release."
+          },
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test every project on the new target."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "dotnet.runtime.end-of-support-6.0",
+      "ecosystem": "dotnet",
+      "purl": "pkg:generic/dotnet",
+      "vers": "vers:semver/>=6.0.0|<6.1.0",
+      "event": "end-of-support",
+      "title": ".NET 6 is no longer supported",
+      "summary": ".NET 6 (Long Term Support) reached the end of its support on 2024-11-12. Microsoft no longer ships security or quality fixes for it. The same line applies to the SDK that carries it, so a global.json pinning an SDK 6.0.x is reported too.",
+      "severity": "high",
+      "replacement": ".NET 10 (LTS), or the newest supported .NET release",
+      "replacements": [
+        {
+          "purl": "pkg:generic/dotnet",
+          "name": ".NET 10 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=10.0.0|<11.0.0",
+          "note": "Use the latest .NET 10 servicing patch. Microsoft lists support through 2028-11-14."
+        }
+      ],
+      "deadline": "2024-11-12",
+      "lts": true,
+      "x-release-line": {
+        "lts": {
+          "source": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "pointer": "/releases-index/5/release-type"
+        }
+      },
+      "sources": [
+        {
+          "title": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
+        },
+        {
+          "title": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-17",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-gates@15",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Move the project files, global.json, CI images, and container base images to the same release line; a mix hides the old runtime.",
+          "Read the breaking-changes list of each release between the old and new line before raising the target."
+        ],
+        "steps": [
+          {
+            "id": "raise-target-framework",
+            "title": "Raise the target framework",
+            "instructions": "Change the reported TargetFramework (or TargetFrameworks entry) from the 6.0 line to a supported one, for example net10.0.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-sdk-pin",
+            "title": "Raise the SDK pin",
+            "instructions": "Update the sdk version in global.json to an SDK of the same supported line, or remove the pin if the repository does not need one.",
+            "targets": "all"
+          },
+          {
+            "id": "align-ci-and-images",
+            "title": "Align CI and container images",
+            "instructions": "Update setup-dotnet versions in CI and the mcr.microsoft.com/dotnet images in Dockerfiles to the new line.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet --list-sdks && dotnet --list-runtimes",
+            "purpose": "Confirm the SDK and runtime in use are the intended supported release."
+          },
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test every project on the new target."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "dotnet.runtime.end-of-support-5.0",
+      "ecosystem": "dotnet",
+      "purl": "pkg:generic/dotnet",
+      "vers": "vers:semver/>=5.0.0|<5.1.0",
+      "event": "end-of-support",
+      "title": ".NET 5 is no longer supported",
+      "summary": ".NET 5 (Standard Term Support) reached the end of its support on 2022-05-10. Microsoft no longer ships security or quality fixes for it. The same line applies to the SDK that carries it, so a global.json pinning an SDK 5.0.x is reported too.",
+      "severity": "high",
+      "replacement": ".NET 10 (LTS), or the newest supported .NET release",
+      "replacements": [
+        {
+          "purl": "pkg:generic/dotnet",
+          "name": ".NET 10 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=10.0.0|<11.0.0",
+          "note": "Use the latest .NET 10 servicing patch. Microsoft lists support through 2028-11-14."
+        }
+      ],
+      "deadline": "2022-05-10",
+      "sources": [
+        {
+          "title": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
+        },
+        {
+          "title": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-17",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Move the project files, global.json, CI images, and container base images to the same release line; a mix hides the old runtime.",
+          "Read the breaking-changes list of each release between the old and new line before raising the target."
+        ],
+        "steps": [
+          {
+            "id": "raise-target-framework",
+            "title": "Raise the target framework",
+            "instructions": "Change the reported TargetFramework (or TargetFrameworks entry) from the 5.0 line to a supported one, for example net10.0.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-sdk-pin",
+            "title": "Raise the SDK pin",
+            "instructions": "Update the sdk version in global.json to an SDK of the same supported line, or remove the pin if the repository does not need one.",
+            "targets": "all"
+          },
+          {
+            "id": "align-ci-and-images",
+            "title": "Align CI and container images",
+            "instructions": "Update setup-dotnet versions in CI and the mcr.microsoft.com/dotnet images in Dockerfiles to the new line.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet --list-sdks && dotnet --list-runtimes",
+            "purpose": "Confirm the SDK and runtime in use are the intended supported release."
+          },
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test every project on the new target."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "dotnet.runtime.end-of-support-3.1",
+      "ecosystem": "dotnet",
+      "purl": "pkg:generic/dotnet",
+      "vers": "vers:semver/>=3.1.0|<3.2.0",
+      "event": "end-of-support",
+      "title": ".NET Core 3.1 is no longer supported",
+      "summary": ".NET Core 3.1 (Long Term Support) reached the end of its support on 2022-12-13. Microsoft no longer ships security or quality fixes for it. The same line applies to the SDK that carries it, so a global.json pinning an SDK 3.1.x is reported too.",
+      "severity": "high",
+      "replacement": ".NET 10 (LTS), or the newest supported .NET release",
+      "replacements": [
+        {
+          "purl": "pkg:generic/dotnet",
+          "name": ".NET 10 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=10.0.0|<11.0.0",
+          "note": "Use the latest .NET 10 servicing patch. Microsoft lists support through 2028-11-14."
+        }
+      ],
+      "deadline": "2022-12-13",
+      "lts": true,
+      "x-release-line": {
+        "lts": {
+          "source": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "pointer": "/releases-index/7/release-type"
+        }
+      },
+      "sources": [
+        {
+          "title": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
+        },
+        {
+          "title": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-17",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-gates@15",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Move the project files, global.json, CI images, and container base images to the same release line; a mix hides the old runtime.",
+          "Read the breaking-changes list of each release between the old and new line before raising the target."
+        ],
+        "steps": [
+          {
+            "id": "raise-target-framework",
+            "title": "Raise the target framework",
+            "instructions": "Change the reported TargetFramework (or TargetFrameworks entry) from the 3.1 line to a supported one, for example net10.0.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-sdk-pin",
+            "title": "Raise the SDK pin",
+            "instructions": "Update the sdk version in global.json to an SDK of the same supported line, or remove the pin if the repository does not need one.",
+            "targets": "all"
+          },
+          {
+            "id": "align-ci-and-images",
+            "title": "Align CI and container images",
+            "instructions": "Update setup-dotnet versions in CI and the mcr.microsoft.com/dotnet images in Dockerfiles to the new line.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet --list-sdks && dotnet --list-runtimes",
+            "purpose": "Confirm the SDK and runtime in use are the intended supported release."
+          },
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test every project on the new target."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "dotnet.runtime.end-of-support-3.0",
+      "ecosystem": "dotnet",
+      "purl": "pkg:generic/dotnet",
+      "vers": "vers:semver/>=3.0.0|<3.1.0",
+      "event": "end-of-support",
+      "title": ".NET Core 3.0 is no longer supported",
+      "summary": ".NET Core 3.0 (Standard Term Support) reached the end of its support on 2020-03-03. Microsoft no longer ships security or quality fixes for it. The same line applies to the SDK that carries it, so a global.json pinning an SDK 3.0.x is reported too.",
+      "severity": "high",
+      "replacement": ".NET 10 (LTS), or the newest supported .NET release",
+      "replacements": [
+        {
+          "purl": "pkg:generic/dotnet",
+          "name": ".NET 10 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=10.0.0|<11.0.0",
+          "note": "Use the latest .NET 10 servicing patch. Microsoft lists support through 2028-11-14."
+        }
+      ],
+      "deadline": "2020-03-03",
+      "sources": [
+        {
+          "title": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
+        },
+        {
+          "title": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-19",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "dotnet-1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Move the project files, global.json, CI images, and container base images to the same release line; a mix hides the old runtime.",
+          "Read the breaking-changes list of each release between the old and new line before raising the target."
+        ],
+        "steps": [
+          {
+            "id": "raise-target-framework",
+            "title": "Raise the target framework",
+            "instructions": "Change the reported TargetFramework (or TargetFrameworks entry) from the 3.0 line to a supported one, for example net10.0.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-sdk-pin",
+            "title": "Raise the SDK pin",
+            "instructions": "Update the sdk version in global.json to an SDK of the same supported line, or remove the pin if the repository does not need one.",
+            "targets": "all"
+          },
+          {
+            "id": "align-ci-and-images",
+            "title": "Align CI and container images",
+            "instructions": "Update setup-dotnet versions in CI and the mcr.microsoft.com/dotnet images in Dockerfiles to the new line.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet --list-sdks && dotnet --list-runtimes",
+            "purpose": "Confirm the SDK and runtime in use are the intended supported release."
+          },
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test every project on the new target."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "dotnet.runtime.end-of-support-2.2",
+      "ecosystem": "dotnet",
+      "purl": "pkg:generic/dotnet",
+      "vers": "vers:semver/>=2.2.0|<2.3.0",
+      "event": "end-of-support",
+      "title": ".NET Core 2.2 is no longer supported",
+      "summary": ".NET Core 2.2 (Standard Term Support) reached the end of its support on 2019-12-23. Microsoft no longer ships security or quality fixes for it. The same line applies to the SDK that carries it, so a global.json pinning an SDK 2.2.x is reported too.",
+      "severity": "high",
+      "replacement": ".NET 10 (LTS), or the newest supported .NET release",
+      "replacements": [
+        {
+          "purl": "pkg:generic/dotnet",
+          "name": ".NET 10 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=10.0.0|<11.0.0",
+          "note": "Use the latest .NET 10 servicing patch. Microsoft lists support through 2028-11-14."
+        }
+      ],
+      "deadline": "2019-12-23",
+      "sources": [
+        {
+          "title": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
+        },
+        {
+          "title": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-19",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "dotnet-1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Move the project files, global.json, CI images, and container base images to the same release line; a mix hides the old runtime.",
+          "Read the breaking-changes list of each release between the old and new line before raising the target."
+        ],
+        "steps": [
+          {
+            "id": "raise-target-framework",
+            "title": "Raise the target framework",
+            "instructions": "Change the reported TargetFramework (or TargetFrameworks entry) from the 2.2 line to a supported one, for example net10.0.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-sdk-pin",
+            "title": "Raise the SDK pin",
+            "instructions": "Update the sdk version in global.json to an SDK of the same supported line, or remove the pin if the repository does not need one.",
+            "targets": "all"
+          },
+          {
+            "id": "align-ci-and-images",
+            "title": "Align CI and container images",
+            "instructions": "Update setup-dotnet versions in CI and the mcr.microsoft.com/dotnet images in Dockerfiles to the new line.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet --list-sdks && dotnet --list-runtimes",
+            "purpose": "Confirm the SDK and runtime in use are the intended supported release."
+          },
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test every project on the new target."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "dotnet.runtime.end-of-support-2.1",
+      "ecosystem": "dotnet",
+      "purl": "pkg:generic/dotnet",
+      "vers": "vers:semver/>=2.1.0|<2.2.0",
+      "event": "end-of-support",
+      "title": ".NET Core 2.1 is no longer supported",
+      "summary": ".NET Core 2.1 (Long Term Support) reached the end of its support on 2021-08-21. Microsoft no longer ships security or quality fixes for it. The same line applies to the SDK that carries it, so a global.json pinning an SDK 2.1.x is reported too.",
+      "severity": "high",
+      "replacement": ".NET 10 (LTS), or the newest supported .NET release",
+      "replacements": [
+        {
+          "purl": "pkg:generic/dotnet",
+          "name": ".NET 10 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=10.0.0|<11.0.0",
+          "note": "Use the latest .NET 10 servicing patch. Microsoft lists support through 2028-11-14."
+        }
+      ],
+      "deadline": "2021-08-21",
+      "lts": true,
+      "x-release-line": {
+        "lts": {
+          "source": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "pointer": "/releases-index/9/release-type"
+        }
+      },
+      "sources": [
+        {
+          "title": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
+        },
+        {
+          "title": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-19",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-gates@15",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "dotnet-1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Move the project files, global.json, CI images, and container base images to the same release line; a mix hides the old runtime.",
+          "Read the breaking-changes list of each release between the old and new line before raising the target."
+        ],
+        "steps": [
+          {
+            "id": "raise-target-framework",
+            "title": "Raise the target framework",
+            "instructions": "Change the reported TargetFramework (or TargetFrameworks entry) from the 2.1 line to a supported one, for example net10.0.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-sdk-pin",
+            "title": "Raise the SDK pin",
+            "instructions": "Update the sdk version in global.json to an SDK of the same supported line, or remove the pin if the repository does not need one.",
+            "targets": "all"
+          },
+          {
+            "id": "align-ci-and-images",
+            "title": "Align CI and container images",
+            "instructions": "Update setup-dotnet versions in CI and the mcr.microsoft.com/dotnet images in Dockerfiles to the new line.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet --list-sdks && dotnet --list-runtimes",
+            "purpose": "Confirm the SDK and runtime in use are the intended supported release."
+          },
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test every project on the new target."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "dotnet.runtime.end-of-support-2.0",
+      "ecosystem": "dotnet",
+      "purl": "pkg:generic/dotnet",
+      "vers": "vers:semver/>=2.0.0|<2.1.0",
+      "event": "end-of-support",
+      "title": ".NET Core 2.0 is no longer supported",
+      "summary": ".NET Core 2.0 (Standard Term Support) reached the end of its support on 2018-10-01. Microsoft no longer ships security or quality fixes for it. The same line applies to the SDK that carries it, so a global.json pinning an SDK 2.0.x is reported too.",
+      "severity": "high",
+      "replacement": ".NET 10 (LTS), or the newest supported .NET release",
+      "replacements": [
+        {
+          "purl": "pkg:generic/dotnet",
+          "name": ".NET 10 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=10.0.0|<11.0.0",
+          "note": "Use the latest .NET 10 servicing patch. Microsoft lists support through 2028-11-14."
+        }
+      ],
+      "deadline": "2018-10-01",
+      "sources": [
+        {
+          "title": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
+        },
+        {
+          "title": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-09",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-19",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@8",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "dotnet-1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@8"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@8"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Move the project files, global.json, CI images, and container base images to the same release line; a mix hides the old runtime.",
+          "Read the breaking-changes list of each release between the old and new line before raising the target."
+        ],
+        "steps": [
+          {
+            "id": "raise-target-framework",
+            "title": "Raise the target framework",
+            "instructions": "Change the reported TargetFramework (or TargetFrameworks entry) from the 2.0 line to a supported one, for example net10.0.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-sdk-pin",
+            "title": "Raise the SDK pin",
+            "instructions": "Update the sdk version in global.json to an SDK of the same supported line, or remove the pin if the repository does not need one.",
+            "targets": "all"
+          },
+          {
+            "id": "align-ci-and-images",
+            "title": "Align CI and container images",
+            "instructions": "Update setup-dotnet versions in CI and the mcr.microsoft.com/dotnet images in Dockerfiles to the new line.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet --list-sdks && dotnet --list-runtimes",
+            "purpose": "Confirm the SDK and runtime in use are the intended supported release."
+          },
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test every project on the new target."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "dotnet.runtime.end-of-support-1.1",
+      "ecosystem": "dotnet",
+      "purl": "pkg:generic/dotnet",
+      "vers": "vers:semver/>=1.1.0|<1.2.0",
+      "event": "end-of-support",
+      "title": ".NET Core 1.1 is no longer supported",
+      "summary": ".NET Core 1.1 (Long Term Support) reached the end of its support on 2019-06-27. Microsoft no longer ships security or quality fixes for it. The same line applies to the SDK that carries it, so a global.json pinning an SDK 1.1.x is reported too.",
+      "severity": "high",
+      "replacement": ".NET 10 (LTS), or the newest supported .NET release",
+      "replacements": [
+        {
+          "purl": "pkg:generic/dotnet",
+          "name": ".NET 10 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=10.0.0|<11.0.0",
+          "note": "Use the latest .NET 10 servicing patch. Microsoft lists support through 2028-11-14."
+        }
+      ],
+      "deadline": "2019-06-27",
+      "lts": true,
+      "x-release-line": {
+        "lts": {
+          "source": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "pointer": "/releases-index/12/release-type"
+        }
+      },
+      "sources": [
+        {
+          "title": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
+        },
+        {
+          "title": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-19",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-gates@15",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "dotnet-1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Move the project files, global.json, CI images, and container base images to the same release line; a mix hides the old runtime.",
+          "Read the breaking-changes list of each release between the old and new line before raising the target."
+        ],
+        "steps": [
+          {
+            "id": "raise-target-framework",
+            "title": "Raise the target framework",
+            "instructions": "Change the reported TargetFramework (or TargetFrameworks entry) from the 1.1 line to a supported one, for example net10.0.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-sdk-pin",
+            "title": "Raise the SDK pin",
+            "instructions": "Update the sdk version in global.json to an SDK of the same supported line, or remove the pin if the repository does not need one.",
+            "targets": "all"
+          },
+          {
+            "id": "align-ci-and-images",
+            "title": "Align CI and container images",
+            "instructions": "Update setup-dotnet versions in CI and the mcr.microsoft.com/dotnet images in Dockerfiles to the new line.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet --list-sdks && dotnet --list-runtimes",
+            "purpose": "Confirm the SDK and runtime in use are the intended supported release."
+          },
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test every project on the new target."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "dotnet.runtime.end-of-support-1.0",
+      "ecosystem": "dotnet",
+      "purl": "pkg:generic/dotnet",
+      "vers": "vers:semver/>=1.0.0|<1.1.0",
+      "event": "end-of-support",
+      "title": ".NET Core 1.0 is no longer supported",
+      "summary": ".NET Core 1.0 (Long Term Support) reached the end of its support on 2019-06-27. Microsoft no longer ships security or quality fixes for it. The same line applies to the SDK that carries it, so a global.json pinning an SDK 1.0.x is reported too.",
+      "severity": "high",
+      "replacement": ".NET 10 (LTS), or the newest supported .NET release",
+      "replacements": [
+        {
+          "purl": "pkg:generic/dotnet",
+          "name": ".NET 10 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=10.0.0|<11.0.0",
+          "note": "Use the latest .NET 10 servicing patch. Microsoft lists support through 2028-11-14."
+        }
+      ],
+      "deadline": "2019-06-27",
+      "lts": true,
+      "x-release-line": {
+        "lts": {
+          "source": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "pointer": "/releases-index/13/release-type"
+        }
+      },
+      "sources": [
+        {
+          "title": "Microsoft .NET release metadata",
+          "url": "https://raw.githubusercontent.com/dotnet/core/main/release-notes/releases-index.json",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/3cee4cb5be753cabd47776cb68dce664935d2886261aec7b04adac90e7399a8a.snapshot"
+        },
+        {
+          "title": "Microsoft .NET support policy",
+          "url": "https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core",
+          "accessedAt": "2026-12-13",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/3af1d15060cc3fdcef2a6afded34ffd6e47466a8/importer-evidence/reverify/2026-12-09/5aaff6616aa5427e0ee06ed534eb96d1a4b00a0fa2a3b9bd6b15becd7610bf13.snapshot"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-19",
+        "reviewedAt": "2026-12-13",
+        "reviewer": "ebb-gates@15",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "imported",
+        "importer": "dotnet-1",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates@15"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-13",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Move the project files, global.json, CI images, and container base images to the same release line; a mix hides the old runtime.",
+          "Read the breaking-changes list of each release between the old and new line before raising the target."
+        ],
+        "steps": [
+          {
+            "id": "raise-target-framework",
+            "title": "Raise the target framework",
+            "instructions": "Change the reported TargetFramework (or TargetFrameworks entry) from the 1.0 line to a supported one, for example net10.0.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-sdk-pin",
+            "title": "Raise the SDK pin",
+            "instructions": "Update the sdk version in global.json to an SDK of the same supported line, or remove the pin if the repository does not need one.",
+            "targets": "all"
+          },
+          {
+            "id": "align-ci-and-images",
+            "title": "Align CI and container images",
+            "instructions": "Update setup-dotnet versions in CI and the mcr.microsoft.com/dotnet images in Dockerfiles to the new line.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "dotnet --list-sdks && dotnet --list-runtimes",
+            "purpose": "Confirm the SDK and runtime in use are the intended supported release."
+          },
+          {
+            "command": "dotnet build && dotnet test",
+            "purpose": "Build and test every project on the new target."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    }
+  ]
+}

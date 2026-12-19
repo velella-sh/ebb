@@ -1,3 +1,4 @@
+import { buildRegistries } from "../build/registry-shards.js";
 import { execFileSync } from "node:child_process";
 import { appendFile, mkdtemp, readFile, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -164,6 +165,7 @@ export async function checkCanary(ref: string, date: string, summaryPath?: strin
     const archive = join(temp, "base.tar");
     execFileSync("git", ["archive", "--output", archive, ref, "registry", "cases", "conformance/vectors"]);
     execFileSync("tar", ["-xf", archive, "-C", temp]);
+    buildRegistries(temp);
     const [before, after, cases, sample, recordedCases] = await Promise.all([
       registryRules(temp),
       registryRules(process.cwd()),

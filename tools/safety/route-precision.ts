@@ -1,4 +1,5 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { writeRegistry } from "../build/registry-shards.js";
+import { readFile } from "node:fs/promises";
 import { loadRegistries } from "../sources/check-sources.js";
 import { renderPromotion } from "../importers/promote.js";
 import { history } from "../precision/report.js";
@@ -26,7 +27,7 @@ for (const { name, registry } of registries) {
     route(rule, report.date, passed);
   }
   const path = "registry/" + name + ".json";
-  await writeFile(
+  writeRegistry(
     path,
     renderPromotion(
       await readFile(path, "utf8"),

@@ -1,0 +1,586 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "dotnet",
+  "freshness": {
+    "maxReviewAgeDays": 90
+  },
+  "rules": [
+    {
+      "id": "dotnet.ef6-6.0",
+      "ecosystem": "dotnet",
+      "purl": "pkg:nuget/EntityFramework",
+      "event": "end-of-support",
+      "vers": "vers:nuget/>=6.0.0|<6.1.0-0",
+      "title": "Entity Framework 6.0 is unsupported",
+      "summary": "Microsoft lists the Entity Framework 6.0 NuGet line as unsupported and gives no effective cutoff day.",
+      "severity": "high",
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "title": "Entity Framework Support Policies",
+          "url": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/d4254f3cea750cb49bb3d26e76abc8fb731675e2/entity-framework/efcore-and-ef6/support.md",
+          "archivedAt": "2025-01-21"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-19",
+        "reviewedAt": "2026-12-19",
+        "reviewer": "ebb-gates@21",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@21"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@21"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@21"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@21"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@21"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@21"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@21"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@21"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@21"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@21"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates-authority@15"
+          }
+        ],
+        "importer": "contrib",
+        "importerVersion": "1"
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md",
+        "checkedAt": "2026-12-12"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+          "name": "Entity Framework Core",
+          "kind": "alternative",
+          "vers": "vers:nuget/>=8.0.0",
+          "note": "Entity Framework Core is the other Entity Framework version on the same Microsoft support page. Porting from EF6 requires code changes."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "dotnet.ef6-6.1",
+      "ecosystem": "dotnet",
+      "purl": "pkg:nuget/EntityFramework",
+      "event": "end-of-support",
+      "vers": "vers:nuget/>=6.1.0|<6.2.0-0",
+      "title": "Entity Framework 6.1 is unsupported",
+      "summary": "Microsoft lists the Entity Framework 6.1 NuGet line as unsupported and gives no effective cutoff day.",
+      "severity": "high",
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "title": "Microsoft Entity Framework support policy",
+          "url": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/d4254f3cea750cb49bb3d26e76abc8fb731675e2/entity-framework/efcore-and-ef6/support.md",
+          "archivedAt": "2025-01-21"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@14",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@14"
+          }
+        ]
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md",
+        "checkedAt": "2026-12-12"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+          "name": "Entity Framework Core",
+          "kind": "alternative",
+          "vers": "vers:nuget/>=8.0.0",
+          "note": "Entity Framework Core is the other Entity Framework version on the same Microsoft support page. Porting from EF6 requires code changes."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "dotnet.ef6-6.2",
+      "ecosystem": "dotnet",
+      "purl": "pkg:nuget/EntityFramework",
+      "event": "end-of-support",
+      "vers": "vers:nuget/>=6.2.0|<6.3.0-0",
+      "title": "Entity Framework 6.2 is unsupported",
+      "summary": "Microsoft lists the Entity Framework 6.2 NuGet line as unsupported and gives no effective cutoff day.",
+      "severity": "high",
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "title": "Microsoft Entity Framework support policy",
+          "url": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/d4254f3cea750cb49bb3d26e76abc8fb731675e2/entity-framework/efcore-and-ef6/support.md",
+          "archivedAt": "2025-01-21"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@14",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@14"
+          }
+        ]
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md",
+        "checkedAt": "2026-12-12"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+          "name": "Entity Framework Core",
+          "kind": "alternative",
+          "vers": "vers:nuget/>=8.0.0",
+          "note": "Entity Framework Core is the other Entity Framework version on the same Microsoft support page. Porting from EF6 requires code changes."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "dotnet.ef6-6.3",
+      "ecosystem": "dotnet",
+      "purl": "pkg:nuget/EntityFramework",
+      "event": "end-of-support",
+      "vers": "vers:nuget/>=6.3.0|<6.4.0-0",
+      "title": "Entity Framework 6.3 is unsupported",
+      "summary": "Microsoft lists the Entity Framework 6.3 NuGet line as unsupported and gives no effective cutoff day.",
+      "severity": "high",
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "title": "Microsoft Entity Framework support policy",
+          "url": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/d4254f3cea750cb49bb3d26e76abc8fb731675e2/entity-framework/efcore-and-ef6/support.md",
+          "archivedAt": "2025-01-21"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@14",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@14"
+          }
+        ]
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md",
+        "checkedAt": "2026-12-12"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+          "name": "Entity Framework Core",
+          "kind": "alternative",
+          "vers": "vers:nuget/>=8.0.0",
+          "note": "Entity Framework Core is the other Entity Framework version on the same Microsoft support page. Porting from EF6 requires code changes."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "dotnet.ef6-6.4",
+      "ecosystem": "dotnet",
+      "purl": "pkg:nuget/EntityFramework",
+      "event": "end-of-support",
+      "vers": "vers:nuget/>=6.4.0|<6.5.0-0",
+      "title": "Entity Framework 6.4 is unsupported",
+      "summary": "Microsoft lists the Entity Framework 6.4 NuGet line as unsupported and gives no effective cutoff day.",
+      "severity": "high",
+      "confidence": "confirmed",
+      "sources": [
+        {
+          "title": "Microsoft Entity Framework support policy",
+          "url": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md",
+          "accessedAt": "2026-12-12",
+          "archiveUrl": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/d4254f3cea750cb49bb3d26e76abc8fb731675e2/entity-framework/efcore-and-ef6/support.md",
+          "archivedAt": "2025-01-21"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-12",
+        "reviewer": "ebb-gates@14",
+        "reviewers": [
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates@14"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-12",
+            "tool": "ebb-gates-authority@14"
+          }
+        ]
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/dotnet/EntityFramework.Docs/live/entity-framework/efcore-and-ef6/support.md",
+        "checkedAt": "2026-12-12"
+      },
+      "replacements": [
+        {
+          "purl": "pkg:nuget/Microsoft.EntityFrameworkCore",
+          "name": "Entity Framework Core",
+          "kind": "alternative",
+          "vers": "vers:nuget/>=8.0.0",
+          "note": "Entity Framework Core is the other Entity Framework version on the same Microsoft support page. Porting from EF6 requires code changes."
+        }
+      ],
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support page documents this; no second independent official document was found."
+      }
+    }
+  ]
+}
