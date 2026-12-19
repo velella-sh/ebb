@@ -36,6 +36,7 @@ jobs:
       checks: read
     outputs:
       version: ${{ steps.next.outputs.version }}
+      eligible: ${{ steps.next.outputs.eligible }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -52,21 +53,26 @@ jobs:
           current=$(jq -er .version package.json)
           next=$(node -e 'const [a,b,c]=process.argv[1].split(".").map(Number);console.log(a+"."+b+"."+(c+1))' "$current")
           echo "version=$next" >> "$GITHUB_OUTPUT"
-          echo "milestone=${MILESTONE:-v$next}" >> "$GITHUB_OUTPUT"
+          if [[ "$GITHUB_EVENT_NAME" == milestone && "$MILESTONE" != "v$next" ]]; then
+            echo "Ignoring milestone closure outside the next release (v$next)." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          test "${MILESTONE:-v$next}" = "v$next"
+          echo "eligible=true" >> "$GITHUB_OUTPUT"
         env:
           MILESTONE: ${{ github.event.milestone.title || inputs.milestone }}
       - name: Compute readiness
+        if: steps.next.outputs.eligible == 'true'
         env:
-          MILESTONE: ${{ steps.next.outputs.milestone }}
+          MILESTONE: v${{ steps.next.outputs.version }}
           GH_TOKEN: ${{ github.token }}
         run: |
           status=0
-          test "$MILESTONE" = "v${{ steps.next.outputs.version }}"
           node dist/tools/release/ready.js "$MILESTONE" "$RUNNER_TEMP/readiness.md" || status=$?
           cat "$RUNNER_TEMP/readiness.md" >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: always()
+        if: always() && steps.next.outputs.eligible == 'true'
         with:
           name: readiness
           path: |
@@ -77,6 +83,7 @@ jobs:
   prepare:
     name: Open and merge the version pull request
     needs: ready
+    if: needs.ready.outputs.eligible == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:

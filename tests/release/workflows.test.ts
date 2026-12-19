@@ -1,5 +1,8 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { execFileSync } from "node:child_process";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import test from "node:test";
 import { parse } from "yaml";
 
@@ -65,4 +68,40 @@ test("0.2.6 requires public evidence before tagging, publishing and signing the 
   assert.deepEqual(close.permissions, { issues: "write" });
   assert.match(close.if, /needs.record.result == 'success'/);
   assert.match(JSON.stringify(verify.jobs.record.steps), /Dangerous-Workflow/);
+});
+
+test("closing the shipped milestone skips readiness, upload and the next version PR", async (t) => {
+  const { jobs } = await load("release-prepare");
+  const steps = jobs.ready.steps;
+  const next = steps.find((s: { id: string }) => s.id === "next");
+  const dir = await mkdtemp(join(tmpdir(), "ebb-milestone-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const current = JSON.parse(await readFile("package.json", "utf8")).version;
+  const [major, minor, patch] = current.split(".");
+  for (const [milestone, eligible] of [
+    [`v${current}`, false],
+    [`v${major}.${minor}.${Number(patch) + 1}`, true],
+  ] as const) {
+    const output = join(dir, milestone);
+    execFileSync("bash", ["-eo", "pipefail", "-c", next.run], {
+      env: {
+        ...process.env,
+        GITHUB_EVENT_NAME: "milestone",
+        MILESTONE: milestone,
+        GITHUB_OUTPUT: output,
+        GITHUB_STEP_SUMMARY: join(dir, "summary"),
+      },
+    });
+    assert.equal((await readFile(output, "utf8")).includes("eligible=true"), eligible);
+  }
+  assert.equal(
+    steps.find((s: { name: string }) => s.name === "Compute readiness").if,
+    "steps.next.outputs.eligible == 'true'",
+  );
+  assert.equal(
+    steps.find((s: { with?: { name?: string } }) => s.with?.name === "readiness").if,
+    "always() && steps.next.outputs.eligible == 'true'",
+  );
+  assert.equal(jobs.ready.outputs.eligible, "${{ steps.next.outputs.eligible }}");
+  assert.equal(jobs.prepare.if, "needs.ready.outputs.eligible == 'true'");
 });
