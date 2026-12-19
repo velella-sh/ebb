@@ -29,6 +29,7 @@ type Handler = (context: CommandContext) => number | Promise<number>;
 interface Command {
   load: () => Promise<Handler>;
   aliases?: readonly string[];
+  deprecated?: { replacement: string; announcedIn: string; removeIn: string };
   verdict?: true;
   json?: string;
   subcommands?: Readonly<Record<string, { json?: string; verdict?: true }>>;
@@ -110,10 +111,20 @@ export const commands: Readonly<Record<string, Command>> = {
   mcp: { load: async () => (await import("./commands/mcp.js")).runMcp, verdict: true },
 };
 
+const retiringAliases = new Set(["replace", "sources-of", "status", "freshness"]);
 const dispatch = new Map(
-  Object.entries(commands).flatMap(([name, command]) =>
-    [name, ...(command.aliases ?? [])].map((alias) => [alias, command] as const),
-  ),
+  Object.entries(commands).flatMap(([name, command]) => [
+    [name, command] as const,
+    ...(command.aliases ?? []).map(
+      (alias) =>
+        [
+          alias,
+          !retiringAliases.has(alias)
+            ? command
+            : { ...command, deprecated: { replacement: name, announcedIn: "0.2.7", removeIn: "0.4.0" } },
+        ] as const,
+    ),
+  ]),
 );
 
 export function findCommand(name: string): Command | undefined {

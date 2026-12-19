@@ -112,6 +112,11 @@
       "parser": "main"
     },
     "freshness": {
+      "deprecated": {
+        "announcedIn": "0.2.7",
+        "removeIn": "0.4.0",
+        "replacement": "data-status"
+      },
       "exitCodes": [
         0,
         1,
@@ -153,6 +158,11 @@
       "parser": "main"
     },
     "replace": {
+      "deprecated": {
+        "announcedIn": "0.2.7",
+        "removeIn": "0.4.0",
+        "replacement": "replacement"
+      },
       "exitCodes": [
         0,
         1,
@@ -211,6 +221,11 @@
       "parser": "main"
     },
     "sources-of": {
+      "deprecated": {
+        "announcedIn": "0.2.7",
+        "removeIn": "0.4.0",
+        "replacement": "sources"
+      },
       "exitCodes": [
         0,
         2
@@ -228,6 +243,11 @@
       "parser": "main"
     },
     "status": {
+      "deprecated": {
+        "announcedIn": "0.2.7",
+        "removeIn": "0.4.0",
+        "replacement": "data-status"
+      },
       "exitCodes": [
         0,
         1,

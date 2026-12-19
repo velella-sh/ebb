@@ -6,6 +6,10 @@ An Atom feed of these data updates is published at [`data-changelog.atom`](data-
 
 ---
 
+## CLI notices in 0.2.7
+
+Before 0.4.0, change `ebb replace` to `ebb replacement`, `ebb sources-of` to `ebb sources`, and both `ebb status` and `ebb freshness` to `ebb data-status`. The aliases continue to work in 0.2.7. [Migration examples](https://velella.sh/ebb/api-stability/#cli-aliases-in-027)
+
 ## Removals in 0.2.7
 
 Ebb now builds and reads `ebb.data-bundle.v2` with a positive `manifest.sequence`. The v1 default, `format: "v1"`, `--format v1`, v1 verification and cache loading, `DATA_BUNDLE_V1_SCHEMA_VERSION`, and the shared manifest’s v1 option have been removed. The package drops `schemas/data-bundle.v1.schema.json` and `schemas/rule.v1.schema.json`. New releases omit `ebb-data-<version>-v1.json` and `ebb-data-<version>-v1.json.sigstore.json`. Use the signed `ebb-data-<version>.json` and v2 rules in `ebb.registry.v2`.

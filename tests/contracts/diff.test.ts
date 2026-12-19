@@ -96,3 +96,19 @@ test("the v1 announcement covers the v1 identifier only", () => {
     ["/names/.~1data-bundle/DATA_BUNDLE_V2_SCHEMA_VERSION"],
   );
 });
+
+test("announcing CLI aliases preserves the freeze until the published removal window", () => {
+  const entries = readRegister(process.cwd()).contracts?.filter((e) => e.file === file) ?? [];
+  assert.equal(entries.length, 4);
+  for (const entry of entries) {
+    const alias = entry.pointer.slice("/commands/".length);
+    const command = { parser: "main" };
+    const snapshot = (value: object) => ({ commands: { [alias]: value } });
+    const announced = snapshot({ ...command, deprecated: entry });
+    assert.equal(diffContract(file, snapshot(command), announced)[0]?.kind, "additive");
+    const removal = diffContract(file, announced, { commands: {} });
+    const published = new Map([["0.2.7", entries]]);
+    assert.equal(unannouncedBreaks(removal, entries, published, "0.3.0").length, 1);
+    assert.deepEqual(unannouncedBreaks(removal, entries, published, "0.4.0"), []);
+  }
+});

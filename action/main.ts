@@ -102,7 +102,7 @@ function evidence(url: string | undefined): string {
 }
 
 const migrationGuide = "https://velella.sh/ebb/ci-surface-migration/";
-const failOnNotice = `::warning title=Ebb fail-on Deprecated::The fail-on input is deprecated and will be removed in 0.4.0. Migration guide: ${migrationGuide}#github-action-fail-on`;
+const failOnNotice = `::warning title=Ebb fail-on Deprecated::The fail-on input is deprecated and will be removed in 0.4.0. Apply your own gate to CLI or MCP verdicts. Migration guide: ${migrationGuide}#github-action-fail-on`;
 
 function writeSummary(summaryFile: string | undefined, text: string): void {
   if (!summaryFile) return;
