@@ -51,6 +51,10 @@ function packageName({ namespace, name }: Component) {
 function endpoints(component: Component): string[] {
   const pkg = packageName(component);
   switch (component.type) {
+    case "gem":
+      return !component.namespace && /^[A-Za-z0-9_][A-Za-z0-9_.-]*$/u.test(pkg)
+        ? [`https://rubygems.org/api/v1/gems/${pkg}.json`]
+        : [];
     case "npm":
       return [registryUrl(pkg), packageMetadataUrl(pkg)];
     case "pypi":
@@ -196,6 +200,11 @@ function release(component: Component, captures: ReadonlyMap<string, Capture>, r
   }
   const doc = JSON.parse(capture.body);
   switch (component.type) {
+    case "gem":
+      if ((capture.finalUrl ?? capture.url) !== url || doc.name !== pkg || typeof doc.version !== "string")
+        throw new Error("Unrelated RubyGems response");
+      versionScheme("gem").compare(doc.version, doc.version);
+      return { version: doc.version, retired: !!doc.yanked };
     case "npm": {
       const version = doc["dist-tags"]?.latest ?? doc.version;
       if (doc.name !== pkg || typeof version !== "string") throw new Error();

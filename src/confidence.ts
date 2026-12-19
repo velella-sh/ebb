@@ -47,7 +47,7 @@ export function gateConfidence(rule: ConfidenceInput): RuleConfidence | undefine
   );
   if (!tool) return undefined;
   const authorityForRun =
-    tool === gateVersion || tool === "ebb-gates@21" || tool === "ebb-gates@20"
+    tool === gateVersion || tool === "ebb-gates@23" || tool === "ebb-gates@21" || tool === "ebb-gates@20"
       ? authorityTool
       : tool.replace("@", "-authority@");
   const machine = checks.filter((entry) => entry?.tool === tool);

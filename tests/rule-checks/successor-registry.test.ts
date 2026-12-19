@@ -7,6 +7,12 @@ import { recordsSuccessor, successorGate } from "../../tools/rule-checks/machine
 
 const fixtures = [
   {
+    purl: "pkg:gem/demo",
+    vers: "vers:gem/2.0.0",
+    url: "https://rubygems.org/api/v1/gems/demo.json",
+    body: { name: "demo", version: "2.0.0" },
+  },
+  {
     purl: "pkg:npm/demo",
     vers: "vers:npm/2.0.0",
     url: "https://registry.npmjs.org/demo/latest",
@@ -132,4 +138,14 @@ test("a NuGet replacement can name a listed, maintained release below the latest
     successorGate({ ...base, replacements: [{ ...replacement, vers }] }, new Map(), captures);
   assert.equal(testRange("vers:nuget/2.0.0").result, "pass");
   assert.match(testRange("vers:nuget/1.0.0").reason ?? "", /no listed successor release/u);
+});
+
+test("RubyGems rejects unrelated, malformed and yanked successor releases", () => {
+  const url = "https://rubygems.org/api/v1/gems/demo.json";
+  const rule = { ...base, replacement: "pkg:gem/demo" };
+  for (const fields of [{ name: "other" }, { version: "?" }, { yanked: true }]) {
+    const body = JSON.stringify({ name: "demo", version: "1.0.0", ...fields });
+    const capture = { url, body, at: "2026-12-19", sha256: createHash("sha256").update(body).digest("hex") };
+    assert.equal(successorGate(rule, new Map(), new Map([[url, capture]])).result, "fail");
+  }
 });

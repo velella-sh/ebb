@@ -1904,6 +1904,69 @@
         "reason": "sole-publisher",
         "note": "RubyGems.org is the sole publisher of gem version yank status."
       }
+    },
+    {
+      "id": "ruby.gem.paperclip.deprecated",
+      "ecosystem": "ruby",
+      "purl": "pkg:gem/paperclip",
+      "vers": "vers:gem/*",
+      "event": "deprecated",
+      "title": "Paperclip is deprecated",
+      "summary": "thoughtbot deprecated the Paperclip gem and accepts pull requests only for its migration guide.",
+      "severity": "high",
+      "replacement": "Active Storage for new Rails projects or kt-paperclip for existing projects",
+      "replacements": [
+        {
+          "purl": "pkg:gem/activestorage",
+          "name": "Active Storage",
+          "kind": "alternative",
+          "note": "Recommended for new Rails projects."
+        },
+        {
+          "purl": "pkg:gem/kt-paperclip",
+          "name": "kt-paperclip",
+          "kind": "alternative",
+          "note": "Kreeti maintains a fork for existing projects."
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "thoughtbot publishes the deprecation notice in the Paperclip repository."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/thoughtbot/paperclip/master/README.md",
+        "checkedAt": "2026-12-19"
+      },
+      "sources": [
+        {
+          "title": "Paperclip deprecation and migration options",
+          "url": "https://raw.githubusercontent.com/thoughtbot/paperclip/master/README.md",
+          "accessedAt": "2026-12-19",
+          "archiveUrl": "https://raw.githubusercontent.com/thoughtbot/paperclip/7b87df19e2766bca5ade1452ffd7b23d6b38301b/README.md",
+          "archivedAt": "2026-12-19"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-19",
+        "reviewedAt": "2026-12-19",
+        "reviewer": "ebb-gates@24",
+        "method": "manual",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-19", "tool": "ebb-gates@24" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-19", "tool": "ebb-gates@24" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-19", "tool": "ebb-gates@24" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-19", "tool": "ebb-gates@24" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-19", "tool": "ebb-gates@24" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-19", "tool": "ebb-gates@24" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-19", "tool": "ebb-gates@24" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-19", "tool": "ebb-gates@24" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-19", "tool": "ebb-gates@24" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-19", "tool": "ebb-gates@24" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-19", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
     }
   ]
 }
