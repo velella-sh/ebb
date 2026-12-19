@@ -54,7 +54,9 @@ export function evidenceRule(ecosystem: string, id: string) {
   return index.get(id);
 }
 
-export function ruleEvidence(rule?: RegistryV2Rule) {
+type RuleEvidence = Pick<RegistryV2Rule, "migration" | "noSuccessor" | "replacements"> & { datePrecision?: "month" };
+
+export function ruleEvidence(rule?: RegistryV2Rule): RuleEvidence {
   if (!rule) return {};
   return {
     ...(rule.migration && { migration: rule.migration }),

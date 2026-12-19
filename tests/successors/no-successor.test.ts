@@ -70,7 +70,14 @@ test("library, CLI, and MCP preserve candidates and share the explicit absence d
 
     const mcp = await replacementForTool.handler({ purl: component, version });
     assert.equal(mcp.isError, false);
-    assert.deepEqual(mcp.structuredContent, json);
+    assert.ok(mcp.structuredContent);
+    const { matches, sourceUrls, ...summary } = mcp.structuredContent;
+    assert.deepEqual(summary, json);
+    assert.deepEqual(sourceUrls, [source]);
+    assert.ok(Array.isArray(matches));
+    assert.equal(matches.length, 1);
+    assert.equal(matches[0].ruleId, markerRule.id);
+    assert.deepEqual(matches[0].noSuccessor, marker);
     assert.deepEqual(JSON.parse(mcp.content[0]?.text ?? ""), json);
   } finally {
     setDataLoader(loader);
