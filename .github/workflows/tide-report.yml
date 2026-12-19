@@ -15,8 +15,8 @@ on:
   pull_request:
     paths:
       - ".github/workflows/tide-report.yml"
-      - "tools/tide-report.ts"
-      - "tools/tide-discussion.ts"
+      - "tools/docs/tide-report.ts"
+      - "tools/docs/tide-discussion.ts"
       - "tests/tide-report.test.ts"
       - "docs/tide-report.md"
 
@@ -109,7 +109,7 @@ jobs:
             --pattern "$bundle" --pattern "$bundle.sigstore.json" \
             --pattern release-log.jsonl --pattern release-log.jsonl.sigstore.json
           mkdir -p tide-preview
-          node dist/tools/tide-report.js --month "$TIDE_MONTH" --data-version "$SITE_DATA_VERSION" --sha256 "$SITE_DATA_SHA256" \
+          node dist/tools/docs/tide-report.js --month "$TIDE_MONTH" --data-version "$SITE_DATA_VERSION" --sha256 "$SITE_DATA_SHA256" \
             --bundle "$release_dir/$bundle" --signature "$release_dir/$bundle.sigstore.json" \
             --historical-verifier "$TIDE_SITE_TOOLS/@velella/ebb" --release-repository "$GITHUB_REPOSITORY" \
             --site-tools "$TIDE_SITE_TOOLS" --card tide-preview/tide-card.png > tide-preview/tide-report.md
@@ -153,7 +153,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TIDE_MONTH: ${{ needs.period.outputs.month }}
         run: |
-          url="$(node tools/tide-discussion.ts "$GITHUB_REPOSITORY" "$TIDE_MONTH" tide-preview/tide-report.md)"
+          url="$(node tools/docs/tide-discussion.ts "$GITHUB_REPOSITORY" "$TIDE_MONTH" tide-preview/tide-report.md)"
           printf 'Published [Tide report %s](%s).\n' "$TIDE_MONTH" "$url" | tee -a "$GITHUB_STEP_SUMMARY"
 
   publication-failure:

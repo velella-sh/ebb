@@ -1,3 +1,4 @@
+import { metric } from "../metrics/header.js";
 import { readFile } from "node:fs/promises";
 import { basename } from "node:path";
 import { schemaFindings } from "../importers/terraform-schema-diff.js";
@@ -87,5 +88,7 @@ if (process.argv[1] && basename(process.argv[1]) === "terraform-deprecations.js"
   const pending: DraftRegistry["rules"] = pendingPath
     ? (JSON.parse(await readFile(pendingPath, "utf8")) as DraftRegistry).rules
     : [];
-  process.stdout.write(`${JSON.stringify(terraformDeprecationCoverage(snapshots, reviewed, pending), null, 2)}\n`);
+  process.stdout.write(
+    `${JSON.stringify(metric(terraformDeprecationCoverage(snapshots, reviewed, pending)), null, 2)}\n`,
+  );
 }

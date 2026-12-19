@@ -4,7 +4,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parse } from "yaml";
 import { isIsoDate } from "../../src/registry.js";
-import { captureDay } from "../archive-reference.js";
+import { captureDay } from "../sources/archive-reference.js";
 import { isoDate } from "./canonical.js";
 import { RELEASE_ANNOUNCEMENTS } from "./kubernetes-1.js";
 import { ImporterError, type DraftRule, type Importer } from "./types.js";

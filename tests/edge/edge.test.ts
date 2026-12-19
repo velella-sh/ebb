@@ -3,7 +3,7 @@ import { test } from "node:test";
 import esbuild from "esbuild";
 import { Miniflare } from "miniflare";
 
-import { workerBundleSize, workerGzipBudget, workerRawLimit } from "../../tools/bundle-size.js";
+import { workerBundleSize, workerGzipBudget, workerRawLimit } from "../../tools/bench/bundle-size.js";
 const packedProject = process.env.EBB_PACKED_PROJECT;
 const edgeEntry = packedProject ? "@velella/ebb" : "./dist/src/browser.js";
 

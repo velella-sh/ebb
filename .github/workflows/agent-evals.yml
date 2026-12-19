@@ -53,7 +53,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           REPETITIONS: ${{ inputs.repetitions }}
         run: |
-          node dist/tools/eval-agents.js --real --repetitions "$REPETITIONS"
+          node dist/tools/bench/eval-agents.js --real --repetitions "$REPETITIONS"
 
       - name: Upload evaluation artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
@@ -90,7 +90,7 @@ jobs:
           ANTHROPIC_MODEL: ${{ vars.EBB_MCP_EVAL_CLAUDE_MODEL }}
           OPENAI_MODEL: ${{ vars.EBB_MCP_EVAL_CODEX_MODEL }}
           EBB_MCP_EVAL_TASK_CAP: ${{ vars.EBB_MCP_EVAL_TASK_CAP }}
-        run: node dist/tools/eval-agents.js --real --tool-tasks "$RUNNER_TEMP/mcp-eval-results.json"
+        run: node dist/tools/bench/eval-agents.js --real --tool-tasks "$RUNNER_TEMP/mcp-eval-results.json"
       - name: Upload the evaluation candidate
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

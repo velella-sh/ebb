@@ -1,5 +1,5 @@
 import { readFile, writeFile } from "node:fs/promises";
-import { loadRegistries } from "../check-sources.js";
+import { loadRegistries } from "../sources/check-sources.js";
 import { renderPromotion } from "../importers/promote.js";
 import { history } from "../precision/report.js";
 import { route } from "../precision/route.js";

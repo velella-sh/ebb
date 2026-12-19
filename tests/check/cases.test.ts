@@ -6,7 +6,7 @@ import { LookupError, lookupProduct } from "../../src/lookup.js";
 import { isSourceUsageRule, lifecycleEventPrecedence, type LifecycleEvent } from "../../src/registry.js";
 import { rulesFor } from "../../src/rules-for.js";
 import { versContains } from "../../src/vers.js";
-import { readCases, registryRules } from "../../tools/rule-cases.js";
+import { readCases, registryRules } from "../../tools/rules/rule-cases.js";
 
 /** Fixed calendar day so daysLeft stays clock-free in tests. */
 const AS_OF = "2026-04-01";

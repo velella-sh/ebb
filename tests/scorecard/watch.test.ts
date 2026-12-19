@@ -43,7 +43,7 @@ test("weekly watcher reports score, check drop and stale main revision", () => {
 });
 
 test("the visible report uses the recorded data and parser rejects unrelated results", () => {
-  const latest = JSON.parse(readFileSync("metrics/scorecard.json", "utf8"));
+  const latest = JSON.parse(readFileSync("metrics/scorecard/latest.json", "utf8"));
   const snapshot = snapshotFrom({ ...latest, repo: { name: "github.com/velella-sh/ebb", commit: latest.commit } });
   assert.ok(readFileSync("docs/scorecard.md", "utf8").includes(scorecardTable(snapshot)));
   assert.throws(
@@ -104,7 +104,7 @@ globalThis.fetch = async () => new Response(readFileSync(process.env.FAKE_BODY, 
 async function workspace() {
   const dir = await mkdtemp(join(tmpdir(), "ebb-scorecard-"));
   await writeFile(join(dir, "preload.mjs"), preload);
-  await mkdir(join(dir, "metrics"));
+  await mkdir(join(dir, "metrics/scorecard"), { recursive: true });
   await mkdir(join(dir, "docs"));
   return dir;
 }
@@ -148,7 +148,7 @@ test("scorecard CLI gate and watch modes", async () => {
 
     const alerts = join(dir, "alerts.txt");
     await writeFile(
-      join(dir, "metrics/scorecard.json"),
+      join(dir, "metrics/scorecard/latest.json"),
       JSON.stringify({ ...recorded, score: 8, date: "2020-01-01T00:00:00Z" }),
     );
     await writeFile(
@@ -161,7 +161,7 @@ test("scorecard CLI gate and watch modes", async () => {
     const page = await readFile(join(dir, "docs/scorecard.md"), "utf8");
     assert.match(page, /Score \*\*8\*\*/);
     assert.match(page, /footer/);
-    assert.equal(JSON.parse(await readFile(join(dir, "metrics/scorecard.json"), "utf8")).score, 8);
+    assert.equal(JSON.parse(await readFile(join(dir, "metrics/scorecard/latest.json"), "utf8")).score, 8);
 
     const older = await run(dir, ["watch", alerts], { ...fresh, date: "2019-01-01T00:00:00Z" });
     assert.match(older.stderr, /older result than the committed snapshot/);

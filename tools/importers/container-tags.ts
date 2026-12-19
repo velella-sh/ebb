@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { deadlineForVersion, isComponentRule, isIsoDate, type RegistryV2Rule } from "../../src/registry.js";
 import { normalizeVers, parseVers, versContains, versionScheme } from "../../src/vers.js";
-import { hasArchiveReference } from "../archive-reference.js";
+import { hasArchiveReference } from "../sources/archive-reference.js";
 import { isoDate } from "./canonical.js";
 import { fingerprint } from "./diff.js";
 import { fieldList, parseFields } from "./image-variants.js";

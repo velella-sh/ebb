@@ -1,3 +1,4 @@
+import { metric } from "../metrics/header.js";
 import { readFileSync, writeFileSync, globSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { weeklyOutcomes, unmatchedTypes, type GapWeek } from "../coverage/gaps.js";
@@ -32,12 +33,15 @@ export function publish(asOf: string, gaps: Discovery[], counts: Map<string, num
   );
   lines(candidatesFile, tracked);
   lines("metrics/coverage/gap-excluded.jsonl", excluded);
-  writeFileSync("metrics/coverage/unmatched-types.json", JSON.stringify(unmatchedTypes(excluded), null, 2) + "\n");
+  writeFileSync(
+    "metrics/coverage/unmatched-types.json",
+    JSON.stringify(metric(unmatchedTypes(excluded)), null, 2) + "\n",
+  );
   writeFileSync(
     metrics,
     JSON.stringify(
       {
-        ...snapshot,
+        ...metric(snapshot),
         discovery: {
           asOf,
           scan: "repo-scan-2026-12-05",

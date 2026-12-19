@@ -8,9 +8,9 @@ import {
   loadRegistries,
   updatedLock,
   type SourceObservation,
-} from "../../tools/check-sources.js";
+} from "../../tools/sources/check-sources.js";
 import { readGateEvidence } from "../../tools/rule-checks/machine/recording.js";
-import { containsDate, evidenceDates } from "../../tools/source-date.js";
+import { containsDate, evidenceDates } from "../../tools/sources/source-date.js";
 import { compare, type Drift } from "../../tools/vendor-drift/compare.js";
 import { contentFingerprint } from "../../tools/vendor-drift/content.js";
 import { extract } from "../../tools/vendor-drift/extract.js";

@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { inventoryDocs, renderDocsInventory } from "../tools/docs-inventory.js";
+import { inventoryDocs, renderDocsInventory } from "../tools/docs/docs-inventory.js";
 
 test("the inventory records routes, inbound links, generated sections and potential overlap", () => {
   const root = mkdtempSync(join(tmpdir(), "ebb-docs-inventory-"));

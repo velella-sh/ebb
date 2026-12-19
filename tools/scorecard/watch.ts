@@ -1,3 +1,4 @@
+import { metric } from "../metrics/header.ts";
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
@@ -135,12 +136,12 @@ async function run(): Promise<void> {
     const checks = (result as { checks: (Check & { reason?: string })[] }).checks;
     if (checks.some(({ score, reason }) => score < 10 && !reason?.trim()))
       throw new Error("Scorecard did not supply a reason for every check below 10");
-    writeFileSync(output, `${JSON.stringify({ ...(result as object), source: endpoint }, null, 2)}\n`);
+    writeFileSync(output, `${JSON.stringify(metric({ ...(result as object), source: endpoint }), null, 2)}\n`);
     return;
   }
   const alerts = process.argv[3];
   if (!alerts) throw new Error("The watcher requires an alert file path");
-  const metrics = "metrics/scorecard.json";
+  const metrics = "metrics/scorecard/latest.json";
   const page = "docs/scorecard.md";
   const previous = JSON.parse(readFileSync(metrics, "utf8")) as Snapshot;
   const reasons = watchFailures(snapshot, previous, behindMain(snapshot.commit));
@@ -152,7 +153,7 @@ async function run(): Promise<void> {
   const last = markdown.indexOf(end, first + start.length);
   if (first === -1 || last === -1) throw new Error("OpenSSF Scorecard table markers are missing");
   writeFileSync(page, markdown.slice(0, first) + scorecardTable(snapshot) + markdown.slice(last + end.length));
-  writeFileSync(metrics, `${JSON.stringify(snapshot, null, 2)}\n`);
+  writeFileSync(metrics, `${JSON.stringify(metric(snapshot), null, 2)}\n`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {

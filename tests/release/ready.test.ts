@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import test from "node:test";
 import { evaluate, renderReport, type ReadinessInput } from "../../tools/release/ready.js";
 
-const scorecard = JSON.parse(readFileSync("metrics/scorecard.json", "utf8")) as { date: string };
+const scorecard = JSON.parse(readFileSync("metrics/scorecard/latest.json", "utf8")) as { date: string };
 const now = Date.parse(scorecard.date) + 1000;
 
 const ready: ReadinessInput = {

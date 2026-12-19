@@ -49,10 +49,10 @@ The reachable share is below 60% because the review retains generic keys for rep
 
 ```sh
 npm run build
-node dist/tools/purl-audit.js
-node dist/tools/purl-audit.js --ref 862a418 --json
-node dist/tools/purl-audit.js --remaining
-node dist/tools/purl-audit.js --migration-md
+node dist/tools/purl/purl-audit.js
+node dist/tools/purl/purl-audit.js --ref 862a418 --json
+node dist/tools/purl/purl-audit.js --remaining
+node dist/tools/purl/purl-audit.js --migration-md
 ```
 
 Pass `--input <file>` to reproduce the alias table using a saved response from the upstream `/api/v1/products/full` endpoint. See the [migration note](https://velella.sh/ebb/migration-canonical-purls/) for affected rule IDs and release policy.

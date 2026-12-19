@@ -7,7 +7,7 @@ import { pathToFileURL } from "node:url";
 
 import { validateRegistryV2 } from "../../src/registry.js";
 import type { RegistryV2Rule } from "../../src/registry.js";
-import { escapeTableCell } from "../markdown.js";
+import { escapeTableCell } from "../docs/markdown.js";
 import { diffDrafts, loadAcknowledged } from "./diff.js";
 import type { ChangedRule, DraftDiff } from "./diff.js";
 import type { DraftRegistry } from "./types.js";

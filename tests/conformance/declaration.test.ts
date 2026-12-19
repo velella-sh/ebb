@@ -3,7 +3,11 @@ import { spawnSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { Ajv2020 } from "ajv/dist/2020.js";
-import { declarationAnswer, declarationSchemaId, type DeclarationRequest } from "../../tools/lifecycle-declaration.js";
+import {
+  declarationAnswer,
+  declarationSchemaId,
+  type DeclarationRequest,
+} from "../../tools/rules/lifecycle-declaration.js";
 import { lifecycleValidators, readJson } from "../schemas/fixtures.js";
 
 const specification = "docs/spec/declaration.md";

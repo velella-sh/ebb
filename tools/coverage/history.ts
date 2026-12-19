@@ -1,8 +1,9 @@
+import { metric } from "../metrics/header.js";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { isIsoDate } from "../../src/registry.js";
 import { addDays } from "../../src/upcoming.js";
-import { compareText } from "../successors-audit.js";
+import { compareText } from "../rules/successors-audit.js";
 
 export interface CoverageWeek {
   week: string;
@@ -38,7 +39,7 @@ export async function loadWeeks(directories: readonly string[]): Promise<Coverag
         throw new Error(`Invalid coverage history file ${name}.`);
       }
       const existing = weeks.get(value.week);
-      if (existing && JSON.stringify(existing) !== JSON.stringify(value))
+      if (existing && JSON.stringify(metric(existing)) !== JSON.stringify(metric(value)))
         throw new Error(`Conflicting archive for week ${value.week}.`);
       weeks.set(value.week, value);
     }
@@ -56,11 +57,14 @@ export async function archiveWeeks(
   if (!entries.some(({ week }) => week === current.week)) entries.push(current);
   for (const entry of entries) {
     const path = join(directory, `${entry.week}.json`);
-    const content = JSON.stringify(entry, null, 2) + "\n";
+    const content = JSON.stringify(metric(entry), null, 2) + "\n";
     try {
       await writeFile(path, content, { flag: "wx" });
     } catch (error: unknown) {
-      if ((error as NodeJS.ErrnoException).code !== "EEXIST" || (await readFile(path, "utf8")) !== content) throw error;
+      if ((error as NodeJS.ErrnoException).code !== "EEXIST") throw error;
+      // Archives created before the header migration remain immutable.
+      const archived = JSON.parse(await readFile(path, "utf8"));
+      if (JSON.stringify(metric(archived)) !== JSON.stringify(metric(entry))) throw error;
     }
   }
   return entries.sort((a, b) => compareText(a.week, b.week));

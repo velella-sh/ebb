@@ -1,8 +1,8 @@
 // Queries Wayback Machine availability API for dead source recovery (sub-issue 6).
 // Ensures snapshots exist and contain the required lifecycle date.
 
-import { containsDate } from "../source-date.js";
-import { WAYBACK_AVAILABILITY_BASE } from "../archive-sources.js";
+import { containsDate } from "../sources/source-date.js";
+import { WAYBACK_AVAILABILITY_BASE } from "../sources/archive-sources.js";
 
 export interface ArchiveMatchResult {
   found: boolean;

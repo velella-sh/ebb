@@ -48,7 +48,7 @@ jobs:
             base=$(git merge-base HEAD "$head")
           fi
           npm run build --silent
-          node dist/tools/new-rule-check.js "$base" "$head" "$RUNNER_TEMP/rule-review.md"
+          node dist/tools/contrib/new-rule-check.js "$base" "$head" "$RUNNER_TEMP/rule-review.md"
       - name: Update the evidence comment
         env:
           GH_TOKEN: ${{ github.token }}

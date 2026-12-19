@@ -185,6 +185,6 @@ Reproduce the report from the release's question set and recordings from a repos
 ```sh
 gh release download cutoff-2026-12-04 --repo velella-sh/ebb --dir recordings \
   --pattern cutoff-questions.json --pattern 'cutoff-raw-*.json'
-node dist/tools/cutoff-report.js --recorded recordings/cutoff-raw-*.json \
+node dist/tools/bench/cutoff-report.js --recorded recordings/cutoff-raw-*.json \
   --questions recordings/cutoff-questions.json --raw-url https://github.com/velella-sh/ebb/releases/tag/cutoff-2026-12-04 --out cutoff-output
 ```

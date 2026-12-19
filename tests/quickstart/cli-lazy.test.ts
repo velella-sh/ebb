@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test from "node:test";
 import { pathToFileURL } from "node:url";
-import { QUICKSTART_PURL } from "../../tools/quickstart-time.js";
+import { QUICKSTART_PURL } from "../../tools/bench/quickstart-time.js";
 
 const bin = resolve("dist/src/bin.js");
 const hook = pathToFileURL(resolve("dist/tests/quickstart/trace-hook.js")).href;

@@ -3,7 +3,7 @@ import { execFileSync } from "node:child_process";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
-import { growthSnapshot } from "../tools/growth-snapshot.js";
+import { growthSnapshot } from "../tools/release/growth-snapshot.js";
 
 const now = new Date("2026-11-28T04:50:00Z");
 const releases = {
@@ -68,11 +68,18 @@ globalThis.fetch = async (url, options) => {
 };`;
   const output = execFileSync(
     process.execPath,
-    ["--import", `data:text/javascript,${encodeURIComponent(preload)}`, "dist/tools/growth-snapshot.js", "--stdout"],
+    [
+      "--import",
+      `data:text/javascript,${encodeURIComponent(preload)}`,
+      "dist/tools/release/growth-snapshot.js",
+      "--stdout",
+    ],
     { encoding: "utf8" },
   );
   const snapshot = JSON.parse(output);
-  const integrations = JSON.parse(await readFile("metrics/integrations.json", "utf8")) as { status: string }[];
+  const integrations = JSON.parse(await readFile("metrics/growth/integrations.json", "utf8")).items as {
+    status: string;
+  }[];
   assert.equal(snapshot.documentedIntegrations, integrations.filter(({ status }) => status === "documented").length);
   assert.equal(snapshot.githubDependentRepositories, 3);
   assert.equal(snapshot.npmWeeklyDownloads, 187);

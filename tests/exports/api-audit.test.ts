@@ -3,7 +3,7 @@ import { mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { formatApiAudit, packageDeclarations, readApiAudit } from "../../tools/api-audit.js";
+import { formatApiAudit, packageDeclarations, readApiAudit } from "../../tools/contracts/api-audit.js";
 
 test("the API inventory reads declaration signatures, TSDoc and aliases", () => {
   const temp = mkdtempSync(join(tmpdir(), "ebb-api-audit-"));

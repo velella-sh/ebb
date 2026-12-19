@@ -125,7 +125,7 @@ jobs:
           REPORT_DIR=$(mktemp -d)
           gh run download "$SOURCE_RUN" --name source-report --dir "$REPORT_DIR" \
             || stop_release "Source freshness run $SOURCE_RUN has no downloadable source-report artifact."
-          DATE_CHANGED_COUNT=$(node dist/tools/data-release-source-report.js "$REPORT_DIR/source-report.json") \
+          DATE_CHANGED_COUNT=$(node dist/tools/release/data-release-source-report.js "$REPORT_DIR/source-report.json") \
             || stop_release "Source freshness run $SOURCE_RUN has no valid source report with date-changed results."
           if [ "$DATE_CHANGED_COUNT" -gt 0 ]; then
             stop_release "Source freshness run $SOURCE_RUN reported $DATE_CHANGED_COUNT date-changed findings."
@@ -172,9 +172,9 @@ jobs:
             else
               printf '%s\n' '{"schemaVersion":"ebb.declared.v1","entries":[]}' > previous-declared.json
             fi
-            STATUS=$(node dist/tools/data-release-needed.js previous-log.jsonl --previous-declaration-index previous-declared.json)
+            STATUS=$(node dist/tools/release/data-release-needed.js previous-log.jsonl --previous-declaration-index previous-declared.json)
           else
-            STATUS=$(node dist/tools/data-release-needed.js previous-log.jsonl)
+            STATUS=$(node dist/tools/release/data-release-needed.js previous-log.jsonl)
           fi
           echo "needed=${STATUS}" >> "$GITHUB_OUTPUT"
           if [ "${STATUS}" = "unchanged" ]; then
@@ -220,7 +220,7 @@ jobs:
           DAY=$(echo "$CREATED_AT" | cut -dT -f1 | tr '-' '.')
           REVISION=""
           # Sequence follows the authenticated release log across UTC dates.
-          SEQUENCE=$(node dist/tools/data-release-log.js next-sequence previous-log.jsonl)
+          SEQUENCE=$(node dist/tools/release/data-release-log.js next-sequence previous-log.jsonl)
           PUBLISH=false
           if [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF_TYPE" = "tag" ]; then
             PUBLISH=true
@@ -230,7 +230,7 @@ jobs:
             esac
           elif [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ] && [ "${DRY_RUN:-}" = "false" ]; then
             PUBLISH=true
-            NEXT_REVISION=$(node dist/tools/data-release-log.js next-revision previous-log.jsonl "$DAY")
+            NEXT_REVISION=$(node dist/tools/release/data-release-log.js next-revision previous-log.jsonl "$DAY")
             if [ "$NEXT_REVISION" -eq 0 ]; then
               TAG="data-v${DAY}"
             else
@@ -258,7 +258,7 @@ jobs:
         run: |
           mkdir -p out
           for run in a b; do
-            node dist/tools/build-data-bundle.js \
+            node dist/tools/release/build-data-bundle.js \
               --created-at "$CREATED_AT" \
               ${REVISION:+--revision "$REVISION"} \
               --sequence "$SEQUENCE" \
@@ -271,7 +271,7 @@ jobs:
             exit 1
           fi
           # The canonical bundle and release log stay on v2. A sequence would force v2 even with --format v1.
-          node dist/tools/build-data-bundle.js \
+          node dist/tools/release/build-data-bundle.js \
             --created-at "$CREATED_AT" \
             ${REVISION:+--revision "$REVISION"} \
             --format v1 --out "out/ebb-data-${VERSION}-v1.json"
@@ -292,7 +292,7 @@ jobs:
           gzip -n -k -9 "${BUNDLE}"
           # Build per-ecosystem v2 bundles for package-manager ecosystems
           for eco in npm python rust go java dotnet ruby; do
-            node dist/tools/build-data-bundle.js \
+            node dist/tools/release/build-data-bundle.js \
               --created-at "$CREATED_AT" \
               ${REVISION:+--revision "$REVISION"} \
               --sequence "$SEQUENCE" \
@@ -326,9 +326,9 @@ jobs:
           # The log is hash-chained: each entry holds the hash of the one before it. Start from the newest earlier
           # data release's signed log, add this bundle, and require the
           # result to extend what was published before. Docs: docs/DATA.md, "Release log".
-          node dist/tools/data-release-log.js check previous-log.jsonl
-          node dist/tools/data-release-log.js append previous-log.jsonl --bundle "${BUNDLE}" --out out/release-log.jsonl
-          node dist/tools/data-release-log.js check out/release-log.jsonl --previous previous-log.jsonl
+          node dist/tools/release/data-release-log.js check previous-log.jsonl
+          node dist/tools/release/data-release-log.js append previous-log.jsonl --bundle "${BUNDLE}" --out out/release-log.jsonl
+          node dist/tools/release/data-release-log.js check out/release-log.jsonl --previous previous-log.jsonl
 
       - name: Sign the release log (keyless, recorded in the public transparency log)
         if: steps.check_needed.outputs.needed == 'changed' || !inputs.source_run
@@ -354,7 +354,7 @@ jobs:
             PREVIOUS_BUNDLE="previous-data/${previous_filename}"
           fi
           echo "previous_bundle=${PREVIOUS_BUNDLE}" >> "$GITHUB_OUTPUT"
-          node dist/tools/data-release-notes.js \
+          node dist/tools/release/data-release-notes.js \
             ${PREVIOUS_BUNDLE:+--from "$PREVIOUS_BUNDLE"} \
             --to "${BUNDLE}" \
             --out out/release-notes.md \
@@ -368,7 +368,7 @@ jobs:
           CREATED_AT: ${{ steps.version.outputs.created_at }}
           PREVIOUS_BUNDLE: ${{ steps.notes.outputs.previous_bundle }}
         run: |
-          node dist/tools/data-changelog.js \
+          node dist/tools/release/data-changelog.js \
             ${PREVIOUS_BUNDLE:+--from "$PREVIOUS_BUNDLE"} \
             --to "${BUNDLE}" \
             --version "${VERSION}" \
@@ -379,9 +379,9 @@ jobs:
       - name: Build and replay the research snapshot
         if: steps.check_needed.outputs.needed == 'changed' || !inputs.source_run
         run: |
-          node dist/tools/dataset-export.js snapshot \
+          node dist/tools/release/dataset-export.js snapshot \
             --bundle "${BUNDLE}" --predictions registry/tables/predictions.json --out out
-          node dist/tools/dataset-export.js rebuild --rules out/rules.jsonl --out "${RUNNER_TEMP}/dataset-replay"
+          node dist/tools/release/dataset-export.js rebuild --rules out/rules.jsonl --out "${RUNNER_TEMP}/dataset-replay"
           for table in out/counts-by-*.csv; do
             cmp "$table" "${RUNNER_TEMP}/dataset-replay/${table##*/}"
           done
@@ -491,7 +491,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           git fetch origin "refs/tags/data-v$VERSION:refs/tags/data-v$VERSION"
-          bash tools/docs-release.sh write "$VERSION"
+          bash tools/docs/docs-release.sh write "$VERSION"
       - name: Open and auto-merge the numbers pull request
         if: steps.publish.outputs.published == 'true' && github.ref == 'refs/heads/main'
         env:
@@ -536,7 +536,7 @@ jobs:
             --out "$RUNNER_TEMP/patch-site" --rule-routes-out tools/site-data/public-rule-routes.ts
           git add tools/site-data/public-rule-routes.ts
           npm version patch --no-git-tag-version
-          node dist/tools/sync-patch-version.js
+          node dist/tools/release/sync-patch-version.js
           npm run refresh:cli-time-golden
           git add package.json package-lock.json jsr.json server.json src/version.ts tests/fixtures/cli-time
           git commit -m "chore(release): bump package version for data release ${VERSION}"

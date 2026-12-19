@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
-import { auditDeadlines, deadlineAuditMarkdown } from "../../tools/deadline-audit.js";
+import { auditDeadlines, deadlineAuditMarkdown } from "../../tools/rules/deadline-audit.js";
 
 test("reports every unclassified rule and keeps explicit absences separate from dates", async (t) => {
   const root = await mkdtemp(join(tmpdir(), "ebb-deadline-audit-"));
@@ -53,7 +53,7 @@ test("reports every unclassified rule and keeps explicit absences separate from 
   );
   assert.match(deadlineAuditMarkdown(report), /\[version-anchored\]\([^)]*#version-anchored\)/);
 
-  const command = fileURLToPath(new URL("../../tools/deadline-audit.js", import.meta.url));
+  const command = fileURLToPath(new URL("../../tools/rules/deadline-audit.js", import.meta.url));
   const run = () =>
     spawnSync(process.execPath, [command, "--json", "--require-complete"], { cwd: root, encoding: "utf8" });
   const incomplete = run();

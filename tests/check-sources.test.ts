@@ -32,7 +32,7 @@ import {
   normalizeGitHubBlobUrl,
   proposeDateBumps,
   type IssueRecord,
-} from "../tools/check-sources.js";
+} from "../tools/sources/check-sources.js";
 import { type RegistryV2, type RegistryV2Rule } from "../src/registry.js";
 import { tmpdir } from "node:os";
 

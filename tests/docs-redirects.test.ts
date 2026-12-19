@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { basename, join } from "node:path";
 import { test } from "node:test";
 import { parse as parseYaml } from "yaml";
-import { inventoryDocs, readDocsNavigation } from "../tools/docs-inventory.js";
+import { inventoryDocs, readDocsNavigation } from "../tools/docs/docs-inventory.js";
 
 const fixture = JSON.parse(readFileSync("tests/fixtures/docs-permalinks-2156bf4.json", "utf8")) as {
   commit: string;

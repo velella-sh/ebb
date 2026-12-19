@@ -99,7 +99,7 @@ jobs:
           tarball="velella-ebb-$version.tgz"
           sha256sum "$tarball" > "$tarball.sha256"
           {
-            node "$GITHUB_WORKSPACE/dist/tools/size-budget.js" "$GITHUB_WORKSPACE"
+            node "$GITHUB_WORKSPACE/dist/tools/bench/size-budget.js" "$GITHUB_WORKSPACE"
             echo "version=$version"
             echo "commit=$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)"
           } >> "$GITHUB_OUTPUT"
@@ -198,7 +198,7 @@ jobs:
           VERSION: ${{ steps.pack.outputs.version }}
         run: |
           assets="$RUNNER_TEMP/conformance-release"
-          node --experimental-strip-types tools/conformance-asset.ts "$assets"
+          node --experimental-strip-types tools/conformance/conformance-asset.ts "$assets"
           archive="ebb-conformance-$VERSION.tar.gz"
           (cd "$assets" && sha256sum --check "$archive.sha256")
 

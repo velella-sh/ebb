@@ -1,6 +1,7 @@
+import { metric } from "../metrics/header.js";
 import { execFileSync } from "node:child_process";
 import { packedMatch } from "./proof.js";
-import { registryRules } from "../rule-cases.js";
+import { registryRules } from "../rules/rule-cases.js";
 import { readFileSync, existsSync, writeFileSync } from "node:fs";
 import { ledger, week } from "./author.js";
 
@@ -36,7 +37,7 @@ const record = {
   reverted: count(merged.filter((row) => (reverted.get(row.sha) ?? 0) > now - week)),
   commits: recent.map((row) => row.sha),
 };
-writeFileSync("metrics/contrib/" + date + ".json", JSON.stringify(record, null, 2) + "\n");
+writeFileSync("metrics/contrib/" + date + ".json", JSON.stringify(metric(record), null, 2) + "\n");
 
 if (!existsSync("metrics/contrib/first.json")) {
   const stamped = new Set(
@@ -57,7 +58,7 @@ if (!existsSync("metrics/contrib/first.json")) {
       packedRun: runs + process.env.GITHUB_RUN_ID,
       packed,
     };
-    writeFileSync("metrics/contrib/first.json", JSON.stringify(proof, null, 2) + "\n");
+    writeFileSync("metrics/contrib/first.json", JSON.stringify(metric(proof), null, 2) + "\n");
     writeFileSync(
       "metrics/contrib/acceptance.md",
       "## Outside contribution acceptance\n\n[PR #" +
@@ -91,6 +92,7 @@ if (firstIssue && !JSON.parse(readFileSync(issueFile, "utf8")).issue) {
     issueFile,
     JSON.stringify(
       {
+        ...metric({ commit: firstIssue.sha }),
         issue: repo + "/issues/" + firstIssue.issue,
         pull: repo + "/pull/" + firstIssue.number,
         merge: firstIssue.sha,

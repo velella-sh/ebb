@@ -27,7 +27,7 @@ jobs:
         id: evidence
         run: |
           npm run build --silent
-          node dist/tools/new-product-triage.js
+          node dist/tools/contrib/new-product-triage.js
       - name: Update the triage comment
         env:
           GH_TOKEN: ${{ github.token }}

@@ -8,7 +8,7 @@ import { promisify } from "node:util";
 
 import { buildDataBundle } from "../src/data-bundle.js";
 import { appendReleaseLog } from "../src/data-release-log.js";
-import { isDataReleaseNeeded } from "../tools/data-release-needed.js";
+import { isDataReleaseNeeded } from "../tools/release/data-release-needed.js";
 
 const execFileAsync = promisify(execFile);
 const root = resolve(".");
@@ -152,7 +152,7 @@ test("data-release-needed: ignores non-registry files that do not alter the bund
 });
 
 test("data-release-needed: CLI exits 0 and prints changed or unchanged", async () => {
-  const cliScript = resolve("dist/tools/data-release-needed.js");
+  const cliScript = resolve("dist/tools/release/data-release-needed.js");
 
   // CLI with empty log
   const emptyLog = join(tempDir, "cli-empty.jsonl");

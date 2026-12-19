@@ -1,3 +1,4 @@
+import { metric, metricItems } from "../metrics/header.js";
 import { readFile } from "node:fs/promises";
 
 /** Every action works on data or settings. None of them edits code. */
@@ -76,11 +77,11 @@ export async function applyFix(
 export async function recordFix(record: FixRecord, path = "metrics/pipeline/fixes.json"): Promise<void> {
   const { writeFile } = await import("node:fs/promises");
   const existing = await readFile(path, "utf8").then(
-    (text) => JSON.parse(text) as FixRecord[],
+    (text) => metricItems(text) as FixRecord[],
     (error: NodeJS.ErrnoException) => {
       if (error.code !== "ENOENT") throw error;
       return [] as FixRecord[];
     },
   );
-  await writeFile(path, `${JSON.stringify([...existing, record], null, 2)}\n`);
+  await writeFile(path, `${JSON.stringify(metric([...existing, record]), null, 2)}\n`);
 }

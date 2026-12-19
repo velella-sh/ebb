@@ -1,3 +1,4 @@
+import { metric, metricItems } from "../metrics/header.ts";
 import { execFileSync } from "node:child_process";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -58,9 +59,9 @@ export function refreshOutreach(raw: unknown, read: (endpoint: string) => unknow
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const ledger = "metrics/declare-outreach.json";
-  const updated = refreshOutreach(JSON.parse(await readFile(ledger, "utf8")), (endpoint) =>
+  const ledger = "metrics/declared/outreach.json";
+  const updated = refreshOutreach(metricItems(await readFile(ledger, "utf8")), (endpoint) =>
     JSON.parse(execFileSync("gh", ["api", "--method", "GET", endpoint], { encoding: "utf8", timeout: 20_000 })),
   );
-  await writeFile(ledger, `${JSON.stringify(updated, null, 2)}\n`);
+  await writeFile(ledger, `${JSON.stringify(metric(updated), null, 2)}\n`);
 }

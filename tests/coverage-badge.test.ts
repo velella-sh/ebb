@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { promisify } from "node:util";
 
-import { coverageBadge, lineCoverage } from "../tools/coverage-badge.js";
+import { coverageBadge, lineCoverage } from "../tools/docs/coverage-badge.js";
 
 const run = promisify(execFile);
 
@@ -31,7 +31,7 @@ test("the badge rounds down, so it never claims more than the suite covers", () 
 });
 
 test("the command line writes the endpoint JSON and explains mistakes", async () => {
-  const script = resolve("dist/tools/coverage-badge.js");
+  const script = resolve("dist/tools/docs/coverage-badge.js");
   const dir = await mkdtemp(join(tmpdir(), "ebb-badge-"));
   try {
     const input = join(dir, "lcov.info");

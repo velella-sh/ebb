@@ -2,7 +2,7 @@ import type { GateEvidence } from "../rule-checks/machine/recording.js";
 import { join } from "node:path";
 import { isMap, isSeq, parseDocument } from "yaml";
 import { isCalendarSequence, type RegistryV2, type RegistryV2Rule } from "../../src/registry.js";
-import { loadRegistries } from "../check-sources.js";
+import { loadRegistries } from "../sources/check-sources.js";
 import { previousGateVersions } from "../../src/evidence-gates.js";
 import { gateConfidence } from "../../src/confidence.js";
 import { recordMachineTrail } from "../rule-checks/machine/backfill.js";

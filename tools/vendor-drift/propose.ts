@@ -3,7 +3,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import type { RegistryV2 } from "../../src/registry.js";
 import { renderPromotion } from "../importers/promote.js";
-import { archiveSource } from "../archive-sources.js";
+import { archiveSource } from "../sources/archive-sources.js";
 import { findArchivedSnapshot } from "../source-heal/archive.js";
 import type { Drift } from "./compare.js";
 

@@ -22,7 +22,7 @@ import { pathToFileURL } from "node:url";
 import type { CompatibilityRow } from "../../src/compat.js";
 import type { ImageVariantTable } from "../../src/image-variants.js";
 import type { RegistryV2 } from "../../src/registry.js";
-import { loadRegistries } from "../check-sources.js";
+import { loadRegistries } from "../sources/check-sources.js";
 import { defaultGitHubRunner } from "./candidate-issues.js";
 import type { CandidateIssueRunner, IssueRecord, RenderedCandidateIssue } from "./candidate-issues.js";
 import { readImageVariants } from "./image-variants.js";

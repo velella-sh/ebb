@@ -62,8 +62,8 @@ jobs:
           snapshot="metrics/accuracy/endoflife-$date_stamp.json"
           node dist/tools/accuracy/fetch.js "$RUNNER_TEMP/accuracy/snapshot.json"
           node dist/tools/accuracy/compare.js "$RUNNER_TEMP/accuracy/snapshot.json" "$RUNNER_TEMP/accuracy/report.json"
-          jq -S 'del(.fetchedAt,.responseHashes)' "$previous" > "$RUNNER_TEMP/accuracy/old-rows"
-          jq -S 'del(.fetchedAt,.responseHashes)' "$RUNNER_TEMP/accuracy/report.json" > "$RUNNER_TEMP/accuracy/new-rows"
+          jq -S 'del(.schemaVersion,.measuredAt,.commit,.fetchedAt,.responseHashes)' "$previous" > "$RUNNER_TEMP/accuracy/old-rows"
+          jq -S 'del(.schemaVersion,.measuredAt,.commit,.fetchedAt,.responseHashes)' "$RUNNER_TEMP/accuracy/report.json" > "$RUNNER_TEMP/accuracy/new-rows"
           if cmp -s "$RUNNER_TEMP/accuracy/old-rows" "$RUNNER_TEMP/accuracy/new-rows"; then
             echo "Benchmark results are unchanged."
             exit 0

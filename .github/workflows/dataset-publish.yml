@@ -62,7 +62,7 @@ jobs:
           HF_DATASET: ${{ inputs.dataset }}
           HF_TOKEN: ${{ secrets.hf_token }}
           VERSION: ${{ inputs.version }}
-        run: bash tools/dataset-mirror.sh
+        run: bash tools/release/dataset-mirror.sh
 
   failure:
     needs: publish

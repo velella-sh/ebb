@@ -1,8 +1,8 @@
 import { purlIdentity } from "../../src/purl.js";
 import { isIsoDate, lifecycleEvents } from "../../src/registry.js";
 import { parseVers, validateVersVersions, versContains } from "../../src/vers.js";
-import { evidenceUrl } from "../new-rule-source.js";
-import { captureDay, validCaptureTimestamp } from "../archive-reference.js";
+import { evidenceUrl } from "../contrib/new-rule-source.js";
+import { captureDay, validCaptureTimestamp } from "../sources/archive-reference.js";
 
 export class FormError extends Error {}
 export function field(body: string) {

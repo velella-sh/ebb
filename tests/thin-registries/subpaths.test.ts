@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { registryRules } from "../../tools/rule-cases.js";
+import { registryRules } from "../../tools/rules/rule-cases.js";
 
 const knownPairs = new Map([
   ["pkg:npm/request vers:npm/*", ["npm.package.request.deprecated", "osv.npm.request"]],

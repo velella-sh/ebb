@@ -61,13 +61,13 @@ Build the tools from the release's source checkout. Replay uses only the release
 ```sh
 npm ci
 npm run build
-node dist/tools/dataset-export.js rebuild --rules /path/to/snapshot/rules.jsonl --out scratch/ebb-replay
+node dist/tools/release/dataset-export.js rebuild --rules /path/to/snapshot/rules.jsonl --out scratch/ebb-replay
 for table in /path/to/snapshot/counts-by-*.csv; do
   cmp "$table" "scratch/ebb-replay/${table##*/}"
 done
 ```
 
-To generate the flat files and counts again, use `node dist/tools/dataset-export.js snapshot --bundle BUNDLE --predictions PREDICTION_TABLE --out DIRECTORY`. Omit `--predictions` for historical bundles without a matching archived prediction table.
+To generate the flat files and counts again, use `node dist/tools/release/dataset-export.js snapshot --bundle BUNDLE --predictions PREDICTION_TABLE --out DIRECTORY`. Omit `--predictions` for historical bundles without a matching archived prediction table.
 
 ## Public archives
 

@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { checkText, headline, loadNumbers, measures, refresh, render, scan } from "../tools/docs-numbers.js";
-import { verifyPublic } from "../tools/docs-public.js";
+import { checkText, headline, loadNumbers, measures, refresh, render, scan } from "../tools/docs/docs-numbers.js";
+import { verifyPublic } from "../tools/docs/docs-public.js";
 import type { Report } from "../tools/accuracy/compare.js";
 const numbers = loadNumbers();
 

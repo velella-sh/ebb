@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { type DeclaredBadgeEntry, declaredBadgeEndpoint, renderDeclaredBadge } from "../tools/declared-badge.js";
+import { type DeclaredBadgeEntry, declaredBadgeEndpoint, renderDeclaredBadge } from "../tools/docs/declared-badge.js";
 import { writeDeclaredBadges } from "../tools/static-api/declared-badge.js";
 
 const declared = {

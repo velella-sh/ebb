@@ -48,7 +48,7 @@ jobs:
       - name: Generate the source report
         env:
           GH_TOKEN: ${{ github.token }}
-        run: node dist/tools/check-sources.js --out source-report.json --summary "$GITHUB_STEP_SUMMARY"
+        run: node dist/tools/sources/check-sources.js --out source-report.json --summary "$GITHUB_STEP_SUMMARY"
       - name: Heal relocated and unreachable sources
         if: github.ref == 'refs/heads/main' && !inputs.report_only
         env:
@@ -84,7 +84,7 @@ jobs:
       - uses: ./.github/actions/setup
       - run: npm run build --silent
       - name: Replay elapsed deadlines
-        run: node dist/tools/reverify.js --transitions --write --out "$RUNNER_TEMP/metrics/refresh/transitions.json"
+        run: node dist/tools/sources/reverify.js --transitions --write --out "$RUNNER_TEMP/metrics/refresh/transitions.json"
       - name: Publish verified time transitions
         env:
           EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}

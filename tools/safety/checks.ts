@@ -1,7 +1,7 @@
 import { spawnSync } from "node:child_process";
 import { appendFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
-import { runChangedRules } from "../changed-rules.js";
+import { runChangedRules } from "../rules/changed-rules.js";
 import { checkAccuracy } from "./accuracy.js";
 import { checkCanary } from "./canary.js";
 import { changedFiles, git } from "./git.js";

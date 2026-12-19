@@ -3,7 +3,7 @@ import { pathToFileURL } from "node:url";
 import { gateConfidence } from "../../src/confidence.js";
 import { validateRegistryV2, type RegistryV2Rule } from "../../src/registry.js";
 import { renderPromotion } from "../importers/promote.js";
-import { registryRules } from "../rule-cases.js";
+import { registryRules } from "../rules/rule-cases.js";
 import { recordMachineTrail } from "../rule-checks/machine/backfill.js";
 import { machineGates, type GateRun } from "../rule-checks/machine/run.js";
 import { changedFiles, git } from "../safety/git.js";

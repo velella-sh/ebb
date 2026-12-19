@@ -1,3 +1,4 @@
+import { metric } from "../metrics/header.js";
 // Rank checkout gaps by urgency, linked open issues and cited primary evidence.
 // A known boundary contributes 366 - min(365, max(0, UTC days until it)).
 // Add 10 per distinct linked open issue (up to 10 issues) and 1 for an evidence URL.
@@ -13,7 +14,7 @@ import { DEFAULT_MAX_REVIEW_AGE_DAYS, isIsoDate, type RegistryV2, validateRegist
 import { extractCandidateRuleId } from "../importers/candidate-issues.js";
 import { diffDrafts, loadAcknowledged, type Acknowledged } from "../importers/diff.js";
 import type { DraftRegistry } from "../importers/types.js";
-import { issueField } from "../new-product-triage.js";
+import { issueField } from "../contrib/new-product-triage.js";
 import { buildGaps, type Gap, type ProductRequest, type SourceHealth } from "./gaps.js";
 import type { ExpectedLine, ExpectedRuntime } from "./runtimes.js";
 import { loadExpectedRuntimes } from "./runtimes.js";
@@ -235,7 +236,7 @@ async function main(args: string[]) {
       "Usage: rank --as-of DAY --baseline FILE [--requests FILE] [--issues FILE] [--out FILE] [--top FILE]",
     );
   const registryFiles = BUNDLED_ECOSYSTEMS.map((ecosystem) => `${ecosystem}.json`);
-  const draftFiles = (await readdir("importer-drafts")).filter((file) => file.endsWith(".json")).sort();
+  const draftFiles = (await readdir("tests/fixtures/importer-reviews")).filter((file) => file.endsWith(".json")).sort();
   const lock = await readJson<{ sources: Record<string, { checkedAt: string; status: string; archiveUrl?: string }> }>(
     "registry/sources.lock.json",
   );
@@ -251,7 +252,10 @@ async function main(args: string[]) {
     ),
     runtimes: await loadExpectedRuntimes(),
     drafts: await Promise.all(
-      draftFiles.map(async (file) => ({ file, draft: await readJson<DraftRegistry>(join("importer-drafts", file)) })),
+      draftFiles.map(async (file) => ({
+        file,
+        draft: await readJson<DraftRegistry>(join("tests/fixtures/importer-reviews", file)),
+      })),
     ),
     inventory: await readJson<InventoryGap[]>("tools/coverage/inventory-gaps.json"),
     acknowledged: await loadAcknowledged(),
@@ -266,7 +270,7 @@ async function main(args: string[]) {
   if (values.top)
     await writeFile(
       values.top,
-      json({ asOf, checkout: values.checkout, ranked: result.rows.length, rows: result.top }),
+      json(metric({ asOf, checkout: values.checkout, ranked: result.rows.length, rows: result.top })),
     );
 }
 

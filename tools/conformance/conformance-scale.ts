@@ -1,0 +1,113 @@
+// Build the `scale` conformance profile: a deterministic 100,000-rule dataset and vectors that sample it.
+// The dataset is never committed. The conformance asset job generates it from the registry and this definition.
+import { readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+
+import { syntheticRegistries } from "../../bench/fixtures/synthetic.ts";
+import type { RegistryV2 as Registry, RegistryV2Rule as Rule } from "../../src/registry.js";
+
+export interface ScaleDefinition {
+  profile: string;
+  version: number;
+  seed: number;
+  rules: number;
+  samples: number;
+  asOf: string;
+}
+
+interface ScaleVector {
+  id: string;
+  ecosystem: string;
+  query: { purl: string; version: string; asOf: string };
+  expected: { status: "affected"; event: string; deadline: string | null; matchedRuleIds: string[] };
+}
+
+export interface ScaleProfile {
+  /** Registry documents keyed by ecosystem. */
+  registries: Map<string, Registry>;
+  vectors: { profile: string; version: number; seed: number; rules: number; asOf: string; vectors: ScaleVector[] };
+}
+
+export function readScaleDefinition(root: string): ScaleDefinition {
+  return JSON.parse(readFileSync(join(root, "conformance/profiles/scale.json"), "utf8")) as ScaleDefinition;
+}
+
+function generator(seed: number): () => number {
+  let state = seed >>> 0;
+  return () => {
+    state = (Math.imul(state, 1664525) + 1013904223) >>> 0;
+    return state / 2 ** 32;
+  };
+}
+
+function readRegistries(root: string): Registry[] {
+  return readdirSync(join(root, "registry"))
+    .filter((name) => name.endsWith(".json"))
+    .sort()
+    .map((name) => JSON.parse(readFileSync(join(root, "registry", name), "utf8")) as Registry)
+    .filter((registry) => registry.schemaVersion === "ebb.registry.v2" && registry.rules.length > 0);
+}
+
+// A version the rule's range includes, or undefined when the range has no simple lower bound.
+function versionInRange(vers: string): string | undefined {
+  const constraints = vers.slice(vers.indexOf("/") + 1).split("|");
+  if (constraints.some((constraint) => constraint.startsWith("!="))) return undefined;
+  const bound = constraints.find((constraint) => constraint.startsWith(">=") || /^=[^=<>]/u.test(constraint));
+  const version = bound?.replace(/^>?=/u, "");
+  // Skip encoded or build-metadata versions: they are not portable across version schemes.
+  return version && /^[A-Za-z0-9.-]+$/u.test(version) ? version : undefined;
+}
+
+// Derive the expected date directly from the sampled release line, independently of the reader.
+function sampleDeadline(rule: Rule, version: string): string | null {
+  const dates = rule["x-release-line-deadlines"];
+  if (!dates) return rule.deadline ?? null;
+  const [major, minor] = version.replace(/^v/iu, "").split(".");
+  const date = dates[`${Number(major)}.${Number(minor)}`] ?? dates[String(Number(major))];
+  return typeof date === "string" ? date : null;
+}
+
+export function buildScaleProfile(root: string, definition = readScaleDefinition(root)): ScaleProfile {
+  const originals = readRegistries(root);
+  const random = generator(definition.seed);
+  const registries = syntheticRegistries(
+    new Map(originals.map((registry) => [registry.ecosystem, registry])),
+    definition.rules,
+    definition.seed,
+  );
+
+  const all = [...registries.values()].flatMap((registry) =>
+    registry.rules.map((rule) => ({ rule, file: registry.ecosystem })),
+  );
+  const vectors: ScaleVector[] = [];
+  const stride = all.length / definition.samples;
+  for (let sample = 0; sample < definition.samples; sample++) {
+    // One seeded pick inside each stride spreads the samples across every ecosystem.
+    const start = Math.floor((sample + random()) * stride);
+    for (let offset = 0; offset < all.length; offset++) {
+      const { rule, file } = all[(start + offset) % all.length] as { rule: Rule; file: string };
+      // Only rules already in effect on the observation day, so every sample has one plain answer.
+      if (rule.provenance.observedAt > definition.asOf) continue;
+      if (rule.event === "scheduled-end-of-life" || (rule.deadline !== undefined && rule.deadline > definition.asOf))
+        continue;
+      // Source-usage and symbol-only rules do not give a component verdict.
+      if (rule["x-usage"]?.scope === "source" || rule.usage?.every(({ kind }) => kind === "symbol")) continue;
+      const version = versionInRange(rule.vers);
+      if (version === undefined) continue;
+      vectors.push({
+        id: `scale-${String(sample + 1).padStart(4, "0")}`,
+        ecosystem: file,
+        query: { purl: rule.purl, version, asOf: definition.asOf },
+        expected: {
+          status: "affected",
+          event: rule.event,
+          deadline: sampleDeadline(rule, version),
+          matchedRuleIds: [rule.id],
+        },
+      });
+      break;
+    }
+  }
+  const { profile, version, seed, rules, asOf } = definition;
+  return { registries, vectors: { profile, version, seed, rules, asOf, vectors } };
+}

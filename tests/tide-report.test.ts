@@ -8,8 +8,8 @@ import { describe, test } from "node:test";
 import { parse } from "yaml";
 import { appendReleaseLog, verifyReleaseLog } from "../src/data-release-log.js";
 import { type RegistryV2Rule } from "../src/registry.js";
-import { publishTideDiscussion } from "../tools/tide-discussion.js";
-import { renderTideCard, renderTideReport } from "../tools/tide-report.js";
+import { publishTideDiscussion } from "../tools/docs/tide-discussion.js";
+import { renderTideCard, renderTideReport } from "../tools/docs/tide-report.js";
 
 function log(...days: string[]) {
   return verifyReleaseLog(
@@ -365,7 +365,7 @@ fs.writeFileSync(path.join(out, "assets", "social", "index.png"), "png:" + args[
   });
 
   function cli(...args: string[]) {
-    return spawnSync(process.execPath, [resolve("dist/tools/tide-report.js"), ...args], { encoding: "utf8" });
+    return spawnSync(process.execPath, [resolve("dist/tools/docs/tide-report.js"), ...args], { encoding: "utf8" });
   }
 
   test("the CLI reports missing options, bad months and unreadable signed inputs", async () => {
@@ -445,7 +445,7 @@ registerHooks({
         [
           "--import",
           `data:text/javascript,${encodeURIComponent(preload)}`,
-          resolve("dist/tools/tide-report.js"),
+          resolve("dist/tools/docs/tide-report.js"),
           "--month",
           month,
           "--data-version",

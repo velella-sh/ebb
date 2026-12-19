@@ -1,3 +1,4 @@
+import { metricItems } from "../metrics/header.js";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { RuleLintIssue } from "../../src/rule-lint.js";
@@ -11,7 +12,7 @@ function remainingIdentities(): ReadonlySet<string> {
   if (listed) return listed;
   let entries: { purl: string; reasonClass?: string }[];
   try {
-    entries = JSON.parse(readFileSync(join(process.cwd(), "metrics/purl/remaining.json"), "utf8"));
+    entries = metricItems(readFileSync(join(process.cwd(), "metrics/purl/remaining.json"), "utf8"));
   } catch (error) {
     // A checkout without the inventory (for example a review sandbox) lists no exceptions.
     if ((error as NodeJS.ErrnoException).code === "ENOENT") return new Set();

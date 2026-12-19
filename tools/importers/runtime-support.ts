@@ -3,7 +3,7 @@ import type { CompatibilityRow, CompatibilityTable } from "../../src/compat.js";
 import { parsePurl, purlIdentity } from "../../src/purl.js";
 import { fileURLToPath } from "node:url";
 import { formatVers, type VersConstraint, versionScheme } from "../../src/vers.js";
-import { loadRegistries } from "../check-sources.js";
+import { loadRegistries } from "../sources/check-sources.js";
 import { isoDate } from "./canonical.js";
 import { nodeEnginesVers, requiresPythonVers } from "./compat-ranges.js";
 import { fetchJson, type ImporterContext, type CompatibilityImporterOutput } from "./types.js";

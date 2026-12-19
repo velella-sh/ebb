@@ -30,7 +30,7 @@ for (const [name, vers, line, heading] of [
 
 import { readFileSync } from "node:fs";
 import { gunzipSync } from "node:zlib";
-import { registryRules } from "../../tools/rule-cases.js";
+import { registryRules } from "../../tools/rules/rule-cases.js";
 
 test("recorded vendor documents expose the expected line and deadline", async () => {
   const rules = await registryRules(".");

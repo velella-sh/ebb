@@ -3,7 +3,7 @@ import type { RegistryV2 } from "../../src/registry.js";
 // Growth scenarios for the 0.2.3 importer cohorts. Most added rules are package
 // flags. Vendor feeds expand existing coverage, with Maven/PyPI stored under
 // java/python and NuGet/Packagist under dotnet/php.
-export const importerGrowth: Readonly<Record<string, number>> = {
+const importerGrowth: Readonly<Record<string, number>> = {
   npm: 3000,
   python: 400,
   java: 400,

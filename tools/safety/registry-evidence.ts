@@ -1,3 +1,4 @@
+import { metric } from "../metrics/header.js";
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -10,7 +11,7 @@ import { nugetVersions } from "../importers/nuget-deprecation.js";
 import { readRecording } from "../importers/recording.js";
 import { liveContext } from "../importers/run.js";
 import type { DraftRegistry, FetchOptions } from "../importers/types.js";
-import { caseMatcher, type RuleCase } from "../rule-cases.js";
+import { caseMatcher, type RuleCase } from "../rules/rule-cases.js";
 import { matchingClaimReferences, recordsClaim, type Capture } from "../rule-checks/machine/claim.js";
 import { readGateEvidence, saveGateEvidence, type GateEvidence } from "../rule-checks/machine/recording.js";
 import { nugetInventory, recordsSuccessor, successorEvidenceUrls } from "../rule-checks/machine/successor.js";
@@ -225,7 +226,7 @@ export async function prepareRegistryEvidence(
         }));
       if (coverage) {
         coverage.coverage = registryRestCoverage(coverage.measurements, rules);
-        await writeFile(join(root, REGISTRIES_REST_PATH), JSON.stringify(coverage, null, 2) + "\n");
+        await writeFile(join(root, REGISTRIES_REST_PATH), JSON.stringify(metric(coverage), null, 2) + "\n");
       }
       await writeFile(join(directory, "archive-head"), `${archive}\n`);
     },

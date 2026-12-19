@@ -50,7 +50,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           branch=automation/scorecard-watch
-          if git diff --quiet -- metrics/scorecard.json docs/scorecard.md; then exit 0; fi
+          if git diff --quiet -- metrics/scorecard/latest.json docs/scorecard.md; then exit 0; fi
           gh auth setup-git
           git switch -c "$branch"
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \

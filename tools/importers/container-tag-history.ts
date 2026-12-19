@@ -1,6 +1,6 @@
 import { readFile } from "node:fs/promises";
 import { isIsoDate, type RegistryV2Rule } from "../../src/registry.js";
-import { hasArchiveReference, matchesCaptureSource, replayTimestamp } from "../archive-reference.js";
+import { hasArchiveReference, matchesCaptureSource, replayTimestamp } from "../sources/archive-reference.js";
 import { draftEndedImageLines, endedImageLines, type ImageMapping, type ImageTagSnapshot } from "./container-tags.js";
 import type { ImporterOutput } from "./types.js";
 

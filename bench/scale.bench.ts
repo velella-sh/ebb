@@ -4,9 +4,9 @@ import { mkdirSync, mkdtempSync, renameSync, rmSync, writeFileSync } from "node:
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { packRelease } from "../tools/pack-minify.js";
-import { registryBytes } from "../tools/size-budget.js";
-import { packRegistry } from "../tools/pack-registry.js";
+import { packRelease } from "../tools/build/pack-minify.js";
+import { registryBytes } from "../tools/bench/size-budget.js";
+import { packRegistry } from "../tools/build/pack-registry.js";
 import { readRegistries, syntheticRegistries } from "./fixtures/scale.js";
 
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";

@@ -1,3 +1,4 @@
+import { metric } from "../../tools/metrics/header.js";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -6,7 +7,7 @@ import { test } from "node:test";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { REGISTRY_V2_SCHEMA_VERSION, type RegistryV2 } from "../../src/registry.js";
 import { lintRuleFiles } from "../../src/rule-lint.js";
-import { hasArchiveReference } from "../../tools/archive-reference.js";
+import { hasArchiveReference } from "../../tools/sources/archive-reference.js";
 import { measurePypiInactive, selectionForPypiObservations } from "../../tools/coverage/pypi-inactive.js";
 import { diffDrafts } from "../../tools/importers/diff.js";
 import type { PypiObservations } from "../../tools/importers/pypi-audit.js";
@@ -17,8 +18,8 @@ test("both PyPI review batches lint and each recorded flag has a registry rule",
   t.after(() => rm(directory, { recursive: true, force: true }));
   const readJson = async (path: string) => JSON.parse(await readFile(path, "utf8"));
   const [inactive, status, registry, capture, coverage, schema] = await Promise.all([
-    readJson("importer-drafts/pypi-inactive-review-sample.json") as Promise<DraftRegistry>,
-    readJson("importer-drafts/pypi-status-review-sample.json") as Promise<DraftRegistry>,
+    readJson("tests/fixtures/importer-reviews/pypi-inactive-review-sample.json") as Promise<DraftRegistry>,
+    readJson("tests/fixtures/importer-reviews/pypi-status-review-sample.json") as Promise<DraftRegistry>,
     readJson("registry/python.json") as Promise<RegistryV2>,
     readJson("metrics/coverage/pypi-inactive-observations.json") as Promise<PypiObservations>,
     readJson("metrics/coverage/pypi-inactive.json"),
@@ -27,7 +28,7 @@ test("both PyPI review batches lint and each recorded flag has a registry rule",
   assert.ok(capture.selection);
   const selection = await selectionForPypiObservations(capture);
   const measured = measurePypiInactive(selection, capture.date, capture.observations, registry);
-  assert.deepEqual(measured, coverage);
+  assert.deepEqual(metric(measured), coverage);
   assert.equal(measured.checked, 5000);
   assert.equal(measured.selected, 5000);
   assert.equal(measured.complete, false);

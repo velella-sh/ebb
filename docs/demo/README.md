@@ -40,6 +40,6 @@ sudo apt update && sudo apt install vhs
    npm pack @velella/ebb@0.2.1
    export EBB_QUICKSTART_TARBALL="$PWD/velella-ebb-0.2.1.tgz"
    vhs docs/demo/terminal.tape
-   node dist/tools/quickstart-time.js recording --out docs/demo/terminal.svg
+   node dist/tools/bench/quickstart-time.js recording --out docs/demo/terminal.svg
    ```
 3. Verify that the generated `docs/demo/terminal.svg` is under 2 MB.

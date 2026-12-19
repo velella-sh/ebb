@@ -201,7 +201,9 @@ test("registered importers replay every provider in both target registries", asy
 });
 
 test("verified archived sample stays pending and preserves the exact event dates", async () => {
-  const samples = JSON.parse(await readFile("importer-drafts/managed-versions-archive-sample.json", "utf8")) as {
+  const samples = JSON.parse(
+    await readFile("tests/fixtures/importer-reviews/managed-versions-archive-sample.json", "utf8"),
+  ) as {
     row: string;
     standard: string;
     extended: string;

@@ -214,7 +214,10 @@ test("historical review drafts preserve archived line-scoped aliases and record 
       },
     },
   );
-  assert.equal(await readFile("importer-drafts/container-tags.json", "utf8"), `${JSON.stringify(output, null, 2)}\n`);
+  assert.equal(
+    await readFile("tests/fixtures/importer-reviews/container-tags.json", "utf8"),
+    `${JSON.stringify(output, null, 2)}\n`,
+  );
   assert.equal(evidence.observations.length, 6);
   assert.equal(output.rules.length, 5);
   assert.match(output.notes.join("\n"), /golang:1.21: existing container.golang.*disagrees/);

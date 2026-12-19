@@ -26,8 +26,8 @@ Build Ebb and run the audit to list the outstanding rules, with the supporting U
 
 :::terminal
 $ npm run build
-$ node dist/tools/deadline-audit.js
-$ node dist/tools/deadline-audit.js --json
+$ node dist/tools/rules/deadline-audit.js
+$ node dist/tools/rules/deadline-audit.js --json
 :::
 
 For reviewed examples of the date policy:

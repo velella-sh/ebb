@@ -88,7 +88,13 @@ test("the same build from the command line is identical too", async () => {
   const directory = await mkdtemp(join(tmpdir(), "ebb-bundle-cli-"));
   roots.push(directory);
   const run = (out: string) =>
-    execute(process.execPath, [resolve("dist/tools/build-data-bundle.js"), "--created-at", createdAt, "--out", out]);
+    execute(process.execPath, [
+      resolve("dist/tools/release/build-data-bundle.js"),
+      "--created-at",
+      createdAt,
+      "--out",
+      out,
+    ]);
   await run(join(directory, "a.json"));
   await run(join(directory, "nested", "b.json"));
   assert.equal(
@@ -96,7 +102,7 @@ test("the same build from the command line is identical too", async () => {
     await readFile(join(directory, "nested", "b.json"), "utf8"),
   );
   await assert.rejects(
-    execute(process.execPath, [resolve("dist/tools/build-data-bundle.js")]),
+    execute(process.execPath, [resolve("dist/tools/release/build-data-bundle.js")]),
     (error: { stderr: string }) => /--created-at is required/.test(error.stderr),
   );
 });

@@ -1,3 +1,4 @@
+import { metric } from "../metrics/header.js";
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { purlIdentity } from "../../src/purl.js";
@@ -45,7 +46,7 @@ export function packagistCoverage(selection: ReturnType<typeof parseSelection>, 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const selection = parseSelection(JSON.parse(await readFile(PACKAGIST_SELECTION_FILE, "utf8")) as unknown);
   const registry = validateRegistryV2(JSON.parse(await readFile("registry/php.json", "utf8")) as unknown);
-  const report = `${JSON.stringify(packagistCoverage(selection, registry.rules), null, 2)}\n`;
+  const report = `${JSON.stringify(metric(packagistCoverage(selection, registry.rules)), null, 2)}\n`;
   const output = process.argv[2];
   if (output) await writeFile(output, report);
   else process.stdout.write(report);

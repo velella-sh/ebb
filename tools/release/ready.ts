@@ -221,7 +221,7 @@ export function collect(now: number, milestoneTitle: string, repository: string)
     };
     return runs.check_runs;
   });
-  const scorecard = attempt(() => JSON.parse(readFileSync("metrics/scorecard.json", "utf8")) as unknown);
+  const scorecard = attempt(() => JSON.parse(readFileSync("metrics/scorecard/latest.json", "utf8")) as unknown);
   const apiCheckPassed = attempt(() => {
     execFileSync("npm", ["run", "api:check", "--silent"], { stdio: "ignore" });
     return true;

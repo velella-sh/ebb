@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { test } from "node:test";
 import { decodeRegistry } from "../../src/packed/compact-registry.js";
-import { packRelease } from "../../tools/pack-minify.js";
+import { packRelease } from "../../tools/build/pack-minify.js";
 import { packageTarball } from "../package-tarball.js";
 
 test("packing compacts JavaScript while preserving script directives, JSON values, and signed prediction bytes", () => {

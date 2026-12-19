@@ -124,7 +124,7 @@ jobs:
           if [[ "$CANDIDATE" == true ]]; then
             args=(--tarball "$RUNNER_TEMP/velella-ebb-$PACKAGE_VERSION.tgz")
           fi
-          node dist/tools/quickstart-time.js collect --version "$PACKAGE_VERSION" --out "$MEASUREMENT" "${args[@]}"
+          node dist/tools/bench/quickstart-time.js collect --version "$PACKAGE_VERSION" --out "$MEASUREMENT" "${args[@]}"
         shell: bash
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -165,7 +165,7 @@ jobs:
         with:
           version: v0.12.1
           path: docs/demo/terminal.tape
-      - run: node dist/tools/quickstart-time.js recording --out docs/demo/terminal.svg
+      - run: node dist/tools/bench/quickstart-time.js recording --out docs/demo/terminal.svg
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: quickstart-recording
@@ -201,11 +201,11 @@ jobs:
           cp quickstart-artifacts/quickstart-recording/terminal.svg docs/demo/terminal.svg
           args=()
           if [[ "$CANDIDATE" == true ]]; then args=(--candidate); fi
-          node dist/tools/quickstart-time.js report "$RUNNER_TEMP/quickstart" "${args[@]}" \
+          node dist/tools/bench/quickstart-time.js report "$RUNNER_TEMP/quickstart" "${args[@]}" \
             --budget metrics/quickstart/budget.json \
             --version "$PACKAGE_VERSION" --date "$DAY" --run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
             --recording /ebb/demo/terminal.svg --out "metrics/quickstart/$DAY.json"
-          node dist/tools/quickstart-time.js render "metrics/quickstart/$DAY.json"
+          node dist/tools/bench/quickstart-time.js render "metrics/quickstart/$DAY.json"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: quickstart-preview
@@ -261,7 +261,7 @@ jobs:
           report="metrics/quickstart/$DAY.json"
           cp "$RUNNER_TEMP/quickstart-preview/$report" "$report"
           cp "$RUNNER_TEMP/quickstart-preview/docs/demo/terminal.svg" docs/demo/terminal.svg
-          node dist/tools/quickstart-time.js render "$report"
+          node dist/tools/bench/quickstart-time.js render "$report"
           git add "$report" docs/QUICKSTART.md docs/benchmarks.md docs/demo/terminal.svg
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Record npm quickstart timings for $DAY"

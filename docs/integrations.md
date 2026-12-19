@@ -54,7 +54,7 @@ ref=25507d104e311a702e2328de5c688100400fa62a
 git show "${ref}:registry/github-actions.json" |
   jq '[.rules[] | select(.purl | startswith("pkg:github/"))] |
       {rules: length, identities: (map(.purl) | unique | length)}'
-node dist/tools/purl-audit.js --ref "$ref" --json |
+node dist/tools/purl/purl-audit.js --ref "$ref" --json |
   jq '.rows | map(select(.class == "no-confirmed-type")) | group_by(.reason) |
       map({reason: .[0].reason, identities: length, rules: (map(.rules) | add)})'
 ```

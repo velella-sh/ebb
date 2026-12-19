@@ -1,10 +1,11 @@
+import { metric } from "../metrics/header.js";
 import { liveContext } from "./kit/http.js";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { RegistryV2Rule } from "../../src/registry.js";
-import { loadRegistries } from "../check-sources.js";
-import { storeDeclarationWithdrawal } from "../refresh-retirement.js";
+import { loadRegistries } from "../sources/check-sources.js";
+import { storeDeclarationWithdrawal } from "../sources/refresh-retirement.js";
 import { type DeclaredIndexEntry, planWithdrawals, readDeclarationIndex, type Withdrawal } from "./declared-index.js";
 import { promoteDeclared, type DeclaredPromotion } from "./declared-promote.js";
 import type { DraftRegistry } from "./types.js";
@@ -34,7 +35,7 @@ export async function recordWeeklyCount(root: string, entries: readonly Declared
     a.week.localeCompare(b.week),
   );
   await mkdir(join(root, "metrics/declared"), { recursive: true });
-  await writeFile(path, `${JSON.stringify({ ...current, weeks }, null, 2)}\n`);
+  await writeFile(path, `${JSON.stringify(metric({ ...current, weeks }), null, 2)}\n`);
   return projects;
 }
 

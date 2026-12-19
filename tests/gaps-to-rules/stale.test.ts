@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import rules from "../../src/data/ecosystems/rust.js";
 import { stale } from "../../src/index.js";
-import { hasArchiveReference } from "../../tools/archive-reference.js";
+import { hasArchiveReference } from "../../tools/sources/archive-reference.js";
 
 const date = "2026-12-05";
 

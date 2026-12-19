@@ -6,9 +6,9 @@ import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { readRegistries, syntheticRegistries } from "../bench/fixtures/scale.js";
 import { decodeRegistry } from "../src/packed/compact-registry.js";
-import { encodeRegistry } from "../tools/pack-compact.js";
-import { packRelease } from "../tools/pack-minify.js";
-import { caseMatcher, readCases } from "../tools/rule-cases.js";
+import { encodeRegistry } from "../tools/build/pack-compact.js";
+import { packRelease } from "../tools/build/pack-minify.js";
+import { caseMatcher, readCases } from "../tools/rules/rule-cases.js";
 
 test("the compact format round-trips the registry and deterministic 30,000-rule fixtures", async () => {
   const full = readRegistries();

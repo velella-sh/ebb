@@ -1,3 +1,4 @@
+import { metric } from "../metrics/header.js";
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { setTimeout as delay } from "node:timers/promises";
@@ -183,7 +184,7 @@ async function main(args: string[]) {
         ),
       }),
   };
-  const formatted = `${JSON.stringify(output, null, 2)}\n`;
+  const formatted = `${JSON.stringify(metric(output), null, 2)}\n`;
   if (values.out) await writeFile(values.out, formatted);
   else process.stdout.write(formatted);
 }

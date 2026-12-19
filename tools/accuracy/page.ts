@@ -1,3 +1,4 @@
+import { metricItems } from "../metrics/header.js";
 import { readFile, writeFile } from "node:fs/promises";
 import { basename } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -90,6 +91,6 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   if (!reportPath) throw new Error("Usage: node dist/tools/accuracy/page.js <report.json>");
   const page = await readFile("docs/accuracy.md", "utf8");
   const report = JSON.parse(await readFile(reportPath, "utf8")) as Report;
-  const triage = JSON.parse(await readFile("metrics/accuracy/triage.json", "utf8")) as Judgment[];
+  const triage = metricItems(await readFile("metrics/accuracy/triage.json", "utf8")) as Judgment[];
   await writeFile("docs/accuracy.md", renderPage(page, report, basename(reportPath), triage));
 }

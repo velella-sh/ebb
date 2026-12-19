@@ -1,6 +1,6 @@
 import { test } from "node:test";
-import { packRelease } from "../tools/pack-minify.js";
-import { timeTransition } from "../tools/transitions.js";
+import { packRelease } from "../tools/build/pack-minify.js";
+import { timeTransition } from "../tools/sources/transitions.js";
 
 import assert from "node:assert/strict";
 import { execFileSync, spawn, type ChildProcessWithoutNullStreams } from "node:child_process";

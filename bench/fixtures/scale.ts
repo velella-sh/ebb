@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { decodeRegistry } from "../../src/packed/compact-registry.js";
 import { BUNDLED_ECOSYSTEMS } from "../../src/data/ecosystems.js";
-export { importerGrowth, syntheticRegistries } from "./synthetic.js";
+export { syntheticRegistries } from "./synthetic.js";
 import type { RegistryV2 } from "../../src/registry.js";
 
 export function readRegistries(root = "."): Map<string, RegistryV2> {

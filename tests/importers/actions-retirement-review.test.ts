@@ -4,13 +4,16 @@ import { test } from "node:test";
 
 import { createEbb } from "../../src/create.js";
 import { validateRegistryV2 } from "../../src/registry.js";
-import { hasArchiveReference, matchesCaptureSource } from "../../tools/archive-reference.js";
+import { hasArchiveReference, matchesCaptureSource } from "../../tools/sources/archive-reference.js";
 import { DRAFT_REVIEWER, type DraftRegistry } from "../../tools/importers/types.js";
 
 test("verified retirement samples remain pending while their evidence and exact matching are replayable", async () => {
   const drafts = await Promise.all(
     ["actions-archived", "runner-images"].map(
-      async (name) => JSON.parse(await readFile(`importer-drafts/${name}-review-sample.json`, "utf8")) as DraftRegistry,
+      async (name) =>
+        JSON.parse(
+          await readFile(`tests/fixtures/importer-reviews/${name}-review-sample.json`, "utf8"),
+        ) as DraftRegistry,
     ),
   );
   const registry = validateRegistryV2({

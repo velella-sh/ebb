@@ -36,7 +36,7 @@ jobs:
       - name: Rebuild public metrics from the published data tag
         env:
           GH_TOKEN: ${{ github.token }}
-        run: bash tools/docs-release.sh check "$(jq -er .version docs/_data/numbers.json)"
+        run: bash tools/docs/docs-release.sh check "$(jq -er .version docs/_data/numbers.json)"
       - name: Compare public snapshots with the pull request base
         if: github.event_name == 'pull_request'
         env:
@@ -151,9 +151,9 @@ jobs:
           retention-days: 90
           overwrite: true
       # Reuse the build from npm run check. Monitoring E2E validates OpenMetrics with promtool.
-      - run: node dist/tools/changed-rules.js --all
+      - run: node dist/tools/rules/changed-rules.js --all
       - name: Check documentation links
-        run: node dist/tools/markdown.js --check-internal
+        run: node dist/tools/docs/markdown.js --check-internal
       - run: npm run lint:unused
       - name: Check API report
         run: node_modules/.bin/api-extractor run --print-api-report-diff
@@ -178,7 +178,7 @@ jobs:
         run: |
           report="$RUNNER_TEMP/ebb-size-report.txt"
           status=0
-          node dist/tools/size.js > "$report" 2>&1 || status=$?
+          node dist/tools/bench/size.js > "$report" 2>&1 || status=$?
           cat "$report"
           {
             echo '### Package Size Report'

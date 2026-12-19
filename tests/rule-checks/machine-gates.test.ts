@@ -1,3 +1,4 @@
+import { metric } from "../../tools/metrics/header.js";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -9,7 +10,7 @@ import { test } from "node:test";
 import { REGISTRY_V2_SCHEMA_VERSION, validateRegistryV2, type RegistryV2Rule } from "../../src/registry.js";
 import { readCalendars } from "../../tools/importers/managed-calendars.js";
 import { managedCalendarEvidence } from "../../tools/rule-checks/machine/managed.js";
-import { loadRegistries } from "../../tools/check-sources.js";
+import { loadRegistries } from "../../tools/sources/check-sources.js";
 import { gateSets, gateVersion, requiredGates } from "../../tools/rule-checks/gates.js";
 import { recordMachineTrail } from "../../tools/rule-checks/machine/backfill.js";
 import { recordedClaimPointers, registryClaim, type Capture } from "../../tools/rule-checks/machine/claim.js";
@@ -303,19 +304,19 @@ test("Debian package claims require both matching archives and the exact range a
 test("changes to gate logic require a new version and fingerprint", async () => {
   const files = [
     "src/evidence-gates.ts",
-    "tools/extension-copy.ts",
+    "tools/contracts/extension-copy.ts",
     "tools/rule-checks/gates.ts",
     "tools/rule-checks/machine/claim.ts",
     "tools/rule-checks/machine/run.ts",
     "tools/rule-checks/machine/vendor.ts",
-    "tools/source-independence.ts",
+    "tools/sources/source-independence.ts",
     "tools/rule-checks/machine/drafts.ts",
     "tools/rule-checks/machine/successor.ts",
     "tools/rule-checks/machine/managed.ts",
     "tools/importers/managed-calendars.ts",
     "tools/importers/rustsec.ts",
     "tools/rule-checks/trail.ts",
-    "tools/rule-cases.ts",
+    "tools/rules/rule-cases.ts",
     "tools/importers/java-2.ts",
     "tools/importers/go-retract.ts",
     "tools/importers/container-tags.ts",
@@ -331,7 +332,8 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/importers/adopt.ts",
   ];
   const digests: Record<string, string> = {
-    "ebb-gates@21": "e75391c29f8e59079b5fdba4356ea7d24b216b8eb0c8807385d65e9783be96ca",
+    // #2304 changed only relative import paths in the gate sources.
+    "ebb-gates@21": "907b6445079ed50e0da84a6c6113fef04b772be9cfc28b553fc6fe67d4905cf9",
     "ebb-gates@20": "215d0271c9f531c486e87a485a7481df99cf4564e46dc99d9b801fdbd3fa1e1c",
     "ebb-gates@19": "63d618e4b55bc7fa5b144b4d06c2b27147e837df9282f0ec57193dd42a4422e5",
     "ebb-gates@18": "17e2c4e69cd4d4bbcbee6763cf1e836a1271e21ed148b7c364b53857dff96a23",
@@ -646,7 +648,7 @@ test("required outcomes are recomputed before a recorded trail can approve a rul
       }),
     );
     const cli = (...args: string[]) =>
-      spawnSync(process.execPath, [resolve("dist/tools/review-trail.js"), "--at", at, ...args], {
+      spawnSync(process.execPath, [resolve("dist/tools/rules/review-trail.js"), "--at", at, ...args], {
         cwd: root,
         encoding: "utf8",
       });
@@ -663,7 +665,10 @@ test("required outcomes are recomputed before a recorded trail can approve a rul
     const written = validateRegistryV2(await readFile(registryFile, "utf8"));
     assert.equal(written.rules[0]?.provenance.reviewer, gateVersion);
     assert.equal(written.rules[0]?.confidence, "confirmed");
-    assert.deepEqual(JSON.parse(await readFile(join(root, "metrics/gates/baseline.json"), "utf8")), result.summary);
+    assert.deepEqual(
+      JSON.parse(await readFile(join(root, "metrics/gates/baseline.json"), "utf8")),
+      metric(result.summary),
+    );
     const confidence = JSON.parse(await readFile(join(root, "metrics/confidence/before-after.json"), "utf8"));
     assert.deepEqual(confidence.after, { confirmed: 1, likely: 0, tentative: 1 });
     assert.equal(confidence.registryFlagsLikelyToConfirmed, 1);

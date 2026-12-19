@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { partitionTests, runTests, updateFlakes } from "../tools/flaky.js";
+import { partitionTests, runTests, updateFlakes } from "../tools/testing/flaky.js";
 
 test("a flaky test becomes overdue on day 14 and retires after a clean stretch", () => {
   const retry = { test: { name: "test", passed_on_attempt: 1 } };

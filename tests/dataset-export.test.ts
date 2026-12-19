@@ -5,7 +5,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 import { buildDataBundle, serializeDataBundle, sha256Hex } from "../src/data-bundle.js";
-import { exportDataset, main, rebuildAggregates } from "../tools/dataset-export.js";
+import { exportDataset, main, rebuildAggregates } from "../tools/release/dataset-export.js";
 
 const bundle = await buildDataBundle({ createdAt: "2026-12-02T10:00:00Z", minimumEbbVersion: "0.2.1" });
 const bundleText = serializeDataBundle(bundle);

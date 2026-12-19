@@ -1,0 +1,5322 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-19T15:08:13Z",
+  "commit": "12dc4d6c308d20f40b1b67fcdbabd3e6543bfc5c",
+  "tools": [
+    {
+      "path": "tools/accuracy/compare.ts",
+      "callers": [
+        ".github/workflows/accuracy-bench.yml",
+        "docs/accuracy.md",
+        "tests/accuracy/compare.test.ts",
+        "tests/accuracy/issues.test.ts",
+        "tests/accuracy/page.test.ts",
+        "tests/docs-numbers.test.ts",
+        "tests/safety/policy.test.ts",
+        "tools/accuracy/issues.ts",
+        "tools/accuracy/page.ts",
+        "tools/docs/docs-numbers.ts",
+        "tools/docs/docs-release.sh",
+        "tools/safety/accuracy.ts"
+      ],
+      "folder": "tools/accuracy",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/accuracy/ebb-side.ts",
+      "callers": [
+        "tests/accuracy/compare.test.ts",
+        "tests/accuracy/ebb-side.test.ts",
+        "tools/accuracy/compare.ts"
+      ],
+      "folder": "tools/accuracy",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/accuracy/fetch.ts",
+      "callers": [
+        ".github/workflows/accuracy-bench.yml",
+        "docs/accuracy.md",
+        "tests/accuracy-cli.test.ts",
+        "tests/accuracy/compare.test.ts",
+        "tests/accuracy/ebb-side.test.ts",
+        "tests/accuracy/fetch.test.ts",
+        "tools/accuracy/compare.ts",
+        "tools/accuracy/ebb-side.ts",
+        "tools/accuracy/page.ts"
+      ],
+      "folder": "tools/accuracy",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/accuracy/issues.ts",
+      "callers": [
+        ".github/workflows/accuracy-bench.yml",
+        "tests/accuracy-cli.test.ts",
+        "tests/accuracy/issues.test.ts"
+      ],
+      "folder": "tools/accuracy",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/accuracy/page.ts",
+      "callers": [
+        ".github/workflows/accuracy-bench.yml",
+        "docs/accuracy.md",
+        "tests/accuracy/page.test.ts",
+        "tools/accuracy/issues.ts"
+      ],
+      "folder": "tools/accuracy",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/bench/bench-compare.ts",
+      "callers": [
+        ".github/workflows/bench.yml",
+        "tests/bench-compare.test.ts"
+      ],
+      "folder": "tools/bench",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/bench/bundle-size.ts",
+      "callers": [
+        "tests/edge/edge.test.ts",
+        "tests/subpaths.test.ts",
+        "tools/safety/importer.ts"
+      ],
+      "folder": "tools/bench",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/bench/cutoff-report.ts",
+      "callers": [
+        ".github/workflows/cutoff-record.yml",
+        ".github/workflows/cutoff-report.yml",
+        "docs/cutoff-report.md",
+        "evals/cutoff/README.md",
+        "tests/cutoff/public.test.ts",
+        "tests/cutoff/report.test.ts"
+      ],
+      "folder": "tools/bench",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/bench/eval-agents.ts",
+      "callers": [
+        ".github/workflows/agent-evals.yml",
+        "package.json#eval:agents"
+      ],
+      "folder": "tools/bench",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/bench/mcp-start-baseline.ts",
+      "callers": [
+        "bench/mcp-start.bench.ts",
+        "tests/mcp-start-bench.test.ts",
+        "tools/bench/mcp-start-ci-check.ts"
+      ],
+      "folder": "tools/bench",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/bench/mcp-start-ci-check.ts",
+      "callers": [
+        "bench/BASELINE.md",
+        "package.json#bench",
+        "tests/mcp-start-bench.test.ts"
+      ],
+      "folder": "tools/bench",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/bench/quickstart-time.ts",
+      "callers": [
+        ".github/workflows/quickstart-time.yml",
+        "docs/demo/README.md",
+        "tests/quickstart/cli-lazy.test.ts",
+        "tests/quickstart/render.test.ts",
+        "tests/quickstart/startup-trace.test.ts"
+      ],
+      "folder": "tools/bench",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/bench/size-budget.ts",
+      "callers": [
+        ".github/workflows/release.yml",
+        "bench/scale.bench.ts",
+        "tests/package-diet/published.test.ts",
+        "tests/size.test.ts",
+        "tools/bench/size.ts",
+        "tools/safety/importer.ts"
+      ],
+      "folder": "tools/bench",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/bench/size.ts",
+      "callers": [
+        ".github/workflows/ci.yml",
+        "package.json#size",
+        "tests/package-diet/groups.test.ts",
+        "tests/package-diet/published.test.ts",
+        "tests/size.test.ts",
+        "tools/safety/importer.ts"
+      ],
+      "folder": "tools/bench",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/build/annotate-jsr-types.ts",
+      "callers": [
+        "package.json#build"
+      ],
+      "folder": "tools/build",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/build/build-ecosystem-modules.ts",
+      "callers": [
+        "package.json#build",
+        "package.json#build:ecosystems"
+      ],
+      "folder": "tools/build",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/build/pack-compact.ts",
+      "callers": [
+        "tests/pack-compact.test.ts",
+        "tools/build/pack-registry.ts"
+      ],
+      "folder": "tools/build",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/build/pack-minify.ts",
+      "callers": [
+        "bench/scale.bench.ts",
+        "package.json#pack:release",
+        "tests/pack-compact.test.ts",
+        "tests/package-diet/published.test.ts",
+        "tests/package-diet/staging.test.ts",
+        "tests/package-tarball.ts",
+        "tests/packed-trail.test.ts",
+        "tools/bench/size-budget.ts",
+        "tools/bench/size.ts",
+        "tools/build/verify-packed-archives.ts",
+        "tools/contracts/subpaths.ts",
+        "tools/contrib/proof.ts",
+        "tools/safety/importer.ts"
+      ],
+      "folder": "tools/build",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/build/pack-registry.ts",
+      "callers": [
+        "bench/scale.bench.ts",
+        "tests/data-loader-lazy.test.ts",
+        "tools/build/pack-minify.ts"
+      ],
+      "folder": "tools/build",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/build/verify-packed-archives.ts",
+      "callers": [
+        "docs/source-heal.md"
+      ],
+      "folder": "tools/build",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/cards/render.ts",
+      "callers": [
+        "tests/cards/output.test.ts",
+        "tests/cards/render.test.ts",
+        "tools/static-api/cards.ts"
+      ],
+      "folder": "tools/cards",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/ci-pins/install-ebb.sh",
+      "callers": [
+        ".github/workflows/_e2e.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml",
+        ".github/workflows/validate-action.yml"
+      ],
+      "folder": "tools/ci-pins",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/conformance/capture-distribution.ts",
+      "callers": [
+        "conformance/fixtures/distribution/README.md"
+      ],
+      "folder": "tools/conformance",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/conformance/conformance-asset.ts",
+      "callers": [
+        ".github/workflows/conformance-asset.yml",
+        ".github/workflows/release.yml",
+        "tests/conformance-scale.test.ts",
+        "tests/conformance/asset.test.ts"
+      ],
+      "folder": "tools/conformance",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/conformance/conformance-scale.ts",
+      "callers": [
+        ".github/workflows/conformance-asset.yml",
+        "tests/conformance-scale.test.ts",
+        "tools/conformance/conformance-asset.ts"
+      ],
+      "folder": "tools/conformance",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/conformance/conformance-validator.ts",
+      "callers": [
+        ".github/workflows/validate-action.yml",
+        "package.json#build"
+      ],
+      "folder": "tools/conformance",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/conformance/distribution-vectors.py",
+      "callers": [
+        "conformance/fixtures/distribution/README.md"
+      ],
+      "folder": "tools/conformance",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/conformance/edge-inventory.ts",
+      "callers": [
+        "conformance/README.md"
+      ],
+      "folder": "tools/conformance",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/conformance/pep440-vectors.py",
+      "callers": [
+        "docs/pep440.md"
+      ],
+      "folder": "tools/conformance",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/contracts/api-audit.ts",
+      "callers": [
+        "docs/API-STABILITY.md",
+        "tests/exports/api-audit.test.ts",
+        "tests/exports/conventions.test.ts"
+      ],
+      "folder": "tools/contracts",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/contracts/check.ts",
+      "callers": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/release.yml",
+        "tests/contracts/diff.test.ts"
+      ],
+      "folder": "tools/contracts",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/contracts/cli.ts",
+      "callers": [
+        "tests/contracts/cli.test.ts",
+        "tools/contracts/snapshots.ts"
+      ],
+      "folder": "tools/contracts",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/contracts/diff.ts",
+      "callers": [
+        "tests/contracts/diff.test.ts",
+        "tools/contracts/check.ts"
+      ],
+      "folder": "tools/contracts",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/contracts/extension-audit.ts",
+      "callers": [
+        "package.json#audit:extensions"
+      ],
+      "folder": "tools/contracts",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/contracts/extension-copy.ts",
+      "callers": [
+        "tests/extension-fields.test.ts",
+        "tests/rule-checks/machine-gates.test.ts",
+        "tools/rules/changed-rules.ts"
+      ],
+      "folder": "tools/contracts",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/contracts/mcp.ts",
+      "callers": [
+        "tests/contracts/json-outputs.test.ts",
+        "tests/contracts/mcp.test.ts",
+        "tools/contracts/snapshots.ts"
+      ],
+      "folder": "tools/contracts",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/contracts/snapshots.ts",
+      "callers": [
+        "package.json#contracts",
+        "tests/contracts/cli.test.ts",
+        "tests/contracts/mcp.test.ts",
+        "tests/contracts/subpaths.test.ts",
+        "tools/contracts/check.ts"
+      ],
+      "folder": "tools/contracts",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/contracts/subpaths.ts",
+      "callers": [
+        "tests/contracts/subpaths.test.ts",
+        "tools/contracts/snapshots.ts"
+      ],
+      "folder": "tools/contracts",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/contrib/author.ts",
+      "callers": [
+        "tests/contrib/author.test.ts",
+        "tools/contrib/merge.ts",
+        "tools/contrib/stamp.ts",
+        "tools/contrib/weekly.ts"
+      ],
+      "folder": "tools/contrib",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/contrib/diff.ts",
+      "callers": [
+        ".github/workflows/contrib-verify.yml",
+        "tests/contrib/diff.test.ts",
+        "tools/contrib/verify.ts"
+      ],
+      "folder": "tools/contrib",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/contrib/merge.ts",
+      "callers": [
+        ".github/workflows/contrib-merge.yml",
+        "tests/contrib/merge.test.ts"
+      ],
+      "folder": "tools/contrib",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/contrib/new-product-triage.ts",
+      "callers": [
+        ".github/workflows/new-product-triage.yml",
+        "tests/new-rule/triage.test.ts",
+        "tools/coverage/gaps.ts",
+        "tools/coverage/rank.ts"
+      ],
+      "folder": "tools/contrib",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/contrib/new-rule-check.ts",
+      "callers": [
+        ".github/workflows/rule-evidence-review.yml",
+        "tests/new-rule/check.test.ts"
+      ],
+      "folder": "tools/contrib",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/contrib/new-rule-source.ts",
+      "callers": [
+        "tests/new-rule/triage.test.ts",
+        "tools/contrib/new-product-triage.ts",
+        "tools/contrib/new-rule-check.ts",
+        "tools/coverage/gaps.ts",
+        "tools/issue-to-rule/draft.ts",
+        "tools/issue-to-rule/parse.ts"
+      ],
+      "folder": "tools/contrib",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/contrib/new-rule.ts",
+      "callers": [
+        "package.json#new-rule",
+        "tests/new-rule/tool.test.ts",
+        "tools/issue-to-rule/draft.ts"
+      ],
+      "folder": "tools/contrib",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/contrib/proof.ts",
+      "callers": [
+        "tools/contrib/weekly.ts"
+      ],
+      "folder": "tools/contrib",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/contrib/stamp.ts",
+      "callers": [
+        ".github/workflows/contrib-merge.yml",
+        "tests/contrib/stamp.test.ts"
+      ],
+      "folder": "tools/contrib",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/contrib/verify.ts",
+      "callers": [
+        "tests/contrib/verify.test.ts",
+        "tools/contrib/merge.ts",
+        "tools/contrib/stamp.ts"
+      ],
+      "folder": "tools/contrib",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/contrib/weekly.ts",
+      "callers": [
+        ".github/workflows/precision.yml"
+      ],
+      "folder": "tools/contrib",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/actions-archived.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/actions-top.test.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/actions.ts",
+      "callers": [
+        ".github/workflows/deploy-site.yml",
+        "docs/coverage.md",
+        "tests/coverage-actions.test.ts",
+        "tools/coverage/refresh-actions-inventory.ts",
+        "tools/coverage/runtimes.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/card.ts",
+      "callers": [
+        "tests/coverage-report/card.test.ts",
+        "tests/coverage-report/top-packages.test.ts",
+        "tools/coverage/report.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/container-tags.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/container-tags.test.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/eoldate-overlap.ts",
+      "callers": [
+        "tests/coverage-report/report.test.ts",
+        "tools/coverage/report.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/gaps.ts",
+      "callers": [
+        "tests/coverage-report/gaps.test.ts",
+        "tests/coverage-report/top-packages.test.ts",
+        "tests/gap-discovery/apply.test.ts",
+        "tests/gap-discovery/route.test.ts",
+        "tests/thin-registries/expected.test.ts",
+        "tools/coverage/rank.ts",
+        "tools/coverage/report.ts",
+        "tools/gap-discovery/collect.ts",
+        "tools/gap-discovery/page.ts",
+        "tools/gap-discovery/weekly.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/go-module-deprecated.ts",
+      "callers": [
+        "tests/importers/go-ranked.test.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/history.ts",
+      "callers": [
+        "tests/coverage-report/report.test.ts",
+        "tools/coverage/card.ts",
+        "tools/coverage/gaps.ts",
+        "tools/coverage/report.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/k8s-helm-removals.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/k8s-helm-removals.test.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/managed-versions.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/managed-versions.test.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/npm-deprecated.ts",
+      "callers": [
+        "tests/importers/npm-ranked-review.test.ts",
+        "tests/importers/npm.test.ts",
+        "tools/coverage/npm-full.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/npm-full.ts",
+      "callers": [
+        ".github/workflows/_importer.yml",
+        ".github/workflows/npm-ranked.yml",
+        "docs/IMPORTERS.md",
+        "tests/coverage-report/npm-full.test.ts",
+        "tests/packed-trail.test.ts",
+        "tools/safety/npm-evidence.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/nuget-deprecated.ts",
+      "callers": [
+        ".github/workflows/nuget-selection.yml",
+        "docs/IMPORTERS.md",
+        "tests/importers/nuget-deprecation.test.ts",
+        "tests/importers/nuget-top.test.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/packagist-abandoned.ts",
+      "callers": [
+        ".github/workflows/packagist-selection.yml",
+        "docs/IMPORTERS.md",
+        "tests/importers/packagist-top.test.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/prepare-inputs.sh",
+      "callers": [
+        ".github/workflows/coverage-report.yml",
+        ".github/workflows/deploy-site.yml",
+        "tests/coverage-report/report.test.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/publish-inventory-pr.ts",
+      "callers": [
+        ".github/workflows/importers.yml",
+        "tests/inventory-pr.test.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/pypi-inactive.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/pypi-inactive.test.ts",
+        "tests/importers/pypi-review.test.ts",
+        "tools/coverage/pypi-maven-full.ts",
+        "tools/importers/pypi-audit.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/pypi-maven-full.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/coverage-report/pypi-maven-full.test.ts",
+        "tests/packed-trail.test.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/rank.ts",
+      "callers": [
+        "docs/coverage.md",
+        "tests/coverage-report/rank.test.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/refresh-actions-inventory.ts",
+      "callers": [
+        ".github/workflows/importers.yml",
+        "docs/coverage.md",
+        "tests/coverage-actions.test.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/registries-rest.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/coverage-report/registries-rest.test.ts",
+        "tests/importers/registry-evidence.test.ts",
+        "tests/packed-trail.test.ts",
+        "tools/coverage/report.ts",
+        "tools/safety/registry-evidence.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/report.ts",
+      "callers": [
+        ".github/workflows/coverage-report.yml",
+        ".github/workflows/deploy-site.yml",
+        "tests/coverage-report/card.test.ts",
+        "tests/coverage-report/registries-rest.test.ts",
+        "tests/coverage-report/report.test.ts",
+        "tests/coverage-report/top-packages.test.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/runtimes.ts",
+      "callers": [
+        ".github/workflows/deploy-site.yml",
+        "docs/coverage.md",
+        "tests/coverage-report/gaps.test.ts",
+        "tests/coverage-report/rank.test.ts",
+        "tests/coverage-runtimes.test.ts",
+        "tests/rule-checks/release-lines.test.ts",
+        "tests/thin-registries/expected.test.ts",
+        "tools/coverage/gaps.ts",
+        "tools/coverage/rank.ts",
+        "tools/coverage/report.ts",
+        "tools/predict/generate.ts",
+        "tools/predict/history.ts",
+        "tools/predict/policies.ts",
+        "tools/rule-checks/release-lines.ts",
+        "tools/rules/release-lines-audit.ts",
+        "tools/static-api/cards.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/terraform-deprecations.ts",
+      "callers": [
+        ".github/workflows/terraform-schema.yml",
+        "tests/importers/terraform-3.test.ts",
+        "tests/importers/terraform-schema-diff.test.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/top-flags.ts",
+      "callers": [
+        "tests/coverage-report/top-packages.test.ts",
+        "tools/coverage/npm-full.ts",
+        "tools/coverage/top-lists.ts",
+        "tools/coverage/top-packages.ts",
+        "tools/declared/find-candidates.ts",
+        "tools/importers/npm-cache.ts",
+        "tools/importers/selection/helm-top.ts",
+        "tools/importers/selection/npm-top.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/top-lists.ts",
+      "callers": [
+        "tests/coverage-report/top-packages.test.ts",
+        "tests/importers/pypi-audit.test.ts",
+        "tests/importers/pypi-inactive.test.ts",
+        "tests/importers/pypi-top.test.ts",
+        "tools/coverage/pypi-inactive.ts",
+        "tools/coverage/top-flags.ts",
+        "tools/coverage/top-packages.ts",
+        "tools/declared/find-candidates.ts",
+        "tools/importers/pypi-audit.ts",
+        "tools/importers/selection/pypi-top.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/coverage/top-packages.ts",
+      "callers": [
+        ".github/workflows/top-packages.yml",
+        "tests/coverage-report/npm-full.test.ts",
+        "tests/coverage-report/top-packages-public.test.ts",
+        "tests/coverage-report/top-packages.test.ts",
+        "tools/coverage/card.ts",
+        "tools/coverage/gaps.ts",
+        "tools/coverage/npm-deprecated.ts",
+        "tools/coverage/npm-full.ts",
+        "tools/coverage/pypi-inactive.ts",
+        "tools/coverage/rank.ts",
+        "tools/coverage/report.ts",
+        "tools/gap-discovery/collect.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/declared/draft.ts",
+      "callers": [
+        "tests/declared/draft.test.ts",
+        "tools/declared/find-candidates.ts"
+      ],
+      "folder": "tools/declared",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/declared/find-candidates.ts",
+      "callers": [
+        "tests/declared/find-candidates.test.ts"
+      ],
+      "folder": "tools/declared",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/declared/outreach-status.ts",
+      "callers": [
+        ".github/workflows/declare-outreach.yml",
+        "tests/declared/outreach-status.test.ts"
+      ],
+      "folder": "tools/declared",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/docs-examples/check.ts",
+      "callers": [
+        ".github/workflows/docs-examples.yml"
+      ],
+      "folder": "tools/docs-examples",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/docs-examples/consumer.ts",
+      "callers": [
+        "tests/docs-commands.test.ts",
+        "tests/docs-examples/library.test.ts",
+        "tests/docs-examples/terminal.test.ts",
+        "tools/docs-examples/check.ts",
+        "tools/docs-examples/run-library.ts",
+        "tools/docs-examples/run-terminal.ts",
+        "tools/docs-examples/validate-json.ts"
+      ],
+      "folder": "tools/docs-examples",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/docs-examples/inventory.ts",
+      "callers": [
+        "tests/docs-commands.test.ts",
+        "tests/docs-examples/inventory.test.ts",
+        "tests/docs-examples/json.test.ts",
+        "tests/docs-examples/library.test.ts",
+        "tests/docs-examples/refs.test.ts",
+        "tests/docs-examples/terminal.test.ts",
+        "tools/docs-examples/check.ts",
+        "tools/docs-examples/consumer.ts",
+        "tools/docs-examples/numbers.ts",
+        "tools/docs-examples/run-library.ts",
+        "tools/docs-examples/run-terminal.ts",
+        "tools/docs-examples/validate-json.ts"
+      ],
+      "folder": "tools/docs-examples",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/docs-examples/numbers.ts",
+      "callers": [
+        "tests/docs-examples/numbers.test.ts",
+        "tools/docs-examples/check.ts"
+      ],
+      "folder": "tools/docs-examples",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/docs-examples/run-library.ts",
+      "callers": [
+        "tests/docs-examples/library.test.ts",
+        "tools/docs-examples/check.ts"
+      ],
+      "folder": "tools/docs-examples",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/docs-examples/run-terminal.ts",
+      "callers": [
+        "tests/docs-commands.test.ts",
+        "tests/docs-examples/terminal.test.ts",
+        "tools/docs-examples/check.ts"
+      ],
+      "folder": "tools/docs-examples",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/docs-examples/validate-json.ts",
+      "callers": [
+        "tests/docs-examples/json.test.ts",
+        "tools/docs-examples/check.ts"
+      ],
+      "folder": "tools/docs-examples",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/docs/badges.ts",
+      "callers": [
+        ".github/workflows/badges.yml",
+        "package.json#badges",
+        "tests/badges.test.ts",
+        "tools/docs/declared-badge.ts"
+      ],
+      "folder": "tools/docs",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/docs/build-llms.ts",
+      "callers": [
+        "package.json#build:llms"
+      ],
+      "folder": "tools/docs",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/docs/coverage-badge.ts",
+      "callers": [
+        "package.json#coverage:badge",
+        "tests/coverage-badge.test.ts"
+      ],
+      "folder": "tools/docs",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/docs/declared-badge.ts",
+      "callers": [
+        "tests/declared-badge.test.ts",
+        "tools/static-api/declared-badge.ts"
+      ],
+      "folder": "tools/docs",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/docs/docs-inventory.ts",
+      "callers": [
+        "tests/docs-inventory.test.ts",
+        "tests/docs-redirects.test.ts"
+      ],
+      "folder": "tools/docs",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/docs/docs-numbers.ts",
+      "callers": [
+        ".github/workflows/deploy-site.yml",
+        "tests/docs-numbers.test.ts",
+        "tools/docs/build-llms.ts",
+        "tools/docs/docs-public.ts",
+        "tools/docs/docs-release.sh"
+      ],
+      "folder": "tools/docs",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/docs/docs-public.ts",
+      "callers": [
+        ".github/workflows/deploy-site.yml",
+        "tests/docs-numbers.test.ts",
+        "tools/release/verify-published.ts"
+      ],
+      "folder": "tools/docs",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/docs/docs-release.sh",
+      "callers": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/data-release.yml"
+      ],
+      "folder": "tools/docs",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/docs/markdown.ts",
+      "callers": [
+        ".github/workflows/ci.yml",
+        "package.json#check:links",
+        "tests/markdown-links.test.ts",
+        "tools/docs/docs-inventory.ts",
+        "tools/importers/pr-body.ts"
+      ],
+      "folder": "tools/docs",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/docs/tide-discussion.ts",
+      "callers": [
+        ".github/workflows/tide-report.yml",
+        "tests/tide-report.test.ts"
+      ],
+      "folder": "tools/docs",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/docs/tide-report.ts",
+      "callers": [
+        ".github/workflows/tide-report.yml",
+        "docs/tide-report.md",
+        "tests/tide-report.test.ts"
+      ],
+      "folder": "tools/docs",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/gap-discovery/apply.ts",
+      "callers": [
+        "tests/gap-discovery/apply.test.ts",
+        "tools/coverage/gaps.ts",
+        "tools/gap-discovery/observe.ts",
+        "tools/gap-discovery/weekly.ts",
+        "tools/importers/npm-versions.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/gap-discovery",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/gap-discovery/collect.ts",
+      "callers": [
+        "tests/gap-discovery/collect.test.ts",
+        "tools/gap-discovery/downloads.ts",
+        "tools/gap-discovery/route.ts",
+        "tools/gap-discovery/weekly.ts"
+      ],
+      "folder": "tools/gap-discovery",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/gap-discovery/downloads.ts",
+      "callers": [
+        "tests/gap-discovery/route.test.ts",
+        "tools/gap-discovery/weekly.ts"
+      ],
+      "folder": "tools/gap-discovery",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/gap-discovery/inputs.sh",
+      "callers": [
+        ".github/workflows/coverage-report.yml",
+        "tools/gap-discovery/README.md"
+      ],
+      "folder": "tools/gap-discovery",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/gap-discovery/observe.ts",
+      "callers": [
+        ".github/workflows/importers.yml",
+        ".github/workflows/npm-ranked.yml",
+        "tests/gap-discovery/apply.test.ts"
+      ],
+      "folder": "tools/gap-discovery",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/gap-discovery/page.ts",
+      "callers": [
+        ".github/workflows/deploy-site.yml",
+        "tests/gap-discovery/apply.test.ts",
+        "tools/gap-discovery/README.md",
+        "tools/gap-discovery/weekly.ts"
+      ],
+      "folder": "tools/gap-discovery",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/gap-discovery/route.ts",
+      "callers": [
+        "tests/gap-discovery/apply.test.ts",
+        "tests/gap-discovery/route.test.ts",
+        "tools/coverage/gaps.ts",
+        "tools/gap-discovery/apply.ts",
+        "tools/gap-discovery/downloads.ts",
+        "tools/gap-discovery/weekly.ts"
+      ],
+      "folder": "tools/gap-discovery",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/gap-discovery/weekly.ts",
+      "callers": [
+        ".github/workflows/coverage-report.yml",
+        "tools/gap-discovery/README.md"
+      ],
+      "folder": "tools/gap-discovery",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/actions-archived.ts",
+      "callers": [
+        "tests/importers/actions-archived.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/adopt.ts",
+      "callers": [
+        "tests/importers/adopt.test.ts",
+        "tests/importers/manual-audit.test.ts",
+        "tests/rule-checks/machine-gates.test.ts",
+        "tools/importers/manual-audit.ts",
+        "tools/rule-checks/machine/vendor-feed.ts",
+        "tools/safety/importer.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/android-1.ts",
+      "callers": [
+        "tests/importers/android-1.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/candidate-issues.ts",
+      "callers": [
+        ".github/workflows/importers.yml",
+        "tests/importers/candidate-issues-args.test.ts",
+        "tests/importers/candidate-issues-gh.test.ts",
+        "tests/importers/candidate-issues.test.ts",
+        "tests/importers/disagreements.test.ts",
+        "tests/importers/freshness.test.ts",
+        "tools/accuracy/issues.ts",
+        "tools/coverage/rank.ts",
+        "tools/importers/disagreements.ts",
+        "tools/importers/freshness.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/canonical.ts",
+      "callers": [
+        "tests/cards/output.test.ts",
+        "tests/importers/canonical.test.ts",
+        "tests/static-api/legacy-paths.test.ts",
+        "tests/successors/audit.test.ts",
+        "tools/importers/actions-archived.ts",
+        "tools/importers/android-1.ts",
+        "tools/importers/ci-images-1.ts",
+        "tools/importers/cle-parse.ts",
+        "tools/importers/container-tags.ts",
+        "tools/importers/container.ts",
+        "tools/importers/cpp-1.ts",
+        "tools/importers/database-1.ts",
+        "tools/importers/database-2.ts",
+        "tools/importers/declared-drafts.ts",
+        "tools/importers/diff.ts",
+        "tools/importers/distro-packages.ts",
+        "tools/importers/distros.ts",
+        "tools/importers/dotnet-1.ts",
+        "tools/importers/dotnet-2.ts",
+        "tools/importers/endoflife.ts",
+        "tools/importers/github-actions.ts",
+        "tools/importers/go-ranked.ts",
+        "tools/importers/helm-deprecated.ts",
+        "tools/importers/image-variants.ts",
+        "tools/importers/kubernetes-gates.ts",
+        "tools/importers/managed-draft.ts",
+        "tools/importers/nodejs.ts",
+        "tools/importers/php-1.ts",
+        "tools/importers/php-2.ts",
+        "tools/importers/promote.ts",
+        "tools/importers/python.ts",
+        "tools/importers/recording.ts",
+        "tools/importers/release-metadata.ts",
+        "tools/importers/ruby-1.ts",
+        "tools/importers/run.ts",
+        "tools/importers/runner-images.ts",
+        "tools/importers/runtime-support.ts",
+        "tools/importers/rust-1.ts",
+        "tools/importers/rust-2.ts",
+        "tools/importers/selection/actions-top.ts",
+        "tools/importers/selection/nuget-top.ts",
+        "tools/importers/selection/packagist-top.ts",
+        "tools/importers/serverless-1.ts",
+        "tools/importers/serverless-2.ts",
+        "tools/importers/shell-1.ts",
+        "tools/importers/swift-1.ts",
+        "tools/importers/terraform-1.ts",
+        "tools/importers/vendor-page.ts",
+        "tools/purl/purl-aliases-endoflife.ts",
+        "tools/purl/purl-migrate.ts",
+        "tools/rule-checks/identity.ts",
+        "tools/rule-checks/trail.ts",
+        "tools/static-api/legacy-paths.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/ci-images-1.ts",
+      "callers": [
+        "tests/importers/ci-images-1.test.ts",
+        "tests/importers/ci-images-skips.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/cle-parse.ts",
+      "callers": [
+        "tests/importers/cle.test.ts",
+        "tools/importers/cle.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/cle.ts",
+      "callers": [
+        "tests/importers/cle.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/compat-ranges.ts",
+      "callers": [
+        "tests/compat/importer.test.ts",
+        "tools/importers/runtime-support.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/container-tag-history.ts",
+      "callers": [
+        "tests/importers/container-tags.test.ts",
+        "tools/coverage/container-tags.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/container-tags-capture.ts",
+      "callers": [
+        "docs/IMPORTERS.md"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/container-tags.ts",
+      "callers": [
+        "tests/importers/container-tags.test.ts",
+        "tests/rule-checks/machine-gates.test.ts",
+        "tools/coverage/container-tags.ts",
+        "tools/importers/container-tag-history.ts",
+        "tools/importers/container-tags-capture.ts",
+        "tools/importers/manifest.ts",
+        "tools/rule-checks/machine/successor.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/container.ts",
+      "callers": [
+        "tests/importers/container-official-images.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/cpp-1.ts",
+      "callers": [
+        "tests/importers/cpp-1.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/dart-1.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/dart-1.test.ts",
+        "tools/gap-discovery/route.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/database-1.ts",
+      "callers": [
+        "tests/importers/database-1.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/database-2.ts",
+      "callers": [
+        "tests/importers/database-2.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/declared-candidates.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/declared-drafts.test.ts",
+        "tests/importers/declared-npm.test.ts",
+        "tools/declared/find-candidates.ts",
+        "tools/importers/declared-discover.ts",
+        "tools/importers/declared-drafts.ts",
+        "tools/importers/declared-validate.ts",
+        "tools/importers/declared.ts",
+        "tools/issue-to-rule/declared.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/declared-discover.ts",
+      "callers": [
+        "tests/importers/declared-discover.test.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/declared-drafts.ts",
+      "callers": [
+        "tests/importers/declared-drafts.test.ts",
+        "tests/importers/declared-run.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/declared-index.ts",
+      "callers": [
+        "tests/declared/directory.test.ts",
+        "tests/declared/public-directory.test.ts",
+        "tests/importers/declared-discover.test.ts",
+        "tests/importers/declared-index.test.ts",
+        "tests/importers/declared-run.test.ts",
+        "tools/importers/declared-drafts.ts",
+        "tools/importers/declared-review.ts",
+        "tools/importers/declared-run.ts",
+        "tools/importers/types.ts",
+        "tools/issue-to-rule/declared.ts",
+        "tools/release/data-release-needed.ts",
+        "tools/site-data/declarations.ts",
+        "tools/site-data/index.ts",
+        "tools/static-api/generate.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/declared-promote.ts",
+      "callers": [
+        "tools/importers/declared-run.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/declared-review.ts",
+      "callers": [
+        ".github/workflows/_importer.yml",
+        "tests/importers/declared-discover.test.ts",
+        "tests/importers/declared-drafts.test.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/declared-run.ts",
+      "callers": [
+        ".github/workflows/_importer.yml",
+        "tests/importers/declared-run.test.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/declared-validate.ts",
+      "callers": [
+        "tests/importers/declared-validate.test.ts",
+        "tools/importers/declared-discover.ts",
+        "tools/importers/declared-drafts.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/declared.ts",
+      "callers": [
+        "tests/importers/declared-npm.test.ts",
+        "tests/importers/declared-pypi.test.ts",
+        "tests/importers/declared.test.ts",
+        "tools/importers/declared-index.ts",
+        "tools/importers/declared-validate.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/diff.ts",
+      "callers": [
+        ".github/workflows/importers.yml",
+        ".github/workflows/terraform-schema.yml",
+        "docs/IMPORTERS.md",
+        "tests/coverage-report/rank.test.ts",
+        "tests/importers/android-1.test.ts",
+        "tests/importers/cpp-1.test.ts",
+        "tests/importers/dart-1.test.ts",
+        "tests/importers/database-1.test.ts",
+        "tests/importers/database-2.test.ts",
+        "tests/importers/declared-drafts.test.ts",
+        "tests/importers/diff.test.ts",
+        "tests/importers/github-actions.test.ts",
+        "tests/importers/go-1.test.ts",
+        "tests/importers/go-2.test.ts",
+        "tests/importers/go-ranked.test.ts",
+        "tests/importers/java-1.test.ts",
+        "tests/importers/java-2.test.ts",
+        "tests/importers/kubernetes-1.test.ts",
+        "tests/importers/kubernetes-2.test.ts",
+        "tests/importers/nodejs.test.ts",
+        "tests/importers/npm.test.ts",
+        "tests/importers/php-1.test.ts",
+        "tests/importers/pr-body.test.ts",
+        "tests/importers/pypi-review.test.ts",
+        "tests/importers/pypi.test.ts",
+        "tests/importers/python.test.ts",
+        "tests/importers/ruby-1.test.ts",
+        "tests/importers/shell-1.test.ts",
+        "tests/importers/swift-1.test.ts",
+        "tests/importers/terraform-1.test.ts",
+        "tests/safety/policy.test.ts",
+        "tests/safety/workflow.test.ts",
+        "tools/coverage/rank.ts",
+        "tools/importers/candidate-issues.ts",
+        "tools/importers/container-tags.ts",
+        "tools/importers/declared-review.ts",
+        "tools/importers/overlap-policy.ts",
+        "tools/importers/pr-body.ts",
+        "tools/importers/promote.ts",
+        "tools/rule-checks/machine/run.ts",
+        "tools/safety/anomaly.ts",
+        "tools/safety/budget.ts",
+        "tools/safety/importer.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/disagreements.ts",
+      "callers": [
+        ".github/workflows/importers.yml",
+        "tests/importers/disagreements.test.ts",
+        "tools/accuracy/issues.ts",
+        "tools/importers/declared-drafts.ts",
+        "tools/rule-checks/machine/run.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/distro-packages.ts",
+      "callers": [
+        "tests/importers/distro-packages.test.ts",
+        "tests/rule-checks/machine-gates.test.ts",
+        "tools/importers/manifest.ts",
+        "tools/rule-checks/machine/vendor-feed.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/distros.ts",
+      "callers": [
+        "tests/importers/distros.test.ts",
+        "tests/importers/run-main.test.ts",
+        "tests/rule-checks/machine-gates.test.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/manual-audit.ts",
+        "tools/rule-checks/machine/vendor-feed.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/dotnet-1.ts",
+      "callers": [
+        "tests/importers/dotnet.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/dotnet-2.ts",
+      "callers": [
+        "tests/importers/dotnet-2.test.ts",
+        "tests/importers/nuget-catalog.test.ts",
+        "tests/importers/nuget-top.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/nuget-catalog.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/dotnet-candidates.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/dotnet-2.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/importers/dotnet-2.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/endoflife-candidates.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/endoflife.test.ts",
+        "tools/importers/endoflife.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/endoflife.ts",
+      "callers": [
+        "tests/importers/endoflife.test.ts",
+        "tools/accuracy/fetch.ts",
+        "tools/importers/manifest.ts",
+        "tools/purl/purl-aliases-endoflife.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/example.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/recording.test.ts",
+        "tests/importers/runner.test.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/freshness.ts",
+      "callers": [
+        ".github/workflows/sources.yml",
+        "docs/IMPORTERS.md",
+        "tests/compat/importer.test.ts",
+        "tests/image-variants/vectors.test.ts",
+        "tests/importers/freshness.test.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/github-actions-candidates.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/github-actions.test.ts",
+        "tools/importers/github-actions.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/github-actions.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/github-actions.test.ts",
+        "tools/gap-discovery/route.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/go-1.ts",
+      "callers": [
+        "tests/importers/go-1.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/go-2.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/go-2.test.ts",
+        "tests/importers/go-ranked.test.ts",
+        "tests/importers/go-replacement.test.ts",
+        "tools/importers/go-ranked.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/go-mod.ts",
+      "callers": [
+        "tests/importers/go-ranked.test.ts",
+        "tests/importers/go-replacement.test.ts",
+        "tests/importers/go-retract.test.ts",
+        "tools/coverage/go-module-deprecated.ts",
+        "tools/gap-discovery/route.ts",
+        "tools/importers/go-ranked.ts",
+        "tools/importers/go-replacement.ts",
+        "tools/importers/go-retract.ts",
+        "tools/importers/selection/go-top.ts",
+        "tools/rule-checks/machine/claim.ts",
+        "tools/rule-checks/machine/successor.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/go-ranked.ts",
+      "callers": [
+        "tests/importers/go-2.test.ts",
+        "tests/importers/go-ranked.test.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/go-replacement.ts",
+      "callers": [
+        "tests/importers/go-replacement.test.ts",
+        "tools/importers/go-ranked.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/go-retract.ts",
+      "callers": [
+        "tests/importers/go-retract.test.ts",
+        "tests/rule-checks/machine-gates.test.ts",
+        "tools/importers/go-ranked.ts",
+        "tools/rule-checks/machine/claim.ts",
+        "tools/safety/registry-evidence.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/helm-deprecated.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/helm-charts-registry.test.ts",
+        "tests/importers/k8s-helm-removals.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/coverage/k8s-helm-removals.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/html.ts",
+      "callers": [
+        "tests/importers/html.test.ts",
+        "tests/repo-scan/public.test.ts",
+        "tools/importers/android-1.ts",
+        "tools/importers/cpp-1.ts",
+        "tools/importers/database-1.ts",
+        "tools/importers/go-1.ts",
+        "tools/importers/java-1.ts",
+        "tools/importers/kubernetes-1.ts",
+        "tools/importers/kubernetes-2.ts",
+        "tools/importers/managed-calendars.ts",
+        "tools/importers/serverless-1.ts",
+        "tools/importers/serverless-2.ts",
+        "tools/importers/shell-1.ts",
+        "tools/importers/swift-1.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/image-variants.ts",
+      "callers": [
+        "tests/image-variants/codenames.test.ts",
+        "tests/image-variants/importer.test.ts",
+        "tools/importers/container-tags.ts",
+        "tools/importers/freshness.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/index.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "docs/decisions/0005-lifecycle-importers.md",
+        "tests/docs-importers.test.ts",
+        "tests/importers/diff.test.ts",
+        "tests/importers/freshness.test.ts",
+        "tests/importers/kit/manifest.test.ts",
+        "tests/importers/managed-versions.test.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/java-1.ts",
+      "callers": [
+        "tests/importers/java-1.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/java-2.ts",
+      "callers": [
+        "tests/importers/java-2.test.ts",
+        "tests/rule-checks/machine-gates.test.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/maven-ranked.ts",
+        "tools/rule-checks/machine/claim.ts",
+        "tools/rule-checks/machine/successor.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/kit/after-kit.ts",
+      "callers": [
+        "docs/IMPORTERS.md"
+      ],
+      "folder": "tools/importers/kit",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/kit/cache.ts",
+      "callers": [
+        "tools/importers/kit/http.ts",
+        "tools/importers/npm-cache.ts",
+        "tools/importers/npm-versions.ts",
+        "tools/importers/pypi-http.ts"
+      ],
+      "folder": "tools/importers/kit",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/kit/checkpoint.ts",
+      "callers": [
+        "tests/importers/kit/checkpoint.test.ts",
+        "tools/importers/pypi-audit.ts",
+        "tools/importers/run.ts",
+        "tools/importers/scan-checkpoint.ts"
+      ],
+      "folder": "tools/importers/kit",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/kit/http.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/kit/http.test.ts",
+        "tests/importers/kit/manifest.test.ts",
+        "tools/coverage/top-flags.ts",
+        "tools/gap-discovery/weekly.ts",
+        "tools/importers/declared-discover.ts",
+        "tools/importers/declared-run.ts",
+        "tools/importers/npm-cache.ts",
+        "tools/importers/pypi-http.ts",
+        "tools/importers/release-metadata.ts",
+        "tools/importers/run.ts",
+        "tools/importers/selection/go-top.ts"
+      ],
+      "folder": "tools/importers/kit",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/kit/metrics.ts",
+      "callers": [
+        "tools/importers/npm-versions.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers/kit",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/kit/summary.ts",
+      "callers": [
+        "tests/pipeline/collect.test.ts",
+        "tests/pipeline/summary.test.ts",
+        "tools/importers/run.ts",
+        "tools/pipeline/collect.ts"
+      ],
+      "folder": "tools/importers/kit",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/kubernetes-1.ts",
+      "callers": [
+        "tests/importers/kubernetes-1.test.ts",
+        "tests/rule-checks/machine-gates.test.ts",
+        "tools/importers/kubernetes-gates.ts",
+        "tools/importers/manifest.ts",
+        "tools/rule-checks/machine/vendor.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/kubernetes-2.ts",
+      "callers": [
+        "tests/importers/kubernetes-2.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/kubernetes-gates.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/k8s-helm-removals.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tests/rule-checks/machine-gates.test.ts",
+        "tools/coverage/k8s-helm-removals.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/run.ts",
+        "tools/rule-checks/machine/vendor.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/managed-calendars.ts",
+      "callers": [
+        "tests/importers/managed-versions.test.ts",
+        "tests/rule-checks/machine-gates.test.ts",
+        "tools/coverage/managed-versions.ts",
+        "tools/importers/managed-draft.ts",
+        "tools/importers/managed.ts",
+        "tools/importers/manifest.ts",
+        "tools/rule-checks/machine/managed.ts",
+        "tools/rule-checks/machine/run.ts",
+        "tools/sources/reverify.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/managed-draft.ts",
+      "callers": [
+        "tests/importers/managed-versions.test.ts",
+        "tools/coverage/managed-versions.ts",
+        "tools/importers/managed.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/managed.ts",
+      "callers": [
+        "docs/IMPORTERS.md"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/manifest.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/kit/manifest.test.ts",
+        "tests/importers/replay.test.ts",
+        "tools/gap-discovery/route.ts",
+        "tools/importers/index.ts",
+        "tools/importers/kit/after-kit.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/manual-audit.ts",
+      "callers": [
+        "tests/importers/manual-audit.test.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/maven-candidates.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/java-2.test.ts",
+        "tools/coverage/pypi-maven-full.ts",
+        "tools/gap-discovery/route.ts",
+        "tools/importers/java-2.ts",
+        "tools/importers/maven-ranked.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/maven-ranked.ts",
+      "callers": [
+        "tests/importers/java-2.test.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/nodejs.ts",
+      "callers": [
+        "tests/importers/canonical.test.ts",
+        "tests/importers/nodejs.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/npm-cache.ts",
+      "callers": [
+        "tests/importers/npm-cache.test.ts",
+        "tools/coverage/npm-full.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/npm-versions.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/npm-candidates.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/npm.test.ts",
+        "tools/importers/npm-versions.ts",
+        "tools/importers/npm.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/npm-replacement.ts",
+      "callers": [
+        "tests/importers/npm-replacement.test.ts",
+        "tools/importers/npm-versions.ts",
+        "tools/importers/selection/npm-top.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/npm-versions.ts",
+      "callers": [
+        ".github/workflows/npm-ranked.yml",
+        "docs/IMPORTERS.md",
+        "tests/importers/kit/checkpoint.test.ts",
+        "tests/importers/npm-cache.test.ts",
+        "tests/importers/npm-candidates.test.ts",
+        "tests/importers/npm-evidence.test.ts",
+        "tests/importers/npm-versions.test.ts",
+        "tests/importers/npm.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/coverage/npm-full.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/npm-cache.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/npm.ts",
+      "callers": [
+        "tests/importers/npm-cache.test.ts",
+        "tests/importers/npm-evidence.test.ts",
+        "tests/importers/npm-replacement.test.ts",
+        "tests/importers/npm-versions.test.ts",
+        "tests/importers/npm.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/coverage/npm-full.ts",
+        "tools/coverage/top-flags.ts",
+        "tools/coverage/top-lists.ts",
+        "tools/declared/find-candidates.ts",
+        "tools/gap-discovery/route.ts",
+        "tools/importers/declared.ts",
+        "tools/importers/npm-replacement.ts",
+        "tools/importers/npm-versions.ts",
+        "tools/importers/release-metadata.ts",
+        "tools/importers/selection/npm-top.ts",
+        "tools/rule-checks/machine/claim.ts",
+        "tools/rule-checks/machine/run.ts",
+        "tools/rule-checks/machine/successor.ts",
+        "tools/safety/npm-evidence.ts",
+        "tools/sources/refresh-retirement.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/nuget-audit.ts",
+      "callers": [
+        ".github/workflows/nuget-selection.yml",
+        "docs/IMPORTERS.md"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/nuget-catalog.ts",
+      "callers": [
+        "tests/importers/nuget-catalog.test.ts",
+        "tools/gap-discovery/downloads.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/nuget-deprecation.ts",
+      "callers": [
+        "tests/importers/nuget-catalog.test.ts",
+        "tests/importers/nuget-deprecation.test.ts",
+        "tests/importers/nuget-evidence.test.ts",
+        "tests/importers/nuget-top.test.ts",
+        "tests/importers/registry-evidence.test.ts",
+        "tools/coverage/nuget-deprecated.ts",
+        "tools/gap-discovery/route.ts",
+        "tools/importers/dotnet-2.ts",
+        "tools/importers/nuget-audit.ts",
+        "tools/importers/nuget-catalog.ts",
+        "tools/importers/selection/nuget-top.ts",
+        "tools/rule-checks/machine/claim.ts",
+        "tools/rule-checks/machine/successor.ts",
+        "tools/safety/registry-evidence.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/osv-candidates.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/osv.test.ts",
+        "tools/importers/osv.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/osv.ts",
+      "callers": [
+        "tests/importers/osv.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/overlap-policy.ts",
+      "callers": [
+        "tools/importers/promote.ts",
+        "tools/safety/importer.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/packagist-list.ts",
+      "callers": [
+        "tests/importers/packagist-list.test.ts",
+        "tests/importers/packagist-top.test.ts",
+        "tests/importers/php-2.test.ts",
+        "tools/gap-discovery/downloads.ts",
+        "tools/gap-discovery/route.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/php-2.ts",
+        "tools/importers/run.ts",
+        "tools/importers/selection/packagist-top.ts",
+        "tools/rule-checks/machine/claim.ts",
+        "tools/rule-checks/machine/successor.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/php-1.ts",
+      "callers": [
+        "tests/importers/php-1.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/php-2.ts",
+      "callers": [
+        "tests/importers/php-2.test.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/php-candidates.ts",
+      "callers": [
+        "tests/importers/php-2.test.ts",
+        "tools/importers/php-2.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/pr-body.ts",
+      "callers": [
+        ".github/workflows/terraform-schema.yml",
+        "docs/IMPORTERS.md",
+        "tests/importers/pr-body.test.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/promote.ts",
+      "callers": [
+        "tests/importers/npm-evidence.test.ts",
+        "tests/importers/promote.test.ts",
+        "tests/importers/runner.test.ts",
+        "tools/contrib/stamp.ts",
+        "tools/importers/declared-promote.ts",
+        "tools/issue-to-rule/draft.ts",
+        "tools/rules/review-trail.ts",
+        "tools/safety/canary.ts",
+        "tools/safety/importer.ts",
+        "tools/safety/route-precision.ts",
+        "tools/sources/refresh-evidence.ts",
+        "tools/vendor-drift/propose.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/pypi-audit.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/pypi-audit.test.ts",
+        "tests/importers/pypi-inactive.test.ts",
+        "tests/importers/pypi-review.test.ts",
+        "tools/coverage/pypi-inactive.ts",
+        "tools/coverage/pypi-maven-full.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/pypi-candidates.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/pypi.test.ts",
+        "tools/importers/pypi-audit.ts",
+        "tools/importers/pypi-inactive.ts",
+        "tools/importers/pypi.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/pypi-http.ts",
+      "callers": [
+        "tests/importers/pypi-http.test.ts",
+        "tests/importers/pypi-inactive.test.ts",
+        "tools/importers/pypi-audit.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/pypi-inactive.ts",
+      "callers": [
+        "tests/importers/pypi-inactive.test.ts",
+        "tests/importers/pypi.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/coverage/pypi-inactive.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/pypi-audit.ts",
+        "tools/importers/pypi-candidates.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/pypi-requirements.py",
+      "callers": [
+        "tools/importers/pypi-candidates.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/pypi.ts",
+      "callers": [
+        "tests/importers/pypi-inactive.test.ts",
+        "tests/importers/pypi.test.ts",
+        "tools/coverage/pypi-inactive.ts",
+        "tools/coverage/top-flags.ts",
+        "tools/coverage/top-lists.ts",
+        "tools/gap-discovery/route.ts",
+        "tools/importers/declared.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/pypi-audit.ts",
+        "tools/importers/pypi-candidates.ts",
+        "tools/importers/pypi-inactive.ts",
+        "tools/importers/release-metadata.ts",
+        "tools/rule-checks/machine/claim.ts",
+        "tools/rule-checks/machine/successor.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/python.ts",
+      "callers": [
+        "tests/importers/canonical.test.ts",
+        "tests/importers/python.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/recording.ts",
+      "callers": [
+        "tests/importers/container-tags.test.ts",
+        "tests/importers/declared-drafts.test.ts",
+        "tests/importers/declared-npm.test.ts",
+        "tests/importers/declared-pypi.test.ts",
+        "tests/importers/declared-run.test.ts",
+        "tests/importers/declared-validate.test.ts",
+        "tests/importers/dotnet-2.test.ts",
+        "tests/importers/kit/checkpoint.test.ts",
+        "tests/importers/managed-versions.test.ts",
+        "tests/importers/npm-evidence.test.ts",
+        "tests/importers/nuget-deprecation.test.ts",
+        "tests/importers/nuget-top.test.ts",
+        "tests/importers/packagist-list.test.ts",
+        "tests/importers/packagist-top.test.ts",
+        "tests/importers/recording.test.ts",
+        "tests/importers/registry-evidence.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tests/importers/rustsec.test.ts",
+        "tools/coverage/nuget-deprecated.ts",
+        "tools/importers/declared-discover.ts",
+        "tools/importers/managed-calendars.ts",
+        "tools/importers/npm-versions.ts",
+        "tools/importers/run.ts",
+        "tools/rule-checks/machine/recording.ts",
+        "tools/safety/npm-evidence.ts",
+        "tools/safety/registry-evidence.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/release-metadata.ts",
+      "callers": [
+        "docs/formats/release-metadata.v1.md",
+        "tests/release-metadata/release-metadata.test.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/ruby-1.ts",
+      "callers": [
+        "tests/importers/ruby-1.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/run.ts",
+      "callers": [
+        ".github/workflows/_importer.yml",
+        ".github/workflows/go-selection.yml",
+        ".github/workflows/importers.yml",
+        ".github/workflows/terraform-schema.yml",
+        "docs/IMPORTERS.md",
+        "docs/cle.md",
+        "docs/runtime-support.md",
+        "tests/compat/importer.test.ts",
+        "tests/importers/actions-archived.test.ts",
+        "tests/importers/android-1.test.ts",
+        "tests/importers/canonical.test.ts",
+        "tests/importers/ci-images-1.test.ts",
+        "tests/importers/cle.test.ts",
+        "tests/importers/container-official-images.test.ts",
+        "tests/importers/container-tags.test.ts",
+        "tests/importers/cpp-1.test.ts",
+        "tests/importers/dart-1.test.ts",
+        "tests/importers/database-1.test.ts",
+        "tests/importers/database-2.test.ts",
+        "tests/importers/declared-drafts.test.ts",
+        "tests/importers/declared-pypi.test.ts",
+        "tests/importers/declared-run.test.ts",
+        "tests/importers/distro-packages.test.ts",
+        "tests/importers/dotnet-2.test.ts",
+        "tests/importers/dotnet.test.ts",
+        "tests/importers/endoflife.test.ts",
+        "tests/importers/github-actions.test.ts",
+        "tests/importers/go-1.test.ts",
+        "tests/importers/go-2.test.ts",
+        "tests/importers/go-ranked.test.ts",
+        "tests/importers/java-1.test.ts",
+        "tests/importers/java-2.test.ts",
+        "tests/importers/k8s-helm-removals.test.ts",
+        "tests/importers/kit/checkpoint.test.ts",
+        "tests/importers/kubernetes-1.test.ts",
+        "tests/importers/kubernetes-2.test.ts",
+        "tests/importers/managed-versions.test.ts",
+        "tests/importers/nodejs.test.ts",
+        "tests/importers/npm-evidence.test.ts",
+        "tests/importers/npm-versions.test.ts",
+        "tests/importers/npm.test.ts",
+        "tests/importers/nuget-top.test.ts",
+        "tests/importers/osv.test.ts",
+        "tests/importers/php-1.test.ts",
+        "tests/importers/php-2.test.ts",
+        "tests/importers/pr-body.test.ts",
+        "tests/importers/pypi-inactive.test.ts",
+        "tests/importers/pypi.test.ts",
+        "tests/importers/python.test.ts",
+        "tests/importers/recording.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tests/importers/ruby-1.test.ts",
+        "tests/importers/run-main.test.ts",
+        "tests/importers/runner-images.test.ts",
+        "tests/importers/runner.test.ts",
+        "tests/importers/rust.test.ts",
+        "tests/importers/rustsec.test.ts",
+        "tests/importers/serverless-1.test.ts",
+        "tests/importers/serverless-2.test.ts",
+        "tests/importers/shell-1.test.ts",
+        "tests/importers/swift-1.test.ts",
+        "tests/importers/terraform-1.test.ts",
+        "tests/importers/terraform-2.test.ts",
+        "tests/importers/terraform-3.test.ts",
+        "tests/importers/vendor-page.test.ts",
+        "tools/coverage/container-tags.ts",
+        "tools/importers/container-tags-capture.ts",
+        "tools/importers/declared-discover.ts",
+        "tools/importers/freshness.ts",
+        "tools/importers/managed.ts",
+        "tools/importers/npm-versions.ts",
+        "tools/importers/nuget-audit.ts",
+        "tools/importers/pr-body.ts",
+        "tools/importers/pypi-audit.ts",
+        "tools/importers/selection/actions-top.ts",
+        "tools/importers/selection/nuget-top.ts",
+        "tools/importers/selection/packagist-top.ts",
+        "tools/purl/purl-aliases-endoflife.ts",
+        "tools/safety/registry-evidence.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/runner-images.ts",
+      "callers": [
+        "tests/importers/ci-images-1.test.ts",
+        "tests/importers/ci-images-skips.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tests/importers/runner-images.test.ts",
+        "tools/coverage/actions-archived.ts",
+        "tools/importers/ci-images-1.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/runtime-support.ts",
+      "callers": [
+        "tests/compat/importer.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/importers/freshness.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/rust-1.ts",
+      "callers": [
+        "tests/importers/rust.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/rust-2.ts",
+      "callers": [
+        "tests/gap-discovery/apply.test.ts",
+        "tests/importers/rust.test.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/rust-candidates.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/rust.test.ts",
+        "tools/importers/run.ts",
+        "tools/importers/rust-2.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/rustsec.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/rustsec.test.ts",
+        "tests/rule-checks/machine-gates.test.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/rust-2.ts",
+        "tools/rule-checks/machine/claim.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/scan-checkpoint.ts",
+      "callers": [
+        "tests/importers/java-2.test.ts",
+        "tests/importers/nuget-deprecation.test.ts",
+        "tests/importers/pypi.test.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/selection/actions-top.ts",
+      "callers": [
+        ".github/workflows/actions-top.yml",
+        "tests/importers/actions-top.test.ts",
+        "tools/coverage/actions-archived.ts",
+        "tools/importers/actions-archived.ts"
+      ],
+      "folder": "tools/importers/selection",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/selection/go-top.ts",
+      "callers": [
+        ".github/workflows/go-selection.yml",
+        "tests/importers/go-ranked.test.ts",
+        "tests/importers/go-top.test.ts",
+        "tools/coverage/go-module-deprecated.ts",
+        "tools/importers/go-ranked.ts"
+      ],
+      "folder": "tools/importers/selection",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/selection/helm-publishers.ts",
+      "callers": [
+        "tools/importers/helm-deprecated.ts"
+      ],
+      "folder": "tools/importers/selection",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/selection/helm-top.ts",
+      "callers": [
+        ".github/workflows/helm-selection.yml",
+        "docs/IMPORTERS.md",
+        "tests/importers/k8s-helm-removals.test.ts",
+        "tools/importers/helm-deprecated.ts"
+      ],
+      "folder": "tools/importers/selection",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/selection/npm-top.ts",
+      "callers": [
+        ".github/workflows/npm-ranked.yml",
+        "docs/IMPORTERS.md",
+        "tests/coverage-report/npm-full.test.ts",
+        "tests/importers/npm-top.test.ts",
+        "tests/importers/npm.test.ts",
+        "tests/packed-trail.test.ts",
+        "tools/coverage/npm-deprecated.ts",
+        "tools/coverage/npm-full.ts",
+        "tools/gap-discovery/downloads.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/npm-versions.ts",
+        "tools/safety/npm-evidence.ts"
+      ],
+      "folder": "tools/importers/selection",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/selection/nuget-top.ts",
+      "callers": [
+        ".github/workflows/nuget-selection.yml",
+        "tests/importers/nuget-top.test.ts",
+        "tools/coverage/nuget-deprecated.ts",
+        "tools/importers/nuget-audit.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers/selection",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/selection/packagist-top.ts",
+      "callers": [
+        ".github/workflows/packagist-selection.yml",
+        "tests/importers/packagist-top.test.ts",
+        "tools/coverage/packagist-abandoned.ts",
+        "tools/importers/php-2.ts"
+      ],
+      "folder": "tools/importers/selection",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/selection/pypi-top.ts",
+      "callers": [
+        ".github/workflows/pypi-selection.yml",
+        "tests/importers/pypi-top.test.ts",
+        "tools/coverage/pypi-inactive.ts",
+        "tools/coverage/pypi-maven-full.ts",
+        "tools/importers/pypi-audit.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers/selection",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/serverless-1.ts",
+      "callers": [
+        "tests/importers/serverless-1-edges.test.ts",
+        "tests/importers/serverless-1.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/serverless-2.ts",
+      "callers": [
+        "tests/importers/serverless-2.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/shell-1.ts",
+      "callers": [
+        "tests/importers/shell-1.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/swift-1.ts",
+      "callers": [
+        "tests/importers/swift-1.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/terraform-1.ts",
+      "callers": [
+        "tests/importers/terraform-1.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/terraform-2.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/terraform-2.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/terraform-3.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/importers/replay-fixtures.ts",
+        "tests/importers/terraform-3.test.ts",
+        "tools/coverage/terraform-deprecations.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/terraform-schema-diff.ts",
+      "callers": [
+        "tests/importers/terraform-schema-diff.test.ts",
+        "tools/coverage/terraform-deprecations.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/terraform-schema.ts",
+      "callers": [
+        ".github/workflows/terraform-schema.yml",
+        "tests/importers/replay-fixtures.ts",
+        "tests/importers/terraform-3.test.ts",
+        "tests/importers/terraform-schema-diff.test.ts",
+        "tests/importers/terraform-schema.test.ts",
+        "tools/coverage/terraform-deprecations.ts",
+        "tools/importers/run.ts",
+        "tools/importers/terraform-3.ts",
+        "tools/importers/terraform-schema-diff.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/types.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "docs/decisions/0005-lifecycle-importers.md",
+        "tests/coverage-report/npm-full.test.ts",
+        "tests/coverage-report/rank.test.ts",
+        "tests/image-variants/importer.test.ts",
+        "tests/importers/actions-archived.test.ts",
+        "tests/importers/actions-retirement-review.test.ts",
+        "tests/importers/actions-top.test.ts",
+        "tests/importers/android-1.test.ts",
+        "tests/importers/candidate-issues.test.ts",
+        "tests/importers/canonical.test.ts",
+        "tests/importers/ci-images-1.test.ts",
+        "tests/importers/ci-images-skips.test.ts",
+        "tests/importers/cpp-1.test.ts",
+        "tests/importers/dart-1.test.ts",
+        "tests/importers/database-1.test.ts",
+        "tests/importers/database-2.test.ts",
+        "tests/importers/declared-discover.test.ts",
+        "tests/importers/declared-drafts.test.ts",
+        "tests/importers/declared-npm.test.ts",
+        "tests/importers/declared.test.ts",
+        "tests/importers/diff.test.ts",
+        "tests/importers/disagreements.test.ts",
+        "tests/importers/distros.test.ts",
+        "tests/importers/dotnet-2.test.ts",
+        "tests/importers/dotnet.test.ts",
+        "tests/importers/endoflife.test.ts",
+        "tests/importers/github-actions.test.ts",
+        "tests/importers/go-2.test.ts",
+        "tests/importers/java-2.test.ts",
+        "tests/importers/kit/checkpoint.test.ts",
+        "tests/importers/managed-versions.test.ts",
+        "tests/importers/manual-audit.test.ts",
+        "tests/importers/nodejs.test.ts",
+        "tests/importers/npm-evidence.test.ts",
+        "tests/importers/npm-replacement.test.ts",
+        "tests/importers/npm-versions.test.ts",
+        "tests/importers/npm.test.ts",
+        "tests/importers/nuget-deprecation.test.ts",
+        "tests/importers/nuget-review.test.ts",
+        "tests/importers/php-1.test.ts",
+        "tests/importers/php-2.test.ts",
+        "tests/importers/pr-body.test.ts",
+        "tests/importers/pypi-audit.test.ts",
+        "tests/importers/pypi-http.test.ts",
+        "tests/importers/pypi-inactive.test.ts",
+        "tests/importers/pypi-review.test.ts",
+        "tests/importers/pypi.test.ts",
+        "tests/importers/python.test.ts",
+        "tests/importers/recording.test.ts",
+        "tests/importers/registry-evidence.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tests/importers/ruby-1.test.ts",
+        "tests/importers/run-main.test.ts",
+        "tests/importers/runner-images.test.ts",
+        "tests/importers/runner.test.ts",
+        "tests/importers/rust.test.ts",
+        "tests/importers/serverless-1-edges.test.ts",
+        "tests/importers/serverless-1.test.ts",
+        "tests/importers/serverless-2.test.ts",
+        "tests/importers/shell-1.test.ts",
+        "tests/importers/swift-1.test.ts",
+        "tests/importers/terraform-1.test.ts",
+        "tests/importers/terraform-2.test.ts",
+        "tests/importers/terraform-3.test.ts",
+        "tests/pipeline/summary.test.ts",
+        "tests/purl-alias/aliases.test.ts",
+        "tests/release-metadata/release-metadata.test.ts",
+        "tests/safety/importer.test.ts",
+        "tests/safety/workflow.test.ts",
+        "tools/coverage/go-module-deprecated.ts",
+        "tools/coverage/npm-deprecated.ts",
+        "tools/coverage/npm-full.ts",
+        "tools/coverage/rank.ts",
+        "tools/coverage/terraform-deprecations.ts",
+        "tools/coverage/top-flags.ts",
+        "tools/gap-discovery/downloads.ts",
+        "tools/gap-discovery/observe.ts",
+        "tools/importers/actions-archived.ts",
+        "tools/importers/adopt.ts",
+        "tools/importers/android-1.ts",
+        "tools/importers/candidate-issues.ts",
+        "tools/importers/ci-images-1.ts",
+        "tools/importers/cle-parse.ts",
+        "tools/importers/cle.ts",
+        "tools/importers/container-tag-history.ts",
+        "tools/importers/container-tags.ts",
+        "tools/importers/container.ts",
+        "tools/importers/cpp-1.ts",
+        "tools/importers/dart-1.ts",
+        "tools/importers/database-1.ts",
+        "tools/importers/database-2.ts",
+        "tools/importers/declared-discover.ts",
+        "tools/importers/declared-drafts.ts",
+        "tools/importers/declared-promote.ts",
+        "tools/importers/declared-review.ts",
+        "tools/importers/declared-run.ts",
+        "tools/importers/declared-validate.ts",
+        "tools/importers/declared.ts",
+        "tools/importers/diff.ts",
+        "tools/importers/disagreements.ts",
+        "tools/importers/distro-packages.ts",
+        "tools/importers/distros.ts",
+        "tools/importers/dotnet-1.ts",
+        "tools/importers/dotnet-2.ts",
+        "tools/importers/endoflife.ts",
+        "tools/importers/example.ts",
+        "tools/importers/github-actions.ts",
+        "tools/importers/go-1.ts",
+        "tools/importers/go-2.ts",
+        "tools/importers/go-ranked.ts",
+        "tools/importers/go-replacement.ts",
+        "tools/importers/helm-deprecated.ts",
+        "tools/importers/image-variants.ts",
+        "tools/importers/java-1.ts",
+        "tools/importers/java-2.ts",
+        "tools/importers/kit/checkpoint.ts",
+        "tools/importers/kit/http.ts",
+        "tools/importers/kit/summary.ts",
+        "tools/importers/kubernetes-1.ts",
+        "tools/importers/kubernetes-2.ts",
+        "tools/importers/kubernetes-gates.ts",
+        "tools/importers/managed-calendars.ts",
+        "tools/importers/managed-draft.ts",
+        "tools/importers/managed.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/manual-audit.ts",
+        "tools/importers/maven-ranked.ts",
+        "tools/importers/nodejs.ts",
+        "tools/importers/npm-cache.ts",
+        "tools/importers/npm-replacement.ts",
+        "tools/importers/npm-versions.ts",
+        "tools/importers/npm.ts",
+        "tools/importers/nuget-catalog.ts",
+        "tools/importers/nuget-deprecation.ts",
+        "tools/importers/osv.ts",
+        "tools/importers/packagist-list.ts",
+        "tools/importers/php-1.ts",
+        "tools/importers/php-2.ts",
+        "tools/importers/pr-body.ts",
+        "tools/importers/promote.ts",
+        "tools/importers/pypi-audit.ts",
+        "tools/importers/pypi-candidates.ts",
+        "tools/importers/pypi-http.ts",
+        "tools/importers/pypi-inactive.ts",
+        "tools/importers/pypi.ts",
+        "tools/importers/python.ts",
+        "tools/importers/recording.ts",
+        "tools/importers/release-metadata.ts",
+        "tools/importers/ruby-1.ts",
+        "tools/importers/run.ts",
+        "tools/importers/runner-images.ts",
+        "tools/importers/runtime-support.ts",
+        "tools/importers/rust-1.ts",
+        "tools/importers/rust-2.ts",
+        "tools/importers/rustsec.ts",
+        "tools/importers/selection/actions-top.ts",
+        "tools/importers/selection/nuget-top.ts",
+        "tools/importers/selection/packagist-top.ts",
+        "tools/importers/serverless-1.ts",
+        "tools/importers/serverless-2.ts",
+        "tools/importers/shell-1.ts",
+        "tools/importers/swift-1.ts",
+        "tools/importers/terraform-1.ts",
+        "tools/importers/terraform-2.ts",
+        "tools/importers/terraform-3.ts",
+        "tools/importers/vendor-lines.ts",
+        "tools/importers/vendor-page.ts",
+        "tools/purl/purl-aliases-endoflife.ts",
+        "tools/rule-checks/machine/drafts.ts",
+        "tools/safety/anomaly.ts",
+        "tools/safety/importer.ts",
+        "tools/safety/npm-evidence.ts",
+        "tools/safety/registry-evidence.ts",
+        "tools/sources/archive-sources.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/vendor-lines.ts",
+      "callers": [
+        "tests/rule-checks/machine-gates.test.ts",
+        "tools/importers/distros.ts",
+        "tools/importers/overlap-policy.ts",
+        "tools/importers/vendor-page.ts",
+        "tools/rule-checks/machine/vendor.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/vendor-page.ts",
+      "callers": [
+        "tests/importers/vendor-page.test.ts",
+        "tests/rule-checks/machine-gates.test.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/manual-audit.ts",
+        "tools/rule-checks/machine/vendor-feed.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/issue-to-rule/correct.ts",
+      "callers": [
+        "tools/issue-to-rule/draft.ts"
+      ],
+      "folder": "tools/issue-to-rule",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/issue-to-rule/declared.ts",
+      "callers": [
+        ".github/workflows/_importer.yml",
+        "tests/issue-to-rule/forms.test.ts",
+        "tools/issue-to-rule/open.ts"
+      ],
+      "folder": "tools/issue-to-rule",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/issue-to-rule/derived.ts",
+      "callers": [
+        "tests/issue-to-rule/forms.test.ts",
+        "tools/issue-to-rule/draft.ts"
+      ],
+      "folder": "tools/issue-to-rule",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/issue-to-rule/draft.ts",
+      "callers": [
+        "tests/issue-to-rule/forms.test.ts",
+        "tools/issue-to-rule/open.ts",
+        "tools/issue-to-rule/verify.ts"
+      ],
+      "folder": "tools/issue-to-rule",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/issue-to-rule/open.ts",
+      "callers": [
+        ".github/workflows/issue-to-rule.yml"
+      ],
+      "folder": "tools/issue-to-rule",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/issue-to-rule/parse.ts",
+      "callers": [
+        "tests/issue-to-rule/forms.test.ts",
+        "tools/issue-to-rule/correct.ts",
+        "tools/issue-to-rule/declared.ts",
+        "tools/issue-to-rule/derived.ts",
+        "tools/issue-to-rule/draft.ts",
+        "tools/issue-to-rule/reply.ts"
+      ],
+      "folder": "tools/issue-to-rule",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/issue-to-rule/reply.ts",
+      "callers": [
+        "tests/issue-to-rule/forms.test.ts",
+        "tools/contrib/merge.ts",
+        "tools/issue-to-rule/declared.ts",
+        "tools/issue-to-rule/open.ts",
+        "tools/issue-to-rule/verify.ts"
+      ],
+      "folder": "tools/issue-to-rule",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/issue-to-rule/verify.ts",
+      "callers": [
+        "tools/contrib/merge.ts"
+      ],
+      "folder": "tools/issue-to-rule",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/metrics/header.ts",
+      "callers": [
+        "tests/importers/actions-top.test.ts",
+        "tests/importers/go-ranked.test.ts",
+        "tests/importers/k8s-helm-removals.test.ts",
+        "tests/importers/nuget-top.test.ts",
+        "tests/importers/pypi-review.test.ts",
+        "tests/rule-checks/machine-gates.test.ts",
+        "tests/tools-layout.test.ts",
+        "tools/accuracy/compare.ts",
+        "tools/accuracy/fetch.ts",
+        "tools/accuracy/issues.ts",
+        "tools/accuracy/page.ts",
+        "tools/bench/quickstart-time.ts",
+        "tools/contracts/extension-audit.ts",
+        "tools/contrib/weekly.ts",
+        "tools/coverage/actions-archived.ts",
+        "tools/coverage/container-tags.ts",
+        "tools/coverage/go-module-deprecated.ts",
+        "tools/coverage/history.ts",
+        "tools/coverage/k8s-helm-removals.ts",
+        "tools/coverage/managed-versions.ts",
+        "tools/coverage/npm-deprecated.ts",
+        "tools/coverage/npm-full.ts",
+        "tools/coverage/nuget-deprecated.ts",
+        "tools/coverage/packagist-abandoned.ts",
+        "tools/coverage/pypi-inactive.ts",
+        "tools/coverage/pypi-maven-full.ts",
+        "tools/coverage/rank.ts",
+        "tools/coverage/registries-rest.ts",
+        "tools/coverage/terraform-deprecations.ts",
+        "tools/coverage/top-packages.ts",
+        "tools/declared/outreach-status.ts",
+        "tools/gap-discovery/weekly.ts",
+        "tools/importers/declared-discover.ts",
+        "tools/importers/declared-run.ts",
+        "tools/importers/kit/after-kit.ts",
+        "tools/issue-to-rule/derived.ts",
+        "tools/pipeline/collect.ts",
+        "tools/pipeline/fixes.ts",
+        "tools/pipeline/report.ts",
+        "tools/precision/report.ts",
+        "tools/purl/purl-audit.ts",
+        "tools/release/growth-snapshot.ts",
+        "tools/release/record.ts",
+        "tools/rule-checks/identity.ts",
+        "tools/rule-checks/machine/backfill.ts",
+        "tools/safety/importer.ts",
+        "tools/safety/npm-evidence.ts",
+        "tools/safety/registry-evidence.ts",
+        "tools/safety/summary.ts",
+        "tools/scorecard/watch.ts",
+        "tools/sources/refresh-retirement.ts",
+        "tools/testing/flaky.ts",
+        "tools/testing/mutation.ts"
+      ],
+      "folder": "tools/metrics",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/pipeline/cadence.ts",
+      "callers": [
+        ".github/workflows/pipeline-health.yml",
+        "tests/pipeline/cadence.test.ts"
+      ],
+      "folder": "tools/pipeline",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/pipeline/collect.ts",
+      "callers": [
+        ".github/workflows/pipeline-health.yml",
+        "tests/pipeline/cadence.test.ts",
+        "tests/pipeline/collect.test.ts",
+        "tests/pipeline/report.test.ts",
+        "tools/pipeline/cadence.ts",
+        "tools/pipeline/report.ts"
+      ],
+      "folder": "tools/pipeline",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/pipeline/fixes.ts",
+      "callers": [
+        "tests/pipeline/fixes.test.ts",
+        "tests/pipeline/repair.test.ts",
+        "tools/pipeline/collect.ts",
+        "tools/pipeline/repair.ts",
+        "tools/pipeline/report.ts"
+      ],
+      "folder": "tools/pipeline",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/pipeline/repair.ts",
+      "callers": [
+        ".github/workflows/pipeline-health.yml",
+        "tests/pipeline/repair.test.ts"
+      ],
+      "folder": "tools/pipeline",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/pipeline/report.ts",
+      "callers": [
+        ".github/workflows/pipeline-health.yml",
+        "tests/pipeline/report.test.ts"
+      ],
+      "folder": "tools/pipeline",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/pipeline/rerun.ts",
+      "callers": [
+        "tests/pipeline/repair.test.ts",
+        "tests/pipeline/rerun.test.ts",
+        "tools/pipeline/repair.ts"
+      ],
+      "folder": "tools/pipeline",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/precision/page.ts",
+      "callers": [
+        ".github/workflows/deploy-site.yml",
+        ".github/workflows/precision.yml",
+        "tests/precision/page.test.ts"
+      ],
+      "folder": "tools/precision",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/precision/report.ts",
+      "callers": [
+        ".github/workflows/precision.yml",
+        "tests/precision/page.test.ts",
+        "tests/precision/route.test.ts",
+        "tests/precision/verify-registry.test.ts",
+        "tests/safety/precision-gate.test.ts",
+        "tools/contrib/merge.ts",
+        "tools/precision/page.ts",
+        "tools/precision/route.ts",
+        "tools/safety/importer.ts",
+        "tools/safety/precision-gate.ts",
+        "tools/safety/route-precision.ts",
+        "tools/sources/reverify.ts"
+      ],
+      "folder": "tools/precision",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/precision/route.ts",
+      "callers": [
+        "tests/precision/route.test.ts",
+        "tools/safety/importer.ts",
+        "tools/safety/route-precision.ts"
+      ],
+      "folder": "tools/precision",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/precision/sample.ts",
+      "callers": [
+        "tests/precision/sample.test.ts",
+        "tools/precision/report.ts",
+        "tools/safety/precision-gate.ts"
+      ],
+      "folder": "tools/precision",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/precision/verify-registry.ts",
+      "callers": [
+        "tests/precision/verify-registry.test.ts",
+        "tools/precision/report.ts",
+        "tools/precision/verify-vendor.ts"
+      ],
+      "folder": "tools/precision",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/precision/verify-vendor.ts",
+      "callers": [
+        "tests/precision/verify-vendor.test.ts",
+        "tools/gap-discovery/page.ts",
+        "tools/precision/page.ts",
+        "tools/precision/report.ts"
+      ],
+      "folder": "tools/precision",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/predict/backtest.ts",
+      "callers": [
+        "docs/predict.md",
+        "tests/predict/models.test.ts",
+        "tools/predict/generate.ts"
+      ],
+      "folder": "tools/predict",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/predict/cadence.ts",
+      "callers": [
+        "tests/predict/models.test.ts",
+        "tools/predict/backtest.ts",
+        "tools/predict/generate.ts"
+      ],
+      "folder": "tools/predict",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/predict/generate.ts",
+      "callers": [
+        "docs/predict.md",
+        "tests/predict/surfaces.test.ts",
+        "tools/issue-to-rule/derived.ts",
+        "tools/vendor-drift/publish.ts"
+      ],
+      "folder": "tools/predict",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/predict/history.ts",
+      "callers": [
+        "docs/predict.md",
+        "tests/predict/models.test.ts",
+        "tests/predict/surfaces.test.ts",
+        "tools/predict/backtest.ts",
+        "tools/predict/cadence.ts",
+        "tools/predict/generate.ts",
+        "tools/predict/policies.ts"
+      ],
+      "folder": "tools/predict",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/predict/policies.ts",
+      "callers": [
+        "tests/predict/models.test.ts",
+        "tests/predict/surfaces.test.ts",
+        "tools/predict/backtest.ts",
+        "tools/predict/cadence.ts",
+        "tools/predict/generate.ts"
+      ],
+      "folder": "tools/predict",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/purl/purl-aliases-endoflife.ts",
+      "callers": [
+        ".github/workflows/aliases.yml",
+        "tests/purl-alias/aliases.test.ts",
+        "tests/purl-alias/identity.test.ts",
+        "tests/purl-alias/public.test.ts",
+        "tools/coverage/eoldate-overlap.ts",
+        "tools/coverage/report.ts"
+      ],
+      "folder": "tools/purl",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/purl/purl-audit.ts",
+      "callers": [
+        "docs/identifiers.md",
+        "docs/integrations.md",
+        "tests/purl-alias/aliases.test.ts",
+        "tests/purl-audit.test.ts",
+        "tools/issue-to-rule/derived.ts",
+        "tools/purl/purl-aliases-endoflife.ts",
+        "tools/rule-checks/machine/run.ts"
+      ],
+      "folder": "tools/purl",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/purl/purl-migrate.ts",
+      "callers": [
+        "tests/purl-migrate.test.ts"
+      ],
+      "folder": "tools/purl",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/release/accept.ts",
+      "callers": [
+        "tests/release/accept.test.ts",
+        "tools/release/verify-published.ts"
+      ],
+      "folder": "tools/release",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/release/build-data-bundle.ts",
+      "callers": [
+        ".github/workflows/data-release.yml",
+        "docs/verify.md",
+        "package.json#build:data-bundle",
+        "tests/data-bundle-reproducible.test.ts",
+        "tests/data-bundle.test.ts",
+        "tests/data-release-workflow.test.ts"
+      ],
+      "folder": "tools/release",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/release/data-changelog.ts",
+      "callers": [
+        ".github/workflows/data-release.yml",
+        "tests/data-changelog.test.ts"
+      ],
+      "folder": "tools/release",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/release/data-release-log.ts",
+      "callers": [
+        ".github/workflows/data-release.yml",
+        "docs/verify.md",
+        "tests/data-release-log.test.ts"
+      ],
+      "folder": "tools/release",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/release/data-release-needed.ts",
+      "callers": [
+        ".github/workflows/data-release.yml",
+        "docs/verify.md",
+        "tests/data-release-needed.test.ts",
+        "tests/data-release-workflow.test.ts"
+      ],
+      "folder": "tools/release",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/release/data-release-notes.ts",
+      "callers": [
+        ".github/workflows/data-release.yml",
+        "tests/data-release-notes.test.ts"
+      ],
+      "folder": "tools/release",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/release/data-release-source-report.ts",
+      "callers": [
+        ".github/workflows/data-release.yml"
+      ],
+      "folder": "tools/release",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/release/dataset-export.ts",
+      "callers": [
+        ".github/workflows/data-release.yml",
+        "docs/dataset.md",
+        "tests/dataset-export.test.ts"
+      ],
+      "folder": "tools/release",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/release/dataset-mirror.sh",
+      "callers": [
+        ".github/workflows/dataset-publish.yml",
+        "tests/data-release-workflow.test.ts"
+      ],
+      "folder": "tools/release",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/release/growth-snapshot.ts",
+      "callers": [
+        "docs/release-verification-0.2.3.md",
+        "docs/scorecard.md",
+        "tests/growth-snapshot.test.ts",
+        "tools/release/record.ts"
+      ],
+      "folder": "tools/release",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/release/prepare.ts",
+      "callers": [
+        ".github/workflows/release-prepare.yml",
+        "tests/release/prepare.test.ts"
+      ],
+      "folder": "tools/release",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/release/ready.ts",
+      "callers": [
+        ".github/workflows/release-prepare.yml",
+        ".github/workflows/release-verify.yml",
+        "tests/release/ready.test.ts",
+        "tools/release/accept.ts"
+      ],
+      "folder": "tools/release",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/release/record.ts",
+      "callers": [
+        ".github/workflows/release-verify.yml",
+        "tests/release/record.test.ts"
+      ],
+      "folder": "tools/release",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/release/rollback.ts",
+      "callers": [
+        ".github/workflows/release-verify.yml",
+        "tests/release/rollback.test.ts",
+        "tests/release/workflows.test.ts"
+      ],
+      "folder": "tools/release",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/release/sync-patch-version.ts",
+      "callers": [
+        ".github/workflows/data-release.yml",
+        "tests/data-release-workflow.test.ts"
+      ],
+      "folder": "tools/release",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/release/verify-published.ts",
+      "callers": [
+        ".github/workflows/release-verify.yml",
+        "tests/release/rollback.test.ts"
+      ],
+      "folder": "tools/release",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/repo-scan/normalize-cyclonedx.jq",
+      "callers": [
+        "tests/repo-scan/run.test.ts"
+      ],
+      "folder": "tools/repo-scan",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/repo-scan/pin-data.ts",
+      "callers": [
+        "tools/repo-scan/prepare.sh",
+        "tools/repo-scan/run.sh"
+      ],
+      "folder": "tools/repo-scan",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/repo-scan/prepare.sh",
+      "callers": [
+        ".github/workflows/repo-scan.yml"
+      ],
+      "folder": "tools/repo-scan",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/repo-scan/publish.sh",
+      "callers": [
+        ".github/workflows/repo-scan.yml"
+      ],
+      "folder": "tools/repo-scan",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/repo-scan/report.ts",
+      "callers": [
+        ".github/workflows/repo-scan.yml",
+        "tests/gap-discovery/collect.test.ts",
+        "tests/repo-scan/public.test.ts",
+        "tests/repo-scan/report.test.ts",
+        "tools/gap-discovery/collect.ts"
+      ],
+      "folder": "tools/repo-scan",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/repo-scan/run.sh",
+      "callers": [
+        ".github/workflows/repo-scan.yml",
+        "tests/repo-scan/run.test.ts"
+      ],
+      "folder": "tools/repo-scan",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/repo-scan/select.ts",
+      "callers": [
+        ".github/workflows/repo-scan.yml",
+        "tests/repo-scan/select.test.ts",
+        "tools/gap-discovery/collect.ts",
+        "tools/repo-scan/README.md",
+        "tools/repo-scan/report.ts"
+      ],
+      "folder": "tools/repo-scan",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rule-checks/archive.ts",
+      "callers": [
+        "tests/rule-checks/archive.test.ts"
+      ],
+      "folder": "tools/rule-checks",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rule-checks/confidence.ts",
+      "callers": [
+        "tests/confidence.test.ts",
+        "tests/importers/terraform-3.test.ts",
+        "tests/rule-checks/confidence.test.ts",
+        "tools/rules/confidence-assign.ts"
+      ],
+      "folder": "tools/rule-checks",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rule-checks/deadline.ts",
+      "callers": [
+        "tests/rule-checks/deadline.test.ts"
+      ],
+      "folder": "tools/rule-checks",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rule-checks/gates.ts",
+      "callers": [
+        "docs/RULES.md",
+        "tests/importers/promote.test.ts",
+        "tests/importers/runner.test.ts",
+        "tests/packed-trail.test.ts",
+        "tests/reverify.test.ts",
+        "tests/rule-checks/machine-gates.test.ts",
+        "tests/rule-checks/trail.test.ts",
+        "tests/stale.test.ts",
+        "tools/bench/size-budget.ts",
+        "tools/importers/promote.ts",
+        "tools/rule-checks/confidence.ts",
+        "tools/rule-checks/machine/backfill.ts",
+        "tools/rule-checks/machine/claim.ts",
+        "tools/rule-checks/machine/run.ts",
+        "tools/rule-checks/trail.ts",
+        "tools/rules/changed-rules.ts",
+        "tools/safety/route-precision.ts",
+        "tools/source-heal/cli.ts",
+        "tools/sources/refresh-evidence.ts"
+      ],
+      "folder": "tools/rule-checks",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rule-checks/identity.ts",
+      "callers": [
+        "tests/rule-checks/identity.test.ts"
+      ],
+      "folder": "tools/rule-checks",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rule-checks/index.ts",
+      "callers": [
+        "tests/review-trail/write.test.ts",
+        "tests/rule-checks/archive.test.ts",
+        "tools/rule-checks/archive.ts",
+        "tools/rule-checks/confidence.ts",
+        "tools/rule-checks/deadline.ts",
+        "tools/rule-checks/identity.ts",
+        "tools/rule-checks/release-lines.ts",
+        "tools/rule-checks/second-source.ts",
+        "tools/rule-checks/successor.ts",
+        "tools/rule-checks/trail.ts",
+        "tools/rules/changed-rules.ts"
+      ],
+      "folder": "tools/rule-checks",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rule-checks/machine/backfill.ts",
+      "callers": [
+        "tests/rule-checks/machine-gates.test.ts",
+        "tests/stale.test.ts",
+        "tools/contrib/stamp.ts",
+        "tools/importers/promote.ts",
+        "tools/issue-to-rule/draft.ts",
+        "tools/rules/review-trail.ts",
+        "tools/safety/route-precision.ts",
+        "tools/sources/refresh-evidence.ts"
+      ],
+      "folder": "tools/rule-checks/machine",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rule-checks/machine/claim.ts",
+      "callers": [
+        "tests/contrib/verify.test.ts",
+        "tests/importers/rustsec.test.ts",
+        "tests/rule-checks/claim.test.ts",
+        "tests/rule-checks/machine-gates.test.ts",
+        "tests/rule-checks/run.test.ts",
+        "tests/rule-checks/successor-registry.test.ts",
+        "tests/rule-checks/vendor.test.ts",
+        "tools/bench/size-budget.ts",
+        "tools/contrib/verify.ts",
+        "tools/importers/declared-promote.ts",
+        "tools/importers/npm-versions.ts",
+        "tools/importers/recording.ts",
+        "tools/importers/run.ts",
+        "tools/issue-to-rule/draft.ts",
+        "tools/rule-checks/machine/backfill.ts",
+        "tools/rule-checks/machine/managed.ts",
+        "tools/rule-checks/machine/recording.ts",
+        "tools/rule-checks/machine/run.ts",
+        "tools/rule-checks/machine/successor.ts",
+        "tools/rule-checks/machine/vendor-feed.ts",
+        "tools/rule-checks/machine/vendor.ts",
+        "tools/safety/npm-evidence.ts",
+        "tools/safety/registry-evidence.ts",
+        "tools/source-heal/cli.ts",
+        "tools/sources/refresh-evidence.ts",
+        "tools/sources/refresh-retirement.ts",
+        "tools/sources/reverify.ts"
+      ],
+      "folder": "tools/rule-checks/machine",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rule-checks/machine/drafts.ts",
+      "callers": [
+        "tests/rule-checks/machine-gates.test.ts",
+        "tools/rule-checks/machine/run.ts"
+      ],
+      "folder": "tools/rule-checks/machine",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rule-checks/machine/managed.ts",
+      "callers": [
+        "tests/rule-checks/machine-gates.test.ts",
+        "tools/rule-checks/machine/run.ts",
+        "tools/sources/reverify.ts"
+      ],
+      "folder": "tools/rule-checks/machine",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rule-checks/machine/recording.ts",
+      "callers": [
+        "tests/contrib/verify.test.ts",
+        "tests/importers/npm-evidence.test.ts",
+        "tests/importers/registry-evidence.test.ts",
+        "tests/rule-checks/machine-gates.test.ts",
+        "tests/vendor-drift/vendor-drift.test.ts",
+        "tools/contrib/verify.ts",
+        "tools/importers/declared-promote.ts",
+        "tools/importers/promote.ts",
+        "tools/issue-to-rule/draft.ts",
+        "tools/rule-checks/machine/run.ts",
+        "tools/rules/changed-rules.ts",
+        "tools/rules/review-trail.ts",
+        "tools/safety/npm-evidence.ts",
+        "tools/safety/registry-evidence.ts",
+        "tools/sources/refresh-evidence.ts"
+      ],
+      "folder": "tools/rule-checks/machine",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rule-checks/machine/run.ts",
+      "callers": [
+        "tests/rule-checks/machine-gates.test.ts",
+        "tests/rule-checks/run.test.ts",
+        "tools/contrib/stamp.ts",
+        "tools/contrib/verify.ts",
+        "tools/importers/promote.ts",
+        "tools/issue-to-rule/draft.ts",
+        "tools/rule-checks/machine/backfill.ts",
+        "tools/rule-checks/trail.ts",
+        "tools/rules/changed-rules.ts",
+        "tools/safety/release-replay.ts",
+        "tools/safety/route-precision.ts",
+        "tools/sources/refresh-evidence.ts"
+      ],
+      "folder": "tools/rule-checks/machine",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rule-checks/machine/successor.ts",
+      "callers": [
+        "tests/rule-checks/machine-gates.test.ts",
+        "tests/rule-checks/successor-registry.test.ts",
+        "tools/importers/maven-ranked.ts",
+        "tools/importers/npm-replacement.ts",
+        "tools/importers/npm-versions.ts",
+        "tools/importers/run.ts",
+        "tools/rule-checks/machine/claim.ts",
+        "tools/rule-checks/machine/recording.ts",
+        "tools/rule-checks/machine/run.ts",
+        "tools/safety/npm-evidence.ts",
+        "tools/safety/registry-evidence.ts",
+        "tools/sources/reverify.ts"
+      ],
+      "folder": "tools/rule-checks/machine",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rule-checks/machine/vendor-feed.ts",
+      "callers": [
+        "tests/importers/distro-packages.test.ts",
+        "tests/importers/registry-evidence.test.ts",
+        "tests/importers/vendor-page.test.ts",
+        "tests/rule-checks/machine-gates.test.ts",
+        "tools/rule-checks/machine/run.ts",
+        "tools/rule-checks/machine/vendor.ts",
+        "tools/safety/canary.ts",
+        "tools/safety/importer.ts",
+        "tools/safety/registry-evidence.ts"
+      ],
+      "folder": "tools/rule-checks/machine",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rule-checks/machine/vendor.ts",
+      "callers": [
+        "tests/rule-checks/machine-gates.test.ts",
+        "tests/rule-checks/vendor.test.ts",
+        "tools/rule-checks/machine/run.ts",
+        "tools/sources/reverify.ts"
+      ],
+      "folder": "tools/rule-checks/machine",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rule-checks/release-lines.ts",
+      "callers": [
+        "tests/rule-checks/release-lines.test.ts"
+      ],
+      "folder": "tools/rule-checks",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rule-checks/second-source.ts",
+      "callers": [
+        "tests/rule-checks/second-source.test.ts"
+      ],
+      "folder": "tools/rule-checks",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rule-checks/successor.ts",
+      "callers": [
+        "tests/rule-checks/successor.test.ts",
+        "tools/rules/successors-audit.ts"
+      ],
+      "folder": "tools/rule-checks",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rule-checks/trail.ts",
+      "callers": [
+        "tests/review-trail/write.test.ts",
+        "tests/rule-checks/machine-gates.test.ts",
+        "tests/rule-checks/trail.test.ts",
+        "tools/rules/changed-rules.ts",
+        "tools/rules/review-trail.ts"
+      ],
+      "folder": "tools/rule-checks",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rules/changed-rules.ts",
+      "callers": [
+        ".github/workflows/archive-sources.yml",
+        ".github/workflows/ci.yml",
+        ".github/workflows/rules.yml",
+        "docs/verify.md",
+        "package.json#check",
+        "package.json#lint:rules",
+        "tests/changed-rules.test.ts",
+        "tools/contrib/new-rule-check.ts",
+        "tools/safety/checks.ts"
+      ],
+      "folder": "tools/rules",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rules/confidence-assign.ts",
+      "callers": [
+        "docs/confidence.md",
+        "tests/confidence-assign/assign.test.ts"
+      ],
+      "folder": "tools/rules",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rules/deadline-audit.ts",
+      "callers": [
+        "docs/deadlines.md",
+        "tests/deadline-audit/audit.test.ts"
+      ],
+      "folder": "tools/rules",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rules/lifecycle-declaration.ts",
+      "callers": [
+        "tests/conformance/declaration.test.ts",
+        "tests/validate/schema-agreement.test.ts",
+        "tools/importers/declared-drafts.ts",
+        "tools/rule-checks/machine/claim.ts"
+      ],
+      "folder": "tools/rules",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rules/release-lines-audit.ts",
+      "callers": [
+        "docs/coverage.md",
+        "tests/release-lines/audit.test.ts"
+      ],
+      "folder": "tools/rules",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rules/review-trail.ts",
+      "callers": [
+        ".github/workflows/review-trail.yml",
+        ".github/workflows/rules.yml",
+        "CONTRIBUTING.md",
+        "docs/RULES.md",
+        "tests/review-trail/write.test.ts",
+        "tests/rule-checks/machine-gates.test.ts",
+        "tools/contrib/new-rule.ts"
+      ],
+      "folder": "tools/rules",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rules/rule-cases.ts",
+      "callers": [
+        ".github/workflows/rules.yml",
+        "tests/changed-rules.test.ts",
+        "tests/check/cases.test.ts",
+        "tests/gaps-to-rules/tarball.test.ts",
+        "tests/importers/declared-run.test.ts",
+        "tests/new-rule/tool.test.ts",
+        "tests/pack-compact.test.ts",
+        "tests/package-diet/offline.test.ts",
+        "tests/precision/route.test.ts",
+        "tests/precision/sample.test.ts",
+        "tests/precision/verify-vendor.test.ts",
+        "tests/purl-alias/aliases.test.ts",
+        "tests/purl-migrate.test.ts",
+        "tests/result/compat.test.ts",
+        "tests/result/match-evidence.test.ts",
+        "tests/result/schema.test.ts",
+        "tests/rule-cases.test.ts",
+        "tests/rule-checks/identity.test.ts",
+        "tests/rule-checks/machine-gates.test.ts",
+        "tests/runtime-new-rule-cases.test.ts",
+        "tests/thin-registries/decisions.test.ts",
+        "tests/thin-registries/expected.test.ts",
+        "tests/thin-registries/subpaths.test.ts",
+        "tests/thin-registries/tarball.test.ts",
+        "tools/contracts/extension-audit.ts",
+        "tools/contrib/new-rule-check.ts",
+        "tools/contrib/new-rule.ts",
+        "tools/contrib/proof.ts",
+        "tools/contrib/stamp.ts",
+        "tools/contrib/verify.ts",
+        "tools/contrib/weekly.ts",
+        "tools/importers/declared-promote.ts",
+        "tools/importers/declared-review.ts",
+        "tools/issue-to-rule/draft.ts",
+        "tools/precision/report.ts",
+        "tools/purl/purl-aliases-endoflife.ts",
+        "tools/rule-checks/machine/run.ts",
+        "tools/rules/changed-rules.ts",
+        "tools/rules/review-trail.ts",
+        "tools/safety/canary.ts",
+        "tools/safety/importer.ts",
+        "tools/safety/npm-evidence.ts",
+        "tools/safety/registry-evidence.ts",
+        "tools/safety/release-replay.ts"
+      ],
+      "folder": "tools/rules",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rules/sha-tags.ts",
+      "callers": [
+        "tests/sha-tags.test.ts"
+      ],
+      "folder": "tools/rules",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/rules/successors-audit.ts",
+      "callers": [
+        ".github/workflows/coverage-report.yml",
+        "docs/successors.md",
+        "tests/successors/audit.test.ts",
+        "tests/successors/coverage.test.ts",
+        "tools/coverage/gaps.ts",
+        "tools/coverage/history.ts",
+        "tools/coverage/report.ts",
+        "tools/coverage/top-packages.ts",
+        "tools/gap-discovery/collect.ts"
+      ],
+      "folder": "tools/rules",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/safety/accuracy.ts",
+      "callers": [
+        ".github/workflows/accuracy-bench.yml",
+        "tests/safety/policy.test.ts",
+        "tools/safety/checks.ts",
+        "tools/safety/importer.ts",
+        "tools/safety/summary.ts"
+      ],
+      "folder": "tools/safety",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/safety/anomaly.ts",
+      "callers": [
+        "tests/safety/policy.test.ts",
+        "tests/safety/workflow.test.ts",
+        "tools/importers/npm-versions.ts",
+        "tools/safety/importer.ts"
+      ],
+      "folder": "tools/safety",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/safety/budget.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tests/safety/budget.test.ts",
+        "tests/safety/policy.test.ts",
+        "tools/contrib/verify.ts",
+        "tools/safety/anomaly.ts",
+        "tools/safety/importer.ts",
+        "tools/safety/precision-gate.ts",
+        "tools/safety/switches.ts",
+        "tools/source-heal/cli.ts",
+        "tools/sources/reverify.ts",
+        "tools/vendor-drift/publish.ts"
+      ],
+      "folder": "tools/safety",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/safety/canary.ts",
+      "callers": [
+        "tests/safety/policy.test.ts",
+        "tests/safety/release-replay.test.ts",
+        "tests/safety/workflow.test.ts",
+        "tools/safety/checks.ts",
+        "tools/safety/importer.ts"
+      ],
+      "folder": "tools/safety",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/safety/checks.ts",
+      "callers": [
+        ".github/workflows/data-release.yml",
+        ".github/workflows/data-revert.yml",
+        ".github/workflows/new-rule-check.yml",
+        ".github/workflows/schema-evolution.yml",
+        "tests/data-release-workflow.test.ts",
+        "tools/contrib/verify.ts",
+        "tools/issue-to-rule/verify.ts",
+        "tools/safety/promote.sh",
+        "tools/safety/publish-refresh.sh"
+      ],
+      "folder": "tools/safety",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/safety/git.ts",
+      "callers": [
+        "tools/contrib/author.ts",
+        "tools/contrib/merge.ts",
+        "tools/contrib/stamp.ts",
+        "tools/contrib/verify.ts",
+        "tools/issue-to-rule/open.ts",
+        "tools/issue-to-rule/verify.ts",
+        "tools/safety/accuracy.ts",
+        "tools/safety/checks.ts",
+        "tools/safety/importer.ts",
+        "tools/safety/release-replay.ts",
+        "tools/safety/revert.ts",
+        "tools/safety/summary.ts"
+      ],
+      "folder": "tools/safety",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/safety/importer.ts",
+      "callers": [
+        ".github/actions/importer-safety/action.yml",
+        "tests/importers/promote.test.ts",
+        "tests/safety/importer.test.ts",
+        "tools/safety/summary.ts"
+      ],
+      "folder": "tools/safety",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/safety/npm-evidence.ts",
+      "callers": [
+        "tests/importers/npm-evidence.test.ts",
+        "tools/safety/importer.ts",
+        "tools/safety/registry-evidence.ts"
+      ],
+      "folder": "tools/safety",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/safety/precision-gate.ts",
+      "callers": [
+        "tests/safety/precision-gate.test.ts",
+        "tools/safety/importer.ts"
+      ],
+      "folder": "tools/safety",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/safety/promote.sh",
+      "callers": [
+        ".github/workflows/_importer.yml",
+        "tests/docs-importers.test.ts"
+      ],
+      "folder": "tools/safety",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/safety/publish-refresh.sh",
+      "callers": [
+        ".github/workflows/contrib-merge.yml",
+        ".github/workflows/precision.yml",
+        ".github/workflows/reverify.yml",
+        ".github/workflows/review-trail.yml",
+        ".github/workflows/sources.yml",
+        "tools/source-heal/cli.ts",
+        "tools/vendor-drift/publish.ts"
+      ],
+      "folder": "tools/safety",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/safety/registry-evidence.ts",
+      "callers": [
+        "tests/importers/registry-evidence.test.ts",
+        "tools/safety/importer.ts"
+      ],
+      "folder": "tools/safety",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/safety/release-replay.ts",
+      "callers": [
+        "tests/safety/release-replay.test.ts",
+        "tools/safety/checks.ts"
+      ],
+      "folder": "tools/safety",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/safety/revert.ts",
+      "callers": [
+        ".github/workflows/data-revert.yml",
+        "tests/safety/revert.test.ts",
+        "tools/safety/checks.ts"
+      ],
+      "folder": "tools/safety",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/safety/route-precision.ts",
+      "callers": [
+        ".github/workflows/precision.yml"
+      ],
+      "folder": "tools/safety",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/safety/state.sh",
+      "callers": [
+        ".github/actions/importer-safety/action.yml"
+      ],
+      "folder": "tools/safety",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/safety/summary.ts",
+      "callers": [
+        ".github/workflows/data-release.yml",
+        ".github/workflows/deploy-site.yml",
+        "tests/safety/policy.test.ts",
+        "tests/safety/workflow.test.ts"
+      ],
+      "folder": "tools/safety",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/safety/switches.ts",
+      "callers": [
+        "tests/safety/policy.test.ts",
+        "tools/precision/route.ts",
+        "tools/safety/importer.ts",
+        "tools/safety/summary.ts"
+      ],
+      "folder": "tools/safety",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/schema-evolution/baseline.ts",
+      "callers": [
+        "tests/schema-evolution/baseline.test.ts",
+        "tools/contracts/check.ts",
+        "tools/schema-evolution/check.ts",
+        "tools/schema-evolution/register.ts"
+      ],
+      "folder": "tools/schema-evolution",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/schema-evolution/check.ts",
+      "callers": [
+        ".github/workflows/schema-evolution.yml",
+        "package.json#schema:evolution",
+        "tests/schema-evolution/baseline.test.ts",
+        "tests/schema-evolution/end-to-end.test.ts"
+      ],
+      "folder": "tools/schema-evolution",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/schema-evolution/diff.ts",
+      "callers": [
+        "tests/schema-evolution/baseline.test.ts",
+        "tests/schema-evolution/diff.test.ts",
+        "tools/schema-evolution/baseline.ts",
+        "tools/schema-evolution/check.ts"
+      ],
+      "folder": "tools/schema-evolution",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/schema-evolution/register.ts",
+      "callers": [
+        "tests/contracts/diff.test.ts",
+        "tests/schema-evolution/register.test.ts",
+        "tools/contracts/check.ts",
+        "tools/schema-evolution/check.ts"
+      ],
+      "folder": "tools/schema-evolution",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/scorecard/osv-findings.sh",
+      "callers": [
+        "docs/scorecard.md"
+      ],
+      "folder": "tools/scorecard",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/scorecard/release-signatures.ts",
+      "callers": [
+        ".github/workflows/release-signatures.yml",
+        ".github/workflows/release-verify.yml",
+        ".github/workflows/sign-release-assets.yml",
+        "tests/scorecard/release-signatures.test.ts"
+      ],
+      "folder": "tools/scorecard",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/scorecard/watch.ts",
+      "callers": [
+        ".github/workflows/release-verify.yml",
+        ".github/workflows/release.yml",
+        ".github/workflows/scorecard-watch.yml",
+        "tests/scorecard/watch.test.ts",
+        "tools/release/ready.ts",
+        "tools/release/verify-published.ts"
+      ],
+      "folder": "tools/scorecard",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/collections.ts",
+      "callers": [
+        "tools/site-data/generate.ts"
+      ],
+      "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/comparisons.ts",
+      "callers": [
+        "tests/site-data-signed.test.ts",
+        "tools/site-data/pages.ts"
+      ],
+      "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/components.ts",
+      "callers": [
+        "tests/site-data-signed.test.ts",
+        "tests/site-data.test.ts",
+        "tools/site-data/collections.ts",
+        "tools/site-data/generate.ts",
+        "tools/site-data/links.ts",
+        "tools/site-data/pages.ts"
+      ],
+      "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/declarations.ts",
+      "callers": [
+        "tests/declared-directory.test.ts",
+        "tests/declared/directory.test.ts",
+        "tests/declared/public-directory.test.ts",
+        "tools/site-data/index.ts"
+      ],
+      "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/explorer.ts",
+      "callers": [
+        "tests/explorer.test.ts",
+        "tests/site-data-signed.test.ts",
+        "tools/site-data/pages.ts"
+      ],
+      "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/generate.ts",
+      "callers": [
+        "tests/site-data-compat.test.ts",
+        "tests/site-data-signed.test.ts",
+        "tests/site-data.test.ts",
+        "tests/site-feeds.test.ts",
+        "tools/bench/size.ts",
+        "tools/site-data/index.ts"
+      ],
+      "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/index.ts",
+      "callers": [
+        ".github/workflows/ci.yml",
+        ".github/workflows/data-release.yml",
+        ".github/workflows/deploy-site.yml",
+        "package.json#site-data"
+      ],
+      "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/lines.ts",
+      "callers": [
+        "tests/site-data.test.ts",
+        "tools/site-data/generate.ts",
+        "tools/site-data/links.ts",
+        "tools/site-data/pages.ts"
+      ],
+      "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/links.ts",
+      "callers": [
+        "tests/site-data.test.ts",
+        "tools/site-data/generate.ts"
+      ],
+      "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/pack-routes.ts",
+      "callers": [
+        "package.json#build",
+        "tests/predict/route-catalogue.test.ts",
+        "tools/safety/importer.ts"
+      ],
+      "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/pages.ts",
+      "callers": [
+        "tests/site-data-signed.test.ts",
+        "tests/site-feeds.test.ts",
+        "tools/site-data/index.ts"
+      ],
+      "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/public-rule-routes.ts",
+      "callers": [
+        ".github/workflows/data-release.yml",
+        ".github/workflows/deploy-site.yml",
+        "docs/site-data.md",
+        "tests/predict/route-catalogue.test.ts",
+        "tests/site-data-signed.test.ts",
+        "tools/site-data/pack-routes.ts"
+      ],
+      "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/release.ts",
+      "callers": [
+        "evals/cutoff/month-questions.ts",
+        "evals/cutoff/run.ts",
+        "tests/cutoff/questions.test.ts",
+        "tests/site-data-signed.test.ts",
+        "tests/site-data/release.test.ts",
+        "tests/site-feeds.test.ts",
+        "tools/coverage/report.ts",
+        "tools/docs/docs-numbers.ts",
+        "tools/docs/tide-report.ts",
+        "tools/site-data/index.ts",
+        "tools/site-data/releases.ts"
+      ],
+      "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/releases.ts",
+      "callers": [
+        "evals/cutoff/month-questions.ts",
+        "evals/cutoff/run.ts",
+        "tests/cutoff/questions.test.ts",
+        "tests/site-feeds.test.ts",
+        "tools/coverage/report.ts",
+        "tools/docs/tide-report.ts",
+        "tools/site-data/index.ts",
+        "tools/site-data/pages.ts"
+      ],
+      "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/routes.ts",
+      "callers": [
+        "tests/site-data-signed.test.ts",
+        "tools/site-data/index.ts",
+        "tools/site-data/pages.ts"
+      ],
+      "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/rules.ts",
+      "callers": [
+        "tests/review-trail/write.test.ts",
+        "tests/site-data.test.ts",
+        "tools/docs/tide-report.ts",
+        "tools/site-data/collections.ts",
+        "tools/site-data/generate.ts",
+        "tools/site-data/links.ts",
+        "tools/site-data/pages.ts"
+      ],
+      "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/slug.ts",
+      "callers": [
+        "tests/review-trail/write.test.ts",
+        "tests/site-data.test.ts",
+        "tools/docs/tide-report.ts",
+        "tools/site-data/components.ts",
+        "tools/site-data/generate.ts",
+        "tools/site-data/lines.ts",
+        "tools/site-data/rules.ts"
+      ],
+      "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/text.ts",
+      "callers": [
+        "tools/site-data/comparisons.ts",
+        "tools/site-data/components.ts",
+        "tools/site-data/lines.ts",
+        "tools/site-data/rules.ts",
+        "tools/site-data/timeline.ts"
+      ],
+      "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/timeline.ts",
+      "callers": [
+        "tests/site-data-signed.test.ts",
+        "tools/site-data/pages.ts"
+      ],
+      "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/validate.ts",
+      "callers": [
+        "tests/site-data.test.ts",
+        "tools/site-data/index.ts",
+        "tools/site-data/pages.ts"
+      ],
+      "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/source-heal/archive.ts",
+      "callers": [
+        "tests/source-heal/archive.test.ts",
+        "tools/source-heal/index.ts",
+        "tools/vendor-drift/propose.ts"
+      ],
+      "folder": "tools/source-heal",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/source-heal/cli.ts",
+      "callers": [
+        ".github/workflows/sources.yml"
+      ],
+      "folder": "tools/source-heal",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/source-heal/index.ts",
+      "callers": [
+        "tests/source-heal/index.test.ts",
+        "tests/source-heal/pr.test.ts",
+        "tools/source-heal/cli.ts"
+      ],
+      "folder": "tools/source-heal",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/source-heal/relocate.ts",
+      "callers": [
+        "tests/source-heal/relocate.test.ts",
+        "tools/source-heal/index.ts"
+      ],
+      "folder": "tools/source-heal",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/sources/archive-reference.ts",
+      "callers": [
+        ".github/workflows/rules.yml",
+        "tests/changed-rules.test.ts",
+        "tests/deadline-audit/verified-dates.test.ts",
+        "tests/gaps-to-rules/stale.test.ts",
+        "tests/gaps-to-rules/tarball.test.ts",
+        "tests/importers/actions-retirement-review.test.ts",
+        "tests/importers/go-ranked.test.ts",
+        "tests/importers/nuget-review.test.ts",
+        "tests/importers/pypi-review.test.ts",
+        "tests/importers/terraform-3.test.ts",
+        "tools/build/verify-packed-archives.ts",
+        "tools/importers/container-tag-history.ts",
+        "tools/importers/container-tags.ts",
+        "tools/importers/kubernetes-gates.ts",
+        "tools/issue-to-rule/parse.ts",
+        "tools/rule-checks/archive.ts",
+        "tools/rule-checks/machine/run.ts",
+        "tools/rules/review-trail.ts",
+        "tools/sources/archive-sources.ts",
+        "tools/sources/archive-verify.ts",
+        "tools/sources/refresh-evidence.ts",
+        "tools/vendor-drift/publish.ts"
+      ],
+      "folder": "tools/sources",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/sources/archive-sources.ts",
+      "callers": [
+        ".github/workflows/archive-sources.yml",
+        "docs/IMPORTERS.md",
+        "docs/source-heal.md",
+        "docs/sources-of.md",
+        "package.json#archive:sources",
+        "tests/archive-sources.test.ts",
+        "tools/source-heal/archive.ts",
+        "tools/vendor-drift/propose.ts"
+      ],
+      "folder": "tools/sources",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/sources/archive-verify.ts",
+      "callers": [
+        "tests/archive-verify/verify.test.ts",
+        "tools/sources/archive-sources.ts"
+      ],
+      "folder": "tools/sources",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/sources/check-sources.ts",
+      "callers": [
+        ".github/workflows/sources.yml",
+        "docs/RULES.md",
+        "docs/source-heal.md",
+        "docs/sources-of.md",
+        "docs/verify.md",
+        "package.json#check:sources",
+        "tests/check-sources-main.test.ts",
+        "tests/check-sources.test.ts",
+        "tests/importers/manual-audit.test.ts",
+        "tests/review-trail/write.test.ts",
+        "tests/rule-checks/machine-gates.test.ts",
+        "tests/source-date.test.ts",
+        "tests/vendor-drift/vendor-drift.test.ts",
+        "tools/coverage/report.ts",
+        "tools/coverage/top-packages.ts",
+        "tools/gap-discovery/collect.ts",
+        "tools/importers/declared-drafts.ts",
+        "tools/importers/declared-promote.ts",
+        "tools/importers/declared-run.ts",
+        "tools/importers/freshness.ts",
+        "tools/importers/manual-audit.ts",
+        "tools/importers/promote.ts",
+        "tools/importers/runtime-support.ts",
+        "tools/rule-checks/machine/backfill.ts",
+        "tools/rule-checks/machine/claim.ts",
+        "tools/rule-checks/machine/recording.ts",
+        "tools/rule-checks/machine/run.ts",
+        "tools/rules/review-trail.ts",
+        "tools/safety/route-precision.ts",
+        "tools/source-heal/cli.ts",
+        "tools/source-heal/relocate.ts",
+        "tools/sources/refresh-evidence.ts",
+        "tools/sources/reverify.ts",
+        "tools/vendor-drift/extract.ts",
+        "tools/vendor-drift/publish.ts",
+        "tools/vendor-drift/scan.ts"
+      ],
+      "folder": "tools/sources",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/sources/refresh-evidence.ts",
+      "callers": [
+        "tests/reverify.test.ts",
+        "tools/source-heal/cli.ts",
+        "tools/sources/reverify.ts",
+        "tools/vendor-drift/publish.ts"
+      ],
+      "folder": "tools/sources",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/sources/refresh-retirement.ts",
+      "callers": [
+        "tests/importers/declared-run.test.ts",
+        "tests/reverify.test.ts",
+        "tools/importers/declared-run.ts",
+        "tools/safety/canary.ts",
+        "tools/sources/reverify.ts"
+      ],
+      "folder": "tools/sources",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/sources/reverify.ts",
+      "callers": [
+        ".github/workflows/reverify.yml",
+        ".github/workflows/sources.yml",
+        "tests/precision/route.test.ts",
+        "tests/reverify.test.ts"
+      ],
+      "folder": "tools/sources",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/sources/source-date.ts",
+      "callers": [
+        "tests/source-date.test.ts",
+        "tests/vendor-drift/vendor-drift.test.ts",
+        "tools/contrib/new-rule-check.ts",
+        "tools/rules/review-trail.ts",
+        "tools/source-heal/archive.ts",
+        "tools/source-heal/relocate.ts",
+        "tools/sources/check-sources.ts",
+        "tools/vendor-drift/extract.ts"
+      ],
+      "folder": "tools/sources",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/sources/source-independence.ts",
+      "callers": [
+        ".github/workflows/rules.yml",
+        "tests/changed-rules.test.ts",
+        "tests/rule-checks/machine-gates.test.ts",
+        "tests/source-independence/independence.test.ts",
+        "tools/rule-checks/machine/vendor.ts",
+        "tools/rule-checks/second-source.ts"
+      ],
+      "folder": "tools/sources",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/sources/transitions.ts",
+      "callers": [
+        "tests/packed-trail.test.ts",
+        "tests/transitions.test.ts",
+        "tools/sources/reverify.ts"
+      ],
+      "folder": "tools/sources",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/spec/requirements.ts",
+      "callers": [
+        "conformance/README.md",
+        "tests/spec/requirements.test.ts"
+      ],
+      "folder": "tools/spec",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/static-api/calendar.ts",
+      "callers": [
+        "tools/static-api/generate.ts"
+      ],
+      "folder": "tools/static-api",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/static-api/cards.ts",
+      "callers": [
+        "tests/cards/output.test.ts",
+        "tools/static-api/generate.ts",
+        "tools/static-api/smoke.ts"
+      ],
+      "folder": "tools/static-api",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/static-api/cle.ts",
+      "callers": [
+        "tests/export-cle.test.ts",
+        "tests/static-api.test.ts",
+        "tools/importers/cle-parse.ts",
+        "tools/static-api/generate.ts",
+        "tools/static-api/smoke.ts"
+      ],
+      "folder": "tools/static-api",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/static-api/declared-badge.ts",
+      "callers": [
+        "tests/declared-badge.test.ts",
+        "tests/declared-directory.test.ts",
+        "tools/static-api/generate.ts"
+      ],
+      "folder": "tools/static-api",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/static-api/eoldate.ts",
+      "callers": [
+        "tests/eoldate-compat/generate.test.ts",
+        "tests/eoldate-compat/ids.test.ts",
+        "tests/eoldate-compat/shape.test.ts",
+        "tools/static-api/generate.ts",
+        "tools/static-api/smoke.ts"
+      ],
+      "folder": "tools/static-api",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/static-api/generate.ts",
+      "callers": [
+        "tests/cards/output.test.ts",
+        "tests/eoldate-compat/shape.test.ts",
+        "tests/export-ical-validate.test.ts",
+        "tests/predict/surfaces.test.ts",
+        "tests/static-api-compat.test.ts",
+        "tests/static-api-smoke/smoke.test.ts",
+        "tests/static-api.test.ts",
+        "tests/static-api/legacy-paths.test.ts",
+        "tools/bench/size.ts",
+        "tools/static-api/index.ts",
+        "tools/static-api/renovate.ts"
+      ],
+      "folder": "tools/static-api",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/static-api/index.ts",
+      "callers": [
+        ".github/workflows/deploy-site.yml",
+        ".github/workflows/renovate-e2e.yml",
+        "package.json#build:static-api",
+        "tests/examples.test.ts"
+      ],
+      "folder": "tools/static-api",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/static-api/legacy-paths.ts",
+      "callers": [
+        "tools/static-api/generate.ts"
+      ],
+      "folder": "tools/static-api",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/static-api/openapi.ts",
+      "callers": [
+        "tests/static-api.test.ts",
+        "tools/static-api/generate.ts"
+      ],
+      "folder": "tools/static-api",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/static-api/openeox.ts",
+      "callers": [
+        "tests/export-openeox.test.ts",
+        "tests/lifecycle-read-packed.test.ts",
+        "tests/lifecycle-read.test.ts",
+        "tools/static-api/generate.ts"
+      ],
+      "folder": "tools/static-api",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/static-api/renovate.ts",
+      "callers": [
+        "tests/renovate/determinism.test.ts",
+        "tests/renovate/feed-consistency.test.ts",
+        "tests/renovate/feed.test.ts",
+        "tools/static-api/generate.ts"
+      ],
+      "folder": "tools/static-api",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/static-api/schemas.ts",
+      "callers": [
+        "tests/schemas/fixtures.ts",
+        "tests/schemas/registry-lifecycle.test.ts",
+        "tests/schemas/v2-compat.test.ts",
+        "tools/static-api/generate.ts",
+        "tools/static-api/smoke.ts"
+      ],
+      "folder": "tools/static-api",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/static-api/smoke.ts",
+      "callers": [
+        ".github/workflows/deploy-site.yml",
+        "tests/static-api-smoke/smoke.test.ts",
+        "tests/static-api.test.ts"
+      ],
+      "folder": "tools/static-api",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/testing/flaky.ts",
+      "callers": [
+        "package.json#test",
+        "package.json#test:coverage",
+        "tests/flaky.test.ts"
+      ],
+      "folder": "tools/testing",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/testing/mutation.ts",
+      "callers": [
+        "package.json#mutation"
+      ],
+      "folder": "tools/testing",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/testing/refresh-cli-golden.ts",
+      "callers": [
+        "package.json#refresh:cli-golden",
+        "package.json#test:cli-golden",
+        "tests/cli-golden.test.ts",
+        "tests/contracts/json-outputs.test.ts",
+        "tests/exports/pack.test.ts"
+      ],
+      "folder": "tools/testing",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/testing/refresh-cli-time-golden.ts",
+      "callers": [
+        "package.json#refresh:cli-time-golden",
+        "tests/cli-time-golden.test.ts"
+      ],
+      "folder": "tools/testing",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/vendor-drift/compare.ts",
+      "callers": [
+        "tests/vendor-drift/vendor-drift.test.ts",
+        "tools/vendor-drift/propose.ts",
+        "tools/vendor-drift/publish.ts",
+        "tools/vendor-drift/scan.ts"
+      ],
+      "folder": "tools/vendor-drift",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/vendor-drift/content.ts",
+      "callers": [
+        "tests/vendor-drift/vendor-drift.test.ts",
+        "tools/importers/vendor-page.ts",
+        "tools/rule-checks/machine/vendor.ts",
+        "tools/sources/check-sources.ts",
+        "tools/vendor-drift/extract.ts",
+        "tools/vendor-drift/scan.ts"
+      ],
+      "folder": "tools/vendor-drift",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/vendor-drift/extract.ts",
+      "callers": [
+        "tests/rule-checks/machine-gates.test.ts",
+        "tests/vendor-drift/vendor-drift.test.ts",
+        "tools/importers/vendor-page.ts",
+        "tools/issue-to-rule/derived.ts",
+        "tools/rule-checks/machine/vendor.ts",
+        "tools/vendor-drift/compare.ts"
+      ],
+      "folder": "tools/vendor-drift",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/vendor-drift/locator.ts",
+      "callers": [
+        "tests/importers/manual-audit.test.ts",
+        "tests/rule-checks/machine-gates.test.ts",
+        "tests/vendor-drift/vendor-drift.test.ts",
+        "tools/importers/manual-audit.ts",
+        "tools/importers/vendor-page.ts",
+        "tools/issue-to-rule/derived.ts",
+        "tools/rule-checks/machine/run.ts",
+        "tools/rule-checks/machine/vendor.ts",
+        "tools/source-heal/cli.ts",
+        "tools/sources/reverify.ts",
+        "tools/vendor-drift/compare.ts",
+        "tools/vendor-drift/extract.ts",
+        "tools/vendor-drift/publish.ts",
+        "tools/vendor-drift/scan.ts"
+      ],
+      "folder": "tools/vendor-drift",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/vendor-drift/propose.ts",
+      "callers": [
+        "tests/vendor-drift/vendor-drift.test.ts",
+        "tools/source-heal/cli.ts",
+        "tools/vendor-drift/publish.ts",
+        "tools/vendor-drift/scan.ts"
+      ],
+      "folder": "tools/vendor-drift",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/vendor-drift/publish.ts",
+      "callers": [
+        ".github/workflows/vendor-drift.yml"
+      ],
+      "folder": "tools/vendor-drift",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/vendor-drift/scan.ts",
+      "callers": [
+        ".github/workflows/vendor-drift.yml",
+        "tools/vendor-drift/publish.ts"
+      ],
+      "folder": "tools/vendor-drift",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/workflows/inventory.ts",
+      "callers": [
+        "CONTRIBUTING.md"
+      ],
+      "folder": "tools/workflows",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/workflows/weekly-cycle.jq",
+      "callers": [
+        ".github/workflows/schedule.yml",
+        "tests/data-release-workflow.test.ts"
+      ],
+      "folder": "tools/workflows",
+      "unused": false,
+      "oneOff": false
+    }
+  ]
+}

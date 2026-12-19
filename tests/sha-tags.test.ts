@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 
 import { versContains } from "../src/vers.js";
-import { chooseTag } from "../tools/sha-tags.js";
+import { chooseTag } from "../tools/rules/sha-tags.js";
 
 const sha = "a".repeat(40);
 

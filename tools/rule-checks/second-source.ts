@@ -1,6 +1,6 @@
 import { isDeepStrictEqual } from "node:util";
 import type { RuleLintIssue } from "../../src/rule-lint.js";
-import { evidenceCoverage, singleSourceReason } from "../source-independence.js";
+import { evidenceCoverage, singleSourceReason } from "../sources/source-independence.js";
 import type { RuleCheck } from "./index.js";
 
 const checkSecondSource = (({ file, rule, before }) => {

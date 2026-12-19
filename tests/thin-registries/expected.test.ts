@@ -5,7 +5,7 @@ import { check } from "../../src/index.js";
 import { versContains } from "../../src/vers.js";
 import { buildGaps } from "../../tools/coverage/gaps.js";
 import { loadExpectedRuntimes } from "../../tools/coverage/runtimes.js";
-import { registryRules } from "../../tools/rule-cases.js";
+import { registryRules } from "../../tools/rules/rule-cases.js";
 
 test("the active vendor inventories report zero runtime-line gaps through the weekly gap builder", async () => {
   const target = new Set(["elixir", "erlang", "powershell", "scala"]);

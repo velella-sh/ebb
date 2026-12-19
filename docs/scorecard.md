@@ -9,7 +9,7 @@ The [release-trust roadmap](https://github.com/velella-sh/ebb/issues/669) sets a
 
 As of 19 December 2026, `main` requires a pull request and passing status checks with zero required approvals. The [owner deferred mandatory approval](https://github.com/velella-sh/ebb/issues/722#issuecomment-7371561997) pending a separate identity for agent submissions. The overall score can exceed 7 while independent review remains outstanding.
 
-The weekly watcher records the [OpenSSF API response](https://api.securityscorecards.dev/projects/github.com/velella-sh/ebb) in `metrics/scorecard.json`. A dash means the engine could not score the check. The release workflow requires a public score of at least 7 and a report published in the past seven days.
+The weekly watcher records the [OpenSSF API response](https://api.securityscorecards.dev/projects/github.com/velella-sh/ebb) in `metrics/scorecard/latest.json`. A dash means the engine could not score the check. The release workflow requires a public score of at least 7 and a report published in the past seven days.
 
 <!-- scorecard-table:start -->
 Score **8** for `3ba2fb6`, published `2026-12-19T14:08:57Z`.
@@ -104,8 +104,8 @@ The signature audit checks published release assets against their workflow ident
 
 ```bash
 npm run build
-node dist/tools/growth-snapshot.js --stdout
-node dist/tools/growth-snapshot.js
+node dist/tools/release/growth-snapshot.js --stdout
+node dist/tools/release/growth-snapshot.js
 ```
 
-The final command appends a dated entry to [`metrics/releases.json`](https://github.com/velella-sh/ebb/blob/main/metrics/releases.json). Counts come from the public GitHub repository and dependency graph, npm's package and downloads endpoints, and the [documented integrations list](https://github.com/velella-sh/ebb/blob/main/metrics/integrations.json). GitHub's count is approximate. npm's public package response currently omits a dependents count, so the corresponding value is `null`. A missing metric and an observed zero are distinct. The 26 November baseline uses the figures in [#686](https://github.com/velella-sh/ebb/issues/686). Subsequent entries record the time observed, and can be captured after a release without a personal token.
+The final command appends a dated entry to [`metrics/growth/releases.json`](https://github.com/velella-sh/ebb/blob/main/metrics/growth/releases.json). Counts come from the public GitHub repository and dependency graph, npm's package and downloads endpoints, and the [documented integrations list](https://github.com/velella-sh/ebb/blob/main/metrics/growth/integrations.json). GitHub's count is approximate. npm's public package response currently omits a dependents count, so the corresponding value is `null`. A missing metric and an observed zero are distinct. The 26 November baseline uses the figures in [#686](https://github.com/velella-sh/ebb/issues/686). Subsequent entries record the time observed, and can be captured after a release without a personal token.

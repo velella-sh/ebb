@@ -1,9 +1,9 @@
 import { purlIdentity } from "../../src/purl.js";
 import type { RegistryV2Rule } from "../../src/registry.js";
 import { stale } from "../../src/stale.js";
-import { evidenceUrl } from "../new-rule-source.js";
-import { issueField } from "../new-product-triage.js";
-import { auditSuccessors, compareText, markdownText } from "../successors-audit.js";
+import { evidenceUrl } from "../contrib/new-rule-source.js";
+import { issueField } from "../contrib/new-product-triage.js";
+import { auditSuccessors, compareText, markdownText } from "../rules/successors-audit.js";
 import { assessRuntime, type ExpectedRuntime } from "./runtimes.js";
 import { renderTopPackages, type TopPackageMetrics } from "./top-packages.js";
 import type { Tracked } from "../gap-discovery/apply.js";

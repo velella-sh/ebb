@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { gzipSync } from "node:zlib";
-import { bundleNpmData, npmBundleBudget } from "../tools/bundle-size.js";
+import { bundleNpmData, npmBundleBudget } from "../tools/bench/bundle-size.js";
 import { BUNDLED_ECOSYSTEMS } from "../src/data-bundle.js";
 import { createEbb } from "../src/create.js";
 import { check, checkAll, replacementFor, rulesFor } from "../src/index.js";

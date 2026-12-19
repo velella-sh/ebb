@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { deadlineForVersion, legacyRule, registryV2Issues, type RegistryV2Rule } from "../src/registry.js";
-import { isExtensionCopy } from "../tools/extension-copy.js";
+import { isExtensionCopy } from "../tools/contracts/extension-copy.js";
 import { readFileSync } from "node:fs";
 const registry = JSON.parse(readFileSync("examples/registry.v2.example.json", "utf8"));
 const rule: RegistryV2Rule = registry.rules[0];

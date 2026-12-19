@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { purlToApiPath } from "../../src/api.js";
 import { parsePurl } from "../../src/purl.js";
 import { manifestComponent } from "../../src/validate/declaration.js";
-import { type DeclaredBadgeEntry, declaredBadgeEndpoint, renderDeclaredBadge } from "../declared-badge.js";
+import { type DeclaredBadgeEntry, declaredBadgeEndpoint, renderDeclaredBadge } from "../docs/declared-badge.js";
 
 function projectPath(component: string): string {
   const purl = parsePurl(component);

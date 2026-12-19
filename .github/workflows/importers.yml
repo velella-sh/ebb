@@ -823,8 +823,8 @@ jobs:
         run: |
           branch="importers/image-variants"
           ref="refs/heads/$branch"
-          path="importer-drafts/image-variants.json"
-          mkdir -p importer-drafts
+          path="tests/fixtures/importer-reviews/image-variants.json"
+          mkdir -p tests/fixtures/importer-reviews
           mv image-variants.json "$path"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -841,7 +841,7 @@ jobs:
             --json number,isCrossRepository --jq 'map(select(.isCrossRepository == false)) | .[0].number // empty')"
           cat > body.md <<'BODY'
           Refreshes the draft from the changed Docker Official Images library files.
-          Review the source commit and coverage notes in `importer-drafts/image-variants.json`.
+          Review the source commit and coverage notes in `tests/fixtures/importer-reviews/image-variants.json`.
           Copy its `table` object into `registry/tables/image-variants.json` once reviewed.
           BODY
           if [ -n "$open_pr" ]; then

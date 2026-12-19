@@ -12,7 +12,7 @@ import {
   updateConfidenceDoc,
   renderStatusCountsTable,
   updateFreshnessDoc,
-} from "../tools/badges.js";
+} from "../tools/docs/badges.js";
 
 test("generateDataBadges writes rules, stale-rules, and sources-verified endpoint JSON", async () => {
   const dir = await mkdtemp(join(tmpdir(), "ebb-badges-"));

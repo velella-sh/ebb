@@ -15,7 +15,12 @@ import {
   recordedSchema,
   scoreRecorded,
 } from "../../evals/cutoff/recorded.js";
-import { measureCutoffMonth, renderCutoffHistory, renderRecordedReport, wilson } from "../../tools/cutoff-report.js";
+import {
+  measureCutoffMonth,
+  renderCutoffHistory,
+  renderRecordedReport,
+  wilson,
+} from "../../tools/bench/cutoff-report.js";
 import { promisify } from "node:util";
 
 const source = await readQuestions("evals/cutoff/questions.json");
@@ -72,7 +77,7 @@ test("model and answer input order cannot change the comparison, accessible card
   assert.equal(result.audit.rows[0]!.id, "test-provider/fixture-primary/ci-images-002/baseline");
   assert.equal(
     createHash("sha256").update(result.page).digest("hex"),
-    "b9f1e0b950cefa79e4d3f4d0cf27082de997bee3ff80bf4dd27e37a89dfa58bf",
+    "42a5b82f592ff0f5685ee130923e5f3dc402fbb9689a589c6dadd25fa18a165a",
   );
   assert.match(result.page, /\| Baseline \| 12 \| \d+\/12/u);
   assert.match(result.page, /\| With Ebb \| 12 \| \d+\/12/u);
@@ -92,7 +97,7 @@ test("model and answer input order cannot change the comparison, accessible card
 test("the standalone preview audit identifies its synthetic source and pinned question set", async (t) => {
   const out = await mkdtemp(join(tmpdir(), "ebb-cutoff-report-"));
   t.after(() => rm(out, { recursive: true, force: true }));
-  execFileSync(process.execPath, ["dist/tools/cutoff-report.js", "--preview", "--out", out]);
+  execFileSync(process.execPath, ["dist/tools/bench/cutoff-report.js", "--preview", "--out", out]);
   const audit = JSON.parse(await readFile(join(out, "preview-audit.json"), "utf8"));
   assert.equal(audit.origin, "synthetic-fixture");
   assert.equal(audit.questionSetSha256, questionSetSha256(source));
@@ -266,7 +271,7 @@ test("measureCutoffMonth validates the release URL, reference day, assets and mo
 
 async function cli(...args: string[]): Promise<{ stdout: string; stderr: string; code: number }> {
   try {
-    const result = await exec(process.execPath, ["dist/tools/cutoff-report.js", ...args]);
+    const result = await exec(process.execPath, ["dist/tools/bench/cutoff-report.js", ...args]);
     return { ...result, code: 0 };
   } catch (error) {
     const { stdout, stderr, code } = error as { stdout: string; stderr: string; code: number };

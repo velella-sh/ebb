@@ -10,7 +10,7 @@ import type {
   McpToolResult,
 } from "../../src/mcp/types.js";
 import { commands, standaloneCommands } from "../../src/cli/contract.js";
-import { cliGoldens } from "../../tools/refresh-cli-golden.js";
+import { cliGoldens } from "../../tools/testing/refresh-cli-golden.js";
 import { rpc } from "../../tools/contracts/mcp.js";
 
 const ajv = new Ajv2020({ strict: false, validateFormats: false, allErrors: true });

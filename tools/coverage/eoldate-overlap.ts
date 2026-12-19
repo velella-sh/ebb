@@ -1,5 +1,5 @@
 import { isIsoDate, type RegistryV2Rule } from "../../src/registry.js";
-import { type AliasEntry, readProducts } from "../purl-aliases-endoflife.js";
+import { type AliasEntry, readProducts } from "../purl/purl-aliases-endoflife.js";
 
 export function endoflifeOverlap(
   snapshot: unknown,

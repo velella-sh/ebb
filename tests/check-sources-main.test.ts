@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { main } from "../tools/check-sources.js";
+import { main } from "../tools/sources/check-sources.js";
 
 async function withFixture(run: (dir: string, base: string) => Promise<void>) {
   const realFetch = globalThis.fetch;
@@ -118,7 +118,7 @@ test("main rejects a lock file with an unsupported schema", async () => {
 });
 
 test("automatic issue management: covers repeat, update and automatic close", async () => {
-  const { openDeadSourceIssues } = await import("../tools/check-sources.js");
+  const { openDeadSourceIssues } = await import("../tools/sources/check-sources.js");
   const deadUrl = "https://example.com/broken";
   const entry = { url: deadUrl, reason: "HTTP 404", ruleIds: ["npm.package.foo.deprecated"] };
 

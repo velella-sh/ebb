@@ -63,7 +63,7 @@ jobs:
           echo "Coverage tables published (runtime $runtime_code, actions $actions_code)"
       - name: Render release metrics and select the same signed bundle
         run: |
-          node dist/tools/docs-numbers.js site
+          node dist/tools/docs/docs-numbers.js site
           jq -er '.version | select(test("^[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}(\\.[0-9]+)?$")) | "SITE_DATA_VERSION=\(.)"' docs/_data/numbers.json >> "$GITHUB_ENV"
           jq -er '.sha256 | select(test("^[a-f0-9]{64}$")) | "SITE_DATA_SHA256=\(.)"' docs/_data/numbers.json >> "$GITHUB_ENV"
       - name: Prepare the signed site records
@@ -122,7 +122,7 @@ jobs:
         run: |
           "$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" doctor docs --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen" --out "$RUNNER_TEMP/site"
       - name: Check the homepage against the signed release metrics
-        run: node dist/tools/docs-public.js --built "$RUNNER_TEMP/site/index.html"
+        run: node dist/tools/docs/docs-public.js --built "$RUNNER_TEMP/site/index.html"
       - name: Profile the site build
         timeout-minutes: 25
         if: github.event_name != 'pull_request'

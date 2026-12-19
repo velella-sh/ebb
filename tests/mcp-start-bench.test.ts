@@ -10,7 +10,7 @@ import {
   MCP_START_CI_CEILING_MS,
   MCP_START_REGRESSION_THRESHOLD,
   regressionLimitMs,
-} from "../tools/mcp-start-baseline.js";
+} from "../tools/bench/mcp-start-baseline.js";
 
 describe("MCP cold-start bench", () => {
   it("fails when median regresses more than 20% over the local baseline", () => {
@@ -34,13 +34,13 @@ describe("MCP cold-start bench", () => {
   it("wires the CI 20% gate into npm run bench (Benchmark workflow path)", () => {
     const pkg = JSON.parse(readFileSync(resolve("package.json"), "utf8")) as { scripts: { bench: string } };
     assert.match(pkg.scripts.bench, /mcp-start-ci-check/);
-    assert.match(pkg.scripts.bench, /dist\/tools\/mcp-start-ci-check\.js/);
+    assert.match(pkg.scripts.bench, /dist\/tools\/bench\/mcp-start-ci-check\.js/);
 
     const workflow = readFileSync(resolve(".github/workflows/bench.yml"), "utf8");
     assert.match(workflow, /npm run bench/);
     assert.match(workflow, /ubuntu-latest/);
 
-    const ciCheck = readFileSync(resolve("tools/mcp-start-ci-check.ts"), "utf8");
+    const ciCheck = readFileSync(resolve("tools/bench/mcp-start-ci-check.ts"), "utf8");
     assert.match(ciCheck, /assertWithinCiBaseline/);
     assert.match(ciCheck, /MCP_START_CI_BASELINE_MEDIAN_MS/);
     assert.match(ciCheck, /MCP_START_REGRESSION_THRESHOLD/);

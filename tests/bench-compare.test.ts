@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { promisify } from "node:util";
 
-import { type BenchmarkSuiteResult, compareBenchmarkRuns } from "../tools/bench-compare.js";
+import { type BenchmarkSuiteResult, compareBenchmarkRuns } from "../tools/bench/bench-compare.js";
 
 const run = promisify(execFile);
 
@@ -69,7 +69,7 @@ test("compareBenchmarkRuns skips comparison when runner architecture mismatches"
 });
 
 test("bench-compare CLI exits with code 1 on regression and code 0 when within threshold", async () => {
-  const script = resolve("dist/tools/bench-compare.js");
+  const script = resolve("dist/tools/bench/bench-compare.js");
   const tempDir = await mkdtemp(join(tmpdir(), "bench-test-"));
 
   try {

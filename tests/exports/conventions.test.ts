@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { conventionViolations, packageDeclarations, readApiAudit } from "../../tools/api-audit.js";
+import { conventionViolations, packageDeclarations, readApiAudit } from "../../tools/contracts/api-audit.js";
 
 function undocumentedExceptions(violations: readonly string[], exceptions: readonly string[]): string[] {
   return violations

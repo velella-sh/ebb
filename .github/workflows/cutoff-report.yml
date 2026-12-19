@@ -22,7 +22,7 @@ jobs:
       - name: Replay synthetic answers and validate the preview
         run: |
           node --test 'dist/tests/cutoff/*.test.js'
-          node dist/tools/cutoff-report.js --preview --out "$RUNNER_TEMP/cutoff-preview"
+          node dist/tools/bench/cutoff-report.js --preview --out "$RUNNER_TEMP/cutoff-preview"
           python3 - "$RUNNER_TEMP/cutoff-preview/preview-card.svg" <<'PY'
           import sys
           from xml.etree import ElementTree

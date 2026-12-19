@@ -7,7 +7,7 @@ import { describe, it } from "node:test";
 
 import { diffRules } from "../src/diff.js";
 import type { RegistryV2Rule } from "../src/registry.js";
-import { formatReleaseNotes } from "../tools/data-release-notes.js";
+import { formatReleaseNotes } from "../tools/release/data-release-notes.js";
 
 const unchangedRule: RegistryV2Rule = {
   id: "npm.package.unchanged",
@@ -136,7 +136,7 @@ describe("data-release-notes (release-log-3)", () => {
       execFileSync(
         process.execPath,
         [
-          "dist/tools/data-release-notes.js",
+          "dist/tools/release/data-release-notes.js",
           "--from",
           "bundled",
           "--to",

@@ -7,7 +7,7 @@ import {
   officialDocument,
   singleSourceReason,
   sourceIndependence,
-} from "../../tools/source-independence.js";
+} from "../../tools/sources/source-independence.js";
 import { execFile } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -173,9 +173,12 @@ test("sourceIndependence aggregates per-registry counts and validates the day", 
     assert.match(table, /After \(2026-12-08\)/);
     assert.match(renderSourceCoverage(report), /^\| Coverage \| Baseline \(2026-12-07\) \|/);
 
-    const ok = await run(process.execPath, ["dist/tools/source-independence.js", "2026-12-07", root]);
+    const ok = await run(process.execPath, ["dist/tools/sources/source-independence.js", "2026-12-07", root]);
     assert.equal(JSON.parse(ok.stdout).totals.rules, 4);
-    await assert.rejects(run(process.execPath, ["dist/tools/source-independence.js", "bogus", root]), /YYYY-MM-DD/);
+    await assert.rejects(
+      run(process.execPath, ["dist/tools/sources/source-independence.js", "bogus", root]),
+      /YYYY-MM-DD/,
+    );
   } finally {
     await rm(root, { recursive: true, force: true });
   }

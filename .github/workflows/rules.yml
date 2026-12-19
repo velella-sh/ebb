@@ -11,26 +11,26 @@ on:
       - "registry/**"
       - "cases/**"
       - "src/rule-lint.ts"
-      - "tools/changed-rules.ts"
+      - "tools/rules/changed-rules.ts"
       - "tools/rule-checks/**"
       - "tools/vendor-drift/**"
-      - "tools/review-trail.ts"
-      - "tools/source-independence.ts"
-      - "tools/archive-reference.ts"
-      - "tools/rule-cases.ts"
+      - "tools/rules/review-trail.ts"
+      - "tools/sources/source-independence.ts"
+      - "tools/sources/archive-reference.ts"
+      - "tools/rules/rule-cases.ts"
       - ".github/workflows/rules.yml"
   pull_request:
     paths:
       - "registry/**"
       - "cases/**"
       - "src/rule-lint.ts"
-      - "tools/changed-rules.ts"
+      - "tools/rules/changed-rules.ts"
       - "tools/rule-checks/**"
       - "tools/vendor-drift/**"
-      - "tools/review-trail.ts"
-      - "tools/source-independence.ts"
-      - "tools/archive-reference.ts"
-      - "tools/rule-cases.ts"
+      - "tools/rules/review-trail.ts"
+      - "tools/sources/source-independence.ts"
+      - "tools/sources/archive-reference.ts"
+      - "tools/rules/rule-cases.ts"
       - ".github/workflows/rules.yml"
 
 permissions:
@@ -62,8 +62,8 @@ jobs:
         run: |
           # A new branch has no previous commit (all zeros), so check every rule and case.
           if [[ "$BASE_SHA" =~ ^0+$ ]]; then
-            node dist/tools/changed-rules.js --all --summary "$GITHUB_STEP_SUMMARY"
+            node dist/tools/rules/changed-rules.js --all --summary "$GITHUB_STEP_SUMMARY"
           else
             git fetch --no-tags origin "$BASE_SHA"
-            node dist/tools/changed-rules.js --base "$BASE_SHA" --summary "$GITHUB_STEP_SUMMARY"
+            node dist/tools/rules/changed-rules.js --base "$BASE_SHA" --summary "$GITHUB_STEP_SUMMARY"
           fi

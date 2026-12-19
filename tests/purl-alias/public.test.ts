@@ -5,7 +5,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { type AliasEntry, readProducts } from "../../tools/purl-aliases-endoflife.js";
+import { type AliasEntry, readProducts } from "../../tools/purl/purl-aliases-endoflife.js";
 import { packageTarball } from "../package-tarball.js";
 
 const sha256 = (bytes: Uint8Array) => createHash("sha256").update(bytes).digest("hex");

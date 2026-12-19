@@ -273,7 +273,7 @@ test("the mirror card only advertises predictions when they are in the snapshot"
       touch DATASET-SHA256SUMS.sigstore.json
     )
     cd "$TEST_ROOT"
-    bash tools/dataset-mirror.sh
+    bash tools/release/dataset-mirror.sh
   `;
   for (const scenario of ["rules-only", "with-predictions"]) {
     const cwd = await stepDirectory(t);
@@ -422,7 +422,7 @@ test("data-release-7: manages failure issue on scheduled runs and reuses existin
 
 test("data-release-8: prepares a patch pull request with fresh data after release", () => {
   assert.match(commands, /npm version patch --no-git-tag-version/);
-  assert.match(commands, /npm version patch --no-git-tag-version\s+node dist\/tools\/sync-patch-version\.js/);
+  assert.match(commands, /npm version patch --no-git-tag-version\s+node dist\/tools\/release\/sync-patch-version\.js/);
   assert.match(commands, /sync-patch-version\.js\s+npm run refresh:cli-time-golden/);
   assert.match(commands, /gh pr create/);
   assert.match(commands, /--body-file github-release-notes\.md/);
@@ -474,7 +474,7 @@ test("the patch version is copied to the runtime and both registry manifests", {
   const serverPackage = { registryType: "npm", identifier: "@velella/ebb", version: "0.2.1" };
   await writeFile(join(cwd, "server.json"), JSON.stringify({ version: "0.2.1", packages: [other, serverPackage] }));
   await writeFile(join(cwd, "src/version.ts"), 'export const VERSION = "0.2.1";\n');
-  const result = runStep(cwd, "node dist/tools/sync-patch-version.js");
+  const result = runStep(cwd, "node dist/tools/release/sync-patch-version.js");
   assert.equal(result.status, 0, result.stderr);
   assert.equal(await readFile(join(cwd, "src/version.ts"), "utf8"), 'export const VERSION = "0.2.2";\n');
   const readJson = async (name: string) => JSON.parse(await readFile(join(cwd, name), "utf8"));
@@ -578,10 +578,10 @@ test("the release needs the signed log of the latest stable data release", {
   }
   node() {
     if [ "$SCENARIO" = 'bootstrap' ]; then
-      [ "$*" = 'dist/tools/data-release-needed.js previous-log.jsonl' ] || return 1
+      [ "$*" = 'dist/tools/release/data-release-needed.js previous-log.jsonl' ] || return 1
       [ -f previous-log.jsonl ] && [ ! -s previous-log.jsonl ] || return 1
     else
-      [ "$*" = 'dist/tools/data-release-needed.js previous-log.jsonl --previous-declaration-index previous-declared.json' ] || return 1
+      [ "$*" = 'dist/tools/release/data-release-needed.js previous-log.jsonl --previous-declaration-index previous-declared.json' ] || return 1
       [ -f log-verified ] && cmp fixture-log.jsonl previous-log.jsonl || return 1
       if [ "$SCENARIO" = 'prior-index' ]; then
         cmp fixture-index.json previous-declared.json || return 1
@@ -886,7 +886,7 @@ test("weekly evidence rejects missing or overlapping stages across job pages", {
 
 test("the signed v1 companion omits v2 selectors and stays out of the primary release log", () => {
   const build = job.steps.find(({ id }) => id === "bundle")!.run!;
-  const companion = build.slice(build.lastIndexOf("node dist/tools/build-data-bundle.js"));
+  const companion = build.slice(build.lastIndexOf("node dist/tools/release/build-data-bundle.js"));
   assert.match(companion, /--format v1 --out "out\/ebb-data-\$\{VERSION\}-v1\.json"/);
   assert.doesNotMatch(companion, /--sequence|--ecosystem/);
   assert.match(commands, /cosign sign-blob --yes --bundle "\$\{V1_BUNDLE\}.sigstore.json" "\$\{V1_BUNDLE\}"/);
