@@ -1,9 +1,12 @@
 import { EbbError } from "./errors.js";
-import { hasLoadedBundledRule, readPackedRoutes, routeIdsDigest } from "./data-source.js";
+import { hasLoadedBundledRule, readPackedRoutes, routeIdsDigest as digest } from "./data-source.js";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { BUNDLED_ECOSYSTEMS } from "./data/ecosystems.js";
 import { findPackageFileSync } from "./package-files.js";
+
+// Keep the runtime alias while emitting a self-contained signature for JSR.
+export const routeIdsDigest = digest;
 
 export function deriveRuleSlug(ruleId: string): string {
   return ruleId
@@ -31,8 +34,6 @@ export function bundledRouteIds(directory: string): string[] {
   }
   return [...ids].sort();
 }
-
-export { routeIdsDigest };
 
 export function unpackRuleRoutes(packed: PackedRoutes, baseline: readonly string[]): Map<string, string> {
   if (routeIdsDigest(baseline) !== packed.baseline)
