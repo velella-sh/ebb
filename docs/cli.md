@@ -229,6 +229,12 @@ ebb rules pkg:npm/request --event deprecated --json
 
 Lists scheduled and upcoming end-of-life and deprecation deadlines within a specified time window. See [Upcoming deadlines](upcoming.md).
 
+Use `ebb upcoming` for future deadlines and `ebb recent` for past deadlines.
+Both commands show month-only dates as `YYYY-MM` in text and Markdown and omit the day countdown.
+For sorting and window boundaries, JSON retains the last day of the month in `deadline`
+and marks it with `datePrecision: "month"`. The same marker applies to `check()` matches
+under `date`. A match with no announced date has `date: null` and appears in neither list.
+
 Options:
 - `--within <span|days>`: Time window: `30d`, `2w`, `3m`, `1y`, or number of days (default: `90d`).
 - `--fail-within <span|days>`: Exit with code `1` when any matching event deadline falls inside this window.

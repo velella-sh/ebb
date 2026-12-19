@@ -60,8 +60,11 @@ export function formatCheckText(
     if (match.confidence) {
       lines.push(`  Confidence: ${match.confidence}`);
     }
-    const dateStr = match.date ? ` (${match.date})` : "";
-    const daysStr = match.daysLeft !== null && match.daysLeft !== undefined ? ` [${match.daysLeft} days left]` : "";
+    const dateStr = match.date ? ` (${match.datePrecision === "month" ? match.date.slice(0, 7) : match.date})` : "";
+    const daysStr =
+      match.datePrecision !== "month" && match.daysLeft !== null && match.daysLeft !== undefined
+        ? ` [${match.daysLeft} days left]`
+        : "";
     lines.push(`  Event: ${match.event}${dateStr}${daysStr}`);
     if (!match.date && options?.noDeadlineRuleIds?.has(match.ruleId)) {
       lines.push("  Deadline: no date announced by the vendor");
@@ -226,7 +229,7 @@ export function formatRulesText(purl: string, rules: RegistryV2Rule[]): string {
   const lines: string[] = [`Found ${rules.length} rule${rules.length === 1 ? "" : "s"} for ${purl}:`];
   for (const rule of rules) {
     lines.push(`- ${rule.id} [${rule.event}]`, `    Versions: ${rule.vers}`);
-    if (rule.deadline) lines.push(`    Deadline: ${rule.deadline}`);
+    if (rule.deadline) lines.push(`    Deadline: ${rule.endOfLifeMonth ?? rule.deadline}`);
     if (rule.replacement) {
       lines.push(`    Replacement: ${rule.replacement}`);
     }
@@ -251,7 +254,9 @@ export function formatUpcomingText(result: UpcomingResult, options?: TextFormatO
     const sevColor =
       item.severity === "critical" || item.severity === "high" ? c.red : item.severity === "medium" ? c.yellow : c.dim;
     const est = item.estimated ? " [estimated]" : "";
-    lines.push(`- ${item.deadline} (${item.daysLeft}d left) [${sevColor(item.severity)}] ${item.purl}${est}`);
+    lines.push(
+      `- ${item.datePrecision === "month" ? item.deadline.slice(0, 7) : `${item.deadline} (${item.daysLeft}d left)`} [${sevColor(item.severity)}] ${item.purl}${est}`,
+    );
     lines.push(`    Rule: ${item.ruleId} (${item.event}) - ${item.title}`);
     if (item.replacement) {
       lines.push(`    Replacement: ${item.replacement}`);
@@ -274,7 +279,9 @@ export function formatRecentText(result: RecentResult, options?: TextFormatOptio
     const sevColor =
       item.severity === "critical" || item.severity === "high" ? c.red : item.severity === "medium" ? c.yellow : c.dim;
     const est = item.estimated ? " [estimated]" : "";
-    lines.push(`- ${item.deadline} (${item.daysAgo}d ago) [${sevColor(item.severity)}] ${item.purl}${est}`);
+    lines.push(
+      `- ${item.datePrecision === "month" ? item.deadline.slice(0, 7) : `${item.deadline} (${item.daysAgo}d ago)`} [${sevColor(item.severity)}] ${item.purl}${est}`,
+    );
     lines.push(`    Rule: ${item.ruleId} (${item.event}) - ${item.title}`);
     if (item.replacement) {
       lines.push(`    Replacement: ${item.replacement}`);

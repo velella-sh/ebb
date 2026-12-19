@@ -12,7 +12,19 @@ type DeadlineState =
   | "end-date-to-research"
   | "likely-no-vendor-date";
 
-type DeadlineRule = Pick<RegistryV2Rule, "id" | "event" | "purl" | "summary" | "sources" | "deadline" | "noDeadline">;
+type DeadlineRule = Pick<
+  RegistryV2Rule,
+  | "ecosystem"
+  | "endOfLifeMonth"
+  | "estimated"
+  | "id"
+  | "event"
+  | "purl"
+  | "summary"
+  | "sources"
+  | "deadline"
+  | "noDeadline"
+>;
 
 const policy = "https://velella.sh/ebb/rules/";
 const workClassLinks = {
@@ -60,6 +72,11 @@ function isWorkClass(state: DeadlineState): state is WorkClass {
 
 export async function auditDeadlines(root = process.cwd()) {
   const totals = emptyTotals();
+  const byEcosystem: Record<
+    string,
+    { exactDay: number; estimatedDay: number; month: number; noDeadline: number; unresolved: number }
+  > = {};
+  const approximate: Array<{ id: string; reason: string; value: string; source: string }> = [];
   const byFile: Record<string, ReturnType<typeof emptyTotals>> = {};
   const unresolvedByEvent: Partial<Record<LifecycleEvent, number>> = {};
   const unresolved: Array<{
@@ -77,6 +94,26 @@ export async function auditDeadlines(root = process.cwd()) {
     const { rules } = JSON.parse(await readFile(path, "utf8")) as { rules: DeadlineRule[] };
     for (const rule of rules) {
       const state = deadlineState(rule);
+      const coverage = (byEcosystem[rule.ecosystem] ??= {
+        exactDay: 0,
+        estimatedDay: 0,
+        month: 0,
+        noDeadline: 0,
+        unresolved: 0,
+      });
+      if (!rule.deadline) {
+        if (rule.noDeadline) coverage.noDeadline++;
+        else coverage.unresolved++;
+      } else if (rule.endOfLifeMonth || rule.estimated) {
+        if (rule.endOfLifeMonth) coverage.month++;
+        else coverage.estimatedDay++;
+        approximate.push({
+          id: rule.id,
+          reason: rule.endOfLifeMonth ? "vendor-month-only" : "vendor-estimate",
+          value: rule.endOfLifeMonth ?? rule.deadline,
+          source: rule.sources[0]!.url,
+        });
+      } else coverage.exactDay++;
       totals[state]++;
       counts[state]++;
       if (!isWorkClass(state)) continue;
@@ -91,7 +128,7 @@ export async function auditDeadlines(root = process.cwd()) {
       });
     }
   }
-  return { totals, byFile, unresolvedByEvent, unresolved };
+  return { totals, byFile, byEcosystem, approximate, unresolvedByEvent, unresolved };
 }
 
 export function deadlineAuditMarkdown(report: Awaited<ReturnType<typeof auditDeadlines>>): string {

@@ -1,4 +1,5 @@
 import { isIsoDate } from "../../src/registry.js";
+import { monthEnd } from "./managed-calendars.js";
 import { isoDate } from "./canonical.js";
 import { decodeEntities, stripHtml } from "./html.js";
 import type { DraftRule, Importer } from "./types.js";
@@ -15,7 +16,7 @@ export interface GCloudRuntimeRow {
   identifier: string;
   /** Deprecation cell as YYYY-MM-DD when parseable. */
   deprecation?: string;
-  /** Decommission cell as YYYY-MM-DD when parseable; this is the rule deadline. */
+  /** Sorting boundary. Keep the original cell to distinguish a month from a day. */
   decommission?: string;
   deprecationText: string;
   decommissionText: string;
@@ -71,7 +72,7 @@ function parseGCloudRuntimeTable(tableHtml: string): GCloudRuntimeRow[] {
     const deprecationText = cellText(cells[5]!);
     const decommissionText = cellText(cells[6]!);
     const deprecation = parseScheduleDate(deprecationText);
-    const decommission = parseScheduleDate(decommissionText);
+    const decommission = parseScheduleDate(decommissionText) ?? monthEnd(decommissionText);
     rows.push({
       name,
       identifier,
@@ -144,10 +145,12 @@ export function pickReplacement(
 
 function draftRule(row: GCloudRuntimeRow, deadline: string, today: string, replacement: string | undefined): DraftRule {
   const scheduled = deadline > today;
+  const month = monthEnd(row.decommissionText)?.slice(0, 7);
+  const when = month ? `in ${month}` : `on ${deadline}`;
   const deprecationClause =
     row.deprecation !== undefined
-      ? `as deprecated on ${row.deprecation} and decommissioned on ${deadline}`
-      : `as decommissioned on ${deadline}`;
+      ? `as deprecated on ${row.deprecation} and decommissioned ${when}`
+      : `as decommissioned ${when}`;
   return {
     id: `serverless.google-cloud-functions.${row.identifier}`,
     ecosystem: "serverless",
@@ -155,7 +158,7 @@ function draftRule(row: GCloudRuntimeRow, deadline: string, today: string, repla
     vers: "vers:semver/*",
     event: scheduled ? "scheduled-end-of-life" : "end-of-life",
     title: scheduled
-      ? `Google Cloud Functions ${row.name.replace(/\s*\(Preview\)\s*/i, " ").trim()} runtime reaches end of life on ${deadline}`
+      ? `Google Cloud Functions ${row.name.replace(/\s*\(Preview\)\s*/i, " ").trim()} runtime reaches end of life ${when}`
       : `Google Cloud Functions ${row.name.replace(/\s*\(Preview\)\s*/i, " ").trim()} runtime is end-of-life`,
     summary: scheduled
       ? `The Google Cloud Functions runtime support schedule lists ${row.name} (runtime ID ${row.identifier}) ${deprecationClause}. After the decommission date Google no longer provides maintenance for that runtime.`
@@ -163,6 +166,7 @@ function draftRule(row: GCloudRuntimeRow, deadline: string, today: string, repla
     severity: scheduled ? "low" : "high",
     ...(replacement !== undefined ? { replacement } : {}),
     deadline,
+    ...(month ? { endOfLifeMonth: month } : {}),
     sources: [SOURCE],
   };
 }

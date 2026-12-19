@@ -123,6 +123,38 @@ const leftPad = root.rulesFor("pkg:npm/left-pad").find(({ id }) => id === "npm.p
 assert.equal(leftPad?.deadline, undefined);
 assert.equal(leftPad?.noDeadline?.reason, "vendor-gives-no-date");
 assert.equal(root.upcoming({ within: "30d", asOf: "2026-12-05", purls: [leftPad.purl] }).count, 0);
+// Exercise the shipped timeline commands with the same rules as check().
+function timeline(command, purl, asOf, format) {
+  return execFileSync(process.execPath, [
+    "node_modules/@velella/ebb/dist/src/bin.js", command, "--purl", purl,
+    "--as-of", asOf, "--within", "7d", "--format", format, "--no-color"
+  ], { encoding: "utf8", env: { ...process.env, EBB_OFFLINE: "1" } });
+}
+for (const [command, purl, version, id, asOf, date, precision] of [
+  ["upcoming", dated.purl, "10.6.27", dated.id, "2026-12-30", dated.deadline, "day"],
+  ["upcoming", "pkg:generic/java", "27.0.0", "java.jdk.scheduled-end-of-support-27", "2027-03-30", "2027-03-31", "month"],
+  ["recent", "pkg:generic/google-cloud-functions-runtime/nodejs8", "1.0.0", "serverless.google-cloud-functions.nodejs8", "2021-03-01", "2021-02-28", "month"],
+  ["upcoming", leftPad.purl, "1.3.0", leftPad.id, "2026-12-05", null, undefined],
+]) {
+  const match = root.check(purl, version).matches.find(m => m.ruleId === id);
+  assert.ok(match, id);
+  assert.equal(match.date, date, id);
+  const items = JSON.parse(timeline(command, purl, asOf, "json")).items;
+  if (date === null) {
+    assert.equal(match.datePrecision, undefined);
+    assert.deepEqual(items, []);
+    continue;
+  }
+  const item = items.find(row => row.ruleId === id);
+  assert.equal(item.deadline, match.date, id);
+  assert.equal(match.datePrecision ?? "day", precision, id);
+  assert.equal(item.datePrecision ?? "day", precision, id);
+  for (const format of ["text", "markdown"]) {
+    const output = timeline(command, purl, asOf, format);
+    assert.ok(output.includes(precision === "month" ? date.slice(0, 7) : date), output);
+    if (precision === "month") assert.ok(!output.includes(date), output);
+  }
+}
 const deadlineOutput = execFileSync(
   process.execPath,
   ["node_modules/@velella/ebb/dist/src/bin.js", "check", "pkg:npm/left-pad@1.3.0", "--fail-on", "never"],

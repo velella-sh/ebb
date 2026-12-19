@@ -70,8 +70,12 @@ test("parses schedule tables from a minimal page", async () => {
   assert.deepEqual(result.rules.map((rule) => rule.id).sort(), [
     "serverless.google-cloud-functions.nodejs14",
     "serverless.google-cloud-functions.nodejs20",
+    "serverless.google-cloud-functions.nodejs8",
   ]);
-  assert.ok(result.notes.some((note) => note.includes("nodejs8") && note.includes("not a calendar date")));
+  const older = result.rules.find((rule) => rule.id.endsWith(".nodejs8"));
+  assert.equal(older?.deadline, "2021-02-28");
+  assert.equal(older.endOfLifeMonth, "2021-02");
+  assert.match(older.summary, /decommissioned in 2021-02\./);
   assert.ok(result.notes.some((note) => note.includes("nodejs26") && note.includes("no decommission date")));
   assert.ok(result.notes.some((note) => note.includes("nodejs22") && note.includes("twelve months")));
 });
