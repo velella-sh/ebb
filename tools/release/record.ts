@@ -1,3 +1,5 @@
+import { comparison } from "../precision/page.js";
+import { history as audits } from "../precision/report.js";
 import { metric, metricItems } from "../metrics/header.js";
 /** Record the release check evidence as a release asset and as an entry in metrics/growth/releases.json. */
 import { execFileSync } from "node:child_process";
@@ -28,7 +30,7 @@ export function withEntry(entries: unknown[], snapshot: object, evidence: Releas
   const entry = {
     ...snapshot,
     release: {
-      ...(evidence.version === "0.2.7" ? evidence : {}),
+      ...(evidence.version === "0.2.7" || evidence.version === "0.2.8" ? evidence : {}),
       version: evidence.version,
       commit: evidence.commit,
       dataVersion: evidence.dataVersion,
@@ -150,6 +152,11 @@ async function main(args: string[]): Promise<void> {
       assets: { software: load(tag), data: load("data-v" + dataVersion) },
       dangerousWorkflow,
     });
+  }
+  if (version === "0.2.8") {
+    const reports = await audits();
+    if (!reports[0]?.baseline) throw Error("Missing 0.2.7 precision comparison");
+    Object.assign(evidence, { precisionByImporter: comparison(reports), precisionDate: reports.at(-1)!.date });
   }
   writeFileSync(reportOut, reportFor(evidence));
   const integrations = metricItems(await readFile("metrics/growth/integrations.json", "utf8")) as { status: string }[];

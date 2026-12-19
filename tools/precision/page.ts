@@ -3,18 +3,66 @@ import { pathToFileURL } from "node:url";
 import { history, type Report } from "./report.js";
 import { tables } from "./verify-vendor.js";
 
-function rows(report: Report) {
+import { precisionGate } from "../safety/precision-gate.js";
+import { precisionSwitch } from "./route.js";
+
+const reasons: Record<string, string> = {
+  "aws-rds": "Support deadline",
+  "vendor-rds-postgres": "Support deadline",
+  "managed-aws-database": "Support deadline",
+  "managed-google-kubernetes": "Support deadline",
+  "php-2": "Abandonment or replacement",
+  "go-2": "Module replacement or retraction",
+  "npm-deprecated": "Version flag, event or replacement",
+  "pypi-inactive": "Project status or version range",
+};
+
+export function comparison(reports: Report[]) {
+  const latest = reports.at(-1)!;
+  const baseline = reports[0]?.baseline;
+  return latest.groups.map((g) => {
+    const before = baseline?.groups.find((b) => b.importer === g.importer);
+    const gate = precisionGate(reports, g.importer);
+    const pause = gate && precisionSwitch(reports, g.importer);
+    return {
+      importer: g.importer,
+      size: g.size,
+      precision: g.precision,
+      interval: g.interval,
+      disagreements: g.disagreements.length,
+      unverified: g.unverified.length,
+      baseline: before && {
+        size: before.size,
+        precision: before.precision,
+        disagreements: before.disagreements.length,
+        unverified: before.unverified.length,
+      },
+      reason: g.disagreements.length ? (reasons[g.importer] ?? "Claim differs") : "—",
+      threshold: gate?.threshold,
+      gate: !gate ? "—" : gate.paused ? "Hold" : "Pass",
+      pause: pause?.reason ?? "—",
+    };
+  });
+}
+
+function rows(reports: Report[]) {
   const pct = (n: number) => (100 * n).toFixed(1) + "%";
-  return report.groups.map((g) => [
+  return comparison(reports).map((g) => [
     g.importer,
     String(g.size),
     g.size ? pct(g.precision) : "—",
     !g.size ? "—" : g.interval.map(pct).join(" to "),
-    String(g.disagreements.length),
-    String(g.unverified.length),
+    String(g.disagreements),
+    String(g.unverified),
+    g.baseline ? String(g.baseline.size) : "—",
+    g.baseline ? pct(g.baseline.precision) : "—",
+    g.threshold ? pct(g.threshold) : "—",
+    g.gate,
+    g.pause,
+    g.reason,
   ]);
 }
-export function render(report: Report) {
+export function render(report: Report, reports = [report]) {
   return [
     "<!-- precision:start -->",
     "",
@@ -23,35 +71,39 @@ export function render(report: Report) {
     "Audit date " +
       report.date +
       " · [Download the sample and results](https://github.com/velella-sh/ebb/blob/main/metrics/precision/" +
-      report.date +
+      (report.baseline ? "recheck-0.2.7" : report.date) +
       ".json)",
     "",
     "Precision counts independent confirmations divided by all sampled rules. Unverified rules remain in the denominator. We use a weekly seed to sample up to 97 entries per importer, targeting ±10 percentage points at 95% confidence. Smaller groups use every rule. Intervals use the Wilson method.",
     "",
-    "After four weekly samples, the lower bound of their pooled interval becomes the minimum for new rules from that importer. Existing rules stay available. Two consecutive weeks with disagreements trigger the importer safety switch.",
+    "The [0.2.7 baseline](https://github.com/velella-sh/ebb/blob/v0.2.7/metrics/precision/2026-12-19.json) separates importers at or below 67.0% from those at or above 95.9%. A 90% floor allows at most one missed confirmation in ten. After four weeks the higher of this floor and the pooled Wilson lower bound applies. Existing rules stay available. A hold or two consecutive weeks with disagreements pause promotion. The pause column shows precision decisions only. Other safety checks can still block promotion. Manual and community submissions use separate review.",
     "",
-    "| Importer | Sample | Precision | 95% interval | Disagreements | Unverified |",
-    "| --- | ---: | ---: | ---: | ---: | ---: |",
-    ...rows(report).map((r) => "| " + r.join(" | ") + " |"),
+    "| Importer | Sample | Precision | 95% interval | Disagreements | Unverified | 0.2.7 sample | 0.2.7 precision | Floor | Gate | Precision pause | Disputed claim |",
+    "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- | --- | --- |",
+    ...rows(reports).map((r) => "| " + r.join(" | ") + " |"),
     "",
     "<!-- precision:end -->",
   ].join("\n");
 }
-export function check(page: string, report: Report) {
+export function check(page: string, report: Report, reports = [report]) {
   const table = tables(page).find((t) => t[0]?.[2] === "Precision");
-  if (!page.includes("Audit date " + report.date) || JSON.stringify(table?.slice(1)) !== JSON.stringify(rows(report)))
+  if (!page.includes("Audit date " + report.date) || JSON.stringify(table?.slice(1)) !== JSON.stringify(rows(reports)))
     throw Error("Published precision differs from " + report.date);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const report = (await history()).at(-1)!;
+  const reports = await history();
+  const report = reports.at(-1)!;
   if (process.argv[2] === "public") {
     const response = await fetch("https://velella.sh/ebb/accuracy/", { signal: AbortSignal.timeout(30000) });
     if (!response.ok) throw Error(String(response.status));
-    check(await response.text(), report);
+    check(await response.text(), report, reports);
   } else {
     const file = "docs/accuracy.md",
       page = await readFile(file, "utf8");
     if (!page.includes("<!-- precision:start -->")) throw Error("Missing precision section");
-    await writeFile(file, page.replace(/<!-- precision:start -->[\s\S]*?<!-- precision:end -->/, render(report)));
+    await writeFile(
+      file,
+      page.replace(/<!-- precision:start -->[\s\S]*?<!-- precision:end -->/, render(report, reports)),
+    );
   }
 }

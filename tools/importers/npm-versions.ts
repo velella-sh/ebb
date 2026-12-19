@@ -255,6 +255,12 @@ export function npmSelectionImporter(
           if (!latestMessage) continue;
           const flagged = entries.filter(([version, manifest]) => isValidStrictSemver(version) && npmMessage(manifest));
           if (flagged.length === 0) continue;
+          // A single replacement must apply to every selected version.
+          const target = replacementMention(latestMessage, name)?.name;
+          if (target && flagged.some(([, row]) => replacementMention(npmMessage(row)!, name)?.name !== target)) {
+            notes.push("Skipped " + name + ": deprecated versions disagree about the replacement.");
+            continue;
+          }
           const exact = flagged
             .map(([version]) => version)
             .sort(compareStrictSemver)
