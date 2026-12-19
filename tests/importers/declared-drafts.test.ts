@@ -27,7 +27,9 @@ const registry = (rules: RegistryV2Rule[]) => ({
 });
 
 test("the workflow promotes through the gates and merges without a manual review step", async () => {
-  const workflow = await readFile(".github/workflows/declared-importer.yml", "utf8");
+  const workflow = (await readFile(".github/workflows/_importer.yml", "utf8")).split("\n  declared:")[1]!;
+  const caller = await readFile(".github/workflows/declared-importer.yml", "utf8");
+  assert.match(caller, /operation: declared/);
   assert.match(workflow, /node dist\/tools\/importers\/declared-run\.js drafts\.json/u);
   assert.match(workflow, /^\s*gh pr merge "\$open_pr" --auto --squash$/mu);
   assert.doesNotMatch(workflow, /--draft/u);

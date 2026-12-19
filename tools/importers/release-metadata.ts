@@ -95,7 +95,7 @@ async function npmRow(context: ImporterContext, name: string, limit?: number): P
   const releases = npmReleases(await fetchJson<NpmTimes>(context, url), limit);
   if (!releases.length) throw new ImporterError(`npm package ${name} has no dated versions.`);
   const row: ReleaseMetadataRow = { purl: purlFor(name), source: { url, accessedAt: observedAt }, releases };
-  const downloadsUrl = `https://api.npmjs.org/downloads/point/last-week/${encodeURIComponent(name).replace("%40", "@")}`;
+  const downloadsUrl = `https://api.npmjs.org/downloads/point/last-week/${encodeURIComponent(name).replaceAll("%40", "@")}`;
   const downloads = await fetchJson<{ downloads?: unknown; start?: unknown; end?: unknown }>(
     context,
     downloadsUrl,

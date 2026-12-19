@@ -2,11 +2,16 @@ name: Wait for this cycle's data pull requests
 
 on:
   workflow_call:
+    outputs:
+      merged_commits:
+        value: ${{ jobs.wait.outputs.merged_commits }}
 
 permissions: {}
 
 jobs:
   wait:
+    outputs:
+      merged_commits: ${{ steps.merges.outputs.commits }}
     runs-on: ubuntu-latest
     timeout-minutes: 90
     permissions:
@@ -14,6 +19,7 @@ jobs:
       pull-requests: read
     steps:
       - name: Wait for each proposed data update to reach main
+        id: merges
         env:
           GH_TOKEN: ${{ github.token }}
           EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
@@ -23,6 +29,7 @@ jobs:
           run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
           page=1
           numbers=()
+          commits=()
           while :; do
             prs=$(gh api "repos/$GITHUB_REPOSITORY/pulls?state=all&base=main&sort=updated&direction=desc&per_page=100&page=$page")
             mapfile -t found < <(jq -r --arg run "$run_url" --arg started "$started" '
@@ -44,6 +51,7 @@ jobs:
               case "$status" in
                 MERGED)
                   merged=$(jq -er '.mergeCommit.oid' <<< "$pr")
+                  commits+=("$merged")
                   printf 'Merged data: %s/%s/pull/%s (%s)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$number" "$merged" \
                     | tee -a "$GITHUB_STEP_SUMMARY"
                   break
@@ -63,3 +71,4 @@ jobs:
               esac
             done
           done
+          echo "commits=${commits[*]}" >> "$GITHUB_OUTPUT"

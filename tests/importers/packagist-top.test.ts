@@ -102,5 +102,8 @@ test("weekly Packagist scans the full list and ranked refresh writes require exp
   const monthlyPublish = monthly.split("\n  propose:")[1]?.split("needs: refresh")[0];
   assert.match(monthlyPublish ?? "", /github\.event_name == 'schedule'\s+&& vars\.EBB_PACKAGIST_RANKED == 'true'/);
   assert.match(monthly, /contents: read/);
-  assert.match(monthly, /gh pr create --head "\$branch" --base "\$DEFAULT_BRANCH"/);
+  assert.match(
+    await readFile(".github/workflows/_importer.yml", "utf8"),
+    /gh pr create --head "\$branch" --base "\$DEFAULT_BRANCH"/,
+  );
 });

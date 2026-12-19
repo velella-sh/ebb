@@ -384,13 +384,14 @@ jobs:
 
   propose:
     name: propose (${{ matrix.importer }})
-    needs: [draft, ranked-npm]
+    needs: [draft, ranked-npm, declared]
     if: ${{ !cancelled() && ((inputs.registry-scope && inputs.registry-scope != 'weekly') || (!inputs.coverage-only && (!inputs.npm-only || needs.ranked-npm.result == 'success'))) }}
     permissions:
       contents: write
       pull-requests: write
     strategy:
       fail-fast: false
+      max-parallel: 1
       matrix: >-
         ${{ fromJSON((inputs.registry-scope && inputs.registry-scope != 'weekly')
           && '{"importer":["dotnet-2","go-2","php-2","rust-2"]}'
@@ -415,7 +416,8 @@ jobs:
       observation: safety-observation-${{ matrix.importer }}
       allow-missing: true
       promote: >-
-        ${{ (!inputs.registry-scope || inputs.registry-scope == 'weekly' || inputs.registry-scope == 'expanded' || inputs.registry-scope == matrix.importer)
+        ${{ (vars.EBB_NPM_RANKED != 'false' || !startsWith(matrix.importer, 'npm-'))
+          && (!inputs.registry-scope || inputs.registry-scope == 'weekly' || inputs.registry-scope == 'expanded' || inputs.registry-scope == matrix.importer)
           && (!inputs.helm-chart || (inputs.registry-scope && inputs.registry-scope != 'weekly') || matrix.importer == 'helm-deprecated') }}
       persist-state: ${{ (inputs.registry-scope && inputs.registry-scope != 'weekly') || !inputs.helm-chart }}
       candidates-only: ${{ inputs.helm-chart != '' }}

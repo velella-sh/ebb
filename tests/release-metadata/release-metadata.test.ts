@@ -98,6 +98,7 @@ function context(downloads?: unknown): ImporterContext & { requested: string[] }
     async fetchText(url) {
       requested.push(url);
       if (url === "https://registry.npmjs.org/pkg") return JSON.stringify(npmPackument);
+      if (url === "https://registry.npmjs.org/@scope%2fpkg") return JSON.stringify(npmPackument);
       if (url === "https://pypi.org/pypi/my-proj/json") return JSON.stringify(pypiJson);
       if (url.startsWith("https://api.npmjs.org/downloads/") && downloads) return JSON.stringify(downloads);
       throw new Error(`unexpected ${url}`);
@@ -135,4 +136,11 @@ test("importer records dates only where the registry gives them, and omits missi
   const limited = await importReleaseMetadata(context(downloads), ["npm:pkg"], 1);
   assert.deepEqual(limited.rows[0]?.releases, [{ version: "1.1.0", releasedAt: "2020-06-01" }]);
   await assert.rejects(importReleaseMetadata(context(), ["gem:x"]), /Unsupported/);
+});
+
+test("npm download URLs preserve the scope marker and encode the slash", async () => {
+  const ctx = context();
+  await importReleaseMetadata(ctx, ["npm:@scope/pkg"]);
+  assert.ok(ctx.requested.includes("https://api.npmjs.org/downloads/point/last-week/@scope%2Fpkg"));
+  await assert.rejects(importReleaseMetadata(ctx, ["npm:@scope/@pkg"]), /Not an npm package name/);
 });

@@ -31,16 +31,32 @@ jobs:
       managed_cycle: ${{ github.event.schedule == '17 5 * * 1' }}
     secrets: inherit
 
-  reverify:
+  wait-for-sources:
     needs: sources
+    permissions:
+      actions: read
+      pull-requests: read
+    uses: ./.github/workflows/_wait-for-data.yml
+    secrets: inherit
+
+  reverify:
+    needs: wait-for-sources
     permissions:
       actions: read
       contents: read
     uses: ./.github/workflows/reverify.yml
     secrets: inherit
 
-  review-trail:
+  wait-for-reverify:
     needs: reverify
+    permissions:
+      actions: read
+      pull-requests: read
+    uses: ./.github/workflows/_wait-for-data.yml
+    secrets: inherit
+
+  review-trail:
+    needs: wait-for-reverify
     if: github.event.schedule == '17 5 * * 1'
     permissions:
       actions: read
@@ -51,8 +67,16 @@ jobs:
       source_run: ${{ github.run_id }}
     secrets: inherit
 
-  vendor-drift:
+  wait-for-review-trail:
     needs: review-trail
+    permissions:
+      actions: read
+      pull-requests: read
+    uses: ./.github/workflows/_wait-for-data.yml
+    secrets: inherit
+
+  vendor-drift:
+    needs: wait-for-review-trail
     permissions:
       actions: read
       contents: read
@@ -86,7 +110,11 @@ jobs:
     secrets: inherit
 
   data-release:
+    name: data-release / dispatch
     needs: wait-for-importers
+    outputs:
+      published_tag: ${{ steps.dispatch.outputs.published_tag }}
+      checkout: ${{ steps.dispatch.outputs.checkout }}
     # Start a new run after the imports land so OIDC and the release tag
     # both identify the commit actually used to build the bundle.
     runs-on: ubuntu-latest
@@ -95,12 +123,14 @@ jobs:
       actions: write
     steps:
       - name: Dispatch the release on current main and wait for its result
+        id: dispatch
         env:
           GH_TOKEN: ${{ github.token }}
+          MERGED_COMMITS: ${{ needs.wait-for-importers.outputs.merged_commits }}
         run: |
           run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/data-release.yml/dispatches" \
             -H 'X-GitHub-Api-Version: 2026-03-10' -f ref=main \
-            -f "inputs[source_run]=$GITHUB_RUN_ID" -F 'inputs[dry_run]=false' --jq .workflow_run_id)
+            -f "inputs[merged_commits]=$MERGED_COMMITS" -f "inputs[source_run]=$GITHUB_RUN_ID" -F 'inputs[dry_run]=false' --jq .workflow_run_id)
           [[ "$run" =~ ^[0-9]+$ ]]
           echo "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$run" >> "$GITHUB_STEP_SUMMARY"
           while :; do
@@ -112,6 +142,43 @@ jobs:
             fi
             sleep 30
           done
+          gh run download "$run" --repo "$GITHUB_REPOSITORY" --name weekly-release
+          checkout=$(jq -er .checkout weekly-release.json)
+          tag=$(jq -er .tag weekly-release.json)
+          [[ "$checkout" =~ ^[a-f0-9]{40}$ ]]
+          [[ -z "$tag" || "$tag" =~ ^data-v[0-9]{4}\.[0-9]{2}\.[0-9]{2}(\.[1-9][0-9]*)?$ ]]
+          echo "checkout=$checkout" >> "$GITHUB_OUTPUT"
+          echo "published_tag=$tag" >> "$GITHUB_OUTPUT"
+
+  release-check:
+    needs: [wait-for-importers, data-release]
+    if: github.event_name == 'schedule' && github.event.schedule == '17 5 * * 1' && github.ref == 'refs/heads/main' && needs.data-release.outputs.published_tag != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Record the scheduled release and ordered job links
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MERGED_COMMITS: ${{ needs.wait-for-importers.outputs.merged_commits }}
+          CHECKOUT: ${{ needs.data-release.outputs.checkout }}
+          TAG: ${{ needs.data-release.outputs.published_tag }}
+        run: |
+          set -euo pipefail
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" |
+            jq -ef tools/workflows/weekly-cycle.jq > cycle.json
+          jq --slurpfile cycle cycle.json '.weeklyCycle = $cycle[0]' metrics/workflows/after.json > after.json
+          jq -r '"## [Weekly data release](\(.release)) · [Scheduled run](\(.run))", (.stages[] | "- [\(.name)](\(.url))")' cycle.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: weekly-cycle
+          path: after.json
+          if-no-files-found: error
 
   go:
     if: github.event.schedule == '31 5 1 * *'
