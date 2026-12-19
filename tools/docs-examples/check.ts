@@ -1,4 +1,5 @@
 import { appendFileSync } from "node:fs";
+import { resolve } from "node:path";
 import { parseArgs } from "node:util";
 import { type Outcome, withConsumer } from "./consumer.js";
 import { inventory, inventorySummary } from "./inventory.js";
@@ -22,14 +23,21 @@ function summarize(outcomes: readonly Outcome[], numberErrors: readonly string[]
   ].join("\n");
 }
 
-const { values } = parseArgs({ options: { readme: { type: "boolean" }, published: { type: "string" } } });
+const { values } = parseArgs({
+  options: { readme: { type: "boolean" }, published: { type: "string" }, tarball: { type: "string" } },
+});
 const root = process.cwd();
 const blocks = inventory(root, values.readme);
 console.log(inventorySummary(blocks));
-const outcomes = withConsumer(root, values.published, (cwd) => {
-  installTerminalFixtures(root, cwd);
-  return [...runLibrary(blocks, cwd), ...runTerminal(blocks, cwd), ...validateJson(blocks, root)];
-});
+const outcomes = withConsumer(
+  root,
+  values.published,
+  (cwd) => {
+    installTerminalFixtures(root, cwd);
+    return [...runLibrary(blocks, cwd), ...runTerminal(blocks, cwd), ...validateJson(blocks, root)];
+  },
+  values.tarball ? resolve(values.tarball) : undefined,
+);
 const numberErrors = checkNumbers(root, values.readme);
 const failures = outcomes.filter((entry) => entry.status === "failed");
 for (const { block, line, detail } of failures) console.error(`${block.file}:${line ?? block.line}: ${detail}`);

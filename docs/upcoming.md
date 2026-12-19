@@ -17,7 +17,7 @@ permalink: /upcoming/
 
 # Upcoming lifecycle deadlines
 
-[Browse published deadlines by month](#deadlines-by-month) · [Subscribe in a calendar app](#subscribable-calendar)
+[Evaluate at a fixed date](#evaluate-at-a-fixed-date) · [Browse published deadlines by month](#deadlines-by-month) · [Subscribe in a calendar app](#subscribable-calendar)
 
 `upcoming(options?)` queries Ebb's active lifecycle data to find upcoming software deprecation and end-of-life deadlines within a configurable time window (defaulting to 90 days).
 
@@ -119,6 +119,78 @@ ebb upcoming --within 90d --format markdown
 ## MCP Resource
 
 For AI coding agents and MCP clients, Ebb exposes the `ebb://upcoming` resource via `npx -y @velella/ebb mcp`, supporting optional `within`, `asOf`, and `ecosystem` parameters.
+
+## Evaluate at a fixed date
+
+Use `upcoming({ asOf: "2027-04-29" })` to move the start of the search window.
+Use `asOf(date)` to check a dependency or batch against the same UTC day.
+Pass a calendar date in `YYYY-MM-DD` format. Timestamps and offsets raise
+an `invalid-date` error.
+
+A scheduled end of life takes effect on the deadline itself. Compare Node 22
+on the day before its deadline and on the deadline.
+
+```ts
+import assert from "node:assert/strict";
+import { asOf } from "@velella/ebb";
+
+const before = asOf("2027-04-29").check("node", "22.11.0");
+const onDeadline = asOf("2027-04-30").check("node", "22.11.0");
+assert.equal(before.status, "scheduled");
+assert.equal(onDeadline.status, "end-of-life");
+```
+
+For a past date, the client hides rules first observed after that day.
+It uses the installed data, so pin the data version to reproduce a result.
+Filtering by observation date cannot recover earlier edits to a rule.
+
+### Plan a migration
+
+Assess an entire SBOM or dependency list against a future target deployment date:
+
+```ts
+import { asOf } from "@velella/ebb";
+
+const targetDate = "2028-06-01";
+const client = asOf(targetDate);
+
+const dependencies = [
+  { purl: "pkg:github/nodejs/node", version: "22.11.0" },
+  { purl: "pkg:npm/left-pad", version: "1.3.0" },
+  { purl: "pkg:github/python/cpython", version: "3.12.0" },
+];
+
+const batch = client.checkAll(dependencies);
+
+console.log(`Summary as of ${targetDate}:`);
+console.log(`- End of life: ${batch.summary.byStatus["end-of-life"]}`);
+console.log(`- Deprecated:  ${batch.summary.byStatus.deprecated}`);
+console.log(`- Clean (OK):  ${batch.summary.byStatus.ok}`);
+```
+
+### Command line
+
+Check one version, export JSON or evaluate an entire inventory.
+
+```bash
+ebb as-of 2027-05-01 node 22.11.0 # exit 1
+ebb as-of 2027-05-01 pkg:github/nodejs/node@22.11.0 --json # exit 1
+ebb check-all sbom.json --as-of 2028-01-01 # exit 1
+```
+
+### MCP checks
+
+The MCP `check` and `check_all` tools accept an optional `as_of` parameter:
+
+```json
+{
+  "tool": "check",
+  "arguments": {
+    "purl": "pkg:github/nodejs/node@22.11.0",
+    "as_of": "2027-05-01"
+  }
+}
+```
 
 ## Subscribable calendar
 

@@ -95,7 +95,7 @@ ebb check pkg:npm/request@2.88.2 --json # exit 1
 
 ### `ebb as-of <date> <purl> [version]`
 
-Evaluates a component against active lifecycle rules as of a specific date in the past or future with deterministic replay. See [Time-travel evaluation](as-of.md).
+Evaluates a component against active lifecycle rules as of a specific date in the past or future with deterministic replay. See [Time-travel evaluation](upcoming.md#evaluate-at-a-fixed-date).
 
 Options:
 - `--format <text|markdown|json>`: Choose output format (default: `text`).

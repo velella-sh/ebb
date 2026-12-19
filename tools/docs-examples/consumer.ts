@@ -15,14 +15,21 @@ const npm = process.platform === "win32" ? "npm.cmd" : "npm";
 const fixedDate = process.env.EBB_DOCS_AS_OF ?? "2026-12-05";
 const clock = `import { mock } from "node:test"; mock.timers.enable({ apis: ["Date"], now: new Date(${JSON.stringify(fixedDate)}) });`;
 
-export function withConsumer<T>(root: string, version: string | undefined, callback: (cwd: string) => T): T {
+export function withConsumer<T>(
+  root: string,
+  version: string | undefined,
+  callback: (cwd: string) => T,
+  tarball?: string,
+): T {
   if (version !== undefined && !/^\d+\.\d+\.\d+(?:-[\w.-]+)?(?:\+[\w.-]+)?$/.test(version)) {
     throw new Error("Provide an exact published version, such as 0.2.1");
   }
   const temp = mkdtempSync(join(tmpdir(), "ebb-docs-"));
   try {
     let source = `@velella/ebb@${version}`;
-    if (version === undefined) {
+    if (tarball && version !== undefined) throw new Error("Choose either a tarball or a published version");
+    if (tarball) source = tarball;
+    else if (version === undefined) {
       const pack = execFileSync(npm, ["pack", "--json", "--ignore-scripts", "--pack-destination", temp], {
         cwd: root,
         encoding: "utf8",

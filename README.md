@@ -116,7 +116,7 @@ npx @velella/ebb as-of 2027-05-01 node 22.11.0 # exit 1
 ## Documentation
 
 - **Guides**: [Quickstart](docs/QUICKSTART.md) · [CLI](docs/cli.md) · [Trust & Verification](docs/verify.md) · [Comparing Sources](docs/compare.md) · [Writing a Rule](docs/RULES.md) · [Importers](docs/IMPORTERS.md)
-- **Features**: [Static JSON API](docs/static-api.md) · [Calendar Subscription](docs/upcoming.md#subscribable-calendar) · [Upcoming Deadlines](docs/upcoming.md) · [Time-Travel (`asOf`)](docs/as-of.md) · [GitHub Action](action/README.md)
+- **Features**: [Static JSON API](docs/static-api.md) · [Calendar Subscription](docs/upcoming.md#subscribable-calendar) · [Upcoming Deadlines](docs/upcoming.md) · [Time-Travel (`asOf`)](docs/upcoming.md#evaluate-at-a-fixed-date) · [GitHub Action](action/README.md)
 - **Agents**: [MCP Server (`ebb mcp`)](docs/mcp.md) · [Agent Skills](docs/skills.md) · [Agent Demo](docs/demo/agent.md) · [Evaluations Report](docs/agent-evals.md)
 - **Runtimes**: [Node.js](docs/QUICKSTART.md) · [Browsers](docs/runtimes.md#browser) · [Edge / Workers](docs/runtimes.md#edge-and-workers) · [Deno](docs/runtimes.md#deno-and-jsr) · [Bun](docs/runtimes.md#bun)
 - **Reference**: [Result Model](docs/result-model.md) · [Batch Checking](docs/check-all.md) · [Evidence Sources](docs/sources-of.md) · [Confidence Levels](docs/confidence.md) · [API Stability](docs/API-STABILITY.md) · [Data Changelog](DATA-CHANGELOG.md)
