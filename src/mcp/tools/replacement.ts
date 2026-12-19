@@ -1,6 +1,6 @@
-import { toolError } from "../format.js";
+import { formatCheckResult, withLifecycleFields, toolError } from "../format.js";
 import { EbbError } from "../../errors.js";
-import { replacementFor } from "../../index.js";
+import { check, replacementFor } from "../../index.js";
 import type { McpTool, McpToolResult } from "../types.js";
 import { extractPurlAndVersion } from "./check.js";
 
@@ -8,7 +8,7 @@ export const replacementForTool: McpTool = {
   definition: {
     name: "replacement_for",
     description:
-      'Call when a component is deprecated or end-of-life to find recommended migration targets or alternatives. Example: {"purl":"pkg:npm/request","version":"2.88.2"}.',
+      'Call for migration options for a specific version. Distinguishes successors, alternatives, upgrades and documented absence. Inspect structured matches for sources and migration steps. Example: {"purl":"pkg:npm/request","version":"2.88.2"}.',
     inputSchema: {
       type: "object",
       properties: {
@@ -75,6 +75,7 @@ export const replacementForTool: McpTool = {
     }
 
     try {
+      const { matches, sourceUrls } = withLifecycleFields(formatCheckResult(check(purl, version)));
       const payload = { purl, version, ...replacementFor(purl, version, { details: true }) };
       return {
         content: [
@@ -83,7 +84,7 @@ export const replacementForTool: McpTool = {
             text: JSON.stringify(payload, null, 2),
           },
         ],
-        structuredContent: payload,
+        structuredContent: { ...payload, matches, sourceUrls },
         isError: false,
       };
     } catch (err) {

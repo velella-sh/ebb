@@ -6,7 +6,7 @@ export const diffTool: McpTool = {
   definition: {
     name: "diff",
     description:
-      'Call to compare two lifecycle data versions, dates, files, or active data and inspect added, changed, or removed rules. Example: {"from":"2026.10.01","to":"active"}.',
+      'Call to compare lifecycle datasets. Reports added, changed, renamed and removed rules. Text defaults to Markdown. Use format json for JSON text. Example: {"from":"bundled","to":"active"}.',
     inputSchema: {
       type: "object",
       properties: {

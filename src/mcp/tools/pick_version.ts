@@ -1,6 +1,6 @@
-import { toolError } from "../format.js";
+import { ruleEvidence, toolError } from "../format.js";
 import { EbbError } from "../../errors.js";
-import { supportedVersions } from "../../index.js";
+import { rulesFor, supportedVersions } from "../../index.js";
 import type { SupportedVersionsResult } from "../../pick-version.js";
 import type { McpTool, McpToolResult } from "../types.js";
 
@@ -21,7 +21,7 @@ export const pickVersionTool: McpTool = {
   definition: {
     name: "pick_version",
     description:
-      'Call before choosing a runtime or a major version. Returns known release lines, the recommended line, and whether coverage is complete. Example: {"purl":"node","as_of":"2026-11-15"}.',
+      'Call before choosing a runtime or a major version. Compare known release lines, sources and coverage gaps. A recommendation may be absent. Example: {"purl":"node","as_of":"2026-11-15"}.',
     inputSchema: {
       type: "object",
       properties: {
@@ -69,17 +69,31 @@ export const pickVersionTool: McpTool = {
         ...(asOf === undefined ? {} : { asOf }),
         ...(ltsOnly === true ? { ltsOnly: true } : {}),
       });
+      const rules = result.purl ? rulesFor(result.purl) : [];
+      const lines = result.lines.map((line) => {
+        const rule = rules.find((r) => r.id === line.ruleId);
+        return rule
+          ? {
+              ...line,
+              ...ruleEvidence(rule),
+              sources: rule.sources,
+              reviewedAt: rule.provenance.reviewedAt,
+              replacement: rule.replacement ?? null,
+            }
+          : line;
+      });
       return {
         content: [
           {
             type: "text",
-            text: JSON.stringify({ summary: summary(result), ...result }, null, 2),
+            text: JSON.stringify({ summary: summary(result), ...result, lines }, null, 2),
           },
         ],
         structuredContent: {
           purl: result.purl,
           asOf: result.asOf,
-          lines: result.lines,
+          lines,
+          sourceUrls: [...new Set(lines.flatMap((line) => ("sources" in line ? line.sources.map((s) => s.url) : [])))],
           recommendation: result.recommendation,
           reason: result.reason,
           complete: result.complete,
