@@ -6,6 +6,10 @@ An Atom feed of these data updates is published at [`data-changelog.atom`](data-
 
 ---
 
+## V1 bundle and rule deprecations in 0.2.6
+
+Ebb 0.2.6 deprecates `ebb.data-bundle.v1` and `ebb.rule.v1` for removal in 0.2.7. Use `format: "v2"` for `ebb.data-bundle.v2` and validate rules with `rule.v2.schema.json` inside `ebb.registry.v2`. The library still defaults to v1 and warns on v1 output. Both signed bundle formats remain available during 0.2.6. [Migration notice](https://velella.sh/ebb/api-stability/#v1-retirement)
+
 ## Canonical PURLs stored in 0.2.5
 
 240 rules across 14 identities (including Node.js, CPython, Deno, Helm and Redis) are now stored under their canonical repository PURL, for example `pkg:github/nodejs/node` in place of `pkg:generic/nodejs`. The legacy keys keep matching through the alias table until at least `1.0`; a legacy query differs from a canonical one only in `matchedVia: "alias"`. Rule IDs did not change. The static API keeps the legacy per-PURL paths with a `canonical` pointer. [Migration note](https://velella.sh/ebb/migration-canonical-purls/)

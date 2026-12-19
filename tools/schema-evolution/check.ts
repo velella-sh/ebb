@@ -35,6 +35,9 @@ function main() {
     if (!entry) {
       return `Announce a deprecation for ${schemaLocation(change)} with its replacement and earliest removal version.`;
     }
+    if (entry.pointer === "" && working.has(change.file)) {
+      return "A whole-file retirement only covers removal of the schema.";
+    }
     const tag = `v${entry.announcedIn}`;
     if (!release.tags.includes(tag) || compareStrictSemver(entry.announcedIn, version) >= 0) {
       return `The deprecation must be in an earlier stable release (${tag}).`;

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { readFileSync, unlinkSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
@@ -127,4 +127,32 @@ test("PR gate protects a frozen scope before it appears in a package tag", (t) =
   const result = run(repo.path, prBase);
   assert.equal(result.status, 1);
   assert.match(result.stdout, /frozen\.json.*Frozen schema bytes changed/u);
+});
+
+test("the published v1 retirement allows only announced schema removals from 0.2.7", (t) => {
+  const repo = repository(t);
+  const bundle = "schemas/data-bundle.v1.schema.json";
+  const rule = "schemas/rule.v1.schema.json";
+  repo.write(registry, JSON.parse(readFileSync(registry, "utf8")));
+  for (const path of [bundle, rule, file]) repo.write(path, { type: "object" });
+  const lifecycle = "schemas/lifecycle/bundle-manifest.schema.json";
+  const manifest = (versions: string[]) => ({
+    $defs: { manifest: { properties: { schemaVersion: { enum: versions } } } },
+  });
+  repo.write(lifecycle, manifest(["ebb.data-bundle.v1", "ebb.data-bundle.v2"]));
+  repo.tag("0.2.6");
+  repo.write(lifecycle, manifest(["ebb.data-bundle.v2"]));
+  for (const path of [bundle, rule]) unlinkSync(join(repo.path, path));
+  repo.write("package.json", { version: "0.2.7-rc.1" });
+  assert.match(run(repo.path).stdout, /Earliest announced removal is 0.2.7/);
+  repo.write("package.json", { version: "0.2.7" });
+  const accepted = run(repo.path);
+  assert.equal(accepted.status, 0, accepted.stdout + accepted.stderr);
+  repo.write(rule, false);
+  assert.match(run(repo.path).stdout, /whole-file retirement/);
+  unlinkSync(join(repo.path, rule));
+  unlinkSync(join(repo.path, file));
+  const rejected = run(repo.path);
+  assert.equal(rejected.status, 1);
+  assert.match(rejected.stdout, /Announce a deprecation.*example.schema.json/);
 });

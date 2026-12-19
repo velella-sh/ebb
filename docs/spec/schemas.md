@@ -17,4 +17,15 @@ The draft 2020-12 schema files below describe the instances in the [Ebb Lifecycl
 - [Maintainer declaration](https://velella.sh/ebb/schemas/lifecycle/declaration.schema.json)
 - [Predictions](https://velella.sh/ebb/schemas/lifecycle/prediction.schema.json)
 
+## Deprecated Ebb formats
+
+Ebb 0.2.6 deprecates two earlier formats. Both are scheduled for removal in Ebb 0.2.7.
+
+| Deprecated format | Replacement |
+| --- | --- |
+| `ebb.rule.v1` in `rule.v1.schema.json` | [rule.v2.schema.json](https://github.com/velella-sh/ebb/blob/main/schemas/rule.v2.schema.json) in an `ebb.registry.v2` document |
+| `ebb.data-bundle.v1` in `data-bundle.v1.schema.json` and the shared manifest | [ebb.data-bundle.v2](https://github.com/velella-sh/ebb/blob/main/schemas/data-bundle.v2.schema.json) with `manifest.sequence` |
+
+See the [migration notice](https://velella.sh/ebb/api-stability/#v1-retirement) for producer and reader guidance.
+
 For an extracted manifest, use the bundle schema's `#/$defs/manifest` fragment. The [compatibility notes](https://github.com/velella-sh/ebb/blob/main/schemas/lifecycle/README.md) describe differences from the existing v2 schemas.

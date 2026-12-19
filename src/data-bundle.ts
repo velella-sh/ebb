@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 import { gunzipSync, gzipSync } from "node:zlib";
 
 import { DEFAULT_MAX_REVIEW_AGE_DAYS, validateRegistryV2 } from "./registry.js";
+import { decodeRegistry } from "./packed/compact-registry.js";
 import { EbbError } from "./errors.js";
 import { BUNDLED_ECOSYSTEMS, type BundledEcosystem } from "./data/ecosystems.js";
 import { compareStrictSemver } from "./vers/semver.js";
@@ -131,7 +132,8 @@ export function bundleVersion(createdAt: string, revision?: number): string {
 }
 
 async function readJson(root: string, path: string): Promise<Record<string, unknown>> {
-  const value = JSON.parse(await readFile(resolve(root, path), "utf8")) as unknown;
+  const raw: unknown = JSON.parse(await readFile(resolve(root, path), "utf8"));
+  const value = path === SHA_MAP_PATH ? raw : decodeRegistry(raw);
   if (typeof value !== "object" || value === null || Array.isArray(value))
     throw new DataBundleError(`${path} must be a JSON object.`);
   return value as Record<string, unknown>;
@@ -176,6 +178,13 @@ export async function buildDataBundle(options: BuildOptions): Promise<DataBundle
 
   const isV2 = options.format === "v2" || options.sequence !== undefined || options.ecosystem !== undefined;
   const schemaVersion = isV2 ? DATA_BUNDLE_V2_SCHEMA_VERSION : DATA_BUNDLE_V1_SCHEMA_VERSION;
+
+  if (!isV2) {
+    process.emitWarning(
+      'ebb.data-bundle.v1 is deprecated and will be removed in 0.2.7. Use format: "v2" in buildDataBundle().',
+      { type: "DeprecationWarning", code: "EBB_BUNDLE_V1" },
+    );
+  }
 
   const manifest: DataBundleManifest = {
     schemaVersion,

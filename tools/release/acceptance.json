@@ -12,6 +12,7 @@
         "dist/tests/packed-ci-surfaces.test.js"
       ]
     },
+    { "key": "v1-retire-6", "epic": 2298, "run": ["node", "--test", "dist/tests/packed-v1-retire.test.js"] },
     { "key": "purl-switch-9", "epic": 2152 },
     { "key": "importer-kit-9", "epic": 2162 },
     { "key": "workflow-consolidation-8", "epic": 2172 },

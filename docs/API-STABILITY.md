@@ -5,6 +5,16 @@ layout: doc
 permalink: /api-stability/
 ---
 
+## V1 retirement
+
+Ebb 0.2.6 deprecates `ebb.data-bundle.v1` and the standalone `ebb.rule.v1` schema. Removal is scheduled for **0.2.7**, when the library default switches to v2.
+
+- **Bundle producers** calling `buildDataBundle()` from `@velella/ebb/data-bundle` can set `format: "v2"` now. In 0.2.6, omitting the format or passing `format: "v1"` still produces the same v1 bytes and emits `EBB_BUNDLE_V1` on stderr. Supplying `sequence` or `ecosystem` selects v2 without a warning. Use `DATA_BUNDLE_V2_SCHEMA_VERSION` for an explicit format check.
+- **Bundle readers** can keep reading both formats throughout 0.2.6. Use the signed `ebb-data-<version>.json` (v2) and read `manifest.sequence`. The separate `ebb-data-<version>-v1.json` and its detached signature are temporary compatibility downloads. [Distribution and signatures](https://velella.sh/ebb/spec/distribution/)
+- **Rule validators** should migrate to [rule.v2.schema.json](https://github.com/velella-sh/ebb/blob/main/schemas/rule.v2.schema.json) inside `ebb.registry.v2`. Use `vers` for the affected range and declare the schema version on the registry.
+
+The [deprecation register](https://github.com/velella-sh/ebb/blob/main/schemas/deprecations.json) lists the affected contracts. The static API at `/api/v1/` keeps its existing compatibility promise.
+
 ## Five public contracts
 
 | Contract | What CI checks |

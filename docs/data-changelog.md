@@ -7,6 +7,10 @@ permalink: /data-changelog/
 
 Track additions, field updates, deprecation advances, and rule removals across all 25 supported ecosystems in the Ebb lifecycle dataset.
 
+## V1 bundle and rule deprecations in 0.2.6
+
+Ebb 0.2.6 deprecates `ebb.data-bundle.v1` and `ebb.rule.v1` for removal in 0.2.7. Use `format: "v2"` for `ebb.data-bundle.v2` and validate rules with `rule.v2.schema.json` inside `ebb.registry.v2`. The library still defaults to v1 and warns on v1 output. Both signed bundle formats remain available during 0.2.6. [Migration notice](https://velella.sh/ebb/api-stability/#v1-retirement)
+
 ## Following data changes
 
 Follow the [signed lifecycle data releases](https://velella.sh/ebb/data-releases/) in [RSS](https://velella.sh/ebb/feed.xml) or [Atom](https://velella.sh/ebb/atom.xml). The [original Atom address](https://velella.sh/ebb/data-changelog.atom) serves the same feed.

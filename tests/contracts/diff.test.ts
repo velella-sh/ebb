@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
 import { diffContract, unannouncedBreaks } from "../../tools/contracts/diff.js";
+import { readRegister } from "../../tools/schema-evolution/register.js";
 
 const file = "api/cli.contract.json";
 const flag = { type: "boolean", default: false };
@@ -78,4 +79,20 @@ test("the PR and release checks reject a regenerated fixture with an unannounced
     assert.equal(result.status, 1, result.stderr);
     assert.match(result.stdout, /breaking, unannounced: api\/cli\.contract\.json#\/options\/quiet/u);
   }
+});
+
+test("the v1 announcement covers the v1 identifier only", () => {
+  const { contracts } = readRegister(process.cwd());
+  const snapshot = (names: object) => ({ names: { "./data-bundle": names } });
+  const changes = diffContract(
+    "api/subpaths.contract.json",
+    snapshot({ DATA_BUNDLE_V1_SCHEMA_VERSION: true, DATA_BUNDLE_V2_SCHEMA_VERSION: true }),
+    snapshot({}),
+  );
+  const entries = contracts ?? [];
+  const blocked = unannouncedBreaks(changes, entries, new Map([["0.2.6", entries]]), "0.2.7");
+  assert.deepEqual(
+    blocked.map(({ pointer }) => pointer),
+    ["/names/.~1data-bundle/DATA_BUNDLE_V2_SCHEMA_VERSION"],
+  );
 });

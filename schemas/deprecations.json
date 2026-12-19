@@ -1,6 +1,40 @@
 {
-  "entries": [],
-  "contracts": [],
+  "entries": [
+    {
+      "schema": "schemas/rule.v1.schema.json",
+      "pointer": "",
+      "description": "Standalone ebb.rule.v1 schema",
+      "replacement": "schemas/rule.v2.schema.json",
+      "announcedIn": "0.2.6",
+      "removeIn": "0.2.7"
+    },
+    {
+      "schema": "schemas/data-bundle.v1.schema.json",
+      "pointer": "",
+      "description": "Full ebb.data-bundle.v1 schema",
+      "replacement": "schemas/data-bundle.v2.schema.json",
+      "announcedIn": "0.2.6",
+      "removeIn": "0.2.7"
+    },
+    {
+      "schema": "schemas/lifecycle/bundle-manifest.schema.json",
+      "pointer": "/$defs/manifest/properties/schemaVersion/enum",
+      "description": "ebb.data-bundle.v1 in the shared manifest format list",
+      "replacement": "ebb.data-bundle.v2",
+      "announcedIn": "0.2.6",
+      "removeIn": "0.2.7"
+    }
+  ],
+  "contracts": [
+    {
+      "file": "api/subpaths.contract.json",
+      "pointer": "/names/.~1data-bundle/DATA_BUNDLE_V1_SCHEMA_VERSION",
+      "description": "Explicit v1 bundle identifier in @velella/ebb/data-bundle",
+      "replacement": "DATA_BUNDLE_V2_SCHEMA_VERSION",
+      "announcedIn": "0.2.6",
+      "removeIn": "0.2.7"
+    }
+  ],
   "surfaces": [
     {
       "id": "action-fail-on",
@@ -31,6 +65,36 @@
       "guide": "https://velella.sh/ebb/ci-surface-migration/#xeol-replacement-workflow",
       "announcedIn": "0.2.4",
       "removeIn": "0.4.0"
+    },
+    {
+      "id": "bundle-v1-output",
+      "kind": "data-bundle",
+      "name": "buildDataBundle v1 output",
+      "guide": "https://velella.sh/ebb/api-stability/#v1-retirement",
+      "description": "Implicit v1 default (DATA_BUNDLE_SCHEMA_VERSION) and explicit format: \"v1\", including tools/build-data-bundle.ts --format v1 and the data-release-needed.ts digest check.",
+      "replacement": "Use format: \"v2\" or --format v2. The default switches in 0.2.7.",
+      "announcedIn": "0.2.6",
+      "removeIn": "0.2.7"
+    },
+    {
+      "id": "bundle-v1-input",
+      "kind": "data-bundle",
+      "name": "ebb.data-bundle.v1 input",
+      "guide": "https://velella.sh/ebb/api-stability/#v1-retirement",
+      "description": "V1 in SUPPORTED_BUNDLE_SCHEMA_VERSIONS and the validation, verification, cache and tooling paths listed in metrics/v1/inventory.json.",
+      "replacement": "Read ebb.data-bundle.v2 with manifest.sequence.",
+      "announcedIn": "0.2.6",
+      "removeIn": "0.2.7"
+    },
+    {
+      "id": "bundle-v1-asset",
+      "kind": "data-bundle",
+      "name": "Signed v1 data release",
+      "guide": "https://velella.sh/ebb/api-stability/#v1-retirement",
+      "description": "ebb-data-<version>-v1.json and ebb-data-<version>-v1.json.sigstore.json",
+      "replacement": "Use ebb-data-<version>.json and ebb-data-<version>.json.sigstore.json.",
+      "announcedIn": "0.2.6",
+      "removeIn": "0.2.7"
     }
   ],
   "frozen": []

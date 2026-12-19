@@ -8,7 +8,7 @@ import { CI_MIGRATION_GUIDE } from "../src/cli/ci-notices.js";
 
 const root = resolve(".");
 const register = JSON.parse(readFileSync(resolve(root, "schemas/deprecations.json"), "utf8")) as {
-  surfaces: { id: string; guide: string; announcedIn: string; removeIn: string }[];
+  surfaces: { id: string; kind: string; guide: string; announcedIn: string; removeIn: string }[];
 };
 const guide = readFileSync(resolve(root, "docs/ci-surface-migration.md"), "utf8");
 const sbom = resolve(root, "examples/pre-commit/sbom-fail.json");
@@ -41,12 +41,9 @@ function action(failOn: string | undefined) {
 
 describe("CI surface deprecation notices", () => {
   it("registers the three surfaces with the documented window and a live guide anchor", () => {
-    assert.deepEqual(register.surfaces.map(({ id }) => id).sort(), [
-      "action-fail-on",
-      "pre-commit-hook",
-      "xeol-replacement-workflow",
-    ]);
-    for (const surface of register.surfaces) {
+    const ci = register.surfaces.filter(({ kind }) => kind !== "data-bundle");
+    assert.deepEqual(ci.map(({ id }) => id).sort(), ["action-fail-on", "pre-commit-hook", "xeol-replacement-workflow"]);
+    for (const surface of ci) {
       assert.equal([surface.announcedIn, surface.removeIn].join(" "), "0.2.4 0.4.0");
       assert.ok(surface.guide.startsWith(CI_MIGRATION_GUIDE), surface.id);
       assert.match(guide, new RegExp(`^\\| .*\\(#${surface.guide.split("#")[1]}\\)`, "m"), surface.id);

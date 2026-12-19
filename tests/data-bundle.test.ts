@@ -50,6 +50,21 @@ async function registryCopy(): Promise<string> {
 const build = (root: string, extra: Partial<Parameters<typeof buildDataBundle>[0]> = {}) =>
   buildDataBundle({ root, createdAt, minimumEbbVersion: "0.2.0", ...extra });
 
+test("implicit and explicit v1 warn identically without changing bytes, v2 selections stay silent", async (t) => {
+  const warnings = t.mock.method(process, "emitWarning", () => {});
+  const implicit = await build(".");
+  assert.equal(implicit.manifest.schemaVersion, "ebb.data-bundle.v1");
+  assert.equal(warnings.mock.callCount(), 1);
+  assert.equal(serializeDataBundle(await build(".", { format: "v1" })), serializeDataBundle(implicit));
+  const [first, second] = warnings.mock.calls;
+  assert.deepEqual(second?.arguments, first?.arguments);
+  assert.match(String(first?.arguments[0]), /deprecated.*0\.2\.7.*format: "v2"/);
+  for (const options of [{ format: "v2" }, { sequence: 2 }, { ecosystem: "npm" }] as const) {
+    assert.equal((await build(".", options)).manifest.schemaVersion, "ebb.data-bundle.v2");
+  }
+  assert.equal(warnings.mock.callCount(), 2);
+});
+
 test("canonical JSON sorts keys at every level, drops whitespace, and refuses non-integers", () => {
   assert.equal(
     canonicalJson({ b: 1, a: { d: [3, { y: null, x: true }], c: "é" } }),

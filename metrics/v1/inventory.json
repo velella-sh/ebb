@@ -1,0 +1,47 @@
+{
+  "ebb.data-bundle.v1": {
+    "replacement": "ebb.data-bundle.v2",
+    "schemas": [
+      "schemas/data-bundle.v1.schema.json",
+      "schemas/lifecycle/bundle-manifest.schema.json#/$defs/manifest/properties/schemaVersion/enum"
+    ],
+    "writers": {
+      "src/data-bundle.ts": "buildDataBundle with format omitted or v1, without sequence or ecosystem. DATA_BUNDLE_SCHEMA_VERSION names the default. serializeDataBundle preserves the manifest.",
+      "tools/build-data-bundle.ts": "--format v1 for full bundles without --sequence. The tool defaults to v2.",
+      "tools/data-release-needed.ts": "Implicit library default for the data release content digest comparison.",
+      ".github/workflows/data-release.yml": "Signed compatibility download alongside the primary v2 bundle."
+    },
+    "readers": {
+      "src/data-bundle.ts": "DATA_BUNDLE_V1_SCHEMA_VERSION, SUPPORTED_BUNDLE_SCHEMA_VERSIONS, dataBundleShapeProblems and dataBundleIntegrityProblems",
+      "src/diff.ts": "Library and CLI comparisons of bundle objects and files",
+      "src/data-source.ts": "Cached data for offline library and CLI consumers",
+      "src/cli/commands/verify.ts": "CLI manifest display with optional v2 fields",
+      "src/data-update/apply.ts": "Rollback and installation when sequence is absent",
+      "src/data-update/cache.ts": "Atomic storage of the verified bundle",
+      "src/data-update/verify.ts": "Signed updates and local installation",
+      "src/verify.ts": "Bundle verification and loading",
+      "tools/site-data/release.ts": "Historical release imports for the website",
+      "tools/data-release-log.ts": "Release log manifest and digest extraction",
+      "tools/data-release-notes.ts": "Previous and current data comparison",
+      "tools/data-changelog.ts": "Data release changelog and feed",
+      "tools/dataset-export.ts": "Research snapshot export",
+      "tools/docs-examples/validate-json.ts": "Documentation example schema selection",
+      "conformance/adapters/distribution-js.ts": "Distribution vectors from tools/conformance/distribution-vectors.py in conformance/vectors/distribution.json",
+      "ebb-go": "Signed bundle reader",
+      "ebb-python": "Signed bundle reader"
+    },
+    "releaseAssets": {
+      "ebb-data-<version>-v1.json": "Compatibility consumers. Use ebb-data-<version>.json (v2).",
+      "ebb-data-<version>-v1.json.sigstore.json": "Detached verification. Use ebb-data-<version>.json.sigstore.json.",
+      "historical": "Earlier data tags used ebb-data-<version>.json for v1. Check manifest.schemaVersion. Published bytes remain unchanged."
+    },
+    "staticApiFiles": []
+  },
+  "ebb.rule.v1": {
+    "replacement": "schemas/rule.v2.schema.json",
+    "schemas": ["schemas/rule.v1.schema.json"],
+    "consumers": ["Standalone schema validators. The registry, readers and static API already use v2 rules."],
+    "staticApiFiles": [],
+    "releaseAssets": []
+  }
+}

@@ -146,7 +146,7 @@ jobs:
             dist/tests/sbom/packed.test.js dist/tests/lifecycle-read-packed.test.js \
             dist/tests/package-diet/offline.test.js dist/tests/package-diet/published.test.js \
             dist/tests/packed-trail.test.js dist/tests/packed-runtime-lines.test.js dist/tests/packed-pep440.test.js \
-            dist/tests/packed-legacy-bundles.test.js \
+            dist/tests/packed-legacy-bundles.test.js dist/tests/packed-v1-retire.test.js \
             dist/tests/packed-check-statuses.test.js dist/tests/packed-ci-surfaces.test.js | tee "$results"
           grep -Fxq '# skipped 0' "$results"
           (cd "$destination" && sha256sum --check "$tarball.sha256")

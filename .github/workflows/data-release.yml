@@ -270,6 +270,12 @@ jobs:
             echo "Tag ${GITHUB_REF_NAME} does not match the bundle version data-v${VERSION}." >&2
             exit 1
           fi
+          # The canonical bundle and release log stay on v2. A sequence would force v2 even with --format v1.
+          node dist/tools/build-data-bundle.js \
+            --created-at "$CREATED_AT" \
+            ${REVISION:+--revision "$REVISION"} \
+            --format v1 --out "out/ebb-data-${VERSION}-v1.json"
+          echo "V1_BUNDLE=out/ebb-data-${VERSION}-v1.json" >> "$GITHUB_ENV"
           mv out/a.json "out/ebb-data-${VERSION}.json"
           rm out/b.json
           echo "BUNDLE=out/ebb-data-${VERSION}.json" >> "$GITHUB_ENV"
@@ -297,16 +303,20 @@ jobs:
 
       - name: Sign the bundle (keyless)
         if: steps.check_needed.outputs.needed == 'changed' || !inputs.source_run
-        run: cosign sign-blob --yes --bundle "${BUNDLE}.sigstore.json" "${BUNDLE}"
+        run: |
+          cosign sign-blob --yes --bundle "${BUNDLE}.sigstore.json" "${BUNDLE}"
+          cosign sign-blob --yes --bundle "${V1_BUNDLE}.sigstore.json" "${V1_BUNDLE}"
 
       - name: Verify what was just signed
         if: steps.check_needed.outputs.needed == 'changed' || !inputs.source_run
         run: |
-          cosign verify-blob \
-            --bundle "${BUNDLE}.sigstore.json" \
-            --certificate-oidc-issuer "${OIDC_ISSUER}" \
-            --certificate-identity-regexp "${IDENTITY_PATTERN}" \
-            "${BUNDLE}"
+          for file in "$BUNDLE" "$V1_BUNDLE"; do
+            cosign verify-blob \
+              --bundle "${file}.sigstore.json" \
+              --certificate-oidc-issuer "${OIDC_ISSUER}" \
+              --certificate-identity-regexp "${IDENTITY_PATTERN}" \
+              "$file"
+          done
 
       - name: Extend the release log
         if: steps.check_needed.outputs.needed == 'changed' || !inputs.source_run
