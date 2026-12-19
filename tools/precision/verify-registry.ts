@@ -24,7 +24,7 @@ export async function verifyRegistry(rule: Rule, read: Read): Promise<Verdict | 
   switch (owner) {
     case "npm-deprecated":
     case "npm-deprecated-versions": {
-      const data = JSON.parse(await read("https://registry.yarnpkg.com/" + name.replace("/", "%2f")));
+      const data = JSON.parse(await read("https://registry.yarnpkg.com/" + name.replaceAll("/", "%2f")));
       if (data.name !== name) return "unverified";
       const rows = Object.entries<{ deprecated?: string }>(data.versions).map(([version, { deprecated }]) => {
         const message = deprecated?.trim() ?? "";

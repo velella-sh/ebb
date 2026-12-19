@@ -28,7 +28,9 @@ function date(cell: string) {
 export function inspect(rule: Rule, body: string): Verdict {
   if (!rule.deadline) return "unverified";
   const lower = rule.vers.split("/")[1]?.match(/^>=([\d.]+)/)?.[1];
-  const line = lower?.replace(/(?:\.0)+$/, "") ?? rule.purl.split("/").at(-1)!;
+  const parts = lower?.split(".");
+  while (parts && parts.length > 1 && parts.at(-1) === "0") parts.pop();
+  const line = parts?.join(".") ?? rule.purl.split("/").at(-1)!;
   if (body.trim().startsWith("{") && rule.provenance.importer === "nodejs-schedule") {
     const end = JSON.parse(body)["v" + line]?.end;
     return !end ? "unverified" : end === rule.deadline ? "agree" : "disagree";
