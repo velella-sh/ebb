@@ -870,7 +870,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/checkout",
         "supportedFromMajor": 5
       },
       "replacements": [
@@ -989,7 +988,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/setup-node",
         "supportedFromMajor": 5
       },
       "replacements": [
@@ -1171,7 +1169,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/cache",
         "supportedFromMajor": 5
       },
       "replacements": [
@@ -1276,7 +1273,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/cache",
         "supportedFromMajor": 3
       },
       "replacements": [
@@ -1377,7 +1373,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/upload-artifact",
         "supportedFromMajor": 3
       },
       "replacements": [
@@ -1552,7 +1547,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/upload-artifact",
         "supportedFromMajor": 4
       },
       "replacements": [
@@ -1718,7 +1712,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/upload-artifact",
         "supportedFromMajor": 6
       },
       "replacements": [
@@ -1819,7 +1812,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/download-artifact",
         "supportedFromMajor": 3
       },
       "replacements": [
@@ -1994,7 +1986,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/download-artifact",
         "supportedFromMajor": 4
       },
       "replacements": [
@@ -2160,7 +2151,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/download-artifact",
         "supportedFromMajor": 7
       },
       "replacements": [
@@ -2279,7 +2269,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/setup-python",
         "supportedFromMajor": 6
       },
       "replacements": [
@@ -2398,7 +2387,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/setup-go",
         "supportedFromMajor": 6
       },
       "replacements": [
@@ -2517,7 +2505,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/setup-java",
         "supportedFromMajor": 5
       },
       "replacements": [
@@ -2636,7 +2623,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/setup-dotnet",
         "supportedFromMajor": 5
       },
       "replacements": [
@@ -2755,7 +2741,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/github-script",
         "supportedFromMajor": 8
       },
       "replacements": [
@@ -2874,7 +2859,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/labeler",
         "supportedFromMajor": 6
       },
       "replacements": [
@@ -2993,7 +2977,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/stale",
         "supportedFromMajor": 10
       },
       "replacements": [
@@ -3119,7 +3102,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/configure-pages",
         "supportedFromMajor": 6
       },
       "replacements": [
@@ -3245,7 +3227,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/deploy-pages",
         "supportedFromMajor": 5
       },
       "replacements": [
@@ -3358,7 +3339,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/create-github-app-token",
         "supportedFromMajor": 3
       },
       "replacements": [
@@ -3477,7 +3457,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/first-interaction",
         "supportedFromMajor": 3
       },
       "replacements": [
@@ -3649,7 +3628,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/ai-inference",
         "supportedFromMajor": 2
       },
       "replacements": [
@@ -3821,7 +3799,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/attest",
         "supportedFromMajor": 3
       },
       "replacements": [
@@ -3928,9 +3905,6 @@
           }
         ]
       },
-      "x-github-actions": {
-        "action": "actions/delete-package-versions"
-      },
       "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record.",
       "noSuccessor": {
@@ -4030,9 +4004,6 @@
             "purpose": "Validate the edited workflow diff."
           }
         ]
-      },
-      "x-github-actions": {
-        "action": "actions/delete-package-versions"
       },
       "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record.",
@@ -4202,9 +4173,6 @@
           }
         ]
       },
-      "x-github-actions": {
-        "action": "actions/delete-package-versions"
-      },
       "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record.",
       "noSuccessor": {
@@ -4309,7 +4277,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/dependency-review-action",
         "supportedFromMajor": 5
       },
       "replacements": [
@@ -4481,7 +4448,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "actions/dependency-review-action",
         "supportedFromMajor": 5
       },
       "replacements": [
@@ -4648,9 +4614,6 @@
             "purpose": "Validate the edited workflow diff."
           }
         ]
-      },
-      "x-github-actions": {
-        "action": "actions/go-dependency-submission"
       },
       "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record.",
@@ -4820,9 +4783,6 @@
           }
         ]
       },
-      "x-github-actions": {
-        "action": "actions/go-dependency-submission"
-      },
       "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record.",
       "noSuccessor": {
@@ -4935,7 +4895,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "github/codeql-action",
         "supportedFromMajor": 4
       },
       "replacements": [
@@ -5054,7 +5013,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "github/codeql-action",
         "supportedFromMajor": 4
       },
       "replacements": [
@@ -5262,7 +5220,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "github/codeql-action",
         "supportedFromMajor": 4
       },
       "replacements": [
@@ -5381,7 +5338,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "docker/setup-buildx-action",
         "supportedFromMajor": 4
       },
       "replacements": [
@@ -5500,7 +5456,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "docker/build-push-action",
         "supportedFromMajor": 7
       },
       "replacements": [
@@ -5619,7 +5574,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "docker/login-action",
         "supportedFromMajor": 4
       },
       "replacements": [
@@ -5738,7 +5692,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "docker/setup-qemu-action",
         "supportedFromMajor": 4
       },
       "replacements": [
@@ -5857,7 +5810,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "docker/metadata-action",
         "supportedFromMajor": 6
       },
       "replacements": [
@@ -5976,7 +5928,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "softprops/action-gh-release",
         "supportedFromMajor": 3
       },
       "replacements": [
@@ -6095,7 +6046,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "hashicorp/setup-terraform",
         "supportedFromMajor": 4
       },
       "replacements": [
@@ -6214,7 +6164,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "astral-sh/setup-uv",
         "supportedFromMajor": 7
       },
       "replacements": [
@@ -6327,7 +6276,6 @@
         ]
       },
       "x-github-actions": {
-        "action": "docker/bake-action",
         "supportedFromMajor": 7
       },
       "replacements": [
@@ -7073,9 +7021,6 @@
           }
         ]
       },
-      "x-github-actions": {
-        "action": "actions/hello-world-javascript-action"
-      },
       "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record.",
       "noSuccessor": {
@@ -7176,9 +7121,6 @@
             "purpose": "Validate the edited workflow diff."
           }
         ]
-      },
-      "x-github-actions": {
-        "action": "actions/javascript-action"
       },
       "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record.",

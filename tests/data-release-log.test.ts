@@ -175,7 +175,13 @@ describe("data release log main scenarios", () => {
       await writeFile(
         bundle,
         JSON.stringify({
-          manifest: { version: "2026.12.08", createdAt: "2026-12-08T00:00:00Z", contentDigest: digest("c") },
+          manifest: {
+            schemaVersion: "ebb.data-bundle.v2",
+            sequence: 3,
+            version: "2026.12.08",
+            createdAt: "2026-12-08T00:00:00Z",
+            contentDigest: digest("c"),
+          },
         }),
       );
       const appended = join(dir, "appended.jsonl");
@@ -190,6 +196,18 @@ describe("data release log main scenarios", () => {
         await writeFile(bundle, JSON.stringify({ manifest }));
         await assert.rejects(main(["append", log, "--bundle", bundle, "--out", appended]), /no manifest/);
       }
+      await writeFile(
+        bundle,
+        JSON.stringify({
+          manifest: {
+            schemaVersion: "ebb.data-bundle.v1",
+            version: "2026.12.08",
+            createdAt: "2026-12-08T00:00:00Z",
+            contentDigest: digest("c"),
+          },
+        }),
+      );
+      await assert.rejects(main(["append", log, "--bundle", bundle, "--out", appended]), /v2 bundle/);
       await writeFile(bundle, "null");
       await assert.rejects(main(["append", log, "--bundle", bundle, "--out", appended]), /no manifest/);
       await assert.rejects(main(["append", dir, "--bundle", bundle, "--out", appended]));

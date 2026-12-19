@@ -152,9 +152,6 @@
           ]
         }
       ],
-      "x-npm": {
-        "package": "request"
-      },
       "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
       "singleSource": {
@@ -299,9 +296,6 @@
           ]
         }
       ],
-      "x-npm": {
-        "package": "node-sass"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/sass",
@@ -473,9 +467,6 @@
           ]
         }
       ],
-      "x-npm": {
-        "package": "left-pad"
-      },
       "confidence": "likely",
       "confidenceNote": "The registry publishes the maintainer’s notice for every release.",
       "noDeadline": {
@@ -632,9 +623,6 @@
           "module": "@hapi/joi"
         }
       ],
-      "x-npm": {
-        "package": "@hapi/joi"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/joi",
@@ -791,9 +779,6 @@
           "module": "babel-preset-es2015"
         }
       ],
-      "x-npm": {
-        "package": "babel-preset-es2015"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/%40babel/preset-env",
@@ -949,9 +934,6 @@
           "module": "boom"
         }
       ],
-      "x-npm": {
-        "package": "boom"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/%40hapi/boom",
@@ -1071,9 +1053,6 @@
           "module": "cryptiles"
         }
       ],
-      "x-npm": {
-        "package": "cryptiles"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/%40hapi/cryptiles",
@@ -1192,9 +1171,6 @@
           "module": "gulp-util"
         }
       ],
-      "x-npm": {
-        "package": "gulp-util"
-      },
       "confidence": "likely",
       "confidenceNote": "npm notice covers all versions and gives no day. Human review pending.",
       "replacements": [
@@ -1407,9 +1383,6 @@
           "module": "har-validator"
         }
       ],
-      "x-npm": {
-        "package": "har-validator"
-      },
       "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noSuccessor": {
@@ -1568,9 +1541,6 @@
           "module": "inflight"
         }
       ],
-      "x-npm": {
-        "package": "inflight"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/lru-cache",
@@ -1726,9 +1696,6 @@
           "module": "istanbul"
         }
       ],
-      "x-npm": {
-        "package": "istanbul"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/nyc",
@@ -1884,9 +1851,6 @@
           "module": "jade"
         }
       ],
-      "x-npm": {
-        "package": "jade"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/pug",
@@ -2042,9 +2006,6 @@
           "module": "karma-phantomjs-launcher"
         }
       ],
-      "x-npm": {
-        "package": "karma-phantomjs-launcher"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/karma-chrome-launcher",
@@ -2213,9 +2174,6 @@
           "module": "natives"
         }
       ],
-      "x-npm": {
-        "package": "natives"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/graceful-fs",
@@ -2397,9 +2355,6 @@
           "module": "node-pre-gyp"
         }
       ],
-      "x-npm": {
-        "package": "node-pre-gyp"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/%40mapbox/node-pre-gyp",
@@ -2551,9 +2506,6 @@
           ]
         }
       ],
-      "x-npm": {
-        "package": "node-sass"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/sass",
@@ -2715,9 +2667,6 @@
           "module": "nomnom"
         }
       ],
-      "x-npm": {
-        "package": "nomnom"
-      },
       "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -2861,9 +2810,6 @@
           "module": "popper.js"
         }
       ],
-      "x-npm": {
-        "package": "popper.js"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/%40popperjs/core",
@@ -3043,9 +2989,6 @@
           "module": "protractor"
         }
       ],
-      "x-npm": {
-        "package": "protractor"
-      },
       "confidence": "likely",
       "confidenceNote": "Angular dated its decision and the start of the deprecation policy; its projected final release is a separate event. Human review pending.",
       "replacements": [
@@ -3173,9 +3116,6 @@
           "module": "querystring"
         }
       ],
-      "x-npm": {
-        "package": "querystring"
-      },
       "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
@@ -3299,9 +3239,6 @@
           "module": "request-promise"
         }
       ],
-      "x-npm": {
-        "package": "request-promise"
-      },
       "confidence": "likely",
       "confidenceNote": "npm notice covers all versions and gives no day. Human review pending.",
       "noDeadline": {
@@ -3467,9 +3404,6 @@
           "module": "request-promise-native"
         }
       ],
-      "x-npm": {
-        "package": "request-promise-native"
-      },
       "confidence": "likely",
       "confidenceNote": "npm notice covers all versions and gives no day. Human review pending.",
       "noDeadline": {
@@ -3581,9 +3515,6 @@
           "module": "rollup-plugin-babel"
         }
       ],
-      "x-npm": {
-        "package": "rollup-plugin-babel"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/%40rollup/plugin-babel",
@@ -3739,9 +3670,6 @@
           "module": "sntp"
         }
       ],
-      "x-npm": {
-        "package": "sntp"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/%40hapi/sntp",
@@ -3854,9 +3782,6 @@
           "module": "stable"
         }
       ],
-      "x-npm": {
-        "package": "stable"
-      },
       "confidence": "confirmed",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "noDeadline": {
@@ -4020,9 +3945,6 @@
           "module": "abab"
         }
       ],
-      "x-npm": {
-        "package": "abab"
-      },
       "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
@@ -4192,9 +4114,6 @@
           "module": "domexception"
         }
       ],
-      "x-npm": {
-        "package": "domexception"
-      },
       "confidence": "confirmed",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "noDeadline": {
@@ -4358,9 +4277,6 @@
           "module": "w3c-hr-time"
         }
       ],
-      "x-npm": {
-        "package": "w3c-hr-time"
-      },
       "confidence": "confirmed",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "noDeadline": {
@@ -4480,9 +4396,6 @@
           "module": "sourcemap-codec"
         }
       ],
-      "x-npm": {
-        "package": "sourcemap-codec"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/%40jridgewell/sourcemap-codec",
@@ -4632,9 +4545,6 @@
           "module": "@humanwhocodes/config-array"
         }
       ],
-      "x-npm": {
-        "package": "@humanwhocodes/config-array"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/%40eslint/config-array",
@@ -4747,9 +4657,6 @@
           "module": "@humanwhocodes/object-schema"
         }
       ],
-      "x-npm": {
-        "package": "@humanwhocodes/object-schema"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/%40eslint/object-schema",
@@ -4868,9 +4775,6 @@
           "module": "q"
         }
       ],
-      "x-npm": {
-        "package": "q"
-      },
       "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
@@ -4996,9 +4900,6 @@
           "module": "lodash.get"
         }
       ],
-      "x-npm": {
-        "package": "lodash.get"
-      },
       "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
@@ -5168,9 +5069,6 @@
           "module": "lodash.isequal"
         }
       ],
-      "x-npm": {
-        "package": "lodash.isequal"
-      },
       "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
@@ -5337,9 +5235,6 @@
           "module": "npmlog"
         }
       ],
-      "x-npm": {
-        "package": "npmlog"
-      },
       "confidence": "confirmed",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "noDeadline": {
@@ -5494,9 +5389,6 @@
           "module": "are-we-there-yet"
         }
       ],
-      "x-npm": {
-        "package": "are-we-there-yet"
-      },
       "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noSuccessor": {
@@ -5615,9 +5507,6 @@
           "module": "gauge"
         }
       ],
-      "x-npm": {
-        "package": "gauge"
-      },
       "confidence": "confirmed",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "noDeadline": {
@@ -5776,9 +5665,6 @@
           "module": "osenv"
         }
       ],
-      "x-npm": {
-        "package": "osenv"
-      },
       "confidence": "confirmed",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "noDeadline": {
@@ -5934,9 +5820,6 @@
           "module": "read-package-json"
         }
       ],
-      "x-npm": {
-        "package": "read-package-json"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/%40npmcli/package-json",
@@ -6086,9 +5969,6 @@
           "module": "@npmcli/move-file"
         }
       ],
-      "x-npm": {
-        "package": "@npmcli/move-file"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/%40npmcli/fs",
@@ -6204,9 +6084,6 @@
           "module": "figgy-pudding"
         }
       ],
-      "x-npm": {
-        "package": "figgy-pudding"
-      },
       "confidence": "confirmed",
       "confidenceNote": "npm notice covers all versions and gives no day. Human review pending.",
       "noDeadline": {
@@ -6365,9 +6242,6 @@
           "module": "fstream"
         }
       ],
-      "x-npm": {
-        "package": "fstream"
-      },
       "confidence": "confirmed",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "noDeadline": {
@@ -6516,9 +6390,6 @@
           "module": "source-map-url"
         }
       ],
-      "x-npm": {
-        "package": "source-map-url"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/convert-source-map",
@@ -6627,9 +6498,6 @@
           "module": "resolve-url"
         }
       ],
-      "x-npm": {
-        "package": "resolve-url"
-      },
       "confidence": "likely",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "noDeadline": {
@@ -6794,9 +6662,6 @@
           "valueIncludes": "babel-eslint"
         }
       ],
-      "x-npm": {
-        "package": "babel-eslint"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/%40babel/eslint-parser",
@@ -6977,9 +6842,6 @@
           "module": "tslint"
         }
       ],
-      "x-npm": {
-        "package": "tslint"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/typescript-eslint",
@@ -7090,9 +6952,6 @@
           "module": "uglify-es"
         }
       ],
-      "x-npm": {
-        "package": "uglify-es"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/terser",
@@ -7234,9 +7093,6 @@
           "module": "crypto-js"
         }
       ],
-      "x-npm": {
-        "package": "crypto-js"
-      },
       "confidence": "confirmed",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "noDeadline": {
@@ -7399,9 +7255,6 @@
           "valueIncludes": "nuxt"
         }
       ],
-      "x-npm": {
-        "package": "eslint-plugin-nuxt"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/%40nuxt/eslint-plugin",
@@ -7530,9 +7383,6 @@
           "valueIncludes": "i18next-parser"
         }
       ],
-      "x-npm": {
-        "package": "i18next-parser"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/i18next-cli",
@@ -7667,9 +7517,6 @@
           ]
         }
       ],
-      "x-npm": {
-        "package": "koa-router"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/%40koa/router",
@@ -7831,9 +7678,6 @@
           "valueIncludes": "@nuxt/types"
         }
       ],
-      "x-npm": {
-        "package": "@nuxt/types"
-      },
       "confidence": "likely",
       "confidenceNote": "npm notice covers all versions and gives no day. Human review pending.",
       "noDeadline": {
@@ -7977,9 +7821,6 @@
           "module": "@nuxt/typescript-build"
         }
       ],
-      "x-npm": {
-        "package": "@nuxt/typescript-build"
-      },
       "confidence": "likely",
       "confidenceNote": "npm notice covers all versions and gives no day. Human review pending.",
       "noDeadline": {
@@ -8114,9 +7955,6 @@
           "module": "react-beautiful-dnd"
         }
       ],
-      "x-npm": {
-        "package": "react-beautiful-dnd"
-      },
       "confidence": "likely",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "deadline": "2024-10-14"
@@ -8220,9 +8058,6 @@
           "module": "rollup-plugin-terser"
         }
       ],
-      "x-npm": {
-        "package": "rollup-plugin-terser"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/%40rollup/plugin-terser",
@@ -8394,9 +8229,6 @@
           ]
         }
       ],
-      "x-npm": {
-        "package": "socket.io-redis"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/%40socket.io/redis-adapter",
@@ -8544,9 +8376,6 @@
           }
         ]
       },
-      "x-npm": {
-        "package": "@types/diff"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/diff",
@@ -8657,9 +8486,6 @@
           }
         ]
       },
-      "x-npm": {
-        "package": "@types/dotenv"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/dotenv",
@@ -8769,9 +8595,6 @@
             "purpose": "Run the repository tests when defined."
           }
         ]
-      },
-      "x-npm": {
-        "package": "@types/emoji-regex"
       },
       "replacements": [
         {
@@ -8920,9 +8743,6 @@
           }
         ]
       },
-      "x-npm": {
-        "package": "@types/form-data"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/form-data",
@@ -9069,9 +8889,6 @@
             "purpose": "Run the repository tests when defined."
           }
         ]
-      },
-      "x-npm": {
-        "package": "@types/glob"
       },
       "replacements": [
         {
@@ -9221,9 +9038,6 @@
           }
         ]
       },
-      "x-npm": {
-        "package": "@types/koa-helmet"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/koa-helmet",
@@ -9371,9 +9185,6 @@
           }
         ]
       },
-      "x-npm": {
-        "package": "@types/koa-useragent"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/koa-useragent",
@@ -9483,9 +9294,6 @@
             "purpose": "Run the repository tests when defined."
           }
         ]
-      },
-      "x-npm": {
-        "package": "@types/pako"
       },
       "replacements": [
         {
@@ -9597,9 +9405,6 @@
           }
         ]
       },
-      "x-npm": {
-        "package": "@types/react-virtualized-auto-sizer"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/react-virtualized-auto-sizer",
@@ -9709,9 +9514,6 @@
             "purpose": "Run the repository tests when defined."
           }
         ]
-      },
-      "x-npm": {
-        "package": "@types/react-window"
       },
       "replacements": [
         {
@@ -9860,9 +9662,6 @@
           }
         ]
       },
-      "x-npm": {
-        "package": "@types/refractor"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/refractor",
@@ -9972,9 +9771,6 @@
             "purpose": "Run the repository tests when defined."
           }
         ]
-      },
-      "x-npm": {
-        "package": "@types/sanitize-filename"
       },
       "replacements": [
         {
@@ -10122,9 +9918,6 @@
             "purpose": "Run the repository tests when defined."
           }
         ]
-      },
-      "x-npm": {
-        "package": "@types/sequelize"
       },
       "replacements": [
         {
@@ -10274,9 +10067,6 @@
           }
         ]
       },
-      "x-npm": {
-        "package": "@types/socket.io-client"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/socket.io-client",
@@ -10399,9 +10189,6 @@
           "module": "vue2-script-setup-transform"
         }
       ],
-      "x-npm": {
-        "package": "vue2-script-setup-transform"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/unplugin-vue2-script-setup",
@@ -10579,9 +10366,6 @@
           }
         ]
       },
-      "x-npm": {
-        "package": "next"
-      },
       "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
@@ -10736,9 +10520,6 @@
           }
         ]
       },
-      "x-npm": {
-        "package": "next"
-      },
       "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
@@ -10886,9 +10667,6 @@
           }
         ]
       },
-      "x-npm": {
-        "package": "next"
-      },
       "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
@@ -11027,9 +10805,6 @@
             "purpose": "Lint with the ESLint CLI; the next lint command is removed in Next.js 16."
           }
         ]
-      },
-      "x-npm": {
-        "package": "next"
       },
       "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
@@ -11181,9 +10956,6 @@
           "module": "react-native"
         }
       ],
-      "x-npm": {
-        "package": "react-native"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/react-native",
@@ -11348,9 +11120,6 @@
           "module": "vue"
         }
       ],
-      "x-npm": {
-        "package": "vue"
-      },
       "replacements": [
         {
           "purl": "pkg:npm/vue",
@@ -11486,9 +11255,6 @@
           "module": "@angular/core"
         }
       ],
-      "x-npm": {
-        "package": "@angular/core"
-      },
       "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
       "noSuccessor": {
@@ -11640,9 +11406,6 @@
           "module": "@angular/core"
         }
       ],
-      "x-npm": {
-        "package": "@angular/core"
-      },
       "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
@@ -11840,9 +11603,6 @@
           "module": "@angular/core"
         }
       ],
-      "x-npm": {
-        "package": "@angular/core"
-      },
       "confidence": "confirmed"
     },
     {
@@ -12043,9 +11803,6 @@
           "module": "@angular/core"
         }
       ],
-      "x-npm": {
-        "package": "@angular/core"
-      },
       "confidence": "likely",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "deadline": "2026-05-19"
@@ -12242,9 +11999,6 @@
           "module": "@angular/core"
         }
       ],
-      "x-npm": {
-        "package": "@angular/core"
-      },
       "confidence": "likely",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "deadline": "2025-11-21"
@@ -12328,9 +12082,6 @@
         ]
       },
       "replacement": "Use the latest uuid release for ESM or uuid 11 for CommonJS, as directed by the npm notice.",
-      "x-npm": {
-        "package": "uuid"
-      },
       "confidence": "likely",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "replacements": [
@@ -12420,9 +12171,6 @@
         ]
       },
       "replacement": "Use @types/jest 26.0.6 for the revert.",
-      "x-npm": {
-        "package": "@types/jest"
-      },
       "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "replacements": [
@@ -12507,9 +12255,6 @@
         ]
       },
       "replacement": "Use @types/uuidjs for the uuid.js package.",
-      "x-npm": {
-        "package": "@types/uuid"
-      },
       "confidence": "confirmed",
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date. Human review pending.",
       "noDeadline": {
@@ -12634,9 +12379,6 @@
         ]
       },
       "replacement": "Use the declarations bundled with uuid.",
-      "x-npm": {
-        "package": "@types/uuid"
-      },
       "confidence": "confirmed",
       "replacements": [
         {
@@ -12719,9 +12461,6 @@
         ]
       },
       "replacement": "Use the declarations bundled with minimatch.",
-      "x-npm": {
-        "package": "@types/minimatch"
-      },
       "confidence": "likely",
       "confidenceNote": "The publisher notice and the stub releases give no deprecation date. Human review pending.",
       "replacements": [
@@ -12803,9 +12542,6 @@
         ]
       },
       "replacement": "Use the declarations bundled with dompurify.",
-      "x-npm": {
-        "package": "@types/dompurify"
-      },
       "confidence": "likely",
       "confidenceNote": "The publisher notice and the stub releases give no deprecation date. Human review pending.",
       "replacements": [
@@ -12887,9 +12623,6 @@
         ]
       },
       "replacement": "Use the declarations bundled with bcryptjs.",
-      "x-npm": {
-        "package": "@types/bcryptjs"
-      },
       "confidence": "likely",
       "confidenceNote": "The publisher notice and the stub releases give no deprecation date. Human review pending.",
       "replacements": [
@@ -13114,9 +12847,6 @@
           "note": "@angular/platform-browser-dynamic is deprecated. Use `@angular/platform-browser` instead."
         }
       ],
-      "x-npm": {
-        "package": "@angular/platform-browser-dynamic"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -13225,9 +12955,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "aws-sdk"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -13340,9 +13067,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "axios-retry"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -13464,9 +13188,6 @@
           "note": "This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-async-generator-functions instead."
         }
       ],
-      "x-npm": {
-        "package": "@babel/plugin-proposal-async-generator-functions"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -13584,9 +13305,6 @@
           "note": "This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-class-properties instead."
         }
       ],
-      "x-npm": {
-        "package": "@babel/plugin-proposal-class-properties"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -13704,9 +13422,6 @@
           "note": "This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-class-static-block instead."
         }
       ],
-      "x-npm": {
-        "package": "@babel/plugin-proposal-class-static-block"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -13824,9 +13539,6 @@
           "note": "This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-dynamic-import instead."
         }
       ],
-      "x-npm": {
-        "package": "@babel/plugin-proposal-dynamic-import"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -13944,9 +13656,6 @@
           "note": "This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-export-namespace-from instead."
         }
       ],
-      "x-npm": {
-        "package": "@babel/plugin-proposal-export-namespace-from"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -14064,9 +13773,6 @@
           "note": "This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-json-strings instead."
         }
       ],
-      "x-npm": {
-        "package": "@babel/plugin-proposal-json-strings"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -14184,9 +13890,6 @@
           "note": "This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-logical-assignment-operators instead."
         }
       ],
-      "x-npm": {
-        "package": "@babel/plugin-proposal-logical-assignment-operators"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -14304,9 +14007,6 @@
           "note": "This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-nullish-coalescing-operator instead."
         }
       ],
-      "x-npm": {
-        "package": "@babel/plugin-proposal-nullish-coalescing-operator"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -14424,9 +14124,6 @@
           "note": "This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-numeric-separator instead."
         }
       ],
-      "x-npm": {
-        "package": "@babel/plugin-proposal-numeric-separator"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -14544,9 +14241,6 @@
           "note": "This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-object-rest-spread instead."
         }
       ],
-      "x-npm": {
-        "package": "@babel/plugin-proposal-object-rest-spread"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -14664,9 +14358,6 @@
           "note": "This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-optional-catch-binding instead."
         }
       ],
-      "x-npm": {
-        "package": "@babel/plugin-proposal-optional-catch-binding"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -14784,9 +14475,6 @@
           "note": "This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-optional-chaining instead."
         }
       ],
-      "x-npm": {
-        "package": "@babel/plugin-proposal-optional-chaining"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -14904,9 +14592,6 @@
           "note": "This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-private-methods instead."
         }
       ],
-      "x-npm": {
-        "package": "@babel/plugin-proposal-private-methods"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -15024,9 +14709,6 @@
           "note": "This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-private-property-in-object instead."
         }
       ],
-      "x-npm": {
-        "package": "@babel/plugin-proposal-private-property-in-object"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -15144,9 +14826,6 @@
           "note": "This proposal has been merged to the ECMAScript standard and thus this plugin is no longer maintained. Please use @babel/plugin-transform-unicode-property-regex instead."
         }
       ],
-      "x-npm": {
-        "package": "@babel/plugin-proposal-unicode-property-regex"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -15255,9 +14934,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "camel-case"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -15379,9 +15055,6 @@
           "note": "@cloudflare/vitest-pool-workers has been renamed to @cloudflare/vitest-plugin. This package will not receive future updates."
         }
       ],
-      "x-npm": {
-        "package": "@cloudflare/vitest-pool-workers"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -15490,9 +15163,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "debuglog"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -15605,9 +15275,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "deep-diff"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -15720,9 +15387,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "dottie"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -15835,9 +15499,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@esbuild-kit/esm-loader"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -15959,9 +15620,6 @@
           "note": "Renamed to `find-cache-directory`."
         }
       ],
-      "x-npm": {
-        "package": "find-cache-dir"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -16070,9 +15728,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "fluent-ffmpeg"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -16194,9 +15849,6 @@
           "note": "Renamed to global-directory"
         }
       ],
-      "x-npm": {
-        "package": "global-dirs"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -16305,9 +15957,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "header-case"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -16420,9 +16069,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "hoek"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -16535,9 +16181,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "intersection-observer"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -16650,9 +16293,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "is-finite"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -16765,9 +16405,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "lodash.template"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -16889,9 +16526,6 @@
           "note": "Renamed to memoize: https://www.npmjs.com/package/memoize"
         }
       ],
-      "x-npm": {
-        "package": "mem"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -17009,9 +16643,6 @@
           "note": "Renamed to mimic-function"
         }
       ],
-      "x-npm": {
-        "package": "mimic-fn"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -17120,9 +16751,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "node-abort-controller"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -17205,9 +16833,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "node-domexception"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -17320,9 +16945,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "npmlog"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -17435,9 +17057,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@octokit/webhooks-types"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -17550,9 +17169,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@opentelemetry/instrumentation-fastify"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -17665,9 +17281,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@opentelemetry/propagator-jaeger"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -17780,9 +17393,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@opentelemetry/sdk-trace-base"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -17895,9 +17505,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@opentelemetry/sdk-trace-node"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -18010,9 +17617,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@opentelemetry/sdk-trace-web"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -18134,9 +17738,6 @@
           "note": "The package has been renamed to `open`"
         }
       ],
-      "x-npm": {
-        "package": "opn"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -18245,9 +17846,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "os-homedir"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -18360,9 +17958,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "osenv"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -18475,9 +18070,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "param-case"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -18590,9 +18182,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "pascal-case"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -18705,9 +18294,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "path-is-absolute"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -18829,9 +18415,6 @@
           "note": "Renamed to `package-directory`."
         }
       ],
-      "x-npm": {
-        "package": "pkg-dir"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -18949,9 +18532,6 @@
           "note": "Renamed to package-up"
         }
       ],
-      "x-npm": {
-        "package": "pkg-up"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -19060,9 +18640,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "prebuild-install"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -19175,9 +18752,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "prom-client"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -19299,9 +18873,6 @@
           "note": "This package is no longer supported. Please use @npmcli/package-json instead."
         }
       ],
-      "x-npm": {
-        "package": "read-package-json"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -19419,9 +18990,6 @@
           "note": "Renamed to read-package-up"
         }
       ],
-      "x-npm": {
-        "package": "read-pkg-up"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -19530,9 +19098,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "scmp"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -19645,9 +19210,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "snake-case"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -19760,9 +19322,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "text-encoding"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -19884,9 +19443,6 @@
           "note": "@trpc/react-query only gets bug fixes and will be removed in the next major version of tRPC. Use @trpc/tanstack-react-query instead: https://trpc.io/docs/client/tanstack-react-query/migrating"
         }
       ],
-      "x-npm": {
-        "package": "@trpc/react-query"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -20004,9 +19560,6 @@
           "note": "This is a stub types definition. acorn provides its own type definitions, so you do not need this installed."
         }
       ],
-      "x-npm": {
-        "package": "@types/acorn"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -20124,9 +19677,6 @@
           "note": "This is a stub types definition. cookie provides its own type definitions, so you do not need this installed."
         }
       ],
-      "x-npm": {
-        "package": "@types/cookie"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -20244,9 +19794,6 @@
           "note": "This is a stub types definition. eslint-scope provides its own type definitions, so you do not need this installed."
         }
       ],
-      "x-npm": {
-        "package": "@types/eslint-scope"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -20364,9 +19911,6 @@
           "note": "This is a stub types definition. history provides its own type definitions, so you do not need this installed."
         }
       ],
-      "x-npm": {
-        "package": "@types/history"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -20484,9 +20028,6 @@
           "note": "This is a stub types definition. json5 provides its own type definitions, so you do not need this installed."
         }
       ],
-      "x-npm": {
-        "package": "@types/json5"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -20604,9 +20145,6 @@
           "note": "This is a stub types definition. lru-cache provides its own type definitions, so you do not need this installed."
         }
       ],
-      "x-npm": {
-        "package": "@types/lru-cache"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -20724,9 +20262,6 @@
           "note": "This is a stub types definition. mime provides its own type definitions, so you do not need this installed."
         }
       ],
-      "x-npm": {
-        "package": "@types/mime"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -20811,9 +20346,6 @@
           "note": "This is a stub types definition. prettier provides its own type definitions, so you do not need this installed."
         }
       ],
-      "x-npm": {
-        "package": "@types/prettier"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -20922,9 +20454,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "urix"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -21046,9 +20575,6 @@
           "note": "Use @exodus/bytes instead for a more spec-conformant and faster implementation"
         }
       ],
-      "x-npm": {
-        "package": "whatwg-encoding"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -21166,9 +20692,6 @@
           "note": "Yuku is now one package with one core. Use \"yuku\" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes."
         }
       ],
-      "x-npm": {
-        "package": "yuku-ast"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -21286,9 +20809,6 @@
           "note": "Yuku is now one package with one core. Use \"yuku\" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes."
         }
       ],
-      "x-npm": {
-        "package": "yuku-codegen"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -21406,9 +20926,6 @@
           "note": "Yuku is now one package with one core. Use \"yuku\" instead: https://yuku.fyi/javascript/. Existing installs keep working but get no more fixes."
         }
       ],
-      "x-npm": {
-        "package": "yuku-parser"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -21532,7 +21049,6 @@
         "note": "The npm registry publishes the maintainer's deprecation flags for these releases."
       },
       "x-npm": {
-        "package": "antd",
         "versions": [
           "0.0.1",
           "0.7.0",
@@ -21688,7 +21204,6 @@
         "note": "The npm registry publishes the maintainer's deprecation flags for these releases."
       },
       "x-npm": {
-        "package": "@apollo/server",
         "versions": [
           "4.0.0",
           "4.0.1",
@@ -21837,9 +21352,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "attr-accept"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -21961,9 +21473,6 @@
           "note": "auth0 v6 is deprecated and no longer receives updates. v7 is Management-API-only with no breaking changes for Management API usage; the authentication layer moved to @auth0/auth0-auth-js and @auth0/auth0-server-js, which receive all new features. Migration guide: https://github.com/auth0/node-auth0/blob/master/v7_MIGRATION_GUIDE.md"
         }
       ],
-      "x-npm": {
-        "package": "auth0"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -22072,9 +21581,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "aws-cdk"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -22187,9 +21693,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@aws-crypto/crc32"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -22302,9 +21805,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@aws-crypto/ie11-detection"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -22417,9 +21917,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@aws-crypto/sha256-browser"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -22532,9 +22029,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@aws-crypto/sha256-js"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -22647,9 +22141,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@aws-crypto/supports-web-crypto"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -22762,9 +22253,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@azure/msal-node"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -22877,9 +22365,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@azure/storage-blob"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -22992,9 +22477,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "babel-plugin-react-compiler"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -23107,9 +22589,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "barcode-detector"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -23222,9 +22701,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "basic-ftp"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -23337,9 +22813,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "bcrypt"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -23452,9 +22925,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "better-sqlite3"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -23567,9 +23037,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "bignumber.js"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -23682,9 +23149,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "bootstrap"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -23766,9 +23230,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "bootstrap"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -23881,9 +23342,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@braintree/sanitize-url"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -23996,9 +23454,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "browserslist"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -24111,9 +23566,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "bson"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -24195,9 +23647,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "bson"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -24310,9 +23759,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "byline"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -24425,9 +23871,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "command-exists"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -24540,9 +23983,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "concat-with-sourcemaps"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -24655,9 +24095,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "connect"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -24770,9 +24207,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "constructs"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -24885,9 +24319,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "convex"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -25000,9 +24431,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "core-js"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -25115,9 +24543,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "cron-parser"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -25230,9 +24655,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "date-format"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -25345,9 +24767,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@discordjs/collection"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -25460,9 +24879,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "dnssd-advertise"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -25575,9 +24991,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "dset"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -25690,9 +25103,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "ejs"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -25805,9 +25215,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "electron"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -25920,9 +25327,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "error-stack-parser"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -26035,9 +25439,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@eslint-react/ast"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -26150,9 +25551,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@eslint-react/core"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -26265,9 +25663,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@eslint-react/eslint-plugin"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -26380,9 +25775,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@eslint-react/shared"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -26495,9 +25887,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@eslint-react/var"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -26610,9 +25999,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "eslint"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -26725,9 +26111,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "express"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -26840,9 +26223,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@faker-js/faker"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -26931,9 +26311,6 @@
           "note": "The package formerly known as flags has been renamed to flg. Migrate from flags to flg at your convenience to ensure you receive upcoming releases and avoid this deprecation notice. See https://github.com/dpup/node-flags#package-name-update"
         }
       ],
-      "x-npm": {
-        "package": "flags"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -27042,9 +26419,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "formidable"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -27157,9 +26531,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@fortawesome/react-fontawesome"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -27272,9 +26643,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "fsevents"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -27387,9 +26755,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "fumadocs-core"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -27502,9 +26867,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "glob"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -27617,9 +26979,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "graceful-fs"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -27732,9 +27091,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "graphql-ws"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -27847,9 +27203,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "graphql"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -27931,9 +27284,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "graphql"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -28046,9 +27396,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@hapi/address"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -28161,9 +27508,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@hapi/boom"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -28276,9 +27620,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@hapi/bourne"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -28358,9 +27699,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@hapi/formula"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -28473,9 +27811,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@hapi/hoek"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -28555,9 +27890,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@hapi/pinpoint"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -28670,9 +28002,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@hapi/topo"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -28785,9 +28114,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "highlight.js"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -28869,9 +28195,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "highlight.js"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -28984,9 +28307,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "hookable"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -29099,9 +28419,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "html-to-text"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -29214,9 +28531,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "html-webpack-plugin"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -29329,9 +28643,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "ignore"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -29444,9 +28755,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "input-otp"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -29568,9 +28876,6 @@
           "note": "Moved to @xan105/is"
         }
       ],
-      "x-npm": {
-        "package": "is64bit"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -29679,9 +28984,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "joi"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -29794,9 +29096,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "jose"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -29878,9 +29177,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "jose"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -29993,9 +29289,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "jquery"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -30108,9 +29401,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "js-beautify"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -30223,9 +29513,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "jsdoc"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -30338,9 +29625,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "jsonwebtoken"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -30453,9 +29737,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "jssha"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -30537,9 +29818,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "jws"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -30652,9 +29930,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "kleur"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -30767,9 +30042,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@koa/router"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -30849,9 +30121,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@langchain/langgraph-sdk"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -30931,9 +30200,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@livekit/protocol"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -31046,9 +30312,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "lodash.omit"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -31161,9 +30424,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "log4js"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -31276,9 +30536,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "mailparser"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -31360,9 +30617,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@microsoft/api-extractor"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -31475,9 +30729,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "miniflare"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -31590,9 +30841,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "minimatch"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -31705,9 +30953,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "mixin-deep"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -31820,9 +31065,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "mocha"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -31935,9 +31177,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "mongodb"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -32050,9 +31289,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "mongoose"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -32174,9 +31410,6 @@
           "note": "Use pundle-cli instead"
         }
       ],
-      "x-npm": {
-        "package": "motion"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -32285,9 +31518,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "mqtt-packet"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -32400,9 +31630,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@msgpack/msgpack"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -32515,9 +31742,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "multer"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -32597,9 +31821,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@noble/hashes"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -32712,9 +31933,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "node-notifier"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -32827,9 +32045,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "nodemailer"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -32942,9 +32157,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "nunjucks"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -33033,9 +32245,6 @@
           "note": "Using an outdated and unsupported version of Nuxt kit! Please use latest @nuxt/kit-edge or revert this migration."
         }
       ],
-      "x-npm": {
-        "package": "@nuxt/kit"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -33144,9 +32353,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "nuxt"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -33259,9 +32465,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "oauth4webapi"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -33383,9 +32586,6 @@
           "note": "'@octokit/app' will be repurposed in future. Use '@octokit/auth-app' instead"
         }
       ],
-      "x-npm": {
-        "package": "@octokit/app"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -33494,9 +32694,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "openid-client"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -33609,9 +32806,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@orpc/client"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -33724,9 +32918,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "otplib"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -33839,9 +33030,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "parse-json"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -33954,9 +33142,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@petamoriken/float16"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -34069,9 +33254,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@playwright/test"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -34184,9 +33366,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "please-upgrade-node"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -34299,9 +33478,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "polished"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -34423,9 +33599,6 @@
           "note": "this plugin is deprecated! Use postcss-import instead"
         }
       ],
-      "x-npm": {
-        "package": "postcss-normalize"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -34534,9 +33707,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "puppeteer"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -34649,9 +33819,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "raw-body"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -34764,9 +33931,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "react-aria-components"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -34879,9 +34043,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "react-compiler-runtime"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -34994,9 +34155,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "react-intl"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -35109,9 +34267,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "react-native-webview"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -35193,9 +34348,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "react-native"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -35308,9 +34460,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@react-navigation/elements"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -35423,9 +34572,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@react-navigation/native"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -35505,9 +34651,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@react-navigation/native"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -35620,9 +34763,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "react-resizable"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -35735,9 +34875,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "reactflow"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -35817,9 +34954,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "recharts"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -35932,9 +35066,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "regex"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -36047,9 +35178,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "rimraf"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -36162,9 +35290,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "sane"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -36277,9 +35402,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@sapphire/snowflake"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -36392,9 +35514,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@sentry/cli"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -36507,9 +35626,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "sequelize"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -36622,9 +35738,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "set-value"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -36737,9 +35850,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "sinon"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -36819,9 +35929,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@slack/bolt"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -36934,9 +36041,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "socks"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -37049,9 +36153,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@solana/web3.js"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -37164,9 +36265,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@storybook/addon-actions"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -37279,9 +36377,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "streamroller"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -37394,9 +36489,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "string-natural-compare"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -37509,9 +36601,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "superagent"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -37624,9 +36713,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "supertest"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -37739,9 +36825,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "svgo"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -37854,9 +36937,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "tar"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -37969,9 +37049,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@testing-library/react-native"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -38084,9 +37161,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "tough-cookie"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -38199,9 +37273,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "@ungap/structured-clone"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -38314,9 +37385,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "vue-i18n"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -38429,9 +37497,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "vue"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -38544,9 +37609,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "webdriver"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -38659,9 +37721,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "webdriverio"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -38739,9 +37798,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "workbox-google-analytics"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -38819,9 +37875,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "wrangler"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -38934,9 +37987,6 @@
         ]
       },
       "confidence": "confirmed",
-      "x-npm": {
-        "package": "zod-to-json-schema"
-      },
       "confidenceNote": "The registry publishes the maintainer’s notice without a deprecation date.",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
@@ -39062,7 +38112,6 @@
         }
       ],
       "x-npm": {
-        "package": "@modelcontextprotocol/inspector-server",
         "latest": "1.0.8"
       },
       "singleSource": {
@@ -39180,7 +38229,6 @@
         }
       ],
       "x-npm": {
-        "package": "@types/rimraf",
         "latest": "4.0.5"
       },
       "singleSource": {
@@ -39288,7 +38336,6 @@
         "checkedAt": "2026-12-09"
       },
       "x-npm": {
-        "package": "passkit-generator",
         "versions": [
           "1.3.0",
           "1.3.1",
@@ -39450,7 +38497,6 @@
         "note": "The npm registry publishes the maintainer's deprecation flags for these releases."
       },
       "x-npm": {
-        "package": "@alwaysmeticulous/cli",
         "versions": [
           "1.0.0",
           "1.1.0",
@@ -39611,7 +38657,6 @@
         "note": "The npm registry publishes the maintainer's deprecation flags for these releases."
       },
       "x-npm": {
-        "package": "@alwaysmeticulous/common",
         "versions": [
           "1.3.6",
           "1.3.7",

@@ -169,7 +169,6 @@ export const containerOfficialImagesImporter: Importer = {
         replacement: `A node image on a supported release line, such as node:${supportedLts?.major ?? firstSupported.major}`,
         deadline,
         releaseLineDeadlines,
-        "x-release-line-deadlines": releaseLineDeadlines,
         sources: NODE_SOURCES,
         migration: {
           constraints: [
@@ -274,7 +273,6 @@ export const containerOfficialImagesImporter: Importer = {
         replacement: "A python image on a supported release line",
         deadline: pythonEnd,
         releaseLineDeadlines,
-        "x-release-line-deadlines": releaseLineDeadlines,
         sources: PYTHON_SOURCES,
         migration: {
           constraints: [

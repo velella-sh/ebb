@@ -40,7 +40,7 @@ test("drafts a discontinued-package rule from the real pub.dev recording", async
   assert.equal(rule.vers, "vers:semver/*");
   assert.equal(rule.event, "deprecated");
   assert.equal(rule.severity, "medium");
-  assert.deepEqual(rule["x-dart"], { kind: "package", package: "analysis_server_client" });
+  assert.deepEqual(rule["x-dart"], { kind: "package" });
   assert.equal(rule.provenance.importer, "dart-1");
   assert.equal(rule.provenance.observedAt, "2026-10-21");
   assert.deepEqual(drafts.notes, []);

@@ -84,7 +84,7 @@ function update({
   now,
 }: {
   cache: Cache | null;
-  incoming: Cache & { schemaVersion: "ebb.data-bundle.v1" | "ebb.data-bundle.v2" };
+  incoming: Cache & { schemaVersion: string };
   state: string;
   now: string;
 }): Decision {
@@ -94,8 +94,8 @@ function update({
     return { ...keep("offline-cache"), ageDays };
   }
   if (state === "interrupted") return cache ? keep("download-interrupted") : reject("download-interrupted");
-  if (!SUPPORTED_BUNDLE_SCHEMA_VERSIONS.includes(incoming.schemaVersion)) return reject("unsupported-format");
   if (cache && checkRollbackGuard(cache as never, incoming as never).isRollback) return reject("rollback");
+  if (!SUPPORTED_BUNDLE_SCHEMA_VERSIONS.some(version=>version===incoming.schemaVersion)) return reject("unsupported-format");
   if (cache?.contentDigest === incoming.contentDigest) return keep("same-release");
   return accept("new-release");
 }

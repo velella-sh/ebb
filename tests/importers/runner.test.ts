@@ -92,7 +92,7 @@ test("the runner stamps provenance that marks every draft as unreviewed", async 
 test("drafts are sorted by id and use the registry's field order", async () => {
   const result = await runImporter(
     importerReturning([
-      draft("npm.package.b.deprecated", { "x-npm": { package: "b" }, replacement: "c" }),
+      draft("npm.package.b.deprecated", { "x-npm": { latest: "1.0.0" }, replacement: "c" }),
       draft("npm.package.a.deprecated"),
     ]),
     context({}),
@@ -189,7 +189,7 @@ test("the example importer turns a feed into drafts and notes what it skips", as
   );
   assert.deepEqual(result.notes, ['Skipped mystery: unknown status "sunsetting".']);
   assert.deepEqual(registryV2Issues({ schemaVersion: "ebb.registry.v2", ecosystem: "npm", rules: result.rules }), []);
-  assert.equal(result.rules[0]!["x-npm"]?.package, "acme-widget");
+  assert.equal(result.rules[0]!.purl, "pkg:npm/acme-widget");
 });
 
 test("a response that is not JSON is reported with its URL", async () => {

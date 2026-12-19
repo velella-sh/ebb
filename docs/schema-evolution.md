@@ -54,7 +54,7 @@ Add an entry to `schemas/deprecations.json` while the deprecated field still wor
 }
 ```
 
-The gate requires an exact file and JSON Pointer match, the same entry in the earlier reachable package release tag, and a current package version at or after `removeIn`. The example above is hypothetical. The valid removal window follows [ELF-VERSION-03](https://velella.sh/ebb/spec/versioning/#elf-version-03). Unknown findings require classification with a compatibility test.
+The gate requires an exact file and JSON Pointer match, the same entry in the earlier reachable package release tag, and a target package version at or after `removeIn`. While the manifest still names the latest stable release, development checks target the next patch prepared by the milestone workflow. A release candidate with its own version is checked at that exact version. The example above is hypothetical. The valid removal window follows [ELF-VERSION-03](https://velella.sh/ebb/spec/versioning/#elf-version-03). Unknown findings require classification with a compatibility test.
 
 ## Freeze a published schema
 

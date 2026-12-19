@@ -53,7 +53,7 @@ function detail(issue: ErrorObject): string {
   return " " + JSON.stringify(issue.params);
 }
 
-test("all stable schema references compile and both shipped bundle formats validate", async () => {
+test("all stable schema references compile and the shipped bundle format validates", async () => {
   const schemas = await lifecycleValidators();
   assert.deepEqual(schemas.files, [
     "bundle-manifest.schema.json",
@@ -68,29 +68,24 @@ test("all stable schema references compile and both shipped bundle formats valid
   ]);
   for (const file of schemas.files) schemas.get(file.replace(/\.schema\.json$/u, ""));
   const validate = schemas.get("bundle-manifest");
-  for (const format of ["v1", "v2"] as const) {
-    const bundle = await buildDataBundle({
-      root: process.cwd(),
-      format,
-      createdAt: "2026-11-11T00:00:00Z",
-      minimumEbbVersion: "0.2.0",
-    });
-    assert.ok(validate(bundle), JSON.stringify(validate.errors));
-    const broken = structuredClone(bundle);
-    const rules = broken.files["registry/npm.json"]!.rules as Record<string, unknown>[];
-    delete rules[0]!.sources;
-    assert.equal(validate(broken), false);
-    assert.ok(
-      validate.errors?.some(
-        (error) => error.instancePath === "/files/registry~1npm.json/rules/0" && error.keyword === "required",
-      ),
-    );
-    if (format === "v2") {
-      delete (broken.manifest as { sequence?: number }).sequence;
-      assert.equal(validate(broken), false);
-      assert.ok(validate.errors?.some((error) => error.instancePath === "/manifest" && error.keyword === "required"));
-    }
-  }
+  const bundle = await buildDataBundle({
+    root: process.cwd(),
+    createdAt: "2026-11-11T00:00:00Z",
+    minimumEbbVersion: "0.2.0",
+  });
+  assert.ok(validate(bundle), JSON.stringify(validate.errors));
+  const broken = structuredClone(bundle);
+  const rules = broken.files["registry/npm.json"]!.rules as Record<string, unknown>[];
+  delete rules[0]!.sources;
+  assert.equal(validate(broken), false);
+  assert.ok(
+    validate.errors?.some(
+      (error) => error.instancePath === "/files/registry~1npm.json/rules/0" && error.keyword === "required",
+    ),
+  );
+  delete (broken.manifest as { sequence?: number }).sequence;
+  assert.equal(validate(broken), false);
+  assert.ok(validate.errors?.some((error) => error.instancePath === "/manifest" && error.keyword === "required"));
 });
 
 test("lifecycle schema deploy and smoke checks use the canonical IDs and reject byte changes", async (t) => {

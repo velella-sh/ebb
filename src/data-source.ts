@@ -8,7 +8,6 @@ import { join } from "node:path";
 import { gunzipSync } from "node:zlib";
 
 import {
-  DATA_BUNDLE_V2_SCHEMA_VERSION,
   dataBundleIntegrityProblems,
   dataBundleShapeProblems,
   DataBundleError,
@@ -347,8 +346,6 @@ function dataFromBundle(
     if (!content) throw new DataBundleError(`The data bundle has no ${path}.`);
     return content;
   };
-  const sequence =
-    bundle.manifest.schemaVersion === DATA_BUNDLE_V2_SCHEMA_VERSION ? bundle.manifest.sequence : undefined;
   return {
     info: {
       source,
@@ -359,7 +356,7 @@ function dataFromBundle(
       signer,
       warnings,
     },
-    ...(sequence === undefined ? {} : { sequence }),
+    sequence: bundle.manifest.sequence,
     registryOwners(identity) {
       const registries = owners.get(identity);
       return registries && [...registries];

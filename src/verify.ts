@@ -70,7 +70,7 @@ export function loadBundle(bytes: Uint8Array, signatureJson: string, options: Da
  * 3. File SHA-256 digests and bundle contentDigest
  * 4. Rejection of tampered, unexpected, or malformed files
  * 5. Minimum Ebb version requirement
- * 6. Supported bundle schema version (v1 and v2)
+ * 6. Supported bundle schema version (v2)
  *
  * Supports plain JSON strings, Buffer/Uint8Array, and gzip-compressed bundles.
  *

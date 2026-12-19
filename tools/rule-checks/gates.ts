@@ -10,9 +10,6 @@ export const gateSets = {
   "vendor-page": commonGates,
 } satisfies Record<RuleKind, readonly GateEntry["check"][]>;
 
-export function requiredGates(
-  _kind: RuleKind,
-  rule: Pick<RegistryV2Rule, "deadline"> & { "x-release-line-deadlines"?: unknown },
-) {
+export function requiredGates(_kind: RuleKind, rule: Pick<RegistryV2Rule, "deadline" | "releaseLineDeadlines">) {
   return evidenceGateNames(rule);
 }

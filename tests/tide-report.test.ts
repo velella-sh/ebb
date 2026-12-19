@@ -44,7 +44,7 @@ function rule(id: string, deadline: string, overrides: Partial<RegistryV2Rule> =
 }
 
 const current = [
-  rule("february", "2028-02-29", { title: "February [month only]", "x-test": { endOfLifeMonth: "2028-02" } }),
+  rule("february", "2028-02-29", { title: "February [month only]", endOfLifeMonth: "2028-02" }),
   rule("changed", "2028-03-01"),
   rule("last-day", "2028-05-01"),
   rule("past-window", "2028-05-02"),

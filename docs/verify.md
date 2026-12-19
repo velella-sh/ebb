@@ -222,7 +222,7 @@ refreshTrustedRoot(customTrustedRootJson);
 
 ### Historic bundles and as-of lookup
 
-`loadBundle()` reads any signed bundle published from Ebb 0.2.0 onward and returns it in the current contract, with every rule ready for a reproducible historical lookup. It checks the signature and every digest on the published bytes first. Only then does it normalize a legacy bundle, so a changed or unsigned bundle is rejected before normalization.
+`loadBundle()` reads signed v2 bundles and returns it in the current contract, with every rule ready for a reproducible historical lookup. It checks the signature and every digest on the published bytes first. Only then does it normalize a legacy bundle, so a changed or unsigned bundle is rejected before normalization.
 
 <!-- example: illustrative takes a published bundle and its signature supplied by the caller -->
 ```ts
@@ -238,11 +238,10 @@ Supported published bundles, each replayed from its signed release in CI and fro
 
 | Release | Format | Normalization |
 | --- | --- | --- |
-| `data-v2026.11.11` (oldest) | `ebb.data-bundle.v1` | `provenance.method` is added: `imported` when the rule names an importer, otherwise `manual` |
 | `data-v2026.12.03` | `ebb.data-bundle.v2` | None |
 | `data-v2026.12.04` | `ebb.data-bundle.v2` | None |
 
-Only bundles that need Ebb older than 0.2.1 are normalized, and only a missing `provenance.method` is filled in; any other defect still rejects the bundle. The signed digests keep describing the published bytes. Bundles that predate the `infrastructure` registry load without it. The expected verdicts live in `tests/fixtures/published-bundles/expected.json`.
+Use Ebb 0.2.6 to verify the historical v1 asset from `data-v2026.11.11`. Only bundles that need Ebb older than 0.2.1 are normalized, and only a missing `provenance.method` is filled in; any other defect still rejects the bundle. The signed digests keep describing the published bytes. Bundles that predate the `infrastructure` registry load without it. The expected verdicts live in `tests/fixtures/published-bundles/expected.json`.
 
 The npm package ships `registry/github-actions-shas.json`, so a commit-SHA pin such as `pkg:github/actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd` resolves to its release tag offline, from the bundled data and from a pinned historic bundle.
 

@@ -33,7 +33,7 @@ function registryText(summary = "The package is deprecated.", deadline?: string,
           summary,
           severity: "high",
           deadline,
-          ...(sequence === undefined ? {} : { "x-ical": { sequence } }),
+          ...(sequence === undefined ? {} : { calendarSequence: sequence }),
           replacement: "Native fetch",
           sources: [
             {
