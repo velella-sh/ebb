@@ -71,3 +71,18 @@ body:
       description: "14 digits from an archived copy of the exact evidence URL (YYYYMMDDhhmmss)."
     validations:
       required: true
+  - type: dropdown
+    attributes:
+      label: Single source reason
+      description: Why is there only one verified official source?
+      options:
+        - sole-publisher
+        - second-source-unavailable
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Successor
+      description: Enter the supported upgrade VERS for the same PURL, or vendor-names-none if the notice names no successor.
+    validations:
+      required: true

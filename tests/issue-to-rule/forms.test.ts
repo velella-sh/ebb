@@ -16,6 +16,8 @@ const body = Object.entries({
   Event: "scheduled-end-of-life",
   Deadline: "2040-11-12",
   "Authoritative Evidence URL": "https://www.postgresql.org/support/versioning/",
+  "Single source reason": "sole-publisher",
+  Successor: "vendor-names-none",
   "Wayback timestamp": "20261215121005",
 })
   .map(([k, v]) => "### " + k + "\n\n" + v)
@@ -35,6 +37,9 @@ test("draft requires live vendor range, event and date before the archive", asyn
   const form = parse(body);
   const result = await draft(form, rules, today, async () => page);
   assert.equal(result.rule.deadline, form.deadline);
+  assert.equal(result.rule.noSuccessor?.source, form.url);
+  assert.equal(result.rule.singleSource?.reason, "sole-publisher");
+  assert.throws(() => parse(body.replace("vendor-names-none", "anything")), /Successor/);
   await assert.rejects(
     draft(form, rules, today, async () => "<p>Other</p>"),
     /claim-on-source/,

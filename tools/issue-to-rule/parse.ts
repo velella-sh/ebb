@@ -51,10 +51,21 @@ export function parse(body: string, correction = false) {
   } catch {
     throw new FormError("Use a canonical public HTTPS Authoritative Evidence URL.");
   }
+  const reason = correction ? "" : get("Single source reason", /^(sole-publisher|second-source-unavailable)$/);
+  const successor = correction ? "" : get("Successor", /^(vendor-names-none|vers:\S+)$/);
+  if (successor && successor !== "vendor-names-none") {
+    try {
+      validateVersVersions(parseVers(successor));
+    } catch {
+      throw new FormError("Provide a valid Successor VERS.");
+    }
+  }
   const stamp = get("Wayback timestamp", /^\d{14}$/);
   if (!validCaptureTimestamp(stamp)) throw new FormError("Supply the exact Wayback timestamp for this page.");
   return {
     correction,
+    reason,
+    successor,
     id,
     purl,
     ecosystem,

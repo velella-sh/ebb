@@ -45,7 +45,23 @@ export async function draft(form: Form, rules: Rule[], today: string, read: Read
       observedAt: old?.provenance.observedAt ?? today,
     },
   };
+  if (!old) {
+    const reason = form.reason === "sole-publisher" ? "sole-publisher" : "second-source-unavailable";
+    rule.singleSource = {
+      reason,
+      note:
+        reason === "sole-publisher"
+          ? "The cited publisher maintains the official lifecycle notice."
+          : "No second independent official notice could be verified for this submission.",
+    };
+    if (form.successor === "vendor-names-none") rule.noSuccessor = { reason: "vendor-names-none", source: url };
+    else rule.replacements = [{ purl, kind: "upgrade", vers: form.successor, name: purl + " " + form.successor }];
+  }
   if (old) {
+    if (rule.noSuccessor) rule.noSuccessor = { ...rule.noSuccessor, source: url };
+    if (!rule.noSuccessor && !rule.replacements?.length)
+      throw new FormError("The existing rule needs structured successor evidence before automatic correction.");
+
     if (old.event === event) rule.title = old.title;
     if (old.vers === vers && old.event === event) {
       rule.summary = old.deadline && deadline ? old.summary.replaceAll(old.deadline, deadline) : rule.summary;
