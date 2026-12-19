@@ -36,3 +36,20 @@ test("no stored registry rule is flagged", async () => {
     assert.deepEqual(checkIdentity({ file, rule: rule as never, before: rule as never }), {}, rule.id);
   }
 });
+
+test("retained generic keys have fixed namespaces, case and query-only aliases", () => {
+  for (const key of ["azure-aks", "google-gke", "kubernetes/extensions/Ingress", "ubuntu", "aws-rds/mysql"]) {
+    assert.deepEqual(check("pkg:generic/" + key), {});
+  }
+  for (const key of [
+    "azure-kubernetes-service",
+    "google-kubernetes-engine",
+    "kubernetes/extensions/ingress",
+    "kubernetes/Ingress",
+    "linux/ubuntu",
+    "Ubuntu",
+    "aws-rds/MySQL",
+  ]) {
+    assert.equal(check("pkg:generic/" + key).issues?.length, 1, key);
+  }
+});

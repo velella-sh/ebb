@@ -124,7 +124,7 @@ test("the versioned map covers both rule kinds and dated claims", () => {
     "no-duplicate",
     "successor-valid",
   ];
-  assert.equal(gateVersion, "ebb-gates@21");
+  assert.equal(gateVersion, "ebb-gates@22");
   for (const kind of Object.keys(gateSets) as (keyof typeof gateSets)[]) {
     assert.deepEqual(requiredGates(kind, {}), undated);
     assert.deepEqual(requiredGates(kind, { deadline: at }), [...undated, "date-on-source"]);
@@ -308,6 +308,7 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/rule-checks/gates.ts",
     "tools/rule-checks/machine/claim.ts",
     "tools/rule-checks/machine/run.ts",
+    "tools/purl/generic-policy.ts",
     "tools/rule-checks/machine/vendor.ts",
     "tools/sources/source-independence.ts",
     "tools/rule-checks/machine/drafts.ts",
@@ -332,6 +333,7 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/importers/adopt.ts",
   ];
   const digests: Record<string, string> = {
+    "ebb-gates@22": "284792187ef88eab1fc684f6e080875e1515e7294f158c4a1a2b8cab9be4351c",
     // #2304 changed only relative import paths in the gate sources.
     "ebb-gates@21": "907b6445079ed50e0da84a6c6113fef04b772be9cfc28b553fc6fe67d4905cf9",
     "ebb-gates@20": "215d0271c9f531c486e87a485a7481df99cf4564e46dc99d9b801fdbd3fa1e1c",
@@ -774,6 +776,8 @@ test("required outcomes are recomputed before a recorded trail can approve a rul
     assert.match(outcomes.find(({ entry }) => entry.check === "no-conflict")?.reason ?? "", /go.draft.conflict/);
     assert.equal(outcomes.find(({ entry }) => entry.check === "no-duplicate")?.entry.result, "pass");
 
+    const alias = { ...rule("pkg:generic/azure-kubernetes-service", "vers:semver/*"), ecosystem: "kubernetes" };
+    assert.equal(compare(alias, false).find(({ entry }) => entry.check === "purl-canonical")?.entry.result, "fail");
     const generic = { ...rule("pkg:generic/nodejs", "vers:semver/*"), ecosystem: "nodejs" };
     assert.equal((await setup(generic)).find(({ entry }) => entry.check === "purl-canonical")?.entry.result, "fail");
     assert.equal(compare(generic, true).find(({ entry }) => entry.check === "purl-canonical")?.entry.result, "pass");

@@ -10,13 +10,13 @@ import type { RegistryV2Rule } from "../../src/registry.js";
 const githubDefinition =
   "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/types/github-definition.json";
 const typeIndex =
-  "https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json";
+  "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json";
 const serviceProposal = "https://github.com/package-url/purl-spec/discussions/878";
 const candidatesPath = "metrics/purl/candidates.json";
 const aliasesPath = "registry/aliases.json";
-// Registered types as listed at the pinned type-index revision above.
+// Registered types other than the generic fallback as listed at the pinned type-index revision above.
 const registeredTypes = new Set(
-  "alpm apk bazel bitbucket bitnami brew cargo chrome-extension cocoapods composer conan conda cpan cran deb docker gem git github golang hackage hex huggingface julia luarocks maven mlflow npm nuget oci opam otp pypi pub qpkg rpm swid swift vscode-extension vcpkg yocto".split(
+  "alpm apk bazel bitbucket bitnami brew cargo chrome-extension cocoapods composer conan conda cpan cran deb docker gem git github golang hackage hex huggingface julia luarocks maven mlflow npm nuget oci opam otp pypi pub qpkg rpm spack swid swift vcpkg virtual vscode-extension yocto".split(
     " ",
   ),
 );

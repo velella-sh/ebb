@@ -3573,6 +3573,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/purl/generic-policy.ts",
+      "callers": [
+        "tools/rule-checks/identity.ts",
+        "tools/rule-checks/machine/run.ts"
+      ],
+      "folder": "tools/purl",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/purl/purl-aliases-endoflife.ts",
       "callers": [
         ".github/workflows/aliases.yml",

@@ -1,3 +1,4 @@
+import { genericPolicyError } from "../../purl/generic-policy.js";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -231,6 +232,7 @@ export async function machineGates(
           reason: archiveProblems.map(({ reason }) => reason).join("; "),
         }
       : pass;
+    const identityError = genericPolicyError(rule.purl, rule.ecosystem);
     const generic = auditGenericPurls([rule], [], reviews).rows[0];
     const rangeSane =
       !range || (!range.constraints.length && !range.all)
@@ -274,12 +276,14 @@ export async function machineGates(
       "purl-canonical":
         purlIdentity(rule.purl) !== rule.purl
           ? fail("PURL is not a canonical component identity")
-          : generic?.class === "registered-type"
-            ? {
-                result: existing ? "pass" : "fail",
-                reason: `Registered identity: ${generic.candidate}`,
-              }
-            : pass,
+          : identityError
+            ? fail(identityError)
+            : generic?.class === "registered-type"
+              ? {
+                  result: existing ? "pass" : "fail",
+                  reason: `Registered identity: ${generic.candidate}`,
+                }
+              : pass,
       "range-sane": rangeSane,
       "no-conflict": conflict ? fail(`Conflicting event or deadline: ${conflict.rule.id}`) : pass,
       "no-duplicate": otherRules.length
