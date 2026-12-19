@@ -29,3 +29,16 @@ test("a failed verification deprecates the version and never unpublishes", async
   assert.match(await readFile("tools/release/rollback.ts", "utf8"), /"deprecate"/);
   assert.equal(jobs.record.needs.includes("verify"), true);
 });
+
+test("conformance recovery requires a successful tagged release and an absent archive", async () => {
+  const { jobs, on } = await load("conformance-asset");
+  assert.equal(on.workflow_dispatch.inputs.release_run.required, true);
+  const [guard, download, provenance] = jobs.publish.steps;
+  assert.equal(guard.if, "inputs.release_run");
+  assert.match(guard.run, /\.path == "\.github\/workflows\/release\.yml" and \.conclusion == "success"/);
+  assert.match(guard.run, /\.head_branch == \$tag and \.head_sha == \$sha/);
+  assert.match(guard.run, /startswith\("ebb-conformance-"\) \| not/);
+  assert.equal(download.with["run-id"], "${{ inputs.release_run || github.run_id }}");
+  assert.match(provenance.run, /if \[\[ "\$GITHUB_REF" == refs\/heads\/main \]\]/);
+  assert.equal((await load("release")).jobs["conformance-asset"].permissions.actions, "read");
+});
