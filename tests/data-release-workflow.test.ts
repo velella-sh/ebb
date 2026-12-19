@@ -10,6 +10,7 @@ import { DATA_SIGNER } from "../src/data-bundle.js";
 import { appendReleaseLog } from "../src/data-release-log.js";
 
 interface Step {
+  with?: Record<string, string>;
   id?: string;
   name?: string;
   uses?: string;
@@ -55,10 +56,15 @@ test("it releases on data tags and weekly schedule, and a manual run is a dry ru
   assert.equal(workflow.on.workflow_dispatch?.inputs?.dry_run?.default, true);
   assert.equal(workflow.on.workflow_dispatch?.inputs?.dry_run?.type, "boolean");
   // data-release-4: weekly schedule
-  assert.ok(workflow.on.workflow_call);
+  assert.equal(workflow.on.workflow_dispatch?.inputs?.source_run?.type, "string");
   assert.equal(workflow.on.schedule, undefined);
   assert.ok(schedule.on.schedule?.some(({ cron }) => cron === "17 5 * * 1"));
-  assert.equal(schedule.jobs["data-release"]?.uses, "./.github/workflows/data-release.yml");
+  const dispatch = schedule.jobs["data-release"]!;
+  assert.deepEqual(dispatch.permissions, { actions: "write" });
+  assert.match(dispatch.steps[0]!.run!, /data-release\.yml\/dispatches/);
+  assert.match(dispatch.steps[0]!.run!, /ref=main/);
+  assert.ok(dispatch.steps[0]!.run!.includes("inputs[source_run]=$GITHUB_RUN_ID"));
+  assert.equal(job.steps[0]?.with?.ref, "${{ github.sha }}");
   const order = [
     "sources",
     "reverify",
@@ -73,9 +79,8 @@ test("it releases on data tags and weekly schedule, and a manual run is a dry ru
     assert.ok(schedule.jobs[name], `${name} is part of the weekly schedule`);
     assert.equal(schedule.jobs[name].needs, order[index - 1]);
   }
-  assert.equal(schedule.jobs["data-release"]?.with?.source_run, "${{ github.run_id }}");
   const version = job.steps.find(({ id }) => id === "version");
-  assert.equal(version?.if, "steps.check_needed.outputs.needed == 'changed' || github.event_name != 'schedule'");
+  assert.equal(version?.if, "steps.check_needed.outputs.needed == 'changed' || !inputs.source_run");
   assert.equal(version?.env?.DRY_RUN, "${{ inputs.dry_run }}");
 });
 
@@ -596,7 +601,8 @@ test("the release needs the signed log of the latest stable data release", {
     await writeFile(join(cwd, "fixture-index.json"), '{"schemaVersion":"ebb.declared.v1","entries":[]}\n');
     await writeFile(join(cwd, "output.txt"), "");
     const result = runStep(cwd, script, {
-      GITHUB_EVENT_NAME: "schedule",
+      GITHUB_EVENT_NAME: "workflow_dispatch",
+      CYCLE_SOURCE_RUN: "45211235089",
       GITHUB_REF_NAME: "data-v2026.11.12",
       OIDC_ISSUER: "issuer",
       IDENTITY_PATTERN: "expected-signer",
@@ -617,7 +623,9 @@ test("run 45668959310's first release that day produces valid GitHub outputs", {
   const cwd = await stepDirectory(t);
   await writeFile(join(cwd, "previous-log.jsonl"), appendReleaseLog("", logEntry("2026.11.11")));
   const result = runStep(cwd, `git() { printf '%s\\n' '2026-11-21T07:03:01Z'; }\n${versionStep}`, {
-    GITHUB_EVENT_NAME: "schedule",
+    GITHUB_EVENT_NAME: "workflow_dispatch",
+    CYCLE_SOURCE_RUN: "45211235089",
+    DRY_RUN: "false",
     GITHUB_REF_TYPE: "branch",
   });
   assert.equal(result.status, 0, result.stderr);
@@ -641,7 +649,12 @@ test("same-day scheduled and manual releases use the highest verified revision; 
   await writeFile(logPath, log);
   for (const [env, suffix] of [
     [
-      { GITHUB_EVENT_NAME: "schedule", GITHUB_REF_TYPE: "branch" },
+      {
+        GITHUB_EVENT_NAME: "workflow_dispatch",
+        GITHUB_REF_TYPE: "branch",
+        DRY_RUN: "false",
+        CYCLE_SOURCE_RUN: "45211235089",
+      },
       "revision=11\nsequence=5\ntag=data-v2026.11.21.11\npublish=true\n",
     ],
     [
@@ -664,7 +677,12 @@ test("same-day scheduled and manual releases use the highest verified revision; 
   }
   await writeFile(logPath, log.trimEnd());
   await writeFile(join(cwd, "output.txt"), "");
-  const broken = runStep(cwd, script, { GITHUB_EVENT_NAME: "schedule", GITHUB_REF_TYPE: "branch" });
+  const broken = runStep(cwd, script, {
+    GITHUB_EVENT_NAME: "workflow_dispatch",
+    GITHUB_REF_TYPE: "branch",
+    DRY_RUN: "false",
+    CYCLE_SOURCE_RUN: "45211235089",
+  });
   assert.equal(broken.status, 1);
   assert.match(broken.stderr, /log must end with a newline/u);
   assert.equal(await readFile(join(cwd, "output.txt"), "utf8"), "");
@@ -695,6 +713,9 @@ test("the source gate selects one completed main run and rejects missing, invali
     elif [ "$*" = 'run list --workflow schedule.yml --branch main --status completed --limit 20 --json databaseId --jq .[].databaseId' ]; then
       if [ "$SCENARIO" = 'no-runs' ]; then return; fi
       echo 45211235090
+    elif [[ "$2" == *'/actions/runs/45211235089' ]]; then
+      if [ "$SCENARIO" = 'wrong-parent' ]; then echo "untrusted"; return; fi
+      echo ".github/workflows/schedule.yml schedule main in_progress"
     elif [[ "$2" == *'/45211235090/artifacts?name=source-report' ]]; then
       return 0
     elif [[ "$2" == *'/45211235089/artifacts?name=source-report' ]]; then
@@ -715,6 +736,9 @@ test("the source gate selects one completed main run and rejects missing, invali
   assert.match(clear.stdout, /45211235089 reported no date-changed findings/u);
   const sameCycle = runStep(cwd, script, { CYCLE_SOURCE_RUN: "45211235089", SCENARIO: "no-runs" });
   assert.equal(sameCycle.status, 0, sameCycle.stderr);
+  const wrongParent = runStep(cwd, script, { CYCLE_SOURCE_RUN: "45211235089", SCENARIO: "wrong-parent" });
+  assert.equal(wrongParent.status, 1);
+  assert.match(wrongParent.stderr, /Expected an active scheduled run/);
 
   for (const [scenario, content, expected] of [
     ["no-runs", JSON.stringify(report), /No completed source freshness run/u],

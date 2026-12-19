@@ -107,6 +107,7 @@ test("workflow jobs declare permissions within the inventory's reviewed limits",
       let allowed = limits.get(file)?.[id]?.permissions ?? {};
       if (file === "_importer.yml")
         allowed = limits.get("nuget-drafts.yml")?.[id === "dry-run" ? "draft" : id]?.permissions ?? {};
+      if (file === "schedule.yml" && id === "data-release") allowed = { actions: "write" }; // Dispatch and poll only.
       if (file === "_e2e.yml") allowed = { contents: "read" };
       if (file === "_wait-for-data.yml") allowed = { actions: "read", "pull-requests": "read" };
       // These jobs were introduced or extended after the inventory was recorded.

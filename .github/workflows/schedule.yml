@@ -87,17 +87,31 @@ jobs:
 
   data-release:
     needs: wait-for-importers
+    # Start a new run after the imports land so OIDC and the release tag
+    # both identify the commit actually used to build the bundle.
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
     permissions:
-      actions: read
-      attestations: write
-      contents: write
-      id-token: write
-      issues: write
-      pull-requests: write
-    uses: ./.github/workflows/data-release.yml
-    with:
-      source_run: ${{ github.run_id }}
-    secrets: inherit
+      actions: write
+    steps:
+      - name: Dispatch the release on current main and wait for its result
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/data-release.yml/dispatches" \
+            -H 'X-GitHub-Api-Version: 2026-03-10' -f ref=main \
+            -f "inputs[source_run]=$GITHUB_RUN_ID" -F 'inputs[dry_run]=false' --jq .workflow_run_id)
+          [[ "$run" =~ ^[0-9]+$ ]]
+          echo "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$run" >> "$GITHUB_STEP_SUMMARY"
+          while :; do
+            result=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$run" --jq '.conclusion // "pending"')
+            if [[ "$result" != pending ]]; then
+              echo "Data release $run finished with $result"
+              test "$result" = success
+              break
+            fi
+            sleep 30
+          done
 
   go:
     if: github.event.schedule == '31 5 1 * *'
