@@ -43,6 +43,14 @@ export async function refresh(rules: Rule[], evidence: GateEvidence, today: stri
   evidence.captures = [...captures.values()];
 }
 
+// Duplicate detection excludes the rule under review by object identity.
+export function indexedRule(registry: Rule[], candidate: Rule) {
+  const matches = registry.filter((r) => r.id === candidate.id);
+  const rule = matches[0];
+  if (matches.length !== 1 || !rule || !isDeepStrictEqual(rule, candidate)) throw Error("Registry mismatch");
+  return rule;
+}
+
 export async function verify(submission: { files: ReturnType<typeof inspect> }, head: string) {
   const base = git(["rev-parse", "HEAD"]).trim();
   // Compare the complete artifact against Git objects, including modes and the full path list.
@@ -69,9 +77,10 @@ export async function verify(submission: { files: ReturnType<typeof inspect> }, 
   const today = new Date().toISOString().slice(0, 10);
   const evidence = await readGateEvidence(".");
   await refresh(rules, evidence, today);
-  const evaluate = await machineGates(".", await registryRules("."), today, evidence);
+  const registry = await registryRules(".");
+  const evaluate = await machineGates(".", registry, today, evidence);
   for (const rule of rules) {
-    for (const { entry } of evaluate(rule, existing.has(rule.id)))
+    for (const { entry } of evaluate(indexedRule(registry, rule), existing.has(rule.id)))
       if (entry.result !== "pass") throw Error("Live gate failed: " + entry.check);
   }
   return rules.map((r) => r.id);

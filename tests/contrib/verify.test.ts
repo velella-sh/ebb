@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { refresh } from "../../tools/contrib/verify.js";
+import { indexedRule, refresh } from "../../tools/contrib/verify.js";
 import { registryClaim } from "../../tools/rule-checks/machine/claim.js";
 import type { GateEvidence } from "../../tools/rule-checks/machine/recording.js";
 import type { RegistryV2Rule } from "../../src/registry.js";
@@ -31,4 +31,11 @@ test("rebuild flag pointers from fresh bytes, even when recorded evidence would 
     );
   }
   await assert.rejects(refresh([rule], { claims: {}, captures: [] }, "2026-12-01"), /needs review/);
+});
+
+test("live replay uses the indexed object only for an unambiguous exact match", () => {
+  const rule = { id: "example", event: "deprecated" } as RegistryV2Rule;
+  assert.equal(indexedRule([rule], { ...rule }), rule);
+  assert.throws(() => indexedRule([rule, rule], rule), /mismatch/);
+  assert.throws(() => indexedRule([rule], { ...rule, title: "changed" }), /mismatch/);
 });

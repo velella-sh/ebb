@@ -85,12 +85,8 @@ jobs:
         if: steps.inspect.outputs.eligible == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          if [[ "$GITHUB_REPOSITORY" == velella-sh/ebb ]]; then
-            gh pr checks "$PR" --required --watch --fail-fast
-          else
-            gh pr checks "$PR" --watch --fail-fast
-          fi
+        # publish checks every reported result, including optional jobs.
+        run: gh pr checks "$PR" --watch --fail-fast
       - id: merge
         if: steps.inspect.outputs.eligible == 'true'
         env:
