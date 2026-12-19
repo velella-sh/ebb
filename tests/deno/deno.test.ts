@@ -82,7 +82,9 @@ test("deno: executes standard root entry with file permissions", { skip: !isDeno
   assert.equal(output.trim(), "");
 });
 
-test("deno: checks the packaged root from an HTTP module URL, as on JSR", { skip: !isDenoAvailable() }, async (t) => {
+test("deno: checks the packaged root and subpaths from an HTTP module URL, as on JSR", {
+  skip: !isDenoAvailable(),
+}, async (t) => {
   const directory = mkdtempSync(join(tmpdir(), "ebb-jsr-pack-"));
   t.after(() => rmSync(directory, { recursive: true, force: true }));
   const tarball = packageTarball(process.cwd(), directory);
@@ -110,12 +112,24 @@ test("deno: checks the packaged root from an HTTP module URL, as on JSR", { skip
   const address = server.address();
   assert(address && typeof address !== "string");
 
+  const base = `http://127.0.0.1:${address.port}/dist/src`;
   const { stdout } = await promisify(execFile)(
     "deno",
     [
       "eval",
       "--no-lock",
-      `import { check } from "http://127.0.0.1:${address.port}/dist/src/index.js";
+      `import { check } from "${base}/index.js";
+       import { McpServer, extractPurlAndVersion } from "${base}/mcp/index.js";
+       import { detectSbom } from "${base}/sbom/index.js";
+       import { readCle } from "${base}/cle/index.js";
+       import { readOpenEox } from "${base}/openeox/index.js";
+       if (![McpServer, extractPurlAndVersion, detectSbom, readCle, readOpenEox].every(fn => typeof fn === "function")) {
+         throw new Error("Missing JSR subpath export");
+       }
+       const initialized = await new McpServer().handleMessage({ jsonrpc: "2.0", id: 1, method: "initialize" });
+       if (initialized?.result?.serverInfo?.version !== "${JSON.parse(readFileSync("package.json", "utf8")).version}") {
+         throw new Error("Remote MCP version mismatch");
+       }
        console.log(JSON.stringify(check("pkg:npm/request", "2.88.2", "2026-12-03")));`,
     ],
     {
@@ -155,19 +169,18 @@ test("deno: passes JSR dry-run publication check", { skip: !isDenoAvailable() },
     encoding: "utf8",
   });
   const combined = `${result.stdout}\n${result.stderr}`;
+  assert.equal(result.status, 0, combined);
   assert.match(combined, /Dry run complete/);
 });
 
-test("JSR exposes the explicit npm ESM entry points that pass its type checks", () => {
+test("JSR exposes all explicit npm ESM entry points", () => {
   const npm = JSON.parse(readFileSync("package.json", "utf8")) as {
     exports: Record<string, { import?: string } | string | null>;
   };
   const jsr = JSON.parse(readFileSync("jsr.json", "utf8")) as { exports: Record<string, string> };
-  // Deno's published declaration check still fails for these entry points.
-  const deferred = new Set(["./mcp", "./sbom", "./cle", "./openeox"]);
 
   for (const [entry, target] of Object.entries(npm.exports)) {
-    if (!entry.includes("*") && !deferred.has(entry) && target && typeof target === "object" && target.import) {
+    if (!entry.includes("*") && target && typeof target === "object" && target.import) {
       assert.equal(jsr.exports[entry], target.import, entry);
     }
   }

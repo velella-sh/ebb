@@ -1,9 +1,9 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
-import { deriveRuleSlug, routeIdsDigest, type PackedRoutes } from "../../src/site-routes.js";
+import { deriveRuleSlug, type PackedRoutes } from "../../src/site-routes.js";
 import { BUNDLED_ECOSYSTEMS, purlToEcosystems } from "../../src/data/load.js";
 import { purlIdentity } from "../../src/purl.js";
-import { reviewedThrough } from "../../src/data-source.js";
+import { reviewedThrough, routeIdsDigest } from "../../src/data-source.js";
 import { publicRuleRoutes } from "./public-rule-routes.js";
 
 export function unpackSignedCatalogue(source: string): Map<string, string> {

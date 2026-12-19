@@ -30,7 +30,9 @@ export interface FormattedCheckResult extends Omit<CheckResult, "matches"> {
   ecosystemRules?: number;
 }
 
-export function withLifecycleFields<T extends Pick<FormattedCheckResult, "matches" | "provenance">>(result: T) {
+export function withLifecycleFields<T extends Pick<FormattedCheckResult, "matches" | "provenance">>(
+  result: T,
+): T & { sourceUrls: string[]; matches: (FormattedMatch & { deadline: string | null })[] } {
   return {
     ...result,
     sourceUrls: result.provenance.sources,

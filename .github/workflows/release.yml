@@ -417,6 +417,16 @@ jobs:
             deno publish --allow-dirty
           fi
 
+      - name: Verify the published JSR entry points
+        run: |
+          curl -fsSL --retry 5 --retry-all-errors --retry-delay 5 \
+            "https://jsr.io/@velella/ebb/${VERSION}_meta.json" \
+            -o "$RUNNER_TEMP/jsr-meta.json"
+          jq -e --slurpfile expected jsr.json '
+            .exports == $expected[0].exports and
+            (.manifest as $files | all(.exports[]; $files[.[1:]] != null))
+          ' "$RUNNER_TEMP/jsr-meta.json"
+
       - name: Prepare release notes
         run: |
           notes="$RUNNER_TEMP/ebb-release-notes.md"

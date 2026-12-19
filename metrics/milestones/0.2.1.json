@@ -380,5 +380,50 @@
         "https://github.com/velella-sh/ebb/issues/989#issuecomment-7423162425"
       ]
     }
-  ]
+  ],
+  "followUp": {
+    "date": "2026-12-19",
+    "baseline": 20,
+    "closed": 3,
+    "remaining": 17,
+    "issues": [
+      {
+        "issue": 669,
+        "outcome": "close",
+        "reason": "The v0.2.5 checks verified the published bytes and attestation. Scorecard reached 8 and the release-day growth snapshot is recorded. The independent review decision stays open in #722.",
+        "evidence": [
+          "https://github.com/velella-sh/ebb/pull/2400",
+          "https://github.com/velella-sh/ebb/blob/main/metrics/growth/releases.json",
+          "https://github.com/velella-sh/ebb/blob/main/docs/benchmarks.md"
+        ]
+      },
+      {
+        "issue": 846,
+        "outcome": "close",
+        "reason": "The weekly importer is enabled. The public directory links the pinned declaration, badge and data version 2026.12.04.",
+        "evidence": [
+          "https://velella.sh/ebb/declared/",
+          "https://github.com/velella-sh/ebb/pull/2255"
+        ]
+      },
+      {
+        "issue": 977,
+        "outcome": "close",
+        "reason": "Two genuine importer PRs recorded weekly observations with zero promoted rules.",
+        "evidence": [
+          "https://github.com/velella-sh/ebb/pull/2112",
+          "https://github.com/velella-sh/ebb/pull/2255"
+        ]
+      },
+      {
+        "issue": 583,
+        "outcome": "keep-open",
+        "reason": "All explicit npm ESM entry points pass the JSR dry run. Verify the four new subpaths on the next public release.",
+        "evidence": [
+          "https://github.com/velella-sh/ebb/blob/main/jsr.json",
+          "https://github.com/velella-sh/ebb/blob/main/tests/deno/deno.test.ts"
+        ]
+      }
+    ]
+  }
 }

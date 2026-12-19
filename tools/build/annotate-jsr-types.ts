@@ -1,33 +1,34 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { basename, join } from "node:path";
+import { basename, dirname, join, normalize } from "node:path";
+import ts from "typescript";
 
-/**
- * Prepends JSR @ts-self-types declarations to compiled JavaScript files in dist/src
- * to allow JSR to type-check without slow-type warnings and provide full JSR documentation.
- */
-export function annotateJsrTypes(dir = "dist/src"): void {
-  if (!existsSync(dir)) return;
-  for (const entry of readdirSync(dir, { withFileTypes: true })) {
-    const full = join(dir, entry.name);
-    if (entry.isDirectory()) {
-      annotateJsrTypes(full);
-    } else if (
-      entry.isFile() &&
-      entry.name.endsWith(".js") &&
-      !entry.name.endsWith(".map") &&
-      entry.name !== "cli.js" &&
-      entry.name !== "bin.js"
-    ) {
-      const dts = full.replace(/\.js$/, ".d.ts");
-      if (existsSync(dts)) {
-        const content = readFileSync(full, "utf8");
-        if (!content.includes("@ts-self-types")) {
-          const dtsName = `./${basename(dts)}`;
-          writeFileSync(full, `/* @ts-self-types="${dtsName}" */\n${content}`);
-        }
-      }
+// Deno trims declarations to the public API during publication. Attaching types to
+// implementation-only JS can leave dangling references to those trimmed symbols.
+// Follow declaration imports from the entry points, independently of runtime imports.
+const { exports: entries } = JSON.parse(readFileSync("jsr.json", "utf8")) as { exports: Record<string, string> };
+const seen = new Set<string>();
+
+function collectDeclarations(file: string): void {
+  if (seen.has(file)) return;
+  const declaration = file.replace(/\.js$/, ".d.ts");
+  if (!existsSync(declaration)) return;
+  seen.add(file);
+
+  for (const { fileName } of ts.preProcessFile(readFileSync(declaration, "utf8")).importedFiles) {
+    if (fileName.startsWith(".") && fileName.endsWith(".js")) {
+      collectDeclarations(join(dirname(file), fileName));
     }
   }
 }
 
-annotateJsrTypes();
+for (const entry of Object.values(entries)) collectDeclarations(normalize(entry));
+
+// Incremental builds may retain annotations from a previous set of exports.
+for (const path of readdirSync("dist/src", { recursive: true, encoding: "utf8" })) {
+  if (!path.endsWith(".js")) continue;
+  const file = join("dist/src", path);
+  const content = readFileSync(file, "utf8");
+  const directive = `/* @ts-self-types="./${basename(file, ".js")}.d.ts" */\n`;
+  if (seen.has(file) && !content.startsWith(directive)) writeFileSync(file, directive + content);
+  if (!seen.has(file) && content.startsWith(directive)) writeFileSync(file, content.slice(directive.length));
+}

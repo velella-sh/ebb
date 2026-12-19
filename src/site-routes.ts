@@ -32,8 +32,6 @@ export function bundledRouteIds(directory: string): string[] {
   return [...ids].sort();
 }
 
-export { routeIdsDigest };
-
 export function unpackRuleRoutes(packed: PackedRoutes, baseline: readonly string[]): Map<string, string> {
   if (routeIdsDigest(baseline) !== packed.baseline)
     throw new EbbError("internal", "Ebb's bundled rule route catalogue does not match its dictionary.");

@@ -193,7 +193,7 @@ It has **zero runtime dependencies** and works with Deno's native TypeScript sup
 :::code-tabs{labels='["JSR (offline)", "npm (root API)"]'}
 ```bash
 # Add Ebb from JSR
-deno add jsr:@velella/ebb@0.2.2
+deno add jsr:@velella/ebb@0.2.5
 ```
 <!-- example: illustrative uses the Deno npm: loader -->
 ```typescript
@@ -206,6 +206,8 @@ console.log(result.status); // "deprecated"
 :::
 
 #### Basic Usage
+
+JSR 0.2.5 lacks the `/mcp`, `/sbom`, `/cle` and `/openeox` exports. Use the corresponding npm imports, such as `npm:@velella/ebb@0.2.5/sbom`, until [publication is verified](https://github.com/velella-sh/ebb/issues/583).
 
 After adding Ebb from JSR, use the browser entry point to evaluate package lifecycles:
 
@@ -242,7 +244,7 @@ If your Deno environment runs with strict permissions (zero `--allow-read` or sa
 
 <!-- example: illustrative uses the Deno JSR loader -->
 ```typescript
-import { check } from "jsr:@velella/ebb@0.2.2/browser";
+import { check } from "jsr:@velella/ebb@0.2.5/browser";
 
 // Zero permissions required (--allow-read NOT needed)
 const result = check("pkg:npm/left-pad", "1.3.0");

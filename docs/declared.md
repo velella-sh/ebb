@@ -40,6 +40,10 @@ For npm, the published package metadata must identify the GitHub repository and 
 
 Declarations in a manifest (`package.json` or `pyproject.toml`) are validated and indexed, but only the standalone `lifecycle.json` has a source reader for the claim gate, so only it is promoted automatically.
 
+## Weekly run records
+
+The [weekly schedule](https://github.com/velella-sh/ebb/blob/main/.github/workflows/schedule.yml) runs the declaration importer through the [importer workflow](https://github.com/velella-sh/ebb/blob/main/.github/workflows/importers.yml). The [13 December](https://github.com/velella-sh/ebb/pull/2112) and [16 December 2026](https://github.com/velella-sh/ebb/pull/2255) pull requests each recorded one valid project and zero promoted rules. The weekly project count includes previously reviewed declarations.
+
 ## Projects
 
 The directory shows the index entries from the source revision of the signed data release used to build this site. Each row links to the exact declaration commit and the project's badge.

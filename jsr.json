@@ -22,7 +22,11 @@
     "./data/load": "./dist/src/data/load.js",
     "./data/bundled-data": "./dist/src/data/bundled-data.js",
     "./data/bundled-loader": "./dist/src/data/bundled-loader.js",
-    "./data/ecosystems": "./dist/src/data/ecosystems.js"
+    "./data/ecosystems": "./dist/src/data/ecosystems.js",
+    "./sbom": "./dist/src/sbom/index.js",
+    "./cle": "./dist/src/cle/index.js",
+    "./openeox": "./dist/src/openeox/index.js",
+    "./mcp": "./dist/src/mcp/index.js"
   },
   "publish": {
     "include": [
