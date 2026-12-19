@@ -23,7 +23,7 @@ export function summarize(importer: string, population: number, results: Map<str
     unverified: matching("unverified"),
   };
 }
-export type Report = { date: string; seed: string; groups: ReturnType<typeof summarize>[] };
+export type Report = { baseline?: Report; date: string; seed: string; groups: ReturnType<typeof summarize>[] };
 const dir = "metrics/precision";
 export async function history(): Promise<Report[]> {
   const files = (
@@ -34,7 +34,16 @@ export async function history(): Promise<Report[]> {
   )
     .filter((f) => /^\d{4}-\d\d-\d\d\.json$/.test(f))
     .sort();
-  return Promise.all(files.map(async (f) => JSON.parse(await readFile(dir + "/" + f, "utf8"))));
+  return Promise.all(
+    files.map(async (f) => {
+      const report: Report = JSON.parse(await readFile(dir + "/" + f, "utf8"));
+      if (f !== "2026-12-19.json") return report;
+      const replay = await readFile(dir + "/recheck-0.2.7.json", "utf8").catch((error: NodeJS.ErrnoException) => {
+        if (error.code !== "ENOENT") throw error;
+      });
+      return replay ? { ...JSON.parse(replay), baseline: report } : report;
+    }),
+  );
 }
 async function read(url: string) {
   const controller = new AbortController();
@@ -51,7 +60,8 @@ async function run() {
   const date = new Date().toISOString().slice(0, 10);
   const seed = "ebb-precision-" + Math.floor((Date.parse(date) - 4 * 86400000) / 604800000);
   await mkdir(dir, { recursive: true });
-  if ((await history()).some((r) => r.seed === seed)) return;
+  const recheck = process.argv[2] === "--recheck";
+  if (!recheck && (await history()).some((r) => r.seed === seed)) return;
   const archive = new Map<string, string>();
   const evidence = JSON.parse(await readFile("tools/rule-checks/evidence.json", "utf8"));
   const rules = await registryRules(".");
@@ -89,6 +99,19 @@ async function run() {
       summarize(g.importer, g.population, new Map(g.rules.map((r) => [r.id, results.get(r.id)!]))),
     ),
   };
-  await writeFile(dir + "/" + date + ".json", JSON.stringify(metric(report), null, 2) + "\n");
+  const file = recheck ? "recheck-0.2.7" : date;
+  if (recheck) {
+    const baseline: Report = JSON.parse(await readFile(dir + "/2026-12-19.json", "utf8"));
+    if (
+      baseline.seed !== seed ||
+      baseline.groups.some(
+        (b) =>
+          JSON.stringify(b.ids) !==
+          JSON.stringify(groups.find((g) => g.importer === b.importer)?.rules.map((r) => r.id)),
+      )
+    )
+      throw Error("Different audit cohort");
+  }
+  await writeFile(dir + "/" + file + ".json", JSON.stringify(metric(report), null, 2) + "\n");
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await run();

@@ -1,6 +1,11 @@
 {
   "keys": [
     {
+      "key": "precision-raise-3",
+      "epic": 2463,
+      "run": ["node", "dist/tools/precision/page.js", "public"]
+    },
+    {
       "key": "packed-consumer",
       "epic": 2223,
       "run": [

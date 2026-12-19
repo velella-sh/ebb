@@ -51,6 +51,8 @@ function shortMessage(message: string): string {
 }
 
 function replacement(message: string): string | undefined {
+  // Multiple alternatives do not establish a single successor.
+  if (/\sor\s+["'`]?([a-z0-9._~-]+\/)+/i.test(message)) return undefined;
   return message.match(
     /(?:use|using|consider using)\s+(?:the\s+)?["'`]?([a-z0-9][a-z0-9._~-]*(?:\/[a-z0-9][a-z0-9._~-]*)+)/i,
   )?.[1];

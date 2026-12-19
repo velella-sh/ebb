@@ -23,11 +23,8 @@ test("disagreements queue unchanged claims and trip the switch once after consec
   const groups = [
     summarize(
       "demo",
-      2,
-      new Map([
-        [rule!.id, "disagree"],
-        ["b", "unverified"],
-      ]),
+      10,
+      new Map([[rule!.id, "disagree"], ...Array.from({ length: 9 }, (_, i) => [String(i), "agree"] as const)]),
     ),
   ];
   const reports = ["2026-01-01", "2026-01-08"].map((date) => ({ date, seed: date, groups }));

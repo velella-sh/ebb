@@ -104,7 +104,7 @@ test("0.2.6 permits only the three approved deferrals and the open verification 
   );
   for (const issue of [2312, 2453, 2454]) assert.match(renderReport(report), new RegExp("0.2.7.*#" + issue));
   const releases = JSON.parse(readFileSync("tools/release/acceptance.json", "utf8")).keys.filter(
-    (k: { epic: number }) => k.epic >= 2418,
+    (k: { epic: number }) => k.epic >= 2418 && k.epic <= 2445,
   );
   assert.equal(releases.length, 10);
   const current = {
