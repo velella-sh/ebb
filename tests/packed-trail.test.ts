@@ -68,6 +68,15 @@ describe("archive references and the review trail in the packed package", () => 
         };
       };
 
+      for (const [purl, version, id, date] of [
+        ["pkg:github/python/cpython", "3.8.1", "python.runtime.eol-3.9-and-older", "2024-10-07"],
+        ["pkg:github/actions/checkout", "4.1.0", "github-actions.checkout.node20", "2026-09-23"],
+        ["pkg:npm/request", "2.88.2", "npm.package.request.deprecated", "2020-02-11"],
+      ] as const) {
+        const match = api.check(purl, version).matches.find((m) => m.ruleId === id);
+        assert.ok(match, id);
+        assert.equal(match.date, date, id);
+      }
       for (const [id, purl, version, importer] of [
         ["nodejs.runtime.eol-20", "pkg:generic/nodejs", "20.18.0", "nodejs-schedule"],
         ["container.host-alpine.eol-3.24", "pkg:generic/alpine", "3.24.0", "distro-alpine"],

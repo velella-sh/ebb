@@ -25,6 +25,11 @@ A producer MUST supply every field marked required. Each field MUST have the typ
 | `replacements` | Optional array of objects | Machine-readable replacement targets. | `[{"purl":"pkg:npm/sass","name":"sass","kind":"successor"}]` from `npm.package.node-sass.eol` |
 | `requires` | Optional non-empty object | Minimum runtime versions for the proposed replacement. Keys are `node` and `python`, with up to three numeric version parts. | `{"node":"18.0.0"}` from `npm.package.request-promise.deprecated` |
 | `deadline` | Calendar date string, required for scheduled end of life and end of active support | Effective date of the [described event](https://velella.sh/ebb/spec/events/#elf-event-01). | `2027-04-30` from `nodejs.runtime.eol-22` |
+| `releaseLineDeadlines` | Optional non-empty map | UTC calendar dates keyed by major or major.minor without leading zeroes. Prefer major.minor, then major. Unlisted lines have no known day when this map exists. | `{"3.8":"2024-10-07"}` |
+| `endOfLifeMonth` | Optional string | Month precision, YYYY-MM with month 01–12. Display the month while retaining the last calendar day for countdowns. | `"2027-04"` |
+| `estimated` | Optional boolean | Marks an estimated vendor date for display. Does not change the verdict or introduce a prediction. | `true` |
+| `usageScope` | Optional string | Only `source`, requiring a usage matcher. Exclude the rule from component verdicts. | `"source"` |
+| `calendarSequence` | Optional integer | Calendar event revision from 0 through 2147483647. Increase it when changing an existing deadline. | `2` |
 | `releaseDate` | Optional calendar date string | Day the vendor's release line started. Omitted when no vendor source states it. See [ELF-RULE-06](#elf-rule-06). | `2025-10-28` from `nodejs.runtime.eol-24` |
 | `lts` | Optional boolean, only `true` | The vendor designates the release line as long-term support. Omitted otherwise. See [ELF-RULE-06](#elf-rule-06). | `true` from `nodejs.runtime.eol-24` |
 | `singleSource` | Optional object | Reason and note for relying on a sole publisher or an unavailable second source. | `{"reason":"sole-publisher","note":"Only the project publishes its support policy."}` |
@@ -58,7 +63,7 @@ The matched usage kinds and language sets are specified in the rule schema. An i
 
 ### ELF-RULE-05
 
-A producer MAY use an object-valued `x-<slug>` field for additional ecosystem data. The value MUST agree with the core fields. A core consumer MUST ignore extension fields it does not recognize. For example, `"x-npm": {"package":"left-pad"}` repeats the package-name hint without changing its identity. The registry schema separately defines the recognized `x-ical.sequence` calendar revision.
+A producer MAY use an object-valued `x-<slug>` field for additional ecosystem data. The value MUST agree with the core fields. A core consumer MUST ignore extension fields it does not recognize. For example, `"x-npm": {"package":"left-pad"}` repeats the package-name hint without changing its identity. Readers MUST prefer the core fields above when both forms occur. Through 0.2.6, fall back to `x-release-line-deadlines`, `x-*.endOfLifeMonth`, `x-ruby.estimated`, `x-usage.scope` and `x-ical.sequence`, respectively. These duplicate fields are scheduled for removal in 0.2.7 along with `x-npm.package`, `x-dart.package` and `x-github-actions.action`. Derive those identities from the decoded PURL namespace and name joined with a slash, or the name alone for an unscoped package. Other extension members remain available.
 
 For a core consumer, adding an unrecognized extension leaves the matched rules and their verdict the same as when the extension is absent.
 

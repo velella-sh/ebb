@@ -98,6 +98,31 @@
             "python": { "type": "string", "pattern": "^\\d+(?:\\.\\d+){0,2}$" }
           }
         },
+        "releaseLineDeadlines": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "pattern": "^(0|[1-9][0-9]*)(\\.(0|[1-9][0-9]*))?$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/date"
+          }
+        },
+        "endOfLifeMonth": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+        },
+        "estimated": {
+          "type": "boolean"
+        },
+        "usageScope": {
+          "const": "source"
+        },
+        "calendarSequence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 2147483647
+        },
         "deadline": { "$ref": "#/$defs/date" },
         "releaseDate": {
           "description": "Day the vendor's release line started (YYYY-MM-DD). Omitted when no vendor source states it.",

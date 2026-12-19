@@ -129,6 +129,16 @@ export interface RegistryV2Rule {
   requires?: ReplacementRequirements;
   /** Announced deadline as a UTC calendar day, when known. */
   deadline?: string;
+  /** Per-line UTC deadlines, with major.minor taking precedence over major. */
+  releaseLineDeadlines?: Record<string, string>;
+  /** Vendor month when the exact day is unknown. */
+  endOfLifeMonth?: string;
+  /** Whether the published date is an estimate. */
+  estimated?: boolean;
+  /** Limit matching to observed source usage. */
+  usageScope?: "source";
+  /** Revision of the exported calendar event. */
+  calendarSequence?: number;
   /** Day the vendor's release line started, as a UTC calendar day. Absent when no vendor source states it. */
   releaseDate?: string;
   /** True only when the vendor designates the release line as long-term support. Absent means no designation. */
@@ -165,7 +175,7 @@ export interface RegistryV2Rule {
 
 /** @internal True when a registry rule applies only to evidence of the represented use. */
 export function isSourceUsageRule(rule: RegistryV2Rule): boolean {
-  return rule["x-usage"]?.scope === "source";
+  return (rule.usageScope ?? rule["x-usage"]?.scope) === "source";
 }
 
 /** @internal Whether this rule can contribute to a component's own lifecycle verdict. */
@@ -207,6 +217,11 @@ const RULE_FIELDS = new Set([
   "replacements",
   "requires",
   "deadline",
+  "releaseLineDeadlines",
+  "endOfLifeMonth",
+  "estimated",
+  "usageScope",
+  "calendarSequence",
   "releaseDate",
   "lts",
   "singleSource",
@@ -257,7 +272,7 @@ export function isIsoDate(value: unknown): value is string {
 
 /** Deadline for a version already matched by this rule. Grouped rules leave unverified lines undated. */
 export function deadlineForVersion(rule: RegistryV2Rule, version: string): string | undefined {
-  const deadlines = rule["x-release-line-deadlines"];
+  const deadlines = rule.releaseLineDeadlines ?? rule["x-release-line-deadlines"];
   if (!deadlines) return rule.deadline;
   const line = /^v?(?:0+!)?(\d+)(?:\.(\d+))?/i.exec(version.trim());
   if (!line) return undefined;
@@ -336,15 +351,27 @@ function deadlineIssues(rule: UnknownRecord, problem: Problem): void {
   }
   if (rule.lts !== undefined && rule.lts !== true)
     problem("lts must be true when present; omit it for lines without a vendor LTS designation");
-  const lines = rule["x-release-line-deadlines"];
-  if (isRecord(lines)) {
-    if (
-      Object.keys(lines).length === 0 ||
-      Object.entries(lines).some(
-        ([line, date]) => !/^(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*))?$/.test(line) || !isIsoDate(date),
-      )
-    ) {
-      problem("x-release-line-deadlines must map major or major.minor release lines to calendar dates");
+  if (rule.calendarSequence !== undefined && !isCalendarSequence(rule.calendarSequence))
+    problem("invalid calendarSequence");
+  if (rule.usageScope !== undefined && rule.usageScope !== "source") problem("invalid usageScope");
+  if (rule.estimated !== undefined && typeof rule.estimated !== "boolean") problem("estimated must be boolean");
+  if (
+    rule.endOfLifeMonth !== undefined &&
+    (typeof rule.endOfLifeMonth !== "string" || !/^\d{4}-(0[1-9]|1[0-2])$/.test(rule.endOfLifeMonth))
+  )
+    problem("invalid endOfLifeMonth");
+  for (const key of ["releaseLineDeadlines", "x-release-line-deadlines"]) {
+    const lines = rule[key];
+    if (lines !== undefined && !isRecord(lines)) problem(key + " must be an object");
+    if (isRecord(lines)) {
+      if (
+        Object.keys(lines).length === 0 ||
+        Object.entries(lines).some(
+          ([line, date]) => !/^(?:0|[1-9]\d*)(?:\.(?:0|[1-9]\d*))?$/.test(line) || !isIsoDate(date),
+        )
+      ) {
+        problem(key + " must map major or major.minor release lines to calendar dates");
+      }
     }
   }
   if (rule.event === "end-of-active-support" && rule.deadline === undefined) {
@@ -610,8 +637,7 @@ function ruleIssues(rule: unknown, index: number, ecosystem: string | undefined)
     problem("usage must be a list of valid usage matchers");
   }
   if (
-    isRecord(rule["x-usage"]) &&
-    rule["x-usage"].scope === "source" &&
+    (rule.usageScope === "source" || (isRecord(rule["x-usage"]) && rule["x-usage"].scope === "source")) &&
     (!Array.isArray(rule.usage) || !rule.usage.length)
   ) {
     problem('x-usage.scope "source" requires a usage matcher');
@@ -720,7 +746,17 @@ export function staleRules(registry: RegistryV2, now: Date): StaleRule[] {
     .filter((entry) => entry.ageDays > maxReviewAgeDays);
 }
 
-const V2_ONLY_FIELDS = new Set(["purl", "vers", "event", "provenance"]);
+const V2_ONLY_FIELDS = new Set([
+  "releaseLineDeadlines",
+  "endOfLifeMonth",
+  "estimated",
+  "usageScope",
+  "calendarSequence",
+  "purl",
+  "vers",
+  "event",
+  "provenance",
+]);
 
 /**
  * A v2 rule seen through the shape detectors already consume: v2-only identity and provenance
@@ -735,7 +771,15 @@ export function legacyRule(rule: RegistryV2Rule): Record<string, unknown> {
   }
   const hintKey = `x-${rule.ecosystem}`;
   const hints = isExtensionKey(hintKey) ? rule[hintKey] : undefined;
-  return isRecord(hints) ? { ...view, ...hints } : view;
+  if (isRecord(hints)) Object.assign(view, hints);
+  if (["npm", "dart", "github-actions"].includes(rule.ecosystem)) {
+    const { type, namespace, name } = parsePurl(rule.purl);
+    const identity = namespace ? namespace + "/" + name : name;
+    if ((rule.ecosystem === "npm" && type === "npm") || (rule.ecosystem === "dart" && type === "pub"))
+      view.package = identity;
+    if (rule.ecosystem === "github-actions" && type === "github") view.action = identity;
+  }
+  return view;
 }
 
 /**

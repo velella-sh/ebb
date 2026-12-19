@@ -190,7 +190,9 @@ export const pythonReleaseCycleImporter: Importer = {
           severity: "high",
           replacement: "A supported Python release",
           deadline: end.date,
-          ...(Object.keys(deadlines).length > 0 ? { "x-release-line-deadlines": deadlines } : {}),
+          ...(Object.keys(deadlines).length > 0
+            ? { releaseLineDeadlines: deadlines, "x-release-line-deadlines": deadlines }
+            : {}),
           sources: SOURCES(newest.line?.pep, version),
           migration: MIGRATION,
           "x-python": { kind: "runtime", maximumVersion: version },

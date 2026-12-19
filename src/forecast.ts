@@ -128,7 +128,7 @@ export function buildForecast(
   const refs = (ruleId: string) => findingRefs(findingsByRule.get(ruleId) ?? []);
 
   const events: ForecastEvent[] = rules.flatMap((rule) => {
-    const lines = rule["x-release-line-deadlines"];
+    const lines = rule.releaseLineDeadlines ?? rule["x-release-line-deadlines"];
     const dates = lines ? [...new Set(Object.values(lines))] : [rule.deadline];
     const findings = findingsByRule.get(rule.id) ?? [];
     return dates.filter(inWindow).map((date) => ({

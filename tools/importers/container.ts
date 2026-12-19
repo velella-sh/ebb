@@ -145,6 +145,17 @@ export const containerOfficialImagesImporter: Importer = {
         .map((line) => line.end!)
         .sort()
         .at(-1)!;
+      const releaseLineDeadlines = Object.fromEntries(
+        Object.entries(schedule).flatMap(([name, entry]) => {
+          const line = /^v(\d+|0\.\d+)$/.exec(name)?.[1];
+          return line &&
+            Number(line.split(".")[0]) < firstSupported.major &&
+            isIsoDate(entry?.end) &&
+            entry.end <= today
+            ? [[line, entry.end]]
+            : [];
+        }),
+      );
       rules.push({
         id: `container.node.eol-${newest.major}-and-older`,
         ecosystem: "container",
@@ -157,17 +168,8 @@ export const containerOfficialImagesImporter: Importer = {
         severity: "high",
         replacement: `A node image on a supported release line, such as node:${supportedLts?.major ?? firstSupported.major}`,
         deadline,
-        "x-release-line-deadlines": Object.fromEntries(
-          Object.entries(schedule).flatMap(([name, entry]) => {
-            const line = /^v(\d+|0\.\d+)$/.exec(name)?.[1];
-            return line &&
-              Number(line.split(".")[0]) < firstSupported.major &&
-              isIsoDate(entry?.end) &&
-              entry.end <= today
-              ? [[line, entry.end]]
-              : [];
-          }),
-        ),
+        releaseLineDeadlines,
+        "x-release-line-deadlines": releaseLineDeadlines,
         sources: NODE_SOURCES,
         migration: {
           constraints: [
@@ -254,6 +256,12 @@ export const containerOfficialImagesImporter: Importer = {
       });
     }
     if (newestPython && firstLive && isIsoDate(pythonEnd)) {
+      const releaseLineDeadlines = Object.fromEntries(
+        endedPython.flatMap(({ name, entry }) => {
+          const end = entry?.end_of_life;
+          return isIsoDate(end) && end <= today ? [[name, end]] : [];
+        }),
+      );
       rules.push({
         id: `container.python.eol-${newestPython.name}-and-older`,
         ecosystem: "container",
@@ -265,12 +273,8 @@ export const containerOfficialImagesImporter: Importer = {
         severity: "high",
         replacement: "A python image on a supported release line",
         deadline: pythonEnd,
-        "x-release-line-deadlines": Object.fromEntries(
-          endedPython.flatMap(({ name, entry }) => {
-            const end = entry?.end_of_life;
-            return isIsoDate(end) && end <= today ? [[name, end]] : [];
-          }),
-        ),
+        releaseLineDeadlines,
+        "x-release-line-deadlines": releaseLineDeadlines,
         sources: PYTHON_SOURCES,
         migration: {
           constraints: [

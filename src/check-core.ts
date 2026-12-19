@@ -301,6 +301,7 @@ export function resolveVersionForCheck(purlOrName: string, version: string): str
 
 /** @internal Returns a month-precision lifecycle deadline when declared by the rule. */
 export function endOfLifeMonthFromRule(rule: RegistryV2Rule): string | undefined {
+  if (typeof rule.endOfLifeMonth === "string") return rule.endOfLifeMonth;
   for (const [key, value] of Object.entries(rule)) {
     if (!key.startsWith("x-") || typeof value !== "object" || value === null) continue;
     const month = (value as Record<string, unknown>).endOfLifeMonth;
@@ -374,7 +375,12 @@ export function checkWithoutVersion(
     candidates
       .filter((rule) => getCompiledVers(rule).all)
       .map((rule) =>
-        toCheckMatch(rule, rule["x-release-line-deadlines"] ? null : (rule.deadline ?? null), asOf, matchedVia),
+        toCheckMatch(
+          rule,
+          (rule.releaseLineDeadlines ?? rule["x-release-line-deadlines"]) ? null : (rule.deadline ?? null),
+          asOf,
+          matchedVia,
+        ),
       ),
   );
   const status = statusFromMatches(matches);

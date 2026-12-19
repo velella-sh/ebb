@@ -4,7 +4,19 @@ import { closeSync, openSync, readFileSync, readSync } from "node:fs";
 import type { RegistryV2Rule } from "../registry.js";
 import { ruleEvidence } from "./verdict-rules.js";
 
-export type VerdictRule = Pick<RegistryV2Rule, "id" | "purl" | "vers" | "ecosystem" | "event" | "deadline" | "usage"> &
+export type VerdictRule = Pick<
+  RegistryV2Rule,
+  | "id"
+  | "purl"
+  | "vers"
+  | "ecosystem"
+  | "event"
+  | "deadline"
+  | "usage"
+  | "usageScope"
+  | "releaseLineDeadlines"
+  | "endOfLifeMonth"
+> &
   Pick<RegistryV2Rule, `x-${string}`>;
 export type PackedIndex = readonly [VerdictRule, number, number][];
 

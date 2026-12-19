@@ -185,12 +185,14 @@ export async function checkCanary(ref: string, date: string, summaryPath?: strin
     if (summaryPath) await appendFile(summaryPath, `\n${report}`);
     process.stdout.write(report);
 
-    // The evidence upgrade may add its own exercised vector file and update
+    // Evidence and optional rule fields may add their own exercised vector files and update
     // derived confidence expectations. Other vectors still pin the verdict.
     const vectors = "conformance/vectors";
     const baseVectors = (await readdir(join(temp, vectors))).sort();
     const candidateVectors = (await readdir(vectors)).sort();
-    const knownVectors = candidateVectors.filter((name) => name !== "evidence.json" || baseVectors.includes(name));
+    const knownVectors = candidateVectors.filter(
+      (name) => !["evidence.json", "extension-fields.json"].includes(name) || baseVectors.includes(name),
+    );
     const readVector = async (path: string, name: string) => {
       const raw = await readFile(join(path, vectors, name), "utf8");
       const parsed = JSON.parse(raw, (key, value) =>

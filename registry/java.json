@@ -7,6 +7,10 @@
   "rules": [
     {
       "id": "java.jdk.end-of-support-9-10",
+      "releaseLineDeadlines": {
+        "9": "2018-03-20",
+        "10": "2018-09-25"
+      },
       "ecosystem": "java",
       "purl": "pkg:generic/java",
       "vers": "vers:semver/>=9.0.0|<11.0.0",
@@ -190,6 +194,13 @@
     },
     {
       "id": "java.jdk.end-of-support-12-16",
+      "releaseLineDeadlines": {
+        "12": "2019-09-17",
+        "13": "2020-03-17",
+        "14": "2020-09-15",
+        "15": "2021-03-16",
+        "16": "2021-09-14"
+      },
       "ecosystem": "java",
       "purl": "pkg:generic/java",
       "vers": "vers:semver/>=12.0.0|<17.0.0",
@@ -397,6 +408,11 @@
     },
     {
       "id": "java.jdk.end-of-support-18-20",
+      "releaseLineDeadlines": {
+        "18": "2022-09-20",
+        "19": "2023-03-21",
+        "20": "2023-09-19"
+      },
       "ecosystem": "java",
       "purl": "pkg:generic/java",
       "vers": "vers:semver/>=18.0.0|<21.0.0",
@@ -588,6 +604,11 @@
     },
     {
       "id": "java.jdk.end-of-support-22-24",
+      "releaseLineDeadlines": {
+        "22": "2024-09-17",
+        "23": "2025-03-18",
+        "24": "2025-09-16"
+      },
       "ecosystem": "java",
       "purl": "pkg:generic/java",
       "vers": "vers:semver/>=22.0.0|<25.0.0",
@@ -779,6 +800,9 @@
     },
     {
       "id": "java.jdk.end-of-support-26",
+      "releaseLineDeadlines": {
+        "26": "2026-09-15"
+      },
       "ecosystem": "java",
       "purl": "pkg:generic/java",
       "vers": "vers:semver/>=26.0.0|<27.0.0",
@@ -2040,6 +2064,7 @@
     },
     {
       "id": "java.jdk.scheduled-end-of-support-27",
+      "endOfLifeMonth": "2027-03",
       "ecosystem": "java",
       "purl": "pkg:generic/java",
       "vers": "vers:semver/>=27.0.0|<28.0.0",
@@ -3687,6 +3712,7 @@
     },
     {
       "id": "java.api.nashorn.removed",
+      "usageScope": "source",
       "ecosystem": "java",
       "purl": "pkg:generic/java",
       "vers": "vers:semver/>=15.0.0",

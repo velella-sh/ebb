@@ -1961,6 +1961,18 @@
       ],
       "vectors": [
         {
+          "file": "conformance/vectors/extension-fields.json",
+          "id": "core-line"
+        },
+        {
+          "file": "conformance/vectors/extension-fields.json",
+          "id": "core-source"
+        },
+        {
+          "file": "conformance/vectors/extension-fields.json",
+          "id": "core-month"
+        },
+        {
           "file": "conformance/vectors/producer.json",
           "id": "producer-complete-registry"
         },
@@ -2119,6 +2131,15 @@
         },
         {
           "text": "A core consumer MUST ignore extension fields it does not recognize.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "Readers MUST prefer the core fields above when both forms occur.",
           "keywords": [
             "MUST"
           ],
@@ -2658,7 +2679,7 @@
   ],
   "totals": {
     "ids": 52,
-    "keywords": 106,
+    "keywords": 107,
     "idsWithoutVectors": 5
   }
 }

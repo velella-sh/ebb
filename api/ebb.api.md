@@ -228,10 +228,13 @@ export interface RecentResult {
 // @public
 export interface RegistryV2Rule {
     [extension: `x-${string}`]: Record<string, unknown>;
+    calendarSequence?: number;
     confidence?: RuleConfidence;
     confidenceNote?: string;
     deadline?: string;
     ecosystem: string;
+    endOfLifeMonth?: string;
+    estimated?: boolean;
     event: LifecycleEvent;
     id: string;
     lts?: true;
@@ -249,6 +252,7 @@ export interface RegistryV2Rule {
     provenance: Provenance;
     purl: string;
     releaseDate?: string;
+    releaseLineDeadlines?: Record<string, string>;
     renamedFrom?: string;
     replacement?: string;
     replacements?: ReplacementItem[];
@@ -267,6 +271,7 @@ export interface RegistryV2Rule {
     url?: string;
     // Warning: (ae-forgotten-export) The symbol "UsageMatcher" needs to be exported by the entry point index.d.ts
     usage?: UsageMatcher[];
+    usageScope?: "source";
     vers: string;
 }
 

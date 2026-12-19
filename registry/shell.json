@@ -511,6 +511,11 @@
     },
     {
       "id": "shell.powershell.end-of-life-6",
+      "releaseLineDeadlines": {
+        "6.0": "2019-02-13",
+        "6.1": "2019-09-28",
+        "6.2": "2020-09-04"
+      },
       "ecosystem": "shell",
       "purl": "pkg:github/powershell/powershell",
       "vers": "vers:semver/>=6.0.0|<7.0.0",

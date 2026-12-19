@@ -4,6 +4,20 @@
   "rules": [
     {
       "id": "python.runtime.eol-3.9-and-older",
+      "releaseLineDeadlines": {
+        "2.6": "2013-10-29",
+        "2.7": "2020-01-01",
+        "3.0": "2009-06-27",
+        "3.1": "2012-04-09",
+        "3.2": "2016-02-20",
+        "3.3": "2017-09-29",
+        "3.4": "2019-03-18",
+        "3.5": "2020-09-30",
+        "3.6": "2021-12-23",
+        "3.7": "2023-06-27",
+        "3.8": "2024-10-07",
+        "3.9": "2025-10-31"
+      },
       "ecosystem": "python",
       "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/<3.10",
@@ -3882,6 +3896,21 @@
     },
     {
       "id": "python.runtime.eol-3.10-and-older",
+      "releaseLineDeadlines": {
+        "2.6": "2013-10-29",
+        "2.7": "2020-01-01",
+        "3.0": "2009-06-27",
+        "3.1": "2012-04-09",
+        "3.2": "2016-02-20",
+        "3.3": "2017-09-29",
+        "3.4": "2019-03-18",
+        "3.5": "2020-09-30",
+        "3.6": "2021-12-23",
+        "3.7": "2023-06-27",
+        "3.8": "2024-10-07",
+        "3.9": "2025-10-31",
+        "3.10": "2026-10-01"
+      },
       "ecosystem": "python",
       "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/<3.11",
@@ -4029,6 +4058,7 @@
     },
     {
       "id": "python.runtime.eol-3.11",
+      "endOfLifeMonth": "2027-10",
       "ecosystem": "python",
       "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.11|<3.12",
@@ -4167,6 +4197,7 @@
     },
     {
       "id": "python.runtime.eol-3.12",
+      "endOfLifeMonth": "2028-10",
       "ecosystem": "python",
       "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.12|<3.13",
@@ -4305,6 +4336,7 @@
     },
     {
       "id": "python.runtime.eol-3.13",
+      "endOfLifeMonth": "2029-10",
       "ecosystem": "python",
       "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.13|<3.14",
@@ -4443,6 +4475,7 @@
     },
     {
       "id": "python.runtime.eol-3.14",
+      "endOfLifeMonth": "2030-10",
       "ecosystem": "python",
       "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.14|<3.15",
@@ -4581,6 +4614,7 @@
     },
     {
       "id": "python.runtime.eol-3.15",
+      "endOfLifeMonth": "2031-10",
       "ecosystem": "python",
       "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.15|<3.16",
@@ -4711,6 +4745,7 @@
     },
     {
       "id": "python.runtime.eol-3.16",
+      "endOfLifeMonth": "2032-10",
       "ecosystem": "python",
       "purl": "pkg:github/python/cpython",
       "vers": "vers:pypi/>=3.16|<3.17",

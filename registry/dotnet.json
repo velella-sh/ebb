@@ -2879,6 +2879,7 @@
     },
     {
       "id": "dotnet.api.binaryformatter.deprecated",
+      "usageScope": "source",
       "ecosystem": "dotnet",
       "purl": "pkg:generic/dotnet",
       "vers": "vers:semver/>=5.0.0|<9.0.0",
@@ -3033,6 +3034,7 @@
     },
     {
       "id": "dotnet.api.binaryformatter.removed",
+      "usageScope": "source",
       "ecosystem": "dotnet",
       "purl": "pkg:generic/dotnet",
       "vers": "vers:semver/>=9.0.0",

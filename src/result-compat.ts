@@ -44,6 +44,7 @@ let ruleMetaById: Map<string, ActiveRuleMeta> | undefined;
 let indexedFrom: ActiveData | undefined;
 
 function endOfLifeMonthFromRule(rule: { [key: string]: unknown }): string | undefined {
+  if (typeof rule.endOfLifeMonth === "string") return rule.endOfLifeMonth;
   for (const [key, value] of Object.entries(rule)) {
     if (!key.startsWith("x-") || typeof value !== "object" || value === null) continue;
     const month = (value as Record<string, unknown>).endOfLifeMonth;

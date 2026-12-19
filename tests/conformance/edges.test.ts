@@ -8,7 +8,7 @@ import { test } from "node:test";
 test("the CLI exercises each edge vector file against the JavaScript adapter", async (t) => {
   const temp = await mkdtemp(join(tmpdir(), "ebb-conformance-edges-"));
   t.after(() => rm(temp, { recursive: true, force: true }));
-  for (const name of ["vers-edges", "dates", "aliases", "replacements"]) {
+  for (const name of ["extension-fields", "vers-edges", "dates", "aliases", "replacements"]) {
     await t.test(name, async () => {
       const vectors = `conformance/vectors/${name}.json`;
       const report = join(temp, `${name}.json`);

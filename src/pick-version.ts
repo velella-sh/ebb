@@ -188,7 +188,7 @@ function chooseLine(current: LineCandidate | undefined, candidate: LineCandidate
 }
 
 function addDatedLines(rule: RegistryV2Rule, byLine: Map<string, LineCandidate>, asOf: string): void {
-  const deadlines = Object.entries(rule["x-release-line-deadlines"] ?? {});
+  const deadlines = Object.entries(rule.releaseLineDeadlines ?? rule["x-release-line-deadlines"] ?? {});
   if (deadlines.length === 0) return;
   const { scheme } = parseVers(rule.vers);
   for (const [line, deadline] of deadlines) {
@@ -374,7 +374,7 @@ function evaluate(
 
   for (const rule of visible) {
     const bounds = releaseLineFromVers(rule.vers);
-    if (!bounds || (bounds.id === "*" && rule["x-release-line-deadlines"])) {
+    if (!bounds || (bounds.id === "*" && (rule.releaseLineDeadlines ?? rule["x-release-line-deadlines"]))) {
       addDatedLines(rule, byLine, asOf);
       residual.push(rule.vers);
       const kind = unboundedKind(rule.vers);

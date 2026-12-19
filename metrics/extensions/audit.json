@@ -1,0 +1,970 @@
+[
+  {
+    "field": "x-android",
+    "count": 2,
+    "shapes": [
+      "object"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/importers/android-1.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-android.audience",
+    "count": 2,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/importers/android-1.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-android.declaration",
+    "count": 2,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/importers/android-1.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-android.formFactors",
+    "count": 2,
+    "shapes": [
+      "array"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/importers/android-1.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-android.minApiLevel",
+    "count": 2,
+    "shapes": [
+      "number"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/importers/android-1.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-cle",
+    "count": 0,
+    "shapes": [],
+    "readers": [
+      "src/cle/index.ts",
+      "src/export/cle.ts",
+      "src/lifecycle-docs.ts",
+      "tools/importers/cle-parse.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-cle.distributionChannel",
+    "count": 0,
+    "shapes": [],
+    "readers": [
+      "tools/importers/cle-parse.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-cle.supersession",
+    "count": 0,
+    "shapes": [],
+    "readers": [
+      "src/export/cle.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-cle.terminal",
+    "count": 0,
+    "shapes": [],
+    "readers": [
+      "src/cle/index.ts",
+      "src/export/cle.ts",
+      "tools/importers/cle-parse.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-container-tags",
+    "count": 5,
+    "shapes": [
+      "object"
+    ],
+    "readers": [
+      "tools/importers/container-tags.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-container-tags.commit",
+    "count": 5,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "tools/importers/container-tags.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-container-tags.observedTags",
+    "count": 5,
+    "shapes": [
+      "array"
+    ],
+    "readers": [
+      "tools/importers/container-tags.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-container-tags.productRule",
+    "count": 5,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "tools/importers/container-tags.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-dart",
+    "count": 1,
+    "shapes": [
+      "object"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/importers/dart-1.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-dart.kind",
+    "count": 1,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/importers/dart-1.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-dart.package",
+    "count": 1,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/importers/dart-1.ts"
+    ],
+    "derivable": "purl",
+    "outcome": "derived"
+  },
+  {
+    "field": "x-estimated",
+    "count": 0,
+    "shapes": [],
+    "readers": [
+      "src/recent.ts",
+      "src/upcoming.ts"
+    ],
+    "derivable": null,
+    "outcome": "core field",
+    "target": "estimated"
+  },
+  {
+    "field": "x-github-actions",
+    "count": 91,
+    "shapes": [
+      "object"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/github-actions-shas.ts",
+      "tools/importers/actions-archived.ts",
+      "tools/importers/github-actions.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-github-actions.action",
+    "count": 44,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/github-actions-shas.ts",
+      "tools/importers/actions-archived.ts",
+      "tools/importers/github-actions.ts"
+    ],
+    "derivable": "purl",
+    "outcome": "derived"
+  },
+  {
+    "field": "x-github-actions.repositoryDescription",
+    "count": 47,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/importers/actions-archived.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-github-actions.supportedFromMajor",
+    "count": 37,
+    "shapes": [
+      "number"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/importers/github-actions.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-github-runners",
+    "count": 18,
+    "shapes": [
+      "object"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/importers/runner-images.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-github-runners.labels",
+    "count": 18,
+    "shapes": [
+      "array"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/importers/runner-images.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-ical",
+    "count": 12,
+    "shapes": [
+      "object"
+    ],
+    "readers": [
+      "src/export/ical.ts",
+      "src/registry.ts",
+      "tools/changed-rules.ts",
+      "tools/importers/promote.ts",
+      "tools/vendor-drift/propose.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-ical.sequence",
+    "count": 12,
+    "shapes": [
+      "number"
+    ],
+    "readers": [
+      "src/export/ical.ts",
+      "src/registry.ts",
+      "tools/changed-rules.ts",
+      "tools/importers/promote.ts",
+      "tools/vendor-drift/propose.ts"
+    ],
+    "derivable": null,
+    "outcome": "core field",
+    "target": "calendarSequence"
+  },
+  {
+    "field": "x-infrastructure",
+    "count": 14,
+    "shapes": [
+      "object"
+    ],
+    "readers": [
+      "src/registry.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-infrastructure.endOfLifeMonth",
+    "count": 14,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "src/check-core.ts",
+      "src/registry.ts",
+      "src/result-compat.ts",
+      "src/result.ts",
+      "src/upcoming.ts",
+      "tools/accuracy/ebb-side.ts",
+      "tools/coverage/runtimes.ts",
+      "tools/pack-registry.ts",
+      "tools/site-data/pages.ts",
+      "tools/static-api/cards.ts"
+    ],
+    "derivable": null,
+    "outcome": "core field",
+    "target": "endOfLifeMonth"
+  },
+  {
+    "field": "x-java",
+    "count": 1,
+    "shapes": [
+      "object"
+    ],
+    "readers": [
+      "src/registry.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-java.endOfAvailabilityMonth",
+    "count": 1,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "src/registry.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-java.endOfLifeMonth",
+    "count": 1,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "src/check-core.ts",
+      "src/registry.ts",
+      "src/result-compat.ts",
+      "src/result.ts",
+      "src/upcoming.ts",
+      "tools/accuracy/ebb-side.ts",
+      "tools/coverage/runtimes.ts",
+      "tools/pack-registry.ts",
+      "tools/site-data/pages.ts",
+      "tools/static-api/cards.ts"
+    ],
+    "derivable": null,
+    "outcome": "core field",
+    "target": "endOfLifeMonth"
+  },
+  {
+    "field": "x-java.featureRelease",
+    "count": 1,
+    "shapes": [
+      "number"
+    ],
+    "readers": [
+      "src/registry.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-java.kind",
+    "count": 1,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "src/registry.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-java.scheduled",
+    "count": 1,
+    "shapes": [
+      "boolean"
+    ],
+    "readers": [
+      "src/registry.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-java.vendor",
+    "count": 1,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "src/registry.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-nodejs",
+    "count": 11,
+    "shapes": [
+      "object"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/importers/nodejs.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-nodejs.major",
+    "count": 10,
+    "shapes": [
+      "number"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/importers/nodejs.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-nodejs.maximumMajor",
+    "count": 1,
+    "shapes": [
+      "number"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/importers/nodejs.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-nodejs.scheduled",
+    "count": 1,
+    "shapes": [
+      "boolean"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/importers/nodejs.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-npm",
+    "count": 323,
+    "shapes": [
+      "object"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/coverage/npm-deprecated.ts",
+      "tools/coverage/npm-full.ts",
+      "tools/importers/example.ts",
+      "tools/importers/npm-versions.ts",
+      "tools/importers/npm.ts",
+      "tools/importers/selection/npm-top.ts",
+      "tools/safety/npm-evidence.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-npm.latest",
+    "count": 2,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/coverage/npm-deprecated.ts",
+      "tools/coverage/npm-full.ts",
+      "tools/importers/npm-versions.ts",
+      "tools/importers/npm.ts",
+      "tools/importers/selection/npm-top.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-npm.package",
+    "count": 323,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/coverage/npm-deprecated.ts",
+      "tools/coverage/npm-full.ts",
+      "tools/importers/example.ts",
+      "tools/importers/npm-versions.ts",
+      "tools/importers/npm.ts",
+      "tools/importers/selection/npm-top.ts",
+      "tools/safety/npm-evidence.ts"
+    ],
+    "derivable": "purl",
+    "outcome": "derived"
+  },
+  {
+    "field": "x-npm.versions",
+    "count": 5,
+    "shapes": [
+      "array"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/coverage/npm-deprecated.ts",
+      "tools/coverage/npm-full.ts",
+      "tools/importers/example.ts",
+      "tools/importers/npm-versions.ts",
+      "tools/importers/npm.ts",
+      "tools/safety/npm-evidence.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-osv",
+    "count": 2,
+    "shapes": [
+      "object"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/importers/osv.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-osv.ids",
+    "count": 2,
+    "shapes": [
+      "array"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/importers/osv.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-osv.ruleId",
+    "count": 2,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/importers/osv.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-pypi",
+    "count": 27,
+    "shapes": [
+      "object"
+    ],
+    "readers": [
+      "tools/importers/pypi-inactive.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-pypi.evidence",
+    "count": 27,
+    "shapes": [
+      "object"
+    ],
+    "readers": [
+      "tools/importers/pypi-inactive.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-pypi.statusUrl",
+    "count": 27,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "tools/importers/pypi-inactive.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-python",
+    "count": 116,
+    "shapes": [
+      "object"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/importers/pypi-inactive.ts",
+      "tools/importers/pypi.ts",
+      "tools/importers/python.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-python.endOfLifeMonth",
+    "count": 6,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "src/check-core.ts",
+      "src/registry.ts",
+      "src/result-compat.ts",
+      "src/result.ts",
+      "src/upcoming.ts",
+      "tools/accuracy/ebb-side.ts",
+      "tools/coverage/runtimes.ts",
+      "tools/pack-registry.ts",
+      "tools/site-data/pages.ts",
+      "tools/static-api/cards.ts"
+    ],
+    "derivable": null,
+    "outcome": "core field",
+    "target": "endOfLifeMonth"
+  },
+  {
+    "field": "x-python.kind",
+    "count": 116,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/importers/pypi-inactive.ts",
+      "tools/importers/pypi.ts",
+      "tools/importers/python.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-python.maximumVersion",
+    "count": 8,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/importers/python.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-python.package",
+    "count": 108,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/importers/pypi-inactive.ts",
+      "tools/importers/pypi.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-python.scheduled",
+    "count": 6,
+    "shapes": [
+      "boolean"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/importers/python.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-release-line",
+    "count": 23,
+    "shapes": [
+      "object"
+    ],
+    "readers": [],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-release-line-deadlines",
+    "count": 45,
+    "shapes": [
+      "object"
+    ],
+    "readers": [
+      "src/check-core.ts",
+      "src/evidence-gates.ts",
+      "src/forecast.ts",
+      "src/pick-version.ts",
+      "src/registry.ts",
+      "tools/accuracy/ebb-side.ts",
+      "tools/conformance-scale.ts",
+      "tools/importers/container-tags.ts",
+      "tools/importers/container.ts",
+      "tools/importers/python.ts",
+      "tools/importers/shell-1.ts",
+      "tools/issue-to-rule/correct.ts",
+      "tools/pack-registry.ts",
+      "tools/refresh-retirement.ts",
+      "tools/release-lines-audit.ts",
+      "tools/reverify.ts",
+      "tools/rule-checks/gates.ts",
+      "tools/rule-checks/machine/vendor.ts",
+      "tools/rule-checks/release-lines.ts",
+      "tools/vendor-drift/compare.ts",
+      "tools/vendor-drift/locator.ts",
+      "tools/vendor-drift/propose.ts"
+    ],
+    "derivable": null,
+    "outcome": "core field",
+    "target": "releaseLineDeadlines"
+  },
+  {
+    "field": "x-release-line-sources",
+    "count": 1,
+    "shapes": [
+      "object"
+    ],
+    "readers": [
+      "tools/source-heal/index.ts",
+      "tools/vendor-drift/locator.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-release-line.lts",
+    "count": 11,
+    "shapes": [
+      "object"
+    ],
+    "readers": [],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-release-line.releaseDate",
+    "count": 16,
+    "shapes": [
+      "object"
+    ],
+    "readers": [],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-renamed-from",
+    "count": 0,
+    "shapes": [],
+    "readers": [
+      "src/diff.ts"
+    ],
+    "derivable": null,
+    "outcome": "core field",
+    "target": "renamedFrom"
+  },
+  {
+    "field": "x-ruby",
+    "count": 1,
+    "shapes": [
+      "object"
+    ],
+    "readers": [
+      "src/recent.ts",
+      "src/registry.ts",
+      "src/upcoming.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-ruby.estimated",
+    "count": 1,
+    "shapes": [
+      "boolean"
+    ],
+    "readers": [
+      "src/recent.ts",
+      "src/upcoming.ts"
+    ],
+    "derivable": null,
+    "outcome": "core field",
+    "target": "estimated"
+  },
+  {
+    "field": "x-scala",
+    "count": 1,
+    "shapes": [
+      "object"
+    ],
+    "readers": [
+      "src/registry.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-scala.endOfLifeMonth",
+    "count": 1,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "src/check-core.ts",
+      "src/registry.ts",
+      "src/result-compat.ts",
+      "src/result.ts",
+      "src/upcoming.ts",
+      "tools/accuracy/ebb-side.ts",
+      "tools/coverage/runtimes.ts",
+      "tools/pack-registry.ts",
+      "tools/site-data/pages.ts",
+      "tools/static-api/cards.ts"
+    ],
+    "derivable": null,
+    "outcome": "core field",
+    "target": "endOfLifeMonth"
+  },
+  {
+    "field": "x-scala.kind",
+    "count": 1,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "src/registry.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-ubuntu",
+    "count": 4,
+    "shapes": [
+      "object"
+    ],
+    "readers": [
+      "src/registry.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-ubuntu.endOfLifeMonth",
+    "count": 4,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "src/check-core.ts",
+      "src/registry.ts",
+      "src/result-compat.ts",
+      "src/result.ts",
+      "src/upcoming.ts",
+      "tools/accuracy/ebb-side.ts",
+      "tools/coverage/runtimes.ts",
+      "tools/pack-registry.ts",
+      "tools/site-data/pages.ts",
+      "tools/static-api/cards.ts"
+    ],
+    "derivable": null,
+    "outcome": "core field",
+    "target": "endOfLifeMonth"
+  },
+  {
+    "field": "x-usage",
+    "count": 5,
+    "shapes": [
+      "object"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/conformance-scale.ts",
+      "tools/pack-registry.ts"
+    ],
+    "derivable": null,
+    "outcome": "keep as extension"
+  },
+  {
+    "field": "x-usage.scope",
+    "count": 5,
+    "shapes": [
+      "string"
+    ],
+    "readers": [
+      "src/registry.ts",
+      "tools/conformance-scale.ts"
+    ],
+    "derivable": null,
+    "outcome": "core field",
+    "target": "usageScope"
+  }
+]

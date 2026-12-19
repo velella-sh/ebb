@@ -137,6 +137,11 @@
     },
     {
       "id": "swift.xcode.app-store-15-through-25",
+      "releaseLineDeadlines": {
+        "15": "2025-04-24",
+        "16": "2026-04-28"
+      },
+      "calendarSequence": 1,
       "ecosystem": "swift",
       "purl": "pkg:generic/xcode",
       "vers": "vers:semver/>=15.0.0|<26.0.0",

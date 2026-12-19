@@ -25,3 +25,4 @@ These retrospective records link to decisions in the release-candidate text and 
 - [0008 · Clarify UTC day boundaries](https://velella.sh/ebb/spec/proposals/0008-calendar-days/)
 - [0009 · Verify and cache signed data releases](https://velella.sh/ebb/spec/proposals/0009-reader-verification/)
 - [0010 · Derive confidence from automated evidence verification](https://velella.sh/ebb/spec/proposals/0010-automated-evidence/)
+- [0011 · Publish optional lifecycle rule fields](https://velella.sh/ebb/spec/proposals/0011-rule-fields/)

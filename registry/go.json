@@ -867,6 +867,24 @@
     },
     {
       "id": "go.runtime.end-of-support-1.20-and-older",
+      "releaseLineDeadlines": {
+        "1.5": "2016-08-15",
+        "1.6": "2017-02-16",
+        "1.7": "2017-08-24",
+        "1.8": "2018-02-16",
+        "1.9": "2018-08-24",
+        "1.10": "2019-02-25",
+        "1.11": "2019-09-03",
+        "1.12": "2020-02-25",
+        "1.13": "2020-08-11",
+        "1.14": "2021-02-16",
+        "1.15": "2021-08-16",
+        "1.16": "2022-03-15",
+        "1.17": "2022-08-02",
+        "1.18": "2023-02-01",
+        "1.19": "2023-08-08",
+        "1.20": "2024-02-06"
+      },
       "ecosystem": "go",
       "purl": "pkg:generic/golang",
       "vers": "vers:golang/<1.21.0",
@@ -2089,6 +2107,7 @@
     },
     {
       "id": "go.api.io-ioutil.deprecated",
+      "usageScope": "source",
       "ecosystem": "go",
       "purl": "pkg:generic/golang",
       "vers": "vers:golang/>=1.16.0",
@@ -2290,6 +2309,7 @@
     },
     {
       "id": "go.godebug.asynctimerchan.removed",
+      "usageScope": "source",
       "ecosystem": "go",
       "purl": "pkg:generic/golang",
       "vers": "vers:golang/>=1.27.0",

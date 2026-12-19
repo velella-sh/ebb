@@ -214,7 +214,7 @@ export async function collectImageTags(
 
 /** A headline deadline is only exact when the product rule covers one full mapped line. */
 function linkedDeadline(rule: RegistryV2Rule, version: string, mapping: ImageMapping): string | undefined {
-  if (rule["x-release-line-deadlines"]) return deadlineForVersion(rule, version);
+  if (rule.releaseLineDeadlines ?? rule["x-release-line-deadlines"]) return deadlineForVersion(rule, version);
   const { scheme, constraints } = parseVers(rule.vers);
   const [major, minor] = version.split(".").map(Number) as [number, number];
   const first = `${major}.${mapping.precision === "major" ? 0 : minor}.0`;

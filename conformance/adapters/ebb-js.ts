@@ -58,13 +58,13 @@ function answer({ rules, query, predictions, aliases, profiles }: Request): Resp
     };
     matched.sort((a, b) => {
       const priority = lifecycleEventPrecedence.indexOf(event(a)) - lifecycleEventPrecedence.indexOf(event(b));
-      return priority || (a.deadline ?? "9999-99-99").localeCompare(b.deadline ?? "9999-99-99");
+      return priority || (matchesById.get(a.id)?.date ?? "9999-99-99").localeCompare(matchesById.get(b.id)?.date ?? "9999-99-99");
     });
     const first = matched[0];
     const response: Response = {
       status: first ? "affected" : visible.length ? "no-match" : "unknown",
       event: first ? event(first) : null,
-      deadline: first?.deadline ?? null,
+      deadline: first ? matchesById.get(first.id)?.date ?? null : null,
       matchedRuleIds: matched.map(({ id }) => id),
     };
     if (first && storedIdentity !== identity) response.matchedVia = "alias";

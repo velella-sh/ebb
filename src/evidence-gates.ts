@@ -34,8 +34,12 @@ export const commonGates = [
   "successor-valid",
 ] as const;
 
-export function evidenceGateNames(rule: { deadline?: unknown; "x-release-line-deadlines"?: unknown }) {
-  return rule.deadline || Object.keys(rule["x-release-line-deadlines"] ?? {}).length
+export function evidenceGateNames(rule: {
+  deadline?: unknown;
+  releaseLineDeadlines?: unknown;
+  "x-release-line-deadlines"?: unknown;
+}) {
+  return rule.deadline || Object.keys(rule.releaseLineDeadlines ?? rule["x-release-line-deadlines"] ?? {}).length
     ? [...commonGates, "date-on-source" as const]
     : commonGates;
 }

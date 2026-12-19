@@ -23,6 +23,70 @@
       "replacement": "ebb.data-bundle.v2",
       "announcedIn": "0.2.6",
       "removeIn": "0.2.7"
+    },
+    {
+      "schema": "schemas/rule.v2.schema.json",
+      "pointer": "/properties/x-npm/properties/package",
+      "description": "Legacy rule field x-npm.package",
+      "replacement": "Decoded purl namespace and name",
+      "announcedIn": "0.2.6",
+      "removeIn": "0.2.7"
+    },
+    {
+      "schema": "schemas/rule.v2.schema.json",
+      "pointer": "/properties/x-dart/properties/package",
+      "description": "Legacy rule field x-dart.package",
+      "replacement": "Decoded purl namespace and name",
+      "announcedIn": "0.2.6",
+      "removeIn": "0.2.7"
+    },
+    {
+      "schema": "schemas/rule.v2.schema.json",
+      "pointer": "/properties/x-github-actions/properties/action",
+      "description": "Legacy rule field x-github-actions.action",
+      "replacement": "Decoded purl namespace and name",
+      "announcedIn": "0.2.6",
+      "removeIn": "0.2.7"
+    },
+    {
+      "schema": "schemas/rule.v2.schema.json",
+      "pointer": "/properties/x-release-line-deadlines",
+      "description": "Legacy rule field x-release-line-deadlines",
+      "replacement": "releaseLineDeadlines",
+      "announcedIn": "0.2.6",
+      "removeIn": "0.2.7"
+    },
+    {
+      "schema": "schemas/rule.v2.schema.json",
+      "pointer": "/properties/x-usage/properties/scope",
+      "description": "Legacy rule field x-usage.scope",
+      "replacement": "usageScope",
+      "announcedIn": "0.2.6",
+      "removeIn": "0.2.7"
+    },
+    {
+      "schema": "schemas/rule.v2.schema.json",
+      "pointer": "/properties/x-ical/properties/sequence",
+      "description": "Legacy rule field x-ical.sequence",
+      "replacement": "calendarSequence",
+      "announcedIn": "0.2.6",
+      "removeIn": "0.2.7"
+    },
+    {
+      "schema": "schemas/rule.v2.schema.json",
+      "pointer": "/properties/x-ruby/properties/estimated",
+      "description": "Legacy rule field x-ruby.estimated",
+      "replacement": "estimated",
+      "announcedIn": "0.2.6",
+      "removeIn": "0.2.7"
+    },
+    {
+      "schema": "schemas/rule.v2.schema.json",
+      "pointer": "/properties/x-*/properties/endOfLifeMonth",
+      "description": "Legacy rule field x-*.endOfLifeMonth",
+      "replacement": "endOfLifeMonth",
+      "announcedIn": "0.2.6",
+      "removeIn": "0.2.7"
     }
   ],
   "contracts": [

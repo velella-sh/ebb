@@ -6,6 +6,10 @@ An Atom feed of these data updates is published at [`data-changelog.atom`](data-
 
 ---
 
+## Optional rule fields in 0.2.6
+
+The registry keeps both representations through 0.2.6. In 0.2.7, use `releaseLineDeadlines`, `endOfLifeMonth`, `estimated`, `usageScope` and `calendarSequence` in place of `x-release-line-deadlines`, `x-*.endOfLifeMonth`, `x-ruby.estimated`, `x-usage.scope` and `x-ical.sequence`. Read `x-npm.package`, `x-dart.package` and `x-github-actions.action` from the decoded PURL instead. Update closed-schema validators before ingesting the new data.
+
 ## V1 bundle and rule deprecations in 0.2.6
 
 Ebb 0.2.6 deprecates `ebb.data-bundle.v1` and `ebb.rule.v1` for removal in 0.2.7. Use `format: "v2"` for `ebb.data-bundle.v2` and validate rules with `rule.v2.schema.json` inside `ebb.registry.v2`. The library still defaults to v1 and warns on v1 output. Both signed bundle formats remain available during 0.2.6. [Migration notice](https://velella.sh/ebb/api-stability/#v1-retirement)

@@ -121,7 +121,7 @@ function formatDay(day: string): string {
 }
 
 function calendarSequence(rule?: RegistryV2Rule): number {
-  const sequence = rule?.["x-ical"]?.sequence;
+  const sequence = rule?.calendarSequence ?? rule?.["x-ical"]?.sequence;
   return isCalendarSequence(sequence) ? sequence : 0;
 }
 

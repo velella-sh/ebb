@@ -5,6 +5,7 @@
 
 import { BUNDLED_ECOSYSTEMS } from "./data/ecosystems.js";
 import { loadEcosystemSync } from "./data/load.js";
+import { endOfLifeMonthFromRule } from "./check-core.js";
 import type { EvidenceSource, Severity } from "./domain.js";
 import { EbbError } from "./errors.js";
 import { sameRuleIdentity } from "./purl-alias.js";
@@ -215,22 +216,14 @@ export function recent(options: RecentOptions = {}): RecentResult {
     const ruleRecord = rule as unknown as Record<string, unknown>;
     const rubyMetadata = rule["x-ruby"] as { estimated?: unknown } | undefined;
     const isEstimated = Boolean(
-      rubyMetadata?.estimated ??
+      rule.estimated ??
+        rubyMetadata?.estimated ??
         rule["x-estimated"] ??
-        ruleRecord.estimated ??
         (rule.event === "scheduled-end-of-life" && ruleRecord.tentative) ??
         false,
     );
 
-    let datePrecision: "day" | "month" | undefined;
-    for (const [key, value] of Object.entries(rule)) {
-      if (!key.startsWith("x-") || typeof value !== "object" || value === null) continue;
-      const month = (value as Record<string, unknown>).endOfLifeMonth;
-      if (typeof month === "string" && /^\d{4}-\d{2}$/.test(month)) {
-        datePrecision = "month";
-        break;
-      }
-    }
+    const datePrecision = endOfLifeMonthFromRule(rule) ? ("month" as const) : undefined;
 
     items.push({
       ruleId: rule.id,

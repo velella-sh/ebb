@@ -23,10 +23,17 @@ export function packRegistry(registry: RegistryV2, compact = compactNpmRegistry)
       event,
       ...(deadline === undefined ? {} : { deadline }),
       ...(usage === undefined ? {} : { usage }),
-      ...(rule["x-usage"] === undefined ? {} : { "x-usage": rule["x-usage"] }),
-      ...(rule["x-release-line-deadlines"] === undefined
-        ? {}
-        : { "x-release-line-deadlines": rule["x-release-line-deadlines"] }),
+      ...(rule.endOfLifeMonth && { endOfLifeMonth: rule.endOfLifeMonth }),
+      ...(rule.usageScope
+        ? { usageScope: rule.usageScope }
+        : rule["x-usage"] === undefined
+          ? {}
+          : { "x-usage": rule["x-usage"] }),
+      ...(rule.releaseLineDeadlines
+        ? { releaseLineDeadlines: rule.releaseLineDeadlines }
+        : rule["x-release-line-deadlines"] === undefined
+          ? {}
+          : { "x-release-line-deadlines": rule["x-release-line-deadlines"] }),
     };
     index.push([row, offset, length]);
     offset += length + 1;

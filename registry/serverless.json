@@ -1081,6 +1081,7 @@
     },
     {
       "id": "serverless.aws-lambda.nodejs22.x",
+      "calendarSequence": 1,
       "ecosystem": "serverless",
       "purl": "pkg:generic/aws-lambda-runtime/nodejs22.x",
       "vers": "vers:semver/*",
@@ -18533,6 +18534,11 @@
     },
     {
       "id": "serverless.azure-app-service.python-below-3-10",
+      "releaseLineDeadlines": {
+        "3.8": "2024-10-01",
+        "3.9": "2025-10-01"
+      },
+      "calendarSequence": 1,
       "ecosystem": "serverless",
       "purl": "pkg:generic/azure-app-service/python",
       "vers": "vers:semver/<3.10.0",
@@ -19228,6 +19234,11 @@
     },
     {
       "id": "serverless.azure-app-service.dotnet-below-6-0",
+      "releaseLineDeadlines": {
+        "3.0": "2020-03-03",
+        "3.1": "2022-12-13",
+        "5.0": "2022-05-10"
+      },
       "ecosystem": "serverless",
       "purl": "pkg:generic/azure-app-service/dotnet",
       "vers": "vers:semver/<6.0.0",
@@ -20118,6 +20129,9 @@
     },
     {
       "id": "serverless.azure-app-service.java-7-and-older",
+      "releaseLineDeadlines": {
+        "7": "2022-07-29"
+      },
       "ecosystem": "serverless",
       "purl": "pkg:generic/azure-app-service/java",
       "vers": "vers:semver/<8.0.0",
