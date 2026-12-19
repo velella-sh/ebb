@@ -1,7 +1,7 @@
 {
   "schemaVersion": "ebb.metrics.v1",
-  "measuredAt": "2026-12-19T21:12:25.217Z",
-  "commit": "322f40377732c855f5a15a0505b6de12cc4187e3",
+  "measuredAt": "2026-12-19T21:34:02.608Z",
+  "commit": "554f8baf394b61e011f9c4e8c2e48aee8f50893f",
   "unit": "One rule per assembled registry. Counts describe recorded precision. Estimated days are separate from exact days.",
   "baseline": {
     "tag": "v0.2.7",
@@ -217,7 +217,7 @@
       "exactDay": 1303,
       "estimatedDay": 1,
       "month": 29,
-      "noDeadline": 1731,
+      "noDeadline": 1732,
       "unresolved": 0
     },
     "byEcosystem": {
@@ -372,7 +372,7 @@
         "exactDay": 17,
         "estimatedDay": 1,
         "month": 0,
-        "noDeadline": 1,
+        "noDeadline": 2,
         "unresolved": 0
       },
       "rust": {
@@ -433,7 +433,7 @@
       "npm.package.left-pad.deprecated"
     ]
   },
-  "review": "Three previously undated Google runtimes have a decommission month. The preceding day-level column describes deprecation. No exact decommission day is established. Other absence flags remain as recorded.",
+  "review": "Three previously undated Google runtimes have a decommission month. The preceding day-level column describes deprecation. No exact decommission day is established. Other absence flags remain as recorded. Since v0.2.7, #2467 also added the undated Paperclip rule in Ruby.",
   "items": [
     {
       "id": "container.host-ubuntu.eol-22.04",
