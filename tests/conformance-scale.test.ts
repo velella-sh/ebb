@@ -4,6 +4,7 @@ import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import { readRegistries, syntheticRegistries } from "../bench/fixtures/scale.js";
 import { asOf } from "../src/index.js";
 import { type RegistryV2Rule } from "../src/registry.js";
 import { buildScaleProfile, readScaleDefinition } from "../tools/conformance-scale.js";
@@ -29,6 +30,13 @@ test("the scale profile is deterministic", () => {
   const first = buildScaleProfile(".");
   const second = buildScaleProfile(".");
   assert.deepEqual(first.vectors, second.vectors);
+  const projected = syntheticRegistries(readRegistries(), 100_000);
+  for (const [ecosystem, registry] of projected) {
+    assert.deepEqual(
+      first.registries.get(ecosystem)?.rules.map((r) => r.id),
+      registry.rules.map((r) => r.id),
+    );
+  }
   assert.equal(
     [...first.registries.values()].reduce((sum, { rules }) => sum + rules.length, 0),
     100_000,
@@ -44,6 +52,9 @@ test("the TS reader passes the scale profile from the built asset", async (t) =>
   execFileSync("tar", ["-xzf", join(temp, archive), "-C", temp, "conformance/profiles"]);
   const directory = join(temp, "conformance/profiles/scale");
   const vectors = JSON.parse(await readFile(join(directory, "vectors.json"), "utf8")) as Vectors;
+  const definition = readScaleDefinition(".");
+  assert.equal(vectors.profile, definition.profile);
+  assert.equal(vectors.vectors.length, definition.samples);
   const registries = new Map<string, { schemaVersion: string; ecosystem: string; rules: RegistryV2Rule[] }>();
   for (const name of (await readdir(directory)).filter((file) => file !== "vectors.json")) {
     registries.set(name.replace(/\.json$/u, ""), JSON.parse(await readFile(join(directory, name), "utf8")));
@@ -55,12 +66,13 @@ test("the TS reader passes the scale profile from the built asset", async (t) =>
   for (const rule of rules.values()) byPurl.set(rule.purl, [...(byPurl.get(rule.purl) ?? []), rule]);
   for (const { id, query, expected } of vectors.vectors) {
     const result = asOf(query.asOf, { rules: byPurl.get(query.purl) ?? [] }).check(query.purl, query.version);
-    assert.equal(expected.status, "affected", id);
+    assert.equal(result.matches.length ? "affected" : "no-match", expected.status, id);
     assert.deepEqual(
       result.matches.map((match) => match.ruleId),
       expected.matchedRuleIds,
       id,
     );
-    assert.equal(rules.get(expected.matchedRuleIds[0] as string)?.event, expected.event, id);
+    assert.equal(rules.get(result.matches[0]!.ruleId)?.event, expected.event, id);
+    assert.equal(result.matches[0]?.date, expected.deadline, id);
   }
 });

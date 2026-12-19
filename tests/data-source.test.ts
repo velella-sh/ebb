@@ -84,6 +84,8 @@ test("old full bundles can still be pinned without importing newer infrastructur
     verifySignature,
   });
   assert.equal(data.info.source, "pinned");
+  assert.deepEqual(data.registryOwners?.("pkg:maven/com.android.billingclient/billing"), ["android"]);
+  assert.equal(data.registryOwners?.("pkg:npm/unknown-test-package"), undefined);
   assert.deepEqual(data.readSync(infrastructure), {
     schemaVersion: "ebb.registry.v2",
     ecosystem: "infrastructure",
