@@ -1,9 +1,10 @@
 import { createHash } from "node:crypto";
 import { toolWorkspace } from "../tool-workspace.js";
 import assert from "node:assert/strict";
+import { contribution } from "../../tools/contrib/proof.js";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { evaluate, renderReport, type ReadinessInput } from "../../tools/release/ready.js";
+import { coverageTotals, evaluate, renderReport, type ReadinessInput } from "../../tools/release/ready.js";
 
 const scorecard = JSON.parse(readFileSync("metrics/scorecard/latest.json", "utf8")) as { date: string };
 const now = Date.parse(scorecard.date) + 1000;
@@ -74,6 +75,90 @@ test("unreadable facts never count as passing", () => {
   assert.equal(report.ready, false);
 });
 
+test("0.2.6 permits only the three approved deferrals and the open verification issue", () => {
+  const keys = JSON.parse(readFileSync("tools/release/acceptance.json", "utf8")).keys.filter(
+    (k: { epic: number }) => k.epic >= 2295 && k.epic <= 2304,
+  );
+  assert.equal(keys.length, 10);
+  const input = {
+    ...ready,
+    version: "0.2.6",
+    keys,
+    closedEpics: keys.map((k: { epic: number }) => k.epic),
+    milestone: { state: "open", openIssues: 1, onlyReleaseCheck: true },
+    mainChecks: [{ name: "check (node 24)", conclusion: "success" }],
+    publicEvidence: ["contrib-merge-8", "issue-to-rule-7", "repo-autopilot-7", "milestone-debt-6"].map((id) => ({
+      id,
+      ok: true,
+      detail: "ok",
+    })),
+  };
+  const report = evaluate({ ...input, publicEvidence: input.publicEvidence.slice(-1) });
+  assert.equal(report.ready, true);
+  assert.deepEqual(
+    report.epics
+      .filter((e) => e.status === "deferred")
+      .map((e) => e.epic)
+      .sort(),
+    [2295, 2297, 2303],
+  );
+  for (const issue of [2312, 2453, 2454]) assert.match(renderReport(report), new RegExp("0.2.7.*#" + issue));
+  const next = { ...input, version: "0.2.7", milestone: { state: "closed", openIssues: 0 } };
+  assert.equal(evaluate(next).ready, true);
+  for (const proof of next.publicEvidence.slice(0, 3)) {
+    assert.equal(evaluate({ ...next, publicEvidence: next.publicEvidence.filter((c) => c !== proof) }).ready, false);
+  }
+  for (const patch of [
+    { milestone: { ...input.milestone, onlyReleaseCheck: false } },
+    { milestone: { ...input.milestone, openIssues: 2 } },
+    { mainChecks: [{ name: "check (node 24)", conclusion: "skipped" }] },
+    { scorecard: { ...scorecard, checks: [{ name: "Dangerous-Workflow", score: 9 }] } },
+    { scorecard: { ...scorecard, checks: [] } },
+    { closedEpics: [2295] },
+    { publicEvidence: [] },
+    { keys: keys.slice(1) },
+  ])
+    assert.equal(evaluate({ ...input, ...patch }).ready, false);
+});
+
+test("CI coverage totals include each source and require branch measurements", () => {
+  assert.deepEqual(coverageTotals("LF:3\nLH:2\nBRF:2\nBRH:1\nLF:5\nLH:3"), { LF: 8, LH: 5, BRF: 2, BRH: 1 });
+  assert.throws(() => coverageTotals("LF:3\nLH:1"));
+});
+
+test("outside proof binds the rule and workflow links to an unreverted independent merge", () => {
+  const repo = "https://github.com/velella-sh/ebb";
+  const row = {
+    sha: "a".repeat(40),
+    at: 1,
+    author: 42,
+    ids: ["example"],
+    outside: true,
+    number: 123,
+    inspection: 1,
+    verification: 2,
+  };
+  const proof = {
+    merge: row.sha,
+    pull: repo + "/pull/123",
+    inspection: repo + "/actions/runs/1",
+    verification: repo + "/actions/runs/2",
+    packedRun: repo + "/actions/runs/3",
+    packed: { ruleId: "example" },
+  };
+  const history = { merged: [row], reverted: new Map<string, number>() };
+  assert.equal(contribution("first", history, proof).ruleId, "example");
+  assert.throws(() => contribution("issues", history, proof));
+  const issueHistory = { ...history, merged: [{ ...row, issue: 22, product: true }] };
+  assert.equal(contribution("issues", issueHistory, { ...proof, issue: repo + "/issues/22" }).ruleId, "example");
+  assert.throws(() => contribution("first", issueHistory, proof));
+  assert.throws(() => contribution("first", history, { ...proof, packed: { ruleId: "other" } }));
+  assert.throws(() => contribution("first", history, { ...proof, verification: proof.inspection }));
+  assert.throws(() => contribution("first", { ...history, merged: [{ ...row, outside: false }] }, proof));
+  history.reverted.set(row.sha, 2);
+  assert.throws(() => contribution("first", history, proof));
+});
+
 test("the release CLIs carry the readiness decision through preparation, acceptance and recording", (t) => {
   const { write, read, run, env } = toolWorkspace(t);
   const day = new Date().toISOString().slice(0, 10);
@@ -121,10 +206,33 @@ esac`,
   json("metrics/growth/integrations.json", []);
   json("metrics/growth/releases.json", []);
   env.GITHUB_RUN_ID = "42";
+  const recordArgs = ["0.2.6", "candidate.tgz", "2026.12.14", "evidence", "v0.2.6"];
+  assert.equal(run("release/record", ...recordArgs).status, 1);
+  json("metrics/scorecard/after-0.2.6.json", {
+    date: day,
+    repo: { commit: "abc" },
+    score: 8,
+    checks: [{ name: "Dangerous-Workflow", score: 10 }],
+  });
+  env.EBB_VERIFICATION_DIR = "verified";
+  json("verified/readiness.md.json", { ready: true, version: "0.2.6" });
+  const timing = {
+    mainCI: { commit: "abc", run: "https://github.com/velella-sh/ebb/actions/runs/123" },
+    coverage: { LF: 8, LH: 6, BRF: 2, BRH: 1 },
+  };
+  json("verified/verification.json", {
+    ok: true,
+    acceptance: [{ key: "tests-tidy-6", detail: JSON.stringify(timing) }],
+  });
+  json("verified/v0.2.6.json", [{ name: "sample", digest: "sha256:example" }]);
+  json("verified/data-v2026.12.14.json", [{ name: "bundle", digest: "sha256:data" }]);
   const record = run("release/record", "0.2.6", "candidate.tgz", "2026.12.14", "evidence", "v0.2.6");
   assert.equal(record.status, 0, record.stderr);
   const evidence = JSON.parse(read("evidence"));
   assert.equal(evidence.rules.total, 2);
+  assert.deepEqual(evidence.coverage, timing.coverage);
+  assert.equal(evidence.dangerousWorkflow, 10);
+  assert.equal(evidence.assets.data[0].name, "bundle");
   assert.equal(evidence.commit, "abc");
   assert.match(evidence.ciLinks[0], /runs\/42$/);
   assert.equal(evidence.tarballSha256, createHash("sha256").update("sample").digest("hex"));

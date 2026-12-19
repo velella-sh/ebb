@@ -62,7 +62,14 @@ async function main(args: string[]): Promise<void> {
     if (error.code !== "ENOENT") throw error;
     return null;
   });
-  const score = scorecard ? (JSON.parse(scorecard) as { score: number; date: string; repo: { commit: string } }) : null;
+  const score = scorecard
+    ? (JSON.parse(scorecard) as {
+        score: number;
+        date: string;
+        repo: { commit: string };
+        checks: { name: string; score: number }[];
+      })
+    : null;
   const commit = execFileSync("git", ["rev-parse", `refs/tags/${tag}^{commit}`], { encoding: "utf8" }).trim();
   const safety = JSON.parse(await readFile("metrics/safety/summary.json", "utf8")) as {
     baselineDisagreements: number;
@@ -87,6 +94,27 @@ async function main(args: string[]): Promise<void> {
     ],
     recordedAt: new Date().toISOString(),
   };
+  if (version === "0.2.6") {
+    const directory = process.env.EBB_VERIFICATION_DIR;
+    const dangerousWorkflow = score?.checks.find((c) => c.name === "Dangerous-Workflow")?.score;
+    if (!score || score.score < 7 || dangerousWorkflow !== 10) throw Error("Missing passing post-release Scorecard");
+    if (!directory) throw Error("Missing release verification artifact");
+    const load = (file: string) => JSON.parse(readFileSync(directory + "/" + file + ".json", "utf8"));
+    const verification = load("verification");
+    const readiness = load("readiness.md");
+    const ci = JSON.parse(verification.acceptance.find((r: { key: string }) => r.key === "tests-tidy-6").detail);
+    if (!verification.ok || !readiness.ready || readiness.version !== version || ci.mainCI.commit !== commit)
+      throw Error("Release verification does not match tag");
+    evidence.ciLinks.push(ci.mainCI.run);
+    Object.assign(evidence, {
+      readiness,
+      verification,
+      coverage: ci.coverage,
+      mainCI: ci.mainCI,
+      assets: { software: load(tag), data: load("data-v" + dataVersion) },
+      dangerousWorkflow,
+    });
+  }
   writeFileSync(reportOut, reportFor(evidence));
   const integrations = metricItems(await readFile("metrics/growth/integrations.json", "utf8")) as { status: string }[];
   const snapshot = await growthSnapshot(

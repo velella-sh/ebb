@@ -46,6 +46,23 @@ test("conformance recovery requires a successful tagged release and an absent ar
 test("release evidence records the Scorecard without editing the README", async () => {
   const { jobs } = await load("release-verify");
   const script = jobs.record.steps.map((s: { run?: string }) => s.run ?? "").join("\n");
-  assert.match(script, /metrics\/scorecard\/after-0\.2\.5\.json/);
+  assert.match(script, /metrics\/scorecard\/after-\$VERSION\.json/);
   assert.doesNotMatch(script, /README\.md/);
+});
+
+test("0.2.6 requires public evidence before tagging, publishing and signing the report", async () => {
+  const { jobs } = await load("release-prepare");
+  const names = jobs.tag.steps.map((s: { name: string }) => s.name);
+  assert.ok(names.includes("Check the merged release candidate"));
+  assert.ok(names.indexOf("Check the merged release candidate") < names.indexOf("Tag and start the release"));
+  const release = await load("release");
+  const commands = release.jobs.prepare.steps.map((s: { run: string }) => s.run).join("\n");
+  assert.match(commands, /ready\.js v0\.2\.6[\s\S]+accept\.js .*npm-release\/velella-ebb-0\.2\.6\.tgz/);
+  const verify = await load("release-verify");
+  assert.ok(verify.jobs.record.needs.includes("outside-action"));
+  const close = verify.jobs["close-milestone"];
+  assert.deepEqual(close.needs, ["verify", "record"]);
+  assert.deepEqual(close.permissions, { issues: "write" });
+  assert.match(close.if, /needs.record.result == 'success'/);
+  assert.match(JSON.stringify(verify.jobs.record.steps), /Dangerous-Workflow/);
 });

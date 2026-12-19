@@ -1,6 +1,6 @@
 /** Verify the published release from a clean directory. Success is reported only when every step passes. */
 import { spawnSync } from "node:child_process";
-import { mkdtempSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -107,6 +107,10 @@ function main(args: string[]): void {
   const clean = mkdtempSync(join(tmpdir(), "ebb-verify-"));
   spawnSync("npm", ["init", "-y"], { cwd: clean, stdio: "ignore" });
   const outcome = verify(steps(version, repository, `v${version}`, clean), exec);
+  if (version === "0.2.6" && outcome.ok) {
+    const acceptance = JSON.parse(readFileSync(join(clean, "acceptance.json"), "utf8"));
+    Object.assign(outcome, { acceptance });
+  }
   writeFileSync(out, `${JSON.stringify(outcome, null, 2)}\n`);
   for (const r of outcome.results.filter((x) => !x.ok)) console.error(`${r.name}: ${r.detail}`);
   if (!outcome.ok) process.exitCode = 1;

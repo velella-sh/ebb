@@ -32,6 +32,8 @@ jobs:
     timeout-minutes: 20
     permissions:
       contents: read
+      issues: read
+      checks: read
     outputs:
       version: ${{ steps.next.outputs.version }}
     steps:
@@ -55,13 +57,16 @@ jobs:
           MILESTONE: ${{ github.event.milestone.title || inputs.milestone }}
       - name: Compute readiness
         env:
+          MILESTONE: ${{ steps.next.outputs.milestone }}
           GH_TOKEN: ${{ github.token }}
         run: |
           status=0
-          node dist/tools/release/ready.js "${{ steps.next.outputs.milestone }}" "$RUNNER_TEMP/readiness.md" || status=$?
+          test "$MILESTONE" = "v${{ steps.next.outputs.version }}"
+          node dist/tools/release/ready.js "$MILESTONE" "$RUNNER_TEMP/readiness.md" || status=$?
           cat "$RUNNER_TEMP/readiness.md" >> "$GITHUB_STEP_SUMMARY"
           exit "$status"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: always()
         with:
           name: readiness
           path: |
@@ -129,6 +134,7 @@ jobs:
       contents: write
       actions: write
       checks: read
+      issues: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -161,6 +167,20 @@ jobs:
           done
           echo "::error::Checks did not finish on $GITHUB_SHA."
           exit 1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        if: steps.version.outputs.tag == 'true' && steps.version.outputs.version == '0.2.6'
+        with:
+          node-version: '24'
+      - name: Require the 0.2.6 roadmap and public evidence before tagging
+        if: steps.version.outputs.tag == 'true' && steps.version.outputs.version == '0.2.6'
+        run: npm ci && npm run build --silent
+      - name: Check the merged release candidate
+        if: steps.version.outputs.tag == 'true' && steps.version.outputs.version == '0.2.6'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          trap 'cat "$RUNNER_TEMP/readiness.md" >> "$GITHUB_STEP_SUMMARY"' EXIT
+          node dist/tools/release/ready.js v0.2.6 "$RUNNER_TEMP/readiness.md"
       - name: Tag and start the release
         if: steps.version.outputs.tag == 'true'
         env:

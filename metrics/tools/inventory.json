@@ -514,6 +514,7 @@
     {
       "path": "tools/contrib/author.ts",
       "callers": [
+        "tools/contrib/proof.ts",
         "tests/contrib/author.test.ts",
         "tools/contrib/merge.ts",
         "tools/contrib/stamp.ts",
@@ -594,6 +595,9 @@
     {
       "path": "tools/contrib/proof.ts",
       "callers": [
+        "tests/release/ready.test.ts",
+        "tools/release/ready.ts",
+        "tools/release/acceptance.json",
         "tools/contrib/weekly.ts"
       ],
       "folder": "tools/contrib",
@@ -3609,6 +3613,7 @@
     {
       "path": "tools/release/accept.ts",
       "callers": [
+        ".github/workflows/release.yml",
         "tests/release/accept.test.ts",
         "tools/release/verify-published.ts"
       ],
@@ -3728,6 +3733,8 @@
     {
       "path": "tools/release/ready.ts",
       "callers": [
+        ".github/workflows/release.yml",
+        "tools/release/acceptance.json",
         ".github/workflows/release-prepare.yml",
         ".github/workflows/release-verify.yml",
         "tests/release/ready.test.ts",

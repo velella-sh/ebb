@@ -1,7 +1,10 @@
 /** Compute release readiness from public state only. Nothing here reads a value that a person must fill in. */
 import { execFileSync } from "node:child_process";
-import { readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { mkdtempSync, rmSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import { contribution } from "../contrib/proof.js";
 import { releaseFailures } from "../scorecard/watch.js";
 
 export interface AcceptanceKey {
@@ -37,13 +40,14 @@ export interface ReadinessReport {
 export interface ReadinessInput {
   version: string;
   now: number;
-  milestone: { state: string; openIssues: number } | null;
+  milestone: { state: string; openIssues: number; onlyReleaseCheck?: boolean } | null;
   mainChecks: { name: string; conclusion: string | null }[] | null;
   scorecard: unknown;
   apiCheckPassed: boolean | null;
   safety: { weekEnding: string; quarantines: number; importersOff: number } | null;
   precision: { baselineDisagreements: number; candidateDisagreements: number } | null;
   recoveryProof: RecoveryProof | null;
+  publicEvidence?: Condition[];
   closedEpics: number[];
   keys: AcceptanceKey[];
 }
@@ -66,7 +70,7 @@ function scorecardCondition(raw: unknown, now: number): Condition {
     score: value.score,
     date: value.date,
     commit: typeof value.commit === "string" ? value.commit : "",
-    checks: [],
+    checks: Array.isArray(value.checks) ? value.checks.filter(Boolean) : [],
   };
   const failures = releaseFailures(snapshot, now);
   return {
@@ -76,22 +80,33 @@ function scorecardCondition(raw: unknown, now: number): Condition {
   };
 }
 
+// Approved in #2370 for 0.2.6 only. Keep these rows visible in the signed report.
+const deferredTo027 = new Map([
+  [2295, { key: "contrib-merge-8", issue: 2312 }],
+  [2297, { key: "issue-to-rule-7", issue: 2454 }],
+  [2303, { key: "repo-autopilot-7", issue: 2453 }],
+]);
+
 export function evaluate(input: ReadinessInput): ReadinessReport {
   const { milestone, mainChecks, safety, precision } = input;
   const conditions: Condition[] = [];
 
-  conditions.push(
-    milestone === null
-      ? missing("milestone-closed", "The milestone")
-      : {
-          id: "milestone-closed",
-          ok: milestone.state === "closed" && milestone.openIssues === 0,
-          detail:
-            milestone.state === "closed"
-              ? "The milestone is closed."
-              : `The milestone is ${milestone.state} with ${milestone.openIssues} open issues.`,
-        },
-  );
+  const candidate = input.version === "0.2.6";
+  if (candidate && milestone?.state === "open" && milestone.openIssues === 1 && milestone.onlyReleaseCheck) {
+    conditions.push({ id: "roadmap", ok: true, detail: "Only release verification #2370 remains open." });
+  } else
+    conditions.push(
+      milestone === null
+        ? missing("milestone-closed", "The milestone")
+        : {
+            id: "milestone-closed",
+            ok: milestone.state === "closed" && milestone.openIssues === 0,
+            detail:
+              milestone.state === "closed"
+                ? "The milestone is closed."
+                : `The milestone is ${milestone.state} with ${milestone.openIssues} open issues.`,
+          },
+    );
 
   if (mainChecks === null || mainChecks.length === 0) conditions.push(missing("main-green", "The checks on main"));
   else {
@@ -103,6 +118,23 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
     });
   }
 
+  if (candidate) {
+    const ci = mainChecks?.find((c) => c.name === "check (node 24)" && c.conclusion === "success");
+    conditions.push({
+      id: "npm-check",
+      ok: !!ci,
+      detail: ci ? "Node 24 check passed on main." : "Missing successful Node 24 check on main.",
+    });
+    conditions.push(
+      input.publicEvidence?.find((c) => c.id === "milestone-debt-6") ??
+        missing("milestone-debt-6", "The 0.2.1 milestone"),
+    );
+  }
+  if (input.version === "0.2.7") {
+    for (const { key: id } of deferredTo027.values()) {
+      conditions.push(input.publicEvidence?.find((c) => c.id === id) ?? missing(id, "Public evidence for " + id));
+    }
+  }
   conditions.push(scorecardCondition(input.scorecard, input.now));
 
   conditions.push(
@@ -161,6 +193,16 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
 
   const closed = new Set(input.closedEpics);
   const epics: EpicRow[] = input.keys.map((k) => {
+    const deferral = candidate ? deferredTo027.get(k.epic) : undefined;
+    if (deferral?.key === k.key)
+      return {
+        epic: k.epic,
+        key: k.key,
+        status: "deferred",
+        reason: `Approved in #2370 for 0.2.7. Tracked in #${deferral.issue}.`,
+      };
+    const evidence = conditions.find((c) => c.id === k.key);
+    if (evidence && !evidence.ok) return { epic: k.epic, key: k.key, status: "deferred", reason: evidence.detail };
     if (!closed.has(k.epic)) return { epic: k.epic, key: k.key, status: "deferred", reason: "Epic is not closed." };
     if (!k.run?.length)
       return { epic: k.epic, key: k.key, status: "deferred", reason: "No runnable check is defined." };
@@ -170,6 +212,24 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
     return { epic: k.epic, key: k.key, status: "usable", reason };
   });
 
+  if (candidate || input.version === "0.2.7") {
+    const required = candidate ? Array.from({ length: 10 }, (_, i) => 2295 + i) : [...deferredTo027.keys()];
+    const pending = required.filter((id) => {
+      const row = epics.find((e) => e.epic === id);
+      const followUp = deferredTo027.get(id);
+      if (followUp) return row?.key !== followUp.key || (!candidate && row.status !== "usable");
+      return row?.status !== "usable";
+    });
+    conditions.push({
+      id: "acceptance",
+      ok: !pending.length,
+      detail: pending.length
+        ? "Pending epics " + pending.join(", ")
+        : candidate
+          ? "Seven cases required. Three approved deferrals to 0.2.7."
+          : "All three deferred cases are available.",
+    });
+  }
   return { ready: conditions.every((c) => c.ok), version: input.version, conditions, epics };
 }
 
@@ -203,23 +263,61 @@ const attempt = <T>(read: () => T): T | null => {
 
 /** Read the public facts for the next patch version. */
 export function collect(now: number, milestoneTitle: string, repository: string): ReadinessInput {
-  const version = (JSON.parse(readFileSync("package.json", "utf8")) as { version: string }).version;
-  const keys = (JSON.parse(readFileSync("tools/release/acceptance.json", "utf8")) as { keys: AcceptanceKey[] }).keys;
+  const version = milestoneTitle.replace(/^v/, "");
+  const allKeys = (JSON.parse(readFileSync("tools/release/acceptance.json", "utf8")) as { keys: AcceptanceKey[] }).keys;
+  const keys = allKeys.filter((k) => {
+    if (version === "0.2.6") return k.epic >= 2295 && k.epic <= 2304;
+    if (deferredTo027.has(k.epic)) return version === "0.2.7";
+    return k.epic < 2295 || k.epic === 2298 || k.epic === 2299;
+  });
+  const publicEvidence: Condition[] = [];
+  if (version === "0.2.7") {
+    for (const [kind, id] of [
+      ["first", "contrib-merge-8"],
+      ["issues", "issue-to-rule-7"],
+    ] as const) {
+      const proof = attempt(() => contribution(kind));
+      publicEvidence.push({
+        id,
+        ok: !!proof,
+        detail: proof
+          ? proof.pull + " " + proof.ruleId
+          : "Waiting for verified outside evidence in metrics/contrib/" + kind + ".json.",
+      });
+    }
+  }
+  if (version === "0.2.6" || version === "0.2.7") {
+    const [path, id] =
+      version === "0.2.6"
+        ? (["milestones/6", "milestone-debt-6"] as const)
+        : (["issues/2453", "repo-autopilot-7"] as const);
+    const closed = attempt(() => (gh("api", `repos/${repository}/${path}`) as { state: string }).state) === "closed";
+    publicEvidence.push({ id, ok: closed, detail: path + (closed ? " is closed." : " has no confirmed closure.") });
+  }
   const milestone = attempt(() => {
     const all = gh("api", `repos/${repository}/milestones?state=all&per_page=100`) as {
+      number: number;
       title: string;
       state: string;
       open_issues: number;
     }[];
     const found = all.find((m) => m.title === milestoneTitle);
-    return found ? { state: found.state, openIssues: found.open_issues } : null;
+    if (!found) return null;
+    const onlyReleaseCheck =
+      version === "0.2.6" &&
+      found.open_issues === 1 &&
+      (gh("api", `repos/${repository}/issues?milestone=${found.number}&state=open`) as { number: number }[])[0]
+        ?.number === 2370;
+    return { state: found.state, openIssues: found.open_issues, onlyReleaseCheck };
   });
   const mainChecks = attempt(() => {
     const head = gh("api", `repos/${repository}/commits/main`) as { sha: string };
     const runs = gh("api", `repos/${repository}/commits/${head.sha}/check-runs?per_page=100`) as {
-      check_runs: { name: string; conclusion: string | null }[];
+      check_runs: { html_url: string; name: string; conclusion: string | null }[];
     };
-    return runs.check_runs;
+    return runs.check_runs.filter(
+      (r) => !process.env.GITHUB_RUN_ID || !r.html_url.includes("/actions/runs/" + process.env.GITHUB_RUN_ID + "/"),
+    );
   });
   const scorecard = attempt(() => JSON.parse(readFileSync("metrics/scorecard/latest.json", "utf8")) as unknown);
   const apiCheckPassed = attempt(() => {
@@ -242,15 +340,85 @@ export function collect(now: number, milestoneTitle: string, repository: string)
     safety,
     precision: safety,
     recoveryProof,
+    publicEvidence,
     closedEpics,
     keys,
   };
+}
+
+export function coverageTotals(lcov: string) {
+  const totals = { LF: 0, LH: 0, BRF: 0, BRH: 0 };
+  for (const line of lcov.split("\n")) {
+    const match = /^(LF|LH|BRF|BRH):(\d+)$/.exec(line);
+    if (match) totals[match[1] as keyof typeof totals] += Number(match[2]);
+  }
+  if (!totals.LF || !totals.BRF || totals.LH > totals.LF || totals.BRH > totals.BRF) throw Error("Invalid CI coverage");
+  return totals;
+}
+
+function checkEvidence(key: string, repository: string) {
+  if (key === "milestone-debt-6") {
+    const milestone = gh("api", `repos/${repository}/milestones/6`) as { state: string; title: string };
+    if (milestone.title !== "0.2.1" || milestone.state !== "closed") throw Error("0.2.1 is not closed");
+    return milestone.title + " closed";
+  }
+  if (key !== "tests-tidy-6") throw Error("Unknown release evidence key");
+  const commit = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+  const runs = gh(
+    "run",
+    "list",
+    "--repo",
+    repository,
+    "--workflow",
+    "ci.yml",
+    "--branch",
+    "main",
+    "--event",
+    "push",
+    "--commit",
+    commit,
+    "--status",
+    "success",
+    "--json",
+    "databaseId",
+  ) as { databaseId: number }[];
+  const id = runs[0]?.databaseId;
+  if (!id) throw Error("No successful main CI run for " + commit);
+  const dir = mkdtempSync(join(tmpdir(), "ebb-ci-"));
+  try {
+    execFileSync("gh", [
+      "run",
+      "download",
+      String(id),
+      "--repo",
+      repository,
+      "-n",
+      "after-tidy",
+      "-n",
+      "module-coverage",
+      "-D",
+      dir,
+    ]);
+    const { mainCI } = JSON.parse(readFileSync(join(dir, "after-tidy/after-tidy.json"), "utf8"));
+    if (mainCI?.commit !== commit || !(mainCI.node24CheckStepSeconds > 0))
+      throw Error("Missing main timing for " + commit);
+    return JSON.stringify({
+      mainCI,
+      coverage: coverageTotals(readFileSync(join(dir, "module-coverage/lcov.info"), "utf8")),
+    });
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 }
 
 async function main(args: string[]): Promise<void> {
   const [milestone, out] = args;
   if (!milestone || !out) throw new Error("Usage: ready.ts <milestone-title> <report-file>");
   const repository = process.env["GITHUB_REPOSITORY"] ?? "velella-sh/ebb";
+  if (milestone === "--evidence") {
+    console.log(checkEvidence(out, repository));
+    return;
+  }
   const report = evaluate(collect(Date.now(), milestone, repository));
   writeFileSync(out, renderReport(report));
   writeFileSync(`${out}.json`, `${JSON.stringify(report, null, 2)}\n`);
