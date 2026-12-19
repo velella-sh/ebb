@@ -10,7 +10,7 @@ const fixtures: Record<string, string> = {
   "sbom.syft.json": "tests/fixtures/grype/image-syft.json",
   "report.json": "tests/fixtures/trivy/image-report.json",
   "lifecycle.json": "examples/declaration/standalone/lifecycle.json",
-  "registry.json": "registry/npm.json",
+  "registry.json": "registry/nodejs.json",
 };
 
 export function installTerminalFixtures(root: string, cwd: string): void {
