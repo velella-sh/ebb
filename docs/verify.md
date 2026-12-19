@@ -11,6 +11,7 @@ Ebb publishes and signs lifecycle data separately from the npm package. The data
 
 - Compare the [depth-first review](depth-review.md) with the tagged registries and candidate evidence using the replay command on that page.
 - Confirm that the [public report](https://velella.sh/ebb/depth-review/) matches the generated page after deployment.
+- Check the [decision log](https://github.com/velella-sh/ebb/blob/main/DECISIONS.md#depth-first-roadmap-review) for the owner's decision and rationale before closing the review.
 
 ## Verify the published snapshot and release log
 

@@ -50,5 +50,7 @@ test("release verification links the reproducible public report", () => {
   assert.ok(page.includes("permalink: /depth-review/"));
   const checklist = read("docs/verify.md");
   assert.ok(checklist.includes("(depth-review.md)"));
+  assert.ok(checklist.includes("DECISIONS.md#depth-first-roadmap-review"));
+  assert.ok(read("DECISIONS.md").includes("(docs/depth-review.md)"));
   assert.ok(checklist.includes("(https://velella.sh/ebb/depth-review/)"));
 });
