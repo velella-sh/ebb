@@ -6865,6 +6865,25 @@
     {
       "file": "conformance-asset.yml",
       "triggers": {
+        "workflow_dispatch": {
+          "inputs": {
+            "tag": {
+              "description": "Published version tag to recover",
+              "required": true,
+              "type": "string"
+            },
+            "commit": {
+              "description": "Full commit SHA of the tag",
+              "required": true,
+              "type": "string"
+            },
+            "release_run": {
+              "description": "Successful tagged Release run that tested the archive",
+              "required": true,
+              "type": "string"
+            }
+          }
+        },
         "workflow_call": {
           "inputs": {
             "tag": {
@@ -6899,6 +6918,7 @@
         },
         "publish": {
           "permissions": {
+            "actions": "read",
             "contents": "write",
             "id-token": "write",
             "attestations": "write"
@@ -21102,6 +21122,7 @@
         },
         "conformance-asset": {
           "permissions": {
+            "actions": "read",
             "contents": "write",
             "id-token": "write",
             "attestations": "write"
