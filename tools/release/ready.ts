@@ -80,6 +80,13 @@ function scorecardCondition(raw: unknown, now: number): Condition {
   };
 }
 
+// Approved in #2370 for 0.2.6 only. Keep these rows visible in the signed report.
+const deferredTo027 = new Map([
+  [2295, { key: "contrib-merge-8", issue: 2312 }],
+  [2297, { key: "issue-to-rule-7", issue: 2454 }],
+  [2303, { key: "repo-autopilot-7", issue: 2453 }],
+]);
+
 export function evaluate(input: ReadinessInput): ReadinessReport {
   const { milestone, mainChecks, safety, precision } = input;
   const conditions: Condition[] = [];
@@ -118,7 +125,13 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
       ok: !!ci,
       detail: ci ? "Node 24 check passed on main." : "Missing successful Node 24 check on main.",
     });
-    for (const id of ["contrib-merge-8", "issue-to-rule-7", "repo-autopilot-7", "milestone-debt-6"]) {
+    conditions.push(
+      input.publicEvidence?.find((c) => c.id === "milestone-debt-6") ??
+        missing("milestone-debt-6", "The 0.2.1 milestone"),
+    );
+  }
+  if (input.version === "0.2.7") {
+    for (const { key: id } of deferredTo027.values()) {
       conditions.push(input.publicEvidence?.find((c) => c.id === id) ?? missing(id, "Public evidence for " + id));
     }
   }
@@ -180,6 +193,14 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
 
   const closed = new Set(input.closedEpics);
   const epics: EpicRow[] = input.keys.map((k) => {
+    const deferral = candidate ? deferredTo027.get(k.epic) : undefined;
+    if (deferral?.key === k.key)
+      return {
+        epic: k.epic,
+        key: k.key,
+        status: "deferred",
+        reason: `Approved in #2370 for 0.2.7. Tracked in #${deferral.issue}.`,
+      };
     const evidence = conditions.find((c) => c.id === k.key);
     if (evidence && !evidence.ok) return { epic: k.epic, key: k.key, status: "deferred", reason: evidence.detail };
     if (!closed.has(k.epic)) return { epic: k.epic, key: k.key, status: "deferred", reason: "Epic is not closed." };
@@ -191,13 +212,22 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
     return { epic: k.epic, key: k.key, status: "usable", reason };
   });
 
-  if (candidate) {
-    const usable = new Set(epics.filter((e) => e.status === "usable").map((e) => e.epic));
-    const pending = Array.from({ length: 10 }, (_, i) => 2295 + i).filter((id) => !usable.has(id));
+  if (candidate || input.version === "0.2.7") {
+    const required = candidate ? Array.from({ length: 10 }, (_, i) => 2295 + i) : [...deferredTo027.keys()];
+    const pending = required.filter((id) => {
+      const row = epics.find((e) => e.epic === id);
+      const followUp = deferredTo027.get(id);
+      if (followUp) return row?.key !== followUp.key || (!candidate && row.status !== "usable");
+      return row?.status !== "usable";
+    });
     conditions.push({
       id: "acceptance",
       ok: !pending.length,
-      detail: pending.length ? "Pending epics " + pending.join(", ") : "All ten acceptance cases are available.",
+      detail: pending.length
+        ? "Pending epics " + pending.join(", ")
+        : candidate
+          ? "Seven cases required. Three approved deferrals to 0.2.7."
+          : "All three deferred cases are available.",
     });
   }
   return { ready: conditions.every((c) => c.ok), version: input.version, conditions, epics };
@@ -235,9 +265,13 @@ const attempt = <T>(read: () => T): T | null => {
 export function collect(now: number, milestoneTitle: string, repository: string): ReadinessInput {
   const version = milestoneTitle.replace(/^v/, "");
   const allKeys = (JSON.parse(readFileSync("tools/release/acceptance.json", "utf8")) as { keys: AcceptanceKey[] }).keys;
-  const keys = allKeys.filter((k) => (version === "0.2.6" ? k.epic >= 2295 && k.epic <= 2304 : k.epic <= 2299));
+  const keys = allKeys.filter((k) => {
+    if (version === "0.2.6") return k.epic >= 2295 && k.epic <= 2304;
+    if (deferredTo027.has(k.epic)) return version === "0.2.7";
+    return k.epic < 2295 || k.epic === 2298 || k.epic === 2299;
+  });
   const publicEvidence: Condition[] = [];
-  if (version === "0.2.6") {
+  if (version === "0.2.7") {
     for (const [kind, id] of [
       ["first", "contrib-merge-8"],
       ["issues", "issue-to-rule-7"],
@@ -251,13 +285,14 @@ export function collect(now: number, milestoneTitle: string, repository: string)
           : "Waiting for verified outside evidence in metrics/contrib/" + kind + ".json.",
       });
     }
-    for (const [path, id] of [
-      ["issues/2453", "repo-autopilot-7"],
-      ["milestones/6", "milestone-debt-6"],
-    ] as const) {
-      const closed = attempt(() => (gh("api", `repos/${repository}/${path}`) as { state: string }).state) === "closed";
-      publicEvidence.push({ id, ok: closed, detail: path + (closed ? " is closed." : " has no confirmed closure.") });
-    }
+  }
+  if (version === "0.2.6" || version === "0.2.7") {
+    const [path, id] =
+      version === "0.2.6"
+        ? (["milestones/6", "milestone-debt-6"] as const)
+        : (["issues/2453", "repo-autopilot-7"] as const);
+    const closed = attempt(() => (gh("api", `repos/${repository}/${path}`) as { state: string }).state) === "closed";
+    publicEvidence.push({ id, ok: closed, detail: path + (closed ? " is closed." : " has no confirmed closure.") });
   }
   const milestone = attempt(() => {
     const all = gh("api", `repos/${repository}/milestones?state=all&per_page=100`) as {

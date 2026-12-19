@@ -75,7 +75,7 @@ test("unreadable facts never count as passing", () => {
   assert.equal(report.ready, false);
 });
 
-test("only the verification issue may remain open and every public proof is required", () => {
+test("0.2.6 permits only the three approved deferrals and the open verification issue", () => {
   const keys = JSON.parse(readFileSync("tools/release/acceptance.json", "utf8")).keys.filter(
     (k: { epic: number }) => k.epic >= 2295 && k.epic <= 2304,
   );
@@ -93,7 +93,21 @@ test("only the verification issue may remain open and every public proof is requ
       detail: "ok",
     })),
   };
-  assert.equal(evaluate(input).ready, true);
+  const report = evaluate({ ...input, publicEvidence: input.publicEvidence.slice(-1) });
+  assert.equal(report.ready, true);
+  assert.deepEqual(
+    report.epics
+      .filter((e) => e.status === "deferred")
+      .map((e) => e.epic)
+      .sort(),
+    [2295, 2297, 2303],
+  );
+  for (const issue of [2312, 2453, 2454]) assert.match(renderReport(report), new RegExp("0.2.7.*#" + issue));
+  const next = { ...input, version: "0.2.7", milestone: { state: "closed", openIssues: 0 } };
+  assert.equal(evaluate(next).ready, true);
+  for (const proof of next.publicEvidence.slice(0, 3)) {
+    assert.equal(evaluate({ ...next, publicEvidence: next.publicEvidence.filter((c) => c !== proof) }).ready, false);
+  }
   for (const patch of [
     { milestone: { ...input.milestone, onlyReleaseCheck: false } },
     { milestone: { ...input.milestone, openIssues: 2 } },
@@ -101,7 +115,8 @@ test("only the verification issue may remain open and every public proof is requ
     { scorecard: { ...scorecard, checks: [{ name: "Dangerous-Workflow", score: 9 }] } },
     { scorecard: { ...scorecard, checks: [] } },
     { closedEpics: [2295] },
-    ...input.publicEvidence.map((e) => ({ publicEvidence: input.publicEvidence.filter((c) => c !== e) })),
+    { publicEvidence: [] },
+    { keys: keys.slice(1) },
   ])
     assert.equal(evaluate({ ...input, ...patch }).ready, false);
 });
