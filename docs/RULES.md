@@ -531,3 +531,19 @@ The hints must agree with `purl` and `vers`: `x-github-actions.supportedFromMajo
 ## Drafting rules from sources
 
 Rules do not have to be typed by hand. [Importers](IMPORTERS.md) read authoritative sources such as the Node.js release schedule and npm deprecation flags, then draft rules for the evidence gates.
+
+### Registry-generated text
+
+The npm, NuGet and Packagist importers share [registry text templates](../tools/importers/registry-text.ts).
+Apply these only to generated fields. Keep authored explanations, source titles and publisher messages intact.
+
+| Field | Template or decision |
+|---|---|
+| npm title | Use “name is deprecated”, “name major N is deprecated” or “name majors N–M are deprecated”. Keep the version notice as the summary. |
+| NuGet summary | State the number of listed stable versions and the reasons, using singular forms for one. Append the publisher's message verbatim when present. |
+| Packagist summary | State that Packagist marks the package as abandoned. Preserve the author's suggested package or link. Keep draft review status out of the confidence note. |
+| Sole publisher | Name the registry and the flag it publishes. Multiple views of the same notice count as one publisher. Keep independent-source exceptions separate. |
+| Missing date or successor | Cite the exact response used to establish absence. Record the UTC day for a missing date. Leave an unresolved alternate or possible date for review. Never infer absence from an empty field alone. |
+
+Compare component, range, event, date, usage selectors and evidence before consolidating rules.
+Retain each distinct claim. A consolidation must preserve lookup by every historical ID.

@@ -1,3 +1,4 @@
+import { deprecatedTitle, noSuccessor, publisher } from "./registry-text.js";
 import { measureHttpRun } from "./kit/metrics.js";
 import { responseHash } from "./kit/cache.js";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -151,11 +152,8 @@ async function draft(
       ? { replacements: [replacement], replacement: replacement.name }
       : replacementMention(span.message, name)
         ? {}
-        : { noSuccessor: { reason: "vendor-names-none", source: packageMetadataUrl(name) } }),
-    singleSource: {
-      reason: "sole-publisher",
-      note: "The npm registry publishes the maintainer's deprecation flags for these releases.",
-    },
+        : { noSuccessor: noSuccessor(packageMetadataUrl(name)) }),
+    singleSource: publisher("npm"),
     sources: [{ title: `${name} registry metadata`, url: packageMetadataUrl(name) }],
     "x-npm": observation,
   };
@@ -268,7 +266,7 @@ export function npmSelectionImporter(
               name,
               { vers: `vers:npm/${exact}`, message: latestMessage },
               "",
-              `${name} is deprecated`,
+              deprecatedTitle(name),
               { latest: latest! },
             ),
           );
@@ -280,7 +278,7 @@ export function npmSelectionImporter(
             const majors =
               range.firstMajor === range.lastMajor ? `${range.firstMajor}` : `${range.firstMajor}–${range.lastMajor}`;
             rules.push(
-              await draft(context, name, range, suffix, `${name} majors ${majors} are deprecated`, {
+              await draft(context, name, range, suffix, deprecatedTitle(name, majors), {
                 versions: range.versions,
               }),
             );

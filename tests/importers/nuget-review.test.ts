@@ -18,9 +18,20 @@ test("the published NuGet rules agree with the original review sample", async ()
     assert.equal(rule.provenance.reviewer, DRAFT_REVIEWER);
     const published = shipped.rules.find(({ id }) => id === rule.id);
     assert.ok(published, rule.id);
-    for (const field of ["purl", "vers", "event", "summary"] as const) {
+    for (const field of ["purl", "vers", "event"] as const) {
       assert.deepEqual(published[field], rule[field], `${rule.id} ${field}`);
     }
+    // Two older reviews retain their wording because replay would change public confidence.
+    const retained = ["pkg:nuget/Elasticsearch.Net", "pkg:nuget/FluentValidation.AspNetCore"].includes(rule.purl);
+    const expected = retained
+      ? rule.summary
+      : rule.summary
+          .replace(
+            /^(NuGet marks (\d+) listed stable )version\(s\)/,
+            (_text, prefix, count) => prefix + (count === "1" ? "version" : "versions"),
+          )
+          .replace("as deprecated (reasons: Legacy).", "as deprecated (reason: Legacy).");
+    assert.equal(published.summary, expected, rule.id);
     for (const alternate of rule.replacements ?? []) {
       const target = published.replacements?.find(
         ({ purl, kind }) => purl === alternate.purl && kind === alternate.kind,

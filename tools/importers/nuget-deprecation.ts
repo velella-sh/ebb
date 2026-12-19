@@ -70,7 +70,7 @@ function deprecationOf(value: unknown): Deprecation | undefined {
   ].sort();
   const id = raw.alternatePackage?.id;
   const range = raw.alternatePackage?.range;
-  const message = typeof raw.message === "string" ? raw.message.replace(/\s+/gu, " ").trim() : "";
+  const message = typeof raw.message === "string" ? raw.message.trim() : "";
   return {
     reasons: reasons.length ? reasons : ["Other"],
     ...(message ? { message } : {}),
@@ -194,7 +194,12 @@ export async function scanNugetRegistrations<T>(
 
 function metadataKey(info: Deprecation): string {
   const alternate = info.alternatePackage;
-  return JSON.stringify([info.reasons, info.message, alternate?.id.toLowerCase(), alternate?.range]);
+  return JSON.stringify([
+    info.reasons,
+    info.message?.replace(/\s+/gu, " "),
+    alternate?.id.toLowerCase(),
+    alternate?.range,
+  ]);
 }
 
 export function deprecatedRanges(versions: readonly Version[]): DeprecatedRange[] {

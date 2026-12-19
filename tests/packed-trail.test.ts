@@ -53,7 +53,10 @@ describe("archive references and the review trail in the packed package", () => 
         check: (purl: string, version: string) => CheckResult;
         rulesFor: typeof rulesFor;
         sourcesOf: (id: string) => {
-          sources: Array<{ url: string; archiveUrl?: string }>;
+          title: string;
+          summary: string;
+          singleSource?: RegistryV2["rules"][number]["singleSource"];
+          sources: Array<{ title: string; url: string; archiveUrl?: string }>;
           reviewDue?: string;
           reviewer: string;
           importer?: string;
@@ -110,6 +113,32 @@ describe("archive references and the review trail in the packed package", () => 
       assert.ok(cases.some(({ purl }) => purl.startsWith("pkg:pypi/")));
       assert.ok(cases.some(({ purl }) => purl.startsWith("pkg:maven/")));
       const registryRules = registries().flatMap(({ rules }) => rules);
+      for (const rule of registryRules) {
+        if (
+          !["dotnet-2", "php-2", "npm-deprecated", "npm-deprecated-versions"].includes(rule.provenance.importer ?? "")
+        )
+          continue;
+        const trail = api.sourcesOf(rule.id);
+        assert.equal(trail.title, rule.title, rule.id);
+        assert.equal(trail.summary, rule.summary, rule.id);
+        assert.deepEqual(trail.singleSource, rule.singleSource, rule.id);
+      }
+      const nuget = api.check("pkg:nuget/System.Reactive.Compatibility", "6.1.0");
+      assert.equal(nuget.status, "deprecated");
+      const match = nuget.matches[0]!;
+      const trail = api.sourcesOf(match.ruleId);
+      assert.match(
+        trail.summary,
+        /^NuGet marks 1 listed stable version of System.Reactive.Compatibility as deprecated /,
+      );
+      assert.deepEqual(
+        match.sources.map((s) => s.title),
+        trail.sources.map((s) => s.title),
+      );
+      assert.equal(
+        api.sourcesOf("npm.package.request.deprecated").summary,
+        "The package is fully deprecated and no new changes are expected.",
+      );
       for (const { id, purl, version } of cases) {
         const verdict = api.check(purl, version);
         const rules = api.rulesFor(purl);
@@ -202,7 +231,7 @@ describe("archive references and the review trail in the packed package", () => 
       }
 
       // The rule the Tuesday workflow merged without a human commit: the packed package gives the recorded
-      // verdict, gate reviewer and confidence (metrics/promote/auto-merged-rule.json).
+      // verdict and confidence. The current reviewer follows the latest successful evidence replay.
       const mergedPath = join(repoRoot, "metrics", "promote", "auto-merged-rule.json");
       const merged = JSON.parse(readFileSync(mergedPath, "utf8")) as {
         ruleId: string;
@@ -217,7 +246,12 @@ describe("archive references and the review trail in the packed package", () => 
       assert.ok(mergedMatch, `${merged.ruleId} does not match ${merged.version} in the packed package`);
       assert.equal(mergedCheck.status, merged.packed.status);
       assert.equal(mergedMatch.confidence, merged.packed.confidence);
-      assert.equal(api.sourcesOf(merged.ruleId).reviewer, merged.packed.reviewer);
+      const current = registryRules.find(({ id }) => id === merged.ruleId)!;
+      const reviewed = api.sourcesOf(merged.ruleId);
+      assert.equal(reviewed.reviewer, current.provenance.reviewer);
+      assert.ok([gateVersion, ...previousGateVersions].some((tool) => tool === merged.packed.reviewer));
+      assert.ok([gateVersion, ...previousGateVersions].some((tool) => tool === reviewed.reviewer));
+      assert.deepEqual(reviewed.checks, current.provenance.checks);
 
       // One rule per registry file: the packed data returns the registry's archive references unchanged.
       for (const registry of registries()) {

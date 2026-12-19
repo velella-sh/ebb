@@ -5,7 +5,7 @@ import { mock, test } from "node:test";
 import { importerManifest } from "../../tools/importers/manifest.js";
 import { replayFixture } from "./replay-fixtures.js";
 
-// SHA-256 of the complete, formatted CLI draft bytes on main before the kit migration.
+// SHA-256 of the complete, formatted CLI draft bytes including reviewed template updates.
 const expected = JSON.parse(await readFile("tests/importers/recordings/kit/expected-sha256.json", "utf8")) as Record<
   string,
   string

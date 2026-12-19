@@ -1,5 +1,5 @@
+import { packagistSummary, noDeadline, noSuccessor, publisher } from "./registry-text.js";
 import { readFile } from "node:fs/promises";
-import { isoDate } from "./canonical.js";
 import { formatPurl } from "../../src/purl.js";
 import { PHP_PACKAGE_CANDIDATES } from "./php-candidates.js";
 import {
@@ -55,13 +55,6 @@ function purl(name: string): string {
   return formatPurl({ type: "composer", namespace: name.slice(0, slash), name: name.slice(slash + 1) });
 }
 
-function summary(name: string, replacement: string | undefined, namesPackage: boolean): string {
-  const marked = `Packagist marks ${name} as abandoned and no longer maintained`;
-  if (replacement === undefined) return `${marked}.`;
-  if (namesPackage) return `${marked}, and the author suggests using ${replacement} instead.`;
-  return `${marked}, and the author points to ${replacement}.`;
-}
-
 function draft(name: string, { replacement }: Abandoned, names: ReadonlyMap<string, unknown>): DraftRule {
   const successor =
     replacement !== undefined && replacement !== name && replacementKind(replacement, names) === "package";
@@ -72,11 +65,10 @@ function draft(name: string, { replacement }: Abandoned, names: ReadonlyMap<stri
     vers: "vers:composer/*",
     event: "deprecated",
     title: `${name} is abandoned`,
-    summary: summary(name, replacement, successor),
+    summary: packagistSummary(name, replacement, successor),
     severity: "high",
     confidence: "likely",
-    confidenceNote:
-      "Packagist directly confirms abandonment. Its metadata gives no abandonment date and the draft awaits review.",
+    confidenceNote: "Packagist directly confirms abandonment. Its metadata gives no abandonment date.",
     ...(replacement !== undefined && { replacement }),
     ...(successor && { replacements: [{ name: replacement, purl: purl(replacement), kind: "successor" }] }),
     sources: [
@@ -139,12 +131,9 @@ export async function importAbandonedPackages(
     const candidate = draft(name, abandoned, index);
     if (candidateIndex) {
       const source = metadataUrl(name);
-      candidate.singleSource = {
-        reason: "sole-publisher",
-        note: "Packagist is the publisher of the flag shown on the package page and in the Composer metadata.",
-      };
-      candidate.noDeadline = { reason: "vendor-gives-no-date", source, checkedAt: isoDate(context.now) };
-      if (!abandoned.replacement) candidate.noSuccessor = { reason: "vendor-names-none", source };
+      candidate.singleSource = publisher("Packagist");
+      candidate.noDeadline = noDeadline(source, context.now);
+      if (!abandoned.replacement) candidate.noSuccessor = noSuccessor(source);
     }
     rules.push(candidate);
   }

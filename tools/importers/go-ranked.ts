@@ -1,5 +1,5 @@
+import { noDeadline, noSuccessor } from "./registry-text.js";
 import { setTimeout as delay } from "node:timers/promises";
-import { isoDate } from "./canonical.js";
 import { GO_MODULE_CANDIDATES, GO_MODULE_DEPRECATION_URL } from "./go-2.js";
 import {
   GO_PROXY,
@@ -63,11 +63,7 @@ async function draftModule(context: ImporterContext, module: string): Promise<Mo
       reason: "sole-publisher",
       note: "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata.",
     },
-    noDeadline: {
-      reason: "vendor-gives-no-date",
-      source: sourceUrl,
-      checkedAt: isoDate(context.now),
-    },
+    noDeadline: noDeadline(sourceUrl, context.now),
     sources: [{ title: `${module} ${latestVersion} go.mod`, url: sourceUrl }],
   } as const;
   const rules: DraftRule[] = [];
@@ -86,7 +82,7 @@ async function draftModule(context: ImporterContext, module: string): Promise<Mo
       ...(target
         ? { replacement: target.name, replacements: [target] }
         : !/\b(?:use|using|moved to|migrate to|switch to)\b/iu.test(deprecated) && {
-            noSuccessor: { reason: "vendor-names-none", source: sourceUrl },
+            noSuccessor: noSuccessor(sourceUrl),
           }),
     });
   }
@@ -100,7 +96,7 @@ async function draftModule(context: ImporterContext, module: string): Promise<Mo
       id: `go.module.${slug}.retracted`,
       vers,
       title: `${module} versions retracted by its author`,
-      noSuccessor: { reason: "vendor-names-none", source: sourceUrl },
+      noSuccessor: noSuccessor(sourceUrl),
       summary: retractions
         .map(
           ({ low, high, rationale }) =>

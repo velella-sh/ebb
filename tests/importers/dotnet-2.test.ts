@@ -188,3 +188,19 @@ test("dotnet-2 retains a publisher's same-package upgrade range", async () => {
     { purl: "pkg:nuget/example", kind: "upgrade", name: "example", vers: "vers:nuget/>=2.0.0" },
   ]);
 });
+
+test("NuGet keeps publisher text verbatim and marks only verified absences", async () => {
+  const source = registrationUrl("Sample");
+  const message = 'Keep "version(s)" and spacing  unchanged.';
+  const ctx = inline({ [source]: registration(leaf("1.0.0", { reasons: ["Legacy"], message })) });
+  const {
+    rules: [rule],
+  } = await nugetDeprecationImporterFor(["Sample"], [], [], true).import(ctx);
+  assert.equal(
+    rule?.summary,
+    `NuGet marks 1 listed stable version of Sample as deprecated (reason: Legacy). The publisher's message: "${message}"`,
+  );
+  assert.deepEqual(rule?.noDeadline, { reason: "vendor-gives-no-date", source, checkedAt: "2026-10-18" });
+  assert.deepEqual(rule?.noSuccessor, { reason: "vendor-names-none", source });
+  assert.equal(rule?.singleSource?.reason, "sole-publisher");
+});

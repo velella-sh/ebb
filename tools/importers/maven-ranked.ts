@@ -1,3 +1,4 @@
+import { noDeadline } from "./registry-text.js";
 import { formatPurl } from "../../src/purl.js";
 import { versionScheme } from "../../src/vers/index.js";
 import { mavenInventory } from "../rule-checks/machine/successor.js";
@@ -114,11 +115,7 @@ export function rankedMavenImporter(candidates: readonly string[]): Importer {
             },
           ],
           sources: [{ title: `${candidate} ${newest} POM on Maven Central`, url }],
-          noDeadline: {
-            reason: "vendor-gives-no-date",
-            source: url,
-            checkedAt: context.now.toISOString().slice(0, 10),
-          },
+          noDeadline: noDeadline(url, context.now),
         });
       }
       return { rules, notes, observedPurls };
