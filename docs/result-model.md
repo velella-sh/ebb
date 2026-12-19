@@ -37,6 +37,9 @@ Stability tags on `CheckResult` and `CheckMatch` match the JSDoc annotations in 
 | `daysLeft` | `number \| null` | `@experimental` | Whole UTC days from `asOf` until `date`; `null` when past, undated, or `asOf` is omitted. |
 | `replacement` | `string \| null` | `@stable` | Suggested replacement from the rule, or `null` when none. |
 | `replacements` | `ReplacementItem[]` (optional) | `@experimental` | Structured replacement candidates from the rule, when specified. |
+| `noSuccessor` | `NoSuccessor` (optional) | `@experimental` | The recorded reason and source for an absent successor. |
+| `migration` | `MigrationGuidance` (optional) | `@experimental` | Constraints, ordered steps and verification commands supplied by the rule. |
+| `requires` | `ReplacementRequirements` (optional) | `@experimental` | Minimum runtime versions for the replacement. |
 | `sources` | `EvidenceSource[]` | `@stable` | Authoritative evidence pages the rule cites. |
 | `reviewedAt` | `string` | `@stable` | Date (`YYYY-MM-DD`) the rule was last checked against its sources. |
 | `confidence` | `"confirmed" \| "likely" \| "tentative"` (optional) | `@stable` | Confidence level of the rule match. |
@@ -329,6 +332,59 @@ Example:
     "note": "Modern HTTP/1.1 client for Node.js"
   }
 ]
+```
+
+### `noSuccessor`
+
+The recorded reason and source for an absent successor. Optional, `@experimental`.
+
+<!-- example: output result.v1.schema.json#/$defs/match/properties/noSuccessor -->
+
+```json
+{
+  "reason": "vendor-names-none",
+  "source": "https://registry.npmjs.org/abab"
+}
+```
+
+### `migration`
+
+Constraints, ordered steps and verification commands supplied by the rule. Optional, `@experimental`.
+
+<!-- example: output result.v1.schema.json#/$defs/match/properties/migration -->
+
+```json
+{
+  "constraints": [
+    "Node.js 18 or later"
+  ],
+  "steps": [
+    {
+      "id": "imports",
+      "title": "Update imports",
+      "instructions": "Import the replacement package.",
+      "targets": "usages"
+    }
+  ],
+  "verification": [
+    {
+      "command": "npm test",
+      "purpose": "Check the updated imports."
+    }
+  ]
+}
+```
+
+### `requires`
+
+Minimum runtime versions for the replacement. Optional, `@experimental`.
+
+<!-- example: output result.v1.schema.json#/$defs/match/properties/requires -->
+
+```json
+{
+  "node": "18.0.0"
+}
 ```
 
 ### `sources`

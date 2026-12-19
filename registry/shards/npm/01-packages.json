@@ -17309,10 +17309,14 @@
         "reason": "sole-publisher",
         "note": "npm publishes the maintainer’s deprecation flag for these versions."
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://registry.npmjs.org/camel-case"
-      }
+      "replacement": "change-case",
+      "replacements": [
+        {
+          "purl": "pkg:npm/change-case",
+          "name": "change-case",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "npm.package.cloudflare.vitest-pool-workers.deprecated",
@@ -18332,10 +18336,15 @@
         "reason": "sole-publisher",
         "note": "npm publishes the maintainer’s deprecation flag for these versions."
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://registry.npmjs.org/header-case"
-      }
+      "replacement": "change-case",
+      "replacements": [
+        {
+          "purl": "pkg:npm/change-case",
+          "name": "change-case",
+          "kind": "successor",
+          "note": "Import trainCase from change-case."
+        }
+      ]
     },
     {
       "id": "npm.package.hoek.deprecated",
@@ -19594,10 +19603,14 @@
         "reason": "sole-publisher",
         "note": "npm publishes the maintainer’s deprecation flag for these versions."
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://registry.npmjs.org/@opentelemetry%2finstrumentation-fastify"
-      }
+      "replacement": "@fastify/otel",
+      "replacements": [
+        {
+          "purl": "pkg:npm/%40fastify/otel",
+          "name": "@fastify/otel",
+          "kind": "alternative"
+        }
+      ]
     },
     {
       "id": "npm.package.opentelemetry.propagator-jaeger.deprecated",
@@ -19818,10 +19831,14 @@
         "reason": "sole-publisher",
         "note": "npm publishes the maintainer’s deprecation flag for these versions."
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://registry.npmjs.org/@opentelemetry%2fsdk-trace-base"
-      }
+      "replacement": "@opentelemetry/sdk-trace",
+      "replacements": [
+        {
+          "purl": "pkg:npm/%40opentelemetry/sdk-trace",
+          "name": "@opentelemetry/sdk-trace",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "npm.package.opentelemetry.sdk-trace-node.deprecated",
@@ -19930,10 +19947,14 @@
         "reason": "sole-publisher",
         "note": "npm publishes the maintainer’s deprecation flag for these versions."
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://registry.npmjs.org/@opentelemetry%2fsdk-trace-node"
-      }
+      "replacement": "@opentelemetry/sdk-trace",
+      "replacements": [
+        {
+          "purl": "pkg:npm/%40opentelemetry/sdk-trace",
+          "name": "@opentelemetry/sdk-trace",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "npm.package.opentelemetry.sdk-trace-web.deprecated",
@@ -20042,10 +20063,14 @@
         "reason": "sole-publisher",
         "note": "npm publishes the maintainer’s deprecation flag for these versions."
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://registry.npmjs.org/@opentelemetry%2fsdk-trace-web"
-      }
+      "replacement": "@opentelemetry/sdk-trace",
+      "replacements": [
+        {
+          "purl": "pkg:npm/%40opentelemetry/sdk-trace",
+          "name": "@opentelemetry/sdk-trace",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "npm.package.opn.deprecated",
@@ -20495,10 +20520,14 @@
         "reason": "sole-publisher",
         "note": "npm publishes the maintainer’s deprecation flag for these versions."
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://registry.npmjs.org/param-case"
-      }
+      "replacement": "change-case",
+      "replacements": [
+        {
+          "purl": "pkg:npm/change-case",
+          "name": "change-case",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "npm.package.pascal-case.deprecated",
@@ -20607,10 +20636,14 @@
         "reason": "sole-publisher",
         "note": "npm publishes the maintainer’s deprecation flag for these versions."
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://registry.npmjs.org/pascal-case"
-      }
+      "replacement": "change-case",
+      "replacements": [
+        {
+          "purl": "pkg:npm/change-case",
+          "name": "change-case",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "npm.package.path-is-absolute.deprecated",
@@ -21177,10 +21210,14 @@
         "reason": "sole-publisher",
         "note": "npm publishes the maintainer’s deprecation flag for these versions."
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://registry.npmjs.org/prom-client"
-      }
+      "replacement": "@prometheus-io/client",
+      "replacements": [
+        {
+          "purl": "pkg:npm/%40prometheus-io/client",
+          "name": "@prometheus-io/client",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "npm.package.read-package-json.deprecated",
@@ -21635,10 +21672,14 @@
         "reason": "sole-publisher",
         "note": "npm publishes the maintainer’s deprecation flag for these versions."
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://registry.npmjs.org/snake-case"
-      }
+      "replacement": "change-case",
+      "replacements": [
+        {
+          "purl": "pkg:npm/change-case",
+          "name": "change-case",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "npm.package.text-encoding.deprecated",

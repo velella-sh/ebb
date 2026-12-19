@@ -32,7 +32,7 @@ const eventByLifecycle: Record<LifecycleEvent, ResultEvent> = {
   "end-of-extended-support": "scheduled",
 };
 
-interface ActiveRuleMeta {
+interface ActiveRuleMeta extends Pick<ResultMatch, "noSuccessor" | "migration" | "requires"> {
   reviewedAt: string;
   order: number;
   datePrecision?: "day" | "month";
@@ -65,6 +65,9 @@ function activeRuleMeta(): Map<string, ActiveRuleMeta> {
       const meta: ActiveRuleMeta = { reviewedAt: rule.provenance.reviewedAt, order, confidence: confidenceOf(rule) };
       if (month !== undefined) meta.datePrecision = "month";
       if (rule.replacements && rule.replacements.length > 0) meta.replacements = rule.replacements;
+      if (rule.noSuccessor) meta.noSuccessor = rule.noSuccessor;
+      if (rule.migration) meta.migration = rule.migration;
+      if (rule.requires) meta.requires = rule.requires;
       map.set(rule.id, meta);
       order += 1;
     }
@@ -88,6 +91,9 @@ function toResultMatch(finding: LookupFinding, meta: ActiveRuleMeta, asOf: strin
   if (meta.confidence !== undefined) match.confidence = meta.confidence;
   if (meta.datePrecision !== undefined) match.datePrecision = meta.datePrecision;
   if (meta.replacements !== undefined) match.replacements = meta.replacements;
+  if (meta.noSuccessor) match.noSuccessor = meta.noSuccessor;
+  if (meta.migration) match.migration = meta.migration;
+  if (meta.requires) match.requires = meta.requires;
   return match;
 }
 

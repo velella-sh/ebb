@@ -62,7 +62,7 @@ test("every field in result.v1.schema.json has a docs section with a valid JSON 
     {
       parent: "## Field reference: `CheckMatch`",
       fields: Object.keys(schema.$defs.match.properties),
-      experimental: new Set(["daysLeft", "datePrecision", "replacements"]),
+      experimental: new Set(["daysLeft", "datePrecision", "replacements", "noSuccessor", "migration", "requires"]),
       hasTag: true,
     },
     {
