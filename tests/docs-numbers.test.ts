@@ -1,3 +1,5 @@
+import { toolWorkspace } from "./tool-workspace.js";
+import { gunzipSync } from "node:zlib";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import test from "node:test";
@@ -72,4 +74,36 @@ test("release check compares all three public surfaces with the released snapsho
   await verifyPublic("1.0.0", mock("absent"));
   for (const host of ["githubusercontent", "npmjs", "velella.sh"])
     await assert.rejects(verifyPublic("1.0.0", mock(host)), /missing/);
+});
+
+test("docs commands bind measured numbers to a signed bundle and reject stale output", (t) => {
+  const { write, read, run } = toolWorkspace(t);
+  const fixture = "tests/fixtures/published-bundles/ebb-data-2026.12.04.json";
+  const bundle = gunzipSync(readFileSync(fixture + ".gz")).toString();
+  write("bundle", bundle);
+  write("bundle.sigstore.json", readFileSync(fixture + ".sigstore.json", "utf8"));
+  const id = JSON.parse(bundle).files["registry/android.json"].rules[0].id;
+  write(
+    "metrics/precision/2026-12-03.json",
+    JSON.stringify({ date: "2026-12-03", groups: [{ size: 1, precision: 1, ids: [id] }] }),
+  );
+  write("docs-packed.txt", "1048576");
+  write("docs-agreement.json", JSON.stringify({ fetchedAt: "2026-12-04", rows: [{ outcome: "agree" }] }));
+  for (const path of ["README.md", "llms.txt", "llms-full.txt"])
+    write(path, "<!-- numbers:start --><!-- numbers:end -->");
+  write("docs/_data/numbers.json", "{}");
+  write("docs/page.md", "{{numbers.summary}}");
+  const generate = (mode: string) => run("docs/docs-numbers", mode, "bundle", "2026.12.04", ".");
+  const result = generate("write");
+  assert.equal(result.status, 0, result.stderr);
+  const metrics = JSON.parse(read("docs/_data/numbers.json"));
+  assert.equal(metrics.confirmed, 1);
+  assert.equal(metrics.packedMiB, 1);
+  assert.match(read("README.md"), /Data 2026\.12\.04/);
+  assert.equal(generate("check").status, 0);
+  assert.equal(run("docs/docs-numbers", "scan").status, 0);
+  assert.equal(run("docs/docs-numbers", "site").status, 0);
+  assert.equal(read("docs/page.md"), headline(metrics));
+  write("docs-packed.txt", "2097152");
+  assert.match(generate("check").stderr, /Stale docs/);
 });

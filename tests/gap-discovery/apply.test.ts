@@ -1,3 +1,4 @@
+import { toolWorkspace } from "../tool-workspace.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -37,7 +38,7 @@ test("only importer evidence closes a gap, replay is idempotent and failure coun
   assert.deepEqual(additionalNames(importer, apply([], result, [], day)), []);
   assert.equal(weeklyOutcomes("2026-12-21", result, []).closed, 0);
 });
-test("committed active lists replay manifest thresholds and published counts", () => {
+test("committed active lists replay manifest thresholds and published counts", (t) => {
   const tracked = readCandidates();
   assert.ok(tracked.length);
   for (const row of tracked.filter((r) => r.active)) {
@@ -52,6 +53,11 @@ test("committed active lists replay manifest thresholds and published counts", (
     .map((line) => "<tr><td>" + line.slice(2, -2).split(" | ").join("</td><td>") + "</td></tr>")
     .join("");
   const html = "<table>" + table + "</table>" + render(weekly);
+  const { write, run } = toolWorkspace(t);
+  write(metrics, JSON.stringify({ weekly }));
+  write("offline.mjs", "globalThis.fetch=async()=>new Response(" + JSON.stringify(html) + ");");
+  const published = run("gap-discovery/page");
+  assert.equal(published.status, 0, published.stderr);
   check(html, weekly);
   assert.throws(() => check(html.replace("Routed", "Missing"), weekly));
 });

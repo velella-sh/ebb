@@ -403,3 +403,20 @@ test("the rules workflow checks out history and pins every action to a full SHA"
     assert.match(step.uses!, /^[\w./-]+@[0-9a-f]{40}$/, step.uses);
   }
 });
+
+test("the upstream command skips missing history and reports against an available merge base", async (t) => {
+  const { root, base } = await repository();
+  t.after(() => rm(root, { recursive: true, force: true }));
+  const run = () =>
+    spawnSync(process.execPath, [resolve("dist/tools/rules/changed-rules.js"), "--upstream"], {
+      cwd: root,
+      encoding: "utf8",
+    });
+  const shallow = run();
+  assert.equal(shallow.status, 0, shallow.stderr);
+  assert.equal(shallow.stdout, "");
+  git(root, "update-ref", "refs/remotes/origin/main", base);
+  const complete = run();
+  assert.equal(complete.status, 0, complete.stderr);
+  assert.match(complete.stdout, /No rule changed/);
+});

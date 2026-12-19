@@ -137,3 +137,8 @@ test("measures bundle size per ecosystem", async () => {
     if (row.rules > 0) assert.ok(row.gzipBytes < row.rawBytes, "gzip should compress data");
   }
 });
+
+test("the combined npm and worker budgets accept the generated entry points", async () => {
+  const { npmBundleBudgetErrors } = await import("../tools/bench/bundle-size.js");
+  assert.deepEqual(await npmBundleBudgetErrors(), []);
+});

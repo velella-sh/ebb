@@ -160,3 +160,10 @@ test("the freshness CLI reports a capped dry run and rejects invalid flags", () 
   assert.equal(missing.status, 1);
   assert.match(missing.stderr, /--today needs a value/u);
 });
+
+test("missed image snapshots point reviewers to the variant table", () => {
+  const issue = renderFreshnessIssue({ ...missed[0]!, importer: "image-variants" }, "2026-11-07");
+  assert.equal(extractFreshnessKey(issue.body), "image-variants");
+  assert.match(issue.body, /registry\/tables\/image-variants.json/);
+  assert.match(issue.body, /official library file hashes/);
+});

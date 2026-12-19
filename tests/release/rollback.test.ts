@@ -1,3 +1,4 @@
+import { toolWorkspace } from "../tool-workspace.js";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { previousGood, rollbackPlan } from "../../tools/release/rollback.js";
@@ -27,4 +28,29 @@ test("verification succeeds only when every step passes", () => {
   assert.equal(forced.ok, false);
   assert.equal(forced.results.filter((r) => !r.ok).length, 1);
   assert.equal(verify([], () => ({ status: 0, output: "" })).ok, false);
+});
+
+test("published verification records a failed install and rollback restores the previous tags", (t) => {
+  const { cwd, write, read, run, env } = toolWorkspace(t);
+  env.TMPDIR = cwd;
+  write(
+    "npm",
+    `#!/bin/sh
+case "$1" in
+ init) exit 0 ;;
+ install) echo "unavailable"; exit 1 ;;
+ view) echo '["0.2.4","0.2.5","0.3.0-rc.1"]' ;;
+ *) echo "$*" >> npm-calls ;;
+esac`,
+  );
+  write("git", '#!/bin/sh\necho "$*" >> git-calls');
+  const result = run("release/verify-published", "0.2.5", "verification");
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /npm install/);
+  assert.equal(JSON.parse(read("verification")).ok, false);
+  assert.match(run("release/rollback", "0.2.4", "broken").stderr, /No earlier/);
+  const rollback = run("release/rollback", "0.2.5", "broken");
+  assert.equal(rollback.status, 0, rollback.stderr);
+  assert.match(read("npm-calls"), /deprecate @velella\/ebb@0.2.5 .*broken\ndist-tag add @velella\/ebb@0.2.4 latest/);
+  assert.match(read("git-calls"), /tag -fa v0 v0.2.4\^\{\} .*\npush origin v0 --force/);
 });

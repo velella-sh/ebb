@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { readValidatedDeclarations } from "../../tools/importers/declared-validate.js";
+import { declaredBaseline, readValidatedDeclarations } from "../../tools/importers/declared-validate.js";
 import { readRecording, replayContext } from "../../tools/importers/recording.js";
 
 const candidates = [{ ecosystem: "pypi", name: "Declared_Fixture", reason: "Synthetic fixture" }] as const;
@@ -80,4 +80,18 @@ test("the baseline counts projects that publish a declaration and those that pas
     { found: report.found, valid: report.valid, invalid: report.invalid },
     { found: 1, valid: 1, invalid: [] },
   );
+});
+
+test("a malformed pinned source remains in the audit with its parse diagnostic", async () => {
+  const broken = {
+    ...fixture,
+    responses: fixture.responses.map((response) =>
+      response.url.endsWith("/lifecycle.json") ? { ...response, body: "{" } : response,
+    ),
+  };
+  const report = await declaredBaseline(replayContext(broken), candidates);
+  assert.equal(report.found, 1);
+  assert.equal(report.valid, 0);
+  assert.equal(report.invalid[0]?.component, "pkg:pypi/declared-fixture");
+  assert.match(report.invalid[0]!.reasons.join("\n"), /ELF-DECLARATION-04/);
 });

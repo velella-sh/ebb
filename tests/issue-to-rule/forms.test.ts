@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { setToolEnv, toolWorkspace } from "../tool-workspace.js";
 import { trackDeadline } from "../../tools/issue-to-rule/derived.js";
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -104,4 +106,128 @@ test("watched tables require one live date for the submitted version line", asyn
   assert.equal(trackDeadline(tables, rule, form.match, page), true);
   assert.deepEqual(locator.targets, [{ ruleId: rule.id, line: "35" }]);
   assert.equal(trackDeadline(tables, rule, form.match, page), false);
+});
+
+test("declaration intake skips malformed forms and only replies to unchanged requests", (t) => {
+  const { write, read, run, env } = toolWorkspace(t);
+  env.GITHUB_REPOSITORY = "test/ebb";
+  env.EBB_ISSUE_CANDIDATES = "candidates";
+  const issue = {
+    number: 1,
+    state: "open",
+    user: { type: "User" },
+    labels: [{ name: "area:data" }],
+    body: "### Package registry\nnpm\n### Package name\nabc\n### Public project repository\nhttps://github.com/acme/abc\n### Declaration path\nlifecycle.json",
+  };
+  write(
+    "gh",
+    `#!/bin/sh
+case "$2" in
+ */issues/1/comments) /bin/cat > reply; echo '{}' ;;
+ */issues/1/comments?*) echo '[]' ;;
+ */issues/1) printf '%s' '${JSON.stringify(issue)}' ;;
+ */issues/2) printf '%s' '${JSON.stringify({ ...issue, number: 2, body: issue.body + " edited" })}' ;;
+ */issues?state*) printf '%s' '${JSON.stringify([issue, { ...issue, number: 2 }, { ...issue, number: 3, body: "### Package registry" }])}' ;;
+ *) exit 1 ;;
+esac`,
+  );
+  const collect = run("issue-to-rule/declared", "collect");
+  assert.equal(collect.status, 0, collect.stderr);
+  assert.deepEqual(
+    JSON.parse(read("candidates")).map((p: { name: string }) => p.name),
+    ["abc", "abc"],
+  );
+  write("drafts.json", JSON.stringify({ importer: "declared", rules: [], notes: ["No declarations"] }));
+  write("registry/declared.json", JSON.stringify({ schemaVersion: "ebb.declared.v1", entries: [] }));
+  const schema = "schemas/declared.v1.schema.json";
+  write(schema, readFileSync(schema, "utf8"));
+  const promotion = run("importers/declared-run", "drafts.json", "summary");
+  assert.equal(promotion.status, 0, promotion.stderr);
+  assert.equal(read("summary"), promotion.stdout);
+  assert.match(promotion.stdout, /Rules promoted: 0/);
+  const reply = run("issue-to-rule/declared", "reply");
+  assert.equal(reply.status, 0, reply.stderr);
+  assert.match(JSON.parse(read("reply")).body, /No valid declaration/);
+});
+
+test("draft distinguishes an unreadable source from a missing archive", async () => {
+  const form = parse(body);
+  const unavailable = async () => {
+    throw Error("offline");
+  };
+  await assert.rejects(draft(form, rules, today, unavailable), /public source URL/);
+  await assert.rejects(
+    draft(form, rules, today, async (url) => (url === form.url ? page : unavailable())),
+    /Wayback timestamp/,
+  );
+});
+
+test("preparing a correction updates cases, the audit trail and monitored release line together", async (t) => {
+  const { cwd, read, write } = toolWorkspace(t);
+  const { prepare } = await import("../../tools/issue-to-rule/draft.js");
+  const { execFileSync } = await import("node:child_process");
+  const form = parse(body, true);
+  const { rule } = await draft(parse(body), rules, today, async () => page);
+  rule.deadline = "2039-11-12";
+  write(
+    "registry/database.json",
+    JSON.stringify({ schemaVersion: "ebb.registry.v2", ecosystem: "database", rules: [rule] }),
+  );
+  write("cases/database.json", JSON.stringify({ cases: [{ purl: rule.purl, version: "35.1.0", rules: [rule.id] }] }));
+  write("DATA-CHANGELOG.md", "# Data\n\n---\n");
+  write(
+    "tools/vendor-drift/locators.json",
+    JSON.stringify({
+      [form.url]: [{ kind: "html-table", lineHeader: "Version", dateHeader: "Final Release", targets: [] }],
+    }),
+  );
+  write("metrics/purl/.keep", "");
+  write("tools/coverage/expected/.keep", "");
+  write("registry/tables/.keep", "");
+  for (const file of ["schemas/prediction.v1.schema.json", "metrics/purl/candidates.json"])
+    write(file, readFileSync(file, "utf8"));
+  execFileSync("git", ["init", "-q"], { cwd });
+  execFileSync(
+    "git",
+    ["-c", "user.name=test", "-c", "user.email=test@example.org", "commit", "-qm", "seed", "--allow-empty"],
+    { cwd },
+  );
+  const root = process.cwd();
+  process.chdir(cwd);
+  try {
+    const result = await prepare(form, today, async () => page);
+    assert.equal(result.id, rule.id);
+    assert.match(read("DATA-CHANGELOG.md"), /2039-11-12.*2040-11-12/);
+    assert.equal(JSON.parse(read("registry/database.json")).rules[0].deadline, form.deadline);
+    assert.equal(JSON.parse(read("cases/database.json")).cases.length, 3);
+    assert.equal(JSON.parse(read("tools/vendor-drift/locators.json"))[form.url][0].targets[0].ruleId, rule.id);
+  } finally {
+    process.chdir(root);
+  }
+});
+
+test("verification refuses edited issues and future submissions before preparing a draft", async (t) => {
+  const { origin, verifyIssue } = await import("../../tools/issue-to-rule/verify.js");
+  const { cwd, write } = toolWorkspace(t);
+  const issue = {
+    number: 19,
+    state: "open",
+    author_association: "NONE",
+    body,
+    user: { id: 42, type: "User" },
+    labels: [{ name: "new-product" }],
+  };
+  const { branch } = submission(issue);
+  write(
+    "gh",
+    `#!/bin/sh
+printf '%s' '${JSON.stringify(issue)}'`,
+  );
+  write("git", "#!/bin/sh\necho 9999-12-31");
+  setToolEnv(t, { PATH: cwd, GITHUB_REPOSITORY: "test/ebb" });
+  assert.throws(() => origin("unknown"), /Invalid issue branch/);
+  assert.throws(() => origin(submission({ ...issue, body: body.replace("2040", "2041") }).branch), /Issue has changed/);
+  const request = origin(branch);
+  assert.equal(request.issue.number, 19);
+  await assert.rejects(verifyIssue(request, "base", "head"), /Future submission/);
 });

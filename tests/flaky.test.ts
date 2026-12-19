@@ -1,3 +1,4 @@
+import { toolWorkspace } from "./tool-workspace.js";
 import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -60,4 +61,23 @@ test("summary writers run in series and every other suite runs once", () => {
     parallel: ["dist/tests/cli.test.js", "dist/tests/other/spec.test.js"],
     serial: ["dist/tests/purl/spec.test.js", "dist/tests/vers/spec.test.js"],
   });
+});
+
+test("the suite and coverage runners discover sources and isolate summary writes", (t) => {
+  const { write, read, run, env } = toolWorkspace(t);
+  env.GITHUB_STEP_SUMMARY = "summary";
+  env.EBB_TEST_CONCURRENCY = "1";
+  write("tests/example.test.ts", "");
+  write("tests/vers/spec.test.ts", "");
+  for (const path of ["example", "vers/spec"])
+    write(
+      "dist/tests/" + path + ".test.js",
+      `require("node:fs").appendFileSync("observed","${path} "+(process.env.GITHUB_STEP_SUMMARY ?? "off")+"\\n");`,
+    );
+  write("dist/tests/stale.test.js", "throw Error('stale')");
+  for (const mode of ["--suite", "--coverage"]) {
+    const result = run("testing/flaky", mode);
+    assert.equal(result.status, 0, result.stderr + result.stdout);
+  }
+  assert.equal(read("observed"), "example summary\nvers/spec summary\nexample off\nvers/spec off\n");
 });

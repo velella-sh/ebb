@@ -161,3 +161,19 @@ describe("MCP Stdio Transport", () => {
     session.close();
   });
 });
+
+it("distinguishes malformed requests, tool validation failures and resource errors", async () => {
+  const server = new McpServer();
+  assert.equal((await server.handleMessage(null))?.error?.code, -32600);
+  const call = (method: string, params: unknown) => server.handleMessage({ jsonrpc: "2.0", id: 17, method, params });
+  for (const params of [null, { name: 42 }]) {
+    const response = await call("tools/call", params);
+    assert.equal((response?.result as { isError: boolean }).isError, true);
+  }
+  for (const params of [null, { uri: 42 }]) {
+    const response = await call("resources/read", params);
+    assert.equal(response?.id, 17);
+    assert.match(response!.error!.message, /Invalid params/);
+  }
+  assert.match((await call("unknown", {}))!.error!.message, /Method not found/);
+});

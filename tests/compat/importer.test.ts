@@ -67,3 +67,16 @@ test("the configured runtime-support inventory reports missing and conflicting r
   assert.ok(notes.some((note) => note.includes("equivalent release versions declared different ranges")));
   assert.ok(notes.some((note) => note.includes("registry returned 404")));
 });
+
+test("Node engine bounds distinguish partial versions from exact releases", () => {
+  for (const [range, expected] of [
+    ["18 - 20", ">=18.0.0|<21.0.0"],
+    ["<18", "<18.0.0"],
+    ["<=18", "<19.0.0"],
+    ["18.x", ">=18.0.0|<19.0.0"],
+    [">18.1.0", ">18.1.0"],
+    ["<=18.0.0", "<=18.0.0"],
+    ["18.0.0", "18.0.0"],
+  ] as const)
+    assert.equal(nodeEnginesVers(range), "vers:semver/" + expected, range);
+});

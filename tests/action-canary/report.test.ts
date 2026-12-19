@@ -1,3 +1,4 @@
+import { toolWorkspace } from "../tool-workspace.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
@@ -87,4 +88,19 @@ test("the Action retains error verdicts for commit pins and the canary links the
   });
   assert.equal(shaOnly.hardFailure, false);
   assert.match(summarize(["test/pinned"], new Map([["test/pinned", shaOnly]])).markdown, /Unassessed.+#1622/u);
+});
+
+test("canary CLI counts missing reports separately from lifecycle findings", (t) => {
+  const { write, read, env, run } = toolWorkspace(t);
+  const tool = "../.github/action-canary/report";
+  env.CANARY_REPOSITORY = "org/one";
+  env.ACTION_OUTCOME = "failure";
+  env.ACTION_REPORT = JSON.stringify({ exitCode: 1, components: 2, statuses: { deprecated: 1 } });
+  write("repos.json", JSON.stringify(["one", "two"].map((name) => ({ owner: "org", name }))));
+  const report = run(tool, "collect", "org--one.json");
+  assert.equal(report.status, 0, report.stderr);
+  assert.equal(JSON.parse(read("org--one.json")).hardFailure, false);
+  const summary = run(tool, "summary", "repos.json", ".");
+  assert.equal(summary.stdout.trim(), "1", summary.stderr);
+  assert.match(read("canary-summary.md"), /Execution failures: org\/two/);
 });

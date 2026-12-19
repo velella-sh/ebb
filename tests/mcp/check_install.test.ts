@@ -144,3 +144,9 @@ describe("MCP check_install tool", () => {
     assert.equal(parsed.results[0].asOf, "2026-11-15");
   });
 });
+
+it("accepts a Cargo version assignment before or after the crate", () => {
+  for (const args of ["--version=1.2.3 demo", "demo --version=1.2.3"]) {
+    assert.deepEqual(parseInstallCommand("cargo add " + args).items, [{ purl: "pkg:cargo/demo", version: "1.2.3" }]);
+  }
+});

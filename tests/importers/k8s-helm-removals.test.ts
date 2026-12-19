@@ -1,4 +1,5 @@
 import { metric } from "../../tools/metrics/header.js";
+import { toolWorkspace } from "../tool-workspace.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test, describe } from "node:test";
@@ -464,4 +465,17 @@ describe("kubernetes gates scenarios", () => {
       await rm(dir, { recursive: true, force: true });
     }
   });
+});
+
+test("Helm selection CLI assembles ranked pages and stops at 1000 charts", (t) => {
+  const { write, read, run } = toolWorkspace(t);
+  const repository = { kind: 0, name: "charts", url: "https://example.org/charts" };
+  const charts = Array.from({ length: 1001 }, (_, i) => ({ name: "chart-" + i, stars: 1000 - i, repository }));
+  write("first", JSON.stringify({ packages: charts.slice(0, 500) }));
+  write("last", JSON.stringify({ packages: charts.slice(500) }));
+  const result = run("importers/selection/helm-top", "2026-12-10", "top", "first", "last");
+  assert.equal(result.status, 0, result.stderr);
+  const selection = JSON.parse(read("top"));
+  assert.equal(selection.charts.length, 1000);
+  assert.deepEqual(selection.charts.at(-1), ["charts", "chart-999", 1]);
 });

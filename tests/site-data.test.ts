@@ -1,3 +1,7 @@
+import { publicRuleRoutesSource } from "../tools/site-data/routes.js";
+import { siteReleaseRecords } from "../tools/site-data/releases.js";
+import { verifyReleaseLog } from "../src/data-release-log.js";
+import { rule as fixtureRule } from "./fixtures/lifecycle-rule.js";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm, mkdir, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -525,4 +529,48 @@ test("validateSiteDataDir reports schema, text and reference problems", async ()
   } finally {
     await rm(third.root, { recursive: true, force: true });
   }
+});
+
+test("slug locks preserve assigned names and redirects across builds", async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), "ebb-slugs-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const path = join(dir, "lock.json");
+  const tracker = new SlugTracker({ slugs: { b: "old" }, redirects: { old: "new" } });
+  tracker.allocate("b", "new");
+  tracker.allocate("a", "alpha");
+  assert.equal(tracker.getSlug("b"), "new");
+  tracker.saveToFile(path);
+  const restored = SlugTracker.fromFile(path);
+  assert.deepEqual(restored.getRedirects(), { old: "new" });
+  assert.throws(() => restored.allocate("a", "renamed"), /without a redirect/);
+  await writeFile(path, "invalid");
+  assert.equal(SlugTracker.fromFile(path).allocate("a", "renamed"), "renamed");
+});
+
+test("site records attach counts only to the active release and group route overrides deterministically", async () => {
+  const log = verifyReleaseLog(await readFile("conformance/fixtures/distribution/release-log.jsonl", "utf8"));
+  const version = log.at(-1)!.version;
+  const records = siteReleaseRecords(log, version, [fixtureRule]);
+  assert.equal(records.at(-1)?.ruleCount, 1);
+  assert.equal(records.at(-1)?.ecosystemCount, 1);
+  assert.ok(siteReleaseRecords(log, "later", [fixtureRule]).every((record) => !("ruleCount" in record)));
+  const routes = [
+    { id: "npm.example.old", slug: "locked" },
+    { id: "npm.example.eol", slug: "npm-example-eol" },
+  ];
+  const generated = publicRuleRoutesSource(routes, version);
+  assert.equal(publicRuleRoutesSource(routes.reverse(), version), generated);
+  assert.match(generated, /npm\.example eol old:locked/);
+});
+
+test("comparison pages include each unordered pair and use product-relative slugs", async () => {
+  const { comparisonPages } = await import("../tools/site-data/comparisons.js");
+  const lines = ["20", "18", "22"].map((line) => ({ id: "line-" + line, line, slug: "node-line-" + line }));
+  const pages = comparisonPages({ id: "nodejs", slug: "node", name: "Node" }, lines, "2026.12.04");
+  assert.deepEqual(
+    pages.map((p) => p.slug),
+    ["18-vs-20", "18-vs-22", "20-vs-22"],
+  );
+  assert.deepEqual(pages[0]?.lines, ["line-18", "line-20"]);
+  assert.equal(lines[0]?.line, "20");
 });

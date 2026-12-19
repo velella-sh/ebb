@@ -1,3 +1,4 @@
+import { McpServer } from "../../src/mcp/server.js";
 import assert from "node:assert/strict";
 import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -77,4 +78,24 @@ describe("ebb mcp --self-test", () => {
       rmSync(broken, { recursive: true, force: true });
     }
   });
+});
+
+it("distinguishes tool errors, malformed answers and a wrong lifecycle status", async (t) => {
+  const handle = t.mock.method(McpServer.prototype, "handleMessage", async () => undefined);
+  assert.match((await runMcpSelfTest()).error!, /no response/);
+  for (const [text, isError, message] of [
+    ["offline", true, /offline/],
+    ["???", false, /unparseable/],
+    ['{"status":"ok"}', false, /got "ok"/],
+    ["deprecated", false, null],
+  ] as const) {
+    handle.mock.mockImplementation(async () => ({
+      jsonrpc: "2.0" as const,
+      id: 1,
+      result: { isError, content: [{ text }] },
+    }));
+    const result = await runMcpSelfTest();
+    assert.equal(result.ok, message === null);
+    if (message) assert.match(result.error!, message);
+  }
 });

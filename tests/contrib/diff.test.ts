@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { changes } from "../../tools/contrib/diff.js";
+import { verify } from "../../tools/contrib/verify.js";
+import { changes, inspect } from "../../tools/contrib/diff.js";
 test("only registry data can enter a submission", () => {
   const doc = (...rules: unknown[]) => JSON.stringify({ schemaVersion: "ebb.registry.v2", rules });
   const before = doc({ id: "a" }, { id: "b" }),
@@ -20,7 +21,7 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync, readFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
-test("base inspection creates a data artifact and rejects mixed commits", (t) => {
+test("base inspection creates a data artifact and rejects mixed commits", async (t) => {
   const cwd = mkdtempSync(join(tmpdir(), "ebb-inspect-"));
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const git = (...args: string[]) => execFileSync("git", args, { cwd, encoding: "utf8" }).trim();
@@ -58,5 +59,21 @@ test("base inspection creates a data artifact and rejects mixed commits", (t) =>
     if (sha === mixed) assert.throws(() => readFileSync(artifact), /ENOENT/);
     else assert.deepEqual(JSON.parse(readFileSync(artifact, "utf8")).files[0].added, [{ id: "go" }]);
     assert.equal(git("rev-parse", "HEAD"), base);
+  }
+
+  const root = process.cwd();
+  try {
+    process.chdir(cwd);
+    const artifactFiles = JSON.parse(readFileSync(artifact, "utf8")).files;
+    await assert.rejects(verify({ files: [] }, data), /Artifact mismatch/);
+    assert.deepEqual(inspect(base, data), artifactFiles);
+    git("switch", "--detach", "-q", data);
+    writeFileSync(path, JSON.stringify({ schemaVersion: "ebb.registry.v2", rules: [] }));
+    const removal = commit();
+    git("switch", "--detach", "-q", data);
+    await assert.rejects(verify({ files: inspect(data, removal) }, removal), /Removal or change budget exceeded/);
+    assert.equal(git("status", "--porcelain", "--untracked-files=no"), "");
+  } finally {
+    process.chdir(root);
   }
 });

@@ -39,3 +39,15 @@ test("live replay uses the indexed object only for an unambiguous exact match", 
   assert.throws(() => indexedRule([rule, rule], rule), /mismatch/);
   assert.throws(() => indexedRule([rule], { ...rule, title: "changed" }), /mismatch/);
 });
+
+test("live evidence replay rejects unavailable responses and reads a streamed source once", async (t) => {
+  const url = "https://example.org/release";
+  const rule = { id: "sample", purl: "pkg:npm/sample", sources: [{ url }] } as RegistryV2Rule;
+  const evidence: GateEvidence = { claims: {}, captures: [{ url, at: "", body: "", sha256: "" }] };
+  const request = t.mock.method(globalThis, "fetch", async () => new Response(null, { status: 503 }));
+  await assert.rejects(refresh([rule], evidence, "2026-12-01"), /Evidence unavailable/);
+  request.mock.mockImplementation(async () => new Response("release"));
+  await refresh([rule, rule], evidence, "2026-12-01");
+  assert.equal(request.mock.callCount(), 2);
+  assert.equal(evidence.captures[0]?.body, "release");
+});

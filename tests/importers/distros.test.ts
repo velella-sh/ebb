@@ -149,3 +149,40 @@ test("each distro importer fetches its own source and stamps the run date", asyn
     ["container.host-ubuntu.eol-22.04", "container.host-ubuntu.eol-26.04", "container.host-ubuntu.eol-28.04"],
   );
 });
+
+test("successor ranges must include a supported line outside the original distro range", async () => {
+  const { vendorDistroSuccessor, vendorFeedClaim } = await import("../../tools/rule-checks/machine/vendor-feed.js");
+  const { rule: base } = await import("../fixtures/lifecycle-rule.js");
+  const body =
+    "version,release,eol,eol-server\n22.04,2022-04-01,2027-04-01,2027-04-01\n24.04,2024-04-01,2029-04-01,2029-04-01";
+  const [first, second] = distroDrafts("ubuntu", body, day);
+  const rule = { ...base, ...first! };
+  const url = distroSources.ubuntu.url;
+  const captures = new Map([[url, { url, body, sha256: "", at: day }]]);
+  assert.ok(vendorFeedClaim(rule, captures)?.authoritative);
+  assert.ok(vendorDistroSuccessor(rule, second!.vers, day, captures));
+  assert.ok(!vendorDistroSuccessor(rule, rule.vers, day, captures));
+  assert.ok(!vendorDistroSuccessor(rule, second!.vers, day, new Map()));
+  captures.get(url)!.body = "broken";
+  assert.ok(!vendorDistroSuccessor(rule, second!.vers, day, captures));
+  assert.equal(vendorFeedClaim(rule, captures), undefined);
+});
+
+test("vendor phase pairs require distinct ordered deadlines for the same range", async () => {
+  const { vendorPhasePair } = await import("../../tools/importers/vendor-lines.js");
+  const { rule } = await import("../fixtures/lifecycle-rule.js");
+  const first = {
+    ...rule,
+    purl: "pkg:generic/debian",
+    event: "end-of-active-support" as const,
+    deadline: "2026-01-01",
+  };
+  const last = { ...first, event: "end-of-life" as const, deadline: "2027-01-01" };
+  assert.ok(vendorPhasePair(last, first));
+  assert.ok(!vendorPhasePair(first, { ...last, deadline: first.deadline }));
+  const purl = "pkg:generic/aws-rds/postgres";
+  assert.ok(
+    vendorPhasePair({ ...first, purl, event: "end-of-support" }, { ...last, purl, event: "end-of-extended-support" }),
+  );
+  assert.ok(!vendorPhasePair({ ...first, purl: "pkg:generic/other" }, { ...last, purl: "pkg:generic/other" }));
+});
