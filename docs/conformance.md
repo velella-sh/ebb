@@ -9,7 +9,7 @@ Use the test suite to check an implementation against the [Ebb Lifecycle Format]
 
 ## Check a producer document
 
-Save the [npm registry source](https://raw.githubusercontent.com/velella-sh/ebb/main/registry/npm.json)
+Save the [Node.js registry source](https://raw.githubusercontent.com/velella-sh/ebb/v0.2.7/registry/nodejs.json)
 as `registry.json` in the working directory. The producer command expects a
 lifecycle document. The npm package stores a compact copy for the reader.
 

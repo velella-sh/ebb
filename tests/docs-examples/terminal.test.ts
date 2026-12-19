@@ -1,8 +1,11 @@
 import assert from "node:assert/strict";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { test } from "node:test";
 import { withConsumer } from "../../tools/docs-examples/consumer.js";
 import { parseBlocks } from "../../tools/docs-examples/inventory.js";
-import { runTerminal, terminalCommands } from "../../tools/docs-examples/run-terminal.js";
+import { installTerminalFixtures, runTerminal, terminalCommands } from "../../tools/docs-examples/run-terminal.js";
 
 test("extracts prompted CLI commands, escaped colons, continued arguments, and expected output", () => {
   const source = [
@@ -54,4 +57,16 @@ test("runs a packed CLI command, compares shown output and skips annotated netwo
   );
   assert.match(outcomes[2]?.detail ?? "", /require network access/);
   assert.match(outcomes[3]?.detail ?? "", /Expected first output line/);
+});
+
+test("the producer example uses the document linked in the guide", (t) => {
+  const guide = readFileSync("docs/conformance.md", "utf8");
+  const source = guide.match(
+    /https:\/\/raw\.githubusercontent\.com\/velella-sh\/ebb\/v[\d.]+\/(registry\/[a-z0-9-]+\.json)\)/u,
+  )?.[1];
+  assert.ok(source, "link a versioned registry document");
+  const cwd = mkdtempSync(join(tmpdir(), "ebb-producer-"));
+  t.after(() => rmSync(cwd, { force: true, recursive: true }));
+  installTerminalFixtures(process.cwd(), cwd);
+  assert.deepEqual(readFileSync(join(cwd, "registry.json")), readFileSync(source));
 });
