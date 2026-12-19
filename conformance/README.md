@@ -16,7 +16,16 @@ To compare the vectors with the lifecycle shapes used in a checkout, run `npm ru
 
 ## Scale profile
 
-`profiles/scale.json` defines the `scale` profile: a deterministic 100,000-rule dataset and 1,000 sampled vectors. The release asset job builds them from the seeded generator in `tools/conformance-scale.ts`; the dataset is not committed. The archive carries one registry per ecosystem and `profiles/scale/vectors.json`. Each vector gives a `query` and the `expected` status, event, deadline and matched rule ID. Load every registry, answer each query and compare.
+`profiles/scale.json` defines the `scale` profile: a deterministic 100,000-rule dataset and 1,000 sampled vectors. The release asset job uses the same seeded generator as the size projections in `bench/fixtures/synthetic.ts`. Only the profile definition is committed. The archive carries one registry per ecosystem and `profiles/scale/vectors.json`. Each vector gives a `query` and the `expected` status, event, deadline and matched rule ID. Load every registry, answer each query and compare.
+
+### Published scale check
+
+For [release acceptance](https://github.com/velella-sh/ebb/issues/2239), use the signed conformance archive from the target release. Set `EBB_SCALE_DIR` to the absolute path of its extracted `conformance/profiles/scale` directory. From the respective reader checkouts, run
+
+- Go — `go test -count=1 -v -run '^TestScale$' .`
+- Python — `PYTHONPATH=src python3 -m unittest discover -s tests -p test_parity.py -v`
+
+Confirm that the scale tests ran, loaded 100,000 rules and checked 1,000 vectors. Record the tag, archive digest, reader commits, load and query times, and outcomes in `metrics/size/readers.json`. Link that record in the release verification report.
 
 ## Producers
 
