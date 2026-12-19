@@ -4229,5 +4229,18 @@
         }
       ]
     }
+  ],
+  "https://raw.githubusercontent.com/thoughtbot/paperclip/master/README.md": [
+    {
+      "kind": "text-near",
+      "pattern": "\\b{line} is deprecated\\b(?=\\]\\*\\*\\.)",
+      "targets": [
+        {
+          "ruleId": "ruby.gem.paperclip.deprecated",
+          "line": "paperclip"
+        }
+      ],
+      "claimOnly": true
+    }
   ]
 }
