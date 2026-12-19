@@ -2,8 +2,10 @@
 
 ## Depth-first roadmap review
 
-**Open.** The owner deferred the decision on whether to continue prioritizing improvements to existing coverage. No policy change has been approved.
+**Owner decision, 2026-12-19.** Keep improving existing coverage as the default priority. Consider new coverage alongside fixes to existing rules when the evidence supports it.
 
-The [review](docs/depth-review.md) compares v0.2.3 through the v0.2.8 development candidate. The [release measurements](metrics/milestones/0.2.8.json) and [installed reader comparison](metrics/precision/false-positive-hunt.md) document coverage and targeted false positives. Maintainer hours remain unknown.
+The [roadmap review](docs/depth-review.md) compares v0.2.3 through the v0.2.8 development candidate. From v0.2.7 to the candidate, the [release measurements](metrics/milestones/0.2.8.json) show structured successors rising from 1,566 to 1,579 at a steady total of 3,064 rules. The [installed reader comparison](metrics/precision/false-positive-hunt.md) found two false positives in 12 negative cases on v0.2.7 and none on the candidate. Both retained all 36 expected warnings.
 
-Keep [#2498](https://github.com/velella-sh/ebb/issues/2498) open until the owner reviews the published report and approves a decision and rationale.
+These improvements and 338 unresolved cases justify continued attention to existing coverage. The targeted checks cannot estimate production error rates, and the project lacks maintainer hours and comparable costs for expansion. The evidence therefore cannot justify deferring every new coverage proposal.
+
+This decision resolves [#2498](https://github.com/velella-sh/ebb/issues/2498) and the [depth-first review](https://github.com/velella-sh/ebb/issues/2471).
