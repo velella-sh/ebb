@@ -1,26 +1,23 @@
 name: deploy-site
 
 # Builds docs/ with Mizzen and the Lateen theme, and deploys it to this repository's GitHub Pages site,
-# https://velella.sh/ebb/. Pull requests that touch the docs only build and check the site.
+# https://velella.sh/ebb/. Build only the trusted base branch after a merge into main.
 # Pages' source must be set to "GitHub Actions".
 on:
-  push:
+  pull_request_target:
+    types: [closed]
     branches: [main]
     paths: ["docs/**", "registry/**", "tools/cards/**", "tools/coverage/**", "metrics/top-packages/**", "tools/static-api/**", "tools/site-data/**", "schemas/site-data.v1.schema.json", "schemas/prediction.v1.schema.json", "schemas/lifecycle/**", "src/**", "llms.txt", "llms-full.txt", ".github/workflows/deploy-site.yml"]
-  pull_request:
-    paths: ["docs/**", "registry/**", "tools/cards/**", "tools/coverage/**", "metrics/top-packages/**", "tools/static-api/**", "tools/site-data/**", "schemas/site-data.v1.schema.json", "schemas/prediction.v1.schema.json", "schemas/lifecycle/**", "src/**", "llms.txt", "llms-full.txt", ".github/workflows/deploy-site.yml", "evals/cutoff/**", "tests/cutoff/**", "tests/fixtures/site-tool-island/**", "tests/tide-archive.test.ts", "tests/site-metadata.test.ts"]
-  schedule:
-    - cron: "55 6 * * 3" # Publish the weekly safety summary after scheduled importers
-  workflow_dispatch:
 
 permissions: {}
 
 concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  group: pages-${{ github.ref }}-${{ github.event.pull_request.merged }}
+  cancel-in-progress: false
 
 jobs:
   build:
+    if: github.event.pull_request.merged == true
     runs-on: ubuntu-latest
     timeout-minutes: 75
     outputs:
@@ -125,14 +122,13 @@ jobs:
         run: node dist/tools/docs/docs-public.js --built "$RUNNER_TEMP/site/index.html"
       - name: Profile the site build
         timeout-minutes: 25
-        if: github.event_name != 'pull_request'
         # Mizzen 0.2.13: --diagnose writes the build report, invalidation plan, stage ports and
         # per-stage profile under docs/.mizzen. Advisory only: it never blocks the deploy.
         continue-on-error: true
         run: |
           "$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" build docs --diagnose --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen" --out "$RUNNER_TEMP/site-profile"
           "$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" build docs --report --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen" --out "$RUNNER_TEMP/site-profile" > "$RUNNER_TEMP/build-report.txt" || true
-      - if: always() && github.event_name != 'pull_request'
+      - if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site-build-profile
@@ -300,14 +296,12 @@ jobs:
       - name: Copy LLM documentation to site
         run: |
           cp llms.txt llms-full.txt "$RUNNER_TEMP/site/"
-      - if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: ${{ runner.temp }}/site
           include-hidden-files: true
 
   deploy:
-    if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 15

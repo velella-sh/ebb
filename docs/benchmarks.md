@@ -73,3 +73,20 @@ The [December 8, 2026 run record](https://github.com/velella-sh/ebb/blob/main/me
 | --- | ---: | ---: | ---: | ---: |
 | 10,000 | 56.7 ms | 472.4 ms | 78.0 MiB | 168.1 MiB |
 | 30,000 | 90.6 ms | 1546.5 ms | 113.0 MiB | 342.1 MiB |
+
+### Scale budgets after 0.2.6
+
+The [paired measurements](https://github.com/velella-sh/ebb/blob/main/metrics/size/scale-0.2.6.json) retain the original and revised limits, timings, peak RSS and package sizes. To replay, check out each recorded local revision in a fresh worktree with Node 22.23.1 and npm 10.9.8 on macOS arm64. Run these commands sequentially on the same host.
+
+```sh
+npm ci
+npm run bench:scale -- /tmp/scale-$(git rev-parse HEAD).json
+npm run size
+node dist/tools/safety/canary.js 1eae7998b3251d410cd0dda22e7f712fda10691e 2026-12-19
+```
+
+Both installs use the same 0.2.6 registry and seed 0xebb. The lockfile combines 1,000 sampled npm identities and 1,000 missing packages. The candidate also checks that the batch has no errors and every missing package returns ok with zero matches.
+
+The [Linux baseline](https://github.com/velella-sh/ebb/actions/runs/50529122585) was slower than the local runs. Its 30,000-rule medians ranked by share of the old time limit were batch (40%), warm checks (28%), first rulesFor (20%), cold check (20%) and MCP (12%). The batch also had the highest RSS at 132,684 KiB. Locally the warm loop came closest to its RSS limit (58%). Packed and extracted bytes consumed 63% and 59% of their allowances respectively.
+
+The new median limits leave at least twice the slower baseline median for each scenario. RSS limits allow at least 40% above the higher observed peak. Package allowances stay unchanged. These measurements support tightening the gates without changing the reader. Both local packages measured 1,147,144 bytes packed and 10,411,375 extracted. Local batch medians on the larger synthetic fixture rose from 103 to 124 ms and first rulesFor from 38 to 61 ms. Seven samples on a shared machine do not establish a speed change.
