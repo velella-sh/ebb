@@ -103,3 +103,17 @@ Two same-component release suggestions still need different evidence.
 - On December 5, 2026, Eclipse Adoptium listed Java 27 as its latest generally available feature release. The Java 27 rule advises waiting for Temurin 28 general availability before upgrading and checking project compatibility before moving to the older Java 25 LTS. [Adoptium release catalogue](https://api.adoptium.net/v3/info/available_releases) · [Oracle Java SE roadmap](https://www.oracle.com/java/technologies/java-se-support-roadmap.html)
 
 For FlowSchema and PriorityLevelConfiguration, the structured candidate is stable v1 on Kubernetes 1.29 or later. The Kubernetes migration guide records the historical v1beta2 path for earlier clusters. [Kubernetes API migration guide](https://kubernetes.io/docs/reference/using-api/deprecation-guide/#flow-control-resources)
+
+### Reading the installed result
+
+For a matching version, inspect each entry in `check(purl, version).matches`. The optional `noSuccessor` field carries the recorded reason and source. Read `migration` for ordered steps and verification commands and `requires` for runtime minimums. A missing candidate alone says nothing about a project's plans.
+
+The [coverage snapshot](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/successors.json) compares the registry with v0.2.7. Structured coverage rose from 1,566 to 1,579 rules. All 13 additions are npm notices where every covered version names the same target. For example, header-case 3.0.0 directs users to import trainCase from change-case. The notices for hoek, lodash.template and @hapi/address differ across versions and need separate range review.
+
+The audit counts recorded absence markers in `noSuccessor`. The snapshot separates 1,147 cited absences with a passing source claim from 338 follow-ups. A passing claim confirms the lifecycle event. It cannot prove that a project will never name a successor. Check the pinned scan findings in `canary.priorityReview` first, then review the remaining IDs by action.
+
+- `review-guidance` flags replacement text or possible migration language. Compare the notice for each covered version with the proposed target before changing the rule.
+- `verify-source` calls for replaying the source claim under the recorded reviewer.
+- `cite-absence` calls for a matching citation or a verified target.
+
+Run the JSON audit on both revisions using the same built tool and assembled registry files. For each ecosystem subtract the baseline structured count to get the change. Count follow-ups as unresolved and subtract those with absence markers from the raw absence count. After building, run `node --test dist/tests/packed-check-statuses.test.js` to compare the five guidance fields with the registry across component cases in a fresh tarball installation. Source-only cases require a source scan and stay outside this check.
