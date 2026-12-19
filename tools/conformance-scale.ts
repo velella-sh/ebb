@@ -87,6 +87,7 @@ export function buildScaleProfile(root: string, definition = readScaleDefinition
     for (let offset = 0; offset < all.length; offset++) {
       const { rule, file } = all[(start + offset) % all.length] as { rule: Rule; file: string };
       // Only rules already in effect on the observation day, so every sample has one plain answer.
+      if (rule.provenance.observedAt > definition.asOf) continue;
       if (rule.event === "scheduled-end-of-life" || (rule.deadline !== undefined && rule.deadline > definition.asOf))
         continue;
       // Source-usage and symbol-only rules do not give a component verdict.

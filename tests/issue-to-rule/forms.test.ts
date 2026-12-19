@@ -1,3 +1,4 @@
+import { trackDeadline } from "../../tools/issue-to-rule/derived.js";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { parse } from "../../tools/issue-to-rule/parse.js";
@@ -92,4 +93,15 @@ test("edits invalidate drafts and carried submissions stay open", () => {
   assert.equal(resolution("a.b", "abc", true), undefined);
   assert.match(resolution("a.b", "abc", false)!, /commit\/abc.*rules\/a.b/);
   assert.match(feedback(Error("secret")), /Edit the form/);
+});
+
+test("watched tables require one live date for the submitted version line", async () => {
+  const form = parse(body);
+  const { rule } = await draft(form, rules, today, async () => page);
+  const locator = { kind: "html-table" as const, lineHeader: "Version", dateHeader: "Final Release", targets: [] };
+  const tables = { [form.url]: [locator] };
+  assert.throws(() => trackDeadline(tables, rule, form.match, page.replace("2040", "2041")), /unambiguous/);
+  assert.equal(trackDeadline(tables, rule, form.match, page), true);
+  assert.deepEqual(locator.targets, [{ ruleId: rule.id, line: "35" }]);
+  assert.equal(trackDeadline(tables, rule, form.match, page), false);
 });

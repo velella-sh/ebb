@@ -290,7 +290,7 @@ function schemaRules(contents: string, path: string): RuleInput[] {
   return document.rules;
 }
 
-function loadAudit(root: string, ref?: string, checkedAt?: string) {
+export function loadAudit(root: string, ref?: string, checkedAt?: string) {
   const commit = ref
     ? git(root, "rev-parse", "--verify", "--end-of-options", `${ref}^{commit}`)
     : git(root, "rev-parse", "HEAD");

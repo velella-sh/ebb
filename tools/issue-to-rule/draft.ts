@@ -11,6 +11,7 @@ import { readGateEvidence, saveGateEvidence, type GateEvidence } from "../rule-c
 import { machineGates } from "../rule-checks/machine/run.js";
 import { writeMachineTrails } from "../rule-checks/machine/backfill.js";
 import { target, changes } from "./correct.js";
+import { refreshIndexes } from "./derived.js";
 import { FormError, type Form } from "./parse.js";
 
 async function direct(url: string) {
@@ -132,5 +133,6 @@ export async function prepare(form: Form, today: string, read: ReadEvidence = di
     );
     files.push(path);
   }
+  files.push(...(await refreshIndexes(rule, form.match, evidence.captures[0]!.body)));
   return { id: rule.id, files: [...files, "tools/rule-checks/evidence.json", "tools/rule-checks/captures"] };
 }
