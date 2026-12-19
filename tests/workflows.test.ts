@@ -171,8 +171,9 @@ test("workflow jobs declare permissions within the inventory's reviewed limits",
   }
 });
 
+const load = async (name: string) => parse(await readFile(`.github/workflows/${name}.yml`, "utf8"));
+
 test("selection publishers use the artifact produced by their own acquisition job", async () => {
-  const load = async (name: string) => parse(await readFile(`.github/workflows/${name}.yml`, "utf8"));
   const shared = await load("_importer");
   const handlers = shared.jobs.selection.steps.filter((step: { name?: string }) => step.name);
   const callers = [
@@ -238,5 +239,94 @@ test("write-enabled jobs never check out pull request heads", async () => {
         "permissions: {contents: write}\njobs:\n  bad:\n    steps:\n      - uses: actions/checkout@v7\n        with:\n          ref: ${{ github.event.pull_request.head.sha }}",
       ),
     ),
+  );
+});
+
+test("automatic contribution jobs keep fork data separate from trusted code and credentials", async () => {
+  const inspect = await load("contrib-verify");
+  const merge = await load("contrib-merge");
+  const issue = await load("issue-to-rule");
+  assert.deepEqual(Object.keys(inspect.on), ["pull_request"]);
+  assert.deepEqual(Object.keys(merge.on).sort(), ["schedule", "workflow_run"]);
+  assert.deepEqual(merge.on.workflow_run.workflows, ["Inspect contribution"]);
+  assert.deepEqual(Object.keys(issue.on), ["issues"]);
+  assert.deepEqual(inspect.permissions, { contents: "read" });
+  assert.deepEqual(merge.permissions, { contents: "read", "pull-requests": "read", actions: "read", issues: "read" });
+  assert.deepEqual(issue.permissions, { contents: "read", issues: "write" });
+  assert.deepEqual(merge.jobs.verify.permissions, {
+    ...merge.permissions,
+    issues: "write",
+    checks: "write",
+    statuses: "read",
+  });
+  for (const [workflow, jobs] of [
+    [inspect, ["inspect"]],
+    [merge, ["candidates", "verify"]],
+    [issue, ["draft"]],
+  ] as const) {
+    assert.deepEqual(Object.keys(workflow.jobs).sort(), jobs);
+    for (const id of jobs) {
+      const job = workflow.jobs[id];
+      if (id !== "verify") assert.equal(job.permissions, undefined);
+      const steps: { uses?: string; with?: Record<string, unknown>; run?: string; env?: object; if?: string }[] =
+        job.steps;
+      const checkouts = steps.filter((step) => step.uses?.startsWith("actions/checkout@"));
+      assert.equal(checkouts.length, id === "candidates" ? 0 : 1);
+      for (const checkout of checkouts) {
+        assert.equal(
+          checkout.with?.ref,
+          id === "inspect" ? "${{ github.event.pull_request.base.sha }}" : id === "verify" ? "main" : undefined,
+        );
+        assert.equal(checkout.with?.["persist-credentials"], false);
+        assert.equal(checkout.with?.repository, undefined);
+      }
+      for (const step of steps) {
+        assert.doesNotMatch(
+          step.run ?? "",
+          /\$\{\{\s*github\.event|git\s+checkout\b|git\s+switch(?! --detach FETCH_HEAD)/,
+        );
+        assert.ok(!step.uses?.startsWith("actions/download-artifact@"));
+      }
+      const privileged = steps.filter((step) => JSON.stringify(step.env ?? {}).includes("secrets."));
+      assert.equal(privileged.length, id === "verify" ? 2 : id === "draft" ? 1 : 0);
+      for (const step of privileged) {
+        assert.ok(Object.values(step.env!).includes("${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}"));
+      }
+      if (id === "verify") {
+        assert.equal(privileged[0]?.if, "steps.inspect.outputs.eligible == 'true'");
+        assert.equal(privileged[0]?.run, "node dist/tools/contrib/merge.js publish");
+        assert.equal(privileged[1]?.if, "steps.merge.outputs.merged && !steps.merge.outputs.issue");
+      }
+      if (id === "draft") assert.equal(privileged[0]?.run, "node dist/tools/issue-to-rule/open.js");
+    }
+    assert.equal(
+      JSON.stringify(workflow).match(/secrets\./g)?.length ?? 0,
+      workflow === merge ? 2 : workflow === issue ? 1 : 0,
+    );
+  }
+});
+
+test("scheduled importer observations are read-only and promotion requires main and a safety decision", async () => {
+  const shared = await load("_importer");
+  const caller = await load("importers");
+  for (const job of [caller.jobs.draft, shared.jobs.draft, shared.jobs["dry-run"]]) {
+    assert.deepEqual(job.permissions, { contents: "read" });
+    assert.doesNotMatch(JSON.stringify(job), /secrets\./);
+  }
+  const { propose, declared } = shared.jobs;
+  assert.equal(caller.jobs.propose.uses, "./.github/workflows/_importer.yml");
+  assert.deepEqual(propose.permissions, { contents: "write", "pull-requests": "write" });
+  assert.match(propose.if, /&& inputs\.promote && !inputs\.dry-run && github\.ref == 'refs\/heads\/main'/);
+  const policy = propose.steps.findIndex((step: { id?: string }) => step.id === "policy");
+  assert.equal(propose.steps[policy]?.uses, "./.github/actions/importer-safety");
+  const publish = propose.steps[policy + 1];
+  assert.match(publish.run, /tools\/safety\/promote\.sh/);
+  assert.equal(
+    publish.if,
+    "steps.policy.outputs.decision == 'candidate' || (!inputs.candidates-only && steps.policy.outputs.decision != '')",
+  );
+  assert.equal(
+    declared.steps.at(-1).if,
+    "github.ref_name == github.event.repository.default_branch && vars.EBB_DECLARED_WEEKLY == 'true'",
   );
 });

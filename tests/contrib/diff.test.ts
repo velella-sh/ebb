@@ -77,3 +77,16 @@ test("base inspection creates a data artifact and rejects mixed commits", async 
     process.chdir(root);
   }
 });
+
+test("incomplete or malformed registry data cannot produce a contribution", () => {
+  const path = "registry/npm.json";
+  const before = '{"schemaVersion":"ebb.registry.v2","rules":[]}';
+  for (const after of [
+    "{",
+    "{}",
+    '{"schemaVersion":"ebb.registry.v2"}',
+    '{"schemaVersion":"ebb.registry.v2","rules":[{}]}',
+  ]) {
+    assert.throws(() => changes(path, before, after), /JSON|Expected v2 registry|Invalid rule identity/);
+  }
+});
