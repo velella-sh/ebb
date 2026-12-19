@@ -31,7 +31,11 @@ if (scenario === "coldStart") {
   const dependencies = Object.entries(packages).map(([path, { version }]) => ({
     purl: "pkg:npm/" + path.slice("node_modules/".length), version
   }));
-  assert.equal(ebb.checkAll(dependencies).summary.total, 2000);
+  const { results, summary } = ebb.checkAll(dependencies);
+  assert.equal(summary.total, 2000);
+  assert.equal(summary.errors, 0);
+  assert.equal(results.length, 2000);
+  assert.ok(results.slice(1000).every(({ status, matches }) => status === "ok" && matches.length === 0));
 } else if (scenario === "rulesFor") {
   assert.equal(ebb.rulesFor(purl).length, 1);
 }
@@ -39,11 +43,11 @@ console.log(JSON.stringify({ ms: performance.now() - started, peakRssKiB: proces
 `;
 
 const budgets = {
-  coldStart: { medianMs: 900, p99Ms: 1800, peakRssKiB: 230_000 },
-  check: { medianMs: 120, p99Ms: 300, peakRssKiB: 230_000 },
-  checkAll: { medianMs: 900, p99Ms: 1800, peakRssKiB: 260_000 },
-  rulesFor: { medianMs: 700, p99Ms: 1400, peakRssKiB: 230_000 },
-  mcpStart: { medianMs: 750, p99Ms: 1500, peakRssKiB: 160_000 },
+  coldStart: { medianMs: 450, p99Ms: 900, peakRssKiB: 190_000 },
+  check: { medianMs: 90, p99Ms: 200, peakRssKiB: 190_000 },
+  checkAll: { medianMs: 750, p99Ms: 1500, peakRssKiB: 210_000 },
+  rulesFor: { medianMs: 350, p99Ms: 750, peakRssKiB: 190_000 },
+  mcpStart: { medianMs: 250, p99Ms: 500, peakRssKiB: 110_000 },
 };
 
 type Scenario = keyof typeof budgets;

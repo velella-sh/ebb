@@ -1,0 +1,348 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-19T19:25:04.591Z",
+  "commit": "fd7d811e5a3f15bba993e9c2be769c7097d7c679",
+  "packageBudgets": {
+    "packedBytes": 1825120,
+    "unpackedBytes": 17748000
+  },
+  "baseline": {
+    "measuredAt": "2026-12-19T19:23:46.854Z",
+    "commit": "1eae7998b3251d410cd0dda22e7f712fda10691e",
+    "package": {
+      "version": "0.2.6",
+      "packedBytes": 1147144,
+      "unpackedBytes": 10411375
+    },
+    "nodeVersion": "v22.23.1",
+    "platform": "darwin",
+    "arch": "arm64",
+    "run": null,
+    "sampleCount": 7,
+    "budgets": {
+      "coldStart": {
+        "medianMs": 900,
+        "p99Ms": 1800,
+        "peakRssKiB": 230000
+      },
+      "check": {
+        "medianMs": 120,
+        "p99Ms": 300,
+        "peakRssKiB": 230000
+      },
+      "checkAll": {
+        "medianMs": 900,
+        "p99Ms": 1800,
+        "peakRssKiB": 260000
+      },
+      "rulesFor": {
+        "medianMs": 700,
+        "p99Ms": 1400,
+        "peakRssKiB": 230000
+      },
+      "mcpStart": {
+        "medianMs": 750,
+        "p99Ms": 1500,
+        "peakRssKiB": 160000
+      }
+    },
+    "fixtures": [
+      {
+        "rules": 10000,
+        "results": {
+          "coldStart": {
+            "medianMs": 31.163,
+            "p99Ms": 33.128,
+            "peakRssKiB": 88016
+          },
+          "check": {
+            "medianMs": 10.877,
+            "p99Ms": 12.02,
+            "peakRssKiB": 91872
+          },
+          "checkAll": {
+            "medianMs": 83.973,
+            "p99Ms": 136.755,
+            "peakRssKiB": 110640
+          },
+          "rulesFor": {
+            "medianMs": 17.529,
+            "p99Ms": 18.253,
+            "peakRssKiB": 89440
+          },
+          "mcpStart": {
+            "medianMs": 43.184,
+            "p99Ms": 44.079,
+            "peakRssKiB": 57232
+          }
+        },
+        "eagerColdStart": {
+          "medianMs": 418.955,
+          "p99Ms": 613.098,
+          "peakRssKiB": 181440
+        }
+      },
+      {
+        "rules": 30000,
+        "results": {
+          "coldStart": {
+            "medianMs": 53.487,
+            "p99Ms": 55.259,
+            "peakRssKiB": 129920
+          },
+          "check": {
+            "medianMs": 8.914,
+            "p99Ms": 19.674,
+            "peakRssKiB": 132576
+          },
+          "checkAll": {
+            "medianMs": 103.033,
+            "p99Ms": 107.077,
+            "peakRssKiB": 139792
+          },
+          "rulesFor": {
+            "medianMs": 38.299,
+            "p99Ms": 38.48,
+            "peakRssKiB": 129904
+          },
+          "mcpStart": {
+            "medianMs": 40.104,
+            "p99Ms": 44.307,
+            "peakRssKiB": 57120
+          }
+        },
+        "eagerColdStart": {
+          "medianMs": 1291.516,
+          "p99Ms": 1496.507,
+          "peakRssKiB": 376016
+        }
+      }
+    ]
+  },
+  "ciBaseline": {
+    "measuredAt": "2026-12-19T19:22:40.750Z",
+    "commit": "1eae7998b3251d410cd0dda22e7f712fda10691e",
+    "package": {
+      "version": "0.2.6",
+      "packedBytes": 1147144,
+      "unpackedBytes": 10411375
+    },
+    "nodeVersion": "v22.24.0",
+    "platform": "linux",
+    "arch": "x64",
+    "run": "https://github.com/velella-sh/ebb/actions/runs/50529122585",
+    "sampleCount": 7,
+    "budgets": {
+      "coldStart": {
+        "medianMs": 900,
+        "p99Ms": 1800,
+        "peakRssKiB": 230000
+      },
+      "check": {
+        "medianMs": 120,
+        "p99Ms": 300,
+        "peakRssKiB": 230000
+      },
+      "checkAll": {
+        "medianMs": 900,
+        "p99Ms": 1800,
+        "peakRssKiB": 260000
+      },
+      "rulesFor": {
+        "medianMs": 700,
+        "p99Ms": 1400,
+        "peakRssKiB": 230000
+      },
+      "mcpStart": {
+        "medianMs": 750,
+        "p99Ms": 1500,
+        "peakRssKiB": 160000
+      }
+    },
+    "fixtures": [
+      {
+        "rules": 10000,
+        "results": {
+          "coldStart": {
+            "medianMs": 89.761,
+            "p99Ms": 92.413,
+            "peakRssKiB": 83780
+          },
+          "check": {
+            "medianMs": 29.796,
+            "p99Ms": 33.472,
+            "peakRssKiB": 90020
+          },
+          "checkAll": {
+            "medianMs": 288.417,
+            "p99Ms": 298.144,
+            "peakRssKiB": 110156
+          },
+          "rulesFor": {
+            "medianMs": 54.711,
+            "p99Ms": 59.248,
+            "peakRssKiB": 83628
+          },
+          "mcpStart": {
+            "medianMs": 86.782,
+            "p99Ms": 91.002,
+            "peakRssKiB": 63376
+          }
+        },
+        "eagerColdStart": {
+          "medianMs": 1269.329,
+          "p99Ms": 1292.26,
+          "peakRssKiB": 159192
+        }
+      },
+      {
+        "rules": 30000,
+        "results": {
+          "coldStart": {
+            "medianMs": 175.641,
+            "p99Ms": 179.34,
+            "peakRssKiB": 113392
+          },
+          "check": {
+            "medianMs": 34.15,
+            "p99Ms": 36.809,
+            "peakRssKiB": 117492
+          },
+          "checkAll": {
+            "medianMs": 357.829,
+            "p99Ms": 364.072,
+            "peakRssKiB": 132684
+          },
+          "rulesFor": {
+            "medianMs": 138.462,
+            "p99Ms": 146.249,
+            "peakRssKiB": 113780
+          },
+          "mcpStart": {
+            "medianMs": 87.481,
+            "p99Ms": 90.389,
+            "peakRssKiB": 63264
+          }
+        },
+        "eagerColdStart": {
+          "medianMs": 3535.569,
+          "p99Ms": 3666.939,
+          "peakRssKiB": 280852
+        }
+      }
+    ]
+  },
+  "candidate": {
+    "measuredAt": "2026-12-19T19:25:04.591Z",
+    "commit": "fd7d811e5a3f15bba993e9c2be769c7097d7c679",
+    "package": {
+      "version": "0.2.6",
+      "packedBytes": 1147144,
+      "unpackedBytes": 10411375
+    },
+    "nodeVersion": "v22.23.1",
+    "platform": "darwin",
+    "arch": "arm64",
+    "run": null,
+    "sampleCount": 7,
+    "budgets": {
+      "coldStart": {
+        "medianMs": 450,
+        "p99Ms": 900,
+        "peakRssKiB": 190000
+      },
+      "check": {
+        "medianMs": 90,
+        "p99Ms": 200,
+        "peakRssKiB": 190000
+      },
+      "checkAll": {
+        "medianMs": 750,
+        "p99Ms": 1500,
+        "peakRssKiB": 210000
+      },
+      "rulesFor": {
+        "medianMs": 350,
+        "p99Ms": 750,
+        "peakRssKiB": 190000
+      },
+      "mcpStart": {
+        "medianMs": 250,
+        "p99Ms": 500,
+        "peakRssKiB": 110000
+      }
+    },
+    "fixtures": [
+      {
+        "rules": 10000,
+        "results": {
+          "coldStart": {
+            "medianMs": 31.509,
+            "p99Ms": 36.492,
+            "peakRssKiB": 88576
+          },
+          "check": {
+            "medianMs": 11.783,
+            "p99Ms": 13.129,
+            "peakRssKiB": 91840
+          },
+          "checkAll": {
+            "medianMs": 86.098,
+            "p99Ms": 90.018,
+            "peakRssKiB": 109104
+          },
+          "rulesFor": {
+            "medianMs": 17.548,
+            "p99Ms": 18.903,
+            "peakRssKiB": 89312
+          },
+          "mcpStart": {
+            "medianMs": 42.043,
+            "p99Ms": 44.978,
+            "peakRssKiB": 57120
+          }
+        },
+        "eagerColdStart": {
+          "medianMs": 450.241,
+          "p99Ms": 515.107,
+          "peakRssKiB": 180416
+        }
+      },
+      {
+        "rules": 30000,
+        "results": {
+          "coldStart": {
+            "medianMs": 63.859,
+            "p99Ms": 73.001,
+            "peakRssKiB": 130144
+          },
+          "check": {
+            "medianMs": 9.62,
+            "p99Ms": 18.135,
+            "peakRssKiB": 132992
+          },
+          "checkAll": {
+            "medianMs": 124.391,
+            "p99Ms": 135.821,
+            "peakRssKiB": 140016
+          },
+          "rulesFor": {
+            "medianMs": 61.026,
+            "p99Ms": 105.454,
+            "peakRssKiB": 131376
+          },
+          "mcpStart": {
+            "medianMs": 46.795,
+            "p99Ms": 72.729,
+            "peakRssKiB": 57616
+          }
+        },
+        "eagerColdStart": {
+          "medianMs": 1243.193,
+          "p99Ms": 1386.567,
+          "peakRssKiB": 375408
+        }
+      }
+    ]
+  }
+}
