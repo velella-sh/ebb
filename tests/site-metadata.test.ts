@@ -4,6 +4,8 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import test from "node:test";
 
+import { readSiteRelease } from "../tools/site-data/release.js";
+
 const dir = process.env.EBB_SITE_BUILT_HTML;
 const origin = "https://velella.sh";
 const base = "/ebb";
@@ -34,6 +36,22 @@ interface StructuredData {
 
 test("built lifecycle pages publish unique canonical metadata and generated share images", { skip: !dir }, async () => {
   assert.ok(dir);
+  const {
+    EBB_SITE_BUNDLE: bundlePath,
+    EBB_SITE_SIGNATURE: signaturePath,
+    EBB_SITE_VERSION: version,
+    EBB_SITE_SHA256: sha256,
+  } = process.env;
+  assert.ok(bundlePath && signaturePath && version && sha256);
+  const rules = await readSiteRelease({
+    bundlePath,
+    signaturePath,
+    version,
+    sha256,
+    historicalVerifier: version === "2026.11.11" ? process.env.EBB_SITE_RELEASED_EBB : undefined,
+  });
+  const node = rules.find((rule) => rule.id === "nodejs.runtime.eol-20");
+  assert.ok(node?.purl);
   const routes = [
     "products/nodejs-nodejs/",
     "rules/nodejs-runtime-eol-20/",
@@ -105,7 +123,7 @@ test("built lifecycle pages publish unique canonical metadata and generated shar
       assert.equal(data.name, decoded(title));
       assert.equal(data.description, description);
       assert.equal(data.version, process.env.EBB_SITE_VERSION);
-      assert.equal(data.identifier, isProduct ? "pkg:generic/nodejs" : "nodejs.runtime.eol-20");
+      assert.equal(data.identifier, isProduct ? node.purl : node.id);
     }
     if (route.startsWith("products/by-")) {
       const lists = structured.filter((entry) => entry["@type"] === "ItemList");
