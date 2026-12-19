@@ -9,9 +9,13 @@ Use the test suite to check an implementation against the [Ebb Lifecycle Format]
 
 ## Check a producer document
 
+Save the [npm registry source](https://raw.githubusercontent.com/velella-sh/ebb/main/registry/npm.json)
+as `registry.json` in the working directory. The producer command expects a
+lifecycle document. The npm package stores a compact copy for the reader.
+
 ```sh
 npm install @velella/ebb
-npx ebb conformance producer node_modules/@velella/ebb/registry/npm.json
+npx ebb conformance producer registry.json
 ```
 
 Use your own document path to test other outputs. The command checks the lifecycle schema and semantic requirements and reports failures with requirement identifiers and the implicated rule where available. Dates are compared with the current UTC day.
