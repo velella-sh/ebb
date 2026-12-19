@@ -1,6 +1,13 @@
 {
-  "weekEnding": "2026-12-16",
+  "weekEnding": "2026-12-18",
   "pipelines": [
+    {
+      "workflow": "accuracy-bench.yml",
+      "runs": 1,
+      "successRate": 100,
+      "reruns": 0,
+      "medianSeconds": 94
+    },
     {
       "workflow": "action-canary.yml",
       "runs": 1,
@@ -28,6 +35,13 @@
       "successRate": 100,
       "reruns": 0,
       "medianSeconds": 126
+    },
+    {
+      "workflow": "coverage-report.yml",
+      "runs": 1,
+      "successRate": 100,
+      "reruns": 0,
+      "medianSeconds": 68
     },
     {
       "workflow": "data-release.yml",
@@ -59,17 +73,17 @@
     },
     {
       "workflow": "importers.yml",
-      "runs": 3,
+      "runs": 5,
       "successRate": 0,
       "reruns": 0,
       "medianSeconds": 11514
     },
     {
       "workflow": "pipeline-health.yml",
-      "runs": 1,
+      "runs": 3,
       "successRate": 100,
       "reruns": 0,
-      "medianSeconds": 336
+      "medianSeconds": 446
     },
     {
       "workflow": "quickstart-time.yml",
@@ -80,7 +94,7 @@
     },
     {
       "workflow": "release-signatures.yml",
-      "runs": 3,
+      "runs": 5,
       "successRate": 0,
       "reruns": 0,
       "medianSeconds": 57
@@ -98,6 +112,13 @@
       "successRate": 100,
       "reruns": 0,
       "medianSeconds": 228
+    },
+    {
+      "workflow": "schedule.yml",
+      "runs": 2,
+      "successRate": 50,
+      "reruns": 0,
+      "medianSeconds": 788
     },
     {
       "workflow": "scorecard-watch.yml",
@@ -136,5 +157,10 @@
     }
   ],
   "automaticFixes": 0,
-  "importersOff": []
+  "importersOff": [
+    {
+      "importer": "php-2",
+      "reason": "unknown failure"
+    }
+  ]
 }
