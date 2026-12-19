@@ -327,6 +327,17 @@ function dataFromBundle(
   { bundle, signer }: VerifiedDataBundle,
   warnings: string[],
 ): ActiveData {
+  // Bundles can contain packages outside the usual PURL routes (e.g. Android Maven).
+  const owners = new Map<string, Set<string>>();
+  for (const file of Object.values(bundle.files)) {
+    if (typeof file.ecosystem !== "string" || !Array.isArray(file.rules)) continue;
+    for (const rule of file.rules) {
+      if (!isObject(rule) || typeof rule.purl !== "string") continue;
+      const registries = owners.get(rule.purl) ?? new Set<string>();
+      registries.add(file.ecosystem);
+      owners.set(rule.purl, registries);
+    }
+  }
   const readSync = (path: string): unknown => {
     const content = bundle.files[path];
     // A historical full bundle predates later registries. Keep the pin exact by serving an empty registry.
@@ -349,6 +360,10 @@ function dataFromBundle(
       warnings,
     },
     ...(sequence === undefined ? {} : { sequence }),
+    registryOwners(identity) {
+      const registries = owners.get(identity);
+      return registries && [...registries];
+    },
     readSync,
     async read(path) {
       return readSync(path);

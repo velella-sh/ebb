@@ -15,6 +15,7 @@ on:
       - "schemas/lifecycle/**"
       - "tools/conformance-asset.ts"
       - "tools/conformance-scale.ts"
+      - "bench/fixtures/synthetic.ts"
       - ".github/workflows/conformance-asset.yml"
       - ".github/workflows/release.yml"
 

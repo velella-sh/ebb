@@ -39,7 +39,16 @@ The package passes 23 shared matching, event, prediction and alias vectors and 1
 
 ## Input limits
 
-Both the Go and the Python reader refuse a document larger than 16 MiB (16,777,216 bytes), and neither lets you change that cap yet. Measured with the seeded generator, each reader loads a synthetic registry document of 16,775,783 bytes and rejects one of 16,778,424 bytes, one more generated entry. The latest data release bundle is 2,191,156 bytes, about 13% of the cap. Even the first projection step, 10,000 generated entries, is 26.7 MB compact and 36.3 MB in full, so projected data will not load until the cap is raised. The figures and method are in [`metrics/size/readers.json`](https://github.com/velella-sh/ebb/blob/main/metrics/size/readers.json).
+The **0.1.1 releases** installed above have a fixed 16 MiB limit per document. Both loaded a 16,775,783-byte registry and rejected one of 16,778,424 bytes. See the [baseline measurements](https://github.com/velella-sh/ebb/blob/main/metrics/size/readers.json).
+
+The **source builds** below default to 512 MiB (536,870,912 bytes) per registry or bundle. Pass a positive byte count to change the limit. Reuse the checker or reader across queries so that it indexes the package URLs once.
+
+| Reader | Set the input limit |
+| --- | --- |
+| [Go](https://github.com/velella-sh/ebb-go/pull/4) | `ebb.LoadRegistryWithLimit(r, maxBytes)` or `ebb.LoadBundleWithLimit(r, digest, maxBytes)` |
+| [Python](https://github.com/velella-sh/ebb-python/pull/7) | `load(path, max_bytes=limit)` for a path or URL |
+
+Both source builds loaded the same 100,000 synthetic rules and passed all 1,000 queries in a local development run. The 28 registry files totalled 305,915,381 bytes. The largest single document tested was the 122,787,158-byte npm registry. [Published profile verification](https://github.com/velella-sh/ebb/issues/2239) is a separate release check.
 
 ## Verify signed data
 

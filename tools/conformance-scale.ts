@@ -3,6 +3,9 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 
+import { syntheticRegistries } from "../bench/fixtures/synthetic.ts";
+import type { RegistryV2 as Registry, RegistryV2Rule as Rule } from "../src/registry.js";
+
 export interface ScaleDefinition {
   profile: string;
   version: number;
@@ -10,25 +13,6 @@ export interface ScaleDefinition {
   rules: number;
   samples: number;
   asOf: string;
-}
-
-interface Rule {
-  id: string;
-  ecosystem: string;
-  purl: string;
-  vers: string;
-  event: string;
-  deadline?: string;
-  usage?: Array<{ kind: string }>;
-  "x-usage"?: { scope?: string };
-  [key: string]: unknown;
-}
-
-interface Registry {
-  schemaVersion: string;
-  ecosystem: string;
-  rules: Rule[];
-  [key: string]: unknown;
 }
 
 interface ScaleVector {
@@ -64,12 +48,6 @@ function readRegistries(root: string): Registry[] {
     .filter((registry) => registry.schemaVersion === "ebb.registry.v2" && registry.rules.length > 0);
 }
 
-// Give a copied rule its own package name, so every rule in the profile has a unique identity.
-function rename(rule: Rule, suffix: string): Rule {
-  const match = /^([^@?#]*)(.*)$/u.exec(rule.purl);
-  return { ...rule, id: `${rule.id}${suffix}`, purl: `${match?.[1]}${suffix}${match?.[2]}` };
-}
-
 // A version the rule's range includes, or undefined when the range has no simple lower bound.
 function versionInRange(vers: string): string | undefined {
   const constraints = vers.slice(vers.indexOf("/") + 1).split("|");
@@ -80,28 +58,23 @@ function versionInRange(vers: string): string | undefined {
   return version && /^[A-Za-z0-9.-]+$/u.test(version) ? version : undefined;
 }
 
+// Derive the expected date directly from the sampled release line, independently of the reader.
+function sampleDeadline(rule: Rule, version: string): string | null {
+  const dates = rule["x-release-line-deadlines"];
+  if (!dates) return rule.deadline ?? null;
+  const [major, minor] = version.replace(/^v/iu, "").split(".");
+  const date = dates[`${Number(major)}.${Number(minor)}`] ?? dates[String(Number(major))];
+  return typeof date === "string" ? date : null;
+}
+
 export function buildScaleProfile(root: string, definition = readScaleDefinition(root)): ScaleProfile {
   const originals = readRegistries(root);
   const random = generator(definition.seed);
-  const total = originals.reduce((sum, registry) => sum + registry.rules.length, 0);
-  let cumulative = 0;
-  let previous = 0;
-  const registries = new Map<string, Registry>();
-  for (const original of originals) {
-    cumulative += original.rules.length;
-    const assigned = Math.round((definition.rules * cumulative) / total);
-    const size = assigned - previous;
-    previous = assigned;
-    const pool = [...original.rules];
-    for (let index = pool.length - 1; index > 0; index--) {
-      const other = Math.floor(random() * (index + 1));
-      [pool[index], pool[other]] = [pool[other] as Rule, pool[index] as Rule];
-    }
-    const rules = Array.from({ length: size }, (_, index) =>
-      rename(pool[index % pool.length] as Rule, `-scale-${original.ecosystem}-${index}`),
-    );
-    registries.set(original.ecosystem, { ...original, rules });
-  }
+  const registries = syntheticRegistries(
+    new Map(originals.map((registry) => [registry.ecosystem, registry])),
+    definition.rules,
+    definition.seed,
+  );
 
   const all = [...registries.values()].flatMap((registry) =>
     registry.rules.map((rule) => ({ rule, file: registry.ecosystem })),
@@ -127,7 +100,7 @@ export function buildScaleProfile(root: string, definition = readScaleDefinition
         expected: {
           status: "affected",
           event: rule.event,
-          deadline: rule.deadline ?? null,
+          deadline: sampleDeadline(rule, version),
           matchedRuleIds: [rule.id],
         },
       });
