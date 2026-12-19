@@ -33,17 +33,25 @@ function compareVersions(left: string, right: string): number {
   return a.pre < b.pre ? -1 : 1;
 }
 
-export const rustYankedImporter: Importer = {
+const cratesImporter = {
   id: "rust-2",
   ecosystem: "rust",
   description: "Yanked versions of reviewed crates, from the crates.io index that Cargo itself reads",
   sources: [{ title: "crates.io index", url: CRATES_INDEX_URL }],
 
-  async import(context) {
+  async import(context, names: readonly string[] = RUST_CRATE_CANDIDATES) {
     const rules: DraftRule[] = [];
     const notes: string[] = [];
-    for (const name of [...new Set(RUST_CRATE_CANDIDATES)].sort()) {
-      const text = await context.fetchText(`${CRATES_INDEX_URL}/${indexPath(name)}`);
+    const observedPurls: string[] = [];
+    for (const name of [...new Set(names)].sort()) {
+      let text: string;
+      try {
+        text = await context.fetchText(`${CRATES_INDEX_URL}/${indexPath(name)}`);
+      } catch (error) {
+        if (!(error instanceof Error) || !/HTTP 404/.test(error.message)) throw error;
+        notes.push(`Skipped ${name}: not found on crates.io.`);
+        continue;
+      }
       const yanked: string[] = [];
       let total = 0;
       for (const line of text.split("\n")) {
@@ -62,6 +70,7 @@ export const rustYankedImporter: Importer = {
         notes.push(`Skipped ${name}: the index has no versions for it.`);
         continue;
       }
+      observedPurls.push("pkg:cargo/" + name);
       if (yanked.length === 0) {
         notes.push(`${name}: none of its ${total} versions is yanked, so there is nothing to draft.`);
         continue;
@@ -83,11 +92,12 @@ export const rustYankedImporter: Importer = {
         ],
       });
     }
-    return { rules, notes };
+    return { rules, notes, observedPurls };
   },
-};
+} satisfies Importer;
+export const rustYankedImporter: Importer = cratesImporter;
 
-export function rustUnmaintainedImporter(candidates: readonly RustSecCandidate[]): Importer {
+export function rustUnmaintainedImporter(candidates: readonly RustSecCandidate[], additional: string[] = []): Importer {
   return {
     id: "rust-2",
     ecosystem: "rust",
@@ -143,7 +153,13 @@ export function rustUnmaintainedImporter(candidates: readonly RustSecCandidate[]
           ],
         });
       }
-      return { rules, notes, observedPurls: [] };
+      if (!additional.length) return { rules, notes, observedPurls: [] };
+      const yanked = await cratesImporter.import(context, additional);
+      return {
+        rules: [...rules, ...yanked.rules],
+        notes: [...notes, ...yanked.notes],
+        observedPurls: yanked.observedPurls,
+      };
     },
   };
 }

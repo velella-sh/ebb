@@ -303,6 +303,7 @@ async function main(args: string[]): Promise<void> {
       mode: { type: "string" },
       cache: { type: "string" },
       selection: { type: "string" },
+      "gap-candidates": { type: "boolean" },
       out: { type: "string" },
       record: { type: "string" },
       replay: { type: "string" },
@@ -319,12 +320,16 @@ async function main(args: string[]): Promise<void> {
   if (values.replay && values.record) throw new Error("Choose --record or --replay.");
 
   const names = selection.packages.map(({ name }) => name);
+  if (values["gap-candidates"]) {
+    const { additionalNames, readCandidates } = await import("../gap-discovery/apply.js");
+    names.push(...additionalNames("npm-deprecated", readCandidates()));
+  }
   const modes: ("latest" | "versions")[] = mode === "both" ? ["latest", "versions"] : [mode];
   const ids = modes.map((kind) => (kind === "latest" ? "npm-deprecated" : "npm-deprecated-versions"));
   await measureHttpRun(
     values["http-metrics"],
     ids,
-    responseHash(JSON.stringify(selection.packages)),
+    responseHash(JSON.stringify(values["gap-candidates"] ? [selection.packages, names] : selection.packages)),
     async (onRequest) => {
       const live = values.replay
         ? undefined

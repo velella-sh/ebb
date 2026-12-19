@@ -36,6 +36,7 @@
         "dist/tests/software-release-workflow.test.js"
       ]
     },
+    { "key": "gap-discovery-6", "epic": 2299, "run": ["node", "dist/tools/gap-discovery/page.js"] },
     { "key": "readers-scale-7", "epic": 2232 }
   ]
 }

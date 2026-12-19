@@ -12,13 +12,27 @@ interface Component {
   locations: string[];
 }
 
-interface ScanRow {
+export interface ScanRow {
   pin: RepositoryPin;
   sbomSha256: string;
   exitCode: number;
   components: Component[];
   ebb: CheckAllResult;
 }
+/** Only accept rows for commits selected from the public GitHub search snapshot. */
+export function* publicComponents(
+  rows: ScanRow[],
+  pins: RepositoryPin[],
+  listings: { full_name: string; private: boolean }[],
+) {
+  const allowed = new Set(listings.filter((row) => row.private === false).map((row) => row.full_name));
+  const commits = new Map(pins.map((pin) => [pin.repository, pin.sha]));
+  for (const { pin, components } of rows) {
+    if (!allowed.has(pin.repository) || !pin.sha || commits.get(pin.repository) !== pin.sha) continue;
+    for (const { purl } of components) yield { purl, source: pin.repository };
+  }
+}
+
 interface Finding {
   id: string;
   repository: string;

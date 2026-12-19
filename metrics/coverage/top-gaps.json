@@ -327,5 +327,24 @@
       "requestNumbers": [],
       "score": 1
     }
-  ]
+  ],
+  "weekly": [
+    {
+      "week": "2026-12-14",
+      "routed": 8684,
+      "closed": 0,
+      "drafted": 0,
+      "noEvent": 0,
+      "failing": 0,
+      "unmatched": 431
+    }
+  ],
+  "discovery": {
+    "asOf": "2026-12-19",
+    "scan": "repo-scan-2026-12-05",
+    "candidates": "gap-candidates.jsonl",
+    "excluded": "gap-excluded.jsonl",
+    "unmatched": "unmatched-types.json",
+    "identities": 13046
+  }
 }

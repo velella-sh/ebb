@@ -99,7 +99,15 @@ jobs:
           key: npm-metadata-v2-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: npm-metadata-v2-
       - name: Scan the ranking and its runtime dependencies
-        run: node dist/tools/importers/npm-versions.js --mode both --cache "$RUNNER_TEMP/npm-metadata" --out "$RUNNER_TEMP/npm-observations" --http-metrics importer-http.json
+        run: node dist/tools/importers/npm-versions.js --mode both --gap-candidates --cache "$RUNNER_TEMP/npm-metadata" --out "$RUNNER_TEMP/npm-observations" --http-metrics importer-http.json
+      - name: Record candidate outcomes from the npm scan
+        if: github.ref == 'refs/heads/main'
+        run: node dist/tools/gap-discovery/observe.js "$RUNNER_TEMP/npm-observations/npm-deprecated/source.json"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: hashFiles('gap-outcomes.json') != ''
+        with:
+          name: gap-outcomes-npm-deprecated
+          path: gap-outcomes.json
       - name: Keep ranked npm HTTP metrics
         if: ${{ !cancelled() && hashFiles('importer-http.json') != '' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

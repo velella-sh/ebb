@@ -9,6 +9,20 @@ Choose a row with a primary source and follow the [add a product guide](https://
 
 Flagged top-package rows carry the observed registry status and rank. The [coverage report](https://velella.sh/ebb/coverage-report/) documents how each monthly sample is measured.
 
+<!-- discovery:start -->
+
+## Weekly dependency gaps
+
+Routed counts new package identities sent to importers. Closed counts packages where an importer drafted a rule or confirmed no lifecycle event. Drafts still need evidence review. Three failed checks on distinct days count as a repeated failure and stay outside the closed total. Unmatched counts distinct packages seen this week with no applicable importer.
+
+| Week of (UTC) | Routed | Closed | Drafted | No event | Repeated failures | Unmatched |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-14 | 8684 | 0 | 0 | 0 | 0 | 431 |
+
+[Unmatched types](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/unmatched-types.json) · [Candidate sources and outcomes](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/gap-candidates.jsonl) · [Excluded packages](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/gap-excluded.jsonl) · [Weekly totals](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/top-gaps.json)
+
+<!-- discovery:end -->
+
 <!-- coverage:begin -->
 
 Reference date 2026-12-17 UTC · Signed data 2026.12.04

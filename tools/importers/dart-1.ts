@@ -24,7 +24,7 @@ function ruleSlug(name: string): string {
   return name.replaceAll("_", "-");
 }
 
-export const dartDiscontinuedImporter: Importer = {
+const dartPackagesImporter = {
   id: "dart-1",
   ecosystem: "dart",
   description: "Direct pub.dev packages marked discontinued by their publishers",
@@ -33,12 +33,12 @@ export const dartDiscontinuedImporter: Importer = {
     { title: "pub.dev package API", url: PUB_API },
   ],
 
-  async import(context) {
+  async import(context, additional: readonly string[] = []) {
     const rules: DraftRule[] = [];
     const notes: string[] = [];
     const active: string[] = [];
 
-    for (const name of [...new Set(DART_PACKAGE_CANDIDATES)].sort()) {
+    for (const name of [...new Set([...DART_PACKAGE_CANDIDATES, ...additional])].sort()) {
       if (!PUB_PACKAGE_NAME.test(name)) {
         notes.push(`Skipped ${name}: not a valid pub package name.`);
         continue;
@@ -94,6 +94,11 @@ export const dartDiscontinuedImporter: Importer = {
     }
 
     if (active.length > 0) notes.push(`Not discontinued on pub.dev: ${active.join(", ")}.`);
-    return { rules, notes };
+    return { rules, notes, ...(additional.length && { observedPurls: active.map((name) => "pkg:pub/" + name) }) };
   },
-};
+} satisfies Importer;
+
+export const dartDiscontinuedImporter: Importer = dartPackagesImporter;
+export function dartPackages(additional: string[]): Importer {
+  return { ...dartDiscontinuedImporter, import: (context) => dartPackagesImporter.import(context, additional) };
+}

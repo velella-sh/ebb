@@ -32,7 +32,9 @@ import { rustSecImporter } from "./rustsec.js";
 import { rustYankedImporter } from "./rust-2.js";
 import { nodejsScheduleImporter } from "./nodejs.js";
 import { NPM_WEEKLY_CAP } from "./npm-cache.js";
-import { npmSelectionImporter } from "./npm-versions.js";
+import { NUGET_DOWNLOAD_FLOOR } from "./nuget-catalog.js";
+import { PACKAGIST_DOWNLOAD_FLOOR } from "./packagist-list.js";
+import { npmSelectionImporter, NPM_DOWNLOAD_FLOOR } from "./npm-versions.js";
 import { NPM_SELECTION, validateSelection, type NpmSelection } from "./selection/npm-top.js";
 import { osvImporter } from "./osv.js";
 import { phpSupportedVersionsImporter } from "./php-1.js";
@@ -118,6 +120,7 @@ const implementations: readonly RegisteredImporter[] = [
 ];
 
 interface Policy {
+  discovery?: { type: string; floor?: number };
   freshnessDays: number;
   schedule?: "weekly-opt-in" | "monthly" | "manual";
   requestCap?: number;
@@ -152,6 +155,7 @@ const policies: Record<string, Policy> = {
     freshnessDays: 180,
   },
   "dart-1": {
+    discovery: { type: "pub" },
     freshnessDays: 180,
     kind: "registry-flag",
   },
@@ -184,6 +188,7 @@ const policies: Record<string, Policy> = {
     freshnessDays: 60,
   },
   "dotnet-2": {
+    discovery: { type: "nuget", floor: NUGET_DOWNLOAD_FLOOR },
     freshnessDays: 30,
     requestCap: 250000,
     candidateSource: "NuGet catalog cursor and tracked registrations",
@@ -193,12 +198,14 @@ const policies: Record<string, Policy> = {
     freshnessDays: 60,
   },
   "github-actions-runtime": {
+    discovery: { type: "github" },
     freshnessDays: 60,
   },
   "go-1": {
     freshnessDays: 60,
   },
   "go-2": {
+    discovery: { type: "golang" },
     freshnessDays: 30,
     candidateSource: "selection/go-top.json",
     kind: "registry-flag",
@@ -216,6 +223,7 @@ const policies: Record<string, Policy> = {
     freshnessDays: 60,
   },
   "java-2": {
+    discovery: { type: "maven" },
     freshnessDays: 90,
     requestCap: 1500,
     candidateSource: "selection/maven-top.json",
@@ -254,6 +262,7 @@ const policies: Record<string, Policy> = {
     freshnessDays: 60,
   },
   "npm-deprecated": {
+    discovery: { type: "npm", floor: NPM_DOWNLOAD_FLOOR },
     freshnessDays: 90,
     requestCap: NPM_WEEKLY_CAP,
     candidateSource: "selection/npm-top.json",
@@ -273,6 +282,7 @@ const policies: Record<string, Policy> = {
     freshnessDays: 60,
   },
   "php-2": {
+    discovery: { type: "composer", floor: PACKAGIST_DOWNLOAD_FLOOR },
     freshnessDays: 30,
     candidateSource: "Packagist package list and download floor",
     kind: "registry-flag",
@@ -283,6 +293,7 @@ const policies: Record<string, Policy> = {
     kind: "registry-flag",
   },
   "pypi-status": {
+    discovery: { type: "pypi" },
     freshnessDays: 90,
     candidateSource: "selection/pypi-top.json",
     kind: "registry-flag",
@@ -305,6 +316,7 @@ const policies: Record<string, Policy> = {
     freshnessDays: 60,
   },
   "rust-2": {
+    discovery: { type: "cargo" },
     freshnessDays: 90,
     candidateSource: "pinned RustSec database and crates.io index",
     kind: "registry-flag",
@@ -360,6 +372,7 @@ export const importerManifest = implementations.map((importer) => {
         : "registry/tables/image-variants.json";
   return {
     id: importer.id,
+    discovery: policy.discovery,
     kind: policy.kind ?? format,
     registryFile,
     schedule: policy.schedule ?? "weekly",

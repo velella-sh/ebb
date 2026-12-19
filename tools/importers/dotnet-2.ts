@@ -49,9 +49,11 @@ export function nugetDeprecationImporterFor(
 
     async import(context) {
       const ids = [...new Map([...selection, ...seeds].map((id) => [id.toLowerCase(), id])).values()];
+      const seen = new Set<string>();
       const project = (id: string, versions: Awaited<ReturnType<typeof nugetVersions>>) => {
         const rules: DraftRule[] = [];
         const notes: string[] = [];
+        if (versions.length) seen.add(id);
         const stable = versions.filter((entry) => entry.stable);
         const ranges = deprecatedRanges(versions);
         if (!ranges.length) {
@@ -128,6 +130,7 @@ export function nugetDeprecationImporterFor(
       };
       const packages = await scanNugetRegistrations(context, ids, project, allowDeleted);
       return {
+        ...(allowDeleted && { observedPurls: ids.filter((id) => seen.has(id)).map((id) => "pkg:nuget/" + id) }),
         rules: packages.flatMap(({ rules }) => rules),
         notes: [...notesOnSelection, ...packages.flatMap(({ notes }) => notes)],
       };

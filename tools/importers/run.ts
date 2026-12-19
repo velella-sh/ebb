@@ -265,7 +265,13 @@ export async function main(argv: string[]): Promise<number> {
   let id: string | undefined;
   for (let index = 0; index < argv.length; index++) {
     const argument = argv[index]!;
-    if (argument === "--list" || argument === "--full-packagist" || argument === "--go-closure") flags.add(argument);
+    if (
+      argument === "--gap-candidates" ||
+      argument === "--list" ||
+      argument === "--full-packagist" ||
+      argument === "--go-closure"
+    )
+      flags.add(argument);
     else if (argument.startsWith("--"))
       values.set(
         argument,
@@ -297,6 +303,11 @@ export async function main(argv: string[]): Promise<number> {
       `Unknown importer "${id}". Known: ${importers.map((candidate) => candidate.id).join(", ") || "none"}.`,
     );
 
+  const { additionalNames, readCandidates } = await import("../gap-discovery/apply.js");
+  const discovered = flags.has("--gap-candidates") ? additionalNames(id, readCandidates()) : [];
+  if (discovered.length && id === "github-actions-runtime")
+    importer = (await import("./github-actions.js")).githubActions(discovered);
+  if (discovered.length && id === "dart-1") importer = (await import("./dart-1.js")).dartPackages(discovered);
   let selectionKey: string | undefined;
   if ((id === "pypi-status" || id === "pypi-inactive") && values.has("--pypi-selection")) {
     const [{ readPypiSelection }, { rankedPypiImporter }] = await Promise.all([
@@ -305,10 +316,7 @@ export async function main(argv: string[]): Promise<number> {
     ]);
     const { packages, sha256 } = await readPypiSelection(values.get("--pypi-selection"));
     selectionKey = sha256;
-    importer = await rankedPypiImporter(
-      id,
-      packages.map(({ name }) => name),
-    );
+    importer = await rankedPypiImporter(id, [...packages.map(({ name }) => name), ...discovered]);
   }
   const mavenSelection = values.get("--maven-selection");
   if (mavenSelection) {
@@ -318,7 +326,11 @@ export async function main(argv: string[]): Promise<number> {
     const { rows, additional, sha256 } = await readMavenSelection(mavenSelection);
     selectionKey = sha256;
     importer = rankedMavenImporter([
-      ...new Set([...MAVEN_CANDIDATES, ...[...rows, ...additional.rows].map(([, coordinate]) => coordinate)]),
+      ...new Set([
+        ...MAVEN_CANDIDATES,
+        ...discovered,
+        ...[...rows, ...additional.rows].map(([, coordinate]) => coordinate),
+      ]),
     ]);
   }
   const goSelectionPath = values.get("--go-selection");
@@ -330,7 +342,7 @@ export async function main(argv: string[]): Promise<number> {
       .update(await readFile(goSelectionPath))
       .update(String(depth))
       .digest("hex");
-    importer = await rankedGoImporter(goSelectionPath, depth);
+    importer = await rankedGoImporter(goSelectionPath, depth, discovered);
   }
 
   const terraformSnapshots = values.get("--terraform-snapshots");
@@ -366,10 +378,10 @@ export async function main(argv: string[]): Promise<number> {
   if (flags.has("--go-closure") && !goSelectionPath) throw new ImporterError("--go-closure requires --go-selection.");
   if (flags.has("--full-packagist")) {
     if (id !== "php-2") throw new ImporterError("--full-packagist is only supported by php-2.");
-    const { fullPackagistImporter } = await import("./php-2.js");
+    const { packagistWithCandidates } = await import("./php-2.js");
     const { PACKAGIST_DOWNLOAD_FLOOR } = await import("./packagist-list.js");
     selectionKey = String(PACKAGIST_DOWNLOAD_FLOOR);
-    importer = fullPackagistImporter;
+    importer = packagistWithCandidates(discovered);
   }
 
   const rustsecDb = values.get("--rustsec-db");
@@ -389,7 +401,7 @@ export async function main(argv: string[]): Promise<number> {
       if (candidate) candidates.push(candidate);
     }
     selectionKey = RUSTSEC_COMMIT;
-    importer = rustUnmaintainedImporter(candidates);
+    importer = rustUnmaintainedImporter(candidates, discovered);
   }
 
   const cursorPath = values.get("--nuget-catalog-state");
@@ -398,13 +410,14 @@ export async function main(argv: string[]): Promise<number> {
     if (id !== "dotnet-2" || nugetSelectionPath)
       throw new ImporterError("--nuget-catalog-state requires dotnet-2 without --nuget-selection.");
     const { NUGET_BOOTSTRAP_CURSOR, nugetCatalogImporter } = await import("./nuget-catalog.js");
-    const state = await readFile(cursorPath, "utf8").then(
+    const state: import("./nuget-catalog.js").NugetCatalogState = await readFile(cursorPath, "utf8").then(
       (body) => JSON.parse(body) as import("./nuget-catalog.js").NugetCatalogState,
       (error: NodeJS.ErrnoException) => {
         if (error.code !== "ENOENT") throw error;
         return { cursor: NUGET_BOOTSTRAP_CURSOR, packages: [] };
       },
     );
+    state.packages.push(...discovered);
     selectionKey = createHash("sha256").update(JSON.stringify(state)).digest("hex");
     importer = nugetCatalogImporter(state, (next) => {
       nextNugetState = next;
@@ -435,6 +448,8 @@ export async function main(argv: string[]): Promise<number> {
     importer = kubernetesGateImporter(readGateDirectory(join(gateWebsite, GATE_FOLDER), commit, commitDate));
   }
 
+  if (selectionKey && discovered.length)
+    selectionKey = createHash("sha256").update(selectionKey).update(JSON.stringify(discovered)).digest("hex");
   const directory = values.get("--scan-checkpoint");
   if (directory && !selectionKey) throw new ImporterError("--scan-checkpoint requires a ranked selection.");
   const requestSpacingMs = flags.has("--full-packagist")

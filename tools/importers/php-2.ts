@@ -165,20 +165,30 @@ export const phpPackagistAbandonedImporter: Importer = {
   },
 };
 
-export const fullPackagistImporter: Importer = {
+const packagistWithCandidatesImporter = {
   ...phpPackagistAbandonedImporter,
   description: "Abandoned Packagist packages above the download floor, confirmed by Composer metadata",
-  async import(context) {
+  async import(context, additional: readonly string[] = []) {
     const index = await readPackagistIndex(context);
     const candidates = await abandonedAboveFloor(context, index);
-    const output = await importAbandonedPackages(context, candidates, index);
+    const output = await importAbandonedPackages(context, [...candidates, ...additional], index);
     return {
       ...output,
-      observedPurls: output.rules.map(({ purl }) => purl),
+      observedPurls: [
+        ...output.rules.map(({ purl }) => purl),
+        ...additional
+          .filter((name) => index.has(name) && index.get(name) === undefined)
+          .map((name) => "pkg:composer/" + name),
+      ],
       notes: [
         `${candidates.length} abandoned packages have at least ${PACKAGIST_DOWNLOAD_FLOOR} lifetime downloads.`,
         ...output.notes,
       ],
     };
   },
-};
+} satisfies Importer;
+
+export const fullPackagistImporter: Importer = packagistWithCandidatesImporter;
+export function packagistWithCandidates(additional: string[]): Importer {
+  return { ...fullPackagistImporter, import: (context) => packagistWithCandidatesImporter.import(context, additional) };
+}

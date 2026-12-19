@@ -191,7 +191,7 @@ jobs:
           PYPI_RANKED: ${{ vars.EBB_PYPI_RANKED }}
           HELM_CHART: ${{ (!inputs.registry-scope || inputs.registry-scope == 'weekly') && inputs.helm-chart || '' }}
         run: |
-          args=("$IMPORTER" --out drafts.json --summary importer-summary.json --http-metrics importer-http.json)
+          args=("$IMPORTER" --gap-candidates --out drafts.json --summary importer-summary.json --http-metrics importer-http.json)
           case "$IMPORTER" in
             distro-*|vendor-*) args+=(--source-hash source-hash --evidence-out registry-evidence.json) ;;
             dotnet-2|go-2|php-2|rust-2)
@@ -238,6 +238,14 @@ jobs:
             ' drafts.json > selected-draft.json
             mv selected-draft.json drafts.json
           fi
+      - name: Record candidate outcomes from completed scans
+        if: github.ref == 'refs/heads/main' && contains(fromJSON('["dotnet-2","go-2","php-2","java-2","pypi-status","dart-1","github-actions-runtime","rust-2"]'), matrix.importer)
+        run: node dist/tools/gap-discovery/observe.js drafts.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: hashFiles('gap-outcomes.json') != ''
+        with:
+          name: gap-outcomes-${{ matrix.importer }}
+          path: gap-outcomes.json
       - name: Save ranked scan progress
         if: ${{ !cancelled() && steps.generate.outcome != 'skipped' && (contains(fromJSON('["dotnet-2","go-2","php-2","rust-2"]'), matrix.importer) || matrix.importer == 'java-2' || (startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false')) && hashFiles('.cache/ranked-scan/**') != '' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0

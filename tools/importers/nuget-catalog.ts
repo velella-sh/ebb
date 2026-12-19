@@ -3,7 +3,7 @@ import { NUGET_PACKAGE_ID } from "./nuget-deprecation.js";
 import { fetchJson, ImporterError, type Importer, type ImporterContext } from "./types.js";
 
 export const NUGET_CATALOG_URL = "https://api.nuget.org/v3/catalog0/index.json";
-const NUGET_DOWNLOAD_FLOOR = 10_000;
+export const NUGET_DOWNLOAD_FLOOR = 10_000;
 // The existing ranked importer remains the historical baseline. The catalog scan starts at this onboarding boundary.
 export const NUGET_BOOTSTRAP_CURSOR = "2026-12-08T00:00:00Z";
 const MAX_PAGES = 128;
@@ -57,7 +57,7 @@ async function nugetCatalogPackages(context: ImporterContext, after: string, lim
   return { cursor: observed, ids: [...ids.values()].sort(), pageCount };
 }
 
-async function nugetDownloads(context: ImporterContext, id: string): Promise<number> {
+export async function nugetDownloads(context: ImporterContext, id: string): Promise<number> {
   const query = new URLSearchParams({ q: `packageid:${id}`, take: "20", prerelease: "true", semVerLevel: "2.0.0" });
   const result = await fetchJson<{ data?: { id?: string; totalDownloads?: number }[] }>(
     context,
@@ -96,7 +96,7 @@ export function nugetCatalogImporter(
       selected({ cursor, packages: flagged });
       return {
         rules,
-        observedPurls: [],
+        observedPurls: output.observedPurls?.filter((purl) => !flagged.includes(purl.slice("pkg:nuget/".length))) ?? [],
         notes: [
           `Catalog through ${cursor}: ${pageCount} pages, ${ids.length} changed packages, ${flagged.length} deprecated packages of which ${accepted.size} meet the ${NUGET_DOWNLOAD_FLOOR} download floor.`,
           ...output.notes,

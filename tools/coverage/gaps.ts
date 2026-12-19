@@ -6,6 +6,10 @@ import { issueField } from "../new-product-triage.js";
 import { auditSuccessors, compareText, markdownText } from "../successors-audit.js";
 import { assessRuntime, type ExpectedRuntime } from "./runtimes.js";
 import { renderTopPackages, type TopPackageMetrics } from "./top-packages.js";
+import type { Tracked } from "../gap-discovery/apply.js";
+import type { Excluded } from "../gap-discovery/route.js";
+import { parsePurl } from "../../src/purl.js";
+import { weekOf } from "./history.js";
 
 const productForm = "https://github.com/velella-sh/ebb/issues/new?template=new-product.yml";
 export const gapKinds = [
@@ -207,4 +211,34 @@ export function renderGaps(
       "",
     );
   return lines.join("\n");
+}
+
+export function weeklyOutcomes(asOf: string, rows: Tracked[], excluded: Excluded[]) {
+  const week = weekOf(asOf);
+  const changed = rows.filter((row) => row.lastAttempt && weekOf(row.lastAttempt) === week);
+  const drafted = changed.filter((row) => row.outcome === "drafted").length;
+  const noEvent = changed.filter((row) => row.outcome === "no-event").length;
+  return {
+    week,
+    routed: rows.filter((row) => weekOf(row.since) === week).length,
+    closed: drafted + noEvent,
+    drafted,
+    noEvent,
+    failing: changed.filter((row) => row.outcome === "failing").length,
+    unmatched: excluded.filter((row) => row.reason === "no-importer").length,
+  };
+}
+
+export type GapWeek = ReturnType<typeof weeklyOutcomes>;
+export function unmatchedTypes(excluded: Excluded[]) {
+  const types = new Map<string, { type: string; purls: number; sightings: number }>();
+  for (const gap of excluded) {
+    if (gap.reason !== "no-importer") continue;
+    const { type } = parsePurl(gap.purl);
+    const row = types.get(type) ?? { type, purls: 0, sightings: 0 };
+    row.purls++;
+    row.sightings += Object.values(gap.sources).reduce((a, b) => a + b, 0);
+    types.set(type, row);
+  }
+  return [...types.values()].sort((a, b) => b.sightings - a.sightings || compareText(a.type, b.type));
 }

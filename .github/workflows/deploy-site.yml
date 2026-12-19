@@ -329,6 +329,9 @@ jobs:
         env:
           SAFETY_SHA: ${{ needs.build.outputs.safety-sha256 }}
         run: node dist/tools/safety/summary.js public "$SAFETY_SHA"
+      - name: Check published gap outcomes
+        if: github.repository == 'velella-sh/ebb'
+        run: node dist/tools/gap-discovery/page.js
       - name: Check published importer precision
         if: github.repository == 'velella-sh/ebb'
         run: node dist/tools/precision/page.js public

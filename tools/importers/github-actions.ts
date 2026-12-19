@@ -85,7 +85,7 @@ async function readMajors(context: ImporterContext, action: string): Promise<Maj
 const nodeVersion = (using: string | undefined) =>
   using && /^node\d+$/.test(using) ? Number(using.slice(4)) : undefined;
 
-export const githubActionsRuntimeImporter: Importer = {
+const githubActionsImporter = {
   id: "github-actions-runtime",
   ecosystem: "github-actions",
   description:
@@ -98,7 +98,7 @@ export const githubActionsRuntimeImporter: Importer = {
     ...Object.values(RETIRED_RUNTIMES).map((runtime) => runtime.source),
   ],
 
-  async import(context) {
+  async import(context, additional: readonly string[] = []) {
     const today = isoDate(context.now);
     const retired = (using: string | undefined) => {
       const entry = using ? RETIRED_RUNTIMES[using] : undefined;
@@ -109,7 +109,7 @@ export const githubActionsRuntimeImporter: Importer = {
     const notes: string[] = [];
     const upToDate: string[] = [];
 
-    for (const action of [...new Set(ACTION_CANDIDATES)].sort()) {
+    for (const action of [...new Set([...ACTION_CANDIDATES, ...additional])].sort()) {
       if (!ACTION_NAME.test(action)) {
         notes.push(`Skipped ${action}: not an owner/repo action name.`);
         continue;
@@ -172,6 +172,11 @@ export const githubActionsRuntimeImporter: Importer = {
       notes.push(
         `No release uses a retired runtime, so no rule (remove them from ACTION_CANDIDATES if they stay that way): ${upToDate.join(", ")}.`,
       );
-    return { rules, notes };
+    return { rules, notes, ...(additional.length && { observedPurls: upToDate.map((name) => "pkg:github/" + name) }) };
   },
-};
+} satisfies Importer;
+
+export const githubActionsRuntimeImporter: Importer = githubActionsImporter;
+export function githubActions(additional: string[]): Importer {
+  return { ...githubActionsRuntimeImporter, import: (context) => githubActionsImporter.import(context, additional) };
+}

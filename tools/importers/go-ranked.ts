@@ -185,14 +185,18 @@ export function goImporterFor(modules: readonly string[], concurrency = 1, depth
   };
 }
 
-export async function rankedGoImporter(path: string, depth = 0): Promise<Importer> {
+export async function rankedGoImporter(path: string, depth = 0, additional: string[] = []): Promise<Importer> {
   const selection = await readGoSelection(path);
   if (!selection.search.complete || selection.modules.length !== GO_RANK_LIMIT) {
     throw new ImporterError(
       `The ranked Go selection must contain all ${GO_RANK_LIMIT} modules; refresh it before importing.`,
     );
   }
-  const importer = goImporterFor([...GO_MODULE_CANDIDATES, ...selection.modules.map(({ module }) => module)], 4, depth);
+  const importer = goImporterFor(
+    [...GO_MODULE_CANDIDATES, ...additional, ...selection.modules.map(({ module }) => module)],
+    4,
+    depth,
+  );
   if (depth > 0) return importer;
   return {
     ...importer,
