@@ -23,7 +23,7 @@ export function auditReleaseLines(rules: readonly RegistryV2Rule[]) {
     const upperBoundOnly =
       constraints.some(({ comparator }) => comparator === "<" || comparator === "<=") &&
       constraints.every(({ comparator }) => comparator === "<" || comparator === "<=" || comparator === "!=");
-    const dates = Object.entries(rule["x-release-line-deadlines"] ?? {});
+    const dates = Object.entries(rule.releaseLineDeadlines ?? {});
     if (dates.length > 0 || upperBoundOnly || /(?:-and-older$|below)/.test(rule.id)) {
       grouped.push({ ...row, lineDates: Object.fromEntries(dates) });
     }

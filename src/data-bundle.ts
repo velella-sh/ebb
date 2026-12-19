@@ -1,3 +1,4 @@
+import { ruleOutput } from "./data-update/rule-output.js";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -10,10 +11,9 @@ import { BUNDLED_ECOSYSTEMS, type BundledEcosystem } from "./data/ecosystems.js"
 import { compareStrictSemver } from "./vers/semver.js";
 
 export { BUNDLED_ECOSYSTEMS, type BundledEcosystem };
-export const DATA_BUNDLE_V1_SCHEMA_VERSION = "ebb.data-bundle.v1" as const;
 export const DATA_BUNDLE_V2_SCHEMA_VERSION = "ebb.data-bundle.v2" as const;
-export const DATA_BUNDLE_SCHEMA_VERSION = DATA_BUNDLE_V1_SCHEMA_VERSION;
-export const SUPPORTED_BUNDLE_SCHEMA_VERSIONS = [DATA_BUNDLE_V1_SCHEMA_VERSION, DATA_BUNDLE_V2_SCHEMA_VERSION] as const;
+export const DATA_BUNDLE_SCHEMA_VERSION = DATA_BUNDLE_V2_SCHEMA_VERSION;
+export const SUPPORTED_BUNDLE_SCHEMA_VERSIONS = [DATA_BUNDLE_V2_SCHEMA_VERSION] as const;
 export type DataBundleSchemaVersion = (typeof SUPPORTED_BUNDLE_SCHEMA_VERSIONS)[number];
 
 const SHA_MAP_PATH = "registry/github-actions-shas.json";
@@ -42,7 +42,7 @@ export interface DataBundleFile {
 
 export interface DataBundleManifest {
   schemaVersion: DataBundleSchemaVersion;
-  sequence?: number;
+  sequence: number;
   version: string;
   createdAt: string;
   minimumEbbVersion: string;
@@ -112,8 +112,8 @@ export interface BuildOptions {
   /** Bundles on the same day take a revision: 2026.10.16 is revision 1, 2026.10.16.2 is revision 2. */
   revision?: number;
   minimumEbbVersion: string;
-  /** Format version: "v1" or "v2". Defaults to "v1" unless format="v2", sequence, or ecosystem is specified. */
-  format?: "v1" | "v2";
+  /** Defaults to v2. */
+  format?: "v2";
   /** Monotonically increasing sequence number for v2 bundles. */
   sequence?: number;
   /** Scopes bundle to a single ecosystem. */
@@ -144,6 +144,11 @@ async function readJson(root: string, path: string): Promise<Record<string, unkn
  * @deprecated Import from `@velella/ebb` instead; subpath imports will be removed in 1.0.
  */
 export async function buildDataBundle(options: BuildOptions): Promise<DataBundle> {
+  if (options.format !== undefined && options.format !== "v2")
+    throw new DataBundleError("Unsupported bundle format. Use v2.");
+  const sequence = options.sequence ?? options.revision ?? 1;
+  if (!Number.isInteger(sequence) || sequence < 1)
+    throw new DataBundleError("The sequence number must be a positive integer.");
   const root = options.root ?? process.cwd();
   const version = bundleVersion(options.createdAt, options.revision);
   const files: Record<string, Record<string, unknown>> = {};
@@ -154,9 +159,13 @@ export async function buildDataBundle(options: BuildOptions): Promise<DataBundle
     const path = `registry/${ecosystem}.json`;
     const content = await readJson(root, path);
     const registry = validateRegistryV2(content);
+    const rules = registry.rules.map(ruleOutput);
+    if (rules.some((rule, i) => rule !== registry.rules[i])) {
+      files[path] = { ...content, rules };
+      validateRegistryV2(files[path]);
+    } else files[path] = content;
     if (registry.ecosystem !== ecosystem)
       throw new DataBundleError(`${path} declares ecosystem "${registry.ecosystem}".`);
-    files[path] = content;
     entries.push({
       path,
       kind: "registry",
@@ -164,7 +173,7 @@ export async function buildDataBundle(options: BuildOptions): Promise<DataBundle
       schemaVersion: registry.schemaVersion,
       rules: registry.rules.length,
       maxReviewAgeDays: registry.freshness?.maxReviewAgeDays ?? DEFAULT_MAX_REVIEW_AGE_DAYS,
-      ...describeFile(path, content),
+      ...describeFile(path, files[path]!),
     });
   }
 
@@ -176,18 +185,9 @@ export async function buildDataBundle(options: BuildOptions): Promise<DataBundle
 
   entries.sort((left, right) => (left.path < right.path ? -1 : 1));
 
-  const isV2 = options.format === "v2" || options.sequence !== undefined || options.ecosystem !== undefined;
-  const schemaVersion = isV2 ? DATA_BUNDLE_V2_SCHEMA_VERSION : DATA_BUNDLE_V1_SCHEMA_VERSION;
-
-  if (!isV2) {
-    process.emitWarning(
-      'ebb.data-bundle.v1 is deprecated and will be removed in 0.2.7. Use format: "v2" in buildDataBundle().',
-      { type: "DeprecationWarning", code: "EBB_BUNDLE_V1" },
-    );
-  }
-
   const manifest: DataBundleManifest = {
-    schemaVersion,
+    schemaVersion: DATA_BUNDLE_SCHEMA_VERSION,
+    sequence,
     version,
     createdAt: options.createdAt,
     minimumEbbVersion: options.minimumEbbVersion,
@@ -195,13 +195,10 @@ export async function buildDataBundle(options: BuildOptions): Promise<DataBundle
     files: entries,
   };
 
-  if (isV2) {
-    manifest.sequence = options.sequence ?? options.revision ?? 1;
-    manifest.digestList = entries.map((entry) => `${entry.path} ${entry.sha256}`);
-    manifest.digests = Object.fromEntries(entries.map((entry) => [entry.path, entry.sha256]));
-    if (options.ecosystem) {
-      manifest.ecosystem = options.ecosystem;
-    }
+  manifest.digestList = entries.map((entry) => `${entry.path} ${entry.sha256}`);
+  manifest.digests = Object.fromEntries(entries.map((entry) => [entry.path, entry.sha256]));
+  if (options.ecosystem) {
+    manifest.ecosystem = options.ecosystem;
   }
 
   return {
@@ -413,10 +410,7 @@ function isBundleObject(item: unknown): item is Record<string, unknown> {
 
 function manifestProblems(manifest: Record<string, unknown>): string[] {
   const problems: string[] = [];
-  if (
-    manifest.schemaVersion !== DATA_BUNDLE_V1_SCHEMA_VERSION &&
-    manifest.schemaVersion !== DATA_BUNDLE_V2_SCHEMA_VERSION
-  ) {
+  if (manifest.schemaVersion !== DATA_BUNDLE_V2_SCHEMA_VERSION) {
     problems.push(`Unsupported bundle format "${String(manifest.schemaVersion)}".`);
   }
   for (const [key, pattern, problem] of MANIFEST_STRING_FIELDS) {
@@ -424,10 +418,7 @@ function manifestProblems(manifest: Record<string, unknown>): string[] {
     if (typeof field !== "string" || !pattern.test(field)) problems.push(problem);
   }
   if (manifest.schemaVersion === DATA_BUNDLE_V2_SCHEMA_VERSION) {
-    if (
-      manifest.sequence !== undefined &&
-      (!Number.isInteger(manifest.sequence) || (manifest.sequence as number) < 1)
-    ) {
+    if (!Number.isInteger(manifest.sequence) || (manifest.sequence as number) < 1) {
       problems.push("The sequence number must be a positive integer.");
     }
     if (manifest.digestList !== undefined && !Array.isArray(manifest.digestList)) {

@@ -12,7 +12,7 @@ import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { sha256Hex } from "../../src/data-bundle.js";
+import { DATA_BUNDLE_SCHEMA_VERSION, sha256Hex } from "../../src/data-bundle.js";
 import { appendReleaseLog, extendsReleaseLog, verifyReleaseLog } from "../../src/data-release-log.js";
 
 function option(argv: string[], name: string): string | undefined {
@@ -38,6 +38,14 @@ function readManifest(bundleText: string): { version: string; createdAt: string;
   const contentDigest = manifest.get("contentDigest");
   if (typeof version !== "string" || typeof createdAt !== "string" || typeof contentDigest !== "string")
     throw new Error("The bundle has no manifest with a version, createdAt, and contentDigest.");
+  const sequence = manifest.get("sequence");
+  if (
+    manifest.get("schemaVersion") !== DATA_BUNDLE_SCHEMA_VERSION ||
+    typeof sequence !== "number" ||
+    !Number.isInteger(sequence) ||
+    sequence < 1
+  )
+    throw new Error("Expected a v2 bundle with a positive sequence.");
   return { version, createdAt, contentDigest };
 }
 

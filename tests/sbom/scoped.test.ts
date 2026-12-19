@@ -27,7 +27,7 @@ test("a scoped SBOM retains the caller's snapshot and never falls back to global
 test("a scoped month-precision match keeps evidence without adding an exact milestone", () => {
   const rule = rulesFor(purl).find(({ event }) => event === "end-of-life");
   assert.ok(rule);
-  const monthRule = { ...rule, "x-test": { endOfLifeMonth: "2024-07" } };
+  const monthRule = { ...rule, endOfLifeMonth: "2024-07" };
   const ebb = createEbb({ ecosystems: [[monthRule]] });
   const scoped = enrichSbom(input, undefined, undefined, { ebb });
   assert.equal(scoped.summary.enriched, 1);

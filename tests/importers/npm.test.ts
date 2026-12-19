@@ -54,7 +54,7 @@ test("drafts a deprecated rule for every candidate whose latest version carries 
     request.summary,
     'npm marks request as deprecated: "request has been deprecated, see https://github.com/request/request/issues/3142"',
   );
-  assert.deepEqual(request["x-npm"], { package: "request" });
+  assert.equal(request["x-npm"], undefined);
   assert.deepEqual(withoutAccessDates(request.sources), [
     { title: "request on npm", url: "https://www.npmjs.com/package/request" },
     { title: "request registry metadata", url: "https://registry.npmjs.org/request" },
@@ -65,7 +65,7 @@ test("drafts a deprecated rule for every candidate whose latest version carries 
 
 test("scoped packages get a scoped PURL, an encoded registry URL, and a dotted rule id", async () => {
   const drafts = await execute(npmDeprecatedImporter, { replay: recording });
-  const joi = drafts.rules.find((rule) => rule["x-npm"]?.package === "@hapi/joi")!;
+  const joi = drafts.rules.find((rule) => rule.purl === "pkg:npm/%40hapi/joi")!;
   assert.equal(joi.id, "npm.package.hapi.joi.deprecated");
   assert.equal(joi.purl, "pkg:npm/%40hapi/joi");
   assert.equal(joi.sources[1]!.url, "https://registry.npmjs.org/@hapi%2fjoi");

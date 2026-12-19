@@ -172,8 +172,7 @@ function baseRules(base: string, paths: readonly string[], root: string): Map<st
 }
 
 function sequence(rule: UnknownRecord): number {
-  const metadata = rule["x-ical"];
-  return isRecord(metadata) && isCalendarSequence(metadata.sequence) ? metadata.sequence : 0;
+  return isCalendarSequence(rule.calendarSequence) ? rule.calendarSequence : 0;
 }
 
 function calendarRevisionIssues(
@@ -201,7 +200,7 @@ function calendarRevisionIssues(
         line: 1,
         ruleId: rule.id,
         message: "calendar sequence must increase when an existing deadline changes",
-        hint: `Set x-ical.sequence to an integer greater than ${prior}.`,
+        hint: `Set calendarSequence to an integer greater than ${prior}.`,
       });
     }
   }
@@ -322,6 +321,7 @@ export async function runChangedRules(options: ChangedRulesOptions): Promise<Cha
             rules.map((r) => originals.get(r.id) ?? r),
             at,
             evidence,
+            baseText(base, "schemas/rule.v2.schema.json", root),
           )
         : undefined;
       for (const change of group) {

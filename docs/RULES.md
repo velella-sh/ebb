@@ -49,11 +49,10 @@ Run `npm run new-rule` and supply the evidence you collected. To work by hand, u
 | no `deadline` | `"2020-02-11"`, when the source gives one |
 | no `migration` | constraints, ordered steps, and a verification command |
 | `usage`: `module: "<rule-id>"` | `module: "request"` |
-| no `x-npm` | `package: "request"` |
 
 [A rule](#a-rule) describes every field. Keep `summary` factual and put advice in `replacement`; a `scheduled-end-of-life` rule needs the announced date as its `deadline` and `severity: "low"`.
 
-When you change or remove an existing deadline, increment its `x-ical.sequence` (the default is zero). Calendar
+When you change or remove an existing deadline, increment its `calendarSequence` (the default is zero). Calendar
 clients use this revision with the rule ID to update the existing event, even when a deadline moves earlier.
 
 ### 3. Add cases
@@ -153,8 +152,7 @@ Put the evidence link in the description. The versioned gates record verificatio
       },
       "usage": [
         { "kind": "import", "language": "javascript", "module": "request" }
-      ],
-      "x-npm": { "package": "request" }
+      ]
     }
   ]
 }
@@ -176,7 +174,7 @@ Choose the ecosystem whose component the notice affects. A package follows its p
 | serverless | Lambda, Cloud Functions, App Engine, App Service and Azure Functions runtime windows |
 | infrastructure | Helm CLI, Odoo, Linux kernel and MinIO. Individual charts belong to helm-charts and distribution releases to distro. |
 
-Other ecosystems use `registry/<ecosystem>.json`. The [post-0.2.6 inventory](https://github.com/velella-sh/ebb/blob/main/metrics/registry/layout.json) records all source sizes. The 900 KiB (921,600 UTF-8 bytes) limit leaves room above Python (849,485 bytes) and splits the four largest sources, starting with PHP (1,031,780 bytes). The three smaller mixed groups separate independent service schedules.
+Other ecosystems use `registry/<ecosystem>.json`. The [post-0.2.6 inventory](https://github.com/velella-sh/ebb/blob/main/metrics/registry/layout.json) records all source sizes. The 900 KiB (921,600 UTF-8 bytes) limit leaves room above Python (848,449 bytes) and splits the four largest sources, starting with PHP (1,031,780 bytes). The three smaller mixed groups separate independent service schedules.
 
 Each shard is a complete v2 document. Keep the headers identical within one directory. Two-digit prefixes set public iteration order, so a group can span multiple files. Split at a rule boundary before exceeding the limit. Append new groups after existing ones to preserve order. Importers keep corrections in place and append new IDs to the last part. Move additions into a new numbered part when their service differs.
 
@@ -212,12 +210,12 @@ Run `npm run build` after checkout or editing shards. It assembles ignored `regi
 | `singleSource` | no | A `reason` (`sole-publisher` or `second-source-unavailable`) and a `note` explaining dependence on a single source. |
 | `noDeadline` | no | A `reason` (`vendor-states-no-date` or `vendor-gives-no-date`), cited `source` URL and UTC `checkedAt` day. Omit `deadline` when present. |
 | `noSuccessor` | no | A `reason` (`vendor-names-none` or `removed-without-replacement`) and cited `source` URL. Omit `replacements` when present. |
-| `x-release-line-deadlines` | no | Vendor dates keyed by major or major.minor line for a grouped rule. Version-specific results use the matched line's date and omit it when there is no evidence for that line. A rule-level `deadline` gives the date by which the whole group has reached the event. |
+| `releaseLineDeadlines` | no | Vendor dates keyed by major or major.minor line for a grouped rule. Version-specific results use the matched line's date and omit it when there is no evidence for that line. A rule-level `deadline` gives the date by which the whole group has reached the event. |
 | `sources` | yes | At least one authoritative source, each with a `title`, an `https` `url`, and the `accessedAt` day you read it (`YYYY-MM-DD`). The date travels with the rule to every consumer. |
 | `provenance` | yes | Review metadata and audit trail. See [Provenance](#provenance). |
 | `migration` | no | Constraints, ordered steps, and verification commands. Consumers use it to plan the change. Step `targets` are `declaration`, `usages`, or `all`; step ids are unique within the rule. |
 | `usage` | no | Imports, calls, configuration keys, and deprecated symbols that show where a repository depends on the component. See [Symbol-level usage](#symbol-level-usage). |
-| `x-<ecosystem>` | no | Matching hints that consumers read, such as `x-npm.package`, `x-nodejs.major`, `x-python.kind`, or `x-github-actions.supportedFromMajor`. See [Ecosystem hints](#ecosystem-hints). |
+| `x-<ecosystem>` | no | Matching hints that consumers read, such as `x-nodejs.major`, `x-python.kind`, or `x-github-actions.supportedFromMajor`. See [Ecosystem hints](#ecosystem-hints). |
 
 A scanner can pass the version or release line it matched as `LifecycleFinding.version`. Forecast uses this field to attach the finding to the corresponding date for grouped rules. Leave it unset when a declaration covers multiple release lines with different dates.
 
@@ -281,7 +279,7 @@ The review command sets `provenance.reviewer` to `ebb-gates@<version>` when ever
 
 ### Source-scoped rules
 
-Set `"x-usage": { "scope": "source" }` with at least one `usage` matcher
+Set `"usageScope": "source"` with at least one `usage` matcher
 when a rule describes an API or a configuration setting inside a runtime. Use
 `rulesFor()` to retrieve the rule and compare `vers` against the target runtime.
 The package-level `check()` verdict excludes these rules.
@@ -391,10 +389,7 @@ A complete rule, also in [`examples/registry.v2.symbol.example.json`](https://gi
           "shape": "call",
           "replacement": "createRoot(container).render(element)"
         }
-      ],
-      "x-npm": {
-        "package": "react-dom"
-      }
+      ]
     }
   ]
 }
@@ -527,12 +522,11 @@ A few fields are specific to one ecosystem. They sit under `x-<ecosystem>` and a
 
 | Registry | Hints |
 |---|---|
-| `npm` | `x-npm.package` |
 | `nodejs` | `x-nodejs.major` for one release line, or `x-nodejs.maximumMajor` for every line up to and including it |
 | `python` | `x-python.kind` (`runtime` with `maximumVersion` such as `"3.9"`, or `package` with `package`) |
-| `github-actions` | `x-github-actions.action` and `x-github-actions.supportedFromMajor` |
+| `github-actions` | `x-github-actions.supportedFromMajor` |
 
-The hints must agree with `purl` and `vers`: `x-npm.package` is the package in `pkg:npm/...`, and `x-github-actions.supportedFromMajor: 5` goes with `vers:semver/<5.0.0`. Do not add hints that `purl` and `vers` can already express.
+The hints must agree with `purl` and `vers`: `x-github-actions.supportedFromMajor: 5` goes with `vers:semver/<5.0.0`. Do not add hints that `purl` and `vers` can already express.
 
 ## Drafting rules from sources
 

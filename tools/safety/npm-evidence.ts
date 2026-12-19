@@ -9,7 +9,7 @@ import type { RegistryV2, RegistryV2Rule } from "../../src/registry.js";
 import { isValidStrictSemver } from "../../src/vers/semver.js";
 import { versContains } from "../../src/vers.js";
 import { readRecording } from "../importers/recording.js";
-import { packageMetadataUrl } from "../importers/npm.js";
+import { npmPackageName, packageMetadataUrl } from "../importers/npm.js";
 import type { DraftRegistry } from "../importers/types.js";
 import { caseMatcher, type RuleCase } from "../rules/rule-cases.js";
 import { matchingClaimReferences, type Capture } from "../rule-checks/machine/claim.js";
@@ -85,8 +85,7 @@ export async function prepareNpmEvidence(
       failed[original.id] = { "successor-valid": "The publisher-named package did not pass the successor check." };
       continue;
     }
-    const name = original["x-npm"]?.package;
-    if (typeof name !== "string") continue;
+    const name = npmPackageName(original.purl);
     const url = packageMetadataUrl(name);
     const source = original.sources.find((source) => source.url === url);
     const reply = responses.get(url);

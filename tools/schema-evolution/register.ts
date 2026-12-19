@@ -78,3 +78,25 @@ export function readRegister(workspace: string, commit?: string): Register {
       : git(workspace, "show", `${commit}:${registerPath}`);
   return parseRegister(JSON.parse(text));
 }
+
+/** A closed field inside an otherwise open extension object. */
+export function extensionRemoval(pointer: string) {
+  const match = /^\/properties\/(x-(?:[a-z0-9-]+|\*))(?:\/properties\/([A-Za-z0-9]+))?$/.exec(pointer);
+  if (!match) return;
+  const [, extension, field] = match;
+  const constraint = field ? { type: "object", properties: { [field]: false } } : false;
+  return extension === "x-*"
+    ? { patternProperties: { "^x-": constraint } }
+    : { properties: { [extension!]: constraint } };
+}
+
+export function removalsFor(version: string, register: Register) {
+  return [...register.entries, ...(register.contracts ?? []), ...(register.surfaces ?? [])]
+    .filter((entry) => entry.removeIn === version)
+    .map((entry) => ({
+      notice: "v" + entry.announcedIn,
+      path: "id" in entry ? entry.id : ("schema" in entry ? entry.schema : entry.file) + "#" + entry.pointer,
+      description: entry.description,
+      replacement: entry.replacement,
+    }));
+}

@@ -137,13 +137,13 @@ jobs:
             '.mainCI = {run: $url, commit: $sha, runner: "ubuntu-latest", node24CheckStepSeconds: $seconds}' \
             metrics/tests/after-tidy.json > "$RUNNER_TEMP/after-tidy.json"
           echo "Node 24 check on main: ${CHECK_SECONDS}s" >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         with:
           name: after-tidy
           path: ${{ runner.temp }}/after-tidy.json
           if-no-files-found: error
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: ${{ always() && github.event_name == 'push' && env.EBB_FLAKY_HISTORY != '' }}
         with:
           name: flaky-history-main
@@ -273,7 +273,7 @@ jobs:
           npm run coverage:badge
           echo "line coverage: $(node -p "require('./coverage/coverage.json').message")" >> "$GITHUB_STEP_SUMMARY"
       - name: Retain module coverage for the release check
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: module-coverage
           path: coverage/lcov.info

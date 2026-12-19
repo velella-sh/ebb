@@ -54,7 +54,7 @@ export interface ResultMatch {
   date: string | null;
   /**
    * Precision of the vendor-announced end date. `"month"` when the source
-   * publishes only `YYYY-MM` (carried as `x-*.endOfLifeMonth` on the rule).
+   * publishes only `YYYY-MM` (carried as `endOfLifeMonth` on the rule).
    * Omitted for day-precision or undated rules.
    * @experimental
    */

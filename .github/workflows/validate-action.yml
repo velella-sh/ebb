@@ -81,6 +81,6 @@ jobs:
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: "22"
-      - uses: velella-sh/ebb/validate@4ac7279ff938dd8f7e63526d1bc28da02f170fb2 # v0.2.1
+      - uses: velella-sh/ebb/validate@3eb47461c19755e87830ccb2c60f421c52004f10 # v0.2.6
         with:
           path: project/lifecycle.json

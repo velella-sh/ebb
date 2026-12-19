@@ -11,8 +11,7 @@ Every package ships lifecycle rules for offline use. The project also publishes 
 
 Ebb data bundles package lifecycle registries, GitHub Actions SHA maps, and OSV cross-references (`registry/osv.json`) into content-addressed archives:
 
-- **Bundle v2 (`ebb.data-bundle.v2`)**: Includes a monotonically increasing `sequence` number for rollback protection, UTC `createdAt` timestamp, per-file digests and sizes, and a `digestList` for fast delta diffing. Also supports optional gzip compression (`.json.gz` saving >70% transfer size) and scoped per-ecosystem bundles. See [bundle.v2.schema.json](https://github.com/velella-sh/ebb/blob/main/schemas/bundle.v2.schema.json).
-- **Bundle v1 (`ebb.data-bundle.v1`)**: The initial format ([schema](https://github.com/velella-sh/ebb/blob/main/schemas/data-bundle.v1.schema.json), [decision record](/decisions/0006-data-bundle/)). Ebb maintains full backward compatibility and reads both v1 and v2 bundles cleanly.
+- **Bundle v2 (`ebb.data-bundle.v2`)**: Includes a monotonically increasing `sequence` number for rollback protection, UTC `createdAt` timestamp, per-file digests and sizes, and a `digestList` for fast delta diffing. Also supports optional gzip compression (`.json.gz` saving >70% transfer size) and scoped per-ecosystem bundles. See [data-bundle.v2.schema.json](https://github.com/velella-sh/ebb/blob/main/schemas/data-bundle.v2.schema.json).
 
 For new official data releases, the sequence is the one-based position in the signed release log.
 

@@ -15,7 +15,7 @@ function rule(id: string, vers: string, dates?: Record<string, string>, title = 
     event: "end-of-life",
     provenance: { observedAt: "2026-01-01", reviewedAt: "2026-01-01", reviewer: "test", method: "manual" },
     sources: [{ title: "PostgreSQL support", url: "https://www.postgresql.org/support/versioning/" }],
-    ...(dates ? { "x-release-line-deadlines": dates } : {}),
+    ...(dates ? { releaseLineDeadlines: dates } : {}),
   };
 }
 

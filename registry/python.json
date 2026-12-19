@@ -36,20 +36,6 @@
         }
       ],
       "deadline": "2025-10-31",
-      "x-release-line-deadlines": {
-        "2.6": "2013-10-29",
-        "2.7": "2020-01-01",
-        "3.0": "2009-06-27",
-        "3.1": "2012-04-09",
-        "3.2": "2016-02-20",
-        "3.3": "2017-09-29",
-        "3.4": "2019-03-18",
-        "3.5": "2020-09-30",
-        "3.6": "2021-12-23",
-        "3.7": "2023-06-27",
-        "3.8": "2024-10-07",
-        "3.9": "2025-10-31"
-      },
       "sources": [
         {
           "title": "Status of Python versions",
@@ -3929,21 +3915,6 @@
         }
       ],
       "deadline": "2026-10-01",
-      "x-release-line-deadlines": {
-        "2.6": "2013-10-29",
-        "2.7": "2020-01-01",
-        "3.0": "2009-06-27",
-        "3.1": "2012-04-09",
-        "3.2": "2016-02-20",
-        "3.3": "2017-09-29",
-        "3.4": "2019-03-18",
-        "3.5": "2020-09-30",
-        "3.6": "2021-12-23",
-        "3.7": "2023-06-27",
-        "3.8": "2024-10-07",
-        "3.9": "2025-10-31",
-        "3.10": "2026-10-01"
-      },
       "sources": [
         {
           "title": "Status of Python versions",
@@ -4189,8 +4160,7 @@
       "x-python": {
         "kind": "runtime",
         "maximumVersion": "3.11",
-        "scheduled": true,
-        "endOfLifeMonth": "2027-10"
+        "scheduled": true
       },
       "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
@@ -4328,8 +4298,7 @@
       "x-python": {
         "kind": "runtime",
         "maximumVersion": "3.12",
-        "scheduled": true,
-        "endOfLifeMonth": "2028-10"
+        "scheduled": true
       },
       "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
@@ -4467,8 +4436,7 @@
       "x-python": {
         "kind": "runtime",
         "maximumVersion": "3.13",
-        "scheduled": true,
-        "endOfLifeMonth": "2029-10"
+        "scheduled": true
       },
       "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
@@ -4606,8 +4574,7 @@
       "x-python": {
         "kind": "runtime",
         "maximumVersion": "3.14",
-        "scheduled": true,
-        "endOfLifeMonth": "2030-10"
+        "scheduled": true
       },
       "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
@@ -4733,8 +4700,7 @@
       "x-python": {
         "kind": "runtime",
         "maximumVersion": "3.15",
-        "scheduled": true,
-        "endOfLifeMonth": "2031-10"
+        "scheduled": true
       },
       "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record.",
@@ -4864,8 +4830,7 @@
       "x-python": {
         "kind": "runtime",
         "maximumVersion": "3.16",
-        "scheduled": true,
-        "endOfLifeMonth": "2032-10"
+        "scheduled": true
       },
       "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record.",

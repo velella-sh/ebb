@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { isIsoDate, type RegistryV2 } from "../../../src/registry.js";
 import { readPublic } from "../../coverage/top-flags.js";
-import { NPM_NAME, registryUrl } from "../npm.js";
+import { NPM_NAME, npmPackageName, registryUrl } from "../npm.js";
 import { replacementMention } from "../npm-replacement.js";
 
 export const NPM_SELECTION = "tools/importers/selection/npm-top.json";
@@ -292,7 +292,7 @@ async function main(args: string[]): Promise<void> {
   });
   const existing = JSON.parse(await readFile("registry/npm.json", "utf8")) as RegistryV2;
   const rules = new Set(
-    existing.rules.filter(({ event }) => event === "deprecated").map((rule) => rule["x-npm"]?.package),
+    existing.rules.filter(({ event }) => event === "deprecated").map((rule) => npmPackageName(rule.purl)),
   );
   const selection = {
     seedLists: lists.map(({ url, sha256 }) => ({ url, sha256 })),

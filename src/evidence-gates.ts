@@ -1,7 +1,8 @@
 // Gate identities and check names are shared by the reader and the offline producer.
-export const gateVersion = "ebb-gates@21";
+export const gateVersion = "ebb-gates@22";
 export const authorityTool = "ebb-gates-authority@15";
 export const previousGateVersions = [
+  "ebb-gates@21",
   "ebb-gates@20",
   "ebb-gates@19",
   "ebb-gates@18",
@@ -35,12 +36,8 @@ export const commonGates = [
   "successor-valid",
 ] as const;
 
-export function evidenceGateNames(rule: {
-  deadline?: unknown;
-  releaseLineDeadlines?: unknown;
-  "x-release-line-deadlines"?: unknown;
-}) {
-  return rule.deadline || Object.keys(rule.releaseLineDeadlines ?? rule["x-release-line-deadlines"] ?? {}).length
+export function evidenceGateNames(rule: { deadline?: unknown; releaseLineDeadlines?: unknown }) {
+  return rule.deadline || Object.keys(rule.releaseLineDeadlines ?? {}).length
     ? [...commonGates, "date-on-source" as const]
     : commonGates;
 }

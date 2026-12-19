@@ -106,7 +106,7 @@ describe("release lines from VERS ranges", () => {
       event: "scheduled-end-of-life",
       deadline: "2030-01-01",
     });
-    grouped["x-release-line-deadlines"] = {
+    grouped.releaseLineDeadlines = {
       "10": "2023-01-01", // The lower bound excludes part of this line.
       "11": "2024-01-01",
       "13": "2027-01-01",

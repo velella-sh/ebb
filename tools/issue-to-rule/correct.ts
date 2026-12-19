@@ -6,7 +6,7 @@ export function target(form: Form, rules: Rule[]) {
   );
   if (matches.length !== 1) throw new FormError("Provide a unique Rule ID matching the PURL and ecosystem.");
   const old = matches[0]!;
-  if (old.sources.length !== 1 || old.usage || old["x-release-line-deadlines"])
+  if (old.sources.length !== 1 || old.usage || old.releaseLineDeadlines)
     throw new FormError("This complex rule needs manual review. Link the affected source and field.");
   return old;
 }

@@ -47,11 +47,11 @@ function check(rule: Record<string, unknown> & { id: string }, before?: typeof g
 }
 
 test("requires dates for evidenced lines only and reports changes as warnings", () => {
-  assert.deepEqual(check({ ...grouped, "x-release-line-deadlines": { "11": "2023-11-09", "12": "2024-11-21" } }), {
+  assert.deepEqual(check({ ...grouped, releaseLineDeadlines: { "11": "2023-11-09", "12": "2024-11-21" } }), {
     issues: [],
     warnings: [],
   });
-  const missing = { ...grouped, "x-release-line-deadlines": { "11": "2023-11-09" } };
+  const missing = { ...grouped, releaseLineDeadlines: { "11": "2023-11-09" } };
   assert.match(check(missing).issues[0]?.message ?? "", /missing line dates for 12$/);
   assert.equal(check(missing, grouped).issues.length, 0);
   assert.equal(check(missing, grouped).warnings.length, 1);
@@ -85,7 +85,7 @@ test("uses canonical registry keys for a vendor label with a leading zero", () =
     ...grouped,
     purl: ubuntu.purl,
     vers: "vers:semver/<21.0.0",
-    "x-release-line-deadlines": { "18.4": "2023-05-31", "20.4": "2025-05-29" },
+    releaseLineDeadlines: { "18.4": "2023-05-31", "20.4": "2025-05-29" },
   };
   const result = checkReleaseLines({ file: "container.json", rule, before: undefined }, [ubuntu]);
   assert.deepEqual(result, { issues: [], warnings: [] });

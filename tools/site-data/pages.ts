@@ -37,13 +37,7 @@ function ruleLink(rule: RuleRecord): Claim {
 }
 
 function monthPrecision(rule: RegistryV2Rule | undefined): string | undefined {
-  for (const [field, value] of Object.entries(rule ?? {})) {
-    if (!field.startsWith("x-") || typeof value !== "object" || value === null || !("endOfLifeMonth" in value))
-      continue;
-    const month = value.endOfLifeMonth;
-    if (typeof month === "string" && /^\d{4}-\d{2}$/u.test(month)) return month;
-  }
-  return undefined;
+  return rule?.endOfLifeMonth;
 }
 
 function displayedDate(date: string | null | undefined, rule: RegistryV2Rule | undefined) {

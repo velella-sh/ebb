@@ -50,12 +50,7 @@ type CardOptions = {
 };
 
 function lineDate(rule: RegistryV2Rule): string | undefined {
-  for (const [key, value] of Object.entries(rule)) {
-    if (!key.startsWith("x-") || !value || typeof value !== "object") continue;
-    const month: unknown = value.endOfLifeMonth;
-    if (typeof month === "string" && /^\d{4}-(?:0[1-9]|1[0-2])$/u.test(month)) return month;
-  }
-  return rule.deadline;
+  return rule.endOfLifeMonth ?? rule.deadline;
 }
 
 export async function writeTimelineCard(options: CardOptions): Promise<CardIndexEntry | undefined> {

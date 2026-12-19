@@ -150,11 +150,14 @@ export async function machineGates(
   rules: readonly RegistryV2Rule[],
   today: string,
   evidence?: GateEvidence,
+  historicalSchema?: string,
 ) {
   const [{ captures: recorded, claims }, locators, schema, files, drafts, calendars] = await Promise.all([
     evidence ?? readGateEvidence(root),
     json<Locators>(root, "tools/vendor-drift/locators.json", {}),
-    JSON.parse(await readFile(new URL("../../../../schemas/rule.v2.schema.json", import.meta.url), "utf8")),
+    JSON.parse(
+      historicalSchema ?? (await readFile(new URL("../../../../schemas/rule.v2.schema.json", import.meta.url), "utf8")),
+    ),
     readCases(root),
     readGateDrafts(root),
     json<Calendar[]>(root, "tools/importers/managed/calendars.json", []),

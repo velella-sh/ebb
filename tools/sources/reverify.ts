@@ -180,7 +180,7 @@ async function run() {
       }
       const claim =
         managedCalendarEvidence(calendars, captures).claim(current) ?? vendorClaim(current, liveLocators, captures);
-      if (!claim.location || ((candidate.deadline || candidate["x-release-line-deadlines"]) && !claim.date)) {
+      if (!claim.location || ((candidate.deadline || candidate.releaseLineDeadlines) && !claim.date)) {
         records.push({
           id: rule.id,
           reviewDue,

@@ -1,7 +1,7 @@
 {
   "schemaVersion": "ebb.metrics.v1",
   "measuredAt": "2026-12-19",
-  "commit": "53a1fd7983f89a72f82d909ee31ebf35ce14ad14",
+  "commit": "639a966593a2d695b7989532f808bd73f5e563ee",
   "limitBytes": 921600,
   "asOf": "2026-12-19",
   "baseline": {
@@ -42,10 +42,10 @@
       ],
       "rules": 94,
       "orderedIds": "175925834582faf82525312b7f00cd80e9b485f0a4df45f3669cb8e21c57727c",
-      "document": "248116c4d9509c8d1837a16dfc6c826bf05b495f2590336f6e87b5da9c69b486",
+      "document": "075a83dd956248f8117268156e14e979dbb4680761bdbd3d9479b10a39bcfd5c",
       "cases": 168,
       "verdicts": "6b97297af233c69086ab30bc4256f609a5692a29d7d1138e4a4f5d45872fd4bd",
-      "sourceBytes": 442903
+      "sourceBytes": 431975
     },
     "cpp": {
       "exports": [
@@ -70,10 +70,10 @@
       ],
       "rules": 15,
       "orderedIds": "0a217fbe3f1fd72924f6bd16fa05de5dbcc90b9bd9af9648c8abe9b0b0ba0974",
-      "document": "fc477c9163eb0825a8b06a7ab310558df04cfe8b6bea5d4c69d4245a603852f4",
+      "document": "3e7af65dad31c9fcee252dede976ef596001cc21c8455be2270edee45fff6f8e",
       "cases": 21,
       "verdicts": "1da7c64be7b544a090f3e4b993819d7dd3f6da4795ae0d2a1edf1c69bdbb3c0b",
-      "sourceBytes": 99446
+      "sourceBytes": 99090
     },
     "database": {
       "exports": [
@@ -84,10 +84,10 @@
       ],
       "rules": 196,
       "orderedIds": "6f473f364d5163706c04d0855a69fc4b78db7f655758668ca9518e2e63e33c8c",
-      "document": "d2a288ad126414d8a060d50fcf2d4c29709cba514f58592637b4d86dca903d57",
+      "document": "4ced9ceb9213d1b537831323792bf22fa6b839f1d008ae81e30154fcb89d585f",
       "cases": 200,
       "verdicts": "3ef71de8e2909902ee91cae93bdc4017bfc0d920ce43a4a13f835b82e7843420",
-      "sourceBytes": 801695
+      "sourceBytes": 801071
     },
     "deno": {
       "exports": [
@@ -126,10 +126,10 @@
       ],
       "rules": 828,
       "orderedIds": "cb91d927d97d7b5679b4e6638ec9c1e2d69ac67d1ead3c5dc2e9b0bc999fa163",
-      "document": "fbb2afd9d26d2e2f9a464e0cdf81b07025aed12d25b71a92b923ebefbef87b67",
+      "document": "4201e9f89d1c5a940e8bf1554e8b2e70386b2c24dac0dc973ed9eb476d192b21",
       "cases": 1438,
       "verdicts": "777f4844fd9bb27ccf5accaf88b129ee3df83de9943d5428ae4d1d9cd2326d8c",
-      "sourceBytes": 3470328
+      "sourceBytes": 3470220
     },
     "elixir": {
       "exports": [
@@ -154,10 +154,10 @@
       ],
       "rules": 120,
       "orderedIds": "49ffd5ddd5c19a326c7d4fb0553b6e8bbb5cdd58f10b55782121e63419456c94",
-      "document": "31352936efe766393e3fc7a0a04b0164f0e13dd1682a3361dd913c2e209f6803",
+      "document": "84a27a0ce682efe2e5223d087317bd9a531b9cc051b6c93b19a85d80917911e5",
       "cases": 167,
       "verdicts": "c3f6990bd7eea30e6ea8d590ebfb260d975a0ba8a9928c28b4a3834933d0685d",
-      "sourceBytes": 544492
+      "sourceBytes": 542266
     },
     "go": {
       "exports": [
@@ -168,10 +168,10 @@
       ],
       "rules": 209,
       "orderedIds": "3e139c3e7629db4b48fdb3d7ae0c216a72aa50589c22411c03198c9b2c54d547",
-      "document": "72d42ee83f41f161df1734b802f0360ac86ece976f01491557f178d60061f511",
+      "document": "61ed956bf431167bb5b60e98a8c58117a9f81bc58ade24eb3196772aea9a7b9a",
       "cases": 377,
       "verdicts": "cde4a673adb7f91c6fb1a825b9c0150f79b46a61b74fdf05f3c2388ba4b982ea",
-      "sourceBytes": 798870
+      "sourceBytes": 798243
     },
     "helm-charts": {
       "exports": [
@@ -196,10 +196,10 @@
       ],
       "rules": 22,
       "orderedIds": "46bddd54bd71ec768f442390890537d4c8d41701220ced730174ec8ad68ee516",
-      "document": "b21029f4535ce1ce8df9db6dad68fbd26862f1a5b2be479f08850a31524a3023",
+      "document": "d4532d83e9ac5eef9f857cbbc7355058b195f085c7e92761aba4e3258aecc940",
       "cases": 30,
       "verdicts": "75ceb824f2f92c61ccd5080250d2283dda0a1936cc1c5883fb9e2603f8e26fcf",
-      "sourceBytes": 81670
+      "sourceBytes": 80648
     },
     "java": {
       "exports": [
@@ -210,10 +210,10 @@
       ],
       "rules": 52,
       "orderedIds": "388bfeb18e429adbb9aa1061f11c27ea081936227ac8701b010d5ec223204e5c",
-      "document": "16869fd63516984ab37f2b491f96a7313e09950b7cfbf030efeeb61865de4a8d",
+      "document": "60e2622b8b82f629c14eba1e4cbdd226335d4406de55bdf9b17fcdb67fbd99e5",
       "cases": 63,
       "verdicts": "985201baee1abe5c8463a6037a471374a03119b21dfe634a5120a3bbe3b29f10",
-      "sourceBytes": 223659
+      "sourceBytes": 222957
     },
     "kubernetes": {
       "exports": [
@@ -224,10 +224,10 @@
       ],
       "rules": 254,
       "orderedIds": "ec7d4522d962043c5ecd75e67fbc885e654a6c038403b5d6ae08fdb5b8ab5937",
-      "document": "9311e7476b01cf89e131755879b219dba267908af32426159e7e7e21024f2fe8",
+      "document": "782d95c73a9d4fd4463baf02f3d58576d0486cc26ceb4683bc28bf74647560ec",
       "cases": 439,
       "verdicts": "b10fa8958e19ffd362f1c04f8fac7837cb32c76b92ad3b546c0b39fa31366136",
-      "sourceBytes": 1117694
+      "sourceBytes": 1116326
     },
     "nodejs": {
       "exports": [
@@ -238,10 +238,10 @@
       ],
       "rules": 83,
       "orderedIds": "505d436f101f281ff65fc04ca0d7b0b3af07d180d5c7718570ba7d4926072001",
-      "document": "319e58422050ee8996ffb7229db9abfcdbb3deb5a2d326175fa03d1a767c7415",
+      "document": "b2685d6316fcbe2f7f2ecec2f7142eecb9f2cc8333bb42a515c254b7f354793a",
       "cases": 18,
       "verdicts": "ac670184c22f8ab85529dc2fffeb2678c3fc39227255aa5394046e95bd486bc8",
-      "sourceBytes": 381072
+      "sourceBytes": 380553
     },
     "npm": {
       "exports": [
@@ -252,10 +252,10 @@
       ],
       "rules": 324,
       "orderedIds": "8c5432534abcac5f19d1f02af75b0cf6fc5dfff7cab47d5efa64e6839ff95ab5",
-      "document": "9cd0bab11877d2af05478990ed42317a58a2917e7392d5842197796f7fbbd3ea",
+      "document": "1e8fad4c0cc7d0c15f6645f317b7da111c74f51a464f7cf6eded22772d917833",
       "cases": 605,
       "verdicts": "0f8528b504160ad2de70ccfa70c4f466f828761b7c512b6261e7af4c74ea18a6",
-      "sourceBytes": 1452379
+      "sourceBytes": 1432489
     },
     "osv": {
       "exports": [
@@ -294,10 +294,10 @@
       ],
       "rules": 187,
       "orderedIds": "ffc4099112736f476e3795f05b9764d0eaf3c2d5db24ede8a0ce9b54e09cd9c2",
-      "document": "435069fa40e2b49d897c610305d1ac2a80767b455b83b5470761fee30bc8ece6",
+      "document": "3523c972c475a65bede4119c45261c8b264b365b28d8419e94a3e3dd59d1129b",
       "cases": 154,
       "verdicts": "8f9fe45653adcf06cd6be4b25ae384d4b317f3829c17e3216bee7e06af3fc3a4",
-      "sourceBytes": 849485
+      "sourceBytes": 848449
     },
     "ruby": {
       "exports": [
@@ -308,10 +308,10 @@
       ],
       "rules": 19,
       "orderedIds": "d8caa6b34ae9882476cac1a749045b0ae50b48a16f93b2573bd155bbe9457e0a",
-      "document": "726633c7da1cd590a7cce672c81685dfb818153e67a9eb7b92b2cf3e6ce36648",
+      "document": "223fb48dd002d135ef37c4832e3290bc4566d1be3f2a6b59195cb61d4ee332ab",
       "cases": 23,
       "verdicts": "f7532025a063c9b23a86e9ff2c97191799146849e794139ec1c06c648391d2d2",
-      "sourceBytes": 89519
+      "sourceBytes": 89466
     },
     "rust": {
       "exports": [
@@ -322,10 +322,10 @@
       ],
       "rules": 11,
       "orderedIds": "9758bddc5f04137c04e8cc7ab61098b7b84e351415522482ec171873a4363e80",
-      "document": "aab641ff19f7c093d819c69a53a0ad76ddde911f38bd318e140a0e545f675694",
+      "document": "0743ba55c7cfe9ae68d783e937778f696fe936862ec0d490dab7bc29ef8b3345",
       "cases": 22,
       "verdicts": "c6be9cd3b67563cb8a13bf21a1467ce228cea0b297483a04b9e4259e4df7b7fd",
-      "sourceBytes": 46571
+      "sourceBytes": 46197
     },
     "scala": {
       "exports": [
@@ -336,10 +336,10 @@
       ],
       "rules": 9,
       "orderedIds": "4424cdc6f145b4e0b7dd371ae3e0069660fbd035889e621e541a7f669e878149",
-      "document": "aeca5de039ca99e0ec420573335232fe05b4f806dcc5b00c7b51444f6408fb45",
+      "document": "74e661e2d5fca8d87f23b7c7c35d147ace6dd868615e5c60a83ca3070cf1f37f",
       "cases": 13,
       "verdicts": "cf2ba7a62fe580d1b7beba5b0da35ca226526b0e423c0faea7e5a09724b90bde",
-      "sourceBytes": 47873
+      "sourceBytes": 47656
     },
     "serverless": {
       "exports": [
@@ -350,10 +350,10 @@
       ],
       "rules": 138,
       "orderedIds": "72121d7810e3ea95c637d60735f6809763b4cafcd4211f7fcc9543cfa03792d8",
-      "document": "f6d2e26b43008395e69001a9a5d3282951b37e1d4fa7c310e561736c73ccba80",
+      "document": "15bc301d6af8cfd63741bfc48c21741333ad946ee43d9b4fe9c056af26de2609",
       "cases": 147,
       "verdicts": "2d5b1f2196baa7119337b2aa6771fba8adc4473117081b164238a4e07e489dd5",
-      "sourceBytes": 793025
+      "sourceBytes": 792623
     },
     "shell": {
       "exports": [
@@ -364,10 +364,10 @@
       ],
       "rules": 8,
       "orderedIds": "de2c7700c786b997f7c668856d34ab0be933e29a64457df8b65b649bdfc49932",
-      "document": "c26af9d70fba6c58d39c0ff0d7b0984073913b2ec711455477984800e897e223",
+      "document": "57758eb85121f607b23abc88193ee455ac8b617c9823654890f768e9caa758ec",
       "cases": 11,
       "verdicts": "0619d66dda2c15bcd15ed97e26f238e4daf7fe4e1b68f24feac4b4e3625242e5",
-      "sourceBytes": 50926
+      "sourceBytes": 50795
     },
     "swift": {
       "exports": [
@@ -378,10 +378,10 @@
       ],
       "rules": 6,
       "orderedIds": "44b8d9a114ed0de17de652104f682b230a9c306d7f26aeb91857bd4400bd419a",
-      "document": "f7e57ba9b43ac14aaa4b08f8e1d4aead3d76219795460ba1545acf2527c404ab",
+      "document": "92267c5fc4530f8de9a81bcddfc14814f2811836ef0d84aba8712983f336d7f6",
       "cases": 10,
       "verdicts": "01df141e9f9c66c78ee776b852803b29254dfa83c7ae0fa9f4ffe8ff6532b994",
-      "sourceBytes": 31288
+      "sourceBytes": 31139
     },
     "terraform": {
       "exports": [
@@ -403,12 +403,12 @@
     "registry/shards/database/02-hosted.json": 163770,
     "registry/shards/database/03-engines.json": 152417,
     "registry/shards/database/04-hosted.json": 26187,
-    "registry/shards/database/05-engines.json": 95127,
+    "registry/shards/database/05-engines.json": 94503,
     "registry/shards/database/06-managed.json": 412368,
     "registry/shards/database/07-engines.json": 13856,
     "registry/shards/dotnet/01-runtime.json": 83174,
     "registry/shards/dotnet/02-nuget.json": 41006,
-    "registry/shards/dotnet/03-api.json": 11115,
+    "registry/shards/dotnet/03-api.json": 11007,
     "registry/shards/dotnet/04-nuget.json": 670683,
     "registry/shards/dotnet/05-nuget.json": 665121,
     "registry/shards/dotnet/06-nuget.json": 666820,
@@ -417,24 +417,24 @@
     "registry/shards/dotnet/09-ef6.json": 19004,
     "registry/shards/dotnet/10-nuget.json": 4299,
     "registry/shards/infrastructure/01-helm.json": 16996,
-    "registry/shards/infrastructure/02-odoo.json": 23019,
-    "registry/shards/infrastructure/03-linux.json": 46823,
+    "registry/shards/infrastructure/02-odoo.json": 22800,
+    "registry/shards/infrastructure/03-linux.json": 46020,
     "registry/shards/infrastructure/04-minio.json": 8967,
     "registry/shards/kubernetes/01-api.json": 318572,
     "registry/shards/kubernetes/02-helm.json": 12046,
-    "registry/shards/kubernetes/03-releases.json": 57055,
-    "registry/shards/kubernetes/04-hosted.json": 126018,
+    "registry/shards/kubernetes/03-releases.json": 56209,
+    "registry/shards/kubernetes/04-hosted.json": 125496,
     "registry/shards/kubernetes/05-feature-gates.json": 694083,
     "registry/shards/kubernetes/06-managed.json": 78671,
-    "registry/shards/npm/01-packages.json": 806512,
-    "registry/shards/npm/02-packages.json": 686141,
+    "registry/shards/npm/01-packages.json": 796345,
+    "registry/shards/npm/02-packages.json": 676418,
     "registry/shards/php/01-runtime.json": 83363,
     "registry/shards/php/02-packagist.json": 492303,
     "registry/shards/php/03-packagist.json": 470292,
-    "registry/shards/serverless/01-lambda.json": 304457,
+    "registry/shards/serverless/01-lambda.json": 304408,
     "registry/shards/serverless/02-cloud-functions.json": 179388,
     "registry/shards/serverless/03-app-engine.json": 195606,
-    "registry/shards/serverless/04-app-service.json": 115609,
+    "registry/shards/serverless/04-app-service.json": 115256,
     "registry/shards/serverless/05-azure-functions.json": 13299
   }
 }
