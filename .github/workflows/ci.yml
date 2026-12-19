@@ -33,6 +33,10 @@ jobs:
           node-version: "24"
           cache: npm
       - run: npm run build --silent
+      - name: Rebuild public metrics from the published data tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash tools/docs-release.sh check "$(jq -er .version docs/_data/numbers.json)"
       - name: Compare public snapshots with the pull request base
         if: github.event_name == 'pull_request'
         env:

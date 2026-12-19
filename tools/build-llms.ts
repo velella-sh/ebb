@@ -1,3 +1,4 @@
+import { loadNumbers, refresh, render } from "./docs-numbers.js";
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -8,7 +9,9 @@ const llmsPath = join(repoRoot, "llms.txt");
 const llmsFullPath = join(repoRoot, "llms-full.txt");
 
 export function buildLlmsFull(): string {
-  const baseLlms = readFileSync(llmsPath, "utf-8");
+  const numbers = loadNumbers();
+  const baseLlms = refresh(readFileSync(llmsPath, "utf-8"), numbers);
+  writeFileSync(llmsPath, baseLlms);
 
   let typesContent = "";
   try {
@@ -94,7 +97,7 @@ export function buildLlmsFull(): string {
     "",
     "## 3. Detailed API Reference",
     "",
-    apiContent,
+    render(apiContent, numbers),
     "",
     "## 4. MCP Tools Schema for Agents",
     "",

@@ -58,7 +58,7 @@ const result = ebb.check("pkg:npm/request", "2.88.2");
 Preloads ecosystem data in memory asynchronously. Useful for long-running servers and background services to eliminate cold-start lookup latency on subsequent synchronous calls.
 
 - **Parameters:**
-  - `ecosystems` *(optional)*: List of ecosystem names to preload (e.g. `["npm", "python"]`). When omitted, preloads all 25 bundled ecosystems.
+  - `ecosystems` *(optional)*: List of ecosystem names to preload (e.g. `["npm", "python"]`). When omitted, preloads all {{numbers.registries}} bundled ecosystems.
 - **Returns:** `Promise<void>`
 
 Example:
@@ -82,7 +82,7 @@ Ebb utilizes on-demand lazy loading:
 
 ## Subpath Exports
 
-- `@velella/ebb/data/<ecosystem>`: Standalone static data modules for each of the 25 ecosystems (e.g. `@velella/ebb/data/npm`, `@velella/ebb/data/python`). Exports `rules`, `data`, and `ecosystem`. Supports full bundler tree-shaking.
+- `@velella/ebb/data/<ecosystem>`: Standalone static data modules for each of the {{numbers.registries}} ecosystems (e.g. `@velella/ebb/data/npm`, `@velella/ebb/data/python`). Exports `rules`, `data`, and `ecosystem`. Supports full bundler tree-shaking.
 - `@velella/ebb/data/load`: Lazy loading and preloading primitives (`loadEcosystem`, `loadEcosystemSync`, `preload`, `purlToEcosystems`).
 - `@velella/ebb/create`: Scoped instance factory (`createEbb`).
 - `@velella/ebb/api`: Static JSON API client helpers (`fetchRule`, `fetchComponent`, `purlToApiPath`). See [Static API Reference](../static-api.md).

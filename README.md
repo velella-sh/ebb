@@ -26,6 +26,10 @@
 npm install @velella/ebb
 ```
 
+<!-- numbers:start -->
+Data 2026.12.19 · 3064 rules · 28 registries · 2052 components · 34.0% sampled precision · 89.0% date agreement · 1.1 MiB packed
+<!-- numbers:end -->
+
 ## An open format
 
 The [Lifecycle Format](docs/spec/README.md) has [schemas](docs/spec/schemas.md), a [declaration guide](docs/lifecycle-file.md), and a [conformance suite](docs/conformance.md). Readers support [TypeScript](docs/QUICKSTART.md), [Python](docs/python.md), and [Go](docs/go.md).

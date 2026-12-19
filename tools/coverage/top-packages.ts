@@ -2,7 +2,6 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import { parse } from "yaml";
 import { formatPurl, purlIdentity } from "../../src/purl.js";
 import { isIsoDate, type RegistryV2Rule } from "../../src/registry.js";
 import { versContains } from "../../src/vers.js";
@@ -173,8 +172,7 @@ async function main(args: string[]): Promise<void> {
       "Expected --checkout COMMIT and optional --root DIRECTORY --out DIRECTORY --limit 1–1000 --date YYYY-MM-DD.",
     );
   }
-  const config = parse(await readFile(join(root, ".github/workflows/deploy-site.yml"), "utf8"));
-  const dataVersion = config.jobs.build.env.SITE_DATA_VERSION as string;
+  const { version: dataVersion } = JSON.parse(await readFile(join(root, "docs/_data/numbers.json"), "utf8"));
   if (!/^\d{4}\.\d{2}\.\d{2}(?:\.\d+)?$/u.test(dataVersion)) throw new Error("Invalid Pages data version.");
   const [lists, registries] = await Promise.all([
     Promise.all(packageRegistries.map((registry) => fetchTopList(registry, limit))),

@@ -57,8 +57,7 @@ jobs:
           printf 'COVERAGE_AS_OF=%s\n' "$as_of" >> "$GITHUB_ENV"
           node --input-type=module <<'JS' >> "$GITHUB_ENV"
           import { readFileSync } from "node:fs";
-          import { parse } from "yaml";
-          const { SITE_DATA_VERSION, SITE_DATA_SHA256 } = parse(readFileSync(".github/workflows/deploy-site.yml", "utf8")).jobs.build.env;
+          const { version: SITE_DATA_VERSION, sha256: SITE_DATA_SHA256 } = JSON.parse(readFileSync("docs/_data/numbers.json", "utf8"));
           if (!/^\d{4}\.\d{2}\.\d{2}(?:\.\d+)?$/.test(SITE_DATA_VERSION) || !/^[a-f0-9]{64}$/.test(SITE_DATA_SHA256)) {
             throw new Error("Invalid signed Pages data pin.");
           }

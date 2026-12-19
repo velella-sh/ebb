@@ -51,6 +51,7 @@ export function steps(version: string, repository: string, tag: string, clean: s
       name: "npm registry",
       argv: ["curl", "-fsS", "-o", "/dev/null", `https://registry.npmjs.org/@velella%2Febb/${version}`],
     },
+    { name: "GitHub, npm and homepage release numbers", argv: ["node", "dist/tools/docs-public.js", version] },
     { name: "site", argv: ["curl", "-fsS", "-o", "/dev/null", "https://velella.sh/ebb/"] },
     { name: "static api", argv: ["curl", "-fsS", "-o", "/dev/null", "https://velella.sh/ebb/api/v1/"] },
     { name: "npm audit signatures", argv: ["npm", "audit", "signatures"], cwd: clean },

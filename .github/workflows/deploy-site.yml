@@ -23,9 +23,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    env:
-      SITE_DATA_VERSION: "2026.12.04"
-      SITE_DATA_SHA256: "b266115299683b67090d812e0900f1bf98e3c093f082723d7d2c61758974a2c9"
     outputs:
       safety-sha256: ${{ steps.safety.outputs.sha256 }}
       eol-compat-sha256: ${{ steps.eol-compat.outputs.sha256 }}
@@ -64,6 +61,11 @@ jobs:
             exit 2
           fi
           echo "Coverage tables published (runtime $runtime_code, actions $actions_code)"
+      - name: Render release metrics and select the same signed bundle
+        run: |
+          node dist/tools/docs-numbers.js site
+          jq -er '.version | select(test("^[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}(\\.[0-9]+)?$")) | "SITE_DATA_VERSION=\(.)"' docs/_data/numbers.json >> "$GITHUB_ENV"
+          jq -er '.sha256 | select(test("^[a-f0-9]{64}$")) | "SITE_DATA_SHA256=\(.)"' docs/_data/numbers.json >> "$GITHUB_ENV"
       - name: Prepare the signed site records
         env:
           GH_TOKEN: ${{ github.token }}

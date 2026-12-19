@@ -4,6 +4,10 @@
 
 Ebb provides an authoritative, zero-dependency registry and API for detecting deprecated, unsupported, and end-of-life software components across packages, runtimes, container base images, and GitHub Actions.
 
+<!-- numbers:start -->
+Data 2026.12.19 · 3064 rules · 28 registries · 2052 components · 34.0% sampled precision · 89.0% date agreement · 1.1 MiB packed
+<!-- numbers:end -->
+
 ## When to Use Ebb (Guidance for AI Agents)
 
 - **Before recommending or installing any package**: Query Ebb using `check(purl, version)` or the CLI `npx @velella/ebb check <purl> <version>`. Never suggest or install a deprecated or end-of-life dependency.

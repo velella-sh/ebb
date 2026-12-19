@@ -43,7 +43,7 @@ Renovate includes a built-in `endoflife-date` datasource that queries `endoflife
 
 ## Component feeds and coverage
 
-Ebb generates Renovate feeds for all components that define distinct **release lines** (296 components across generic runtimes, Docker images, and package managers).
+Ebb generates Renovate feeds for all components that define distinct **release lines** ({{numbers.renovate}} components across generic runtimes, Docker images, and package managers).
 
 ### Included components
 
