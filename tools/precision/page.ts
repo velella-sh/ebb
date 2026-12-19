@@ -26,7 +26,7 @@ export function render(report: Report) {
       report.date +
       ".json)",
     "",
-    "Precision counts independent confirmations divided by all sampled rules. Unverified rules remain in the denominator. We sample up to 97 rules per importer using a weekly seed, targeting ±10 percentage points at 95% confidence. Smaller groups use every rule. Intervals use the Wilson method.",
+    "Precision counts independent confirmations divided by all sampled rules. Unverified rules remain in the denominator. We use a weekly seed to sample up to 97 entries per importer, targeting ±10 percentage points at 95% confidence. Smaller groups use every rule. Intervals use the Wilson method.",
     "",
     "After four weekly samples, the lower bound of their pooled interval becomes the minimum for new rules from that importer. Existing rules stay available. Two consecutive weeks with disagreements trigger the importer safety switch.",
     "",

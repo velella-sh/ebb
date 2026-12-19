@@ -4,10 +4,9 @@ import type { ImporterSwitch } from "../safety/switches.js";
 
 export function route(rule: RegistryV2Rule, date: string, passed = true) {
   // Failed replays retain historical statements. The new failed check still derives tentative.
-  if (passed) {
-    rule.confidence = "tentative";
-    rule.confidenceNote = "Independent precision audit disagreed. Queued for reverification.";
-  }
+  if (!passed) return;
+  rule.confidence = "tentative";
+  rule.confidenceNote = "Independent precision audit disagreed. Queued for reverification.";
   rule.provenance.checks = [
     ...(rule.provenance.checks ?? []).filter((c) => c.tool !== "ebb-precision@1"),
     { tool: "ebb-precision@1", check: "claim-on-source", result: "fail", at: date },
