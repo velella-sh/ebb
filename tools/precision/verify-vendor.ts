@@ -2,11 +2,11 @@ import { parse, type DefaultTreeAdapterMap } from "parse5";
 import type { RegistryV2Rule as Rule } from "../../src/registry.js";
 import type { Read, Verdict } from "./verify-registry.js";
 type Node = DefaultTreeAdapterMap["node"];
-export function content(n: Node): string {
+function content(n: Node): string {
   if ("value" in n) return n.value;
   return "childNodes" in n ? n.childNodes.map(content).join(" ").replace(/\s+/g, " ").trim() : "";
 }
-export function elements(n: Node, tag: string): Node[] {
+function elements(n: Node, tag: string): Node[] {
   if (n.nodeName === tag) return [n];
   return "childNodes" in n ? n.childNodes.flatMap((child) => elements(child, tag)) : [];
 }

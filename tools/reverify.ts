@@ -37,11 +37,14 @@ export function selectReviews<T extends Entry>(
   retryUnpublished = true,
 ) {
   const cutoff = new Date(Date.parse(day) - Math.ceil(entries.length / count) * 86_400_000).toISOString().slice(0, 10);
+  const queued = (rule: RegistryV2Rule) =>
+    rule.provenance.checks?.some(
+      (c) => c.tool === "ebb-precision@1" && c.result === "fail" && (!prior[rule.id] || prior[rule.id]!.day < c.at),
+    ) ?? false;
   return entries
     .filter(({ rule }) => {
       const attempt = prior[rule.id];
-      if (rule.provenance.checks?.some((c) => c.tool === "ebb-precision@1") && (!attempt || attempt.day < day))
-        return true;
+      if (queued(rule)) return true;
       if (!attempt || attempt.day <= cutoff) return true;
       if (attempt.day >= day) return false;
       return (
@@ -50,8 +53,7 @@ export function selectReviews<T extends Entry>(
     })
     .sort(
       (a, b) =>
-        Number(b.rule.provenance.checks?.some((c) => c.tool === "ebb-precision@1") ?? false) -
-          Number(a.rule.provenance.checks?.some((c) => c.tool === "ebb-precision@1") ?? false) ||
+        Number(queued(b.rule)) - Number(queued(a.rule)) ||
         a.reviewDue.localeCompare(b.reviewDue) ||
         a.rule.id.localeCompare(b.rule.id),
     )

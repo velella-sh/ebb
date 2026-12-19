@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import type { RegistryV2Rule as Rule } from "../../src/registry.js";
 
 // Worst-case binomial variance, 95% confidence, ten percentage points.
-export const target = Math.ceil((1.96 ** 2 * 0.25) / 0.1 ** 2);
+const target = Math.ceil((1.96 ** 2 * 0.25) / 0.1 ** 2);
 export function sample<T extends Pick<Rule, "id" | "provenance">>(rules: T[], seed: string) {
   const groups = new Map<string, T[]>();
   for (const rule of rules) {
