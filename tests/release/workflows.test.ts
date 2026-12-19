@@ -53,7 +53,7 @@ test("release evidence records the Scorecard without editing the README", async 
   assert.doesNotMatch(script, /README\.md/);
 });
 
-test("0.2.6 and 0.2.7 require public evidence before tagging, publishing and signing the report", async () => {
+test("0.2.6 through 0.2.8 require public evidence before tagging, publishing and signing the report", async () => {
   const { jobs } = await load("release-prepare");
   const names = jobs.tag.steps.map((s: { name: string }) => s.name);
   assert.ok(names.includes("Check the merged release candidate"));
@@ -67,6 +67,11 @@ test("0.2.6 and 0.2.7 require public evidence before tagging, publishing and sig
   for (const job of [release.jobs.prepare, verify.jobs.verify])
     assert.ok(job.steps.some((step: { uses: string }) => step.uses === "./.github/actions/release-readers"));
   assert.match(close.steps[0].run, /0\.2\.7\) milestone=15; issue=2446/);
+  assert.match(close.steps[0].run, /0\.2\.8\) milestone=16; issue=2499/);
+  for (const job of [jobs.tag, release.jobs.prepare, verify.jobs.verify]) {
+    const step = job.steps.find((s: { run?: string }) => s.run?.includes("ready.js"));
+    assert.ok((step.if ?? step.run).includes(job === verify.jobs.verify ? "0.2.[678]" : "0.2.8"));
+  }
   assert.deepEqual(close.needs, ["verify", "record"]);
   assert.deepEqual(close.permissions, { issues: "write" });
   assert.match(close.if, /needs.record.result == 'success'/);

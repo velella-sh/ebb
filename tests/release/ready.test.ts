@@ -125,7 +125,26 @@ test("0.2.6 permits only the three approved deferrals and the open verification 
       false,
     );
   assert.equal(evaluate({ ...current, mainChecks: [] }).ready, false);
-  const next = { ...input, version: "0.2.8", milestone: { state: "closed", openIssues: 0 } };
+  const depthKeys = JSON.parse(readFileSync("tools/release/acceptance.json", "utf8")).keys.filter(
+    (k: { epic: number }) => k.epic >= 2463 && k.epic <= 2471,
+  );
+  assert.equal(depthKeys.length, 9);
+  const depth = {
+    ...input,
+    version: "0.2.8",
+    keys: [...keys, ...depthKeys],
+    closedEpics: [...input.closedEpics, ...depthKeys.map((k: { epic: number }) => k.epic)],
+    publicEvidence: [{ id: "owner-decision", ok: true, detail: "ok" }],
+  };
+  const result = evaluate(depth);
+  assert.equal(result.ready, true);
+  for (const issue of [2312, 2453, 2454]) assert.match(renderReport(result), new RegExp("0.2.9.*#" + issue));
+  for (const key of depthKeys)
+    assert.equal(evaluate({ ...depth, closedEpics: depth.closedEpics.filter((id) => id !== key.epic) }).ready, false);
+  assert.equal(evaluate({ ...depth, publicEvidence: [] }).ready, false);
+  assert.equal(evaluate({ ...depth, mainChecks: ready.mainChecks }).ready, false);
+  assert.equal(evaluate({ ...depth, milestone: { ...depth.milestone, onlyReleaseCheck: false } }).ready, false);
+  const next = { ...input, version: "0.2.9", milestone: { state: "closed", openIssues: 0 } };
   assert.equal(evaluate(next).ready, true);
   for (const proof of next.publicEvidence.slice(0, 3)) {
     assert.equal(evaluate({ ...next, publicEvidence: next.publicEvidence.filter((c) => c !== proof) }).ready, false);
@@ -267,4 +286,56 @@ esac`,
       .digest("hex"),
   );
   assert.equal(JSON.parse(read("metrics/growth/releases.json")).items[0].release.tarballSha256, evidence.tarballSha256);
+
+  write("git", '#!/bin/sh\n[ "$2" = "refs/tags/v0.2.8^{commit}" ] && echo abc');
+  write("metrics/scorecard/after-0.2.8.json", read("metrics/scorecard/after-0.2.6.json"));
+  for (const file of ["precision/2026-12-19", "precision/recheck-0.2.7", "deadlines/precision", "milestones/0.2.8"]) {
+    const path = "metrics/" + file + ".json";
+    write(path, readFileSync(path, "utf8"));
+  }
+  write("verified/v0.2.8.json", read("verified/v0.2.6.json"));
+  json("verified/readiness.md.json", {
+    ready: true,
+    version: "0.2.8",
+    epics: [{ key: "tests-tidy-6", status: "usable" }],
+  });
+  const acceptance = [
+    {
+      key: "tests-tidy-6",
+      ok: true,
+      detail: JSON.stringify({ ...timing, site: "https://github.com/velella-sh/ebb/actions/runs/124" }),
+    },
+  ];
+  const reader = { pass: 1, fail: 0 };
+  const readers = { typescript: reader, patchedGo: reader, patchedPython: reader };
+  json("verified/readers.json", readers);
+  json("verified/verification.json", { ok: true, acceptance });
+  const candidate = {
+    run: "https://github.com/velella-sh/ebb/actions/runs/125",
+    acceptance,
+    readers,
+    dataTag: "data-v2026.12.14",
+    tarballSha256: evidence.tarballSha256,
+  };
+  const recordDepth = () => run("release/record", "0.2.8", "candidate.tgz", "2026.12.14", "report-8", "v0.2.8");
+  json("verified/candidate.json", { ...candidate, tarballSha256: "wrong" });
+  assert.match(recordDepth().stderr, /Candidate archive differs/);
+  json("verified/candidate.json", candidate);
+  const recorded = recordDepth();
+  assert.equal(recorded.status, 0, recorded.stderr);
+  const report = JSON.parse(read("report-8"));
+  assert.ok(report.precisionByImporter.some((g: { baseline: unknown }) => g.baseline));
+  assert.match(report.decision, /DECISIONS.md#depth-first-roadmap-review/);
+  const entry = JSON.parse(read("metrics/growth/releases.json")).items.at(-1).release;
+  for (const key of [
+    "candidate",
+    "verification",
+    "precisionByImporter",
+    "assets",
+    "decision",
+    "ciLinks",
+    "deadlines",
+    "canary",
+  ])
+    assert.deepEqual(entry[key], report[key]);
 });

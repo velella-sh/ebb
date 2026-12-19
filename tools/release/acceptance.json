@@ -6,6 +6,46 @@
       "run": ["node", "dist/tools/precision/page.js", "public"]
     },
     {
+      "key": "successors-deep-3",
+      "epic": 2464,
+      "run": ["node", "--test", "dist/tests/packed-check-statuses.test.js", "dist/tests/successors/audit.test.js"]
+    },
+    {
+      "key": "false-positive-hunt-3",
+      "epic": 2465,
+      "run": ["node", "--test", "dist/tests/check/false-positives.test.js"]
+    },
+    {
+      "key": "deadlines-deep-3",
+      "epic": 2466,
+      "run": ["node", "--test", "dist/tests/exports/pack.test.js", "dist/tests/deadline-audit/audit.test.js"]
+    },
+    {
+      "key": "weak-registries-3",
+      "epic": 2467,
+      "run": ["node", "--test", "dist/tests/thin-registries/tarball.test.js"]
+    },
+    {
+      "key": "migration-deep-3",
+      "epic": 2468,
+      "run": ["node", "--test", "dist/tests/successors/migrations.test.js"]
+    },
+    {
+      "key": "mcp-deep-3",
+      "epic": 2469,
+      "run": ["node", "--test", "dist/tests/mcp/packed.test.js", "dist/tests/contracts/mcp.test.js"]
+    },
+    {
+      "key": "cli-ux-deep-3",
+      "epic": 2470,
+      "run": ["node", "--test", "dist/tests/exports/pack.test.js"]
+    },
+    {
+      "key": "depth-review-3",
+      "epic": 2471,
+      "run": ["node", "--test", "dist/tests/release/depth-review.test.js"]
+    },
+    {
       "key": "packed-consumer",
       "epic": 2223,
       "run": [

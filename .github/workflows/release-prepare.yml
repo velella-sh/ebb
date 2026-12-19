@@ -136,7 +136,8 @@ jobs:
     name: Tag the merged version
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # Pages allows 75 minutes for the site build and 15 for deployment.
+    timeout-minutes: 105
     permissions:
       contents: write
       actions: write
@@ -164,7 +165,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           # Never tag a commit whose checks are not green.
-          for attempt in $(seq 1 60); do
+          for attempt in $(seq 1 190); do
             runs=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" --jq '[.check_runs[] | select(.name != "Tag the merged version")]')
             pending=$(jq '[.[] | select(.status != "completed")] | length' <<<"$runs")
             failed=$(jq '[.[] | select(.status == "completed" and (.conclusion | IN("success","skipped","neutral") | not))] | length' <<<"$runs")
@@ -175,14 +176,14 @@ jobs:
           echo "::error::Checks did not finish on $GITHUB_SHA."
           exit 1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        if: steps.version.outputs.tag == 'true' && (steps.version.outputs.version == '0.2.6' || steps.version.outputs.version == '0.2.7')
+        if: steps.version.outputs.tag == 'true' && (steps.version.outputs.version == '0.2.6' || steps.version.outputs.version == '0.2.7' || steps.version.outputs.version == '0.2.8')
         with:
           node-version: '24'
       - name: Require the release roadmap and public evidence before tagging
-        if: steps.version.outputs.tag == 'true' && (steps.version.outputs.version == '0.2.6' || steps.version.outputs.version == '0.2.7')
+        if: steps.version.outputs.tag == 'true' && (steps.version.outputs.version == '0.2.6' || steps.version.outputs.version == '0.2.7' || steps.version.outputs.version == '0.2.8')
         run: npm ci && npm run build --silent
       - name: Check the merged release candidate
-        if: steps.version.outputs.tag == 'true' && (steps.version.outputs.version == '0.2.6' || steps.version.outputs.version == '0.2.7')
+        if: steps.version.outputs.tag == 'true' && (steps.version.outputs.version == '0.2.6' || steps.version.outputs.version == '0.2.7' || steps.version.outputs.version == '0.2.8')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

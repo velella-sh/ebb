@@ -83,6 +83,26 @@ function main(args: string[]): void {
   const report = JSON.parse(readFileSync(reportFile, "utf8")) as ReadinessReport;
   const { keys } = JSON.parse(readFileSync("tools/release/acceptance.json", "utf8")) as { keys: KeyDefinition[] };
   const results = runKeys(report, keys, { EBB_TEST_TARBALL: tarball }, spawnRunner);
+  if (report.version === "0.2.8" && results.every((r) => r.ok)) {
+    const api = spawnRunner(["node", "dist/tools/static-api/smoke.js"], {});
+    results.push({ key: "static-api", ok: api.status === 0, detail: api.output.trim() });
+    for (const [page, expected] of [
+      ["migrations", ["pkg:npm/inflight@1.0.6", "pkg:npm/uuid@8.3.2"]],
+      [
+        "depth-review",
+        [
+          "metrics/coverage/successors.json",
+          "metrics/precision/false-positive-hunt.md",
+          "metrics/milestones/0.2.8.json",
+        ],
+      ],
+    ] as const) {
+      const url = "https://velella.sh/ebb/" + page + "/";
+      const response = spawnRunner(["curl", "-fsSL", "--retry", "3", url], {});
+      const ok = response.status === 0 && expected.every((text) => response.output.includes(text));
+      results.push({ key: page, ok, detail: url });
+    }
+  }
   if (publishedSha) results.push(compareHash(sha256(tarball), publishedSha));
   writeFileSync(out, `${JSON.stringify(results, null, 2)}\n`);
   const failed = results.filter((r) => !r.ok);
