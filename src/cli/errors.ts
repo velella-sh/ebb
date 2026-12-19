@@ -37,11 +37,6 @@ export function writeCliError(
       : details;
     stream.write(`${JSON.stringify(body)}\n`);
   } else {
-    if (details.fix.startsWith("Usage: ebb ")) {
-      details.fix = `Use "${details.fix.slice("Usage: ".length)}".`;
-    } else if (details.code === "invalid-version" && !options.remedy) {
-      details.fix += ' Example: "ebb check pkg:npm/request@2.88.2".';
-    }
     stream.write(`${errorText(details)}\n`);
   }
   return options.exit ?? exitCodes[details.code];
