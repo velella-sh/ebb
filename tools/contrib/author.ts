@@ -1,7 +1,7 @@
 import { git } from "../safety/git.js";
 
 export const week = 7 * 86400000;
-export type Contribution = {
+type Contribution = {
   sha: string;
   at: number;
   author: number;
