@@ -39,16 +39,16 @@ const cratesImporter = {
   description: "Yanked versions of reviewed crates, from the crates.io index that Cargo itself reads",
   sources: [{ title: "crates.io index", url: CRATES_INDEX_URL }],
 
-  async import(context, names: readonly string[] = RUST_CRATE_CANDIDATES) {
+  async import(context, discovered?: readonly string[]) {
     const rules: DraftRule[] = [];
     const notes: string[] = [];
     const observedPurls: string[] = [];
-    for (const name of [...new Set(names)].sort()) {
+    for (const name of [...new Set(discovered ?? RUST_CRATE_CANDIDATES)].sort()) {
       let text: string;
       try {
         text = await context.fetchText(`${CRATES_INDEX_URL}/${indexPath(name)}`);
       } catch (error) {
-        if (!(error instanceof Error) || !/HTTP 404/.test(error.message)) throw error;
+        if (!discovered || !(error instanceof Error) || !/HTTP 404/.test(error.message)) throw error;
         notes.push(`Skipped ${name}: not found on crates.io.`);
         continue;
       }
@@ -92,7 +92,7 @@ const cratesImporter = {
         ],
       });
     }
-    return { rules, notes, observedPurls };
+    return { rules, notes, ...(discovered && { observedPurls }) };
   },
 } satisfies Importer;
 export const rustYankedImporter: Importer = cratesImporter;
@@ -158,7 +158,7 @@ export function rustUnmaintainedImporter(candidates: readonly RustSecCandidate[]
       return {
         rules: [...rules, ...yanked.rules],
         notes: [...notes, ...yanked.notes],
-        observedPurls: yanked.observedPurls,
+        observedPurls: yanked.observedPurls ?? [],
       };
     },
   };
