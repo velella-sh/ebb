@@ -4,8 +4,8 @@ import { BUNDLED_ECOSYSTEMS } from "../../src/data-bundle.js";
 import { validateRegistryV2 } from "../../src/registry.js";
 export function renderEcosystemModule(ecosystem: string): string {
   return `// Generated file - do not edit directly. Run npm run build:ecosystems.
-import registry from "../../../../registry/${ecosystem}.json" with { type: "json" };
-import type { RegistryV2, RegistryV2Rule } from "../../../registry.js";
+import registry from "../../../registry/${ecosystem}.json" with { type: "json" };
+import type { RegistryV2, RegistryV2Rule } from "../../registry.js";
 
 export const ecosystem = ${JSON.stringify(ecosystem)} as const;
 
@@ -32,7 +32,7 @@ export function buildEcosystemModules(root = process.cwd()): void {
   // Also write an index module
   const indexImports = BUNDLED_ECOSYSTEMS.map(
     (eco) =>
-      `import { default as ${eco.replace(/-/g, "_")}_rules, data as ${eco.replace(/-/g, "_")}_data } from "../${eco}.js";`,
+      `import { default as ${eco.replace(/-/g, "_")}_rules, data as ${eco.replace(/-/g, "_")}_data } from "./${eco}.js";`,
   ).join("\n");
 
   const indexMap = BUNDLED_ECOSYSTEMS.map(
@@ -41,7 +41,7 @@ export function buildEcosystemModules(root = process.cwd()): void {
   ).join("\n");
 
   const indexContent = `// Generated file - do not edit directly. Run npm run build:ecosystems.
-import type { RegistryV2, RegistryV2Rule } from "../../../registry.js";
+import type { RegistryV2, RegistryV2Rule } from "../../registry.js";
 ${indexImports}
 
 export interface EcosystemModule {

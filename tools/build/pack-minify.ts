@@ -90,7 +90,7 @@ export function packRelease(
         if (compact && /^dist\/src\/data\/ecosystems\/(?!index\.)[^/]+\.js$/u.test(path)) {
           const clone = "structuredClone(registry)";
           if (!content.includes(clone)) throw new Error(`Missing generated registry loader in ${path}`);
-          content = `import { decodeRegistry } from "../../../packed/compact-registry.js";\n${content.replace(clone, "structuredClone(decodeRegistry(registry))")}`;
+          content = `import { decodeRegistry } from "../../packed/compact-registry.js";\n${content.replace(clone, "structuredClone(decodeRegistry(registry))")}`;
         }
         // JSR reuses the packed build and needs its declaration references.
         const { code } = transformSync(content, {

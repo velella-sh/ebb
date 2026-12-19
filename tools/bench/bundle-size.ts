@@ -41,7 +41,7 @@ export async function workerBundleSize(entry = "./dist/src/browser.js", resolveD
 export async function bundleNpmData() {
   const bundle = await build({
     stdin: {
-      contents: `import npmRules from "../dist/src/data/ecosystems/npm.js"; console.log(npmRules.length);`,
+      contents: `import npmRules from "./dist/src/data/ecosystems/npm.js"; console.log(npmRules.length);`,
       resolveDir: process.cwd(),
       loader: "ts",
     },
