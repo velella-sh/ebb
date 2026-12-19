@@ -16,6 +16,8 @@ git archive "refs/tags/data-v$version" | tar -x -C "$dir"
   npm run build --silent
   snapshot=$(find metrics/accuracy -name 'endoflife-????-??-??.json' | sort | tail -1)
   node dist/tools/accuracy/compare.js "$snapshot" docs-agreement.json --recorded >/dev/null
-  node --input-type=module -e 'import {packRelease} from "./dist/tools/build/pack-minify.js"; console.log(packRelease().size)' > docs-packed.txt
+  # The tag owns its packer path, including releases before the tools reorganization.
+  archive=$(npm run pack:release --silent -- "$dir")
+  wc -c < "$dir/$archive" > docs-packed.txt
 )
 node dist/tools/docs/docs-numbers.js "$mode" "$dir/$bundle" "$version" "$dir"
