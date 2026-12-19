@@ -285,3 +285,43 @@ describe("declared discover live scenarios", () => {
     }
   });
 });
+
+test("baseline retries an unread package and resumes without surveying it again", async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), "ebb-declared-baseline-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const out = join(dir, "sample.json");
+  const stub = join(dir, "offline.mjs");
+  await writeFile(
+    stub,
+    `
+    import { appendFileSync } from "node:fs";
+    globalThis.setTimeout = (callback) => setImmediate(callback);
+    globalThis.fetch = async (url) => {
+      appendFileSync(${JSON.stringify(join(dir, "requests"))}, url + "\\n");
+      return new Response(null, {status: 403});
+    };
+  `,
+  );
+  const run = () =>
+    JSON.parse(
+      execFileSync(
+        process.execPath,
+        ["--import", stub, "dist/tools/importers/declared-discover.js", "--baseline", out, "--limit", "1"],
+        { encoding: "utf8", env: { NODE_V8_COVERAGE: process.env.NODE_V8_COVERAGE } },
+      ),
+    );
+  const first = run();
+  assert.equal(first.sample.limit, 1);
+  assert.ok(first.sample.of > 1);
+  assert.equal(first.read, 0);
+  assert.equal(first.unread.length, 1);
+  assert.match(first.unread[0].reason, /403/);
+  assert.equal(first.unread[0].component, "@velella/ebb");
+  const requests = () => readFile(join(dir, "requests"), "utf8");
+  const attempts = await requests();
+  assert.equal(attempts.trim().split("\n").length, 4);
+  const resumed = run();
+  assert.deepEqual(resumed.unread, first.unread);
+  assert.equal(await requests(), attempts);
+  assert.deepEqual(JSON.parse(await readFile(out, "utf8")), resumed);
+});

@@ -146,3 +146,15 @@ test("evidence reads follow redirects and report HTTP status and size limits", a
   assert.equal(await requestArchive(url), "requested (HTTP 200)");
   assert.equal(calls.at(-1), `https://web.archive.org/save/${url}`);
 });
+
+test("incomplete issue events produce a follow-up without marking evidence as dated", async (t) => {
+  const { toolWorkspace } = await import("../tool-workspace.js");
+  const { write, read, env, run } = toolWorkspace(t);
+  env.GITHUB_EVENT_PATH = "event.json";
+  env.GITHUB_OUTPUT = "output";
+  write("event.json", JSON.stringify({ issue: { body: form("invalid") } }));
+  const result = run("contrib/new-product-triage");
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(read("new-product-triage.md"), /Add an authoritative public HTTPS vendor URL/);
+  assert.equal(read("output"), "dated=false\n");
+});

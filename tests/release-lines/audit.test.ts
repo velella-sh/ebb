@@ -37,3 +37,15 @@ test("lists grouped rules with and without dates and flags a misleading one-line
     ["postgres.13-and-older"],
   );
 });
+
+test("the line audit CLI combines grouped rules and runtime coverage", async (t) => {
+  const { toolWorkspace } = await import("../tool-workspace.js");
+  const { readFileSync } = await import("node:fs");
+  const { write, run } = toolWorkspace(t);
+  write("registry/android.json", readFileSync("registry/android.json", "utf8"));
+  const result = run("rules/release-lines-audit");
+  assert.equal(result.status, 0, result.stderr);
+  const report = JSON.parse(result.stdout);
+  assert.equal(report.counts.withDates + report.counts.withoutDates, report.grouped.length);
+  assert.ok(report.coverage);
+});

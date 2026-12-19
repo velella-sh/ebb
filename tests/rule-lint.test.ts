@@ -267,3 +267,13 @@ test("successor warnings omit explicit gaps, API guidance and removed rules", as
   assert.deepEqual(result.issues, []);
   assert.deepEqual(result.warnings, []);
 });
+
+test("an unreadable registry produces a diagnostic with the missing path", async () => {
+  const root = await mkdtemp(join(tmpdir(), "ebb-lint-"));
+  roots.push(root);
+  const file = join(root, "missing.json");
+  const { issues } = await lintRuleFiles([file]);
+  assert.equal(issues.length, 1);
+  assert.equal(issues[0]?.file, display(file));
+  assert.match(issues[0]!.message, /cannot read the file: .*ENOENT/);
+});

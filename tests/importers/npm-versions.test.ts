@@ -118,3 +118,27 @@ test("collapses adjacent majors only when notices agree and skips a lone stable 
     ],
   );
 });
+
+test("one npm scan writes separate evidence and status files for latest and versioned flags", async (t) => {
+  const { toolWorkspace } = await import("../tool-workspace.js");
+  const { write, read, run } = toolWorkspace(t);
+  const selection = JSON.parse(await readFile("tools/importers/selection/npm-top.json", "utf8"));
+  selection.packages = selection.packages.slice(0, 1);
+  write("selection", JSON.stringify(selection));
+  write(
+    "offline.mjs",
+    `globalThis.fetch=async url=>{
+ if(String(url).includes("replicate."))return Response.json({update_seq:1});
+ const name=decodeURIComponent(new URL(url).pathname.slice(1));
+ return Response.json({name,"dist-tags":{latest:"1.0.0"},versions:{"1.0.0":{name,version:"1.0.0"}}});
+ };`,
+  );
+  const result = run("importers/npm-versions", "--selection", "selection", "--mode", "both", "--out", "output");
+  assert.equal(result.status, 0, result.stderr);
+  for (const importer of ["npm-deprecated", "npm-deprecated-versions"]) {
+    const prefix = "output/" + importer + "/";
+    assert.equal(read(prefix + "generation-status"), "success\n");
+    assert.equal(JSON.parse(read(prefix + "source.json")).importer, importer);
+    assert.deepEqual(JSON.parse(read(prefix + "registry-evidence.json")).responses, []);
+  }
+});

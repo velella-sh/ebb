@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
-import { mkdir, mkdtemp, readFile, rm, symlink, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, copyFile, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
@@ -91,7 +91,7 @@ async function scratch(options: { lastRun?: number; version?: number; status?: s
   git("init", "--quiet");
   git("commit", "--quiet", "--allow-empty", "-m", "base");
   await mkdir(join(dir, "registry"));
-  await symlink(resolve("registry/npm.json"), join(dir, "registry/npm.json"));
+  await copyFile(resolve("registry/npm.json"), join(dir, "registry/npm.json"));
   await writeFile(
     join(state, "quarantine.json"),
     JSON.stringify({ version: options.version ?? 1, lastRun: options.lastRun ?? 0, events: [] }),
@@ -241,4 +241,24 @@ test("an empty draft is quarantined without promotion and reports every draft di
       await rm(env.dir, { recursive: true, force: true });
     }
   }
+});
+
+test("an unchanged draft records a clean run without promoting or modifying the registry", async (t) => {
+  const { drafts } = await seededDrafts();
+  const env = await scratch({ status: "success", draft: { ...drafts, importer: "test-importer" } });
+  t.after(() => rm(env.dir, { recursive: true, force: true }));
+  const path = join(env.dir, "registry/npm.json");
+  const original = await readFile(path);
+  const routes = join(env.dir, "dist/tools/site-data");
+  await mkdir(routes, { recursive: true });
+  await writeFile(
+    join(routes, "pack-routes.js"),
+    'require("node:fs").copyFileSync("registry/npm.json", "packed.json");',
+  );
+  const result = env.run(["test-importer", env.state, "1", "1"]);
+  assert.equal(result.status, 0, result.stderr);
+  assert.match(result.stdout, /"promoted":\[\]/);
+  assert.equal(await readFile(join(env.state, "decision"), "utf8"), "clean");
+  assert.deepEqual(await readFile(path), original);
+  assert.deepEqual(await readFile(join(env.dir, "packed.json")), original);
 });

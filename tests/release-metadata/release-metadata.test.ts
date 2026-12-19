@@ -1,3 +1,4 @@
+import { toolWorkspace } from "../tool-workspace.js";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
@@ -143,4 +144,27 @@ test("npm download URLs preserve the scope marker and encode the slash", async (
   await importReleaseMetadata(ctx, ["npm:@scope/pkg"]);
   assert.ok(ctx.requested.includes("https://api.npmjs.org/downloads/point/last-week/@scope%2Fpkg"));
   await assert.rejects(importReleaseMetadata(ctx, ["npm:@scope/@pkg"]), /Not an npm package name/);
+});
+
+test("release metadata CLI respects the observation date and version limit", (t) => {
+  const { write, read, run } = toolWorkspace(t);
+  write(
+    "offline.mjs",
+    `globalThis.fetch=async url=>Response.json(String(url).includes("/downloads/")?{downloads:10,start:"2026-12-06",end:"2026-12-12"}:${JSON.stringify(npmPackument)});`,
+  );
+  const result = run(
+    "importers/release-metadata",
+    "npm:pkg",
+    "--now",
+    "2026-12-13",
+    "--versions",
+    "1",
+    "--out",
+    "table",
+  );
+  assert.equal(result.status, 0, result.stderr);
+  const [row] = JSON.parse(read("table")).rows;
+  assert.equal(row.source.accessedAt, "2026-12-13");
+  assert.equal(row.releases.length, 1);
+  assert.match(JSON.stringify(row.releases), /1\.1\.0/);
 });

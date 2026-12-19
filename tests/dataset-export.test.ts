@@ -84,3 +84,14 @@ test("snapshot aggregates replay byte for byte from the rules JSONL CLI and dedu
   );
   assert.throws(() => rebuildAggregates(fixture.replace("2026.12.02", "2026.12.03")), /mix data versions/);
 });
+
+test("dataset CLI writes a snapshot and rejects contradictory inputs", async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), "ebb-export-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const path = join(dir, "bundle.json");
+  await writeFile(path, bundleText);
+  const args = ["snapshot", "--bundle", path, "--out", dir];
+  await main(args);
+  assert.equal(await readFile(join(dir, "rules.jsonl"), "utf8"), exportDataset(bundleText)["rules.jsonl"]);
+  await assert.rejects(main([...args, "--rules", "rules.jsonl"]), /Use snapshot/);
+});

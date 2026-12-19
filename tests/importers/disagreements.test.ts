@@ -155,3 +155,17 @@ test("main validates its arguments", async () => {
   await assert.rejects(main(["a.json", "b.json", "--max-open"]), /non-negative/);
   await assert.rejects(main(["a.json", "b.json", "--repo"]), /owner\/repo/);
 });
+
+test("disagreement CLI reports conflicts even when the issue cap is zero", async (t) => {
+  const { toolWorkspace } = await import("../tool-workspace.js");
+  const { write, run } = toolWorkspace(t);
+  const files = ["a.json", "b.json"];
+  files.forEach((file, i) => write(file, JSON.stringify(seeded[i])));
+  const check = () => run("importers/disagreements", ...files, "--dry-run", "--max-open", "0");
+  const result = check();
+  assert.equal(result.status, 10, result.stderr);
+  assert.match(result.stdout, /Issues to open: 0/);
+  assert.match(result.stdout, /cap reached/);
+  write(files[1]!, JSON.stringify(agree[1]));
+  assert.equal(check().status, 0);
+});

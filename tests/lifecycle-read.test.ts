@@ -116,3 +116,68 @@ test("readOpenEox rejects invalid documents with precise pointers", () => {
       error.issues.map((i) => i.pointer).join() === "/records/0/core/bogus,/records/0/core/end_of_life",
   );
 });
+
+test("CLE tracks withdrawals and distinguishes extended support from future custom policies", () => {
+  const [doc] = exportCle([base]).documents;
+  const date = "2025-01-01T00:00:00Z";
+  const event = { effective: date, published: date, versions: [{ range: base.vers }] };
+  const read = readCle(
+    {
+      ...doc,
+      definitions: { support: ["custom", "ebb-extended"].map((id) => ({ id, description: id })) },
+      events: [
+        { id: 4, type: "withdrawn", eventId: 1, effective: date, published: date, references: [source] },
+        { ...event, id: 3, type: "endOfSupport", supportId: "custom", effective: "2030-01-01T00:00:00Z" },
+        { ...event, id: 2, type: "endOfSupport", supportId: "ebb-extended" },
+        { ...event, id: 1, type: "endOfLife" },
+      ],
+    },
+    { source, asOf: "2026-01-01" },
+  );
+  assert.deepEqual(
+    read.rules.map((r) => r.event),
+    ["end-of-extended-support"],
+  );
+  assert.deepEqual(
+    read.skipped.map((s) => s.pointer),
+    ["/events/0", "/events/1", "/events/3"],
+  );
+});
+
+test("CLE diagnostics identify malformed references, rename targets and withdrawal IDs", () => {
+  const [doc] = exportCle([base]).documents;
+  const date = "2025-01-01T00:00:00Z";
+  const event = { effective: date, published: date };
+  const invalid = {
+    ...doc,
+    $schema: "unknown",
+    identifier: [],
+    definitions: { support: [{}] },
+    events: [
+      { ...event, id: 3, type: "componentRenamed", references: ["bad", "bad"], identifiers: [{}] },
+      { ...event, id: 2, type: "withdrawn", eventId: 2, references: [] },
+      { ...event, id: 1, type: "withdrawn", eventId: 0 },
+    ],
+  };
+  assert.throws(
+    () => readCle(invalid, { source }),
+    (e: unknown) => {
+      assert.ok(e instanceof LifecycleDocumentError);
+      const pointers = e.issues.map((i) => i.pointer);
+      for (const p of [
+        "/$schema",
+        "/identifier",
+        "/definitions/support/0",
+        "/events/0/references/0",
+        "/events/0/references",
+        "/events/0/identifiers",
+        "/events/1/eventId",
+        "/events/2/eventId",
+      ])
+        assert.ok(pointers.includes(p), p);
+      return true;
+    },
+  );
+  for (const input of [null, { ...doc, events: [] }])
+    assert.throws(() => readCle(input, { source }), LifecycleDocumentError);
+});

@@ -170,3 +170,23 @@ test("pins the ranked Maven cohort and resumes verification at the request cap",
     await rm(directory, { recursive: true, force: true });
   }
 });
+
+test("ranked Maven records only observed POMs and ignores version-only relocations", async () => {
+  const group = "org.example";
+  const importer = rankedMavenImporter(["bad", "missing:artifact", group + ":artifact"]);
+  const inventory = metadata(["1"]).replace(
+    "<metadata>",
+    `<metadata><groupId>${group}</groupId><artifactId>artifact</artifactId>`,
+  );
+  const files = { [metadataUrl(group, "artifact")]: inventory };
+  const missing = await importer.import(context(files));
+  assert.deepEqual(missing.observedPurls, []);
+  assert.match(missing.notes.join("\n"), /coordinates are invalid/);
+  assert.match(missing.notes.join("\n"), /not found on Maven Central/);
+  for (const relocation of ["", "<relocation><groupId>org.example</groupId><version>2</version></relocation>"]) {
+    const draft = await importer.import(context({ ...files, [pomUrl(group, "artifact", "1")]: pom(relocation) }));
+    assert.deepEqual(draft.rules, []);
+    assert.deepEqual(draft.observedPurls, ["pkg:maven/org.example/artifact"]);
+    assert.match(draft.notes.join("\n"), relocation ? /same coordinates/ : /does not declare/);
+  }
+});

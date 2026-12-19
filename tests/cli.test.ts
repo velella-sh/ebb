@@ -1252,3 +1252,48 @@ describe("CLI input and output formats", () => {
     }
   });
 });
+
+describe("check-all with an empty component list", () => {
+  for (const format of ["json", "xeol-json", "markdown", "text", "openmetrics"]) {
+    it(`returns a successful empty ${format} report`, async () => {
+      const mock = createMockIo("[]");
+      const code = await runCli(["check-all", "-", "--format", format], mock.io);
+      assert.equal(code, 0);
+      if (format === "json") {
+        const { results, summary } = JSON.parse(mock.stdout);
+        assert.deepEqual(results, []);
+        assert.equal(summary.total, 0);
+        assert.equal(summary.errors, 0);
+      } else if (format === "xeol-json") assert.deepEqual(JSON.parse(mock.stdout).matches, []);
+      else if (format === "openmetrics") {
+        assert.match(mock.stdout, /ebb_data_age_seconds/);
+        assert.doesNotMatch(mock.stdout, /ebb_component_status\{/);
+        assert.ok(mock.stdout.endsWith("# EOF\n"));
+      } else assert.equal(mock.stdout, "No components found to check.\n");
+    });
+  }
+});
+
+it("check-all shifts the report date and rejects invalid lookahead windows", async () => {
+  const run = async (window: string) => {
+    const mock = createMockIo('["pkg:npm/express@4.21.0"]');
+    const code = await runCli(["check-all", "-", "--as-of", "2025-04-01", "--lookahead", window], mock.io);
+    return { code, output: mock.stdout };
+  };
+  assert.match((await run("1d")).output, /as of 2025-04-02/);
+  assert.equal((await run("invalid")).code, 2);
+});
+
+it("reports malformed standalone JSON as a document diagnostic", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "ebb-json-"));
+  try {
+    const file = join(dir, "document.json");
+    await writeFile(file, '{\n"rules": ]}');
+    const mock = createMockIo();
+    assert.equal(await runCli(["validate", file, "--format", "json"], mock.io), 1);
+    assert.match(mock.stdout, /ELF-DIST-01/);
+    assert.ok(JSON.parse(mock.stdout).diagnostics[0].file.endsWith("document.json"));
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});

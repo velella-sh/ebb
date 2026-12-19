@@ -173,6 +173,17 @@ test("the opt-in importer requires a complete ranking before reading any module"
   await assert.rejects(rankedGoImporter(partial), /must contain all 3000 modules/);
   const importer = await rankedGoImporter("tools/importers/selection/go-top.json");
   assert.equal(importer.id, "go-2");
+  const calls: string[] = [];
+  const result = await importer.import({
+    now: new Date("2026-12-01"),
+    async fetchText(url) {
+      calls.push(url);
+      return "reference changed";
+    },
+  });
+  assert.deepEqual(calls, ["https://go.dev/ref/mod"]);
+  assert.deepEqual(result.rules, []);
+  assert.match(result.notes[0]!, /no drafts/);
 });
 
 test("archived ranked Go drafts preserve exact retraction boundaries and pending review", async () => {
