@@ -23,7 +23,7 @@
     },
     { "key": "pipeline-health-7", "epic": 2189 },
     { "key": "code-health-8", "epic": 2197, "run": ["node", "--test", "dist/tests/exports/pack.test.js"] },
-    { "key": "precision-audit-7", "epic": 2206 },
+    { "key": "precision-audit-7", "epic": 2206, "run": ["node", "dist/tools/precision/page.js", "public"] },
     { "key": "supply-chain-8", "epic": 2214 },
     { "key": "readers-scale-7", "epic": 2232 }
   ]

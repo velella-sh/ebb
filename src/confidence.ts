@@ -41,6 +41,7 @@ type ConfidenceInput = Partial<RegistryV2Rule> | Record<string, unknown>;
 export function gateConfidence(rule: ConfidenceInput): RuleConfidence | undefined {
   const provenance = rule.provenance as Partial<RegistryV2Rule["provenance"]> | undefined;
   const checks = Array.isArray(provenance?.checks) ? provenance.checks : [];
+  if (checks.some((c) => c.tool === "ebb-precision@1" && c.result === "fail")) return "tentative";
   const tool = [gateVersion, ...previousGateVersions].find((version) =>
     checks.some((entry) => entry?.tool === version),
   );

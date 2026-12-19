@@ -18052,15 +18052,15 @@
         {
           "title": "azure official PyPI package metadata",
           "url": "https://pypi.org/pypi/azure/json",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-19",
           "archivedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/066da94a7793bf6b966164ce6c85771818440218/importer-evidence/reverify/2026-12-09/b02292144e8dc7f2bd7607d8f79d3a8c1f2e97aac48bc608b2fb87a6d781855c.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@8",
+        "reviewedAt": "2026-12-19",
+        "reviewer": "ebb-gates@20",
         "reviewers": [
           "codex-agent"
         ],
@@ -18068,20 +18068,81 @@
         "importer": "pypi-inactive",
         "importerVersion": "1",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@8" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@8" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@8" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@8" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@8" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@8" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@8" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@8" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@8" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@8" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates-authority@8" }
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@20"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates-authority@15"
+          },
+          {
+            "tool": "ebb-precision@1",
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-19"
+          }
         ]
       },
-      "confidence": "confirmed",
+      "confidence": "tentative",
       "x-pypi": {
         "evidence": {
           "version": "5.0.0",
@@ -18106,7 +18167,8 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://pypi.org/pypi/azure/json"
-      }
+      },
+      "confidenceNote": "Independent precision audit disagreed. Queued for reverification."
     },
     {
       "id": "python.package.bumpversion.deprecated",
