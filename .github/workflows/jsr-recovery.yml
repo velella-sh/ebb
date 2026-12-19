@@ -1,0 +1,56 @@
+name: Recover JSR publication
+
+# A tagged release can stop after npm has accepted the signed package.
+# After this succeeds, rerun the failed jobs of the original tagged Release.
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Published npm version missing from JSR
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  publish:
+    if: github.repository == 'velella-sh/ebb' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      attestations: read
+      id-token: write
+    env:
+      VERSION: ${{ inputs.version }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+      - uses: denoland/setup-deno@22d081ff2d3a40755e97629de92e3bcbfa7cf2ed
+        with:
+          deno-version: v2.x
+      - name: Require the original tag, npm bytes and release attestation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          ref="refs/tags/v$VERSION"
+          commit=$(git rev-parse --verify "$ref^{commit}")
+          git merge-base --is-ancestor "$commit" "$GITHUB_SHA"
+          git switch --detach "$commit"
+          test "$(jq -er .version jsr.json)" = "$VERSION"
+          npm pack "@velella/ebb@$VERSION" --ignore-scripts --pack-destination "$RUNNER_TEMP"
+          gh attestation verify "$RUNNER_TEMP/velella-ebb-$VERSION.tgz" \
+            --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml" \
+            --source-ref "$ref" --source-digest "$commit"
+      - name: Publish the verified package to JSR
+        run: |
+          npm ci --ignore-scripts
+          tar -xzf "$RUNNER_TEMP/velella-ebb-$VERSION.tgz" --strip-components=1 package/dist/src package/registry
+          deno publish --allow-dirty

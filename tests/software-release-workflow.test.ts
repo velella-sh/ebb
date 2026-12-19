@@ -37,3 +37,20 @@ test("the software release keeps GitHub, npm and the v0 tag on the same release 
   const alias = jobs.release.steps.find((step: { name?: string }) => step.name === "Update major tag (v0)");
   assert.equal(alias.if, "needs.prepare.outputs.prerelease == 'false'");
 });
+
+test("JSR uses the same assembled registries and modules as npm, including during recovery", async () => {
+  const release = parse(await readFile(".github/workflows/release.yml", "utf8"));
+  const recovery = parse(await readFile(".github/workflows/jsr-recovery.yml", "utf8"));
+  for (const job of [release.jobs.release, recovery.jobs.publish]) {
+    const publish = job.steps.find((step: { run?: string }) => step.run?.includes("deno publish"));
+    assert.match(publish.run, /tar -xzf .* --strip-components=1 package\/dist\/src package\/registry\s+deno publish/);
+  }
+  const job = recovery.jobs.publish;
+  assert.match(job.if, /github.ref == 'refs\/heads\/main'/);
+  const commands = job.steps.map((step: { run?: string }) => step.run).join("\n");
+  assert.match(
+    commands,
+    /git merge-base --is-ancestor[\s\S]+gh attestation verify[\s\S]+--source-ref "\$ref" --source-digest "\$commit"[\s\S]+deno publish/,
+  );
+  assert.doesNotMatch(commands, /npm publish/);
+});
