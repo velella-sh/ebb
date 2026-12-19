@@ -1,0 +1,94 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-19",
+  "commit": "6edd7425ad883deaf73f6b44a72577c25398ad94",
+  "releases": [
+    {
+      "version": "v0.2.3",
+      "commit": "a1ee32ba0620166be772ef02618a9d753b9d99b3",
+      "rules": 2944,
+      "purls": 2011,
+      "distro": 0,
+      "helm": 40,
+      "benchmark": "2026-12-05",
+      "agreed": 76,
+      "compared": 87,
+      "downloads": null
+    },
+    {
+      "version": "v0.2.4",
+      "commit": "6ec2f5d77f5cc672416b22481802a6d461d9b7df",
+      "rules": 2944,
+      "purls": 2011,
+      "distro": 0,
+      "helm": 40,
+      "benchmark": "2026-12-05",
+      "agreed": 76,
+      "compared": 87,
+      "downloads": 1643
+    },
+    {
+      "version": "v0.2.5",
+      "commit": "3bd1f2050f1f6c4ecf33bd7932a7009c2066dc0d",
+      "rules": 3064,
+      "purls": 2052,
+      "distro": 119,
+      "helm": 40,
+      "benchmark": "2026-12-16",
+      "agreed": 137,
+      "compared": 154,
+      "downloads": 2223
+    },
+    {
+      "version": "v0.2.6",
+      "commit": "3eb47461c19755e87830ccb2c60f421c52004f10",
+      "rules": 3064,
+      "purls": 2052,
+      "distro": 119,
+      "helm": 40,
+      "benchmark": "2026-12-16",
+      "agreed": 137,
+      "compared": 154,
+      "downloads": 2223
+    },
+    {
+      "version": "v0.2.7",
+      "commit": "6df3b43e20e662e71f2014e517fec5216eb6bec0",
+      "rules": 3064,
+      "purls": 2052,
+      "distro": 119,
+      "helm": 40,
+      "benchmark": "2026-12-16",
+      "agreed": 137,
+      "compared": 154,
+      "downloads": null
+    },
+    {
+      "version": "v0.2.8 candidate",
+      "commit": "6edd7425ad883deaf73f6b44a72577c25398ad94",
+      "rules": 3064,
+      "purls": 2052,
+      "distro": 119,
+      "helm": 40,
+      "benchmark": "2026-12-16",
+      "agreed": 137,
+      "compared": 154,
+      "downloads": null
+    }
+  ],
+  "structured": 1579,
+  "previous": 1566,
+  "sourcedAbsence": 1147,
+  "unresolved": 338,
+  "sampled": 1238,
+  "confirmed": 421,
+  "canary": [
+    "| npm 0.2.7 | 2/12 (16.7%) | 36/36 |",
+    "| Candidate | 0/12 (0%) | 36/36 |"
+  ],
+  "weekEnding": "2026-12-19",
+  "runs": 48,
+  "reruns": 0,
+  "automaticFixes": 0,
+  "disabled": 1
+}

@@ -3757,6 +3757,13 @@
       "oneOff": false
     },
     {
+      "path": "tools/release/depth-review.ts",
+      "callers": ["docs/depth-review.md", "tests/release/depth-review.test.ts"],
+      "folder": "tools/release",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/release/growth-snapshot.ts",
       "callers": [
         "docs/release-verification-0.2.3.md",

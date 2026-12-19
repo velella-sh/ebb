@@ -7,6 +7,11 @@ permalink: /verify/
 
 Ebb publishes and signs lifecycle data separately from the npm package. The data release workflow verifies each bundle and the accompanying release log with Sigstore Cosign before publication. The same checks can be run on the downloaded files.
 
+## 0.2.8 release checklist
+
+- Compare the [depth-first review](depth-review.md) with the tagged registries and candidate evidence using the replay command on that page.
+- Confirm that the [public report](https://velella.sh/ebb/depth-review/) matches the generated page after deployment.
+
 ## Verify the published snapshot and release log
 
 This example uses [data-v2026.11.11](https://github.com/velella-sh/ebb/releases/tag/data-v2026.11.11). Run it in an empty directory with the [GitHub CLI](https://cli.github.com/) and [Cosign](https://docs.sigstore.dev/cosign/system_config/installation/) installed.
