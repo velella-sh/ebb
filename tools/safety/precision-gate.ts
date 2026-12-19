@@ -2,7 +2,7 @@ import { interval } from "../precision/sample.js";
 import type { Report } from "../precision/report.js";
 import type { budget } from "./budget.js";
 
-export const minimumPrecision = 0.9;
+const minimumPrecision = 0.9;
 
 export function precisionGate(history: Report[], owner: string) {
   const groups = history.flatMap((r) => r.groups.filter((g) => g.importer === owner && g.size));
