@@ -4,4 +4,4 @@
 
 For 0.2.6, run the packed trail test against the release tarball. Verify CPython 3.8.1, actions/checkout 4.1.0 and request 2.88.2 match their recorded rule IDs and dates. After deployment, check the [published rule table](https://velella.sh/ebb/spec/rule/#elf-rule-01) for releaseLineDeadlines, endOfLifeMonth, estimated, usageScope and calendarSequence.
 
-Regenerate the inventory with `node dist/tools/extension-audit.js` after building. Module references include writers and dynamic ecosystem hint readers. Counts reflect the current registry. A zero count marks a compatibility or importer path.
+Regenerate the inventory with `npm run audit:extensions`. Module references include writers and dynamic ecosystem hint readers. Counts reflect the current registry. A zero count marks a compatibility or importer path.

@@ -222,6 +222,7 @@
     "mutation": "npm run build --silent && node dist/tools/mutation.js",
     "fuzz": "npm run build --silent && npm test --prefix fuzz",
     "lint:unused": "knip",
+    "audit:extensions": "npm run build --silent && node dist/tools/extension-audit.js",
     "pack:release": "node dist/tools/pack-minify.js",
     "size": "npm run build --silent && node dist/tools/size.js",
     "build:data-bundle": "npm run build --silent && node dist/tools/build-data-bundle.js",
