@@ -7,7 +7,8 @@ import ts from "typescript";
 type Schema = {
   $ref?: string;
   $defs?: Record<string, Schema>;
-  type?: "object" | "array" | "string" | "number" | "integer";
+  additionalProperties?: boolean | Schema;
+  type?: "boolean" | "object" | "array" | "string" | "number" | "integer";
   const?: string;
   enum?: string[];
   oneOf?: Schema[];
@@ -27,6 +28,8 @@ function toType(schema: Schema, definitions: Record<string, Schema>): string {
   if (schema.enum !== undefined) return schema.enum.map((value) => JSON.stringify(value)).join(" | ");
   if (schema.const !== undefined) return JSON.stringify(schema.const);
   switch (schema.type) {
+    case "boolean":
+      return "boolean";
     case "string":
       return "string";
     case "integer":
@@ -36,6 +39,8 @@ function toType(schema: Schema, definitions: Record<string, Schema>): string {
       assert.ok(schema.items);
       return `(${toType(schema.items, definitions)})[]`;
     case "object": {
+      if (typeof schema.additionalProperties === "object")
+        return `Record<string, ${toType(schema.additionalProperties, definitions)}>`;
       if (schema.properties === undefined) return "Record<string, unknown>";
       const fields = Object.entries(schema.properties).map(([field, value]) => {
         const optional = schema.required?.includes(field) ? "" : "?";

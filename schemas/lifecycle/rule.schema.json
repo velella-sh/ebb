@@ -141,6 +141,7 @@
       }
     },
     "releaseLineDeadlines": {
+      "description": "ELF-RULE-01. Per-line UTC deadlines with minor before major.",
       "type": "object",
       "minProperties": 1,
       "propertyNames": {
@@ -151,16 +152,20 @@
       }
     },
     "endOfLifeMonth": {
+      "description": "ELF-RULE-01. Month of end of life when the day is unknown.",
       "type": "string",
       "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
     },
     "estimated": {
+      "description": "ELF-RULE-01. Whether the vendor date is estimated.",
       "type": "boolean"
     },
     "usageScope": {
+      "description": "ELF-RULE-01. Limit the rule to source usage.",
       "const": "source"
     },
     "calendarSequence": {
+      "description": "ELF-RULE-01. Calendar event revision.",
       "type": "integer",
       "minimum": 0,
       "maximum": 2147483647

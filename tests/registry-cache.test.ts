@@ -382,6 +382,7 @@ describe("registry validation coverage", () => {
       summary: "Use String.prototype.padStart.",
       severity: "low",
       sources: (baseRule() as Json).sources,
+      package: "left-pad",
       major: 1,
     });
     assert.equal("major" in legacyRule(baseRule() as never), false);

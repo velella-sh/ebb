@@ -82,7 +82,7 @@ test("the older schedule reproduces the grouped rule with its verified subset of
   assert.deepEqual(change!.dates, []);
   assert.deepEqual(
     change!.fields.map(({ field }) => field),
-    ["x-release-line-deadlines"],
+    ["releaseLineDeadlines", "x-release-line-deadlines"],
   );
   assert.deepEqual(change!.fields[0]?.after, { "3.9": "2025-10-31" });
   assert.deepEqual(
