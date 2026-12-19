@@ -39,5 +39,6 @@ jobs:
           name: e2e-package-${{ inputs.node-version }}
           path: |
             dist/
+            registry/*.json
             *.tgz
           if-no-files-found: error

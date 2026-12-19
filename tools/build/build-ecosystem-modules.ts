@@ -1,3 +1,4 @@
+import { buildRegistries } from "./registry-shards.js";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { BUNDLED_ECOSYSTEMS } from "../../src/data-bundle.js";
@@ -78,6 +79,7 @@ const isMain =
   (process.argv[1].endsWith("build-ecosystem-modules.ts") || process.argv[1].endsWith("build-ecosystem-modules.js"));
 
 if (isMain) {
+  buildRegistries(process.cwd());
   if (process.argv[2] === "--link-built") linkBuiltEcosystemModules();
   else buildEcosystemModules();
 }

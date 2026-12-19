@@ -38,7 +38,9 @@
       "LICENSE"
     ],
     "exclude": [
-      "dist/tests/**"
+      "dist/tests/**",
+      "registry/shards/**",
+      "!registry/*.json"
     ]
   }
 }

@@ -1,3 +1,4 @@
+import { buildRegistries } from "../build/registry-shards.js";
 import { createHash } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
@@ -72,6 +73,7 @@ export async function verify(submission: { files: ReturnType<typeof inspect> }, 
     throw Error("Empty or duplicate submission");
   git(["add", "--", ...submission.files.map((f) => f.path)]);
   git(["-c", "user.name=Verifier", "-c", "user.email=verify@localhost", "commit", "-m", "Verify registry submission"]);
+  buildRegistries(".");
   const checks = await runSafetyChecks(base, base);
   if (!Object.values(checks).every(Boolean)) throw Error("Registry safety checks failed");
   const today = new Date().toISOString().slice(0, 10);

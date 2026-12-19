@@ -1,3 +1,4 @@
+import { shardPath } from "../build/registry-shards.js";
 import { metricItems } from "../metrics/header.js";
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -299,7 +300,7 @@ export function loadAudit(root: string, ref?: string, checkedAt?: string) {
     ? git(root, "ls-tree", "-r", "--name-only", "-z", commit, "--", "registry").split("\0")
     : readdirSync(join(root, "registry")).map((name) => `registry/${name}`);
   const rules = paths
-    .filter((path) => /^registry\/[^/]+\.json$/u.test(path))
+    .filter((path) => shardPath.test(path) || /^registry\/[^/]+\.json$/u.test(path))
     .sort()
     .flatMap((path) => {
       const contents = ref ? git(root, "show", `${commit}:${path}`) : readFileSync(join(root, path), "utf8");

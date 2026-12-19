@@ -1,0 +1,3635 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "database",
+  "freshness": {
+    "maxReviewAgeDays": 90
+  },
+  "rules": [
+    {
+      "id": "database.mongodb.end-of-life-4.0",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=4.0.0|<4.1.0",
+      "event": "end-of-life",
+      "title": "MongoDB Server 4.0 is end-of-life",
+      "summary": "MongoDB Server 4.0 reached end of life on 2022-04-30 and no longer receives fixes from the vendor.",
+      "severity": "high",
+      "deadline": "2022-04-30",
+      "sources": [
+        {
+          "title": "MongoDB Server support policy (vendor)",
+          "url": "https://www.mongodb.com/legal/support-policy",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261112100011/https://www.mongodb.com/legal/support-policy",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "endoflife.date (index; the vendor page above is the evidence)",
+          "url": "https://endoflife.date/mongodb",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261104132705/https://endoflife.date/mongodb",
+          "archivedAt": "2026-11-04"
+        },
+        {
+          "title": "MongoDB Versions and Upgrade Paths",
+          "url": "https://www.mongodb.com/docs/mongodb-versions/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20261112191820/https://www.mongodb.com/docs/mongodb-versions/",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "Upgrade a Replica Set to MongoDB 8.0",
+          "url": "https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-10",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "arminazimi",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "importer": "database-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "MongoDB documents that a deployment must upgrade through each major release in turn; it does not support jumping straight to a distant major. The 8.0 upgrade guide states that to upgrade from a version earlier than 7.0 you must successively upgrade major releases until you reach 7.0, and only then move to 8.0.",
+          "Upgrading the binaries and raising featureCompatibilityVersion are two separate steps for each release. While FCV stays at the old value a self-managed deployment can still downgrade; raising it enables features that write data older versions cannot read.",
+          "Each release has its own upgrade page with standalone, replica set, and sharded cluster procedures, and its own compatibility changes. Read the page for every release you cross, and confirm your drivers support the target version before you start.",
+          "Changing a Compose image tag restarts the container but does not migrate data: point the new version at the existing volume only after a backup exists."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup of every MongoDB deployment in the reported files before changing any version, and keep it until the new version serves traffic without errors.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the MongoDB deployment",
+            "instructions": "Follow the vendor upgrade procedure for your topology, one release at a time: replace the binaries (secondaries first, then step down the primary and upgrade it), then raise featureCompatibilityVersion once the release has run correctly. Test in a non-production deployment first.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in every Compose file that runs MongoDB, including overrides, to the release you upgraded to. Do this in every file and environment, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ODMs, CI service containers, and local setup documentation that assume the old MongoDB version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended MongoDB image tag after the change."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.version()\"",
+            "purpose": "Confirm the running server reports the intended MongoDB version."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.adminCommand({ getParameter: 1, featureCompatibilityVersion: 1 })\"",
+            "purpose": "Confirm featureCompatibilityVersion matches the upgrade step you have completed."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 7.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.0.0|<7.1.0",
+          "note": "MongoDB lists 7.0 as supported through 2027-08-31. Follow the supported upgrade path between major releases."
+        }
+      ]
+    },
+    {
+      "id": "database.mongodb.end-of-life-4.2",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=4.2.0|<4.3.0",
+      "event": "end-of-life",
+      "title": "MongoDB Server 4.2 is end-of-life",
+      "summary": "MongoDB Server 4.2 reached end of life on 2023-04-30 and no longer receives fixes from the vendor.",
+      "severity": "high",
+      "deadline": "2023-04-30",
+      "sources": [
+        {
+          "title": "MongoDB Server support policy (vendor)",
+          "url": "https://www.mongodb.com/legal/support-policy",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261112100011/https://www.mongodb.com/legal/support-policy",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "endoflife.date (index; the vendor page above is the evidence)",
+          "url": "https://endoflife.date/mongodb",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261104132705/https://endoflife.date/mongodb",
+          "archivedAt": "2026-11-04"
+        },
+        {
+          "title": "MongoDB Versions and Upgrade Paths",
+          "url": "https://www.mongodb.com/docs/mongodb-versions/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20261112191820/https://www.mongodb.com/docs/mongodb-versions/",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "Upgrade a Replica Set to MongoDB 8.0",
+          "url": "https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-10",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "arminazimi",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "importer": "database-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "MongoDB documents that a deployment must upgrade through each major release in turn; it does not support jumping straight to a distant major. The 8.0 upgrade guide states that to upgrade from a version earlier than 7.0 you must successively upgrade major releases until you reach 7.0, and only then move to 8.0.",
+          "Upgrading the binaries and raising featureCompatibilityVersion are two separate steps for each release. While FCV stays at the old value a self-managed deployment can still downgrade; raising it enables features that write data older versions cannot read.",
+          "Each release has its own upgrade page with standalone, replica set, and sharded cluster procedures, and its own compatibility changes. Read the page for every release you cross, and confirm your drivers support the target version before you start.",
+          "Changing a Compose image tag restarts the container but does not migrate data: point the new version at the existing volume only after a backup exists."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup of every MongoDB deployment in the reported files before changing any version, and keep it until the new version serves traffic without errors.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the MongoDB deployment",
+            "instructions": "Follow the vendor upgrade procedure for your topology, one release at a time: replace the binaries (secondaries first, then step down the primary and upgrade it), then raise featureCompatibilityVersion once the release has run correctly. Test in a non-production deployment first.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in every Compose file that runs MongoDB, including overrides, to the release you upgraded to. Do this in every file and environment, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ODMs, CI service containers, and local setup documentation that assume the old MongoDB version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended MongoDB image tag after the change."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.version()\"",
+            "purpose": "Confirm the running server reports the intended MongoDB version."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.adminCommand({ getParameter: 1, featureCompatibilityVersion: 1 })\"",
+            "purpose": "Confirm featureCompatibilityVersion matches the upgrade step you have completed."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 7.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.0.0|<7.1.0",
+          "note": "MongoDB lists 7.0 as supported through 2027-08-31. Follow the supported upgrade path between major releases."
+        }
+      ]
+    },
+    {
+      "id": "database.mongodb.end-of-life-4.4",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=4.4.0|<4.5.0",
+      "event": "end-of-life",
+      "title": "MongoDB Server 4.4 is end-of-life",
+      "summary": "MongoDB Server 4.4 reached end of life on 2024-02-29 and no longer receives fixes from the vendor.",
+      "severity": "high",
+      "deadline": "2024-02-29",
+      "sources": [
+        {
+          "title": "MongoDB Server support policy (vendor)",
+          "url": "https://www.mongodb.com/legal/support-policy",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261112100011/https://www.mongodb.com/legal/support-policy",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "endoflife.date (index; the vendor page above is the evidence)",
+          "url": "https://endoflife.date/mongodb",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261104132705/https://endoflife.date/mongodb",
+          "archivedAt": "2026-11-04"
+        },
+        {
+          "title": "MongoDB Versions and Upgrade Paths",
+          "url": "https://www.mongodb.com/docs/mongodb-versions/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20261112191820/https://www.mongodb.com/docs/mongodb-versions/",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "Upgrade a Replica Set to MongoDB 8.0",
+          "url": "https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-10",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "arminazimi",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "importer": "database-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "MongoDB documents that a deployment must upgrade through each major release in turn; it does not support jumping straight to a distant major. The 8.0 upgrade guide states that to upgrade from a version earlier than 7.0 you must successively upgrade major releases until you reach 7.0, and only then move to 8.0.",
+          "Upgrading the binaries and raising featureCompatibilityVersion are two separate steps for each release. While FCV stays at the old value a self-managed deployment can still downgrade; raising it enables features that write data older versions cannot read.",
+          "Each release has its own upgrade page with standalone, replica set, and sharded cluster procedures, and its own compatibility changes. Read the page for every release you cross, and confirm your drivers support the target version before you start.",
+          "Changing a Compose image tag restarts the container but does not migrate data: point the new version at the existing volume only after a backup exists."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup of every MongoDB deployment in the reported files before changing any version, and keep it until the new version serves traffic without errors.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the MongoDB deployment",
+            "instructions": "Follow the vendor upgrade procedure for your topology, one release at a time: replace the binaries (secondaries first, then step down the primary and upgrade it), then raise featureCompatibilityVersion once the release has run correctly. Test in a non-production deployment first.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in every Compose file that runs MongoDB, including overrides, to the release you upgraded to. Do this in every file and environment, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ODMs, CI service containers, and local setup documentation that assume the old MongoDB version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended MongoDB image tag after the change."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.version()\"",
+            "purpose": "Confirm the running server reports the intended MongoDB version."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.adminCommand({ getParameter: 1, featureCompatibilityVersion: 1 })\"",
+            "purpose": "Confirm featureCompatibilityVersion matches the upgrade step you have completed."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 7.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.0.0|<7.1.0",
+          "note": "MongoDB lists 7.0 as supported through 2027-08-31. Follow the supported upgrade path between major releases."
+        }
+      ]
+    },
+    {
+      "id": "database.mongodb.end-of-life-5.0",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=5.0.0|<5.1.0",
+      "event": "end-of-life",
+      "title": "MongoDB Server 5.0 is end-of-life",
+      "summary": "MongoDB Server 5.0 reached end of life on 2024-10-31 and no longer receives fixes from the vendor.",
+      "severity": "high",
+      "deadline": "2024-10-31",
+      "sources": [
+        {
+          "title": "MongoDB Server support policy (vendor)",
+          "url": "https://www.mongodb.com/legal/support-policy",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261112100011/https://www.mongodb.com/legal/support-policy",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "endoflife.date (index; the vendor page above is the evidence)",
+          "url": "https://endoflife.date/mongodb",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261104132705/https://endoflife.date/mongodb",
+          "archivedAt": "2026-11-04"
+        },
+        {
+          "title": "MongoDB Versions and Upgrade Paths",
+          "url": "https://www.mongodb.com/docs/mongodb-versions/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20261112191820/https://www.mongodb.com/docs/mongodb-versions/",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "Upgrade a Replica Set to MongoDB 8.0",
+          "url": "https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-10",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "arminazimi",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "importer": "database-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "MongoDB documents that a deployment must upgrade through each major release in turn; it does not support jumping straight to a distant major. The 8.0 upgrade guide states that to upgrade from a version earlier than 7.0 you must successively upgrade major releases until you reach 7.0, and only then move to 8.0.",
+          "Upgrading the binaries and raising featureCompatibilityVersion are two separate steps for each release. While FCV stays at the old value a self-managed deployment can still downgrade; raising it enables features that write data older versions cannot read.",
+          "Each release has its own upgrade page with standalone, replica set, and sharded cluster procedures, and its own compatibility changes. Read the page for every release you cross, and confirm your drivers support the target version before you start.",
+          "Changing a Compose image tag restarts the container but does not migrate data: point the new version at the existing volume only after a backup exists."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup of every MongoDB deployment in the reported files before changing any version, and keep it until the new version serves traffic without errors.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the MongoDB deployment",
+            "instructions": "Follow the vendor upgrade procedure for your topology, one release at a time: replace the binaries (secondaries first, then step down the primary and upgrade it), then raise featureCompatibilityVersion once the release has run correctly. Test in a non-production deployment first.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in every Compose file that runs MongoDB, including overrides, to the release you upgraded to. Do this in every file and environment, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ODMs, CI service containers, and local setup documentation that assume the old MongoDB version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended MongoDB image tag after the change."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.version()\"",
+            "purpose": "Confirm the running server reports the intended MongoDB version."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.adminCommand({ getParameter: 1, featureCompatibilityVersion: 1 })\"",
+            "purpose": "Confirm featureCompatibilityVersion matches the upgrade step you have completed."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 7.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.0.0|<7.1.0",
+          "note": "MongoDB lists 7.0 as supported through 2027-08-31. Follow the supported upgrade path between major releases."
+        }
+      ]
+    },
+    {
+      "id": "database.mongodb.end-of-life-5.1",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=5.1.0|<5.2.0",
+      "event": "end-of-life",
+      "title": "MongoDB Server 5.1 is end-of-life",
+      "summary": "MongoDB Server 5.1 reached end of life on 2022-01-19 and no longer receives fixes from the vendor.",
+      "severity": "high",
+      "deadline": "2022-01-19",
+      "sources": [
+        {
+          "title": "MongoDB Server support policy (vendor)",
+          "url": "https://www.mongodb.com/legal/support-policy",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261112100011/https://www.mongodb.com/legal/support-policy",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "endoflife.date (index; the vendor page above is the evidence)",
+          "url": "https://endoflife.date/mongodb",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261104132705/https://endoflife.date/mongodb",
+          "archivedAt": "2026-11-04"
+        },
+        {
+          "title": "MongoDB Versions and Upgrade Paths",
+          "url": "https://www.mongodb.com/docs/mongodb-versions/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20261112191820/https://www.mongodb.com/docs/mongodb-versions/",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "Upgrade a Replica Set to MongoDB 8.0",
+          "url": "https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-10",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "arminazimi",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "importer": "database-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "MongoDB 5.1 is a minor release between majors. Before MongoDB 9.0 you cannot skip minor releases; MongoDB documents moving from a minor release to the next major by upgrading through each remaining minor release first, or by downgrading to the previous major and upgrading from there.",
+          "Upgrading the binaries and raising featureCompatibilityVersion are two separate steps for each release. While FCV stays at the old value a self-managed deployment can still downgrade; raising it enables features that write data older versions cannot read.",
+          "Each release has its own upgrade page with standalone, replica set, and sharded cluster procedures, and its own compatibility changes. Read the page for every release you cross, and confirm your drivers support the target version before you start.",
+          "Changing a Compose image tag restarts the container but does not migrate data: point the new version at the existing volume only after a backup exists."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup of every MongoDB deployment in the reported files before changing any version, and keep it until the new version serves traffic without errors.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the MongoDB deployment",
+            "instructions": "Follow the vendor upgrade procedure for your topology, one release at a time: replace the binaries (secondaries first, then step down the primary and upgrade it), then raise featureCompatibilityVersion once the release has run correctly. Test in a non-production deployment first.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in every Compose file that runs MongoDB, including overrides, to the release you upgraded to. Do this in every file and environment, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ODMs, CI service containers, and local setup documentation that assume the old MongoDB version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended MongoDB image tag after the change."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.version()\"",
+            "purpose": "Confirm the running server reports the intended MongoDB version."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.adminCommand({ getParameter: 1, featureCompatibilityVersion: 1 })\"",
+            "purpose": "Confirm featureCompatibilityVersion matches the upgrade step you have completed."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 7.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.0.0|<7.1.0",
+          "note": "MongoDB lists 7.0 as supported through 2027-08-31. Follow the supported upgrade path between major releases."
+        }
+      ]
+    },
+    {
+      "id": "database.mongodb.end-of-life-5.2",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=5.2.0|<5.3.0",
+      "event": "end-of-life",
+      "title": "MongoDB Server 5.2 is end-of-life",
+      "summary": "MongoDB Server 5.2 reached end of life on 2022-03-23 and no longer receives fixes from the vendor.",
+      "severity": "high",
+      "deadline": "2022-03-23",
+      "sources": [
+        {
+          "title": "MongoDB Server support policy (vendor)",
+          "url": "https://www.mongodb.com/legal/support-policy",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261112100011/https://www.mongodb.com/legal/support-policy",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "endoflife.date (index; the vendor page above is the evidence)",
+          "url": "https://endoflife.date/mongodb",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261104132705/https://endoflife.date/mongodb",
+          "archivedAt": "2026-11-04"
+        },
+        {
+          "title": "MongoDB Versions and Upgrade Paths",
+          "url": "https://www.mongodb.com/docs/mongodb-versions/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20261112191820/https://www.mongodb.com/docs/mongodb-versions/",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "Upgrade a Replica Set to MongoDB 8.0",
+          "url": "https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-10",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "arminazimi",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "importer": "database-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "MongoDB 5.2 is a minor release between majors. Before MongoDB 9.0 you cannot skip minor releases; MongoDB documents moving from a minor release to the next major by upgrading through each remaining minor release first, or by downgrading to the previous major and upgrading from there.",
+          "Upgrading the binaries and raising featureCompatibilityVersion are two separate steps for each release. While FCV stays at the old value a self-managed deployment can still downgrade; raising it enables features that write data older versions cannot read.",
+          "Each release has its own upgrade page with standalone, replica set, and sharded cluster procedures, and its own compatibility changes. Read the page for every release you cross, and confirm your drivers support the target version before you start.",
+          "Changing a Compose image tag restarts the container but does not migrate data: point the new version at the existing volume only after a backup exists."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup of every MongoDB deployment in the reported files before changing any version, and keep it until the new version serves traffic without errors.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the MongoDB deployment",
+            "instructions": "Follow the vendor upgrade procedure for your topology, one release at a time: replace the binaries (secondaries first, then step down the primary and upgrade it), then raise featureCompatibilityVersion once the release has run correctly. Test in a non-production deployment first.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in every Compose file that runs MongoDB, including overrides, to the release you upgraded to. Do this in every file and environment, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ODMs, CI service containers, and local setup documentation that assume the old MongoDB version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended MongoDB image tag after the change."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.version()\"",
+            "purpose": "Confirm the running server reports the intended MongoDB version."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.adminCommand({ getParameter: 1, featureCompatibilityVersion: 1 })\"",
+            "purpose": "Confirm featureCompatibilityVersion matches the upgrade step you have completed."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 7.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.0.0|<7.1.0",
+          "note": "MongoDB lists 7.0 as supported through 2027-08-31. Follow the supported upgrade path between major releases."
+        }
+      ]
+    },
+    {
+      "id": "database.mongodb.end-of-life-5.3",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=5.3.0|<5.4.0",
+      "event": "end-of-life",
+      "title": "MongoDB Server 5.3 is end-of-life",
+      "summary": "MongoDB Server 5.3 reached end of life on 2022-07-19 and no longer receives fixes from the vendor.",
+      "severity": "high",
+      "deadline": "2022-07-19",
+      "sources": [
+        {
+          "title": "MongoDB Server support policy (vendor)",
+          "url": "https://www.mongodb.com/legal/support-policy",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261112100011/https://www.mongodb.com/legal/support-policy",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "endoflife.date (index; the vendor page above is the evidence)",
+          "url": "https://endoflife.date/mongodb",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261104132705/https://endoflife.date/mongodb",
+          "archivedAt": "2026-11-04"
+        },
+        {
+          "title": "MongoDB Versions and Upgrade Paths",
+          "url": "https://www.mongodb.com/docs/mongodb-versions/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20261112191820/https://www.mongodb.com/docs/mongodb-versions/",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "Upgrade a Replica Set to MongoDB 8.0",
+          "url": "https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-10",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "arminazimi",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "importer": "database-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "MongoDB 5.3 is a minor release between majors. Before MongoDB 9.0 you cannot skip minor releases; MongoDB documents moving from a minor release to the next major by upgrading through each remaining minor release first, or by downgrading to the previous major and upgrading from there.",
+          "Upgrading the binaries and raising featureCompatibilityVersion are two separate steps for each release. While FCV stays at the old value a self-managed deployment can still downgrade; raising it enables features that write data older versions cannot read.",
+          "Each release has its own upgrade page with standalone, replica set, and sharded cluster procedures, and its own compatibility changes. Read the page for every release you cross, and confirm your drivers support the target version before you start.",
+          "Changing a Compose image tag restarts the container but does not migrate data: point the new version at the existing volume only after a backup exists."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup of every MongoDB deployment in the reported files before changing any version, and keep it until the new version serves traffic without errors.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the MongoDB deployment",
+            "instructions": "Follow the vendor upgrade procedure for your topology, one release at a time: replace the binaries (secondaries first, then step down the primary and upgrade it), then raise featureCompatibilityVersion once the release has run correctly. Test in a non-production deployment first.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in every Compose file that runs MongoDB, including overrides, to the release you upgraded to. Do this in every file and environment, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ODMs, CI service containers, and local setup documentation that assume the old MongoDB version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended MongoDB image tag after the change."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.version()\"",
+            "purpose": "Confirm the running server reports the intended MongoDB version."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.adminCommand({ getParameter: 1, featureCompatibilityVersion: 1 })\"",
+            "purpose": "Confirm featureCompatibilityVersion matches the upgrade step you have completed."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 7.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.0.0|<7.1.0",
+          "note": "MongoDB lists 7.0 as supported through 2027-08-31. Follow the supported upgrade path between major releases."
+        }
+      ]
+    },
+    {
+      "id": "database.mongodb.end-of-life-6.0",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=6.0.0|<6.1.0",
+      "event": "end-of-life",
+      "title": "MongoDB Server 6.0 is end-of-life",
+      "summary": "MongoDB Server 6.0 reached end of life on 2025-07-31 and no longer receives fixes from the vendor.",
+      "severity": "high",
+      "deadline": "2025-07-31",
+      "sources": [
+        {
+          "title": "MongoDB Server support policy (vendor)",
+          "url": "https://www.mongodb.com/legal/support-policy",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261112100011/https://www.mongodb.com/legal/support-policy",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "endoflife.date (index; the vendor page above is the evidence)",
+          "url": "https://endoflife.date/mongodb",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261104132705/https://endoflife.date/mongodb",
+          "archivedAt": "2026-11-04"
+        },
+        {
+          "title": "MongoDB Versions and Upgrade Paths",
+          "url": "https://www.mongodb.com/docs/mongodb-versions/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20261112191820/https://www.mongodb.com/docs/mongodb-versions/",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "Upgrade a Replica Set to MongoDB 8.0",
+          "url": "https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-10",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "arminazimi",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "importer": "database-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "MongoDB documents that a deployment must upgrade through each major release in turn; it does not support jumping straight to a distant major. The 8.0 upgrade guide states that to upgrade from a version earlier than 7.0 you must successively upgrade major releases until you reach 7.0, and only then move to 8.0.",
+          "Upgrading the binaries and raising featureCompatibilityVersion are two separate steps for each release. While FCV stays at the old value a self-managed deployment can still downgrade; raising it enables features that write data older versions cannot read.",
+          "Each release has its own upgrade page with standalone, replica set, and sharded cluster procedures, and its own compatibility changes. Read the page for every release you cross, and confirm your drivers support the target version before you start.",
+          "Changing a Compose image tag restarts the container but does not migrate data: point the new version at the existing volume only after a backup exists."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup of every MongoDB deployment in the reported files before changing any version, and keep it until the new version serves traffic without errors.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the MongoDB deployment",
+            "instructions": "Follow the vendor upgrade procedure for your topology, one release at a time: replace the binaries (secondaries first, then step down the primary and upgrade it), then raise featureCompatibilityVersion once the release has run correctly. Test in a non-production deployment first.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in every Compose file that runs MongoDB, including overrides, to the release you upgraded to. Do this in every file and environment, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ODMs, CI service containers, and local setup documentation that assume the old MongoDB version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended MongoDB image tag after the change."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.version()\"",
+            "purpose": "Confirm the running server reports the intended MongoDB version."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.adminCommand({ getParameter: 1, featureCompatibilityVersion: 1 })\"",
+            "purpose": "Confirm featureCompatibilityVersion matches the upgrade step you have completed."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 7.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.0.0|<7.1.0",
+          "note": "MongoDB lists 7.0 as supported through 2027-08-31. Follow the supported upgrade path between major releases."
+        }
+      ]
+    },
+    {
+      "id": "database.mongodb.end-of-life-6.1",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=6.1.0|<6.2.0",
+      "event": "end-of-life",
+      "title": "MongoDB Server 6.1 is end-of-life",
+      "summary": "MongoDB Server 6.1 reached end of life on 2023-02-09 and no longer receives fixes from the vendor.",
+      "severity": "high",
+      "deadline": "2023-02-09",
+      "sources": [
+        {
+          "title": "MongoDB Server support policy (vendor)",
+          "url": "https://www.mongodb.com/legal/support-policy",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261112100011/https://www.mongodb.com/legal/support-policy",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "endoflife.date (index; the vendor page above is the evidence)",
+          "url": "https://endoflife.date/mongodb",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261104132705/https://endoflife.date/mongodb",
+          "archivedAt": "2026-11-04"
+        },
+        {
+          "title": "MongoDB Versions and Upgrade Paths",
+          "url": "https://www.mongodb.com/docs/mongodb-versions/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20261112191820/https://www.mongodb.com/docs/mongodb-versions/",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "Upgrade a Replica Set to MongoDB 8.0",
+          "url": "https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-10",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "arminazimi",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "importer": "database-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "MongoDB 6.1 is a minor release between majors. Before MongoDB 9.0 you cannot skip minor releases; MongoDB documents moving from a minor release to the next major by upgrading through each remaining minor release first, or by downgrading to the previous major and upgrading from there.",
+          "Upgrading the binaries and raising featureCompatibilityVersion are two separate steps for each release. While FCV stays at the old value a self-managed deployment can still downgrade; raising it enables features that write data older versions cannot read.",
+          "Each release has its own upgrade page with standalone, replica set, and sharded cluster procedures, and its own compatibility changes. Read the page for every release you cross, and confirm your drivers support the target version before you start.",
+          "Changing a Compose image tag restarts the container but does not migrate data: point the new version at the existing volume only after a backup exists."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup of every MongoDB deployment in the reported files before changing any version, and keep it until the new version serves traffic without errors.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the MongoDB deployment",
+            "instructions": "Follow the vendor upgrade procedure for your topology, one release at a time: replace the binaries (secondaries first, then step down the primary and upgrade it), then raise featureCompatibilityVersion once the release has run correctly. Test in a non-production deployment first.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in every Compose file that runs MongoDB, including overrides, to the release you upgraded to. Do this in every file and environment, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ODMs, CI service containers, and local setup documentation that assume the old MongoDB version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended MongoDB image tag after the change."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.version()\"",
+            "purpose": "Confirm the running server reports the intended MongoDB version."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.adminCommand({ getParameter: 1, featureCompatibilityVersion: 1 })\"",
+            "purpose": "Confirm featureCompatibilityVersion matches the upgrade step you have completed."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 7.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.0.0|<7.1.0",
+          "note": "MongoDB lists 7.0 as supported through 2027-08-31. Follow the supported upgrade path between major releases."
+        }
+      ]
+    },
+    {
+      "id": "database.mongodb.end-of-life-6.2",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=6.2.0|<6.3.0",
+      "event": "end-of-life",
+      "title": "MongoDB Server 6.2 is end-of-life",
+      "summary": "MongoDB Server 6.2 reached end of life on 2023-04-24 and no longer receives fixes from the vendor.",
+      "severity": "high",
+      "deadline": "2023-04-24",
+      "sources": [
+        {
+          "title": "MongoDB Server support policy (vendor)",
+          "url": "https://www.mongodb.com/legal/support-policy",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261112100011/https://www.mongodb.com/legal/support-policy",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "endoflife.date (index; the vendor page above is the evidence)",
+          "url": "https://endoflife.date/mongodb",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261104132705/https://endoflife.date/mongodb",
+          "archivedAt": "2026-11-04"
+        },
+        {
+          "title": "MongoDB Versions and Upgrade Paths",
+          "url": "https://www.mongodb.com/docs/mongodb-versions/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20261112191820/https://www.mongodb.com/docs/mongodb-versions/",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "Upgrade a Replica Set to MongoDB 8.0",
+          "url": "https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-10",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "arminazimi",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "importer": "database-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "MongoDB 6.2 is a minor release between majors. Before MongoDB 9.0 you cannot skip minor releases; MongoDB documents moving from a minor release to the next major by upgrading through each remaining minor release first, or by downgrading to the previous major and upgrading from there.",
+          "Upgrading the binaries and raising featureCompatibilityVersion are two separate steps for each release. While FCV stays at the old value a self-managed deployment can still downgrade; raising it enables features that write data older versions cannot read.",
+          "Each release has its own upgrade page with standalone, replica set, and sharded cluster procedures, and its own compatibility changes. Read the page for every release you cross, and confirm your drivers support the target version before you start.",
+          "Changing a Compose image tag restarts the container but does not migrate data: point the new version at the existing volume only after a backup exists."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup of every MongoDB deployment in the reported files before changing any version, and keep it until the new version serves traffic without errors.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the MongoDB deployment",
+            "instructions": "Follow the vendor upgrade procedure for your topology, one release at a time: replace the binaries (secondaries first, then step down the primary and upgrade it), then raise featureCompatibilityVersion once the release has run correctly. Test in a non-production deployment first.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in every Compose file that runs MongoDB, including overrides, to the release you upgraded to. Do this in every file and environment, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ODMs, CI service containers, and local setup documentation that assume the old MongoDB version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended MongoDB image tag after the change."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.version()\"",
+            "purpose": "Confirm the running server reports the intended MongoDB version."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.adminCommand({ getParameter: 1, featureCompatibilityVersion: 1 })\"",
+            "purpose": "Confirm featureCompatibilityVersion matches the upgrade step you have completed."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 7.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.0.0|<7.1.0",
+          "note": "MongoDB lists 7.0 as supported through 2027-08-31. Follow the supported upgrade path between major releases."
+        }
+      ]
+    },
+    {
+      "id": "database.mongodb.end-of-life-6.3",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=6.3.0|<6.4.0",
+      "event": "end-of-life",
+      "title": "MongoDB Server 6.3 is end-of-life",
+      "summary": "MongoDB Server 6.3 reached end of life on 2023-08-31 and no longer receives fixes from the vendor.",
+      "severity": "high",
+      "deadline": "2023-08-31",
+      "sources": [
+        {
+          "title": "MongoDB Server support policy (vendor)",
+          "url": "https://www.mongodb.com/legal/support-policy",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261112100011/https://www.mongodb.com/legal/support-policy",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "endoflife.date (index; the vendor page above is the evidence)",
+          "url": "https://endoflife.date/mongodb",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261104132705/https://endoflife.date/mongodb",
+          "archivedAt": "2026-11-04"
+        },
+        {
+          "title": "MongoDB Versions and Upgrade Paths",
+          "url": "https://www.mongodb.com/docs/mongodb-versions/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20261112191820/https://www.mongodb.com/docs/mongodb-versions/",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "Upgrade a Replica Set to MongoDB 8.0",
+          "url": "https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-10",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "arminazimi",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "importer": "database-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "MongoDB 6.3 is a minor release between majors. Before MongoDB 9.0 you cannot skip minor releases; MongoDB documents moving from a minor release to the next major by upgrading through each remaining minor release first, or by downgrading to the previous major and upgrading from there.",
+          "Upgrading the binaries and raising featureCompatibilityVersion are two separate steps for each release. While FCV stays at the old value a self-managed deployment can still downgrade; raising it enables features that write data older versions cannot read.",
+          "Each release has its own upgrade page with standalone, replica set, and sharded cluster procedures, and its own compatibility changes. Read the page for every release you cross, and confirm your drivers support the target version before you start.",
+          "Changing a Compose image tag restarts the container but does not migrate data: point the new version at the existing volume only after a backup exists."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup of every MongoDB deployment in the reported files before changing any version, and keep it until the new version serves traffic without errors.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the MongoDB deployment",
+            "instructions": "Follow the vendor upgrade procedure for your topology, one release at a time: replace the binaries (secondaries first, then step down the primary and upgrade it), then raise featureCompatibilityVersion once the release has run correctly. Test in a non-production deployment first.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in every Compose file that runs MongoDB, including overrides, to the release you upgraded to. Do this in every file and environment, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ODMs, CI service containers, and local setup documentation that assume the old MongoDB version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended MongoDB image tag after the change."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.version()\"",
+            "purpose": "Confirm the running server reports the intended MongoDB version."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.adminCommand({ getParameter: 1, featureCompatibilityVersion: 1 })\"",
+            "purpose": "Confirm featureCompatibilityVersion matches the upgrade step you have completed."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 7.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=7.0.0|<7.1.0",
+          "note": "MongoDB lists 7.0 as supported through 2027-08-31. Follow the supported upgrade path between major releases."
+        }
+      ]
+    },
+    {
+      "id": "database.mongodb.end-of-life-7.1",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=7.1.0|<7.2.0",
+      "event": "end-of-life",
+      "title": "MongoDB Server 7.1 is end-of-life",
+      "summary": "MongoDB Server 7.1 reached end of life on 2024-01-23 and no longer receives fixes from the vendor.",
+      "severity": "high",
+      "deadline": "2024-01-23",
+      "sources": [
+        {
+          "title": "MongoDB Server support policy (vendor)",
+          "url": "https://www.mongodb.com/legal/support-policy",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261112100011/https://www.mongodb.com/legal/support-policy",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "endoflife.date (index; the vendor page above is the evidence)",
+          "url": "https://endoflife.date/mongodb",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261104132705/https://endoflife.date/mongodb",
+          "archivedAt": "2026-11-04"
+        },
+        {
+          "title": "MongoDB Versions and Upgrade Paths",
+          "url": "https://www.mongodb.com/docs/mongodb-versions/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20261112191820/https://www.mongodb.com/docs/mongodb-versions/",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "Upgrade a Replica Set to MongoDB 8.0",
+          "url": "https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-10",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "arminazimi",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "importer": "database-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "MongoDB 7.1 is a minor release between majors. Before MongoDB 9.0 you cannot skip minor releases; MongoDB documents moving from a minor release to the next major by upgrading through each remaining minor release first, or by downgrading to the previous major and upgrading from there.",
+          "Upgrading the binaries and raising featureCompatibilityVersion are two separate steps for each release. While FCV stays at the old value a self-managed deployment can still downgrade; raising it enables features that write data older versions cannot read.",
+          "Each release has its own upgrade page with standalone, replica set, and sharded cluster procedures, and its own compatibility changes. Read the page for every release you cross, and confirm your drivers support the target version before you start.",
+          "Changing a Compose image tag restarts the container but does not migrate data: point the new version at the existing volume only after a backup exists."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup of every MongoDB deployment in the reported files before changing any version, and keep it until the new version serves traffic without errors.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the MongoDB deployment",
+            "instructions": "Follow the vendor upgrade procedure for your topology, one release at a time: replace the binaries (secondaries first, then step down the primary and upgrade it), then raise featureCompatibilityVersion once the release has run correctly. Test in a non-production deployment first.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in every Compose file that runs MongoDB, including overrides, to the release you upgraded to. Do this in every file and environment, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ODMs, CI service containers, and local setup documentation that assume the old MongoDB version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended MongoDB image tag after the change."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.version()\"",
+            "purpose": "Confirm the running server reports the intended MongoDB version."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.adminCommand({ getParameter: 1, featureCompatibilityVersion: 1 })\"",
+            "purpose": "Confirm featureCompatibilityVersion matches the upgrade step you have completed."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 8.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.0.0|<8.1.0",
+          "note": "MongoDB lists 8.0 as supported through 2029-10-31. Follow the supported upgrade path between major releases."
+        }
+      ]
+    },
+    {
+      "id": "database.mongodb.end-of-life-7.2",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=7.2.0|<7.3.0",
+      "event": "end-of-life",
+      "title": "MongoDB Server 7.2 is end-of-life",
+      "summary": "MongoDB Server 7.2 reached end of life on 2024-03-27 and no longer receives fixes from the vendor.",
+      "severity": "high",
+      "deadline": "2024-03-27",
+      "sources": [
+        {
+          "title": "MongoDB Server support policy (vendor)",
+          "url": "https://www.mongodb.com/legal/support-policy",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261112100011/https://www.mongodb.com/legal/support-policy",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "endoflife.date (index; the vendor page above is the evidence)",
+          "url": "https://endoflife.date/mongodb",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261104132705/https://endoflife.date/mongodb",
+          "archivedAt": "2026-11-04"
+        },
+        {
+          "title": "MongoDB Versions and Upgrade Paths",
+          "url": "https://www.mongodb.com/docs/mongodb-versions/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20261112191820/https://www.mongodb.com/docs/mongodb-versions/",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "Upgrade a Replica Set to MongoDB 8.0",
+          "url": "https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-10",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "arminazimi",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "importer": "database-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "MongoDB 7.2 is a minor release between majors. Before MongoDB 9.0 you cannot skip minor releases; MongoDB documents moving from a minor release to the next major by upgrading through each remaining minor release first, or by downgrading to the previous major and upgrading from there.",
+          "Upgrading the binaries and raising featureCompatibilityVersion are two separate steps for each release. While FCV stays at the old value a self-managed deployment can still downgrade; raising it enables features that write data older versions cannot read.",
+          "Each release has its own upgrade page with standalone, replica set, and sharded cluster procedures, and its own compatibility changes. Read the page for every release you cross, and confirm your drivers support the target version before you start.",
+          "Changing a Compose image tag restarts the container but does not migrate data: point the new version at the existing volume only after a backup exists."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup of every MongoDB deployment in the reported files before changing any version, and keep it until the new version serves traffic without errors.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the MongoDB deployment",
+            "instructions": "Follow the vendor upgrade procedure for your topology, one release at a time: replace the binaries (secondaries first, then step down the primary and upgrade it), then raise featureCompatibilityVersion once the release has run correctly. Test in a non-production deployment first.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in every Compose file that runs MongoDB, including overrides, to the release you upgraded to. Do this in every file and environment, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ODMs, CI service containers, and local setup documentation that assume the old MongoDB version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended MongoDB image tag after the change."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.version()\"",
+            "purpose": "Confirm the running server reports the intended MongoDB version."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.adminCommand({ getParameter: 1, featureCompatibilityVersion: 1 })\"",
+            "purpose": "Confirm featureCompatibilityVersion matches the upgrade step you have completed."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 8.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.0.0|<8.1.0",
+          "note": "MongoDB lists 8.0 as supported through 2029-10-31. Follow the supported upgrade path between major releases."
+        }
+      ]
+    },
+    {
+      "id": "database.mongodb.end-of-life-7.3",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=7.3.0|<7.4.0",
+      "event": "end-of-life",
+      "title": "MongoDB Server 7.3 is end-of-life",
+      "summary": "MongoDB Server 7.3 reached end of life on 2024-10-02 and no longer receives fixes from the vendor.",
+      "severity": "high",
+      "deadline": "2024-10-02",
+      "sources": [
+        {
+          "title": "MongoDB Server support policy (vendor)",
+          "url": "https://www.mongodb.com/legal/support-policy",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261112100011/https://www.mongodb.com/legal/support-policy",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "endoflife.date (index; the vendor page above is the evidence)",
+          "url": "https://endoflife.date/mongodb",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261104132705/https://endoflife.date/mongodb",
+          "archivedAt": "2026-11-04"
+        },
+        {
+          "title": "MongoDB Versions and Upgrade Paths",
+          "url": "https://www.mongodb.com/docs/mongodb-versions/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20261112191820/https://www.mongodb.com/docs/mongodb-versions/",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "Upgrade a Replica Set to MongoDB 8.0",
+          "url": "https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-10",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "arminazimi",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "importer": "database-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "MongoDB 7.3 is a minor release between majors. Before MongoDB 9.0 you cannot skip minor releases; MongoDB documents moving from a minor release to the next major by upgrading through each remaining minor release first, or by downgrading to the previous major and upgrading from there.",
+          "Upgrading the binaries and raising featureCompatibilityVersion are two separate steps for each release. While FCV stays at the old value a self-managed deployment can still downgrade; raising it enables features that write data older versions cannot read.",
+          "Each release has its own upgrade page with standalone, replica set, and sharded cluster procedures, and its own compatibility changes. Read the page for every release you cross, and confirm your drivers support the target version before you start.",
+          "Changing a Compose image tag restarts the container but does not migrate data: point the new version at the existing volume only after a backup exists."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup of every MongoDB deployment in the reported files before changing any version, and keep it until the new version serves traffic without errors.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the MongoDB deployment",
+            "instructions": "Follow the vendor upgrade procedure for your topology, one release at a time: replace the binaries (secondaries first, then step down the primary and upgrade it), then raise featureCompatibilityVersion once the release has run correctly. Test in a non-production deployment first.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in every Compose file that runs MongoDB, including overrides, to the release you upgraded to. Do this in every file and environment, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ODMs, CI service containers, and local setup documentation that assume the old MongoDB version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended MongoDB image tag after the change."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.version()\"",
+            "purpose": "Confirm the running server reports the intended MongoDB version."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.adminCommand({ getParameter: 1, featureCompatibilityVersion: 1 })\"",
+            "purpose": "Confirm featureCompatibilityVersion matches the upgrade step you have completed."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 8.0",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.0.0|<8.1.0",
+          "note": "MongoDB lists 8.0 as supported through 2029-10-31. Follow the supported upgrade path between major releases."
+        }
+      ]
+    },
+    {
+      "id": "database.mongodb.end-of-life-8.1",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=8.1.0|<8.2.0",
+      "event": "end-of-life",
+      "title": "MongoDB Server 8.1 is end-of-life",
+      "summary": "MongoDB Server 8.1 reached end of life on 2025-09-30 and no longer receives fixes from the vendor.",
+      "severity": "high",
+      "deadline": "2025-09-30",
+      "sources": [
+        {
+          "title": "MongoDB Server support policy (vendor)",
+          "url": "https://www.mongodb.com/legal/support-policy",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261112100011/https://www.mongodb.com/legal/support-policy",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "endoflife.date (index; the vendor page above is the evidence)",
+          "url": "https://endoflife.date/mongodb",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261104132705/https://endoflife.date/mongodb",
+          "archivedAt": "2026-11-04"
+        },
+        {
+          "title": "MongoDB Versions and Upgrade Paths",
+          "url": "https://www.mongodb.com/docs/mongodb-versions/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20261112191820/https://www.mongodb.com/docs/mongodb-versions/",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "Upgrade a Replica Set to MongoDB 8.0",
+          "url": "https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-10",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "arminazimi",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "importer": "database-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "MongoDB 8.1 is a minor release between majors. Before MongoDB 9.0 you cannot skip minor releases; MongoDB documents moving from a minor release to the next major by upgrading through each remaining minor release first, or by downgrading to the previous major and upgrading from there.",
+          "Upgrading the binaries and raising featureCompatibilityVersion are two separate steps for each release. While FCV stays at the old value a self-managed deployment can still downgrade; raising it enables features that write data older versions cannot read.",
+          "Each release has its own upgrade page with standalone, replica set, and sharded cluster procedures, and its own compatibility changes. Read the page for every release you cross, and confirm your drivers support the target version before you start.",
+          "Changing a Compose image tag restarts the container but does not migrate data: point the new version at the existing volume only after a backup exists."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup of every MongoDB deployment in the reported files before changing any version, and keep it until the new version serves traffic without errors.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the MongoDB deployment",
+            "instructions": "Follow the vendor upgrade procedure for your topology, one release at a time: replace the binaries (secondaries first, then step down the primary and upgrade it), then raise featureCompatibilityVersion once the release has run correctly. Test in a non-production deployment first.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in every Compose file that runs MongoDB, including overrides, to the release you upgraded to. Do this in every file and environment, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ODMs, CI service containers, and local setup documentation that assume the old MongoDB version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended MongoDB image tag after the change."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.version()\"",
+            "purpose": "Confirm the running server reports the intended MongoDB version."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.adminCommand({ getParameter: 1, featureCompatibilityVersion: 1 })\"",
+            "purpose": "Confirm featureCompatibilityVersion matches the upgrade step you have completed."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 8.3",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.3.0|<8.4.0",
+          "note": "MongoDB lists 8.3 as supported through 2029-10-31. Follow the supported upgrade path between major releases."
+        }
+      ]
+    },
+    {
+      "id": "database.mongodb.end-of-life-8.2",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mongodb",
+      "vers": "vers:semver/>=8.2.0|<8.3.0",
+      "event": "end-of-life",
+      "title": "MongoDB Server 8.2 is end-of-life",
+      "summary": "MongoDB Server 8.2 reached end of life on 2026-07-31 and no longer receives fixes from the vendor.",
+      "severity": "high",
+      "deadline": "2026-07-31",
+      "sources": [
+        {
+          "title": "MongoDB Server support policy (vendor)",
+          "url": "https://www.mongodb.com/legal/support-policy",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261112100011/https://www.mongodb.com/legal/support-policy",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "endoflife.date (index; the vendor page above is the evidence)",
+          "url": "https://endoflife.date/mongodb",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261104132705/https://endoflife.date/mongodb",
+          "archivedAt": "2026-11-04"
+        },
+        {
+          "title": "MongoDB Versions and Upgrade Paths",
+          "url": "https://www.mongodb.com/docs/mongodb-versions/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20261112191820/https://www.mongodb.com/docs/mongodb-versions/",
+          "archivedAt": "2026-11-12"
+        },
+        {
+          "title": "Upgrade a Replica Set to MongoDB 8.0",
+          "url": "https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20260606204854/https://www.mongodb.com/docs/manual/release-notes/8.0-upgrade-replica-set/",
+          "archivedAt": "2026-06-06"
+        },
+        {
+          "title": "MongoDB Software Lifecycle Schedules",
+          "url": "https://www.mongodb.com/legal/support-policy/lifecycles",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261123033853/https://www.mongodb.com/legal/support-policy/lifecycles",
+          "archivedAt": "2026-11-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-10",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "arminazimi",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "importer": "database-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "MongoDB 8.2 is a minor release between majors. Before MongoDB 9.0 you cannot skip minor releases; MongoDB documents moving from a minor release to the next major by upgrading through each remaining minor release first, or by downgrading to the previous major and upgrading from there.",
+          "Upgrading the binaries and raising featureCompatibilityVersion are two separate steps for each release. While FCV stays at the old value a self-managed deployment can still downgrade; raising it enables features that write data older versions cannot read.",
+          "Each release has its own upgrade page with standalone, replica set, and sharded cluster procedures, and its own compatibility changes. Read the page for every release you cross, and confirm your drivers support the target version before you start.",
+          "Changing a Compose image tag restarts the container but does not migrate data: point the new version at the existing volume only after a backup exists."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified backup of every MongoDB deployment in the reported files before changing any version, and keep it until the new version serves traffic without errors.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-data",
+            "title": "Upgrade the MongoDB deployment",
+            "instructions": "Follow the vendor upgrade procedure for your topology, one release at a time: replace the binaries (secondaries first, then step down the primary and upgrade it), then raise featureCompatibilityVersion once the release has run correctly. Test in a non-production deployment first.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in every Compose file that runs MongoDB, including overrides, to the release you upgraded to. Do this in every file and environment, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update drivers, ODMs, CI service containers, and local setup documentation that assume the old MongoDB version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended MongoDB image tag after the change."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.version()\"",
+            "purpose": "Confirm the running server reports the intended MongoDB version."
+          },
+          {
+            "command": "mongosh --quiet --eval \"db.adminCommand({ getParameter: 1, featureCompatibilityVersion: 1 })\"",
+            "purpose": "Confirm featureCompatibilityVersion matches the upgrade step you have completed."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "name": "MongoDB 8.3",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.3.0|<8.4.0",
+          "note": "MongoDB lists 8.3 as supported through 2029-10-31. Follow the supported upgrade path between major releases."
+        }
+      ]
+    },
+    {
+      "id": "database.redis.end-of-life-5.0",
+      "ecosystem": "database",
+      "purl": "pkg:github/redis/redis",
+      "vers": "vers:semver/>=5.0.0|<5.1.0",
+      "event": "end-of-life",
+      "title": "Redis 5.0 is end-of-life",
+      "summary": "Redis 5.0 reached end of life on 2022-04-27 and no longer receives fixes from the vendor.",
+      "severity": "high",
+      "deadline": "2022-04-27",
+      "confidence": "tentative",
+      "confidenceNote": "The Redis documentation reviewed does not publish a supported upgrade path for jumping from 5.0 to a distant release; rehearsal on copied data is required.",
+      "sources": [
+        {
+          "title": "Redis support policy (vendor)",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261030180244/https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "archivedAt": "2026-10-30"
+        },
+        {
+          "title": "endoflife.date (index; the vendor page above is the evidence)",
+          "url": "https://endoflife.date/redis",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261117223524/https://endoflife.date/redis",
+          "archivedAt": "2026-11-17"
+        },
+        {
+          "title": "Redis 7.0 release notes",
+          "url": "https://raw.githubusercontent.com/redis/redis/7.0/00-RELEASENOTES",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20261031024806/https://raw.githubusercontent.com/redis/redis/7.0/00-RELEASENOTES",
+          "archivedAt": "2026-10-31"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-10",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "arminazimi",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "importer": "database-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "rule-cases",
+            "result": "skipped",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Redis persists data in RDB snapshots and the AOF log; a dataset written by a newer server cannot be read by an older one, so a backup taken before the upgrade is the only way back.",
+          "Redis 7.0 and later use RDB format version 10, which older versions cannot read, and store the AOF as multiple files in a directory. When the target is 7.0 or later, plan for both changes.",
+          "The Redis documentation reviewed does not publish a supported path for jumping from 5.0 to a distant release. Read the release notes of every major line you cross and rehearse the upgrade on a copy of the data first.",
+          "Changing a Compose image tag restarts the container but does not migrate data: point the new version at the existing volume, or restore the backup into a fresh one.",
+          "Managed Redis services such as ElastiCache and Memorystore name their own engine version and are not matched by this rule; check their support policy separately."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified RDB snapshot (BGSAVE) or copy the AOF and its directory for every Redis instance in the reported files before changing any version. Keep the backup until the new version serves traffic without errors.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-server",
+            "title": "Upgrade the Redis server",
+            "instructions": "Start a supported Redis version against a copy of the data on a staging instance, or as a replica of the current server, and check the log and INFO for load errors before switching traffic. On Compose, change the image tag and confirm the container starts with the same volume.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in every Compose file that runs Redis, including overrides, to a supported release listed on the Redis Open Source version management page. Do this in every environment, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update Redis client libraries, ACL users that depend on changed commands, and CI service containers or local setup documentation that assume the old Redis version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended Redis image tag after the change."
+          },
+          {
+            "command": "redis-cli INFO server",
+            "purpose": "Confirm redis_version on the running server reports the target release."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:github/redis/redis",
+          "name": "Redis 6.2",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=6.2.0|<6.3.0",
+          "note": "The Redis version management page lists 6.2 as an extended release supported until 2027-04-01, about four months from 2026-12-06. Redis 7.2 and 7.4 are listed through 2029-12-01."
+        }
+      ]
+    },
+    {
+      "id": "database.redis.end-of-life-6.0",
+      "ecosystem": "database",
+      "purl": "pkg:github/redis/redis",
+      "vers": "vers:semver/>=6.0.0|<6.1.0",
+      "event": "end-of-life",
+      "title": "Redis 6.0 is end-of-life",
+      "summary": "Redis 6.0 reached end of life on 2022-05-31 and no longer receives fixes from the vendor.",
+      "severity": "high",
+      "deadline": "2022-05-31",
+      "confidence": "tentative",
+      "confidenceNote": "The Redis documentation reviewed does not publish a supported upgrade path for jumping from 6.0 to a distant release; rehearsal on copied data is required.",
+      "sources": [
+        {
+          "title": "Redis support policy (vendor)",
+          "url": "https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261030180244/https://redis.io/docs/latest/operate/oss_and_stack/install/version-mgmt/",
+          "archivedAt": "2026-10-30"
+        },
+        {
+          "title": "endoflife.date (index; the vendor page above is the evidence)",
+          "url": "https://endoflife.date/redis",
+          "accessedAt": "2026-11-10",
+          "archiveUrl": "https://web.archive.org/web/20261117223524/https://endoflife.date/redis",
+          "archivedAt": "2026-11-17"
+        },
+        {
+          "title": "Redis 7.0 release notes",
+          "url": "https://raw.githubusercontent.com/redis/redis/7.0/00-RELEASENOTES",
+          "accessedAt": "2026-11-11",
+          "archiveUrl": "https://web.archive.org/web/20261031024806/https://raw.githubusercontent.com/redis/redis/7.0/00-RELEASENOTES",
+          "archivedAt": "2026-10-31"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-10",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "arminazimi",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "importer": "database-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "rule-cases",
+            "result": "skipped",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-06",
+            "tool": "ebb-gates@16"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Redis persists data in RDB snapshots and the AOF log; a dataset written by a newer server cannot be read by an older one, so a backup taken before the upgrade is the only way back.",
+          "Redis 7.0 and later use RDB format version 10, which older versions cannot read, and store the AOF as multiple files in a directory. When the target is 7.0 or later, plan for both changes.",
+          "The Redis documentation reviewed does not publish a supported path for jumping from 6.0 to a distant release. Read the release notes of every major line you cross and rehearse the upgrade on a copy of the data first.",
+          "Changing a Compose image tag restarts the container but does not migrate data: point the new version at the existing volume, or restore the backup into a fresh one.",
+          "Managed Redis services such as ElastiCache and Memorystore name their own engine version and are not matched by this rule; check their support policy separately."
+        ],
+        "steps": [
+          {
+            "id": "back-up-data",
+            "title": "Back up the data first",
+            "instructions": "Take a verified RDB snapshot (BGSAVE) or copy the AOF and its directory for every Redis instance in the reported files before changing any version. Keep the backup until the new version serves traffic without errors.",
+            "targets": "all"
+          },
+          {
+            "id": "upgrade-server",
+            "title": "Upgrade the Redis server",
+            "instructions": "Start a supported Redis version against a copy of the data on a staging instance, or as a replica of the current server, and check the log and INFO for load errors before switching traffic. On Compose, change the image tag and confirm the container starts with the same volume.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-declared-version",
+            "title": "Raise the declared version",
+            "instructions": "Change the image tag in every Compose file that runs Redis, including overrides, to a supported release listed on the Redis Open Source version management page. Do this in every environment, not only the reported line.",
+            "targets": "all"
+          },
+          {
+            "id": "align-clients",
+            "title": "Check clients and tooling",
+            "instructions": "Update Redis client libraries, ACL users that depend on changed commands, and CI service containers or local setup documentation that assume the old Redis version.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "docker compose config",
+            "purpose": "Confirm the Compose file is valid and shows the intended Redis image tag after the change."
+          },
+          {
+            "command": "redis-cli INFO server",
+            "purpose": "Confirm redis_version on the running server reports the target release."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm no Terraform-managed resource still declares the retired version line, and that any version change is intended."
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:github/redis/redis",
+          "name": "Redis 6.2",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=6.2.0|<6.3.0",
+          "note": "The Redis version management page lists 6.2 as an extended release supported until 2027-04-01, about four months from 2026-12-06. Redis 7.2 and 7.4 are listed through 2029-12-01."
+        }
+      ]
+    }
+  ]
+}

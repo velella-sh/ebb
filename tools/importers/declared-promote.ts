@@ -1,3 +1,4 @@
+import { writeRegistry } from "../build/registry-shards.js";
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -137,7 +138,7 @@ export async function promoteDeclared(options: {
     );
     Object.assign(result.failed, outcome.failed);
     if (!outcome.promoted.length) continue;
-    await writeFile(path, renderPromotion(original, outcome.registry, outcome.promoted));
+    writeRegistry(path, renderPromotion(original, outcome.registry, outcome.promoted));
     await writeFile(casePath, document(outcome.registry.rules));
     const accepted = new Set(outcome.promoted);
     await saveGateEvidence(root, {

@@ -1,0 +1,3455 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "kubernetes",
+  "rules": [
+    {
+      "id": "kubernetes.google-gke.1.33",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/google-gke",
+      "vers": "vers:semver/>=1.33.0|<1.34.0",
+      "event": "end-of-support",
+      "title": "GKE 1.33 cluster is past end of standard support",
+      "summary": "The GKE release schedule lists GKE 1.33 with end of standard support on 2026-08-12 and end of extended support on 2027-06-12. A cluster outside the Extended channel no longer receives patches for this minor version.",
+      "severity": "medium",
+      "replacement": "GKE 1.35 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-gke",
+          "name": "GKE 1.35",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=1.35.0|<1.36.0",
+          "note": "Check supported upgrade steps and APIs before moving to this Kubernetes release."
+        }
+      ],
+      "deadline": "2026-08-12",
+      "sources": [
+        {
+          "title": "GKE versioning and support",
+          "url": "https://cloud.google.com/kubernetes-engine/versioning",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20251122025054/https://cloud.google.com/kubernetes-engine/versioning",
+          "archivedAt": "2025-11-22"
+        },
+        {
+          "title": "GKE release schedule",
+          "url": "https://cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20251103100744/https://cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "archivedAt": "2025-11-03"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "GKE upgrades one minor version at a time and may auto-upgrade a cluster whose version reaches end of support.",
+          "Only a cluster in the Extended channel keeps receiving security patches past the end of standard support.",
+          "Node pools and the control plane must be on compatible versions, so raise both in the same change."
+        ],
+        "steps": [
+          {
+            "id": "raise-cluster-version",
+            "title": "Raise the control-plane version",
+            "instructions": "Raise the cluster's Kubernetes version to a supported release, or let its release channel do it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-node-pools",
+            "title": "Raise the node pools",
+            "instructions": "Raise every node pool to a compatible version, or let the release channel manage it.",
+            "targets": "all"
+          },
+          {
+            "id": "review-removed-apis",
+            "title": "Remove APIs the new version deleted",
+            "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions before applying.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubectl version",
+            "purpose": "Confirm the API server and kubectl agree on the new version."
+          },
+          {
+            "command": "kubectl get nodes -o wide",
+            "purpose": "Confirm every node runs a compatible version."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "kubernetes.google-gke.1.32",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/google-gke",
+      "vers": "vers:semver/>=1.32.0|<1.33.0",
+      "event": "end-of-support",
+      "title": "GKE 1.32 cluster is past end of standard support",
+      "summary": "The GKE release schedule lists GKE 1.32 with end of standard support on 2026-04-27 and end of extended support on 2027-02-11. A cluster outside the Extended channel no longer receives patches for this minor version.",
+      "severity": "medium",
+      "replacement": "GKE 1.35 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-gke",
+          "name": "GKE 1.35",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=1.35.0|<1.36.0",
+          "note": "Check the provider’s regional availability and intermediate cluster upgrades."
+        }
+      ],
+      "deadline": "2026-04-27",
+      "sources": [
+        {
+          "title": "GKE versioning and support",
+          "url": "https://cloud.google.com/kubernetes-engine/versioning",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20251122025054/https://cloud.google.com/kubernetes-engine/versioning",
+          "archivedAt": "2025-11-22"
+        },
+        {
+          "title": "GKE release schedule",
+          "url": "https://cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20251103100744/https://cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "archivedAt": "2025-11-03"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "GKE upgrades one minor version at a time and may auto-upgrade a cluster whose version reaches end of support.",
+          "Only a cluster in the Extended channel keeps receiving security patches past the end of standard support.",
+          "Node pools and the control plane must be on compatible versions, so raise both in the same change."
+        ],
+        "steps": [
+          {
+            "id": "raise-cluster-version",
+            "title": "Raise the control-plane version",
+            "instructions": "Raise the cluster's Kubernetes version to a supported release, or let its release channel do it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-node-pools",
+            "title": "Raise the node pools",
+            "instructions": "Raise every node pool to a compatible version, or let the release channel manage it.",
+            "targets": "all"
+          },
+          {
+            "id": "review-removed-apis",
+            "title": "Remove APIs the new version deleted",
+            "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions before applying.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubectl version",
+            "purpose": "Confirm the API server and kubectl agree on the new version."
+          },
+          {
+            "command": "kubectl get nodes -o wide",
+            "purpose": "Confirm every node runs a compatible version."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "kubernetes.google-gke.1.31",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/google-gke",
+      "vers": "vers:semver/>=1.31.0|<1.32.0",
+      "event": "end-of-life",
+      "title": "GKE 1.31 cluster is past end of extended support",
+      "summary": "The GKE release schedule lists GKE 1.31 with end of standard support on 2026-01-16 and end of extended support on 2026-10-22. GKE no longer provides patches for this minor version.",
+      "severity": "high",
+      "replacement": "GKE 1.35 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-gke",
+          "name": "GKE 1.35",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=1.35.0|<1.36.0",
+          "note": "Check the provider’s regional availability and intermediate cluster upgrades."
+        }
+      ],
+      "deadline": "2026-10-22",
+      "sources": [
+        {
+          "title": "GKE versioning and support",
+          "url": "https://cloud.google.com/kubernetes-engine/versioning",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20251122025054/https://cloud.google.com/kubernetes-engine/versioning",
+          "archivedAt": "2025-11-22"
+        },
+        {
+          "title": "GKE release schedule",
+          "url": "https://cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20251103100744/https://cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "archivedAt": "2025-11-03"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "GKE upgrades one minor version at a time and may auto-upgrade a cluster whose version reaches end of support.",
+          "Only a cluster in the Extended channel keeps receiving security patches past the end of standard support.",
+          "Node pools and the control plane must be on compatible versions, so raise both in the same change."
+        ],
+        "steps": [
+          {
+            "id": "raise-cluster-version",
+            "title": "Raise the control-plane version",
+            "instructions": "Raise the cluster's Kubernetes version to a supported release, or let its release channel do it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-node-pools",
+            "title": "Raise the node pools",
+            "instructions": "Raise every node pool to a compatible version, or let the release channel manage it.",
+            "targets": "all"
+          },
+          {
+            "id": "review-removed-apis",
+            "title": "Remove APIs the new version deleted",
+            "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions before applying.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubectl version",
+            "purpose": "Confirm the API server and kubectl agree on the new version."
+          },
+          {
+            "command": "kubectl get nodes -o wide",
+            "purpose": "Confirm every node runs a compatible version."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "kubernetes.google-gke.1.30",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/google-gke",
+      "vers": "vers:semver/>=1.30.0|<1.31.0",
+      "event": "end-of-life",
+      "title": "GKE 1.30 cluster is past end of extended support",
+      "summary": "The GKE release schedule lists GKE 1.30 with end of standard support on 2025-09-30 and end of extended support on 2026-07-30. GKE no longer provides patches for this minor version.",
+      "severity": "high",
+      "replacement": "GKE 1.35 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-gke",
+          "name": "GKE 1.35",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=1.35.0|<1.36.0",
+          "note": "Check the provider’s regional availability and intermediate cluster upgrades."
+        }
+      ],
+      "deadline": "2026-07-30",
+      "sources": [
+        {
+          "title": "GKE versioning and support",
+          "url": "https://cloud.google.com/kubernetes-engine/versioning",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20251122025054/https://cloud.google.com/kubernetes-engine/versioning",
+          "archivedAt": "2025-11-22"
+        },
+        {
+          "title": "GKE release schedule",
+          "url": "https://cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "accessedAt": "2026-11-28",
+          "archiveUrl": "https://web.archive.org/web/20251103100744/https://cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "archivedAt": "2025-11-03"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-11-28",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "GKE upgrades one minor version at a time and may auto-upgrade a cluster whose version reaches end of support.",
+          "Only a cluster in the Extended channel keeps receiving security patches past the end of standard support.",
+          "Node pools and the control plane must be on compatible versions, so raise both in the same change."
+        ],
+        "steps": [
+          {
+            "id": "raise-cluster-version",
+            "title": "Raise the control-plane version",
+            "instructions": "Raise the cluster's Kubernetes version to a supported release, or let its release channel do it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-node-pools",
+            "title": "Raise the node pools",
+            "instructions": "Raise every node pool to a compatible version, or let the release channel manage it.",
+            "targets": "all"
+          },
+          {
+            "id": "review-removed-apis",
+            "title": "Remove APIs the new version deleted",
+            "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions before applying.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubectl version",
+            "purpose": "Confirm the API server and kubectl agree on the new version."
+          },
+          {
+            "command": "kubectl get nodes -o wide",
+            "purpose": "Confirm every node runs a compatible version."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
+    },
+    {
+      "id": "kubernetes.google-gke.1.29-and-older",
+      "releaseLineDeadlines": {
+        "1.27": "2025-06-14",
+        "1.28": "2026-01-09",
+        "1.29": "2026-01-25"
+      },
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/google-gke",
+      "vers": "vers:semver/<1.30.0",
+      "event": "end-of-life",
+      "title": "GKE 1.29 and earlier clusters are no longer supported",
+      "summary": "The GKE release schedule states that GKE 1.29 and earlier have reached end of support and are no longer supported.",
+      "severity": "high",
+      "replacement": "GKE 1.35 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-gke",
+          "name": "GKE 1.35",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=1.35.0|<1.36.0",
+          "note": "Check the provider’s regional availability and intermediate cluster upgrades."
+        }
+      ],
+      "sources": [
+        {
+          "title": "GKE versioning and support",
+          "url": "https://cloud.google.com/kubernetes-engine/versioning",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20251122025054/https://cloud.google.com/kubernetes-engine/versioning",
+          "archivedAt": "2025-11-22"
+        },
+        {
+          "title": "GKE release schedule",
+          "url": "https://cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20250714090300/https://cloud.google.com/kubernetes-engine/docs/release-schedule",
+          "archivedAt": "2025-07-14"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "GKE upgrades one minor version at a time and may auto-upgrade a cluster whose version reaches end of support.",
+          "Only a cluster in the Extended channel keeps receiving security patches past the end of standard support.",
+          "Node pools and the control plane must be on compatible versions, so raise both in the same change."
+        ],
+        "steps": [
+          {
+            "id": "raise-cluster-version",
+            "title": "Raise the control-plane version",
+            "instructions": "Raise the cluster's Kubernetes version to a supported release, or let its release channel do it.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-node-pools",
+            "title": "Raise the node pools",
+            "instructions": "Raise every node pool to a compatible version, or let the release channel manage it.",
+            "targets": "all"
+          },
+          {
+            "id": "review-removed-apis",
+            "title": "Remove APIs the new version deleted",
+            "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions before applying.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubectl version",
+            "purpose": "Confirm the API server and kubectl agree on the new version."
+          },
+          {
+            "command": "kubectl get nodes -o wide",
+            "purpose": "Confirm every node runs a compatible version."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://cloud.google.com/kubernetes-engine/docs/release-schedule",
+        "checkedAt": "2026-12-06"
+      },
+      "confidenceNote": "Covers multiple retired minor releases whose individual end-of-support dates are not listed on the current GKE schedule."
+    },
+    {
+      "id": "kubernetes.azure-aks.1-34",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/azure-aks",
+      "vers": "vers:semver/>=1.34.0|<1.35.0",
+      "event": "end-of-life",
+      "title": "AKS 1.34 cluster is scheduled to leave its 12-month support window",
+      "summary": "AKS supports a generally available Kubernetes version for 12 months. The supported-versions page gives AKS 1.34 an end of life of 2026-11-30, with long-term support, which must be enabled for the cluster, ending on 2027-11-30.",
+      "severity": "low",
+      "replacement": "Azure Kubernetes Service 1.35 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-aks",
+          "name": "Azure Kubernetes Service 1.35",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=1.35.0|<1.36.0",
+          "note": "Check supported upgrade steps and APIs before moving to this Kubernetes release."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Supported Kubernetes versions in Azure Kubernetes Service (AKS)",
+          "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261119191836/https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+          "archivedAt": "2026-11-19"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@4",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-12-11",
+            "tool": "review-trail@11a55673"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@4"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@4"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@4"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@4"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@4"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@4"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@4"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@4"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@4"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@4"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@4"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@4"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "AKS upgrades one minor version at a time and upgrades the control plane before the agent pools.",
+          "Long-term support is opt-in per cluster; without it, a version stops receiving patches at the end of its 12-month support window.",
+          "An agent pool cannot run a newer version than its control plane, so raise the control plane and the pools together."
+        ],
+        "steps": [
+          {
+            "id": "raise-cluster-version",
+            "title": "Raise the cluster version",
+            "instructions": "Run az aks upgrade with the version in the replacement to move the control plane, after checking the upgrade notes for every minor version crossed.",
+            "targets": "all"
+          },
+          {
+            "id": "raise-agent-pools",
+            "title": "Raise the agent pools",
+            "instructions": "Run az aks nodepool upgrade for each agent pool so every pool reports the new orchestrator version.",
+            "targets": "all"
+          },
+          {
+            "id": "align-cluster-declaration",
+            "title": "Align the cluster declaration",
+            "instructions": "Set kubernetes_version and each node pool orchestrator_version in the Terraform, Bicep, or Azure Resource Manager definition of the cluster to the same replacement version.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-removed-apis",
+            "title": "Remove APIs the new version deleted",
+            "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions in manifests and Helm charts before applying.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubectl version",
+            "purpose": "Confirm the API server and kubectl agree on the new version."
+          },
+          {
+            "command": "kubectl get nodes -o wide",
+            "purpose": "Confirm every node runs a compatible version."
+          }
+        ]
+      },
+      "deadline": "2026-11-30",
+      "confidence": "confirmed",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Microsoft publishes the AKS Kubernetes version support calendar solely in this table."
+      }
+    },
+    {
+      "id": "kubernetes.azure-aks.1-33",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/azure-aks",
+      "vers": "vers:semver/>=1.33.0|<1.34.0",
+      "event": "end-of-support",
+      "title": "AKS 1.33 cluster is past its 12-month support window",
+      "summary": "AKS 1.33 reached the end of its 12-month support window on 2026-07-31. Long-term support, which must be enabled for a cluster, ends on 2027-07-31.",
+      "severity": "medium",
+      "replacement": "Azure Kubernetes Service 1.35 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-aks",
+          "name": "Azure Kubernetes Service 1.35",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=1.35.0|<1.36.0",
+          "note": "Check the provider’s regional availability and intermediate cluster upgrades."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Supported Kubernetes versions in Azure Kubernetes Service (AKS)",
+          "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261119191836/https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+          "archivedAt": "2026-11-19"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "AKS upgrades one minor version at a time and upgrades the control plane before the agent pools.",
+          "Long-term support is opt-in per cluster; without it, a version stops receiving patches at the end of its 12-month support window.",
+          "An agent pool cannot run a newer version than its control plane, so raise the control plane and the pools together."
+        ],
+        "steps": [
+          {
+            "id": "raise-cluster-version",
+            "title": "Raise the cluster version",
+            "instructions": "Run az aks upgrade with the version in the replacement to move the control plane, after checking the upgrade notes for every minor version crossed.",
+            "targets": "all"
+          },
+          {
+            "id": "raise-agent-pools",
+            "title": "Raise the agent pools",
+            "instructions": "Run az aks nodepool upgrade for each agent pool so every pool reports the new orchestrator version.",
+            "targets": "all"
+          },
+          {
+            "id": "align-cluster-declaration",
+            "title": "Align the cluster declaration",
+            "instructions": "Set kubernetes_version and each node pool orchestrator_version in the Terraform, Bicep, or Azure Resource Manager definition of the cluster to the same replacement version.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-removed-apis",
+            "title": "Remove APIs the new version deleted",
+            "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions in manifests and Helm charts before applying.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubectl version",
+            "purpose": "Confirm the API server and kubectl agree on the new version."
+          },
+          {
+            "command": "kubectl get nodes -o wide",
+            "purpose": "Confirm every node runs a compatible version."
+          }
+        ]
+      },
+      "deadline": "2026-07-31",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Microsoft publishes the AKS Kubernetes version support calendar solely in this table."
+      }
+    },
+    {
+      "id": "kubernetes.azure-aks.1-32",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/azure-aks",
+      "vers": "vers:semver/>=1.32.0|<1.33.0",
+      "event": "end-of-support",
+      "title": "AKS 1.32 cluster is past its 12-month support window",
+      "summary": "AKS 1.32 reached the end of its 12-month support window on 2026-03-31. Long-term support, which must be enabled for a cluster, ends on 2027-03-31.",
+      "severity": "medium",
+      "replacement": "Azure Kubernetes Service 1.35 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-aks",
+          "name": "Azure Kubernetes Service 1.35",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=1.35.0|<1.36.0",
+          "note": "Check the provider’s regional availability and intermediate cluster upgrades."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Supported Kubernetes versions in Azure Kubernetes Service (AKS)",
+          "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261119191836/https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+          "archivedAt": "2026-11-19"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "review-trail@11a55673"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "review-trail@11a55673"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "AKS upgrades one minor version at a time and upgrades the control plane before the agent pools.",
+          "Long-term support is opt-in per cluster; without it, a version stops receiving patches at the end of its 12-month support window.",
+          "An agent pool cannot run a newer version than its control plane, so raise the control plane and the pools together."
+        ],
+        "steps": [
+          {
+            "id": "raise-cluster-version",
+            "title": "Raise the cluster version",
+            "instructions": "Run az aks upgrade with the version in the replacement to move the control plane, after checking the upgrade notes for every minor version crossed.",
+            "targets": "all"
+          },
+          {
+            "id": "raise-agent-pools",
+            "title": "Raise the agent pools",
+            "instructions": "Run az aks nodepool upgrade for each agent pool so every pool reports the new orchestrator version.",
+            "targets": "all"
+          },
+          {
+            "id": "align-cluster-declaration",
+            "title": "Align the cluster declaration",
+            "instructions": "Set kubernetes_version and each node pool orchestrator_version in the Terraform, Bicep, or Azure Resource Manager definition of the cluster to the same replacement version.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-removed-apis",
+            "title": "Remove APIs the new version deleted",
+            "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions in manifests and Helm charts before applying.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubectl version",
+            "purpose": "Confirm the API server and kubectl agree on the new version."
+          },
+          {
+            "command": "kubectl get nodes -o wide",
+            "purpose": "Confirm every node runs a compatible version."
+          }
+        ]
+      },
+      "deadline": "2026-03-31",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Microsoft publishes the AKS Kubernetes version support calendar solely in this table."
+      }
+    },
+    {
+      "id": "kubernetes.azure-aks.1-31",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/azure-aks",
+      "vers": "vers:semver/>=1.31.0|<1.32.0",
+      "event": "end-of-support",
+      "title": "AKS 1.31 cluster is past its 12-month support window",
+      "summary": "AKS 1.31 reached the end of its 12-month support window on 2025-11-01. Long-term support, which must be enabled for a cluster, ends on 2026-11-30.",
+      "severity": "medium",
+      "replacement": "Azure Kubernetes Service 1.35 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-aks",
+          "name": "Azure Kubernetes Service 1.35",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=1.35.0|<1.36.0",
+          "note": "Check the provider’s regional availability and intermediate cluster upgrades."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Supported Kubernetes versions in Azure Kubernetes Service (AKS)",
+          "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261119191836/https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+          "archivedAt": "2026-11-19"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "review-trail@11a55673"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "review-trail@11a55673"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "AKS upgrades one minor version at a time and upgrades the control plane before the agent pools.",
+          "Long-term support is opt-in per cluster; without it, a version stops receiving patches at the end of its 12-month support window.",
+          "An agent pool cannot run a newer version than its control plane, so raise the control plane and the pools together."
+        ],
+        "steps": [
+          {
+            "id": "raise-cluster-version",
+            "title": "Raise the cluster version",
+            "instructions": "Run az aks upgrade with the version in the replacement to move the control plane, after checking the upgrade notes for every minor version crossed.",
+            "targets": "all"
+          },
+          {
+            "id": "raise-agent-pools",
+            "title": "Raise the agent pools",
+            "instructions": "Run az aks nodepool upgrade for each agent pool so every pool reports the new orchestrator version.",
+            "targets": "all"
+          },
+          {
+            "id": "align-cluster-declaration",
+            "title": "Align the cluster declaration",
+            "instructions": "Set kubernetes_version and each node pool orchestrator_version in the Terraform, Bicep, or Azure Resource Manager definition of the cluster to the same replacement version.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-removed-apis",
+            "title": "Remove APIs the new version deleted",
+            "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions in manifests and Helm charts before applying.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubectl version",
+            "purpose": "Confirm the API server and kubectl agree on the new version."
+          },
+          {
+            "command": "kubectl get nodes -o wide",
+            "purpose": "Confirm every node runs a compatible version."
+          }
+        ]
+      },
+      "deadline": "2025-11-01",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Microsoft publishes the AKS Kubernetes version support calendar solely in this table."
+      }
+    },
+    {
+      "id": "kubernetes.azure-aks.1-30",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/azure-aks",
+      "vers": "vers:semver/>=1.30.0|<1.31.0",
+      "event": "end-of-life",
+      "title": "AKS 1.30 cluster is past long-term support",
+      "summary": "AKS 1.30 reached the end of its 12-month support window on 2025-08-22 and the end of long-term support on 2026-07-31. AKS no longer provides patches for this version.",
+      "severity": "high",
+      "replacement": "Azure Kubernetes Service 1.35 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-aks",
+          "name": "Azure Kubernetes Service 1.35",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=1.35.0|<1.36.0",
+          "note": "Check the provider’s regional availability and intermediate cluster upgrades."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Supported Kubernetes versions in Azure Kubernetes Service (AKS)",
+          "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261119191836/https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+          "archivedAt": "2026-11-19"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "AKS upgrades one minor version at a time and upgrades the control plane before the agent pools.",
+          "Long-term support is opt-in per cluster; without it, a version stops receiving patches at the end of its 12-month support window.",
+          "An agent pool cannot run a newer version than its control plane, so raise the control plane and the pools together."
+        ],
+        "steps": [
+          {
+            "id": "raise-cluster-version",
+            "title": "Raise the cluster version",
+            "instructions": "Run az aks upgrade with the version in the replacement to move the control plane, after checking the upgrade notes for every minor version crossed.",
+            "targets": "all"
+          },
+          {
+            "id": "raise-agent-pools",
+            "title": "Raise the agent pools",
+            "instructions": "Run az aks nodepool upgrade for each agent pool so every pool reports the new orchestrator version.",
+            "targets": "all"
+          },
+          {
+            "id": "align-cluster-declaration",
+            "title": "Align the cluster declaration",
+            "instructions": "Set kubernetes_version and each node pool orchestrator_version in the Terraform, Bicep, or Azure Resource Manager definition of the cluster to the same replacement version.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-removed-apis",
+            "title": "Remove APIs the new version deleted",
+            "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions in manifests and Helm charts before applying.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubectl version",
+            "purpose": "Confirm the API server and kubectl agree on the new version."
+          },
+          {
+            "command": "kubectl get nodes -o wide",
+            "purpose": "Confirm every node runs a compatible version."
+          }
+        ]
+      },
+      "deadline": "2026-07-31",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Microsoft publishes the AKS Kubernetes version support calendar solely in this table."
+      }
+    },
+    {
+      "id": "kubernetes.azure-aks.1-29",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/azure-aks",
+      "vers": "vers:semver/>=1.29.0|<1.30.0",
+      "event": "end-of-life",
+      "title": "AKS 1.29 cluster is past long-term support",
+      "summary": "AKS 1.29 reached the end of its 12-month support window on 2025-03-31 and the end of long-term support on 2026-04-30. AKS no longer provides patches for this version.",
+      "severity": "high",
+      "replacement": "Azure Kubernetes Service 1.35 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-aks",
+          "name": "Azure Kubernetes Service 1.35",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=1.35.0|<1.36.0",
+          "note": "Check the provider’s regional availability and intermediate cluster upgrades."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Supported Kubernetes versions in Azure Kubernetes Service (AKS)",
+          "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261119191836/https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+          "archivedAt": "2026-11-19"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@e6b47f7"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "AKS upgrades one minor version at a time and upgrades the control plane before the agent pools.",
+          "Long-term support is opt-in per cluster; without it, a version stops receiving patches at the end of its 12-month support window.",
+          "An agent pool cannot run a newer version than its control plane, so raise the control plane and the pools together."
+        ],
+        "steps": [
+          {
+            "id": "raise-cluster-version",
+            "title": "Raise the cluster version",
+            "instructions": "Run az aks upgrade with the version in the replacement to move the control plane, after checking the upgrade notes for every minor version crossed.",
+            "targets": "all"
+          },
+          {
+            "id": "raise-agent-pools",
+            "title": "Raise the agent pools",
+            "instructions": "Run az aks nodepool upgrade for each agent pool so every pool reports the new orchestrator version.",
+            "targets": "all"
+          },
+          {
+            "id": "align-cluster-declaration",
+            "title": "Align the cluster declaration",
+            "instructions": "Set kubernetes_version and each node pool orchestrator_version in the Terraform, Bicep, or Azure Resource Manager definition of the cluster to the same replacement version.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-removed-apis",
+            "title": "Remove APIs the new version deleted",
+            "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions in manifests and Helm charts before applying.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubectl version",
+            "purpose": "Confirm the API server and kubectl agree on the new version."
+          },
+          {
+            "command": "kubectl get nodes -o wide",
+            "purpose": "Confirm every node runs a compatible version."
+          }
+        ]
+      },
+      "deadline": "2026-04-30",
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Microsoft publishes the AKS Kubernetes version support calendar solely in this table."
+      }
+    },
+    {
+      "id": "kubernetes.azure-aks.1-28-and-older",
+      "releaseLineDeadlines": {
+        "1.27": "2025-07-31",
+        "1.28": "2026-02-28"
+      },
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/azure-aks",
+      "vers": "vers:semver/<1.29.0",
+      "event": "end-of-life",
+      "title": "AKS 1.28 and earlier clusters are no longer supported",
+      "summary": "AKS supports a generally available Kubernetes version for 12 months, with opt-in long-term support beyond that. Versions before 1.29 are past both windows. The historical release calendar records the end of long-term support for 1.27 and 1.28.",
+      "severity": "high",
+      "replacement": "Azure Kubernetes Service 1.35 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/azure-aks",
+          "name": "Azure Kubernetes Service 1.35",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=1.35.0|<1.36.0",
+          "note": "Check the provider’s regional availability and intermediate cluster upgrades."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Supported Kubernetes versions in Azure Kubernetes Service (AKS)",
+          "url": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20260223185415/https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+          "archivedAt": "2026-02-23"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "review-trail@11a55673"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "AKS upgrades one minor version at a time and upgrades the control plane before the agent pools.",
+          "Long-term support is opt-in per cluster; without it, a version stops receiving patches at the end of its 12-month support window.",
+          "An agent pool cannot run a newer version than its control plane, so raise the control plane and the pools together."
+        ],
+        "steps": [
+          {
+            "id": "raise-cluster-version",
+            "title": "Raise the cluster version",
+            "instructions": "Run az aks upgrade with the version in the replacement to move the control plane, after checking the upgrade notes for every minor version crossed.",
+            "targets": "all"
+          },
+          {
+            "id": "raise-agent-pools",
+            "title": "Raise the agent pools",
+            "instructions": "Run az aks nodepool upgrade for each agent pool so every pool reports the new orchestrator version.",
+            "targets": "all"
+          },
+          {
+            "id": "align-cluster-declaration",
+            "title": "Align the cluster declaration",
+            "instructions": "Set kubernetes_version and each node pool orchestrator_version in the Terraform, Bicep, or Azure Resource Manager definition of the cluster to the same replacement version.",
+            "targets": "declaration"
+          },
+          {
+            "id": "review-removed-apis",
+            "title": "Remove APIs the new version deleted",
+            "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions in manifests and Helm charts before applying.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubectl version",
+            "purpose": "Confirm the API server and kubectl agree on the new version."
+          },
+          {
+            "command": "kubectl get nodes -o wide",
+            "purpose": "Confirm every node runs a compatible version."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Microsoft publishes the AKS Kubernetes version support calendar solely in this table."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://learn.microsoft.com/en-us/azure/aks/supported-kubernetes-versions",
+        "checkedAt": "2026-12-06"
+      },
+      "confidenceNote": "Covers multiple retired minor releases whose individual end-of-support dates are not listed on the current AKS schedule."
+    },
+    {
+      "id": "kubernetes.amazon-eks.1-36",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/amazon-eks",
+      "vers": "vers:semver/>=1.36.0|<1.37.0",
+      "event": "scheduled-end-of-life",
+      "title": "EKS 1.36 cluster is scheduled to leave standard support",
+      "summary": "The Amazon EKS release calendar gives 1.36 end of standard support on 2027-08-02 and end of extended support on 2028-08-02. A cluster past end of standard support is billed at the extended-support rate for every hour it stays on 1.36.",
+      "severity": "low",
+      "replacement": "Amazon EKS 1.37 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/amazon-eks",
+          "name": "Amazon EKS 1.37",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=1.37.0|<1.38.0",
+          "note": "Check supported upgrade steps and APIs before moving to this Kubernetes release."
+        }
+      ],
+      "deadline": "2027-08-02",
+      "sources": [
+        {
+          "title": "Amazon EKS: Understand the Kubernetes version lifecycle",
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261120100244/https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "archivedAt": "2026-11-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "review-trail@11a55673"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Amazon EKS upgrades one minor version at a time, so cross each intervening minor version and read its upgrade notes before applying the next one.",
+          "A control plane and its node groups upgrade separately: raise the control plane first, then every node group and every add-on that pins a Kubernetes version.",
+          "Managed node groups and self-managed nodes do not follow a control-plane upgrade, so a node group left behind keeps running the older release line."
+        ],
+        "steps": [
+          {
+            "id": "raise-cluster-version",
+            "title": "Raise the control-plane version",
+            "instructions": "Run aws eks update-cluster-version with the version in the replacement, or set version and spec.version in the CloudFormation, Terraform, or eksctl declaration of the cluster, and confirm the result with aws eks describe-cluster.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-node-groups",
+            "title": "Raise the node groups",
+            "instructions": "Run aws eks update-nodegroup-version for each managed node group, and replace the Amazon EKS optimized AMI in the launch template of each self-managed group so its nodes roll onto the new version.",
+            "targets": "all"
+          },
+          {
+            "id": "update-versioned-addons",
+            "title": "Update the add-ons that pin a version",
+            "instructions": "Set kube-proxy, Amazon VPC CNI, and CoreDNS to the version Amazon EKS recommends for the new cluster version, and check any other add-on that declares a Kubernetes version.",
+            "targets": "all"
+          },
+          {
+            "id": "review-removed-apis",
+            "title": "Remove APIs the new version deleted",
+            "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions in manifests and Helm charts before applying.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubectl version",
+            "purpose": "Confirm the API server reports the new version."
+          },
+          {
+            "command": "kubectl get nodes -o wide",
+            "purpose": "Confirm every node runs a kubelet of the new version."
+          },
+          {
+            "command": "kubeconform -strict -summary .",
+            "purpose": "Confirm the manifests still validate against the new API versions."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "kubernetes.amazon-eks.1-35",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/amazon-eks",
+      "vers": "vers:semver/>=1.35.0|<1.36.0",
+      "event": "scheduled-end-of-life",
+      "title": "EKS 1.35 cluster is scheduled to leave standard support",
+      "summary": "The Amazon EKS release calendar gives 1.35 end of standard support on 2027-03-27 and end of extended support on 2028-03-27. A cluster past end of standard support is billed at the extended-support rate for every hour it stays on 1.35.",
+      "severity": "low",
+      "replacement": "Amazon EKS 1.36 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/amazon-eks",
+          "name": "Amazon EKS 1.36",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=1.36.0|<1.37.0",
+          "note": "Check supported upgrade steps and APIs before moving to this Kubernetes release."
+        }
+      ],
+      "deadline": "2027-03-27",
+      "sources": [
+        {
+          "title": "Amazon EKS: Understand the Kubernetes version lifecycle",
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261120100244/https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "archivedAt": "2026-11-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "review-trail@11a55673"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Amazon EKS upgrades one minor version at a time, so cross each intervening minor version and read its upgrade notes before applying the next one.",
+          "A control plane and its node groups upgrade separately: raise the control plane first, then every node group and every add-on that pins a Kubernetes version.",
+          "Managed node groups and self-managed nodes do not follow a control-plane upgrade, so a node group left behind keeps running the older release line."
+        ],
+        "steps": [
+          {
+            "id": "raise-cluster-version",
+            "title": "Raise the control-plane version",
+            "instructions": "Run aws eks update-cluster-version with the version in the replacement, or set version and spec.version in the CloudFormation, Terraform, or eksctl declaration of the cluster, and confirm the result with aws eks describe-cluster.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-node-groups",
+            "title": "Raise the node groups",
+            "instructions": "Run aws eks update-nodegroup-version for each managed node group, and replace the Amazon EKS optimized AMI in the launch template of each self-managed group so its nodes roll onto the new version.",
+            "targets": "all"
+          },
+          {
+            "id": "update-versioned-addons",
+            "title": "Update the add-ons that pin a version",
+            "instructions": "Set kube-proxy, Amazon VPC CNI, and CoreDNS to the version Amazon EKS recommends for the new cluster version, and check any other add-on that declares a Kubernetes version.",
+            "targets": "all"
+          },
+          {
+            "id": "review-removed-apis",
+            "title": "Remove APIs the new version deleted",
+            "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions in manifests and Helm charts before applying.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubectl version",
+            "purpose": "Confirm the API server reports the new version."
+          },
+          {
+            "command": "kubectl get nodes -o wide",
+            "purpose": "Confirm every node runs a kubelet of the new version."
+          },
+          {
+            "command": "kubeconform -strict -summary .",
+            "purpose": "Confirm the manifests still validate against the new API versions."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "kubernetes.amazon-eks.1-34",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/amazon-eks",
+      "vers": "vers:semver/>=1.34.0|<1.35.0",
+      "event": "end-of-support",
+      "title": "EKS 1.34 cluster is scheduled to leave standard support",
+      "summary": "The Amazon EKS release calendar gives 1.34 end of standard support on 2026-12-02 and end of extended support on 2027-12-02. A cluster past end of standard support is billed at the extended-support rate for every hour it stays on 1.34.",
+      "severity": "low",
+      "replacement": "Amazon EKS 1.35 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/amazon-eks",
+          "name": "Amazon EKS 1.35",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=1.35.0|<1.36.0",
+          "note": "Check supported upgrade steps and APIs before moving to this Kubernetes release."
+        }
+      ],
+      "deadline": "2026-12-02",
+      "sources": [
+        {
+          "title": "Amazon EKS: Understand the Kubernetes version lifecycle",
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261120100244/https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "archivedAt": "2026-11-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@4",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@4"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@4"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@4"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@4"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@4"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@4"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@4"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@4"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@4"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@4"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@4"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@4"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Amazon EKS upgrades one minor version at a time, so cross each intervening minor version and read its upgrade notes before applying the next one.",
+          "A control plane and its node groups upgrade separately: raise the control plane first, then every node group and every add-on that pins a Kubernetes version.",
+          "Managed node groups and self-managed nodes do not follow a control-plane upgrade, so a node group left behind keeps running the older release line."
+        ],
+        "steps": [
+          {
+            "id": "raise-cluster-version",
+            "title": "Raise the control-plane version",
+            "instructions": "Run aws eks update-cluster-version with the version in the replacement, or set version and spec.version in the CloudFormation, Terraform, or eksctl declaration of the cluster, and confirm the result with aws eks describe-cluster.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-node-groups",
+            "title": "Raise the node groups",
+            "instructions": "Run aws eks update-nodegroup-version for each managed node group, and replace the Amazon EKS optimized AMI in the launch template of each self-managed group so its nodes roll onto the new version.",
+            "targets": "all"
+          },
+          {
+            "id": "update-versioned-addons",
+            "title": "Update the add-ons that pin a version",
+            "instructions": "Set kube-proxy, Amazon VPC CNI, and CoreDNS to the version Amazon EKS recommends for the new cluster version, and check any other add-on that declares a Kubernetes version.",
+            "targets": "all"
+          },
+          {
+            "id": "review-removed-apis",
+            "title": "Remove APIs the new version deleted",
+            "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions in manifests and Helm charts before applying.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubectl version",
+            "purpose": "Confirm the API server reports the new version."
+          },
+          {
+            "command": "kubectl get nodes -o wide",
+            "purpose": "Confirm every node runs a kubelet of the new version."
+          },
+          {
+            "command": "kubeconform -strict -summary .",
+            "purpose": "Confirm the manifests still validate against the new API versions."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "kubernetes.amazon-eks.1-33",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/amazon-eks",
+      "vers": "vers:semver/>=1.33.0|<1.34.0",
+      "event": "end-of-support",
+      "title": "EKS 1.33 cluster is past end of standard support",
+      "summary": "The Amazon EKS release calendar gives 1.33 end of standard support on 2026-07-29 and end of extended support on 2027-07-29. The cluster now receives patches only while extended support is enabled, and pays the extended-support rate per cluster hour.",
+      "severity": "medium",
+      "replacement": "Amazon EKS 1.35 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/amazon-eks",
+          "name": "Amazon EKS 1.35",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=1.35.0|<1.36.0",
+          "note": "Check the provider’s regional availability and intermediate cluster upgrades."
+        }
+      ],
+      "deadline": "2026-07-29",
+      "sources": [
+        {
+          "title": "Amazon EKS: Understand the Kubernetes version lifecycle",
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261120100244/https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "archivedAt": "2026-11-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-11",
+            "tool": "review-trail@11a55673"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Amazon EKS upgrades one minor version at a time, so cross each intervening minor version and read its upgrade notes before applying the next one.",
+          "A control plane and its node groups upgrade separately: raise the control plane first, then every node group and every add-on that pins a Kubernetes version.",
+          "Managed node groups and self-managed nodes do not follow a control-plane upgrade, so a node group left behind keeps running the older release line."
+        ],
+        "steps": [
+          {
+            "id": "raise-cluster-version",
+            "title": "Raise the control-plane version",
+            "instructions": "Run aws eks update-cluster-version with the version in the replacement, or set version and spec.version in the CloudFormation, Terraform, or eksctl declaration of the cluster, and confirm the result with aws eks describe-cluster.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-node-groups",
+            "title": "Raise the node groups",
+            "instructions": "Run aws eks update-nodegroup-version for each managed node group, and replace the Amazon EKS optimized AMI in the launch template of each self-managed group so its nodes roll onto the new version.",
+            "targets": "all"
+          },
+          {
+            "id": "update-versioned-addons",
+            "title": "Update the add-ons that pin a version",
+            "instructions": "Set kube-proxy, Amazon VPC CNI, and CoreDNS to the version Amazon EKS recommends for the new cluster version, and check any other add-on that declares a Kubernetes version.",
+            "targets": "all"
+          },
+          {
+            "id": "review-removed-apis",
+            "title": "Remove APIs the new version deleted",
+            "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions in manifests and Helm charts before applying.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubectl version",
+            "purpose": "Confirm the API server reports the new version."
+          },
+          {
+            "command": "kubectl get nodes -o wide",
+            "purpose": "Confirm every node runs a kubelet of the new version."
+          },
+          {
+            "command": "kubeconform -strict -summary .",
+            "purpose": "Confirm the manifests still validate against the new API versions."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      }
+    },
+    {
+      "id": "kubernetes.amazon-eks.1-32",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/amazon-eks",
+      "vers": "vers:semver/>=1.32.0|<1.33.0",
+      "event": "end-of-support",
+      "title": "EKS 1.32 cluster is past end of standard support",
+      "summary": "The Amazon EKS release calendar gives 1.32 end of standard support on 2026-03-23 and end of extended support on 2027-03-23. The cluster now receives patches only while extended support is enabled, and pays the extended-support rate per cluster hour.",
+      "severity": "medium",
+      "replacement": "Amazon EKS 1.35 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/amazon-eks",
+          "name": "Amazon EKS 1.35",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=1.35.0|<1.36.0",
+          "note": "Check the provider’s regional availability and intermediate cluster upgrades."
+        }
+      ],
+      "deadline": "2026-03-23",
+      "sources": [
+        {
+          "title": "Amazon EKS: Understand the Kubernetes version lifecycle",
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261120100244/https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "archivedAt": "2026-11-20"
+        },
+        {
+          "title": "AWS Security Hub CSPM: EKS standard support changes",
+          "url": "https://docs.aws.amazon.com/securityhub/latest/userguide/controls-change-log.html",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/a00c626cdd11125d48923d8f29957427700911ea666fa38559c2b6b9c48f5f1c.snapshot",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Amazon EKS upgrades one minor version at a time, so cross each intervening minor version and read its upgrade notes before applying the next one.",
+          "A control plane and its node groups upgrade separately: raise the control plane first, then every node group and every add-on that pins a Kubernetes version.",
+          "Managed node groups and self-managed nodes do not follow a control-plane upgrade, so a node group left behind keeps running the older release line."
+        ],
+        "steps": [
+          {
+            "id": "raise-cluster-version",
+            "title": "Raise the control-plane version",
+            "instructions": "Run aws eks update-cluster-version with the version in the replacement, or set version and spec.version in the CloudFormation, Terraform, or eksctl declaration of the cluster, and confirm the result with aws eks describe-cluster.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-node-groups",
+            "title": "Raise the node groups",
+            "instructions": "Run aws eks update-nodegroup-version for each managed node group, and replace the Amazon EKS optimized AMI in the launch template of each self-managed group so its nodes roll onto the new version.",
+            "targets": "all"
+          },
+          {
+            "id": "update-versioned-addons",
+            "title": "Update the add-ons that pin a version",
+            "instructions": "Set kube-proxy, Amazon VPC CNI, and CoreDNS to the version Amazon EKS recommends for the new cluster version, and check any other add-on that declares a Kubernetes version.",
+            "targets": "all"
+          },
+          {
+            "id": "review-removed-apis",
+            "title": "Remove APIs the new version deleted",
+            "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions in manifests and Helm charts before applying.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubectl version",
+            "purpose": "Confirm the API server reports the new version."
+          },
+          {
+            "command": "kubectl get nodes -o wide",
+            "purpose": "Confirm every node runs a kubelet of the new version."
+          },
+          {
+            "command": "kubeconform -strict -summary .",
+            "purpose": "Confirm the manifests still validate against the new API versions."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "kubernetes.amazon-eks.1-31",
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/amazon-eks",
+      "vers": "vers:semver/>=1.31.0|<1.32.0",
+      "event": "end-of-support",
+      "title": "EKS 1.31 cluster is past end of standard support",
+      "summary": "The Amazon EKS release calendar gives 1.31 end of standard support on 2025-11-26 and end of extended support on 2026-11-26. The cluster now receives patches only while extended support is enabled, and pays the extended-support rate per cluster hour.",
+      "severity": "medium",
+      "replacement": "Amazon EKS 1.35 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/amazon-eks",
+          "name": "Amazon EKS 1.35",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=1.35.0|<1.36.0",
+          "note": "Check the provider’s regional availability and intermediate cluster upgrades."
+        }
+      ],
+      "deadline": "2025-11-26",
+      "sources": [
+        {
+          "title": "Amazon EKS: Understand the Kubernetes version lifecycle",
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20261120100244/https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "archivedAt": "2026-11-20"
+        },
+        {
+          "title": "AWS Security Hub CSPM: EKS standard support changes",
+          "url": "https://docs.aws.amazon.com/securityhub/latest/userguide/controls-change-log.html",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/a00c626cdd11125d48923d8f29957427700911ea666fa38559c2b6b9c48f5f1c.snapshot",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "date-on-source",
+            "result": "fail",
+            "at": "2026-12-11",
+            "tool": "review-trail@11a55673"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Amazon EKS upgrades one minor version at a time, so cross each intervening minor version and read its upgrade notes before applying the next one.",
+          "A control plane and its node groups upgrade separately: raise the control plane first, then every node group and every add-on that pins a Kubernetes version.",
+          "Managed node groups and self-managed nodes do not follow a control-plane upgrade, so a node group left behind keeps running the older release line."
+        ],
+        "steps": [
+          {
+            "id": "raise-cluster-version",
+            "title": "Raise the control-plane version",
+            "instructions": "Run aws eks update-cluster-version with the version in the replacement, or set version and spec.version in the CloudFormation, Terraform, or eksctl declaration of the cluster, and confirm the result with aws eks describe-cluster.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-node-groups",
+            "title": "Raise the node groups",
+            "instructions": "Run aws eks update-nodegroup-version for each managed node group, and replace the Amazon EKS optimized AMI in the launch template of each self-managed group so its nodes roll onto the new version.",
+            "targets": "all"
+          },
+          {
+            "id": "update-versioned-addons",
+            "title": "Update the add-ons that pin a version",
+            "instructions": "Set kube-proxy, Amazon VPC CNI, and CoreDNS to the version Amazon EKS recommends for the new cluster version, and check any other add-on that declares a Kubernetes version.",
+            "targets": "all"
+          },
+          {
+            "id": "review-removed-apis",
+            "title": "Remove APIs the new version deleted",
+            "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions in manifests and Helm charts before applying.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubectl version",
+            "purpose": "Confirm the API server reports the new version."
+          },
+          {
+            "command": "kubectl get nodes -o wide",
+            "purpose": "Confirm every node runs a kubelet of the new version."
+          },
+          {
+            "command": "kubeconform -strict -summary .",
+            "purpose": "Confirm the manifests still validate against the new API versions."
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "kubernetes.amazon-eks.1-30-and-older",
+      "releaseLineDeadlines": {
+        "1.23": "2024-10-11",
+        "1.24": "2025-01-31",
+        "1.25": "2025-05-01",
+        "1.26": "2025-06-11",
+        "1.27": "2025-07-24",
+        "1.28": "2025-11-26",
+        "1.29": "2026-03-23",
+        "1.30": "2026-07-23"
+      },
+      "ecosystem": "kubernetes",
+      "purl": "pkg:generic/amazon-eks",
+      "vers": "vers:semver/<1.31.0",
+      "event": "end-of-life",
+      "title": "EKS 1.30 and earlier clusters are past end of extended support",
+      "summary": "Amazon EKS 1.30 and older have left extended support. AWS removes retired releases from its current calendar. An archived calendar and the AWS extended support FAQ give the recorded dates. After extended support ends, Amazon EKS upgrades clusters to a version still in support.",
+      "severity": "high",
+      "replacement": "Amazon EKS 1.35 or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/amazon-eks",
+          "name": "Amazon EKS 1.35",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=1.35.0|<1.36.0",
+          "note": "Check the provider’s regional availability and intermediate cluster upgrades."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Amazon EKS: Understand the Kubernetes version lifecycle",
+          "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20250304065854/https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+          "archivedAt": "2025-03-04"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-11-03",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-11-30",
+            "tool": "review-trail@cee2d49"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Amazon EKS upgrades one minor version at a time, so cross each intervening minor version and read its upgrade notes before applying the next one.",
+          "A control plane and its node groups upgrade separately: raise the control plane first, then every node group and every add-on that pins a Kubernetes version.",
+          "Managed node groups and self-managed nodes do not follow a control-plane upgrade, so a node group left behind keeps running the older release line."
+        ],
+        "steps": [
+          {
+            "id": "raise-cluster-version",
+            "title": "Raise the control-plane version",
+            "instructions": "Run aws eks update-cluster-version with the version in the replacement, or set version and spec.version in the CloudFormation, Terraform, or eksctl declaration of the cluster, and confirm the result with aws eks describe-cluster.",
+            "targets": "declaration"
+          },
+          {
+            "id": "raise-node-groups",
+            "title": "Raise the node groups",
+            "instructions": "Run aws eks update-nodegroup-version for each managed node group, and replace the Amazon EKS optimized AMI in the launch template of each self-managed group so its nodes roll onto the new version.",
+            "targets": "all"
+          },
+          {
+            "id": "update-versioned-addons",
+            "title": "Update the add-ons that pin a version",
+            "instructions": "Set kube-proxy, Amazon VPC CNI, and CoreDNS to the version Amazon EKS recommends for the new cluster version, and check any other add-on that declares a Kubernetes version.",
+            "targets": "all"
+          },
+          {
+            "id": "review-removed-apis",
+            "title": "Remove APIs the new version deleted",
+            "instructions": "Read the Kubernetes deprecation guide for every minor version crossed and replace removed API versions in manifests and Helm charts before applying.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "kubectl version",
+            "purpose": "Confirm the API server reports the new version."
+          },
+          {
+            "command": "kubectl get nodes -o wide",
+            "purpose": "Confirm every node runs a kubelet of the new version."
+          },
+          {
+            "command": "kubeconform -strict -summary .",
+            "purpose": "Confirm the manifests still validate against the new API versions."
+          }
+        ]
+      },
+      "confidence": "likely",
+      "singleSource": {
+        "reason": "second-source-unavailable",
+        "note": "Only the vendor's own support calendar documents this; no second independent official document was found."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
+        "checkedAt": "2026-12-06"
+      },
+      "confidenceNote": "Covers multiple retired minor releases removed from the current EKS calendar."
+    }
+  ]
+}

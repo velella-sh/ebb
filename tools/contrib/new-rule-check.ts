@@ -1,3 +1,4 @@
+import { assemble, shardPath } from "../build/registry-shards.js";
 import { execFileSync } from "node:child_process";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -71,17 +72,24 @@ const DATA_PATH = /^(registry|cases)\/[a-z0-9][a-z0-9-]*\.json$/;
 function treeData(commit: string): Map<string, string> {
   const files = new Map<string, string>();
   const rows = git("ls-tree", "-rz", commit, "--", "registry/", "cases/").split("\0");
+  const groups = new Map<string, Map<string, string>>();
   let size = 0;
   for (const row of rows) {
     const [mode, path] = row.split("\t", 2);
-    if (path && DATA_PATH.test(path)) {
+    if (path && (DATA_PATH.test(path) || shardPath.test(path))) {
       if (!mode?.startsWith("100644 blob ")) throw new Error(`Expected a regular JSON file: ${path}`);
       const content = git("show", `${commit}:${path}`);
       size += Buffer.byteLength(content);
       if (size > 32 * 1024 * 1024) throw new Error("Submitted registry and case data exceed 32 MiB.");
-      files.set(path, content);
+      const name = shardPath.exec(path)?.[1];
+      if (name) {
+        const parts = groups.get(name) ?? new Map<string, string>();
+        parts.set(path, content);
+        groups.set(name, parts);
+      } else files.set(path, content);
     }
   }
+  for (const [name, parts] of groups) files.set("registry/" + name + ".json", assemble(name, parts));
   return files;
 }
 

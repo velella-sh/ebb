@@ -3,6 +3,7 @@
   "project": ["{src,tools,tests,bench,conformance,evals,action}/**/*.{ts,cts,mts,js,mjs,cjs}"],
   "entry": [
     "tests/**/*.test.ts",
+    "tests/fixtures/registry-layout.mjs",
     "tests/fixtures/site-tool-island/release.js",
     "tests/importers/fake-npm-preload.ts",
     "tests/package-diet/{helm-charts,kubernetes-helm}.ts",

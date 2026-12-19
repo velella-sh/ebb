@@ -1,0 +1,4977 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "serverless",
+  "freshness": {
+    "maxReviewAgeDays": 90
+  },
+  "rules": [
+    {
+      "id": "serverless.google-cloud-functions.nodejs14",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/nodejs14",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Node.js 14 runtime is end-of-life",
+      "summary": "The Google Cloud Functions runtime support schedule lists Node.js 14 (runtime ID nodejs14) as deprecated on 2024-01-30 and decommissioned on 2025-01-30. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "nodejs22 or nodejs24",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/nodejs24",
+          "name": "nodejs24",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        },
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/nodejs22",
+          "name": "nodejs22",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2025-01-30",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-21",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep Terraform google_cloudfunctions*_function runtime (and any matching deploy config) on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require Node.js language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime from nodejs14 to a supported Google Cloud Functions Node.js runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and CI deploy config that still pins nodejs14.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform validate",
+            "purpose": "Validate the updated Terraform google_cloudfunctions*_function declaration before deploy."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.nodejs20",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/nodejs20",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Node.js 20 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists Node.js 20 (runtime ID nodejs20) as deprecated on 2026-04-30 and decommissioned on 2026-10-30. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "nodejs24 or nodejs26",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/nodejs24",
+          "name": "nodejs24",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        },
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/nodejs22",
+          "name": "nodejs22",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2026-10-30",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.nodejs18",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/nodejs18",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Node.js 18 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists Node.js 18 (runtime ID nodejs18) as deprecated on 2025-04-30 and decommissioned on 2025-10-30. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "nodejs24 or nodejs26",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/nodejs24",
+          "name": "nodejs24",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        },
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/nodejs22",
+          "name": "nodejs22",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2025-10-30",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.nodejs16",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/nodejs16",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Node.js 16 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists Node.js 16 (runtime ID nodejs16) as deprecated on 2024-01-30 and decommissioned on 2025-01-30. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "nodejs24 or nodejs26",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/nodejs24",
+          "name": "nodejs24",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        },
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/nodejs22",
+          "name": "nodejs22",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2025-01-30",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.nodejs12",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/nodejs12",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Node.js 12 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists Node.js 12 (runtime ID nodejs12) as deprecated on 2024-01-30 and decommissioned on 2025-01-30. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "nodejs24 or nodejs26",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/nodejs24",
+          "name": "nodejs24",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        },
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/nodejs22",
+          "name": "nodejs22",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2025-01-30",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.nodejs10",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/nodejs10",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Node.js 10 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists Node.js 10 (runtime ID nodejs10) as deprecated on 2024-01-30 and decommissioned on 2025-01-30. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "nodejs24 or nodejs26",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/nodejs24",
+          "name": "nodejs24",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        },
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/nodejs22",
+          "name": "nodejs22",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2025-01-30",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.nodejs8",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/nodejs8",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Node.js 8 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists Node.js 8 (runtime ID nodejs8) as deprecated on 2020-06-05 and decommissioned later. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "nodejs24 or nodejs26",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/nodejs24",
+          "name": "nodejs24",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        },
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/nodejs22",
+          "name": "nodejs22",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://cloud.google.com/functions/docs/runtime-support",
+        "checkedAt": "2026-12-06"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the end-of-life status for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.nodejs6",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/nodejs6",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Node.js 6 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists Node.js 6 (runtime ID nodejs6) as deprecated on 2019-04-17 and decommissioned later. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "nodejs24 or nodejs26",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/nodejs24",
+          "name": "nodejs24",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        },
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/nodejs22",
+          "name": "nodejs22",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://cloud.google.com/functions/docs/runtime-support",
+        "checkedAt": "2026-12-06"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the end-of-life status for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.python310",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/python310",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "Google Cloud Functions Python 3.10 runtime is deprecated",
+      "summary": "The Cloud Run functions runtime support schedule lists Python 3.10 (runtime ID python310) as deprecated on 2026-10-04 and scheduled for decommission on 2027-04-04. Google no longer offers runtime support for deployments that use it.",
+      "severity": "medium",
+      "replacement": "python313 or python314",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/python313",
+          "name": "python313",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        },
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/python312",
+          "name": "python312",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2027-04-04",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.python39",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/python39",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Python 3.9 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists Python 3.9 (runtime ID python39) as deprecated on 2025-10-05 and decommissioned on 2026-04-05. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "python313 or python314",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/python313",
+          "name": "python313",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        },
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/python312",
+          "name": "python312",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2026-04-05",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.python38",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/python38",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Python 3.8 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists Python 3.8 (runtime ID python38) as deprecated on 2024-10-14 and decommissioned on 2025-10-14. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "python313 or python314",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/python313",
+          "name": "python313",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        },
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/python312",
+          "name": "python312",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2025-10-14",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.python37",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/python37",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Python 3.7 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists Python 3.7 (runtime ID python37) as deprecated on 2024-01-30 and decommissioned on 2025-01-30. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "python313 or python314",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/python313",
+          "name": "python313",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        },
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/python312",
+          "name": "python312",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2025-01-30",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.go125",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/go125",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "Google Cloud Functions Go 1.25 runtime is deprecated",
+      "summary": "The Cloud Run functions runtime support schedule lists Go 1.25 (runtime ID go125) as deprecated on 2026-10-01 and scheduled for decommission on 2027-04-01. Google no longer offers runtime support for deployments that use it.",
+      "severity": "medium",
+      "replacement": "go126 or go127",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/go127",
+          "name": "go127",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2027-04-01",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.go124",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/go124",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "title": "Google Cloud Functions Go 1.24 runtime is deprecated",
+      "summary": "The Cloud Run functions runtime support schedule lists Go 1.24 (runtime ID go124) as deprecated on 2026-09-02 and scheduled for decommission on 2027-03-02. Google no longer offers runtime support for deployments that use it.",
+      "severity": "medium",
+      "replacement": "go126 or go127",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/go127",
+          "name": "go127",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2027-03-02",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "claude-agent",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-05",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.go123",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/go123",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Go 1.23 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists Go 1.23 (runtime ID go123) as deprecated on 2026-02-21 and decommissioned on 2026-08-21. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "go126 or go127",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/go127",
+          "name": "go127",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2026-08-21",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.go122",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/go122",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Go 1.22 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists Go 1.22 (runtime ID go122) as deprecated on 2026-01-28 and decommissioned on 2026-07-28. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "go126 or go127",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/go127",
+          "name": "go127",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2026-07-28",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.go121",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/go121",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Go 1.21 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists Go 1.21 (runtime ID go121) as deprecated on 2025-09-03 and decommissioned on 2026-03-03. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "go126 or go127",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/go127",
+          "name": "go127",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2026-03-03",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.go120",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/go120",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Go 1.20 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists Go 1.20 (runtime ID go120) as deprecated on 2024-05-01 and decommissioned on 2025-05-01. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "go126 or go127",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/go127",
+          "name": "go127",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2025-05-01",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.go119",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/go119",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Go 1.19 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists Go 1.19 (runtime ID go119) as deprecated on 2024-04-30 and decommissioned on 2025-01-30. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "go126 or go127",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/go127",
+          "name": "go127",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2025-01-30",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.go118",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/go118",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Go 1.18 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists Go 1.18 (runtime ID go118) as deprecated on 2024-01-30 and decommissioned on 2025-01-30. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "go126 or go127",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/go127",
+          "name": "go127",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2025-01-30",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.go116",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/go116",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Go 1.16 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists Go 1.16 (runtime ID go116) as deprecated on 2024-01-30 and decommissioned on 2025-01-30. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "go126 or go127",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/go127",
+          "name": "go127",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2025-01-30",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.go113",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/go113",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Go 1.13 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists Go 1.13 (runtime ID go113) as deprecated on 2024-01-30 and decommissioned on 2025-01-30. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "go126 or go127",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/go127",
+          "name": "go127",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2025-01-30",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.go111",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/go111",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Go 1.11 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists Go 1.11 (runtime ID go111) as deprecated on 2020-08-05 and decommissioned later. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "go126 or go127",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/go127",
+          "name": "go127",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@6",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@6"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@6"
+          }
+        ]
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://cloud.google.com/functions/docs/runtime-support",
+        "checkedAt": "2026-12-06"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the end-of-life status for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.java11",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/java11",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Java 11 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists Java 11 (runtime ID java11) as deprecated on 2024-10-31 and decommissioned on 2025-10-31. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "java21 or java25",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/java21",
+          "name": "java21",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2025-10-31",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.ruby32",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/ruby32",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Ruby 3.2 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists Ruby 3.2 (runtime ID ruby32) as deprecated on 2026-03-31 and decommissioned on 2026-09-30. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "ruby34 or ruby40",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/ruby34",
+          "name": "ruby34",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        },
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/ruby33",
+          "name": "ruby33",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2026-09-30",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.ruby30",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/ruby30",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Ruby 3.0 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists Ruby 3.0 (runtime ID ruby30) as deprecated on 2024-03-31 and decommissioned on 2025-03-31. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "ruby34 or ruby40",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/ruby34",
+          "name": "ruby34",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        },
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/ruby33",
+          "name": "ruby33",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2025-03-31",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.ruby27",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/ruby27",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Ruby 2.7 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists Ruby 2.7 (runtime ID ruby27) as deprecated on 2024-01-30 and decommissioned on 2025-01-30. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "ruby34 or ruby40",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/ruby34",
+          "name": "ruby34",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        },
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/ruby33",
+          "name": "ruby33",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2025-01-30",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.ruby26",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/ruby26",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions Ruby 2.6 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists Ruby 2.6 (runtime ID ruby26) as deprecated on 2024-01-30 and decommissioned on 2025-01-30. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "ruby34 or ruby40",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/ruby34",
+          "name": "ruby34",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        },
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/ruby33",
+          "name": "ruby33",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2025-01-30",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.php81",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/php81",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions PHP 8.1 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists PHP 8.1 (runtime ID php81) as deprecated on 2025-12-31 and decommissioned on 2026-06-30. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "php84 or php85",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/php84",
+          "name": "php84",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2026-06-30",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.php74",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/php74",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions PHP 7.4 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists PHP 7.4 (runtime ID php74) as deprecated on 2024-01-30 and decommissioned on 2025-01-30. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "php84 or php85",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/php84",
+          "name": "php84",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2025-01-30",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.dotnet6",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/dotnet6",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions .NET 6 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists .NET 6 (runtime ID dotnet6) as deprecated on 2024-11-12 and decommissioned on 2025-11-12. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "dotnet8 or dotnet10",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/dotnet10",
+          "name": "dotnet10",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2025-11-12",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    },
+    {
+      "id": "serverless.google-cloud-functions.dotnet3",
+      "ecosystem": "serverless",
+      "purl": "pkg:generic/google-cloud-functions-runtime/dotnet3",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Google Cloud Functions .NET Core 3 runtime is end-of-life",
+      "summary": "The Cloud Run functions runtime support schedule lists .NET Core 3 (runtime ID dotnet3) as deprecated on 2024-01-30 and decommissioned on 2025-01-30. Google no longer provides maintenance for that runtime.",
+      "severity": "high",
+      "replacement": "dotnet8 or dotnet10",
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-cloud-functions-runtime/dotnet10",
+          "name": "dotnet10",
+          "kind": "successor",
+          "note": "Google lists this runtime for Cloud Run functions. Check which runtimes are available in your function generation."
+        }
+      ],
+      "deadline": "2025-01-30",
+      "sources": [
+        {
+          "title": "Cloud Run functions runtime support",
+          "url": "https://cloud.google.com/functions/docs/runtime-support",
+          "accessedAt": "2026-12-09",
+          "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
+          "archivedAt": "2025-10-11"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-10-30",
+        "reviewedAt": "2026-12-09",
+        "reviewer": "ebb-gates@9",
+        "reviewers": [
+          "arminazimi",
+          "codex-agent",
+          "claude-agent"
+        ],
+        "method": "imported",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates@9"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-09",
+            "tool": "ebb-gates-authority@9"
+          }
+        ],
+        "importer": "serverless-2"
+      },
+      "migration": {
+        "constraints": [
+          "Keep every Terraform google_cloudfunctions*_function runtime on one Google Cloud Functions runtime ID that Google still supports.",
+          "Raising the managed runtime can require language and dependency changes; confirm handlers run on the replacement before deploying."
+        ],
+        "steps": [
+          {
+            "id": "raise-gcloud-functions-runtime",
+            "title": "Raise the Google Cloud Functions runtime",
+            "instructions": "Change the reported runtime to a supported Google Cloud Functions runtime ID (see the replacement).",
+            "targets": "declaration"
+          },
+          {
+            "id": "align-gcloud-functions-runtime-surfaces",
+            "title": "Align other runtime surfaces",
+            "instructions": "Update every other Terraform google_cloudfunctions*_function runtime and deploy configuration that still pins the old runtime ID.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "terraform init -backend=false && terraform validate",
+            "purpose": "Initialize without touching remote state and check that the configuration is valid."
+          },
+          {
+            "command": "terraform plan",
+            "purpose": "Review the plan and confirm the runtime change is the intended one."
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no second official document or sole-publisher note.",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Google publishes the date for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement stating this date was identified."
+      }
+    }
+  ]
+}

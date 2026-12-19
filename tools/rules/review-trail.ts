@@ -1,4 +1,5 @@
-import { readFile, writeFile } from "node:fs/promises";
+import { shardPath, writeRegistry } from "../build/registry-shards.js";
+import { readFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -300,7 +301,7 @@ export async function writeReviewTrails(
     summary[path] = counts;
     if (write) {
       const file = join(root, path);
-      await writeFile(file, renderPromotion(await readFile(file, "utf8"), registry, updated));
+      writeRegistry(file, renderPromotion(await readFile(file, "utf8"), registry, updated));
     }
   }
   return { changed, summary, failures };
@@ -340,7 +341,7 @@ async function main() {
         encoding: "utf8",
       })
         .split("\n")
-        .filter((file) => /^registry\/[^/]+\.json$/.test(file));
+        .filter((file) => shardPath.test(file) || /^registry\/[^/]+\.json$/.test(file));
       for (const path of paths) {
         const previous = JSON.parse(
           execFileSync("git", ["show", `${base}:${path}`], {

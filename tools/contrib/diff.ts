@@ -9,7 +9,7 @@ function git(...args: string[]) {
   return execFileSync("git", args, { encoding: "utf8", maxBuffer: 16 * 1024 * 1024 });
 }
 export function changes(path: string, before: string, after: string) {
-  if (!/^registry\/[a-z0-9-]+\.json$/.test(path)) throw Error("Outside registry");
+  if (!/^registry\/(?:shards\/[a-z0-9-]+\/\d{2}-)?[a-z0-9-]+\.json$/.test(path)) throw Error("Outside registry");
   function parse(text: string) {
     const { rules, ...metadata } = JSON.parse(text);
     if (metadata.schemaVersion !== "ebb.registry.v2" || !Array.isArray(rules)) throw Error("Expected v2 registry");
@@ -36,7 +36,7 @@ export function changes(path: string, before: string, after: string) {
 export function inspect(base: string, head: string) {
   const ancestor = git("merge-base", base, head).trim();
   const paths = git("diff", "--no-renames", "--name-only", "-z", ancestor, head, "--").split("\0").filter(Boolean);
-  if (!paths.length || paths.some((path) => !/^registry\/[a-z0-9-]+\.json$/.test(path)))
+  if (!paths.length || paths.some((path) => !/^registry\/(?:shards\/[a-z0-9-]+\/\d{2}-)?[a-z0-9-]+\.json$/.test(path)))
     throw Error("Not registry-only");
   return paths.map((path) => {
     for (const ref of [ancestor, head]) {

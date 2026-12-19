@@ -1,3 +1,4 @@
+import { assemble, shardPath } from "../build/registry-shards.js";
 // Pull-request helper: finds the registry rules a diff touches, lints the changed registry files, and checks the
 // behaviour cases (cases/*.json) those rules can change. `.github/workflows/rules.yml` runs it with --summary, so the
 // pull request shows what was checked and a rule that breaks fails the job with that rule named. With --all it lints
@@ -125,6 +126,8 @@ export function classifyChangedPaths(paths: readonly string[]): ChangedPaths {
   let cases = false;
   for (const path of paths) {
     const normalized = path.replaceAll("\\", "/");
+    const match = shardPath.exec(normalized);
+    if (match) files.add("registry/" + match[1] + ".json");
     if (/^registry\/[^/]+\.json$/.test(normalized) && !GENERATED_REGISTRY_FILES.has(normalized)) files.add(normalized);
     if (/^cases\/[^/]+\.json$/.test(normalized)) cases = true;
   }
@@ -221,6 +224,20 @@ export function changedPaths(base: string, root = process.cwd()): string[] {
 
 /** The base version of a changed file. A file added in the diff has none, so every head rule counts as new. */
 function baseText(base: string, path: string, root: string): string | undefined {
+  const name = path.slice("registry/".length, -5);
+  const options = { cwd: root, encoding: "utf8" as const, maxBuffer: 16 * 1024 * 1024 };
+  const files = execFileSync(
+    "git",
+    ["ls-tree", "-r", "--name-only", base, "--", "registry/shards/" + name + "/"],
+    options,
+  )
+    .split("\n")
+    .filter(Boolean);
+  if (files.length)
+    return assemble(
+      name,
+      new Map(files.map((file) => [file, execFileSync("git", ["show", base + ":" + file], options)])),
+    );
   try {
     return execFileSync("git", ["show", `${base}:${path}`], {
       cwd: root,

@@ -1,0 +1,450 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "database",
+  "freshness": {
+    "maxReviewAgeDays": 90
+  },
+  "rules": [
+    {
+      "id": "database.mysql.end-of-life-5.1",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mysql",
+      "vers": "vers:semver/>=5.1.0|<5.2.0",
+      "event": "end-of-life",
+      "title": "MySQL 5.1 entered Oracle Sustaining Support",
+      "summary": "Oracle moved MySQL 5.1 to Sustaining Support on 2013-12-31. This phase provides access to existing fixes and security updates.",
+      "severity": "high",
+      "replacement": "MySQL 8.4 LTS or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mysql",
+          "name": "MySQL 8.4 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.4.0|<8.5.0",
+          "note": "Oracle recommends MySQL 8.4 LTS. Review the supported upgrade path and back up data."
+        }
+      ],
+      "deadline": "2013-12-31",
+      "sources": [
+        {
+          "title": "MySQL release retirement and upgrade notices",
+          "url": "https://www.mysql.com/support/eol-notice.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261116134458/https://www.mysql.com/support/eol-notice.html",
+          "archivedAt": "2026-11-16"
+        },
+        {
+          "title": "MySQL supported platforms and lifecycle",
+          "url": "https://www.mysql.com/support/supportedplatforms/database.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261124083251/https://www.mysql.com/support/supportedplatforms/database.html",
+          "archivedAt": "2026-11-24"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "antigravity-agent",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The Oracle notice confirms the transition date. The review was automated."
+    },
+    {
+      "id": "database.mysql.end-of-life-5.5",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mysql",
+      "vers": "vers:semver/>=5.5.0|<5.6.0",
+      "event": "end-of-life",
+      "title": "MySQL 5.5 entered Oracle Sustaining Support",
+      "summary": "Oracle moved MySQL 5.5 to Sustaining Support on 2018-12-31. This phase provides access to existing fixes and security updates.",
+      "severity": "high",
+      "replacement": "MySQL 8.4 LTS or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mysql",
+          "name": "MySQL 8.4 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.4.0|<8.5.0",
+          "note": "Oracle recommends MySQL 8.4 LTS. Review the supported upgrade path and back up data."
+        }
+      ],
+      "deadline": "2018-12-31",
+      "sources": [
+        {
+          "title": "MySQL release retirement and upgrade notices",
+          "url": "https://www.mysql.com/support/eol-notice.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261116134458/https://www.mysql.com/support/eol-notice.html",
+          "archivedAt": "2026-11-16"
+        },
+        {
+          "title": "MySQL supported platforms and lifecycle",
+          "url": "https://www.mysql.com/support/supportedplatforms/database.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261124083251/https://www.mysql.com/support/supportedplatforms/database.html",
+          "archivedAt": "2026-11-24"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "antigravity-agent",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The Oracle notice confirms the transition date. The review was automated."
+    },
+    {
+      "id": "database.mysql.end-of-life-5.6",
+      "ecosystem": "database",
+      "purl": "pkg:generic/mysql",
+      "vers": "vers:semver/>=5.6.0|<5.7.0",
+      "event": "end-of-life",
+      "title": "MySQL 5.6 entered Oracle Sustaining Support",
+      "summary": "Oracle moved MySQL 5.6 to Sustaining Support on 2021-02-01. This phase provides access to existing fixes and security updates.",
+      "severity": "high",
+      "replacement": "MySQL 8.4 LTS or later",
+      "replacements": [
+        {
+          "purl": "pkg:generic/mysql",
+          "name": "MySQL 8.4 LTS",
+          "kind": "upgrade",
+          "vers": "vers:semver/>=8.4.0|<8.5.0",
+          "note": "Oracle recommends MySQL 8.4 LTS. Review the supported upgrade path and back up data."
+        }
+      ],
+      "deadline": "2021-02-01",
+      "sources": [
+        {
+          "title": "MySQL release retirement and upgrade notices",
+          "url": "https://www.mysql.com/support/eol-notice.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261116134458/https://www.mysql.com/support/eol-notice.html",
+          "archivedAt": "2026-11-16"
+        },
+        {
+          "title": "MySQL supported platforms and lifecycle",
+          "url": "https://www.mysql.com/support/supportedplatforms/database.html",
+          "accessedAt": "2026-12-06",
+          "archiveUrl": "https://web.archive.org/web/20261124083251/https://www.mysql.com/support/supportedplatforms/database.html",
+          "archivedAt": "2026-11-24"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-06",
+        "reviewedAt": "2026-12-06",
+        "reviewer": "codex-agent",
+        "reviewers": [
+          "antigravity-agent",
+          "codex-agent"
+        ],
+        "method": "manual",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "review-trail@0.2.1"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-06",
+            "tool": "manual-source-review@1"
+          },
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "source-reachable",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "archive-verified",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "successor-valid",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          },
+          {
+            "check": "date-on-source",
+            "result": "skipped",
+            "at": "2026-12-08",
+            "tool": "ebb-gates@3"
+          }
+        ]
+      },
+      "confidence": "likely",
+      "confidenceNote": "The Oracle notice confirms the transition date. The review was automated."
+    }
+  ]
+}

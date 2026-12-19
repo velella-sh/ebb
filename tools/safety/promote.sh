@@ -64,6 +64,12 @@ if [[ -f "$state/archive-head" ]]; then
   fi
   paths+=("cases/$ecosystem.json" tools/rule-checks/evidence.json tools/rule-checks/captures)
   npm exec --no -- biome format --write "$path" "cases/$ecosystem.json" tools/rule-checks/evidence.json
+fi
+if [[ -d "registry/shards/$ecosystem" ]]; then
+  node dist/tools/build/registry-shards.js "$path"
+  paths[0]="registry/shards/$ecosystem"
+fi
+if [[ -f "$state/archive-head" ]]; then
   git add -- "${paths[@]}"
 fi
 git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \

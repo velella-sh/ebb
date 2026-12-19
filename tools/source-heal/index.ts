@@ -1,7 +1,8 @@
+import { writeRegistry } from "../build/registry-shards.js";
 // Automated Source Healer pipeline (sub-issues 4, 5, 6, 7).
 // Reads unreachable sources, finds relocations or archives, updates registry/lock, and opens PRs.
 
-import { readFile, readdir, writeFile } from "node:fs/promises";
+import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import type { RegistryV2, RegistryV2Rule } from "../../src/registry.js";
 import { isRegistryFile } from "../../src/rule-lint.js";
@@ -163,7 +164,7 @@ export async function applyHealToRegistry(
     }
 
     if (modified) {
-      await writeFile(filePath, `${JSON.stringify(reg, null, 2)}\n`);
+      writeRegistry(filePath, `${JSON.stringify(reg, null, 2)}\n`);
       modifiedFiles.push(filePath);
     }
   }

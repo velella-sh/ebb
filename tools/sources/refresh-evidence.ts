@@ -1,6 +1,7 @@
+import { writeRegistry } from "../build/registry-shards.js";
 import { gateConfidence } from "../../src/confidence.js";
 import { createHash } from "node:crypto";
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { replayTimestamp } from "./archive-reference.js";
 import { HostRateLimiter, fetchObservation, isBotChallenge, loadRegistries } from "./check-sources.js";
@@ -108,7 +109,7 @@ export async function verifyRefresh(
     const path = join(root, "registry", `${name}.json`);
     registry.rules = registry.rules.map((rule) => replacements.get(rule.id) ?? rule);
     const originalText = await readFile(path, "utf8");
-    await writeFile(path, renderPromotion(originalText, registry, ids));
+    writeRegistry(path, renderPromotion(originalText, registry, ids));
   }
   return { passed: true, gates };
 }

@@ -315,6 +315,31 @@
       "oneOff": false
     },
     {
+      "path": "tools/build/registry-shards.ts",
+      "callers": [
+        "tests/registry-shards.test.ts",
+        "tools/build/build-ecosystem-modules.ts",
+        "tools/contrib/new-rule-check.ts",
+        "tools/contrib/new-rule.ts",
+        "tools/contrib/verify.ts",
+        "tools/importers/declared-promote.ts",
+        "tools/purl/purl-audit.ts",
+        "tools/rule-checks/machine/backfill.ts",
+        "tools/rules/changed-rules.ts",
+        "tools/rules/review-trail.ts",
+        "tools/safety/canary.ts",
+        "tools/safety/promote.sh",
+        "tools/safety/route-precision.ts",
+        "tools/source-heal/index.ts",
+        "tools/sources/archive-sources.ts",
+        "tools/sources/refresh-evidence.ts",
+        "tools/sources/reverify.ts"
+      ],
+      "folder": "tools/build",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/build/verify-packed-archives.ts",
       "callers": [
         "docs/source-heal.md"
@@ -4158,6 +4183,7 @@
         "package.json#check",
         "package.json#lint:rules",
         "tests/changed-rules.test.ts",
+        "tests/registry-shards.test.ts",
         "tools/contrib/new-rule-check.ts",
         "tools/safety/checks.ts"
       ],
