@@ -7,6 +7,8 @@ permalink: /scorecard/
 
 The [release-trust roadmap](https://github.com/velella-sh/ebb/issues/669) sets a release target of 7. It recorded a score of **5** for `862a418` on 26 November 2026. The [corresponding workflow run](https://github.com/velella-sh/ebb/actions/runs/45801274882) retains a branch-protection SARIF result. The public API serves the latest run, so the check-by-check baseline below comes from the later response.
 
+As of 19 December 2026, `main` requires a pull request and passing status checks with zero required approvals. The [owner deferred mandatory approval](https://github.com/velella-sh/ebb/issues/722#issuecomment-7371561997) pending a separate identity for agent submissions. The overall score can exceed 7 while independent review remains outstanding.
+
 The weekly watcher records the [OpenSSF API response](https://api.securityscorecards.dev/projects/github.com/velella-sh/ebb) in `metrics/scorecard.json`. A dash means the engine could not score the check. The release workflow requires a public score of at least 7 and a report published in the past seven days.
 
 <!-- scorecard-table:start -->

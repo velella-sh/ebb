@@ -1,0 +1,381 @@
+{
+  "asOf": "2026-12-19",
+  "epic": 2302,
+  "milestone": {
+    "url": "https://github.com/velella-sh/ebb/milestone/6",
+    "state": "closed",
+    "closedAt": "2026-12-07T17:57:22Z",
+    "openIssues": 0,
+    "closedIssues": 4
+  },
+  "release": {
+    "tag": "v0.2.1",
+    "publishedAt": "2026-12-04T18:43:14Z",
+    "url": "https://github.com/velella-sh/ebb/releases/tag/v0.2.1",
+    "run": "https://github.com/velella-sh/ebb/actions/runs/47399013046",
+    "check": 989
+  },
+  "scope": "Open historical transfers with a demilestoned event for 0.2.1. Counts below describe these transfers at merge, separately from GitHub milestone counters.",
+  "counts": {
+    "baseline": 28,
+    "delivered": 5,
+    "needed": 7,
+    "owner": 16,
+    "closed": 8,
+    "remaining": 20
+  },
+  "issues": [
+    {
+      "issue": 385,
+      "removedAt": "2026-11-26T20:10:37Z",
+      "milestone": null,
+      "class": "owner",
+      "owner": "repository owner",
+      "outcome": "keep-open",
+      "reason": "Directory submissions and Marketplace publication still require owner action.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/pull/1222"
+      ]
+    },
+    {
+      "issue": 579,
+      "removedAt": "2026-11-26T20:10:53Z",
+      "milestone": null,
+      "class": "owner",
+      "owner": "repository owner",
+      "outcome": "keep-open",
+      "reason": "The owner must submit the server and verify its public registry entry.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/pull/1222"
+      ]
+    },
+    {
+      "issue": 580,
+      "removedAt": "2026-11-26T20:10:57Z",
+      "milestone": null,
+      "class": "owner",
+      "owner": "repository owner",
+      "outcome": "keep-open",
+      "reason": "The community submission awaits registry publication and the required backlink.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/pull/1222"
+      ]
+    },
+    {
+      "issue": 581,
+      "removedAt": "2026-11-26T20:11:00Z",
+      "milestone": null,
+      "class": "owner",
+      "owner": "repository owner",
+      "outcome": "keep-open",
+      "reason": "The maintainer deferred both curated list submissions.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/issues/581#issuecomment-7371829986"
+      ]
+    },
+    {
+      "issue": 582,
+      "removedAt": "2026-11-26T20:11:04Z",
+      "milestone": null,
+      "class": "owner",
+      "owner": "repository owner",
+      "outcome": "keep-open",
+      "reason": "Marketplace terms and the publishing release require the owner.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/pull/1222"
+      ]
+    },
+    {
+      "issue": 583,
+      "removedAt": "2026-11-26T20:11:08Z",
+      "milestone": null,
+      "class": "needed",
+      "owner": "maintainers",
+      "outcome": "keep-open",
+      "reason": "JSR is live. The export map still omits /mcp and /sbom. Verify parity after publication.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/pull/1855"
+      ]
+    },
+    {
+      "issue": 585,
+      "removedAt": "2026-11-26T20:11:15Z",
+      "milestone": null,
+      "class": "delivered",
+      "owner": "maintainers",
+      "outcome": "close",
+      "reason": "The listings table covers destinations, URLs, dates, states, skipped venues and release rechecks.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/pull/1165",
+        "https://github.com/velella-sh/ebb/pull/1222",
+        "https://github.com/velella-sh/ebb/pull/1856"
+      ]
+    },
+    {
+      "issue": 657,
+      "removedAt": "2026-12-07T17:44:39Z",
+      "milestone": "backlog",
+      "class": "delivered",
+      "owner": "maintainers",
+      "outcome": "close",
+      "reason": "The successors audit accounts for all 3064 rules with structured targets or an explicit reason. Library and MCP coverage landed with successors-all.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/pull/1810",
+        "https://github.com/velella-sh/ebb/issues/1257"
+      ]
+    },
+    {
+      "issue": 669,
+      "removedAt": "2026-12-07T17:44:52Z",
+      "milestone": "backlog",
+      "class": "needed",
+      "owner": "maintainers",
+      "outcome": "keep-open",
+      "reason": "Release verification and Scorecard 8 are recorded. Independent review policy remains open under #722.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/pull/2400"
+      ]
+    },
+    {
+      "issue": 722,
+      "removedAt": "2026-12-07T17:45:47Z",
+      "milestone": "backlog",
+      "class": "owner",
+      "owner": "repository owner",
+      "outcome": "keep-open",
+      "reason": "The main branch requires a PR and checks but zero approvals. The owner deferred mandatory approval pending a separate submission identity.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/issues/722#issuecomment-7371561997"
+      ]
+    },
+    {
+      "issue": 764,
+      "removedAt": "2026-12-07T17:46:25Z",
+      "milestone": "backlog",
+      "class": "delivered",
+      "owner": "maintainers",
+      "outcome": "close",
+      "reason": "The runtime audit has zero remaining same-component lines. Java 27 explicitly documents the older Java 25 LTS target and compatibility caveat.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/pull/1793",
+        "https://github.com/velella-sh/ebb/pull/1810"
+      ]
+    },
+    {
+      "issue": 796,
+      "removedAt": "2026-12-07T17:46:53Z",
+      "milestone": "backlog",
+      "class": "needed",
+      "owner": "maintainers",
+      "outcome": "close",
+      "reason": "The live badge returned 8. This reconciliation enables it alongside the verification and benchmark links.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/pull/2400",
+        "https://github.com/velella-sh/ebb/blob/main/README.md"
+      ]
+    },
+    {
+      "issue": 846,
+      "removedAt": "2026-12-07T17:47:39Z",
+      "milestone": "backlog",
+      "class": "needed",
+      "owner": "maintainers",
+      "outcome": "keep-open",
+      "reason": "Weekly discovery and the reviewed index exist. A real draft PR is still needed for #977.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/pull/1192",
+        "https://github.com/velella-sh/ebb/pull/2111"
+      ]
+    },
+    {
+      "issue": 851,
+      "removedAt": "2026-12-07T17:47:42Z",
+      "milestone": "backlog",
+      "class": "owner",
+      "owner": "repository owner",
+      "outcome": "keep-open",
+      "reason": "The owner deferred four proposals and kept three requests open for later decisions.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/blob/main/docs/integrations.md"
+      ]
+    },
+    {
+      "issue": 852,
+      "removedAt": "2026-12-07T17:47:46Z",
+      "milestone": "backlog",
+      "class": "owner",
+      "owner": "repository owner",
+      "outcome": "keep-open",
+      "reason": "Signed exports are available. The owner deferred both external archives until accounts are ready.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/pull/1151",
+        "https://github.com/velella-sh/ebb/pull/1221"
+      ]
+    },
+    {
+      "issue": 854,
+      "removedAt": "2026-12-07T17:47:47Z",
+      "milestone": "backlog",
+      "class": "owner",
+      "owner": "repository owner",
+      "outcome": "keep-open",
+      "reason": "The announcement was reviewed. The owner kept launch approval open.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/pull/1218",
+        "https://github.com/velella-sh/ebb/pull/1226"
+      ]
+    },
+    {
+      "issue": 873,
+      "removedAt": "2026-12-07T17:48:07Z",
+      "milestone": "backlog",
+      "class": "owner",
+      "owner": "repository owner",
+      "outcome": "keep-open",
+      "reason": "Keep Zenodo open until the owner account is ready. A stable release DOI remains unverified.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/blob/main/docs/dataset.md"
+      ]
+    },
+    {
+      "issue": 926,
+      "removedAt": "2026-12-07T17:48:54Z",
+      "milestone": "backlog",
+      "class": "delivered",
+      "owner": "maintainers",
+      "outcome": "close",
+      "reason": "Reviewed the card against the export and citation requirements. It covers rows, fields, CC BY 4.0, snapshot citations, cadence and gaps.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/pull/1151",
+        "https://github.com/velella-sh/ebb/blob/main/docs/dataset.md"
+      ]
+    },
+    {
+      "issue": 934,
+      "removedAt": "2026-12-07T17:49:02Z",
+      "milestone": "backlog",
+      "class": "owner",
+      "owner": "repository owner",
+      "outcome": "keep-open",
+      "reason": "Keep the signed mirror open until the owner account, dataset and token are configured and a release updates the page.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/pull/1221"
+      ]
+    },
+    {
+      "issue": 940,
+      "removedAt": "2026-12-07T17:49:05Z",
+      "milestone": "backlog",
+      "class": "needed",
+      "owner": "maintainers",
+      "outcome": "keep-open",
+      "reason": "Navigation links the card. Check both public versions once #873 and #934 publish.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/blob/main/docs/_data/navigation.yml"
+      ]
+    },
+    {
+      "issue": 948,
+      "removedAt": "2026-12-07T17:49:13Z",
+      "milestone": "backlog",
+      "class": "owner",
+      "owner": "repository owner",
+      "outcome": "keep-open",
+      "reason": "The owner kept OpenEoX open without authorizing a message.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/blob/main/docs/integrations.md"
+      ]
+    },
+    {
+      "issue": 953,
+      "removedAt": "2026-12-07T17:49:19Z",
+      "milestone": "backlog",
+      "class": "owner",
+      "owner": "repository owner",
+      "outcome": "keep-open",
+      "reason": "The owner kept Dependency-Track open without authorizing a message.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/blob/main/docs/integrations.md"
+      ]
+    },
+    {
+      "issue": 966,
+      "removedAt": "2026-12-07T17:49:29Z",
+      "milestone": "backlog",
+      "class": "owner",
+      "owner": "repository owner",
+      "outcome": "close",
+      "reason": "Close on owner hold pending review of the CycloneDX and Ecma TC54 text. No message was sent.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/blob/main/docs/integrations.md"
+      ]
+    },
+    {
+      "issue": 977,
+      "removedAt": "2026-12-07T17:49:40Z",
+      "milestone": "backlog",
+      "class": "needed",
+      "owner": "maintainers",
+      "outcome": "keep-open",
+      "reason": "Weekly runs use a rotating selection. No qualifying importer draft PR was found. Link the first genuine change.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/issues/977#issuecomment-7421141953",
+        "https://github.com/velella-sh/ebb/pull/2108",
+        "https://github.com/velella-sh/ebb/pull/2111"
+      ]
+    },
+    {
+      "issue": 981,
+      "removedAt": "2026-12-07T17:49:43Z",
+      "milestone": "backlog",
+      "class": "owner",
+      "owner": "repository owner",
+      "outcome": "keep-open",
+      "reason": "The owner kept Renovate open without authorizing a message.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/blob/main/docs/integrations.md"
+      ]
+    },
+    {
+      "issue": 985,
+      "removedAt": "2026-12-07T17:49:48Z",
+      "milestone": "backlog",
+      "class": "delivered",
+      "owner": "maintainers",
+      "outcome": "close",
+      "reason": "The integration table records six statuses and proposal reactions on the release date, with unsent proposals marked separately.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/pull/1217",
+        "https://github.com/velella-sh/ebb/blob/main/docs/integrations.md"
+      ]
+    },
+    {
+      "issue": 988,
+      "removedAt": "2026-12-07T17:49:50Z",
+      "milestone": "backlog",
+      "class": "owner",
+      "owner": "repository owner",
+      "outcome": "keep-open",
+      "reason": "Keep the checklist open. The owner deferred publication and venue selection.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/pull/1218",
+        "https://github.com/velella-sh/ebb/pull/1226"
+      ]
+    },
+    {
+      "issue": 989,
+      "removedAt": "2026-12-07T17:49:50Z",
+      "milestone": "backlog",
+      "class": "needed",
+      "owner": "maintainers",
+      "outcome": "close",
+      "reason": "Close the historical release check under #2369 with the published tag and public checks. Outstanding archive, review and outreach work remains separately tracked.",
+      "evidence": [
+        "https://github.com/velella-sh/ebb/releases/tag/v0.2.1",
+        "https://github.com/velella-sh/ebb/issues/989#issuecomment-7420956852",
+        "https://github.com/velella-sh/ebb/issues/989#issuecomment-7421131329",
+        "https://github.com/velella-sh/ebb/issues/989#issuecomment-7423162425"
+      ]
+    }
+  ]
+}

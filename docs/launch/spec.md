@@ -24,11 +24,11 @@ If you maintain a project, start with a declaration for one release line. If you
 ## Maintainer launch checklist
 
 - [x] The [unversioned specification](https://velella.sh/ebb/spec/) is public.
-- [ ] Verify the conformance archive, checksum and attestation from the final release candidate in [the release verification ticket](https://github.com/velella-sh/ebb/issues/989). The [SBOM profile pull request preview](https://github.com/velella-sh/ebb/actions/runs/47365595580) passed.
+- [x] The [release checks](https://github.com/velella-sh/ebb/issues/989#issuecomment-7420956852) verified the v0.2.1 conformance archive checksum and attestation.
 - [x] Both independent readers are available. [Python 0.1.1](https://github.com/velella-sh/ebb-python/releases/tag/v0.1.1) · [Go v0.1.1](https://github.com/velella-sh/ebb-go/releases/tag/v0.1.1)
 - [x] Verified the public [home page link to the specification](https://velella.sh/ebb/) and the [terminal demo](https://velella.sh/ebb/demo/spec.svg).
-- [ ] Review the [upstream outreach status](https://github.com/velella-sh/ebb/issues/985) before release. Report proposals and adoption separately.
+- [x] The [integration table](https://velella.sh/ebb/integrations/) records release-day reactions and the subsequent outreach decisions.
 - [x] The maintainer approved the announcement copy above on 4 December 2026. [Draft review](https://github.com/velella-sh/ebb/issues/982)
-- [ ] Choose the launch date and venues, and approve the copy for each selected venue.
+- [ ] Choose the launch date and venues, and approve the copy for each selected venue. On 19 December 2026 the owner kept [the launch decision](https://github.com/velella-sh/ebb/issues/988) open and deferred publication.
 
 After the owner sets the date and venues, the posting task records the baseline immediately before posting and adds the public URLs here. [Posting](https://github.com/velella-sh/ebb/issues/990) · [First 48 hours](https://github.com/velella-sh/ebb/issues/991) · [Growth snapshots](https://github.com/velella-sh/ebb/issues/992)

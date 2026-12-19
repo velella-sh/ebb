@@ -19,7 +19,7 @@
   <a href="https://jsr.io/@velella/ebb"><img alt="JSR" src="https://img.shields.io/badge/JSR-@velella%2Febb-3F6E66?logo=jsr&logoColor=white&labelColor=1F1F28&style=flat"></a>
   <!-- <a href="https://github.com/velella-sh/ebb/blob/main/lifecycle.json"><img alt="Ebb lifecycle declaration" src="https://velella.sh/ebb/api/v1/badges/declared/npm/@velella/ebb.svg"></a> -->
   <!-- <a href="https://www.bestpractices.dev/en/projects/18385"><img alt="OpenSSF Best Practices" src="https://www.bestpractices.dev/projects/18385/badge"></a> -->
-  <!-- <a href="https://scorecard.dev/viewer/?uri=github.com/velella-sh/ebb"><img alt="OpenSSF Scorecard" src="https://api.securityscorecards.dev/projects/github.com/velella-sh/ebb/badge"></a> -->
+  <a href="https://scorecard.dev/viewer/?uri=github.com/velella-sh/ebb"><img alt="OpenSSF Scorecard" src="https://api.securityscorecards.dev/projects/github.com/velella-sh/ebb/badge"></a>
 </p>
 
 ```bash
@@ -111,7 +111,7 @@ npx @velella/ebb as-of 2027-05-01 node 22.11.0 # exit 1
 - **Broad dataset:** See the [coverage report](docs/coverage-report.md) for rule counts and review evidence.
 - **Zero runtime dependencies.** Pure ESM with a packed size cap enforced by CI. See [package size](docs/SIZE.md) and [benchmark measurements](docs/benchmarks.md).
 - **Offline by default:** Complete rules ship in the package; queries run without network round-trips. See [Offline Guide](docs/offline.md).
-- **Cryptographic signing:** Updated data bundles are signed with Sigstore Cosign and verified offline. See [Data Bundles](docs/DATA.md) and [verify an Ebb release](docs/verify.md).
+- **Cryptographic signing:** Updated data bundles are signed with Sigstore Cosign and verified offline. See [Data Bundles](docs/DATA.md) and [Verify this release](docs/verify.md).
 
 ## Documentation
 
