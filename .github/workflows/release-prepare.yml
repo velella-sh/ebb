@@ -175,19 +175,19 @@ jobs:
           echo "::error::Checks did not finish on $GITHUB_SHA."
           exit 1
       - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        if: steps.version.outputs.tag == 'true' && steps.version.outputs.version == '0.2.6'
+        if: steps.version.outputs.tag == 'true' && (steps.version.outputs.version == '0.2.6' || steps.version.outputs.version == '0.2.7')
         with:
           node-version: '24'
-      - name: Require the 0.2.6 roadmap and public evidence before tagging
-        if: steps.version.outputs.tag == 'true' && steps.version.outputs.version == '0.2.6'
+      - name: Require the release roadmap and public evidence before tagging
+        if: steps.version.outputs.tag == 'true' && (steps.version.outputs.version == '0.2.6' || steps.version.outputs.version == '0.2.7')
         run: npm ci && npm run build --silent
       - name: Check the merged release candidate
-        if: steps.version.outputs.tag == 'true' && steps.version.outputs.version == '0.2.6'
+        if: steps.version.outputs.tag == 'true' && (steps.version.outputs.version == '0.2.6' || steps.version.outputs.version == '0.2.7')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           trap 'cat "$RUNNER_TEMP/readiness.md" >> "$GITHUB_STEP_SUMMARY"' EXIT
-          node dist/tools/release/ready.js v0.2.6 "$RUNNER_TEMP/readiness.md"
+          node dist/tools/release/ready.js "v${{ steps.version.outputs.version }}" "$RUNNER_TEMP/readiness.md"
       - name: Tag and start the release
         if: steps.version.outputs.tag == 'true'
         env:
