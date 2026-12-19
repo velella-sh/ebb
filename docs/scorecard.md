@@ -54,13 +54,25 @@ scorecard --local . --show-details --checks=Dangerous-Workflow,Packaging,Pinned-
 
 The local scan measures repository files. The published workflow uses GitHub's protected result-publication context on `main`. Use its commit and timestamp when comparing the [public result](https://api.securityscorecards.dev/projects/github.com/velella-sh/ebb).
 
-The remaining pin findings cover inputs beyond GitHub Action references. The Dockerfiles demonstrate older lifecycle lines or provide fixed scanner test cases. A maintenance change can lock their existing image digests while preserving those cases. Lock the standalone npm and Python installs separately; the existing command installs include temporary site tooling and integration checks that are not part of the package lockfile. The scanner integration and Trivy plugin release workflows verify the exact upstream archive against a checked-in SHA-256 digest before extraction. Derive updated pins from the checksums published with the [Trivy release](https://github.com/aquasecurity/trivy/releases/tag/v0.77.0) and the [Grype release](https://github.com/anchore/grype/releases/tag/v0.87.0). The README badge threshold remains in [#796](https://github.com/velella-sh/ebb/issues/796).
+The 19 December 2026 scan of `9c031ae` flagged eight npm commands and the Renovate Dockerfile. Consumer checks now use `npm ci` with a SHA-512 lock derived from the packed candidate. For the registry check the published integrity must also match those bytes. The Dockerfile pins the Python image digest. Renovate tests extract the tag for a local lookup without building or pulling the image.
+
+The scanner integration and Trivy plugin release workflows verify the exact upstream archive against a checked-in SHA-256 digest before extraction. Derive updated pins from the checksums published with the [Trivy release](https://github.com/aquasecurity/trivy/releases/tag/v0.77.0) and the [Grype release](https://github.com/anchore/grype/releases/tag/v0.87.0). The README badge threshold remains in [#796](https://github.com/velella-sh/ebb/issues/796).
 
 ## npm advisories
 
 On 28 November 2026, `npm audit` detected one transitively affected dependency path: the dev-only Cloudflare test emulator `miniflare@4.20260730.0` pins `sharp@0.35.2`. The advisory for bundled libheif is fixed in `0.35.4` and the one for bundled librsvg in `0.35.5`. [libheif advisory](https://github.com/lovell/sharp/security/advisories/GHSA-rgj7-g3m4-5g8c) · [librsvg advisory](https://github.com/lovell/sharp/security/advisories/GHSA-wq5f-xc86-pv6w)
 
 On 3 December 2026, the latest stable Miniflare still pinned `sharp@0.35.2` and `ws@8.21.0`. The [ws advisory](https://github.com/advisories/GHSA-37g9-w4hg-h9qr) lists `8.23.0` as the first patched 8.x release. Ebb overrides these two dependencies only under Miniflare, resolving `sharp@0.35.5` and `ws@8.23.1`. After `npm ci`, `npm audit` reported zero advisories in the npm install tree. Recheck the overrides when stable Miniflare depends on patched versions. Scorecard separately reports OSV findings across the repository. [#796](https://github.com/velella-sh/ebb/issues/796)
+
+### Findings on 19 December 2026
+
+The [public result](https://api.securityscorecards.dev/projects/github.com/velella-sh/ebb) for `9c031ae` scored 7.0. OSV-Scanner v2.7.1 reproduced all 11 advisories. The recursive scan returned no remaining findings after these changes.
+
+| Source | Resolution | Advisory IDs |
+| --- | --- | --- |
+| `django@2.2.0` in `examples/cyclonedx/bom.json` | Documented individually in the non-shipped example directory | `GHSA-76g2-x83x-73r7`, `GHSA-7cqx-w4gp-37v7`, `GHSA-c37w-4pqp-2hm7`, `GHSA-mxcg-2f2x-4q92`, `GHSA-rpcg-ffqj-qpjw`, `GHSA-x869-hccf-fv7r` |
+| `qs@6.15.1` in `package-lock.json` | Updated to 6.17.2 under typed-rest-client | `GHSA-4mjr-xmp4-gh2g`, `GHSA-6pq8-jhm2-2vcw`, `GHSA-q8mj-m7cp-5q26`, `GHSA-x5fp-wj9c-mxmx` |
+| `semver@7.7.4` in `package-lock.json` | Resolved API Extractor and Rush Stack to 7.8.6 | `GHSA-rfgr-cjwv-66j6` |
 
 ### Published finding sources
 

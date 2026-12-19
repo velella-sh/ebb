@@ -127,6 +127,8 @@ jobs:
             published_at=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json publishedAt --jq .publishedAt)
             node dist/tools/scorecard/watch.js after-release "$published_at" metrics/scorecard/after-0.2.5.json
             if [[ -f metrics/scorecard/after-0.2.5.json ]]; then
+              sed -i -E '/alt="OpenSSF Scorecard"/s|<!-- (<a .*></a>) -->|\1|' README.md
+              grep -qE '^ +<a .*alt="OpenSSF Scorecard"' README.md
               echo 'Scorecard: metrics/scorecard/after-0.2.5.json' >> "$GITHUB_STEP_SUMMARY"
             fi
           fi
@@ -155,7 +157,7 @@ jobs:
           VERSION: ${{ needs.verify.outputs.version }}
         run: |
           branch="automation/release-evidence-v$VERSION"
-          git add metrics/releases.json metrics/scorecard/
+          git add metrics/releases.json metrics/scorecard/ README.md
           git diff --cached --quiet && exit 0
           gh auth setup-git
           git switch -c "$branch"

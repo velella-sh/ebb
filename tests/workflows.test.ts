@@ -9,11 +9,7 @@ const digest = /@sha256:[a-f0-9]{64}$/;
 function checkInstalls(script: string, path: string): void {
   for (const line of script.replace(/\\\n\s*/g, " ").split("\n")) {
     if (line.trimStart().startsWith("#")) continue;
-    if (/\bnpm\s+(?:install|i|add)\b/.test(line)) {
-      // A lock-only operation installs nothing. Offline consumer tests install the exact local tarball.
-      const localTarball = /--offline\b/.test(line) && /\s"\$[^"\n]+(?:\.tgz|\$(?:archive|tgz))"?/.test(line);
-      assert.ok(line.includes("--package-lock-only") || localTarball, `${path}: ${line}`);
-    }
+    assert.doesNotMatch(line, /\bnpm\s+(?:install|i|add)\b/, `${path}: ${line}`);
     if (/\bpip(?:3)?\s+install\b/.test(line)) assert.match(line, /--require-hashes\b/, `${path}: ${line}`);
     assert.doesNotMatch(line, /\b(?:npx|go\s+install)\s/, `${path}: ${line}`);
     if (/\b(?:docker|podman)\s+(?:pull|run)\s/.test(line)) {
@@ -49,8 +45,6 @@ test("workflow dependencies and CI install commands are pinned", async () => {
     } else if (path.endsWith(".sh")) {
       checkInstalls(await readFile(path, "utf8"), path);
     } else if (path.endsWith("/Dockerfile")) {
-      // This input models a tag-only lookup in Renovate. The test never builds or pulls it.
-      if (path === "tests/renovate/fixtures/docker/Dockerfile") continue;
       for (const [, image] of (await readFile(path, "utf8")).matchAll(/^FROM\s+(\S+)/gim)) {
         if (image !== "scratch") assert.match(image!, digest, path);
       }
@@ -60,6 +54,18 @@ test("workflow dependencies and CI install commands are pinned", async () => {
         if (name) assert.match(entry.integrity, /^sha512-/, `${path}: ${name}`);
       }
     }
+  }
+});
+
+test("floating installs are rejected even in offline or lock-only steps", () => {
+  for (const run of [
+    "npm install --offline pkg",
+    "npm i --package-lock-only pkg",
+    "pip install pkg",
+    "go install pkg@latest",
+    "docker run python:3.8",
+  ]) {
+    assert.throws(() => checkWorkflow({ steps: [{ run }] }, "floating fixture"), /floating fixture/);
   }
 });
 

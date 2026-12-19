@@ -273,6 +273,15 @@
     "yaml": "^2.9.1"
   },
   "overrides": {
+    "typed-rest-client": {
+      "qs": "6.17.2"
+    },
+    "@microsoft/api-extractor": {
+      "semver": "7.8.6"
+    },
+    "@rushstack/node-core-library": {
+      "semver": "7.8.6"
+    },
     "minimatch": "^11.0.10",
     "undici": "^7.30.2",
     "miniflare": {

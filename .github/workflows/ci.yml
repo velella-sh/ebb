@@ -139,7 +139,7 @@ jobs:
           archive=$(npm run pack:release --silent -- "$RUNNER_TEMP/consumer")
           cd "$RUNNER_TEMP/consumer"
           npm init -y >/dev/null
-          npm install --offline --ignore-scripts --no-audit --no-fund "$RUNNER_TEMP/consumer/$archive"
+          bash "$GITHUB_WORKSPACE/tools/ci-pins/install-ebb.sh" "$RUNNER_TEMP/consumer/$archive"
           node --input-type=module -e '
             const { bundledRules } = await import("@velella/ebb/bundled-rules");
             const { parsePurl } = await import("@velella/ebb/purl");

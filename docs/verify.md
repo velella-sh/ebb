@@ -97,7 +97,7 @@ The [package release workflow](https://github.com/velella-sh/ebb/blob/main/.gith
 
 The [release signature audit](https://github.com/velella-sh/ebb/actions/workflows/release-signatures.yml) checks the uploaded payloads, including checksum files and reports. The `.intoto.jsonl` asset is the signed envelope from the verified Sigstore bundle, exposed in the format Scorecard's release check recognizes. Recent releases made before full attestation may have valid signatures but lack original build provenance. Signing downloaded historical bytes cannot establish how those bytes were built.
 
-For the 0.2.5 supply-chain check, the release verification workflow records `metrics/scorecard/after-0.2.5.json` once the public [Scorecard API](https://api.securityscorecards.dev/projects/github.com/velella-sh/ebb) reports a run at or after publication. If the report says the public result is pending, rerun **Verify release** with tag `v0.2.5` after the API updates. Compare the result with `metrics/scorecard/baseline-0.2.5.json`; the snapshot includes the API's reason for each check below 10.
+For the 0.2.5 supply-chain check, the release verification workflow records `metrics/scorecard/after-0.2.5.json` once the public [Scorecard API](https://api.securityscorecards.dev/projects/github.com/velella-sh/ebb) reports a run at or after publication. The same evidence pull request enables the live Scorecard badge in the README. If the report says the public result is pending, rerun **Verify release** with tag `v0.2.5` after the API updates. Compare the result with `metrics/scorecard/baseline-0.2.5.json`; the snapshot includes the API's reason for each check below 10.
 
 ## Check a release candidate
 

@@ -43,7 +43,7 @@ jobs:
           sed 's/2026-01-15/2026-02-29/' ../valid.json > '../invalid fixture.json'
           cd ..
           npm init -y >/dev/null
-          npm install --offline "$RUNNER_TEMP/$archive" --ignore-scripts --no-audit --no-fund
+          bash "$GITHUB_WORKSPACE/action-source/tools/ci-pins/install-ebb.sh" "$RUNNER_TEMP/$archive"
       - name: Verify the packed command and its exit codes
         run: |
           npm exec --offline -- ebb validate valid.json --format json > valid-report.json

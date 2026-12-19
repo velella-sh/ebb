@@ -84,3 +84,26 @@ test("scorecard CLI gate and watch modes", async () => {
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test("release evidence requires a fresh score and a reason for each shortfall", async () => {
+  const dir = await workspace();
+  try {
+    const recorded = JSON.parse(await readFile(fixture, "utf8"));
+    const output = join(dir, "after.json");
+    const args = ["after-release", recorded.date, output];
+    const stale = await run(dir, args, { ...recorded, date: "2000-01-01T00:00:00Z" });
+    assert.equal(stale.status, 0);
+    await assert.rejects(readFile(output), { code: "ENOENT" });
+    const missing = await run(dir, args, recorded);
+    assert.match(missing.stderr, /reason for every check/);
+    await assert.rejects(readFile(output), { code: "ENOENT" });
+    const checks = recorded.checks.map((check: { score: number }) =>
+      check.score < 10 ? { ...check, reason: "Fixture shortfall" } : check,
+    );
+    const current = await run(dir, args, { ...recorded, checks });
+    assert.equal(current.status, 0, current.stderr);
+    assert.deepEqual(JSON.parse(await readFile(output, "utf8")).checks, checks);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});

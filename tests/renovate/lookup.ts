@@ -92,6 +92,12 @@ export async function lookup(fixture: Fixture, config: RenovateConfig = preset, 
     const address = server.address();
     assert.ok(address && typeof address !== "string");
     await cp(resolve("tests/renovate/fixtures", fixture), directory, { recursive: true });
+    // Exercise Renovate's tag-only lookup in the temporary, never-built project.
+    // A digest would require a registry lookup outside the local lifecycle feed.
+    if (fixture === "docker") {
+      const file = join(directory, "Dockerfile");
+      await writeFile(file, (await readFile(file, "utf8")).replace(/@sha256:[a-f0-9]{64}(?=\s*$)/, ""));
+    }
     const runtimeInput = fixture === "github-actions";
     await writeFile(
       join(directory, "renovate.json"),
