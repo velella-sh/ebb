@@ -104,6 +104,7 @@ test("workflow jobs declare permissions within the inventory's reviewed limits",
       if (file === "_e2e.yml") allowed = { contents: "read" };
       if (file === "_wait-for-data.yml") allowed = { actions: "read", "pull-requests": "read" };
       // These jobs were introduced or extended after the inventory was recorded.
+      if (file === "precision.yml" && id === "audit") allowed = { contents: "read" };
       if (file === "mutation.yml" && id === "mutation") allowed = { contents: "read" };
       if (file === "ci.yml" && id === "check") allowed = { ...allowed, actions: "read" }; // Reads main's flaky-test artifact.
       if (file === "ci.yml" && id === "contracts") allowed = { contents: "read" }; // Reads published releases.

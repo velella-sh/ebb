@@ -1,0 +1,32 @@
+name: Weekly precision
+on:
+  schedule:
+    - cron: "21 3 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: weekly-precision
+
+jobs:
+  audit:
+    if: github.repository == 'velella-sh/ebb' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: npm run build --silent
+      - run: node dist/tools/precision/report.js
+      - run: node dist/tools/precision/page.js
+      - run: node dist/tools/safety/route-precision.js
+      - name: Publish the audit through the refresh gates
+        env:
+          EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
+        run: |
+          echo 'Weekly independent precision sample and reverification queue.' > "$RUNNER_TEMP/body.md"
+          bash tools/safety/publish-refresh.sh precision "$RUNNER_TEMP/body.md"

@@ -14,6 +14,64 @@ Agreement means the same day. When at least one source provides a month or year,
 
 An endoflife.date value never becomes evidence for an Ebb rule. Each disagreement is reviewed using the vendor's statement. The raw report preserves both values and identifies the Ebb rules and sources behind its date.
 
+<!-- precision:start -->
+
+## Weekly precision
+
+Audit date 2026-12-19 · [Download the sample and results](https://github.com/velella-sh/ebb/blob/main/metrics/precision/2026-12-19.json)
+
+Precision counts independent confirmations divided by all sampled rules. Unverified rules remain in the denominator. We use a weekly seed to sample up to 97 entries per importer, targeting ±10 percentage points at 95% confidence. Smaller groups use every rule. Intervals use the Wilson method.
+
+After four weekly samples, the lower bound of their pooled interval becomes the minimum for new rules from that importer. Existing rules stay available. Two consecutive weeks with disagreements trigger the importer safety switch.
+
+| Importer | Sample | Precision | 95% interval | Disagreements | Unverified |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| actions-archived | 48 | 0.0% | 0.0% to 7.4% | 0 | 48 |
+| android-1 | 1 | 0.0% | 0.0% to 79.3% | 0 | 1 |
+| aws-rds | 17 | 52.9% | 31.0% to 73.8% | 2 | 6 |
+| container-official-images | 4 | 0.0% | 0.0% to 49.0% | 0 | 4 |
+| dart-1 | 1 | 0.0% | 0.0% to 79.3% | 0 | 1 |
+| database-1 | 5 | 100.0% | 56.6% to 100.0% | 0 | 0 |
+| database-2 | 18 | 0.0% | 0.0% to 17.6% | 0 | 18 |
+| distro-alpine | 3 | 100.0% | 43.8% to 100.0% | 0 | 0 |
+| distro-debian | 2 | 0.0% | 0.0% to 65.8% | 0 | 2 |
+| distro-packages | 97 | 0.0% | 0.0% to 3.8% | 0 | 97 |
+| distro-ubuntu | 1 | 100.0% | 20.7% to 100.0% | 0 | 0 |
+| dotnet-1 | 6 | 0.0% | 0.0% to 39.0% | 0 | 6 |
+| dotnet-2 | 97 | 16.5% | 10.4% to 25.1% | 0 | 81 |
+| endoflife-date | 21 | 9.5% | 2.7% to 28.9% | 0 | 19 |
+| go-2 | 97 | 67.0% | 57.2% to 75.6% | 4 | 28 |
+| helm-deprecated | 40 | 0.0% | 0.0% to 8.8% | 0 | 40 |
+| java-2 | 5 | 100.0% | 56.6% to 100.0% | 0 | 0 |
+| kubernetes-2 | 8 | 0.0% | 0.0% to 32.4% | 0 | 8 |
+| kubernetes-gates | 97 | 0.0% | 0.0% to 3.8% | 0 | 97 |
+| managed-aws-database | 97 | 10.3% | 5.7% to 17.9% | 10 | 77 |
+| managed-aws-kubernetes | 7 | 100.0% | 64.6% to 100.0% | 0 | 0 |
+| managed-azure-database | 13 | 53.8% | 29.1% to 76.8% | 0 | 6 |
+| managed-azure-kubernetes | 1 | 0.0% | 0.0% to 79.3% | 0 | 1 |
+| managed-google-kubernetes | 12 | 0.0% | 0.0% to 24.3% | 9 | 3 |
+| manual | 97 | 4.1% | 1.6% to 10.1% | 0 | 93 |
+| nodejs-schedule | 7 | 100.0% | 64.6% to 100.0% | 0 | 0 |
+| npm-deprecated | 97 | 51.5% | 41.7% to 61.2% | 12 | 35 |
+| npm-deprecated-versions | 97 | 95.9% | 89.9% to 98.4% | 0 | 4 |
+| osv | 2 | 0.0% | 0.0% to 65.8% | 0 | 2 |
+| php-2 | 97 | 97.9% | 92.8% to 99.4% | 2 | 0 |
+| pypi-inactive | 27 | 44.4% | 27.6% to 62.7% | 1 | 14 |
+| pypi-status | 22 | 0.0% | 0.0% to 14.9% | 0 | 22 |
+| python-release-cycle | 1 | 0.0% | 0.0% to 79.3% | 0 | 1 |
+| runner-images | 18 | 0.0% | 0.0% to 17.6% | 0 | 18 |
+| rust-1 | 1 | 0.0% | 0.0% to 79.3% | 0 | 1 |
+| rust-2 | 4 | 100.0% | 51.0% to 100.0% | 0 | 0 |
+| serverless-1 | 26 | 100.0% | 87.1% to 100.0% | 0 | 0 |
+| serverless-2 | 25 | 0.0% | 0.0% to 13.3% | 0 | 25 |
+| shell-1 | 2 | 0.0% | 0.0% to 65.8% | 0 | 2 |
+| terraform-1 | 10 | 0.0% | 0.0% to 27.8% | 0 | 10 |
+| terraform-3 | 5 | 0.0% | 0.0% to 43.4% | 0 | 5 |
+| vendor-rds-postgres | 1 | 0.0% | 0.0% to 79.3% | 1 | 0 |
+| vendor-sles | 1 | 0.0% | 0.0% to 79.3% | 0 | 1 |
+
+<!-- precision:end -->
+
 ## Weekly data safety
 
 The safety summary covers automatic registry changes during the previous seven days and the current importer switches. The [JSON summary](https://velella.sh/ebb/accuracy/safety.json) accompanies this page.
