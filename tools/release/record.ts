@@ -112,7 +112,7 @@ async function main(args: string[]): Promise<void> {
     ],
     recordedAt: new Date().toISOString(),
   };
-  if (version === "0.2.6" || version === "0.2.7") {
+  if (version === "0.2.6" || version === "0.2.7" || version === "0.2.8") {
     const directory = process.env.EBB_VERIFICATION_DIR;
     const dangerousWorkflow = score?.checks.find((c) => c.name === "Dangerous-Workflow")?.score;
     if (!score || score.score < 7 || dangerousWorkflow !== 10) throw Error("Missing passing post-release Scorecard");
@@ -123,7 +123,7 @@ async function main(args: string[]): Promise<void> {
     const ci = JSON.parse(verification.acceptance.find((r: { key: string }) => r.key === "tests-tidy-6").detail);
     if (!verification.ok || !readiness.ready || readiness.version !== version || ci.mainCI.commit !== commit)
       throw Error("Release verification does not match tag");
-    if (version === "0.2.7") {
+    if (version === "0.2.7" || version === "0.2.8") {
       const candidate = load("candidate");
       const readers = load("readers");
       for (const report of [candidate, { ...verification, readers }]) {
@@ -141,22 +141,43 @@ async function main(args: string[]): Promise<void> {
           if (!(reader.pass > 0) || reader.fail !== 0) throw Error("Missing passing reader " + name);
         }
       }
-      const audit = JSON.parse(readFileSync("metrics/precision/2026-12-19.json", "utf8"));
-      const precisionByImporter = audit.groups.map(
-        ({
-          importer,
-          size,
-          precision,
-          interval,
-        }: {
-          importer: string;
-          size: number;
-          precision: number;
-          interval: number[];
-        }) => ({ importer, size, precision, interval }),
-      );
+      if (version === "0.2.8") {
+        if (candidate.tarballSha256 !== evidence.tarballSha256)
+          throw Error("Candidate archive differs from the release");
+        if (candidate.dataTag !== "data-v" + dataVersion || !ci.site)
+          throw Error("Missing matching data release or site deployment");
+        evidence.ciLinks.push(ci.site);
+        const reports = await audits();
+        if (!reports[0]?.baseline) throw Error("Missing 0.2.7 precision comparison");
+        const deadlines = JSON.parse(readFileSync("metrics/deadlines/precision.json", "utf8"));
+        const review = JSON.parse(readFileSync("metrics/milestones/0.2.8.json", "utf8"));
+        Object.assign(evidence, {
+          precisionByImporter: comparison(reports),
+          precisionDate: reports.at(-1)!.date,
+          deadlines: { baseline: deadlines.baseline.totals, candidate: deadlines.candidate.totals },
+          canary: review.canary,
+          decision: `${server}/${repository}/blob/${commit}/DECISIONS.md#depth-first-roadmap-review`,
+          review: "https://velella.sh/ebb/depth-review/",
+        });
+      } else {
+        const audit = JSON.parse(readFileSync("metrics/precision/2026-12-19.json", "utf8"));
+        const precisionByImporter = audit.groups.map(
+          ({
+            importer,
+            size,
+            precision,
+            interval,
+          }: {
+            importer: string;
+            size: number;
+            precision: number;
+            interval: number[];
+          }) => ({ importer, size, precision, interval }),
+        );
+        Object.assign(evidence, { precisionByImporter, precisionDate: audit.date });
+      }
       evidence.ciLinks.push(candidate.run);
-      Object.assign(evidence, { candidate, readers, precisionByImporter, precisionDate: audit.date });
+      Object.assign(evidence, { candidate, readers });
     }
     evidence.ciLinks.push(ci.mainCI.run);
     Object.assign(evidence, {
@@ -167,11 +188,6 @@ async function main(args: string[]): Promise<void> {
       assets: { software: load(tag), data: load("data-v" + dataVersion) },
       dangerousWorkflow,
     });
-  }
-  if (version === "0.2.8") {
-    const reports = await audits();
-    if (!reports[0]?.baseline) throw Error("Missing 0.2.7 precision comparison");
-    Object.assign(evidence, { precisionByImporter: comparison(reports), precisionDate: reports.at(-1)!.date });
   }
   writeFileSync(reportOut, reportFor(evidence));
   const integrations = metricItems(await readFile("metrics/growth/integrations.json", "utf8")) as { status: string }[];

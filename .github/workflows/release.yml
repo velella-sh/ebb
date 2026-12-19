@@ -107,8 +107,19 @@ jobs:
             echo "commit=$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)"
           } >> "$GITHUB_OUTPUT"
 
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+        if: github.event_name != 'pull_request' && steps.pack.outputs.version == '0.2.8'
+      - name: Verify the signed data release before publishing
+        if: github.event_name != 'pull_request' && steps.pack.outputs.version == '0.2.8'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          data_tag=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --limit 50 --json tagName --jq '[.[].tagName | select(startswith("data-v"))] | first')
+          node dist/tools/scorecard/release-signatures.js verify-provenance "$GITHUB_REPOSITORY" "$data_tag"
+          echo "DATA_TAG=$data_tag" >> "$GITHUB_ENV"
+
       - name: Run the roadmap against the exact release archive
-        if: github.event_name != 'pull_request' && (steps.pack.outputs.version == '0.2.6' || steps.pack.outputs.version == '0.2.7')
+        if: github.event_name != 'pull_request' && (steps.pack.outputs.version == '0.2.6' || steps.pack.outputs.version == '0.2.7' || steps.pack.outputs.version == '0.2.8')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -231,17 +242,18 @@ jobs:
           jq -e '.pass > 0 and .fail == 0 and .skipped == 0' "$assets/distribution-results.json"
 
       - name: Replay the conformance archive with all three readers
-        if: steps.pack.outputs.version == '0.2.7'
+        if: (steps.pack.outputs.version == '0.2.7' || steps.pack.outputs.version == '0.2.8')
         uses: ./.github/actions/release-readers
         with:
           directory: ${{ runner.temp }}/npm-release
           version: ${{ steps.pack.outputs.version }}
       - name: Preserve candidate acceptance and reader evidence
-        if: github.event_name != 'pull_request' && steps.pack.outputs.version == '0.2.7'
+        if: github.event_name != 'pull_request' && (steps.pack.outputs.version == '0.2.7' || steps.pack.outputs.version == '0.2.8')
         run: |
-          jq -n --slurpfile cases "$RUNNER_TEMP/candidate.json" --slurpfile readers "$RUNNER_TEMP/readers.json" \
+          sha=$(sha256sum "$RUNNER_TEMP/npm-release/velella-ebb-${TAG#v}.tgz" | cut -d' ' -f1)
+          jq -n --arg sha "$sha" --arg data "${DATA_TAG:-}" --slurpfile cases "$RUNNER_TEMP/candidate.json" --slurpfile readers "$RUNNER_TEMP/readers.json" \
             --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
-            '{run:$run, acceptance:$cases[0], readers:$readers[0]}' > "$RUNNER_TEMP/npm-release/candidate-$TAG.json"
+            '{run:$run, dataTag:$data, tarballSha256:$sha, acceptance:$cases[0], readers:$readers[0]}' > "$RUNNER_TEMP/npm-release/candidate-$TAG.json"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
@@ -289,7 +301,7 @@ jobs:
           tarball="velella-ebb-$VERSION.tgz"
           cd npm-release
           files=("$tarball" "$tarball.sha256" "size-and-scale-$VERSION.json")
-          if [[ "$VERSION" == 0.2.7 ]]; then files+=("candidate-$TAG.json"); fi
+          if [[ "$VERSION" == 0.2.[78] ]]; then files+=("candidate-$TAG.json"); fi
           for file in "${files[@]}"; do
             gh attestation verify "$file" --bundle "$BUNDLE" \
               --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml" \
@@ -460,6 +472,14 @@ jobs:
           cat > "$notes" <<'EOF'
           See the [canonical PURL migration note](https://velella.sh/ebb/migration-canonical-purls/) for identifier compatibility.
           EOF
+          if [[ "$VERSION" == 0.2.8 ]]; then
+            cat >> "$notes" <<'EOF'
+
+          Ebb 0.2.8 corrects Maven qualifier matching, refines deadlines and successor guidance, and improves the CLI and MCP evidence returned to consumers.
+
+          See the [migration guides](https://velella.sh/ebb/migrations/), [importer precision](https://velella.sh/ebb/accuracy/) and [roadmap review](https://velella.sh/ebb/depth-review/). The [owner decision](https://github.com/velella-sh/ebb/blob/v0.2.8/DECISIONS.md#depth-first-roadmap-review) keeps existing coverage the default priority while allowing evidence-backed expansion.
+          EOF
+          fi
           if [[ "$VERSION" == 0.2.3 ]]; then
             cat >> "$notes" <<'EOF'
 

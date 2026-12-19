@@ -107,7 +107,7 @@ function main(args: string[]): void {
   const clean = mkdtempSync(join(tmpdir(), "ebb-verify-"));
   spawnSync("npm", ["init", "-y"], { cwd: clean, stdio: "ignore" });
   const outcome = verify(steps(version, repository, `v${version}`, clean), exec);
-  if ((version === "0.2.6" || version === "0.2.7") && outcome.ok) {
+  if ((version === "0.2.6" || version === "0.2.7" || version === "0.2.8") && outcome.ok) {
     const acceptance = JSON.parse(readFileSync(join(clean, "acceptance.json"), "utf8"));
     Object.assign(outcome, { acceptance });
   }
