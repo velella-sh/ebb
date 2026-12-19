@@ -8,8 +8,8 @@ function rows(report: Report) {
   return report.groups.map((g) => [
     g.importer,
     String(g.size),
-    pct(g.precision),
-    g.interval.map(pct).join(" to "),
+    g.size ? pct(g.precision) : "—",
+    !g.size ? "—" : g.interval.map(pct).join(" to "),
     String(g.disagreements.length),
     String(g.unverified.length),
   ]);

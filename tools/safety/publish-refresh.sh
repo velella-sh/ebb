@@ -4,7 +4,7 @@ set -euo pipefail
 
 category=$1
 body=$2
-[[ "$GITHUB_REF" == refs/heads/main && "$category" =~ ^(precision|transitions|reverify|source-heal|vendor-drift|review-trail)(-[a-z0-9-]+)?$ ]]
+[[ "$GITHUB_REF" == refs/heads/main && "$category" =~ ^(contrib|precision|transitions|reverify|source-heal|vendor-drift|review-trail)(-[a-z0-9-]+)?$ ]]
 git diff --quiet && exit 0
 : "${EBB_AUTOMATION_TOKEN:?Set EBB_DATA_AUTOMATION_TOKEN to publish refresh changes}"
 export GH_TOKEN="$EBB_AUTOMATION_TOKEN" GH_REPO="$GITHUB_REPOSITORY"
@@ -20,7 +20,7 @@ gh api "repos/$GH_REPO/rules/branches/main" | jq -e '
 ' >/dev/null
 
 # Only the evidence, its associated cases, release notes, and reviewed data may be published.
-if [[ "$category" == precision ]]; then git add -- docs/accuracy.md metrics/precision; fi
+if [[ "$category" == precision ]]; then git add -- docs/accuracy.md metrics/precision metrics/contrib; fi
 git add -- registry cases DATA-CHANGELOG.md tools/rule-checks tools/vendor-drift/locators.json
 if [ -d metrics/refresh ]; then git add -- metrics/refresh; fi
 git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \

@@ -1,0 +1,108 @@
+name: Verify contribution
+on:
+  workflow_run:
+    workflows: [Inspect contribution]
+    types: [completed]
+  schedule:
+    - cron: "37 5 * * *"
+permissions:
+  contents: read
+  pull-requests: read
+  actions: read
+  issues: read
+
+concurrency:
+  group: contrib-merge
+  cancel-in-progress: false
+
+jobs:
+  candidates:
+    if: >-
+      github.repository == 'velella-sh/ebb' &&
+      (github.event_name == 'schedule' ||
+      (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      list: ${{ steps.find.outputs.list }}
+    steps:
+      - id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          # The roadmap opens automatic merges only after the v0.2.5 milestone closes.
+          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/milestones/12" --jq .state)" != closed ]]; then
+            echo 'list=[]' >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          list=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?base=main&state=open&per_page=100" |
+            jq -cs 'add | map(select(.head.repo.fork and (.draft|not) and (env.HEAD_SHA=="" or .head.sha==env.HEAD_SHA)) | {number,sha:.head.sha})')
+          echo "list=$list" >> "$GITHUB_OUTPUT"
+
+  verify:
+    needs: candidates
+    if: needs.candidates.outputs.list != '[]'
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        pr: ${{ fromJSON(needs.candidates.outputs.list) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+      pull-requests: read
+      actions: read
+      checks: write
+      statuses: read
+    env:
+      PR: ${{ matrix.pr.number }}
+      HEAD_SHA: ${{ matrix.pr.sha }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          package-manager-cache: "false"
+      - run: npm run build --silent
+      - id: inspect
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: node dist/tools/contrib/merge.js inspect
+      - name: Report on the exact submission
+        if: always() && steps.inspect.outcome != 'skipped'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RESULT: ${{ steps.inspect.outcome }}
+        run: node dist/tools/contrib/merge.js report
+      - name: Wait for repository checks
+        if: steps.inspect.outputs.eligible == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh pr checks "$PR" --required --watch --fail-fast
+      - id: merge
+        if: steps.inspect.outputs.eligible == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
+        run: node dist/tools/contrib/merge.js publish
+      - name: Prepare bot provenance on updated main
+        if: steps.merge.outputs.merged
+        env:
+          MERGED: ${{ steps.merge.outputs.merged }}
+        run: |
+          git fetch --no-tags origin main
+          git switch --detach FETCH_HEAD
+          npm run build --silent
+          node dist/tools/contrib/stamp.js
+      - name: Publish the gated follow-up
+        if: steps.merge.outputs.merged
+        env:
+          EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
+        run: |
+          echo "Record contribution verification for #$PR." > "$RUNNER_TEMP/body.md"
+          bash tools/safety/publish-refresh.sh "contrib-$PR" "$RUNNER_TEMP/body.md"

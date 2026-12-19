@@ -27,6 +27,14 @@ A rule is accepted when the required evidence gates and CI safety checks pass. A
 
 If the source is vague about versions, the event, or a date, open an issue instead of guessing.
 
+## Automatic review for outside forks
+
+Automatic merges start when the v0.2.5 milestone closes. Open a ready PR against main that changes only existing `registry/<ecosystem>.json` files. Keep the registry metadata and existing IDs intact. Submit additions or corrections with a passing review trail. The matching cases and evidence needed for offline replay must already exist on main. When a change needs new cases, a new source, a removal or code, include the necessary files and use ordinary review.
+
+The verifier checks the entire diff, refreshes the reviewed source and archive URLs, and reruns evidence, change limits, accuracy and canary checks. A failed or unavailable source leaves the PR open. Inspect **Contribution evidence**, correct the issue and push again. Each new head requires fresh verification.
+
+The rolling seven-day allowance is five rules per GitHub account, reduced to one after a rollback or precision disagreement. Over-limit submissions stay open for daily retry. Split a batch larger than your entire allowance. Once the checks pass, the bot merges the verified SHA and opens a gated provenance follow-up. Weekly results and the [first independent fork check](metrics/contrib/acceptance.md) are recorded under `metrics/contrib/`.
+
 ## Code path
 
 Contributors and autonomous agents working on library or tool code should follow [AGENTS.md](AGENTS.md):

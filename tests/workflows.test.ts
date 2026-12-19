@@ -116,8 +116,19 @@ test("workflow jobs declare permissions within the inventory's reviewed limits",
       if (file === "_wait-for-data.yml") allowed = { actions: "read", "pull-requests": "read" };
       // These jobs were introduced or extended after the inventory was recorded.
       // Read the run's job links and the checked-in metrics template.
+      if (file === "contrib-verify.yml" && id === "inspect") allowed = { contents: "read" };
+      if (file === "contrib-merge.yml" && ["candidates", "verify"].includes(id))
+        allowed = {
+          contents: "read",
+          actions: "read",
+          "pull-requests": "read",
+          checks: id === "verify" ? "write" : "none",
+          statuses: id === "verify" ? "read" : "none",
+          issues: id === "candidates" ? "read" : "none",
+        };
       if (file === "schedule.yml" && id === "release-check") allowed = { contents: "read", actions: "read" };
-      if (file === "precision.yml" && id === "audit") allowed = { contents: "read" };
+      if (file === "precision.yml" && id === "audit")
+        allowed = { contents: "read", checks: "read", "pull-requests": "read" };
       if (file === "mutation.yml" && id === "mutation") allowed = { contents: "read" };
       if (file === "ci.yml" && id === "check") allowed = { ...allowed, actions: "read" }; // Reads main's flaky-test artifact.
       if (file === "ci.yml" && id === "contracts") allowed = { contents: "read" }; // Reads published releases.
@@ -176,4 +187,37 @@ test("selection publishers use the artifact produced by their own acquisition jo
       file,
     );
   }
+});
+
+function safeCheckout(workflow: Workflow) {
+  for (const job of Object.values(workflow.jobs)) {
+    if (!Object.values(job.permissions ?? workflow.permissions ?? {}).includes("write")) continue;
+    for (const step of (job as { steps?: { uses?: string; with?: { ref?: string } }[] }).steps ?? []) {
+      if (!step.uses?.startsWith("actions/checkout@")) continue;
+      const ref = step.with?.ref;
+      if (ref) assert.doesNotMatch(ref, /pull_request.*head|head_ref|head_sha|refs\/pull\/|matrix\.pr/i);
+      else if ("pull_request" in (workflow as Workflow & { on: object }).on) {
+        const permissions = job.permissions ?? workflow.permissions!;
+        // CodeQL needs SARIF upload permission. It cannot write repository contents or PRs.
+        if (Object.entries(permissions).every(([scope, value]) => value !== "write" || scope === "security-events"))
+          continue;
+        assert.match(
+          (job as { if?: string }).if ?? "",
+          /github.event_name != 'pull_request'|github.event_name == '(push|workflow_dispatch)'|github.ref == 'refs\/heads\/main'|needs.period.outputs.publish == 'true'/,
+        );
+      }
+    }
+  }
+}
+test("write-enabled jobs never check out pull request heads", async () => {
+  for (const file of await readdir(".github/workflows")) {
+    if (file.endsWith(".yml")) safeCheckout(parse(await readFile(".github/workflows/" + file, "utf8")));
+  }
+  assert.throws(() =>
+    safeCheckout(
+      parse(
+        "permissions: {contents: write}\njobs:\n  bad:\n    steps:\n      - uses: actions/checkout@v7\n        with:\n          ref: ${{ github.event.pull_request.head.sha }}",
+      ),
+    ),
+  );
 });

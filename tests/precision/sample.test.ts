@@ -14,3 +14,21 @@ test("95% +/-10pp, census of small groups, independent of input order", async ()
   );
   assert.ok(interval(48, 97)[1]! < 0.6);
 });
+
+test("outside submissions have an independent cohort even before the first merge", () => {
+  assert.deepEqual(sample([], "week"), [{ importer: "contrib", population: 0, rules: [] }]);
+  const groups = sample(
+    [
+      { id: "a", provenance: { importer: "contrib" } },
+      { id: "b", provenance: { importer: "go-2" } },
+    ] as Awaited<ReturnType<typeof registryRules>>,
+    "week",
+  );
+  assert.deepEqual(
+    groups.map((g) => [g.importer, g.rules.map((r) => r.id)]),
+    [
+      ["contrib", ["a"]],
+      ["go-2", ["b"]],
+    ],
+  );
+});

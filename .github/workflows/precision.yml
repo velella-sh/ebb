@@ -6,6 +6,8 @@ on:
 
 permissions:
   contents: read
+  checks: read
+  pull-requests: read
 
 concurrency: weekly-precision
 
@@ -22,6 +24,9 @@ jobs:
       - uses: ./.github/actions/setup
       - run: npm run build --silent
       - run: node dist/tools/precision/report.js
+      - run: node dist/tools/contrib/weekly.js
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: node dist/tools/precision/page.js
       - run: node dist/tools/safety/route-precision.js
       - name: Publish the audit through the refresh gates

@@ -16,8 +16,8 @@ export function summarize(importer: string, population: number, results: Map<str
     population,
     ids,
     size,
-    precision: successes / size,
-    interval: interval(successes, size),
+    precision: size ? successes / size : 0,
+    interval: size ? interval(successes, size) : [0, 1],
     disagreements: matching("disagree"),
     unverified: matching("unverified"),
   };

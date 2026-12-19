@@ -30,6 +30,10 @@ npm run bench       # Run performance benchmarks
 - Add cases in `cases/<ecosystem>.json`: one version the rule matches, one it does not.
 - Never rename a rule `id`.
 
+## Outside fork submissions
+
+Follow [automatic review](CONTRIBUTING.md#automatic-review-for-outside-forks) for registry-only changes with existing evidence and cases. The rolling seven-day limit is five rules per account, one after a rollback or precision disagreement. Leave deferred PRs open. Fix failing evidence before resubmitting. Keep privileged steps on trusted code and never execute files from an outside submission.
+
 ## The "Do Not" List
 
 - **One issue = one pull request:** Do not bundle multiple unrelated features or bug fixes into a single PR.

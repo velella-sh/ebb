@@ -16,7 +16,18 @@ function versions(rule: Rule, rows: Flag[]): Verdict {
 }
 
 export async function verifyRegistry(rule: Rule, read: Read): Promise<Verdict | undefined> {
-  const owner = rule.provenance.importer;
+  // Select an independent verifier without changing the sampling cohort.
+  const type = rule.purl.slice(4).split("/")[0]!;
+  const byType: Record<string, string> = {
+    npm: "npm-deprecated",
+    golang: "go-2",
+    cargo: "rust-2",
+    nuget: "dotnet-2",
+    composer: "php-2",
+    pypi: "pypi-status",
+    maven: "java-2",
+  };
+  const owner = rule.provenance.importer === "contrib" ? byType[type] : rule.provenance.importer;
   const name = decodeURIComponent(rule.purl.replace(/^pkg:[^/]+\//, ""));
   const source = rule.sources[0]!.url;
   const compare = (range: string, successor?: string, event = "deprecated"): Verdict =>
