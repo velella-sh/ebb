@@ -30,6 +30,7 @@ test("trusted entrypoint closes only the newer outsider issue and links the orig
  if(path==="issues")return Response.json([item,older]);
  if(path==="issues/7")return Response.json(older);
  if(path==="issues/12")return Response.json(item);
+ if(path==="issues/2338"||path==="issues/2370")return Response.json({state:"open",body:"ebb-roadmap:0.2.6:"});
  throw Error("unexpected request "+path);
  };
  await import(${JSON.stringify(entry)});
@@ -39,6 +40,11 @@ test("trusted entrypoint closes only the newer outsider issue and links the orig
       { cwd: dir, encoding: "utf8", env: { GITHUB_EVENT_PATH: "event.json" } },
     );
     const writes = JSON.parse(output);
+    assert.deepEqual(
+      writes.slice(2).map((w: string[]) => w[0]),
+      ["issues/2338/comments", "issues/2370/comments"],
+    );
+    assert.match(writes[3][2].body, /issues\/12#issuecomment-55/);
     assert.equal(writes[0][0], "issues/12/comments");
     assert.match(writes[0][2].body, /#7/);
     assert.deepEqual(writes[1], [
