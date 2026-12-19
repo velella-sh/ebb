@@ -19,14 +19,14 @@ severity, dates or replacement accuracy.
 
 ## Corpus and dispositions
 
-- **Source** — The [30 reviewed findings](../tools/repo-scan/reviews/2026-12-05.json)
+- **Source** — The [30 reviewed findings](../../tools/repo-scan/reviews/2026-12-05.json)
   from [#1538](https://github.com/velella-sh/ebb/issues/1538) retain the commits,
-  paths and rule IDs in the [scan sample](../tools/repo-scan/canary-sample.json).
+  paths and rule IDs in the [scan sample](../../tools/repo-scan/canary-sample.json).
   All 23 distinct package versions had a nonempty `versions[version].deprecated`
   in their registry.npmjs.org package documents on the measurement day. Keep
   all warnings. The 27 development-only findings and three production findings
   describe dependency scope, which check() does not infer.
-- **Identity** — Four [pinned actions](../tests/action-canary/pinned-action-refs.json)
+- **Identity** — Four [pinned actions](../../tests/action-canary/pinned-action-refs.json)
   from astral-sh/uv and psf/requests extend the original sample. All four stay
   clear. A synthetic scoped @example/uuid must also stay clear at the same
   version that triggers a warning for unscoped uuid.
@@ -40,7 +40,7 @@ severity, dates or replacement accuracy.
 
 The GitHub issue search for “false positive” and “false-positive” returned
 the epic, its three tasks and #1538. No additional user reproductions surfaced.
-The [precision audit](../metrics/precision/2026-12-19.json) lists 41 disagreements
+The [precision audit](2026-12-19.json) lists 41 disagreements
 by ID and 776 unverified entries across 1,238 sampled rules. Keep unverified
 entries out of the denominator for lack of independent confirmation. The
 following dispositions cover each disagreement by its audit group.
@@ -54,7 +54,7 @@ following dispositions cover each disagreement by its audit group.
 ## Replay
 
 From a clean checkout with dependencies installed, use two empty sibling
-directories and the compiled [corpus](../tests/check/false-positive-corpus.ts).
+directories and the compiled [corpus](../../tests/check/false-positive-corpus.ts).
 The regular test suite asserts zero candidate failures.
 
 ```sh
