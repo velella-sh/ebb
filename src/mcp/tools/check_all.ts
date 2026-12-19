@@ -32,7 +32,7 @@ export const checkAllTool: McpTool = {
   definition: {
     name: "check_all",
     description:
-      'Call before installing or auditing multiple packages or dependencies in batch. Checks each against known end-of-life and deprecation dates. Example: {"items":["pkg:npm/request@2.88.2","node@18.0.0"]}.',
+      'Call to audit multiple versions. Supply versioned PURLs or objects with purl and version. Results preserve input order, including individual errors. Example: {"items":["pkg:npm/request@2.88.2",{"purl":"node","version":"18.0.0"}]}.',
     inputSchema: {
       type: "object",
       properties: {

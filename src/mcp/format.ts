@@ -1,13 +1,13 @@
 import { errorDetails, errorText } from "../errors.js";
 import type { McpToolResult } from "./types.js";
-import { existsSync, readdirSync, readFileSync } from "node:fs";
-import { resolve } from "node:path";
+import { endOfLifeMonthFromRule } from "../check-core.js";
+import { canonicalRuleUrl } from "../site-routes.js";
 import type { CheckAllEntry, CheckAllResult, CheckMatch, CheckResult } from "../index.js";
 import { sourcesOf } from "../index.js";
 import { confidenceOf, type RuleConfidence } from "../confidence.js";
 import type { RegistryV2Rule } from "../registry.js";
 import { dataStatus } from "../data-status.js";
-import { findPackageFileSync } from "../package-files.js";
+import { loadEcosystemSync } from "../data/load.js";
 
 export interface FormattedMatch extends CheckMatch {
   reviewer: string | null;
@@ -40,92 +40,48 @@ export function withLifecycleFields<T extends Pick<FormattedCheckResult, "matche
   };
 }
 
-interface IndexedRuleMeta {
-  reviewer: string | null;
-  reviewedAt: string | null;
-  confidence?: RuleConfidence | undefined;
-  confidenceNote?: string | null | undefined;
+// Use the same decoded registries as the queries, including packed data.
+// Key by the loaded array so changing the active dataset invalidates the index.
+const byId = new WeakMap<readonly RegistryV2Rule[], Map<string, RegistryV2Rule>>();
+
+export function evidenceRule(ecosystem: string, id: string) {
+  const rules = loadEcosystemSync(ecosystem);
+  let index = byId.get(rules);
+  if (!index) {
+    index = new Map(rules.map((rule) => [rule.id, rule]));
+    byId.set(rules, index);
+  }
+  return index.get(id);
 }
 
-let provenanceIndex: Map<string, IndexedRuleMeta> | undefined;
-
-function buildProvenanceIndex(): Map<string, IndexedRuleMeta> {
-  if (provenanceIndex !== undefined) {
-    return provenanceIndex;
-  }
-
-  const index = new Map<string, IndexedRuleMeta>();
-  const candidates = [
-    resolve(process.cwd(), "registry"),
-    resolve(process.cwd(), "../../registry"),
-    resolve(process.cwd(), "../../../registry"),
-  ];
-
-  let regDir = "";
-  for (const cand of candidates) {
-    if (existsSync(cand)) {
-      regDir = cand;
-      break;
-    }
-  }
-
-  if (!regDir) {
-    try {
-      regDir = findPackageFileSync("registry", import.meta.url);
-    } catch {
-      // A custom loader may provide rules without an on-disk registry.
-    }
-  }
-
-  if (regDir) {
-    const files = readdirSync(regDir).filter((f) => f.endsWith(".json") && !f.includes("lock") && !f.includes("shas"));
-    for (const file of files) {
-      try {
-        const content = readFileSync(resolve(regDir, file), "utf8");
-        const data = JSON.parse(content) as { rules?: Array<Record<string, unknown>> };
-        for (const rule of data.rules ?? []) {
-          const ruleId = typeof rule.id === "string" ? rule.id : "";
-          if (ruleId) {
-            const prov =
-              typeof rule.provenance === "object" && rule.provenance !== null
-                ? (rule.provenance as { reviewer?: string; reviewedAt?: string })
-                : undefined;
-            index.set(ruleId, {
-              reviewer: prov?.reviewer ?? null,
-              reviewedAt: prov?.reviewedAt ?? null,
-              confidence: typeof rule.confidence === "string" ? (rule.confidence as RuleConfidence) : undefined,
-              confidenceNote: typeof rule.confidenceNote === "string" ? rule.confidenceNote : null,
-            });
-          }
-        }
-      } catch {
-        // Skip unreadable files
-      }
-    }
-  }
-
-  provenanceIndex = index;
-  return index;
+export function ruleEvidence(rule?: RegistryV2Rule) {
+  if (!rule) return {};
+  return {
+    ...(rule.migration && { migration: rule.migration }),
+    ...(rule.noSuccessor && { noSuccessor: rule.noSuccessor }),
+    ...(rule.replacements?.length && { replacements: rule.replacements }),
+    ...(endOfLifeMonthFromRule(rule) && { datePrecision: "month" as const }),
+  };
 }
 
 export function formatCheckResult(result: CheckResult): FormattedCheckResult {
-  const index = buildProvenanceIndex();
   const sourceUrls = new Set<string>();
   const reviewerNames = new Set<string>();
   let hasTentative = false;
 
   const formattedMatches: FormattedMatch[] = result.matches.map((match) => {
-    const meta = index.get(match.ruleId);
-    let reviewer = meta?.reviewer ?? null;
-    const reviewedAt = match.reviewedAt ?? meta?.reviewedAt ?? "";
+    let meta: RegistryV2Rule | undefined;
+    let reviewer: string | null = null;
+    const canonicalUrl = canonicalRuleUrl(match.ruleId);
 
     let matchSources = match.sources;
     try {
       const so = sourcesOf(match.ruleId);
-      reviewer = so.provenance?.reviewer ?? reviewer;
+      reviewer = so.provenance?.reviewer ?? null;
       if (so?.sources && so.sources.length > 0) {
         matchSources = so.sources as unknown as typeof match.sources;
       }
+      meta = evidenceRule(so.ecosystem, match.ruleId);
     } catch {
       // Keep match.sources on error
     }
@@ -147,10 +103,12 @@ export function formatCheckResult(result: CheckResult): FormattedCheckResult {
     }
 
     const formattedMatch: FormattedMatch = {
+      ...ruleEvidence(meta),
+      ...(canonicalUrl && { canonicalUrl }),
       ...match,
       sources: matchSources,
       reviewer,
-      reviewedAt,
+      reviewedAt: match.reviewedAt ?? meta?.provenance.reviewedAt ?? "",
       confidence,
       ...(confidenceNote ? { confidenceNote } : {}),
       ...(isTentative

@@ -1,4 +1,4 @@
-import { toolError } from "../format.js";
+import { ruleEvidence, evidenceRule, toolError } from "../format.js";
 import { EbbError } from "../../errors.js";
 import { sourcesOf } from "../../index.js";
 import type { McpTool, McpToolResult } from "../types.js";
@@ -8,7 +8,7 @@ export const sourcesTool: McpTool = {
   definition: {
     name: "sources_of",
     description:
-      'Call to inspect authoritative sources, archive snapshot URLs, health status, and review provenance for a lifecycle rule. Example: {"ruleId":"npm.package.request.deprecated"}.',
+      'Call with a rule ID to inspect citations, recorded source health, available archives, review history and migration guidance. Example: {"ruleId":"npm.package.request.deprecated"}.',
     inputSchema: {
       type: "object",
       properties: {
@@ -82,7 +82,8 @@ export const sourcesTool: McpTool = {
     }
 
     try {
-      const result = sourcesOf(ruleId, { asOf: asOfArg });
+      const source = sourcesOf(ruleId, { asOf: asOfArg });
+      const result = { ...source, ...ruleEvidence(evidenceRule(source.ecosystem, ruleId)) };
       return {
         content: [
           {

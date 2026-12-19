@@ -8,7 +8,7 @@ export const predictTool: McpTool = {
   definition: {
     name: "predict_eol",
     description:
-      'Call when an unannounced end-of-life date needs a planning estimate. Returns a predicted range, confidence and sources. Example: {"purl":"pkg:generic/golang","version":"1.26.0"}.',
+      'Call for a planning estimate when no end date has been announced. Returns a range with confidence and sources, or null if no estimate applies. Example: {"purl":"pkg:generic/golang","version":"1.26.0"}.',
     inputSchema: {
       type: "object",
       properties: { purl: { type: "string" }, version: { type: "string" } },

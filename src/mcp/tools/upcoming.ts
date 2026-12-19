@@ -1,4 +1,4 @@
-import { toolError } from "../format.js";
+import { ruleEvidence, evidenceRule, toolError } from "../format.js";
 import { EbbError } from "../../errors.js";
 import { upcoming } from "../../index.js";
 import type { McpTool, McpToolResult } from "../types.js";
@@ -9,13 +9,13 @@ export const upcomingTool: McpTool = {
   definition: {
     name: "upcoming",
     description:
-      'Call before planning upgrades to list scheduled deprecation and end-of-life deadlines within a time window. Example: {"within":"90d","ecosystem":"npm"}.',
+      'Call to plan upgrades within a window (default 90 days). Returns dated events and sources. When datePrecision is month, display the year and month only. Example: {"within":"60d","ecosystem":"python","as_of":"2027-10-01"}.',
     inputSchema: {
       type: "object",
       properties: {
         within: {
           type: "string",
-          description: "Time window (e.g. '30d', '6m', '1y', default '10y').",
+          description: "Time window (e.g. '30d', '6m', '1y', default '90d').",
         },
         ecosystem: {
           type: "string",
@@ -23,7 +23,7 @@ export const upcomingTool: McpTool = {
         },
         purl: {
           type: "string",
-          description: "Optional package URL or product name filter (e.g. 'pkg:generic/nodejs').",
+          description: "Optional package URL filter (e.g. 'pkg:generic/nodejs').",
         },
         as_of: {
           type: "string",
@@ -69,15 +69,9 @@ export const upcomingTool: McpTool = {
       const result = {
         asOf: res.asOf,
         count: res.count,
-        events: res.items.map((it) => ({
-          ruleId: it.ruleId,
-          purl: it.purl,
-          event: it.event,
-          deadline: it.deadline,
-          daysLeft: it.daysLeft,
-          replacement: it.replacement,
-          sources: it.sources.map((s) => ({ url: s.url })),
-          reviewedAt: it.reviewedAt,
+        events: res.items.map((item) => ({
+          ...item,
+          ...ruleEvidence(evidenceRule(item.ecosystem, item.ruleId)),
         })),
       };
 

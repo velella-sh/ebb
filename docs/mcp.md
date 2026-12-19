@@ -128,9 +128,9 @@ gemini mcp add ebb -- npx -y @velella/ebb mcp
 
 Before running an install command, updating `package.json` / `requirements.txt`, or choosing a runtime version, coding agents should consult Ebb over MCP:
 
-1. **Before running a package install command:** Call `check_install` with the exact command (e.g. `npm install request@2.88.2` or `pip install flask`). Ebb parses the packages, extracts version constraints, and checks all of them against authoritative lifecycle rules without executing shell commands or reading disk.
+1. **Before running a package install command:** Call `check_install` with the exact command (e.g. `npm install request@2.88.2` or `pip install flask`). Ebb parses the packages, extracts version constraints, and checks all of them against authoritative lifecycle rules without executing shell commands or resolving dependencies.
 2. **Before installing or upgrading a specific package:** Call `check` with a PURL or product name and version. If the package is deprecated or past end-of-life, Ebb returns the deadline, authoritative evidence URLs, review dates, confidence tiers, and recommended replacement.
-3. **Before picking a runtime or major version:** Call `pick_version` (e.g. `{ "purl": "node" }`) to inspect active release lines and receive the recommended supported version.
+3. **Before picking a runtime or major version:** Call `pick_version` (e.g. `{ "purl": "node" }`) to inspect known release lines and any recommendation.
 4. **Before planning maintenance or sprint cycles:** Call `upcoming` to see upcoming scheduled end-of-life events within a lookahead window (e.g. 90 days).
 
 ## Tools
@@ -139,16 +139,16 @@ The server provides these tools over JSON-RPC 2.0:
 
 | Tool | Description |
 |---|---|
-| `check` | Call before installing or upgrading a package or runtime version. Checks against known end-of-life and deprecation dates. |
-| `check_all` | Call before installing or auditing multiple packages or dependencies in batch. Checks each against known end-of-life and deprecation dates. |
-| `check_install` | Call before running an install command. Parses package manager commands (npm, pnpm, yarn, bun, pip, cargo, go) and checks every package against lifecycle rules. |
-| `diff` | Call to compare two lifecycle data versions, dates, files, or active data and inspect added, changed, or removed rules. |
-| `pick_version` | Call before choosing a runtime or a major version. Returns known release lines, the recommended line, and whether coverage is complete. |
-| `predict_eol` | Call when an unannounced end-of-life date needs a planning range. |
-| `runtime_support` | Check a framework release against a runtime or find the first release with compatible evidence. |
-| `replacement_for` | Call when a component is deprecated or end-of-life to find recommended migration targets or alternatives. |
-| `sources_of` | Call to inspect authoritative sources, archive snapshot URLs, health status, and review provenance for a lifecycle rule. |
-| `upcoming` | Call before planning upgrades to list scheduled deprecation and end-of-life deadlines within a time window. |
+| `check` | Call before installing or upgrading a specific version. Pass a versioned PURL or supply version separately. Matches include sources and available migration guidance. Unknown coverage does not establish support. |
+| `check_all` | Call to audit multiple versions. Supply versioned PURLs or objects with purl and version. Results preserve input order, including individual errors. |
+| `check_install` | Call before running an install command. Checks packages parsed from npm, pnpm, yarn, bun, pip, cargo or go commands without executing them or resolving dependencies. |
+| `diff` | Call to compare lifecycle datasets. Reports added, changed, renamed and removed rules. Text defaults to Markdown. Use format json for JSON text. |
+| `pick_version` | Call before choosing a runtime or a major version. Compare known release lines, sources and coverage gaps. A recommendation may be absent. |
+| `predict_eol` | Call for a planning estimate when no end date has been announced. Returns a range with confidence and sources, or null if no estimate applies. |
+| `runtime_support` | Call to check a framework version against a runtime. Omit version to find the lowest known compatible release. Missing evidence yields unknown. |
+| `replacement_for` | Call for migration options for a specific version. Distinguishes successors, alternatives, upgrades and documented absence. Inspect structured matches for sources and migration steps. |
+| `sources_of` | Call with a rule ID to inspect citations, recorded source health, available archives, review history and migration guidance. |
+| `upcoming` | Call to plan upgrades within a window (default 90 days). Returns dated events and sources. When datePrecision is month, display the year and month only. |
 
 ### Common structured fields
 
@@ -156,8 +156,12 @@ Every successful built-in tool reports `asOf` and `dataVersion` in `structuredCo
 
 Where available, `sourceUrls` lists evidence URLs as strings. Detailed `sources`, `evidence` and `provenance` objects retain their existing fields. Lifecycle matches in `check`, `check_all` and `check_install` use `deadline`, with the old `date` alias kept for compatibility. Older clients can continue parsing text results.
 
+For `check`, `check_all`, `check_install` and structured `replacement_for`, read each match by `ruleId`. The same rule details can appear on `pick_version.lines`, `upcoming.events` and `sources_of`. Each rule can supply structured `replacements`, a cited `noSuccessor` reason, and `migration` constraints, steps and verification commands. Missing guidance alone says nothing about whether a successor exists. The text response from `replacement_for` keeps the compact replacement result.
+
+When `datePrecision` is `month`, display only `YYYY-MM`. The last calendar day is used for countdowns. Undated matches keep a null deadline.
+
 ### `check`
-Call before installing or upgrading a package or runtime version. Checks against known end-of-life and deprecation dates.
+Call before installing or upgrading a specific version. Pass a versioned PURL or supply version separately. Matches include sources and available migration guidance. Unknown coverage does not establish support.
 
 - **Parameters**:
   - `purl` *(string, required)*: Package URL (e.g. `pkg:npm/request@2.88.2`, `pkg:npm/request`) or bare product name (e.g. `node`).
@@ -172,13 +176,13 @@ Call before installing or upgrading a package or runtime version. Checks against
     }
   }
   ```
-- **Example answer**:
+- **Example answer (excerpt)**:
   ```json
   {
     "schemaVersion": 1,
     "status": "deprecated",
     "version": "2.88.2",
-    "dataVersion": "0.3.0",
+    "dataVersion": "0.2.7",
     "matches": [
       {
         "ruleId": "npm.package.request.deprecated",
@@ -186,23 +190,23 @@ Call before installing or upgrading a package or runtime version. Checks against
         "event": "deprecated",
         "date": "2020-02-11",
         "daysLeft": null,
-        "replacement": "undici",
+        "replacement": "Native fetch or a maintained HTTP client",
         "sources": [
-          { "url": "https://github.com/request/request/issues/3142" }
+          { "url": "https://www.npmjs.com/package/request" }
         ],
-        "reviewedAt": "2026-11-14",
-        "confidence": "confirmed"
+        "reviewedAt": "2026-12-06",
+        "confidence": "likely"
       }
     ],
     "provenance": {
-      "sources": ["https://github.com/request/request/issues/3142"],
-      "reviewers": ["arminazimi"]
+      "sources": ["https://www.npmjs.com/package/request"],
+      "reviewers": ["claude-agent"]
     }
   }
   ```
 
 ### `check_all`
-Call before installing or auditing multiple packages or dependencies in batch. Checks each against known end-of-life and deprecation dates.
+Call to audit multiple versions. Supply versioned PURLs or objects with purl and version. Results preserve input order, including individual errors.
 
 - **Parameters**:
   - `items` *(array, optional)*: Array of PURL strings or `{ purl, version? }` objects.
@@ -231,7 +235,7 @@ Call before installing or auditing multiple packages or dependencies in batch. C
   ```
 
 ### `check_install`
-Call before running an install command. Parses package manager commands (npm, pnpm, yarn, bun, pip, cargo, go) and checks every package against lifecycle rules.
+Call before running an install command. Checks packages parsed from npm, pnpm, yarn, bun, pip, cargo or go commands without executing them or resolving dependencies.
 
 - **Parameters**:
   - `command` *(string, required)*: Raw shell install command string.
@@ -259,7 +263,7 @@ Call before running an install command. Parses package manager commands (npm, pn
   ```
 
 ### `diff`
-Call to compare two lifecycle data versions, dates, files, or active data and inspect added, changed, or removed rules.
+Call to compare lifecycle datasets. Reports added, changed, renamed and removed rules. Text defaults to Markdown. Use format json for JSON text.
 
 - **Parameters**:
   - `since` *(string, optional)*: Data release version to compare against active data (e.g. `2026.10.16`).
@@ -298,7 +302,7 @@ Call to compare two lifecycle data versions, dates, files, or active data and in
   ```
 
 ### `pick_version`
-Call before choosing a runtime or a major version. Returns known release lines, the recommended line, and whether coverage is complete.
+Call before choosing a runtime or a major version. Compare known release lines, sources and coverage gaps. A recommendation may be absent.
 
 - **Parameters**:
   - `purl` *(string, required)*: Package URL or product name (e.g. `node`, `python`, `pkg:github/nodejs/node`).
@@ -333,7 +337,7 @@ Supply a Package URL in `purl` and a release version in `version`. The structure
 Pass `purl`, `runtimePurl`, and `runtimeVersion`. Supply `version` to check a specific release, or omit it for the first compatible one. The response includes the matching row and source when evidence exists. See [framework runtime compatibility](/runtime-support/) for examples.
 
 ### `replacement_for`
-Call when a component is deprecated or end-of-life to find recommended migration targets or alternatives.
+Call for migration options for a specific version. Distinguishes successors, alternatives, upgrades and documented absence. Inspect structured matches for sources and migration steps.
 
 - **Parameters**:
   - `purl` *(string, required)*: Package URL of the retired component.
@@ -348,17 +352,17 @@ Call when a component is deprecated or end-of-life to find recommended migration
     }
   }
   ```
-- **Example answer**:
+- **Example answer (excerpt)**:
   ```json
   {
     "purl": "pkg:npm/request",
     "version": "2.88.2",
-    "replacement": "undici"
+    "replacement": "Native fetch or a maintained HTTP client"
   }
   ```
 
 ### `sources_of`
-Call to inspect authoritative sources, archive snapshot URLs, health status, and review provenance for a lifecycle rule.
+Call with a rule ID to inspect citations, recorded source health, available archives, review history and migration guidance.
 
 - **Parameters**:
   - `ruleId` *(string, required)*: Rule identifier (e.g. `npm.package.request.deprecated`).
@@ -372,33 +376,31 @@ Call to inspect authoritative sources, archive snapshot URLs, health status, and
     }
   }
   ```
-- **Example answer**:
+- **Example answer (excerpt)**:
   ```json
   {
     "ruleId": "npm.package.request.deprecated",
     "purl": "pkg:npm/request",
     "ecosystem": "npm",
-    "name": "request",
-    "status": "deprecated",
+    "event": "deprecated",
     "sources": [
       {
-        "url": "https://github.com/request/request/issues/3142",
-        "archiveUrl": "https://web.archive.org/web/...",
-        "health": "ok"
+        "url": "https://www.npmjs.com/package/request",
+        "archiveUrl": "https://web.archive.org/web/20260325022525/https://www.npmjs.com/package/request"
       }
     ],
-    "reviewer": "arminazimi",
-    "reviewedAt": "2026-11-14"
+    "reviewer": "claude-agent",
+    "reviewedAt": "2026-12-06"
   }
   ```
 
 ### `upcoming`
-Call before planning upgrades to list scheduled deprecation and end-of-life deadlines within a time window.
+Call to plan upgrades within a window (default 90 days). Returns dated events and sources. When datePrecision is month, display the year and month only.
 
 - **Parameters**:
-  - `within` *(string, optional)*: Lookahead window (e.g. `30d`, `6m`, `1y`, default `10y`).
+  - `within` *(string, optional)*: Lookahead window (e.g. `30d`, `6m`, `1y`, default `90d`).
   - `ecosystem` *(string, optional)*: Ecosystem filter (e.g. `npm`, `ci-images`, `python`).
-  - `purl` *(string, optional)*: Package URL or product name filter.
+  - `purl` *(string, optional)*: Package URL filter.
   - `as_of` *(string, optional)*: Reference date `YYYY-MM-DD`.
 - **Example call**:
   ```json

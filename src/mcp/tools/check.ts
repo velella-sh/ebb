@@ -1,7 +1,6 @@
 import { EbbError } from "../../errors.js";
 import { asOf, check } from "../../index.js";
 import { formatCheckResult, toolError, withLifecycleFields } from "../format.js";
-import { canonicalRuleUrl } from "../../site-routes.js";
 import type { McpTool, McpToolResult } from "../types.js";
 import { isIsoDate } from "../../registry.js";
 import { resolveCandidateRules } from "../../check-core.js";
@@ -48,7 +47,7 @@ export const checkTool: McpTool = {
   definition: {
     name: "check",
     description:
-      'Call before installing or upgrading a package or runtime version. Checks against known end-of-life and deprecation dates. Example: {"purl":"pkg:npm/request@2.88.2"}.',
+      'Call before installing or upgrading a specific version. Pass a versioned PURL or supply version separately. Matches include sources and available migration guidance. Unknown coverage does not establish support. Example: {"purl":"pkg:npm/request@2.88.2"}.',
     inputSchema: {
       type: "object",
       properties: {
@@ -128,14 +127,7 @@ export const checkTool: McpTool = {
 
     try {
       const rawResult = asOfArg ? asOf(asOfArg).check(purl, version) : check(purl, version);
-      const formatted = formatCheckResult(rawResult);
-      const result = {
-        ...formatted,
-        matches: formatted.matches.map((match) => {
-          const canonicalUrl = canonicalRuleUrl(match.ruleId);
-          return canonicalUrl ? { ...match, canonicalUrl } : match;
-        }),
-      };
+      const result = formatCheckResult(rawResult);
 
       let isUnknown = false;
       let ecoInfo = { ecosystem: "unknown", count: 0 };
@@ -186,7 +178,7 @@ export const checkTool: McpTool = {
             text: JSON.stringify(result, null, 2),
           },
         ],
-        structuredContent: withLifecycleFields(result),
+        structuredContent: { ...withLifecycleFields(result) },
         isError: false,
       };
     } catch (err) {
