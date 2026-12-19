@@ -39,7 +39,7 @@ export function subpathsContract(tarball?: string) {
         const [prefix, suffix] = path.split("*") as [string, string];
         for (const file of files) {
           if (!file.startsWith(prefix) || !file.endsWith(suffix)) continue;
-          candidates.add(pattern.replace("*", file.slice(prefix.length, file.length - suffix.length)));
+          candidates.add(pattern.replaceAll("*", () => file.slice(prefix.length, file.length - suffix.length)));
         }
       }
     }
