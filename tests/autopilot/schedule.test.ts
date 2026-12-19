@@ -1,3 +1,4 @@
+import { setToolEnv } from "../tool-workspace.js";
 import assert from "node:assert/strict";
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -8,15 +9,19 @@ import { counts } from "../../tools/autopilot/report.js";
 
 test("scheduled sweep rechecks stale items, refreshes green pulls and reports the previous week", async (t) => {
   const cwd = process.cwd();
-  const env = process.env;
   const dir = mkdtempSync(join(tmpdir(), "ebb-sweep-"));
   t.after(() => {
     process.chdir(cwd);
-    process.env = env;
     rmSync(dir, { recursive: true, force: true });
   });
   process.chdir(dir);
-  process.env = { GITHUB_EVENT_PATH: "event.json", GITHUB_STEP_SUMMARY: "summary", UPDATE_TOKEN: "update", PATH: dir };
+  setToolEnv(t, {
+    GITHUB_EVENT_NAME: "schedule",
+    GITHUB_EVENT_PATH: "event.json",
+    GITHUB_STEP_SUMMARY: "summary",
+    UPDATE_TOKEN: "update",
+    PATH: dir,
+  });
   t.mock.timers.enable({ apis: ["Date"], now: Date.parse("2026-01-05T04:17:00Z") });
   writeFileSync("event.json", JSON.stringify({ schedule: "17 4 * * 1" }));
   writeFileSync(

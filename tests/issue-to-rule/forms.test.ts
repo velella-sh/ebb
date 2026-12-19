@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { toolWorkspace } from "../tool-workspace.js";
+import { setToolEnv, toolWorkspace } from "../tool-workspace.js";
 import { trackDeadline } from "../../tools/issue-to-rule/derived.js";
 import assert from "node:assert/strict";
 import { test } from "node:test";
@@ -224,18 +224,10 @@ test("verification refuses edited issues and future submissions before preparing
 printf '%s' '${JSON.stringify(issue)}'`,
   );
   write("git", "#!/bin/sh\necho 9999-12-31");
-  const env = process.env;
-  try {
-    process.env = { PATH: cwd, GITHUB_REPOSITORY: "test/ebb" };
-    assert.throws(() => origin("unknown"), /Invalid issue branch/);
-    assert.throws(
-      () => origin(submission({ ...issue, body: body.replace("2040", "2041") }).branch),
-      /Issue has changed/,
-    );
-    const request = origin(branch);
-    assert.equal(request.issue.number, 19);
-    await assert.rejects(verifyIssue(request, "base", "head"), /Future submission/);
-  } finally {
-    process.env = env;
-  }
+  setToolEnv(t, { PATH: cwd, GITHUB_REPOSITORY: "test/ebb" });
+  assert.throws(() => origin("unknown"), /Invalid issue branch/);
+  assert.throws(() => origin(submission({ ...issue, body: body.replace("2040", "2041") }).branch), /Issue has changed/);
+  const request = origin(branch);
+  assert.equal(request.issue.number, 19);
+  await assert.rejects(verifyIssue(request, "base", "head"), /Future submission/);
 });
