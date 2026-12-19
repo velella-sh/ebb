@@ -949,7 +949,7 @@
       "vers": "vers:semver/*",
       "event": "end-of-life",
       "title": "Google Cloud Functions Node.js 8 runtime is end-of-life",
-      "summary": "The Cloud Run functions runtime support schedule lists Node.js 8 (runtime ID nodejs8) as deprecated on 2020-06-05 and decommissioned later. Google no longer provides maintenance for that runtime.",
+      "summary": "The Cloud Run functions runtime support schedule lists Node.js 8 (runtime ID nodejs8) as deprecated on 2020-06-05 and decommissioned in 2021-02. Google no longer provides maintenance for that runtime.",
       "severity": "high",
       "replacement": "nodejs24 or nodejs26",
       "replacements": [
@@ -970,15 +970,15 @@
         {
           "title": "Cloud Run functions runtime support",
           "url": "https://cloud.google.com/functions/docs/runtime-support",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-19",
           "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
           "archivedAt": "2025-10-11"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-19",
+        "reviewer": "ebb-gates@23",
         "reviewers": [
           "arminazimi",
           "codex-agent",
@@ -989,68 +989,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -1085,11 +1091,9 @@
         ]
       },
       "confidence": "confirmed",
-      "noDeadline": {
-        "reason": "vendor-gives-no-date",
-        "source": "https://cloud.google.com/functions/docs/runtime-support",
-        "checkedAt": "2026-12-06"
-      },
+      "deadline": "2021-02-28",
+      "endOfLifeMonth": "2021-02",
+      "calendarSequence": 1,
       "singleSource": {
         "reason": "sole-publisher",
         "note": "Google publishes the end-of-life status for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement was identified."
@@ -1102,7 +1106,7 @@
       "vers": "vers:semver/*",
       "event": "end-of-life",
       "title": "Google Cloud Functions Node.js 6 runtime is end-of-life",
-      "summary": "The Cloud Run functions runtime support schedule lists Node.js 6 (runtime ID nodejs6) as deprecated on 2019-04-17 and decommissioned later. Google no longer provides maintenance for that runtime.",
+      "summary": "The Cloud Run functions runtime support schedule lists Node.js 6 (runtime ID nodejs6) as deprecated on 2019-04-17 and decommissioned in 2020-08. Google no longer provides maintenance for that runtime.",
       "severity": "high",
       "replacement": "nodejs24 or nodejs26",
       "replacements": [
@@ -1123,15 +1127,15 @@
         {
           "title": "Cloud Run functions runtime support",
           "url": "https://cloud.google.com/functions/docs/runtime-support",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-19",
           "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
           "archivedAt": "2025-10-11"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-19",
+        "reviewer": "ebb-gates@23",
         "reviewers": [
           "arminazimi",
           "codex-agent",
@@ -1142,68 +1146,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -1238,11 +1248,9 @@
         ]
       },
       "confidence": "confirmed",
-      "noDeadline": {
-        "reason": "vendor-gives-no-date",
-        "source": "https://cloud.google.com/functions/docs/runtime-support",
-        "checkedAt": "2026-12-06"
-      },
+      "deadline": "2020-08-31",
+      "endOfLifeMonth": "2020-08",
+      "calendarSequence": 1,
       "singleSource": {
         "reason": "sole-publisher",
         "note": "Google publishes the end-of-life status for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement was identified."
@@ -3450,7 +3458,7 @@
       "vers": "vers:semver/*",
       "event": "end-of-life",
       "title": "Google Cloud Functions Go 1.11 runtime is end-of-life",
-      "summary": "The Cloud Run functions runtime support schedule lists Go 1.11 (runtime ID go111) as deprecated on 2020-08-05 and decommissioned later. Google no longer provides maintenance for that runtime.",
+      "summary": "The Cloud Run functions runtime support schedule lists Go 1.11 (runtime ID go111) as deprecated on 2020-08-05 and decommissioned in 2021-02. Google no longer provides maintenance for that runtime.",
       "severity": "high",
       "replacement": "go126 or go127",
       "replacements": [
@@ -3465,15 +3473,15 @@
         {
           "title": "Cloud Run functions runtime support",
           "url": "https://cloud.google.com/functions/docs/runtime-support",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-19",
           "archiveUrl": "https://web.archive.org/web/20251011165231/https://cloud.google.com/functions/docs/runtime-support",
           "archivedAt": "2025-10-11"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-19",
+        "reviewer": "ebb-gates@23",
         "reviewers": [
           "arminazimi",
           "codex-agent",
@@ -3484,68 +3492,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-19",
+            "tool": "ebb-gates@23"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "at": "2026-12-19",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -3580,11 +3594,9 @@
         ]
       },
       "confidence": "confirmed",
-      "noDeadline": {
-        "reason": "vendor-gives-no-date",
-        "source": "https://cloud.google.com/functions/docs/runtime-support",
-        "checkedAt": "2026-12-06"
-      },
+      "deadline": "2021-02-28",
+      "endOfLifeMonth": "2021-02",
+      "calendarSequence": 1,
       "singleSource": {
         "reason": "sole-publisher",
         "note": "Google publishes the end-of-life status for this runtime in its Cloud Run functions runtime support schedule. No separate Google announcement was identified."

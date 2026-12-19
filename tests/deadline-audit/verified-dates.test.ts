@@ -276,3 +276,19 @@ test("uses publisher-dated package and tool events and per-release Java cutoffs"
     assert.equal(rule?.noDeadline?.reason, "vendor-gives-no-date", purl);
   }
 });
+
+test("Cloud Run functions preserve the decommission month separately from deprecation", () => {
+  for (const [runtime, date] of [
+    ["nodejs6", "2020-08-31"],
+    ["nodejs8", "2021-02-28"],
+    ["go111", "2021-02-28"],
+  ] as const) {
+    const purl = "pkg:generic/google-cloud-functions-runtime/" + runtime;
+    const id = "serverless.google-cloud-functions." + runtime;
+    const match = check(purl, "1.0.0").matches.find((m) => m.ruleId === id);
+    assert.equal(match?.date, date);
+    assert.equal(match.datePrecision, "month");
+    assert.equal(rulesFor(purl).find((r) => r.id === id)?.noDeadline, undefined);
+    assert.ok(!check(purl + "9", "1.0.0").matches.some((m) => m.ruleId === id));
+  }
+});

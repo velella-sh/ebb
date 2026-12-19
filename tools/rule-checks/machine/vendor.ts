@@ -1,3 +1,4 @@
+import { monthEnd } from "../../importers/managed-calendars.js";
 import { parsePurl } from "../../../src/purl.js";
 import { isIsoDate, type LifecycleEvent, type RegistryV2Rule } from "../../../src/registry.js";
 import { parseVers, versContains, versionScheme } from "../../../src/vers.js";
@@ -260,9 +261,14 @@ function googleFunctionsClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string
   const runtime = rule.purl.slice(googleFunctions.length);
   const result = exactTableCell(schedule.body, rule.id, "Runtime ID", "Decommission", runtime);
   if (!result?.dates?.length || result.dates.length !== 1) return;
+  const [date] = result.dates;
+  if (!date) return;
   return {
     location: `${schedule.url}: ${result.block}`,
-    date: result.dates[0]?.iso === rule.deadline,
+    date:
+      date.precision === "month"
+        ? rule.endOfLifeMonth === date.iso && !!rule.deadline && monthEnd(date.text) === rule.deadline
+        : date.precision === "day" && rule.endOfLifeMonth === undefined && date.iso === rule.deadline,
     authoritative: true,
   };
 }

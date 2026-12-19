@@ -64,10 +64,13 @@ export function formatCheckMarkdown(
 
   for (const match of result.matches) {
     const statusStr = statusEmoji(result.status);
-    const dateStr = match.date ? ` (${match.date})` : "";
+    const dateStr = match.date ? ` (${match.datePrecision === "month" ? match.date.slice(0, 7) : match.date})` : "";
     const eventStr = `${match.event}${dateStr}`;
     const confStr = match.confidence ?? "-";
-    const daysStr = match.daysLeft !== null && match.daysLeft !== undefined ? `${match.daysLeft} days` : "-";
+    const daysStr =
+      match.datePrecision !== "month" && match.daysLeft !== null && match.daysLeft !== undefined
+        ? `${match.daysLeft} days`
+        : "-";
     const repStr = match.replacement ? `\`${match.replacement}\`` : "-";
     const canonicalUrl = canonicalRuleUrl(match.ruleId);
     const ruleId = `\`${match.ruleId}\``;
@@ -164,13 +167,14 @@ export function formatCheckAllMarkdown(
     } else if ("status" in res && res.status !== "ok") {
       const checkRes = res as CheckResult;
       for (const m of checkRes.matches as CheckMatch[]) {
-        const dateStr = m.date ? ` (${m.date})` : "";
+        const dateStr = m.date ? ` (${m.datePrecision === "month" ? m.date.slice(0, 7) : m.date})` : "";
         findings.push({
           label,
           status: checkRes.status,
           event: `${m.event}${dateStr}`,
           confidence: m.confidence ?? "-",
-          daysLeft: m.daysLeft !== null && m.daysLeft !== undefined ? `${m.daysLeft} days` : "-",
+          daysLeft:
+            m.datePrecision !== "month" && m.daysLeft !== null && m.daysLeft !== undefined ? `${m.daysLeft} days` : "-",
           replacement: m.replacement ? `\`${m.replacement}\`` : "-",
           ruleId: `\`${m.ruleId}\``,
           source: m.sources && m.sources[0]?.url ? `<${m.sources[0].url}>` : "-",
@@ -244,7 +248,7 @@ export function formatRulesMarkdown(purl: string, rules: RegistryV2Rule[]): stri
   lines.push("| :--- | :--- | :--- | :--- | :--- |");
   for (const r of rules) {
     const rep = r.replacement ? `\`${r.replacement}\`` : "-";
-    const deadline = r.deadline ?? "-";
+    const deadline = r.endOfLifeMonth ?? r.deadline ?? "-";
     lines.push(`| \`${r.id}\` | ${r.event} | \`${r.vers}\` | ${deadline} | ${rep} |`);
   }
   lines.push("");
@@ -309,7 +313,7 @@ export function formatUpcomingMarkdown(result: UpcomingResult): string {
     const rep = item.replacement ? `\`${item.replacement}\`` : "-";
     const est = item.estimated ? " *(estimated)*" : "";
     lines.push(
-      `| ${item.deadline}${est} | ${item.daysLeft}d | ${item.severity} | \`${item.purl}\` | ${item.event} | ${rep} |`,
+      `| ${item.datePrecision === "month" ? item.deadline.slice(0, 7) : item.deadline}${est} | ${item.datePrecision === "month" ? "-" : `${item.daysLeft}d`} | ${item.severity} | \`${item.purl}\` | ${item.event} | ${rep} |`,
     );
   }
   lines.push("");
@@ -334,7 +338,7 @@ export function formatRecentMarkdown(result: RecentResult): string {
     const rep = item.replacement ? `\`${item.replacement}\`` : "-";
     const est = item.estimated ? " *(estimated)*" : "";
     lines.push(
-      `| ${item.deadline}${est} | ${item.daysAgo}d | ${item.severity} | \`${item.purl}\` | ${item.event} | ${rep} |`,
+      `| ${item.datePrecision === "month" ? item.deadline.slice(0, 7) : item.deadline}${est} | ${item.datePrecision === "month" ? "-" : `${item.daysAgo}d`} | ${item.severity} | \`${item.purl}\` | ${item.event} | ${rep} |`,
     );
   }
   lines.push("");

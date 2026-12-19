@@ -12,7 +12,13 @@ test("reports every unclassified rule and keeps explicit absences separate from 
   t.after(() => rm(root, { force: true, recursive: true }));
   await mkdir(join(root, "registry"));
   const file = join(root, "registry", "fixture.json");
-  const rule = { event: "deprecated", purl: "pkg:generic/example", summary: "Deprecated.", sources: [] };
+  const rule = {
+    ecosystem: "fixture",
+    event: "deprecated",
+    purl: "pkg:generic/example",
+    summary: "Deprecated.",
+    sources: [],
+  };
   const reviewed = [
     { ...rule, id: "dated", deadline: "2016-04-26" },
     { ...rule, id: "stated", noDeadline: { reason: "vendor-states-no-date" } },
@@ -44,6 +50,13 @@ test("reports every unclassified rule and keeps explicit absences separate from 
     "version-anchored": 1,
     "end-date-to-research": 1,
     "likely-no-vendor-date": 1,
+  });
+  assert.deepEqual(report.byEcosystem.fixture, {
+    exactDay: 1,
+    estimatedDay: 0,
+    month: 0,
+    noDeadline: 2,
+    unresolved: 3,
   });
   assert.deepEqual(report.unresolvedByEvent, { deprecated: 2, "end-of-life": 1 });
   assert.deepEqual(report.byFile, { "registry/fixture.json": report.totals });
