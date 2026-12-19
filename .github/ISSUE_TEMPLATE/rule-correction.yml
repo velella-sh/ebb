@@ -4,33 +4,70 @@ title: "rule: correction for [rule-id]"
 labels: ["area:data", "type:task"]
 body:
   - type: input
-    id: rule_id
     attributes:
       label: Rule ID
-      description: The unique identifier of the rule (e.g. `nodejs.runtime.eol-18`).
+      description: "Lowercase dotted ID such as nodejs.runtime.eol-20. Leave blank for a unique PURL match."
     validations:
-      required: true
-
-  - type: textarea
-    id: what_is_wrong
-    attributes:
-      label: What is Wrong
-      description: Explain the error in dates, version ranges, event type, or replacement guidance.
-    validations:
-      required: true
-
+      required: false
   - type: input
-    id: evidence_url
+    attributes:
+      label: Registry ecosystem
+      description: "Existing registry filename without .json, e.g. nodejs."
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Package URL (purl)
+      description: "Canonical unversioned PURL, e.g. pkg:github/nodejs/node."
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Affected range (VERS)
+      description: "For example vers:semver/>=20.0.0|<21.0.0"
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Matching version
+      description: "A released version inside the range."
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Outside version
+      description: "A released version outside the range."
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Event
+      description: "Select the event stated by the source."
+      options:
+        - deprecated
+        - end-of-support
+        - end-of-life
+        - removed
+        - scheduled-end-of-life
+        - end-of-active-support
+        - end-of-extended-support
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Deadline
+      description: "YYYY-MM-DD if the source gives a deadline."
+    validations:
+      required: false
+  - type: input
     attributes:
       label: Authoritative Evidence URL
-      description: Official vendor schedule, security bulletin, or release announcement (must be https://).
+      description: "Canonical public HTTPS URL, without a fragment."
     validations:
       required: true
-
   - type: input
-    id: date_seen
     attributes:
-      label: Date Seen
-      description: When you observed this source (YYYY-MM-DD).
+      label: Wayback timestamp
+      description: "14 digits from an archived copy of the exact evidence URL (YYYYMMDDhhmmss)."
     validations:
       required: true

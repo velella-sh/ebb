@@ -1,0 +1,28 @@
+name: Draft lifecycle issue
+on:
+  issues:
+    types: [opened, edited, labeled, reopened]
+permissions:
+  contents: read
+concurrency:
+  group: issue-rule-${{ github.event.issue.number }}
+  cancel-in-progress: false
+jobs:
+  draft:
+    if: >-
+      contains(github.event.issue.labels.*.name, 'new-product') ||
+      (contains(github.event.issue.labels.*.name, 'area:data') &&
+      (contains(github.event.issue.body, '### Rule ID') || contains(github.event.issue.body, '### Package registry')))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          package-manager-cache: "false"
+      - run: npm run build --silent
+      - env:
+          GH_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
+        run: node dist/tools/issue-to-rule/open.js

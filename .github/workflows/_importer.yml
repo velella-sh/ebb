@@ -430,10 +430,24 @@ jobs:
         with:
           cache: npm
       - run: npm run build --silent
+      - name: Read open declaration requests
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/milestones/12" --jq .state)" == closed ]]; then
+            export EBB_ISSUE_CANDIDATES="$RUNNER_TEMP/candidates.json"
+            node dist/tools/issue-to-rule/declared.js collect
+            echo "EBB_ISSUE_CANDIDATES=$EBB_ISSUE_CANDIDATES" >> "$GITHUB_ENV"
+          fi
       - name: Draft from commit-pinned declarations
         env:
           GH_TOKEN: ${{ github.token }}
         run: node dist/tools/importers/run.js declared --out drafts.json --http-metrics importer-http.json
+      - name: Answer declaration requests
+        if: env.EBB_ISSUE_CANDIDATES != ''
+        env:
+          GH_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
+        run: node dist/tools/issue-to-rule/declared.js reply
       - name: Keep declaration HTTP metrics
         if: ${{ !cancelled() && hashFiles('importer-http.json') != '' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7

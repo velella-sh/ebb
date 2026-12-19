@@ -4,25 +4,70 @@ title: "data: add [product-name]"
 labels: ["new-product"]
 body:
   - type: input
-    id: product
     attributes:
-      label: Product Name
-      description: The name of the product to add to the registry.
+      label: Rule ID
+      description: "Lowercase dotted ID such as nodejs.runtime.eol-20."
     validations:
       required: true
-
-  - type: textarea
-    id: purl
+  - type: input
+    attributes:
+      label: Registry ecosystem
+      description: "Existing registry filename without .json, e.g. nodejs."
+    validations:
+      required: true
+  - type: input
     attributes:
       label: Package URL (purl)
-      description: Provide the product's purl or explain why it does not have one.
+      description: "Canonical unversioned PURL, e.g. pkg:github/nodejs/node."
     validations:
       required: true
-
   - type: input
-    id: evidence_url
+    attributes:
+      label: Affected range (VERS)
+      description: "For example vers:semver/>=20.0.0|<21.0.0"
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Matching version
+      description: "A released version inside the range."
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Outside version
+      description: "A released version outside the range."
+    validations:
+      required: true
+  - type: dropdown
+    attributes:
+      label: Event
+      description: "Select the event stated by the source."
+      options:
+        - deprecated
+        - end-of-support
+        - end-of-life
+        - removed
+        - scheduled-end-of-life
+        - end-of-active-support
+        - end-of-extended-support
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Deadline
+      description: "YYYY-MM-DD if the source gives a deadline."
+    validations:
+      required: false
+  - type: input
     attributes:
       label: Authoritative Evidence URL
-      description: Provide an official vendor URL that states a lifecycle date or policy. Third-party aggregators are not accepted as the sole source.
+      description: "Canonical public HTTPS URL, without a fragment."
+    validations:
+      required: true
+  - type: input
+    attributes:
+      label: Wayback timestamp
+      description: "14 digits from an archived copy of the exact evidence URL (YYYYMMDDhhmmss)."
     validations:
       required: true

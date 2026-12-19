@@ -1,7 +1,7 @@
 import { execFileSync } from "node:child_process";
 import { packedMatch } from "./proof.js";
 import { registryRules } from "../rule-cases.js";
-import { existsSync, writeFileSync } from "node:fs";
+import { readFileSync, existsSync, writeFileSync } from "node:fs";
 import { ledger, week } from "./author.js";
 
 const { merged, reverted } = ledger();
@@ -17,7 +17,7 @@ function api(path: string) {
 // Carried is the outstanding backlog at the weekly cutoff. Count each open PR once.
 let carried = 0;
 for (const pr of api("pulls?base=main&state=open&per_page=100")) {
-  if (!pr.head.repo?.fork) continue;
+  if (!pr.head.repo?.fork && !pr.head.ref.startsWith("ebb/issue-")) continue;
   for (const page of api("commits/" + pr.head.sha + "/check-runs?check_name=Contribution%20evidence")) {
     for (const check of page.check_runs) {
       if (
@@ -42,7 +42,9 @@ if (!existsSync("metrics/contrib/first.json")) {
   const stamped = new Set(
     (await registryRules(".")).filter((r) => r.provenance.importer === "contrib").map((r) => r.id),
   );
-  const first = merged.reverse().find((r) => r.outside && !reverted.has(r.sha) && r.ids.every((id) => stamped.has(id)));
+  const first = [...merged]
+    .reverse()
+    .find((r) => !r.issue && r.outside && !reverted.has(r.sha) && r.ids.every((id) => stamped.has(id)));
   if (first) {
     const packed = await packedMatch(first.ids);
     const repo = "https://github.com/velella-sh/ebb";
@@ -77,4 +79,28 @@ if (!existsSync("metrics/contrib/first.json")) {
         "`.\n",
     );
   }
+}
+
+const issueFile = "metrics/contrib/issues.json";
+const firstIssue = [...merged].reverse().find((r) => r.issue && r.outside && r.product && !reverted.has(r.sha));
+if (firstIssue && !JSON.parse(readFileSync(issueFile, "utf8")).issue) {
+  const packed = await packedMatch(firstIssue.ids);
+  const repo = "https://github.com/velella-sh/ebb";
+  const runs = repo + "/actions/runs/";
+  writeFileSync(
+    issueFile,
+    JSON.stringify(
+      {
+        issue: repo + "/issues/" + firstIssue.issue,
+        pull: repo + "/pull/" + firstIssue.number,
+        merge: firstIssue.sha,
+        inspection: runs + firstIssue.inspection,
+        verification: runs + firstIssue.verification,
+        packedRun: runs + process.env.GITHUB_RUN_ID,
+        packed,
+      },
+      null,
+      2,
+    ) + "\n",
+  );
 }

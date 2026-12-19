@@ -116,6 +116,7 @@ test("workflow jobs declare permissions within the inventory's reviewed limits",
       if (file === "_wait-for-data.yml") allowed = { actions: "read", "pull-requests": "read" };
       // These jobs were introduced or extended after the inventory was recorded.
       // Read the run's job links and the checked-in metrics template.
+      if (file === "issue-to-rule.yml" && id === "draft") allowed = { contents: "read" };
       if (file === "contrib-verify.yml" && id === "inspect") allowed = { contents: "read" };
       if (file === "contrib-merge.yml" && ["candidates", "verify"].includes(id))
         allowed = {
@@ -124,7 +125,7 @@ test("workflow jobs declare permissions within the inventory's reviewed limits",
           "pull-requests": "read",
           checks: id === "verify" ? "write" : "none",
           statuses: id === "verify" ? "read" : "none",
-          issues: id === "candidates" ? "read" : "none",
+          issues: "read",
         };
       if (file === "schedule.yml" && id === "release-check") allowed = { contents: "read", actions: "read" };
       if (file === "precision.yml" && id === "audit")

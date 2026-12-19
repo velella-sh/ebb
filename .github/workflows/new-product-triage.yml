@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   triage:
-    if: contains(github.event.issue.labels.*.name, 'new-product') && (github.event.action != 'labeled' || github.event.label.name == 'new-product')
+    if: "!contains(github.event.issue.body, '### Rule ID') && contains(github.event.issue.labels.*.name, 'new-product') && (github.event.action != 'labeled' || github.event.label.name == 'new-product')"
     runs-on: ubuntu-latest
     timeout-minutes: 8
     steps:

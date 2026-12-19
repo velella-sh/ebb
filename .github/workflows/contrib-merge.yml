@@ -37,7 +37,7 @@ jobs:
             exit 0
           fi
           list=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?base=main&state=open&per_page=100" |
-            jq -cs 'add | map(select(.head.repo.fork and (.draft|not) and (env.HEAD_SHA=="" or .head.sha==env.HEAD_SHA)) | {number,sha:.head.sha})')
+            jq -cs 'add | map(select((.head.repo.fork or (.head.ref|startswith("ebb/issue-"))) and (.draft|not) and (env.HEAD_SHA=="" or .head.sha==env.HEAD_SHA)) | {number,sha:.head.sha})')
           echo "list=$list" >> "$GITHUB_OUTPUT"
 
   verify:
@@ -54,6 +54,7 @@ jobs:
       contents: read
       pull-requests: read
       actions: read
+      issues: read
       checks: write
       statuses: read
     env:
@@ -91,7 +92,7 @@ jobs:
           GH_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
         run: node dist/tools/contrib/merge.js publish
       - name: Prepare bot provenance on updated main
-        if: steps.merge.outputs.merged
+        if: steps.merge.outputs.merged && !steps.merge.outputs.issue
         env:
           MERGED: ${{ steps.merge.outputs.merged }}
         run: |
@@ -100,7 +101,7 @@ jobs:
           npm run build --silent
           node dist/tools/contrib/stamp.js
       - name: Publish the gated follow-up
-        if: steps.merge.outputs.merged
+        if: steps.merge.outputs.merged && !steps.merge.outputs.issue
         env:
           EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
         run: |

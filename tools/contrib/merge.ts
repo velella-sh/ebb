@@ -1,6 +1,8 @@
 import { execFileSync } from "node:child_process";
 import { existsSync, appendFileSync, readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
+import { origin, verifyIssue } from "../issue-to-rule/verify.js";
+import { comment, resolution } from "../issue-to-rule/reply.js";
 import { history } from "../precision/report.js";
 import { git } from "../safety/git.js";
 import { ledger, remaining } from "./author.js";
@@ -29,7 +31,7 @@ function pull(number: number, head: string) {
     pr.state !== "open" ||
     pr.draft ||
     pr.base.ref !== "main" ||
-    !pr.head.repo?.fork ||
+    (!pr.head.repo?.fork && !(pr.head.repo?.id === pr.base.repo.id && pr.head.ref.startsWith("ebb/issue-"))) ||
     pr.head.sha !== head ||
     pr.base.sha !== git(["rev-parse", "HEAD"]).trim()
   )
@@ -45,7 +47,34 @@ async function inspectRun(number: number, head: string) {
       r.head_repository?.id === pr.head.repo.id && (!process.env.RUN_ID || r.id === Number(process.env.RUN_ID)),
   );
   if (!run) return;
-  const artifact = api("actions/runs/" + run.id + "/artifacts").artifacts.find(
+  const request = pr.head.repo.fork ? undefined : origin(pr.head.ref);
+  git(["fetch", "--no-tags", "origin", "refs/pull/" + number + "/head"]);
+  if (git(["rev-parse", "FETCH_HEAD"]).trim() !== head) throw Error("Stale submission");
+  const base = git(["rev-parse", "HEAD"]).trim();
+  const ids = request ? await verifyIssue(request, base, head) : await verifyFork(number, head, run.id);
+  if (!ids) return;
+  git(["switch", "--detach", base]);
+  const author = request?.issue.user.id ?? pr.user.id;
+  const failed = new Set(
+    (await history()).flatMap((r) => r.groups.filter((g) => g.importer === "contrib").flatMap((g) => g.disagreements)),
+  );
+  const carried = ids.length > remaining(author, Date.now(), ledger(), failed);
+  writeFileSync(
+    process.env.RUNNER_TEMP + "/decision.json",
+    JSON.stringify({
+      ids,
+      author,
+      carried,
+      inspection: run.id,
+      issue: request?.issue.number,
+      product: request ? !request.form.correction : undefined,
+    }),
+  );
+  appendFileSync(process.env.GITHUB_OUTPUT!, "eligible=" + !carried + "\n");
+}
+
+async function verifyFork(number: number, head: string, runId: number) {
+  const artifact = api("actions/runs/" + runId + "/artifacts").artifacts.find(
     (a: { name: string; expired: boolean }) => a.name === "registry-submission" && !a.expired,
   );
   if (!artifact) return;
@@ -57,21 +86,7 @@ async function inspectRun(number: number, head: string) {
     execFileSync("unzip", ["-p", path, "submission.json"], { encoding: "utf8", maxBuffer: 32000000 }),
   );
   if (data.number !== number || data.head !== head) throw Error("Wrong submission");
-  git(["fetch", "--no-tags", "origin", "refs/pull/" + number + "/head"]);
-  if (git(["rev-parse", "FETCH_HEAD"]).trim() !== head) throw Error("Stale submission");
-  const base = git(["rev-parse", "HEAD"]).trim();
-  const ids = await verify(data, head);
-  git(["switch", "--detach", base]);
-  const author = pr.user.id;
-  const failed = new Set(
-    (await history()).flatMap((r) => r.groups.filter((g) => g.importer === "contrib").flatMap((g) => g.disagreements)),
-  );
-  const carried = ids.length > remaining(author, Date.now(), ledger(), failed);
-  writeFileSync(
-    process.env.RUNNER_TEMP + "/decision.json",
-    JSON.stringify({ ids, author, carried, inspection: run.id }),
-  );
-  appendFileSync(process.env.GITHUB_OUTPUT!, "eligible=" + !carried + "\n");
+  return verify(data, head);
 }
 
 function report(head: string) {
@@ -101,7 +116,9 @@ function publish(number: number, head: string) {
   );
   if (!ready(checks)) throw Error("Waiting for passing checks");
   const pr = pull(number, head);
-  if (pr.user.id !== decision.author) throw Error("Author changed");
+  const request = pr.head.repo.fork ? undefined : origin(pr.head.ref);
+  if (request?.issue.number !== decision.issue || (request?.issue.user.id ?? pr.user.id) !== decision.author)
+    throw Error("Author changed");
   const record = Buffer.from(
     JSON.stringify({
       author: decision.author,
@@ -109,7 +126,11 @@ function publish(number: number, head: string) {
       number,
       inspection: decision.inspection,
       verification: Number(process.env.GITHUB_RUN_ID),
-      outside: ["NONE", "CONTRIBUTOR", "FIRST_TIME_CONTRIBUTOR", "FIRST_TIMER"].includes(pr.author_association),
+      issue: decision.issue,
+      product: decision.product,
+      outside: ["NONE", "CONTRIBUTOR", "FIRST_TIME_CONTRIBUTOR", "FIRST_TIMER"].includes(
+        request?.issue.author_association ?? pr.author_association,
+      ),
     }),
   ).toString("base64");
   // A queued auto-merge can follow later pushes. Merge only the verified SHA.
@@ -124,6 +145,14 @@ function publish(number: number, head: string) {
     "PUT",
   );
   if (!merged.merged || !/^[a-f0-9]{40}$/.test(merged.sha)) throw Error("Merge refused");
+  if (request) {
+    appendFileSync(process.env.GITHUB_OUTPUT!, "issue=true\n");
+    const body = resolution(decision.ids[0], merged.sha, decision.carried);
+    if (body && origin(pr.head.ref).issue.number === decision.issue) {
+      comment(decision.issue, body);
+      api("issues/" + decision.issue, { state: "closed", state_reason: "completed" }, "PATCH");
+    }
+  }
   appendFileSync(process.env.GITHUB_OUTPUT!, "merged=" + merged.sha + "\n");
 }
 

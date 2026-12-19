@@ -48,7 +48,7 @@ export function publicAddress(address: string): boolean {
   return isIP(address) === 4 && !reserved.check(address);
 }
 
-async function readPage(location: URL): Promise<Response> {
+export async function readPage(location: URL): Promise<Response> {
   const { address } = await lookup(location.hostname, { family: 4 });
   if (!publicAddress(address)) throw new Error("The source does not resolve to a public address.");
   // Keep the TLS hostname while connecting to the exact address that passed the check.

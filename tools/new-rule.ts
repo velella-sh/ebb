@@ -42,6 +42,7 @@ export async function addRule(
   match: string,
   miss: string,
   review?: { at: string; live: boolean },
+  replace = false,
 ): Promise<string[]> {
   if (!/^[a-z][a-z0-9-]*$/.test(rule.ecosystem)) throw new Error("Invalid registry name.");
   const registryPath = `registry/${rule.ecosystem}.json`;
@@ -51,7 +52,8 @@ export async function addRule(
   const validator = new Ajv2020({ allErrors: true });
   const validate = validator.compile(schema);
   if (!validate(rule)) throw new Error(validator.errorsText(validate.errors));
-  const rules = await registryRules(root);
+  const all = await registryRules(root);
+  const rules = replace ? all.filter((r) => r.id !== rule.id) : all;
   if (rules.some(({ id }) => id === rule.id)) throw new Error(`Rule ID already exists: ${rule.id}`);
   const scheme = versionScheme(parseVers(rule.vers).scheme);
   scheme.compare(match, match);
@@ -70,12 +72,20 @@ export async function addRule(
       break;
     }
   }
-  nextRules.splice(insertion, 0, rule);
+  if (replace) {
+    const index = nextRules.findIndex((r) => r.id === rule.id && r.purl === rule.purl);
+    if (index < 0) throw Error("Missing correction target");
+    nextRules[index] = rule;
+  } else nextRules.splice(insertion, 0, rule);
   const nextRegistry = { ...registry, rules: nextRules };
 
   const cases = (await readCases(root)).get(casePath) ?? [];
   const versions = new Set([match, miss]);
   const nextCases = cases.filter((entry) => purlIdentity(entry.purl) !== identity || !versions.has(entry.version));
+  if (replace)
+    for (const item of nextCases) {
+      if (item.purl === identity) item.rules = matchingRules([...rules, rule], identity, item.version, item.scope);
+    }
   for (const version of versions) {
     nextCases.push({
       purl: rule.purl,

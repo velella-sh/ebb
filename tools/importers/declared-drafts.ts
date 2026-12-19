@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { isComponentRule, type RegistryV2Rule } from "../../src/registry.js";
 import { milestoneNames } from "../../src/validate/declaration.js";
@@ -6,7 +7,7 @@ import { parseVers } from "../../src/vers.js";
 import { loadRegistries } from "../check-sources.js";
 import { declarationRule } from "../lifecycle-declaration.js";
 import { isoDate } from "./canonical.js";
-import { autoCandidates, readSelection, type DeclaredCandidate } from "./declared-candidates.js";
+import { DECLARED_CANDIDATES, autoCandidates, readSelection, type DeclaredCandidate } from "./declared-candidates.js";
 import { declarationIndexEntry, readDeclarationIndex } from "./declared-index.js";
 import { readValidatedDeclarations } from "./declared-validate.js";
 import { compareClaims } from "./disagreements.js";
@@ -44,7 +45,9 @@ export function declaredImporter(
         autoCandidates(
           await readSelection(repositoryRoot),
           (await readDeclarationIndex(repositoryRoot)).map(({ component }) => component),
-          undefined,
+          process.env.EBB_ISSUE_CANDIDATES
+            ? [...DECLARED_CANDIDATES, ...JSON.parse(await readFile(process.env.EBB_ISSUE_CANDIDATES, "utf8"))]
+            : undefined,
           {
             size: Number(process.env.EBB_DECLARED_BATCH ?? 800),
             turn: Math.floor(context.now.getTime() / (7 * 24 * 3600 * 1000)),

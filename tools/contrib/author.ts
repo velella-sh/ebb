@@ -9,6 +9,8 @@ type Contribution = {
   number?: number;
   inspection?: number;
   verification?: number;
+  issue?: number;
+  product?: boolean;
   outside?: boolean;
 };
 export function ledger() {

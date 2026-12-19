@@ -13,7 +13,7 @@ Find a vendor source, run the rule tool, and review the rule with its match and 
 
 Start with the vendor's release schedule, deprecation notice or official registry entry. Record the affected versions, the event in the source's own words, and its date if one is given. The [Python Developer's Guide](https://devguide.python.org/versions/#unsupported-versions), for example, identifies Python 3.8 as end-of-life on 2024-10-07.
 
-If the source says only that support ends in October, leave the day unspecified. If the event or affected versions are unclear, ask for help through the [new product issue form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml). Include a product name, a Package URL or an explanation if one does not exist, and the official source link.
+If the source says only that support ends in October, leave the day unspecified. If the event or affected versions are unclear, wait for clarification from the vendor before submitting a rule.
 
 ## 2. Draft the rule and cases
 
@@ -57,7 +57,9 @@ If evidence verification is pending, use `gh pr create --draft`. Record the pass
 
 The evidence comment reports schema and lint results, matching cases, source reachability, whether the claimed date appeared in the source, and any archive request. A matching date is a pointer for review. The maintainer still verifies what the vendor actually says.
 
-On a product request, triage reports whether the cited page was reachable and whether it found a possible date or lifecycle policy. A comment asking for more details means the reporter can edit the issue to supply the missing link, range or event. The workflow labels dated candidates `good first rule` for review. Triage does not write registry rules.
+After the v0.2.5 milestone closes, the [new product form](https://github.com/velella-sh/ebb/issues/new?template=new-product.yml) and [correction form](https://github.com/velella-sh/ebb/issues/new?template=rule-correction.yml) can draft a data PR. Supply a canonical PURL, registry, VERS range, event, one matching version and one outside the range. Include the direct vendor URL and the 14-digit timestamp of its Wayback snapshot. Leave the deadline empty only when the source gives none. For a correction, change one field and use the existing ID if the PURL matches multiple rules.
+
+The bot checks the live claim, replays the evidence gates and charges the issue author's contribution allowance. Edit the issue to retry a failed check. A deferred PR leaves the issue open. A successful automatic merge links the public rule and closes the issue. For a project publishing its own lifecycle declaration, use the [declaration form](https://github.com/velella-sh/ebb/issues/new?template=declared-lifecycle.yml). The next crawl reports whether the release and repository passed validation.
 
 ## Timed fresh-clone draft
 
