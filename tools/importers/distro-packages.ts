@@ -1,3 +1,4 @@
+import { noSuccessor } from "./registry-text.js";
 import { isIsoDate } from "../../src/registry.js";
 import { SUPPORTED_SCHEMES } from "../../src/vers/schemes.js";
 import { isoDate } from "./canonical.js";
@@ -371,7 +372,7 @@ export function packageDrafts(distro: DistroKey, name: string, evidence: Evidenc
         `This rule covers ${versions.length} ${name} package version${versions.length === 1 ? "" : "s"} recorded for ` +
         `${lines.length === 1 ? "that release" : "those releases"}.`,
       severity: scheduled ? ("low" as const) : ("high" as const),
-      noSuccessor: { reason: "vendor-names-none" as const, source: lifecycle.url },
+      noSuccessor: noSuccessor(lifecycle.url),
       sources: [
         { title: lifecycle.title, url: lifecycle.url },
         ...(distro === "redhat" || distro === "alpine" || distro === "ubuntu"

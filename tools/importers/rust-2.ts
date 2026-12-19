@@ -1,4 +1,4 @@
-import { isoDate } from "./canonical.js";
+import { noDeadline, noSuccessor } from "./registry-text.js";
 import { RUSTSEC_COMMIT, RUST_CRATE_CANDIDATES, type RustSecCandidate } from "./rust-candidates.js";
 import { rustSecUnmaintained, rustSecUrl } from "./rustsec.js";
 import { fetchJson, ImporterError } from "./types.js";
@@ -145,8 +145,8 @@ export function rustUnmaintainedImporter(candidates: readonly RustSecCandidate[]
                 replacement,
                 replacements: [{ purl: `pkg:cargo/${replacement}`, name: replacement, kind: "alternative" }],
               }
-            : { noSuccessor: { reason: "vendor-names-none", source: url } }),
-          noDeadline: { reason: "vendor-gives-no-date", source: url, checkedAt: isoDate(context.now) },
+            : { noSuccessor: noSuccessor(url) }),
+          noDeadline: noDeadline(url, context.now),
           sources: [
             { title: `RustSec advisory ${id} (OSV response)`, url },
             { title: `${name} on crates.io`, url: crateUrl },

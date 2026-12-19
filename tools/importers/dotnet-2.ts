@@ -1,4 +1,4 @@
-import { isoDate } from "./canonical.js";
+import { nugetSummary, noDeadline, noSuccessor, publisher } from "./registry-text.js";
 import { createHash } from "node:crypto";
 import { isIsoDate } from "../../src/registry.js";
 import { versContains } from "../../src/vers.js";
@@ -79,6 +79,7 @@ export function nugetDeprecationImporterFor(
           const whole = ranges.length === 1 && range.versions.length === stable.length;
           const suffix = whole ? "" : `-${range.versions[0]!.toLowerCase().replace(/[^a-z0-9]+/gu, "-")}`;
           const deadline = range.message && obsoleteDate(range.message);
+          const source = sourceByVersion.get(range.versions[0]!)!;
           rules.push({
             id: `dotnet.package.${idSlug(id)}.deprecated${suffix}`,
             ecosystem: "dotnet",
@@ -86,7 +87,7 @@ export function nugetDeprecationImporterFor(
             vers: range.vers,
             event: "deprecated",
             title: `${id} is deprecated on NuGet`,
-            summary: `NuGet marks ${range.versions.length} listed stable version(s) of ${id} as deprecated (reasons: ${range.reasons.join(", ")}).${range.message ? ` The publisher's message: "${range.message}"` : ""}`,
+            summary: nugetSummary(id, range.versions.length, range.reasons.join(", "), range.message),
             severity: "medium",
             confidence: "likely",
             confidenceNote:
@@ -104,19 +105,9 @@ export function nugetDeprecationImporterFor(
                   ],
                 }
               : {}),
-            ...(deadline
-              ? { deadline }
-              : allowDeleted && {
-                  noDeadline: {
-                    reason: "vendor-gives-no-date",
-                    source: sourceByVersion.get(range.versions[0]!)!,
-                    checkedAt: isoDate(context.now),
-                  },
-                }),
-            ...(allowDeleted &&
-              !alternate && {
-                noSuccessor: { reason: "vendor-names-none", source: sourceByVersion.get(range.versions[0]!)! },
-              }),
+            singleSource: publisher("NuGet"),
+            ...(deadline ? { deadline } : allowDeleted && { noDeadline: noDeadline(source, context.now) }),
+            ...(allowDeleted && !alternate && { noSuccessor: noSuccessor(source) }),
             sources: [
               { title: `${id} on NuGet (deprecation metadata)`, url: `https://www.nuget.org/packages/${id}` },
               { title: `${id} NuGet registration`, url: index },

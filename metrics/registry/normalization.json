@@ -1,0 +1,588 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-19",
+  "commit": "1eae7998b3251d410cd0dda22e7f712fda10691e",
+  "rules": 3064,
+  "methods": {
+    "manual": 755,
+    "imported": 2090,
+    "upstream": 219
+  },
+  "markers": {
+    "noDeadline": {
+      "vendor-gives-no-date": 1734
+    },
+    "noSuccessor": {
+      "vendor-names-none": 1466,
+      "removed-without-replacement": 32
+    },
+    "singleSource": {
+      "sole-publisher": 1715,
+      "second-source-unavailable": 159
+    }
+  },
+  "duplicateCandidates": [
+    {
+      "purl": "pkg:generic/dockerfile",
+      "vers": "vers:semver/*",
+      "event": "deprecated",
+      "ids": [
+        "container.dockerfile.maintainer",
+        "container.dockerfile.legacy-env-format"
+      ],
+      "retain": "Different Dockerfile instructions"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "vers": "vers:semver/>=10.0.0",
+      "event": "deprecated",
+      "ids": [
+        "nodejs.symbol.buffer.constructor",
+        "nodejs.symbol.crypto.fips"
+      ],
+      "retain": "Different API symbols"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "vers": "vers:semver/>=10.0.0",
+      "event": "removed",
+      "ids": [
+        "nodejs.symbol.tls.cryptostream",
+        "nodejs.symbol.vm.runindebugcontext"
+      ],
+      "retain": "Different API symbols"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "vers": "vers:semver/>=11.0.0",
+      "event": "removed",
+      "ids": [
+        "nodejs.symbol.crypto.createcredentials",
+        "nodejs.symbol.crypto.credentials",
+        "nodejs.symbol.tls.convertnpnprotocols"
+      ],
+      "retain": "Different API symbols"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "vers": "vers:semver/>=12.0.0",
+      "event": "removed",
+      "ids": [
+        "nodejs.symbol.util.print",
+        "nodejs.symbol.util.puts",
+        "nodejs.symbol.util.debug",
+        "nodejs.symbol.util.error",
+        "nodejs.symbol.os.getnetworkinterfaces",
+        "nodejs.symbol.child-process.customfds"
+      ],
+      "retain": "Different API symbols"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "vers": "vers:semver/>=22.0.0",
+      "event": "deprecated",
+      "ids": [
+        "nodejs.symbol.crypto.hash",
+        "nodejs.symbol.crypto.hmac",
+        "nodejs.symbol.fs.stats"
+      ],
+      "retain": "Different API symbols"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "vers": "vers:semver/>=23.0.0",
+      "event": "removed",
+      "ids": [
+        "nodejs.symbol.util.isstring",
+        "nodejs.symbol.util.isboolean",
+        "nodejs.symbol.util.isbuffer",
+        "nodejs.symbol.util.isdate",
+        "nodejs.symbol.util.iserror",
+        "nodejs.symbol.util.isfunction",
+        "nodejs.symbol.util.isnull",
+        "nodejs.symbol.util.isnullorundefined",
+        "nodejs.symbol.util.isnumber",
+        "nodejs.symbol.util.isobject",
+        "nodejs.symbol.util.isprimitive",
+        "nodejs.symbol.util.isregexp",
+        "nodejs.symbol.util.issymbol",
+        "nodejs.symbol.util.isundefined",
+        "nodejs.symbol.util.log",
+        "nodejs.symbol.process.assert"
+      ],
+      "retain": "Different API symbols"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "vers": "vers:semver/>=24.0.0",
+      "event": "removed",
+      "ids": [
+        "nodejs.symbol.tls.createsecurepair",
+        "nodejs.symbol.timers.enroll",
+        "nodejs.symbol.timers.unenroll",
+        "nodejs.symbol.timers.active",
+        "nodejs.symbol.timers.unrefactive",
+        "nodejs.symbol.tls.securepair",
+        "nodejs.symbol.net.setsimultaneousaccepts"
+      ],
+      "retain": "Different API symbols"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "vers": "vers:semver/>=25.0.0",
+      "event": "removed",
+      "ids": [
+        "nodejs.symbol.fs.rmdir-recursive",
+        "nodejs.symbol.slowbuffer",
+        "nodejs.symbol.fs.access-constants",
+        "nodejs.symbol.crypto.rsa-pss-options",
+        "nodejs.symbol.assert.calltracker"
+      ],
+      "retain": "Different API symbols"
+    },
+    {
+      "purl": "pkg:github/nodejs/node",
+      "vers": "vers:semver/>=9.0.0",
+      "event": "removed",
+      "ids": [
+        "nodejs.symbol.async-hooks.currentid",
+        "nodejs.symbol.async-hooks.triggerid",
+        "nodejs.symbol.intl.v8breakiterator"
+      ],
+      "retain": "Different API symbols"
+    },
+    {
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.12",
+      "event": "deprecated",
+      "ids": [
+        "python.symbol.datetime.utcnow",
+        "python.symbol.datetime.utcfromtimestamp",
+        "python.symbol.asyncio.get-event-loop",
+        "python.symbol.asyncio.child-watcher",
+        "python.symbol.pkgutil.find-loader",
+        "python.symbol.pty.master-open",
+        "python.symbol.shutil.rmtree-onerror"
+      ],
+      "retain": "Different API symbols"
+    },
+    {
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.12",
+      "event": "removed",
+      "ids": [
+        "python.symbol.imp.find-module",
+        "python.symbol.imp.load-module",
+        "python.symbol.imp.new-module",
+        "python.symbol.imp.reload",
+        "python.symbol.imp.cache-from-source",
+        "python.symbol.imp.get-magic",
+        "python.symbol.imp.get-suffixes",
+        "python.symbol.imp.get-tag",
+        "python.symbol.imp.source-from-cache",
+        "python.symbol.imp.load-source",
+        "python.symbol.importlib.util.set-package",
+        "python.symbol.importlib.util.set-loader",
+        "python.symbol.importlib.util.module-for-loader",
+        "python.symbol.locale.format",
+        "python.symbol.ssl.wrap-socket",
+        "python.symbol.ssl.match-hostname",
+        "python.symbol.ssl.rand-pseudo-bytes",
+        "python.symbol.sqlite3.enable-shared-cache",
+        "python.symbol.sqlite3.optimizedunicode",
+        "python.symbol.io.openwrapper",
+        "python.symbol.configparser.safeconfigparser",
+        "python.module.distutils.removed",
+        "python.module.asynchat.removed",
+        "python.module.asyncore.removed",
+        "python.module.smtpd.removed",
+        "python.module.imp.removed",
+        "python.symbol.unittest.removed-aliases"
+      ],
+      "retain": "Different API symbols"
+    },
+    {
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.13",
+      "event": "deprecated",
+      "ids": [
+        "python.symbol.platform.java-ver",
+        "python.symbol.ctypes.setpointertype",
+        "python.symbol.glob.glob0",
+        "python.symbol.http.server.cgihttprequesthandler",
+        "python.symbol.sys.enablelegacywindowsfsencoding",
+        "python.symbol.typing.no-type-check-decorator"
+      ],
+      "retain": "Different API symbols"
+    },
+    {
+      "purl": "pkg:github/python/cpython",
+      "vers": "vers:pypi/>=3.13",
+      "event": "removed",
+      "ids": [
+        "python.symbol.unittest.make-suite",
+        "python.symbol.locale.resetlocale",
+        "python.symbol.webbrowser.macosx",
+        "python.symbol.urllib.request.urlopen-cafile",
+        "python.module.aifc.removed",
+        "python.module.audioop.removed",
+        "python.module.cgi.removed",
+        "python.module.cgitb.removed",
+        "python.module.chunk.removed",
+        "python.module.crypt.removed",
+        "python.module.imghdr.removed",
+        "python.module.mailcap.removed",
+        "python.module.msilib.removed",
+        "python.module.nis.removed",
+        "python.module.nntplib.removed",
+        "python.module.ossaudiodev.removed",
+        "python.module.pipes.removed",
+        "python.module.sndhdr.removed",
+        "python.module.spwd.removed",
+        "python.module.sunau.removed",
+        "python.module.telnetlib.removed",
+        "python.module.uu.removed",
+        "python.module.xdrlib.removed",
+        "python.module.lib2to3.removed"
+      ],
+      "retain": "Different API symbols"
+    },
+    {
+      "purl": "pkg:npm/request",
+      "vers": "vers:npm/*",
+      "event": "deprecated",
+      "ids": [
+        "osv.npm.request",
+        "npm.package.request.deprecated"
+      ],
+      "retain": "OSV advisories and maintainer deprecation have different evidence and dates"
+    }
+  ],
+  "baseline": {
+    "registryBytesPerRule": 2723.87,
+    "packedBytes": 1147144,
+    "byEcosystem": {
+      "dotnet": 2565.38,
+      "npm": 3237.78,
+      "php": 2283.43
+    }
+  },
+  "templates": {
+    "dotnet-2": {
+      "blocked": [
+        "dotnet.package.microsoft-azure-documentdb.deprecated",
+        "dotnet.package.microsoft-azure-servicebus.deprecated",
+        "dotnet.package.microsoft-azure-storage-blob.deprecated",
+        "dotnet.package.fluentvalidation-aspnetcore.1c2ea97705a9.deprecated",
+        "dotnet.package.microsoft-aspnetcore-mvc-razor-runtimecompilation.c936d194ee90.deprecated",
+        "dotnet.package.microsoft-azure-management-resourcemanager-fluent.3565083c3763.deprecated",
+        "dotnet.package.nlog-config.79e381d142bc.deprecated",
+        "dotnet.package.microsoft-azure-management-graph-rbac-fluent.178f4c2da1ba.deprecated",
+        "dotnet.package.microsoft-azure-management-msi-fluent.2d559619ee6f.deprecated",
+        "dotnet.package.microsoft-azure-management-batchai-fluent.ade981e1f0d8.deprecated",
+        "dotnet.package.microsoft-azure-management-locks-fluent.3787e46451a9.deprecated",
+        "dotnet.package.microsoft-azure-management-fluent.ee1b6e59d388.deprecated",
+        "dotnet.package.nuget-core.4126b2f538dc.deprecated",
+        "dotnet.package.azure-monitor-query.9adf364657a1.deprecated",
+        "dotnet.package.microsoft-azure-documentdb-changefeedprocessor.8abe32bb0550.deprecated",
+        "dotnet.package.microsoft-azure-servicebus-eventprocessorhost.97dfc55c5526.deprecated",
+        "dotnet.package.microsoft-azure-webjobs-servicebus.802e6e67a9e7.deprecated",
+        "dotnet.package.microsoft-recognizers-text.3fc322ebebfd.deprecated",
+        "dotnet.package.microsoft-recognizers-text-number.45e85e0213cb.deprecated",
+        "dotnet.package.octopus-server-messagecontracts-base-httproutes.9ef2b13c9813.deprecated-2-0-241",
+        "dotnet.package.octopus-server-messagecontracts-base-httproutes.9ef2b13c9813.deprecated-2025-1-3",
+        "dotnet.package.octopus-server-messagecontracts-base-httproutes.9ef2b13c9813.deprecated-2025-2-5",
+        "dotnet.package.octopus-server-messagecontracts-base-httproutes.9ef2b13c9813.deprecated-2025-3-4",
+        "dotnet.package.microsoft-recognizers-text-numberwithunit.0eef12cd548c.deprecated-1-8-13",
+        "dotnet.package.microsoft-recognizers-text-datetime.44ef799cfd70.deprecated-1-8-13",
+        "dotnet.package.ionic-zip.a5ced6549891.deprecated",
+        "dotnet.package.sqlitepclraw-bundle-e-sqlcipher.640b310dcf18.deprecated",
+        "dotnet.package.sqlitepclraw-lib-e-sqlcipher.662f113bfd0f.deprecated",
+        "dotnet.package.opentk-openal.b07724ccb154.deprecated-4-7-7",
+        "dotnet.package.nuget-protocol-core-types.e99514b36458.deprecated",
+        "dotnet.package.nuget-protocol-core-v3.b5369806f82f.deprecated"
+      ],
+      "unchanged": 0,
+      "changed": 676,
+      "fields": {
+        "summary": 675,
+        "singleSource": 572
+      },
+      "retainedConfidence": [
+        "dotnet.package.csharpfunctionalextensions.deprecated-1-0-1",
+        "dotnet.package.csharpfunctionalextensions.deprecated-2-33-2",
+        "dotnet.package.knockoutjs.deprecated-3-5-2",
+        "dotnet.package.microsoft-aspnetcore-app-runtime-linux-musl-x64.7d81bd7dfa68.deprecated-3-0-0",
+        "dotnet.package.microsoft-aspnetcore-app-runtime-linux-musl-x64.7d81bd7dfa68.deprecated-5-0-0",
+        "dotnet.package.microsoft-applicationinsights-kubernetes.23ba93b6da9a.deprecated-1-0-0",
+        "dotnet.package.microsoft-applicationinsights-kubernetes.23ba93b6da9a.deprecated-2-0-6",
+        "dotnet.package.microsoft-applicationinsights-kubernetes.23ba93b6da9a.deprecated-3-0-0",
+        "dotnet.package.microsoft-applicationinsights-kubernetes.23ba93b6da9a.deprecated-3-1-0",
+        "dotnet.package.microsoft-applicationinsights-kubernetes.23ba93b6da9a.deprecated-6-0-0",
+        "dotnet.package.microsoft-aspnetcore-app-runtime-osx-x64.405f44a8aa17.deprecated-3-0-0",
+        "dotnet.package.microsoft-aspnetcore-app-runtime-osx-x64.405f44a8aa17.deprecated-5-0-0",
+        "dotnet.package.libgit2sharp-nativebinaries.d7eec7690b13.deprecated-0-22-1",
+        "dotnet.package.libgit2sharp-nativebinaries.d7eec7690b13.deprecated-1-0-25",
+        "dotnet.package.microsoft-applicationinsights-tracelistener.8d6f998ec009.deprecated-0-17-0",
+        "dotnet.package.microsoft-applicationinsights-nlogtarget.6353f9fdf992.deprecated-0-7-0",
+        "dotnet.package.dynamicdata.deprecated-7-14-6",
+        "dotnet.package.entityframeworkcore-sqlserver-hierarchyid-abstractions.ba3e05ce9ffa.deprecated",
+        "dotnet.package.entityframeworkcore-sqlserver-hierarchyid.4e916db44e76.deprecated",
+        "dotnet.package.elastic-apm-sqlclient.3bd6c8579ae7.deprecated-1-23-0",
+        "dotnet.package.dbup.deprecated-4-0-0",
+        "dotnet.package.microsoft-applicationinsights-log4netappender.c0797b2b46e8.deprecated-0-7-0",
+        "dotnet.package.kubernetesclient-models.ca4dfd8fc12e.deprecated-12-0-16",
+        "dotnet.package.kubernetesclient-basic.7e7b477d8def.deprecated-12-0-16",
+        "dotnet.package.itext7-commons.9658307e4dc6.deprecated-8-0-1",
+        "dotnet.package.elasticsearch-net.ad6eaa28d2da.deprecated-7-17-5",
+        "dotnet.package.microsoft-applicationinsights.0d7eb3c5871e.deprecated-0-17-0",
+        "dotnet.package.microsoft-aspnetcore-app-ref.2939ba4cadd4.deprecated-3-0-0",
+        "dotnet.package.microsoft-aspnetcore-app-ref.2939ba4cadd4.deprecated-5-0-0",
+        "dotnet.package.microsoft-applicationinsights-eventcountercollector.b9a7911fe3e7.deprecated-2-11-0",
+        "dotnet.package.entityframework.deprecated-4-1-10331",
+        "dotnet.package.jquery.deprecated-3-5-0",
+        "dotnet.package.microsoft-aspnetcore-app-runtime-linux-x64.0538bbc8fc92.deprecated-3-0-0",
+        "dotnet.package.microsoft-aspnetcore-app-runtime-linux-x64.0538bbc8fc92.deprecated-5-0-0",
+        "dotnet.package.epplus.deprecated-4-0-1-1",
+        "dotnet.package.microsoft-aspnetcore-app-runtime-win-x64.dd024eea2258.deprecated-3-0-0",
+        "dotnet.package.microsoft-aspnetcore-app-runtime-win-x64.dd024eea2258.deprecated-5-0-0",
+        "dotnet.package.mediatr-extensions-microsoft-dependencyinjection.b00c89d0fd1c.deprecated-11-1-0",
+        "dotnet.package.itext7-commons.9658307e4dc6.deprecated-9-3-0",
+        "dotnet.package.itext7-pdfhtml.90f0038fbf26.deprecated-5-0-1",
+        "dotnet.package.itext7-pdfhtml.90f0038fbf26.deprecated-6-2-1",
+        "dotnet.package.microsoft-aspnetcore-app-runtime-win-arm64.ac4f8a2edcf7.deprecated-5-0-0",
+        "dotnet.package.dotnet-counters.c458d6012dcb.deprecated-3-0-47001",
+        "dotnet.package.dawn-guard.f2666905d7cd.deprecated",
+        "dotnet.package.efcore-bulkextensions-sqlite.e2e513552995.deprecated-5-0-17",
+        "dotnet.package.faker-net.1566f66bd61a.deprecated-1-0-0",
+        "dotnet.package.microsoft-applicationinsights-profiler-aspnetcore.a97feaf200b1.deprecated-2-2-0",
+        "dotnet.package.itext7-bouncy-castle-adapter.4d69e8908df5.deprecated-8-0-1",
+        "dotnet.package.itext7-bouncy-castle-adapter.4d69e8908df5.deprecated-9-3-0",
+        "dotnet.package.epplus-core.58dd264eeb38.deprecated",
+        "dotnet.package.fake.deprecated-1-46-1",
+        "dotnet.package.fake.deprecated-5-16-0",
+        "dotnet.package.microsoft-aspnet-webapi-versioning.bc5be25a7bce.deprecated",
+        "dotnet.package.launchdarkly-jsonstream.04c45a44f13c.deprecated",
+        "dotnet.package.microsoft-appcenter-push.c76ca4339121.deprecated",
+        "dotnet.package.dotnet-format.b9358df0c654.deprecated-3-0-2",
+        "dotnet.package.dotnet-format.b9358df0c654.deprecated-3-2-107702",
+        "dotnet.package.dotnet-format.b9358df0c654.deprecated-3-3-111304",
+        "dotnet.package.microsoft-analysisservices-netcore-retail-amd64.56f944ea5b9c.deprecated",
+        "dotnet.package.dd-trace.09a79d32bfa5.deprecated-1-20-0",
+        "dotnet.package.microsoft-aspnetcore-apiauthorization-identityserver.d482e5729cd6.deprecated-3-0-0",
+        "dotnet.package.microsoft-aspnetcore-apiauthorization-identityserver.d482e5729cd6.deprecated-5-0-0",
+        "dotnet.package.crc32c-net.003c11e4e815.deprecated",
+        "dotnet.package.microsoft-applicationinsights-workerservice.9c1d3c6b26db.deprecated-2-8-0",
+        "dotnet.package.dotnet-ef.c57dbed00b89.deprecated-2-2-0",
+        "dotnet.package.dotnet-ef.c57dbed00b89.deprecated-5-0-0",
+        "dotnet.package.datadog-trace.28f50f6db46d.deprecated-1-0-0",
+        "dotnet.package.dotnet-sonarscanner.9faeab9e4230.deprecated-9-2-0",
+        "dotnet.package.dotnetzip.deprecated",
+        "dotnet.package.gee-external-capstone.8816dfd6a521.deprecated-1-2-1",
+        "dotnet.package.duende-identitymodel.2efa4e800ee5.deprecated-7-0-0",
+        "dotnet.package.itext7.deprecated-8-0-1",
+        "dotnet.package.itext7.deprecated-8-0-4",
+        "dotnet.package.itext7.deprecated-9-3-0",
+        "dotnet.package.microsoft-aspnetcore-app-runtime-linux-arm64.abdf30f40684.deprecated-3-0-0",
+        "dotnet.package.microsoft-aspnetcore-app-runtime-linux-arm64.abdf30f40684.deprecated-5-0-0",
+        "dotnet.package.dotnet-xunit.94a812f05eaf.deprecated",
+        "dotnet.package.fluentvalidation-webapi.bef44cb30faf.deprecated",
+        "dotnet.package.fluentvalidation-mvc5.94c06eda7f1b.deprecated",
+        "dotnet.package.fluentvalidation-validatorattribute.31996d428ce3.deprecated",
+        "dotnet.package.gitversion-commandline.874c9863a833.deprecated-5-12-0",
+        "dotnet.package.discordrichpresence.deprecated-1-0-95",
+        "dotnet.package.datadog-trace-opentracing.941f6718294c.deprecated-1-0-0",
+        "dotnet.package.graphql-common.454ca3006001.deprecated",
+        "dotnet.package.haukcode-wkhtmltopdfdotnet.8fe1a38867fb.deprecated-1-5-94",
+        "dotnet.package.ilmerge.deprecated-3-0-41",
+        "dotnet.package.json-net.a8af0e93dc91.deprecated-1-0-0",
+        "dotnet.package.json-net.a8af0e93dc91.deprecated-1-0-22",
+        "dotnet.package.json-net.a8af0e93dc91.deprecated-1-0-23",
+        "dotnet.package.json-net.a8af0e93dc91.deprecated-1-0-29",
+        "dotnet.package.htmltoopenxml-dll.1b0e88847026.deprecated-3-5-0",
+        "dotnet.package.mail-dll.d636e46cd716.deprecated-3-0-23002-841",
+        "dotnet.package.ilogger-moq.7c0f65fb15c8.deprecated-1-0-33",
+        "dotnet.package.microsoft-aspnetcore-app-runtime-linux-arm.6e3795527764.deprecated-3-0-0",
+        "dotnet.package.microsoft-aspnetcore-app-runtime-linux-arm.6e3795527764.deprecated-5-0-0",
+        "dotnet.package.duende-aspnetcore-authentication-oauth2introspection.ce8ce5fb6042.deprecated-6-3-0"
+      ],
+      "publishedSample": {
+        "size": 97,
+        "agree": 16,
+        "unverified": 81
+      }
+    },
+    "php-2": {
+      "blocked": [
+        "php.package.pear.xml-util.abandoned",
+        "php.package.php-cs-fixer.diff.abandoned",
+        "php.package.symfony.assetic-bundle.abandoned",
+        "php.package.facebook.php-sdk-v4.abandoned",
+        "php.package.laravel.cloud-cli.abandoned",
+        "php.package.qossmic.deptrac-shim.abandoned",
+        "php.package.robloach.component-installer.abandoned",
+        "php.package.sensio.framework-extra-bundle.abandoned",
+        "php.package.zendframework.zend-config.abandoned",
+        "php.package.zendframework.zend-json.abandoned",
+        "php.package.zendframework.zend-loader.abandoned",
+        "php.package.zendframework.zend-mime.abandoned"
+      ],
+      "unchanged": 0,
+      "changed": 233,
+      "fields": {
+        "summary": 230,
+        "confidenceNote": 11,
+        "singleSource": 233
+      },
+      "publishedSample": {
+        "size": 97,
+        "agree": 95,
+        "unverified": 0
+      }
+    },
+    "npm-deprecated": {
+      "blocked": [
+        "npm.package.cryptiles.deprecated",
+        "npm.package.gulp-util.deprecated",
+        "npm.package.natives.deprecated",
+        "npm.package.node-pre-gyp.deprecated",
+        "npm.package.node-sass.deprecated",
+        "npm.package.protractor.deprecated",
+        "npm.package.querystring.deprecated",
+        "npm.package.request-promise.deprecated",
+        "npm.package.request-promise-native.deprecated",
+        "npm.package.rollup-plugin-babel.deprecated",
+        "npm.package.stable.deprecated",
+        "npm.package.abab.deprecated",
+        "npm.package.domexception.deprecated",
+        "npm.package.w3c-hr-time.deprecated",
+        "npm.package.sourcemap-codec.deprecated",
+        "npm.package.humanwhocodes-object-schema.deprecated",
+        "npm.package.q.deprecated",
+        "npm.package.lodash-get.deprecated",
+        "npm.package.lodash-isequal.deprecated",
+        "npm.package.npmlog.eol",
+        "npm.package.are-we-there-yet.eol",
+        "npm.package.gauge.eol",
+        "npm.package.osenv.eol",
+        "npm.package.read-package-json.eol",
+        "npm.package.figgy-pudding.eol",
+        "npm.package.fstream.eol",
+        "npm.package.resolve-url.deprecated",
+        "npm.package.tslint.deprecated",
+        "npm.package.uglify-es.deprecated",
+        "npm.package.crypto-js.deprecated",
+        "npm.package.i18next-parser.deprecated",
+        "npm.package.koa-router.deprecated",
+        "npm.package.nuxt.types.deprecated",
+        "npm.package.nuxt.typescript-build.deprecated",
+        "npm.package.react-beautiful-dnd.deprecated",
+        "npm.package.rollup-plugin-terser.deprecated",
+        "npm.package.types.dotenv.deprecated",
+        "npm.package.types.emoji-regex.deprecated",
+        "npm.package.types.pako.deprecated",
+        "npm.package.types.react-virtualized-auto-sizer.deprecated",
+        "npm.package.types.react-window.deprecated",
+        "npm.package.types.sanitize-filename.deprecated",
+        "npm.package.vue2-script-setup-transform.deprecated",
+        "npm.package.node-domexception.deprecated",
+        "npm.package.types.prettier.deprecated"
+      ],
+      "unchanged": 2,
+      "changed": 94,
+      "fields": {
+        "singleSource": 94
+      },
+      "retainedConfidence": [
+        "npm.package.inflight.deprecated"
+      ],
+      "publishedSample": {
+        "size": 97,
+        "agree": 50,
+        "unverified": 35
+      }
+    },
+    "npm-deprecated-versions": {
+      "blocked": [
+        "npm.package.bootstrap.major-3.deprecated",
+        "npm.package.bson.major-2.deprecated",
+        "npm.package.flags.major-0.deprecated",
+        "npm.package.graphql.major-14.deprecated",
+        "npm.package.hapi.formula.major-1.deprecated",
+        "npm.package.hapi.pinpoint.major-1.deprecated",
+        "npm.package.highlight.js.major-7.deprecated",
+        "npm.package.jose.major-3.deprecated",
+        "npm.package.jws.major-0.deprecated",
+        "npm.package.langchain.langgraph-sdk.major-2.deprecated",
+        "npm.package.livekit.protocol.major-2.deprecated",
+        "npm.package.microsoft.api-extractor.major-8.deprecated",
+        "npm.package.noble.hashes.major-0.deprecated",
+        "npm.package.nuxt.kit.major-0.deprecated",
+        "npm.package.react-native.major-1000.deprecated",
+        "npm.package.react-navigation.native.major-5.deprecated",
+        "npm.package.recharts.major-0.deprecated",
+        "npm.package.slack.bolt.major-1.deprecated",
+        "npm.package.workbox-google-analytics.major-0.deprecated",
+        "npm.package.wrangler.major-2.deprecated"
+      ],
+      "unchanged": 0,
+      "changed": 140,
+      "fields": {
+        "title": 67,
+        "singleSource": 140
+      },
+      "publishedSample": {
+        "size": 97,
+        "agree": 93,
+        "unverified": 4
+      }
+    }
+  },
+  "candidateBase": "faaf1434e4df97a013d481aa1f1ccb5ae6f40ae4",
+  "candidate": {
+    "registryBytesPerRule": 2723.68,
+    "packedBytes": 1145507,
+    "byEcosystem": {
+      "dotnet": 2570.7,
+      "npm": 3235.65,
+      "php": 2267.53
+    }
+  },
+  "installed": {
+    "rules": 3064,
+    "cases": 4516,
+    "aliases": 3,
+    "quotedMessages": 554,
+    "changed": 1143
+  },
+  "canary": {
+    "caseFiles": 28,
+    "scanFindings": 38,
+    "changes": 0
+  },
+  "pairedPrecision": {
+    "seed": "ebb-precision-2971",
+    "bothPackages": {
+      "dotnet-2": {
+        "agree": 19,
+        "unverified": 78,
+        "disagree": 0
+      },
+      "npm-deprecated": {
+        "agree": 45,
+        "unverified": 40,
+        "disagree": 12
+      },
+      "npm-deprecated-versions": {
+        "agree": 85,
+        "unverified": 12,
+        "disagree": 0
+      },
+      "php-2": {
+        "agree": 95,
+        "unverified": 0,
+        "disagree": 2
+      }
+    }
+  }
+}

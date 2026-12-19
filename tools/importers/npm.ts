@@ -1,3 +1,4 @@
+import { deprecatedTitle } from "./registry-text.js";
 import { formatPurl, parsePurl } from "../../src/purl.js";
 import { compareStrictSemver, isValidStrictSemver } from "../../src/vers/semver.js";
 import { NPM_CANDIDATES } from "./npm-candidates.js";
@@ -111,7 +112,7 @@ export const npmDeprecatedImporter: Importer = {
         purl: purlFor(name),
         vers: `vers:npm/${versions.join("|")}`,
         event: "deprecated",
-        title: `${name} is deprecated`,
+        title: deprecatedTitle(name),
         summary: `npm marks ${name} as deprecated: "${quote(message)}"`,
         severity: "medium",
         sources: [

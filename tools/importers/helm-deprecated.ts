@@ -1,3 +1,4 @@
+import { noDeadline } from "./registry-text.js";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -237,7 +238,7 @@ export function helmDeprecatedImporter(
           severity: "medium",
           confidence: "likely",
           confidenceNote: "The publisher index records the affected chart versions.",
-          noDeadline: { reason: "vendor-gives-no-date", source: url, checkedAt: isoDate(context.now) },
+          noDeadline: noDeadline(url, context.now),
           title: `${repository}/${name} Helm chart ${latest ? "is deprecated" : "has deprecated versions"}`,
           summary: latest
             ? `The publisher marks the newest chart version (${newest.version}) deprecated.`

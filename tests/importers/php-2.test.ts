@@ -71,6 +71,10 @@ test("replays live Packagist evidence as schema-valid, explicitly unreviewed dra
   const swift = drafts.rules.find((rule) => rule.purl === "pkg:composer/swiftmailer/swiftmailer")!;
   assert.equal(swift.id, "php.package.swiftmailer.swiftmailer.abandoned");
   assert.equal(swift.vers, "vers:composer/*");
+  assert.equal(
+    swift.summary,
+    "Packagist marks swiftmailer/swiftmailer as abandoned, and the author suggests using symfony/mailer instead.",
+  );
   assert.equal(swift.event, "deprecated");
   assert.equal(swift.replacement, "symfony/mailer");
   assert.deepEqual(swift.replacements, [

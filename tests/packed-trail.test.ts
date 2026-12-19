@@ -53,7 +53,10 @@ describe("archive references and the review trail in the packed package", () => 
         check: (purl: string, version: string) => CheckResult;
         rulesFor: typeof rulesFor;
         sourcesOf: (id: string) => {
-          sources: Array<{ url: string; archiveUrl?: string }>;
+          title: string;
+          summary: string;
+          singleSource?: RegistryV2["rules"][number]["singleSource"];
+          sources: Array<{ title: string; url: string; archiveUrl?: string }>;
           reviewDue?: string;
           reviewer: string;
           importer?: string;
@@ -110,6 +113,32 @@ describe("archive references and the review trail in the packed package", () => 
       assert.ok(cases.some(({ purl }) => purl.startsWith("pkg:pypi/")));
       assert.ok(cases.some(({ purl }) => purl.startsWith("pkg:maven/")));
       const registryRules = registries().flatMap(({ rules }) => rules);
+      for (const rule of registryRules) {
+        if (
+          !["dotnet-2", "php-2", "npm-deprecated", "npm-deprecated-versions"].includes(rule.provenance.importer ?? "")
+        )
+          continue;
+        const trail = api.sourcesOf(rule.id);
+        assert.equal(trail.title, rule.title, rule.id);
+        assert.equal(trail.summary, rule.summary, rule.id);
+        assert.deepEqual(trail.singleSource, rule.singleSource, rule.id);
+      }
+      const nuget = api.check("pkg:nuget/System.Reactive.Compatibility", "6.1.0");
+      assert.equal(nuget.status, "deprecated");
+      const match = nuget.matches[0]!;
+      const trail = api.sourcesOf(match.ruleId);
+      assert.match(
+        trail.summary,
+        /^NuGet marks 1 listed stable version of System.Reactive.Compatibility as deprecated /,
+      );
+      assert.deepEqual(
+        match.sources.map((s) => s.title),
+        trail.sources.map((s) => s.title),
+      );
+      assert.equal(
+        api.sourcesOf("npm.package.request.deprecated").summary,
+        "The package is fully deprecated and no new changes are expected.",
+      );
       for (const { id, purl, version } of cases) {
         const verdict = api.check(purl, version);
         const rules = api.rulesFor(purl);
