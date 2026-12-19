@@ -4,20 +4,38 @@ name: deploy-site
 # https://velella.sh/ebb/. Build only the trusted base branch after a merge into main.
 # Pages' source must be set to "GitHub Actions".
 on:
-  pull_request:
-    types: [closed]
+  push:
     branches: [main]
     paths: ["docs/**", "registry/**", "tools/cards/**", "tools/coverage/**", "metrics/top-packages/**", "tools/static-api/**", "tools/site-data/**", "schemas/site-data.v1.schema.json", "schemas/prediction.v1.schema.json", "schemas/lifecycle/**", "src/**", "llms.txt", "llms-full.txt", ".github/workflows/deploy-site.yml"]
 
 permissions: {}
 
 concurrency:
-  group: pages-${{ github.ref }}-${{ github.event.pull_request.merged }}
+  group: pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
+  # Pages enforces the event ref. A closed pull_request can still carry a pull ref.
+  merged:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pull-requests: read
+    outputs:
+      confirmed: ${{ steps.lookup.outputs.confirmed }}
+    steps:
+      - id: lookup
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pulls=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/pulls")
+          jq -r --arg sha "$GITHUB_SHA" '
+            any(.[]; .base.ref == "main" and .merged_at != null and .merge_commit_sha == $sha)
+            | "confirmed=\(.)"' <<< "$pulls" >> "$GITHUB_OUTPUT"
+
   build:
-    if: github.event.pull_request.merged == true && github.ref == 'refs/heads/main'
+    needs: merged
+    if: needs.merged.outputs.confirmed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 75
     outputs:
