@@ -183,7 +183,7 @@ Example:
 
 - **Stability:** `@stable`
 - **Type:** non-empty `string` containing non-whitespace characters (required)
-- **Meaning:** The `version` string exactly as supplied by the caller, without stripping whitespace, leading `v`, or build metadata (`+...`), even though matching normalises those before testing `vers` ranges.
+- **Meaning:** The `version` string exactly as supplied by the caller, without stripping whitespace, leading `v`, or build metadata (`+...`), even when matching normalises those before testing `vers` ranges. Maven keeps `+` suffixes for comparison.
 
 Example:
 

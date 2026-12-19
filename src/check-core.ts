@@ -75,16 +75,18 @@ export function versionForCheck(purlOrName: string, version?: string): string | 
   return parsePurl(normalizePurl(purlOrName)).version;
 }
 
+function trimVersionPrefix(version: string): string {
+  return version.trim().replace(/^[vV]/, "");
+}
+
 /**
  * Trims whitespace, drops a leading `v`, and strips build metadata (`+…`)
  * so common spellings compare the same. Does not change `versContains`.
  */
 export function normalizeVersionInput(version: string): string {
-  let value = version.trim();
-  if (value.startsWith("v") || value.startsWith("V")) value = value.slice(1);
+  const value = trimVersionPrefix(version);
   const plus = value.indexOf("+");
-  if (plus !== -1) value = value.slice(0, plus);
-  return value;
+  return plus === -1 ? value : value.slice(0, plus);
 }
 
 let rulesByIdentity: Map<string, RegistryV2Rule[]> | undefined;
@@ -241,6 +243,8 @@ const RAW_VERSION_SCHEMES: ReadonlySet<string> = new Set(["pypi", "deb", "rpm", 
 /** @internal Match with the rule's scheme, retaining significant PEP 440 local labels and distro revisions. */
 export function ruleMatchesVersion(rule: RegistryV2Rule, version: string, normalizedVersion: string): boolean {
   const range = getCompiledVers(rule);
+  // Maven orders the + suffix as part of the qualifier, including at inclusive upper bounds.
+  if (range.scheme === "maven") return versContains(range, trimVersionPrefix(version));
   return versContains(range, RAW_VERSION_SCHEMES.has(range.scheme) ? version : normalizedVersion);
 }
 
