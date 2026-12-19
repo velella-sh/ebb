@@ -10,9 +10,10 @@ concurrency:
 jobs:
   draft:
     if: >-
-      contains(github.event.issue.labels.*.name, 'new-product') ||
+      (github.repository == 'velella-sh/ebb' || (github.event.repository.fork && vars.EBB_ISSUE_TEST == 'true')) &&
+      (contains(github.event.issue.labels.*.name, 'new-product') ||
       (contains(github.event.issue.labels.*.name, 'area:data') &&
-      (contains(github.event.issue.body, '### Rule ID') || contains(github.event.issue.body, '### Package registry')))
+      (contains(github.event.issue.body, '### Rule ID') || contains(github.event.issue.body, '### Package registry'))))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:

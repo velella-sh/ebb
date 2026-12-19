@@ -18,7 +18,7 @@ concurrency:
 jobs:
   candidates:
     if: >-
-      github.repository == 'velella-sh/ebb' &&
+      (github.repository == 'velella-sh/ebb' || (github.event.repository.fork && vars.EBB_ISSUE_TEST == 'true')) &&
       (github.event_name == 'schedule' ||
       (github.event.workflow_run.event == 'pull_request' && github.event.workflow_run.conclusion == 'success'))
     runs-on: ubuntu-latest
@@ -32,12 +32,12 @@ jobs:
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
         run: |
           # The roadmap opens automatic merges only after the v0.2.5 milestone closes.
-          if [[ "$(gh api "repos/$GITHUB_REPOSITORY/milestones/12" --jq .state)" != closed ]]; then
+          if [[ "$GITHUB_REPOSITORY" == velella-sh/ebb ]] && [[ "$(gh api "repos/$GITHUB_REPOSITORY/milestones/12" --jq .state)" != closed ]]; then
             echo 'list=[]' >> "$GITHUB_OUTPUT"
             exit 0
           fi
           list=$(gh api --paginate "repos/$GITHUB_REPOSITORY/pulls?base=main&state=open&per_page=100" |
-            jq -cs 'add | map(select((.head.repo.fork or (.head.ref|startswith("ebb/issue-"))) and (.draft|not) and (env.HEAD_SHA=="" or .head.sha==env.HEAD_SHA)) | {number,sha:.head.sha})')
+            jq -cs 'add | map(select(((env.GITHUB_REPOSITORY=="velella-sh/ebb" and .head.repo.fork) or (.head.repo.id==.base.repo.id and (.head.ref|startswith("ebb/issue-")))) and (.draft|not) and (env.HEAD_SHA=="" or .head.sha==env.HEAD_SHA)) | {number,sha:.head.sha})')
           echo "list=$list" >> "$GITHUB_OUTPUT"
 
   verify:
@@ -85,7 +85,12 @@ jobs:
         if: steps.inspect.outputs.eligible == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh pr checks "$PR" --required --watch --fail-fast
+        run: |
+          if [[ "$GITHUB_REPOSITORY" == velella-sh/ebb ]]; then
+            gh pr checks "$PR" --required --watch --fail-fast
+          else
+            gh pr checks "$PR" --watch --fail-fast
+          fi
       - id: merge
         if: steps.inspect.outputs.eligible == 'true'
         env:

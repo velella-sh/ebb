@@ -8,7 +8,8 @@ import { git } from "../safety/git.js";
 import { ledger, remaining } from "./author.js";
 import { verify } from "./verify.js";
 
-const repo = "repos/velella-sh/ebb/";
+const repository = process.env.GITHUB_REPOSITORY ?? "velella-sh/ebb";
+const repo = "repos/" + repository + "/";
 function api(path: string, body?: object, method = "POST") {
   return JSON.parse(
     execFileSync("gh", ["api", repo + path, ...(body ? ["-X", method, "--input", "-"] : [])], {
@@ -31,7 +32,9 @@ function pull(number: number, head: string) {
     pr.state !== "open" ||
     pr.draft ||
     pr.base.ref !== "main" ||
-    (!pr.head.repo?.fork && !(pr.head.repo?.id === pr.base.repo.id && pr.head.ref.startsWith("ebb/issue-"))) ||
+    (pr.head.repo?.id === pr.base.repo.id
+      ? !pr.head.ref.startsWith("ebb/issue-")
+      : !pr.head.repo?.fork || repository !== "velella-sh/ebb") ||
     pr.head.sha !== head ||
     pr.base.sha !== git(["rev-parse", "HEAD"]).trim()
   )
@@ -47,7 +50,7 @@ async function inspectRun(number: number, head: string) {
       r.head_repository?.id === pr.head.repo.id && (!process.env.RUN_ID || r.id === Number(process.env.RUN_ID)),
   );
   if (!run) return;
-  const request = pr.head.repo.fork ? undefined : origin(pr.head.ref);
+  const request = pr.head.repo.id === pr.base.repo.id ? origin(pr.head.ref) : undefined;
   git(["fetch", "--no-tags", "origin", "refs/pull/" + number + "/head"]);
   if (git(["rev-parse", "FETCH_HEAD"]).trim() !== head) throw Error("Stale submission");
   const base = git(["rev-parse", "HEAD"]).trim();
@@ -105,7 +108,7 @@ function report(head: string) {
       title: decision?.carried ? "Carried to next allowance" : decision ? "Verified" : "Manual review needed",
       summary: decision ? decision.ids.length + " rules" : "Inspect the trusted contribution run for the failed gate.",
     },
-    details_url: "https://github.com/velella-sh/ebb/actions/runs/" + process.env.GITHUB_RUN_ID,
+    details_url: "https://github.com/" + repository + "/actions/runs/" + process.env.GITHUB_RUN_ID,
   });
 }
 function publish(number: number, head: string) {
@@ -116,7 +119,7 @@ function publish(number: number, head: string) {
   );
   if (!ready(checks)) throw Error("Waiting for passing checks");
   const pr = pull(number, head);
-  const request = pr.head.repo.fork ? undefined : origin(pr.head.ref);
+  const request = pr.head.repo.id === pr.base.repo.id ? origin(pr.head.ref) : undefined;
   if (request?.issue.number !== decision.issue || (request?.issue.user.id ?? pr.user.id) !== decision.author)
     throw Error("Author changed");
   const record = Buffer.from(

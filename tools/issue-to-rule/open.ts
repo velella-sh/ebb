@@ -5,7 +5,8 @@ import { prepare } from "./draft.js";
 import { api, comment, feedback, kind, submission, type Issue } from "./reply.js";
 async function open() {
   const { issue }: { issue: Issue } = JSON.parse(readFileSync(process.env.GITHUB_EVENT_PATH!, "utf8"));
-  if (!kind(issue) || api("milestones/12").state !== "closed") return;
+  if (!kind(issue)) return;
+  if (process.env.GITHUB_REPOSITORY === "velella-sh/ebb" && api("milestones/12").state !== "closed") return;
   const current: Issue = api("issues/" + issue.number);
   if (!kind(current) || current.body !== issue.body) return;
   let change;

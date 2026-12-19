@@ -95,7 +95,7 @@ export async function addRule(
   }
   const files = new Map([
     [registryPath, `${JSON.stringify(nextRegistry, null, 2)}\n`],
-    [casePath, format(casePath, JSON.stringify({ cases: nextCases }))],
+    [casePath, format(casePath, JSON.stringify({ cases: nextCases }, null, 2))],
   ]);
 
   // Validate a staged copy first. An invalid rule or failing case never edits the contributor's files.
