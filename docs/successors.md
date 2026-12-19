@@ -108,7 +108,7 @@ For FlowSchema and PriorityLevelConfiguration, the structured candidate is stabl
 
 For a matching version, inspect each entry in `check(purl, version).matches`. The optional `noSuccessor` field carries the recorded reason and source. Read `migration` for ordered steps and verification commands and `requires` for runtime minimums. A missing candidate alone says nothing about a project's plans.
 
-The [coverage snapshot](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/successors.json) compares the registry with v0.2.7. Structured coverage rose from 1,566 to 1,579 rules. All 13 additions are npm notices where every covered version names the same target. For example, header-case 3.0.0 directs users to import trainCase from change-case. The notices for hoek, lodash.template and @hapi/address differ across versions and need separate range review.
+The [coverage snapshot](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/successors.json) compares the registry with v0.2.7. The number of rules with structured targets rose from 1,566 to 1,579. All 13 additions are npm notices where every covered version names the same target. For example, header-case 3.0.0 directs users to import trainCase from change-case. The notices for hoek, lodash.template and @hapi/address differ across versions and need separate range review.
 
 The audit counts recorded absence markers in `noSuccessor`. The snapshot separates 1,147 cited absences with a passing source claim from 338 follow-ups. A passing claim confirms the lifecycle event. It cannot prove that a project will never name a successor. Check the pinned scan findings in `canary.priorityReview` first, then review the remaining IDs by action.
 
