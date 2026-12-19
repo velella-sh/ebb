@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { stamp } from "../../tools/contrib/stamp.js";
+import { stamp, transferAudit } from "../../tools/contrib/stamp.js";
 import { gateVersion, commonGates } from "../../src/evidence-gates.js";
 
 test("the bot stamps only verified rules and preserves surrounding registry bytes", () => {
@@ -41,4 +41,37 @@ test("the bot stamps only verified rules and preserves surrounding registry byte
       ]),
     /replay failed/,
   );
+});
+
+test("contribution transfers leave baseline coverage intact and only count a manual rule once", () => {
+  const counts = { "existing-importer": 0, "machine-feed": 1, "vendor-locator": 0, "no-automatable-source": 0 };
+  const audit = transferAudit(
+    {
+      baseline: 1,
+      target: 2,
+      baselineCounts: { ...counts },
+      counts,
+      at: "2026-12-01",
+      measuredAt: "2026-12-01",
+      adopted: [],
+      remaining: [
+        {
+          id: "test",
+          registry: "registry/test.json",
+          source: "https://example.com",
+          class: "machine-feed",
+          evidence: "Manual",
+        },
+      ],
+    },
+    ["test"],
+    "2026-12-19",
+  );
+  transferAudit(audit, ["test"], "2026-12-20");
+  assert.equal(audit.counts["machine-feed"], 0);
+  assert.equal(audit.baselineCounts["machine-feed"], 1);
+  assert.equal(audit.remaining.length, 0);
+  assert.equal(audit.adopted.length, 1);
+  assert.equal(audit.adopted[0]?.importer, "contrib");
+  assert.equal(audit.measuredAt, "2026-12-19");
 });
