@@ -51,3 +51,15 @@ test("live evidence replay rejects unavailable responses and reads a streamed so
   assert.equal(request.mock.callCount(), 2);
   assert.equal(evidence.captures[0]?.body, "release");
 });
+
+test("unreviewed or insecure evidence fails before any download", async () => {
+  const known = "http://example.org/legacy";
+  const evidence: GateEvidence = { claims: {}, captures: [{ url: known, at: "", body: "", sha256: "" }] };
+  for (const url of [known, "https://example.org/unknown"]) {
+    const rule = { id: "legacy", sources: [{ url }] } as RegistryV2Rule;
+    await assert.rejects(
+      refresh([rule], evidence, "2026-12-01", async () => assert.fail("unexpected fetch")),
+      /Source needs review/,
+    );
+  }
+});
