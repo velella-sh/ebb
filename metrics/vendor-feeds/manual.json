@@ -4,17 +4,17 @@
   "commit": null,
   "at": "2026-12-19",
   "target": 798,
-  "baseline": 823,
+  "baseline": 824,
   "baselineCounts": {
     "existing-importer": 116,
     "machine-feed": 16,
-    "vendor-locator": 309,
+    "vendor-locator": 310,
     "no-automatable-source": 382
   },
   "counts": {
     "existing-importer": 57,
     "machine-feed": 10,
-    "vendor-locator": 307,
+    "vendor-locator": 308,
     "no-automatable-source": 381
   },
   "adopted": [
@@ -4936,6 +4936,13 @@
       "source": "https://rubygems.org/gems/json/versions/2.17.1.1",
       "class": "no-automatable-source",
       "evidence": "No verified importer draft, configured official feed, or deterministic locator establishes this claim from the cited source."
+    },
+    {
+      "id": "ruby.gem.paperclip.deprecated",
+      "registry": "registry/ruby.json",
+      "source": "https://raw.githubusercontent.com/thoughtbot/paperclip/master/README.md",
+      "class": "vendor-locator",
+      "evidence": "The evidence locator targets an existing claim. There is no verified release-enumerating importer for this rule."
     },
     {
       "id": "ruby.gem.rails-7.2.end-of-life",
