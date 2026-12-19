@@ -86,10 +86,17 @@ jobs:
             git show FETCH_HEAD:registry/declared.json > "$release_dir/declared.json"
             args+=(--declaration-index "$release_dir/declared.json")
           fi
+          # The numbers PR can land before the separate package patch updates offline routes.
+          if ! grep -Fq "verified Ebb $SITE_DATA_VERSION snapshot" tools/site-data/public-rule-routes.ts; then
+            args+=(--rule-routes-out tools/site-data/public-rule-routes.ts)
+          fi
           node dist/tools/site-data/index.js \
             --bundle "$release_dir/$bundle" --signature "$release_dir/$bundle.sigstore.json" \
             --sha256 "$SITE_DATA_SHA256" --data-version "$SITE_DATA_VERSION" --as-of "$site_as_of" \
             --out "$RUNNER_TEMP/site-records" --mizzen-out docs/_data/site-records "${args[@]}"
+          if ! git diff --quiet -- tools/site-data/public-rule-routes.ts; then
+            npm run build --silent
+          fi
       - name: Render the signed coverage report
         env:
           GH_TOKEN: ${{ github.token }}

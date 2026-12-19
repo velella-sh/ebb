@@ -531,6 +531,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$branch"
+          node dist/tools/site-data/index.js --bundle "$BUNDLE" --signature "$BUNDLE.sigstore.json" \
+            --data-version "$VERSION" --sha256 "$(sha256sum "$BUNDLE" | cut -d" " -f1)" \
+            --out "$RUNNER_TEMP/patch-site" --rule-routes-out tools/site-data/public-rule-routes.ts
+          git add tools/site-data/public-rule-routes.ts
           npm version patch --no-git-tag-version
           node dist/tools/sync-patch-version.js
           npm run refresh:cli-time-golden

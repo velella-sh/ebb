@@ -3,13 +3,13 @@ import { readFile, writeFile } from "node:fs/promises";
 import { test } from "node:test";
 import { bundledRouteIds, canonicalRuleUrl, unpackRuleRoutes, type PackedRoutes } from "../../src/site-routes.js";
 import { packRuleRoutes, unpackSignedCatalogue } from "../../tools/site-data/pack-routes.js";
-import { publicRuleRoutes } from "../../tools/site-data/public-rule-routes.js";
+import { publicRuleRoutes, signedRouteCount } from "../../tools/site-data/public-rule-routes.js";
 import { spawnSync } from "node:child_process";
 import { join } from "node:path";
 
 test("packed route dictionary preserves the entire signed catalogue and rejects unpublished IDs", async () => {
   const entireCatalogue = unpackSignedCatalogue(publicRuleRoutes);
-  assert.equal(entireCatalogue.size, 922); // data-v2026.12.04
+  assert.equal(entireCatalogue.size, signedRouteCount);
   const bundled = bundledRouteIds("registry");
   const packed = JSON.parse(await readFile("dist/src/public-rule-routes.json", "utf8")) as PackedRoutes;
   assert.deepEqual(unpackRuleRoutes(packed, bundled), entireCatalogue);

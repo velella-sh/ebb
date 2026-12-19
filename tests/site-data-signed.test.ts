@@ -382,7 +382,7 @@ test("signed site data verifies the pinned bundle, builds deterministic records 
   const sourceProducts = JSON.parse(await readFile(join(from, "components.json"), "utf8")).records as ComponentRecord[];
   const grouping = ({ id, ecosystem, status }: Product) => [id, ecosystem, status];
   assert.deepEqual(products.map(grouping), sourceProducts.map(grouping));
-  const product = products.find(({ purl }: { purl: string }) => purl === "pkg:generic/nodejs");
+  const product = products.find(({ slug }: { slug: string }) => slug === "nodejs-nodejs");
   const sortedReleaseLines = JSON.parse(await readFile(join(first, "release-lines.json"), "utf8"));
   const line = sortedReleaseLines.find(
     ({ purl, line }: { purl: string; line: string }) => purl === product.purl && line === "20.x",
@@ -568,10 +568,7 @@ test("signed site data verifies the pinned bundle, builds deterministic records 
     assert.ok(schedule.includes(`href="/ebb/deadlines/${months[0]?.id}/"`));
     const timeline = await readFile(join(htmlDir, "products", "database-aws-rds-postgres", "index.html"), "utf8");
     assert.ok(timeline.includes('class="timeline"'));
-    assert.match(
-      timeline,
-      /data-field="label">10\.x<\/td>.*?data-field="end"><span class="timeline-ongoing">Ongoing/su,
-    );
+    assert.match(timeline, /data-field="label">10\.x<\/td>.*?data-field="end"><time datetime="2023-04-17"/su);
     assert.ok(timeline.includes('datetime="2024-02-29"'));
     assert.ok(timeline.includes('datetime="2027-02-28"'));
     assert.ok(timeline.includes('href="/ebb/release-lines/database-aws-rds-postgres-line-10-x/"'));
