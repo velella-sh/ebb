@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { writeFileSync } from "node:fs";
 import { isDeepStrictEqual } from "node:util";
 import type { RegistryV2Rule as Rule } from "../../src/registry.js";
-import { registryRules } from "../rule-cases.js";
+import { registryRules } from "../rules/rule-cases.js";
 import { matchingClaimReferences, type Capture } from "../rule-checks/machine/claim.js";
 import { readGateEvidence, type GateEvidence } from "../rule-checks/machine/recording.js";
 import { machineGates } from "../rule-checks/machine/run.js";

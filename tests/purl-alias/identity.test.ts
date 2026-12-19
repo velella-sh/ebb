@@ -7,7 +7,7 @@ import {
   matchIdentifiers,
   mergePublishedIdentifiers,
   readProducts,
-} from "../../tools/purl-aliases-endoflife.js";
+} from "../../tools/purl/purl-aliases-endoflife.js";
 
 const fixture = "tests/fixtures/endoflife-full/products.json";
 
@@ -59,7 +59,7 @@ test("published PURL identities ignore supported case differences and decoration
 });
 
 test("CLI reproduces the upstream subset offline and sends alias change notes to stderr", () => {
-  const script = "dist/tools/purl-aliases-endoflife.js";
+  const script = "dist/tools/purl/purl-aliases-endoflife.js";
   const args = ["--input", fixture, "--checked-at", "2026-12-05"];
   const run = spawnSync(process.execPath, [script, ...args], { encoding: "utf8" });
   assert.equal(run.status, 0, run.stderr);

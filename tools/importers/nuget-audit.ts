@@ -25,5 +25,5 @@ const observations: NuGetObservation[] = await scanNugetRegistrations(
 const rows = observations.map((observation) => `    ${JSON.stringify(observation)}`).join(",\n");
 await writeFile(
   output,
-  `{\n  "selectionDate": ${JSON.stringify(selection.date)},\n  "observations": [\n${rows}\n  ]\n}\n`,
+  `{\n  "schemaVersion": "ebb.metrics.v1",\n  "measuredAt": null,\n  "commit": null,\n  "selectionDate": ${JSON.stringify(selection.date)},\n  "observations": [\n${rows}\n  ]\n}\n`,
 );

@@ -1,3 +1,4 @@
+import { metric } from "../metrics/header.js";
 import { readFile, readdir, writeFile } from "node:fs/promises";
 import { basename, join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -147,7 +148,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     getActiveDataSync().info.reviewedThrough.replaceAll("-", "."),
     await readSamples(),
   );
-  await writeFile(output, `${JSON.stringify(result, null, 2)}\n`);
+  await writeFile(output, `${JSON.stringify(metric(result), null, 2)}\n`);
   console.table(
     Object.fromEntries(
       result.products.map((product) => [

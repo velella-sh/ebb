@@ -1,3 +1,4 @@
+import { metric } from "../metrics/header.js";
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { gunzipSync } from "node:zlib";
@@ -175,5 +176,5 @@ export async function fullCoverage() {
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {
-  await writeFile(COVERAGE_PATH, JSON.stringify(await fullCoverage(), null, 2) + "\n");
+  await writeFile(COVERAGE_PATH, JSON.stringify(metric(await fullCoverage()), null, 2) + "\n");
 }

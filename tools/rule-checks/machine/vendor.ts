@@ -7,7 +7,7 @@ import { GATE_FOLDER, gateRemovals, readGate } from "../../importers/kubernetes-
 import { locate } from "../../vendor-drift/extract.js";
 import { pageText } from "../../vendor-drift/content.js";
 import type { Locators, Target } from "../../vendor-drift/locator.js";
-import { officialDocument } from "../../source-independence.js";
+import { officialDocument } from "../../sources/source-independence.js";
 import type { Capture } from "./claim.js";
 import { vendorPhasePair } from "../../importers/vendor-lines.js";
 import { vendorDistroSuccessor, vendorFeedClaim } from "./vendor-feed.js";

@@ -1,3 +1,4 @@
+import { metric } from "../metrics/header.js";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -115,7 +116,7 @@ async function main(): Promise<void> {
     results.map((result) => managedCoverage(result, readAt, rules)),
   );
   const terraformAudit = auditManagedDuplicates(kubernetes, terraform);
-  process.stdout.write(`${JSON.stringify({ calendars: output, terraformAudit }, null, 2)}\n`);
+  process.stdout.write(`${JSON.stringify(metric({ calendars: output, terraformAudit }), null, 2)}\n`);
 }
 
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) await main();

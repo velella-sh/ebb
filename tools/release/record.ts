@@ -1,10 +1,11 @@
-/** Record the release check evidence as a release asset and as an entry in metrics/releases.json. */
+import { metric, metricItems } from "../metrics/header.js";
+/** Record the release check evidence as a release asset and as an entry in metrics/growth/releases.json. */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
-import { growthSnapshot } from "../growth-snapshot.js";
+import { growthSnapshot } from "./growth-snapshot.js";
 
 export interface ReleaseEvidence {
   version: string;
@@ -87,14 +88,17 @@ async function main(args: string[]): Promise<void> {
     recordedAt: new Date().toISOString(),
   };
   writeFileSync(reportOut, reportFor(evidence));
-  const integrations = JSON.parse(await readFile("metrics/integrations.json", "utf8")) as { status: string }[];
+  const integrations = metricItems(await readFile("metrics/growth/integrations.json", "utf8")) as { status: string }[];
   const snapshot = await growthSnapshot(
     new Date(),
     integrations.filter((i) => i.status === "documented").length,
     (url) => fetch(url, { signal: AbortSignal.timeout(10_000), headers: { "user-agent": "ebb-release-record" } }),
   );
-  const history = JSON.parse(await readFile("metrics/releases.json", "utf8")) as unknown[];
-  await writeFile("metrics/releases.json", `${JSON.stringify(withEntry(history, snapshot, evidence), null, 2)}\n`);
+  const history = metricItems(await readFile("metrics/growth/releases.json", "utf8")) as unknown[];
+  await writeFile(
+    "metrics/growth/releases.json",
+    `${JSON.stringify(metric(withEntry(history, snapshot, evidence)), null, 2)}\n`,
+  );
 }
 
 if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) {

@@ -108,6 +108,9 @@ const duplicates = [...sequences.values()].filter((locations) => locations.lengt
 console.log(
   JSON.stringify(
     {
+      schemaVersion: "ebb.metrics.v1",
+      measuredAt: repository ? observedAt.toISOString() : null,
+      commit: revision ? execFileSync("git", ["rev-parse", revision], { encoding: "utf8" }).trim() : null,
       ...(repository && { repository, observedAt: observedAt.toISOString(), since: since.toISOString() }),
       ...(revision && { revision: execFileSync("git", ["rev-parse", revision], { encoding: "utf8" }).trim() }),
       workflowCount: workflows.length,

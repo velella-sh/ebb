@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join, relative, resolve } from "node:path";
 import { test } from "node:test";
 import { buildDataBundle, serializeDataBundle } from "../../src/data-bundle.js";
-import { cliGoldens } from "../../tools/refresh-cli-golden.js";
+import { cliGoldens } from "../../tools/testing/refresh-cli-golden.js";
 import { packageTarball } from "../package-tarball.js";
 
 const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";

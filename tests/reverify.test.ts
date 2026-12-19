@@ -4,9 +4,9 @@ import { tmpdir } from "node:os";
 import { join, delimiter, resolve } from "node:path";
 import { test, after, before, describe } from "node:test";
 import { type RegistryV2Rule } from "../src/registry.js";
-import { captureBody, evidenceReader, verifyRefresh } from "../tools/refresh-evidence.js";
-import { withdrawalAttempt } from "../tools/refresh-retirement.js";
-import { selectReviews } from "../tools/reverify.js";
+import { captureBody, evidenceReader, verifyRefresh } from "../tools/sources/refresh-evidence.js";
+import { withdrawalAttempt } from "../tools/sources/refresh-retirement.js";
+import { selectReviews } from "../tools/sources/reverify.js";
 import { gateVersion } from "../tools/rule-checks/gates.js";
 import { spawnSync } from "node:child_process";
 
@@ -149,7 +149,7 @@ test("refresh persists passing gates and preserves rule data when source evidenc
 
 describe("reverify edge cases", () => {
   const replayUrl = `https://web.archive.org/web/20261208123456id_/${url}`;
-  const tool = resolve("dist/tools/reverify.js");
+  const tool = resolve("dist/tools/sources/reverify.js");
 
   // The tool reads relative paths and fetches live evidence, so each run gets its own cwd and a stubbed fetch.
   let scratch: string;

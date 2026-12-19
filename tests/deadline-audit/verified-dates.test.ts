@@ -3,7 +3,7 @@ import { test } from "node:test";
 
 import { check, rulesFor, upcoming } from "../../src/index.js";
 import { versContains } from "../../src/vers.js";
-import { hasArchiveReference } from "../../tools/archive-reference.js";
+import { hasArchiveReference } from "../../tools/sources/archive-reference.js";
 
 // Each symbol boundary comes from the Node.js deprecation history and release index.
 const nodeDates = [

@@ -14,7 +14,7 @@ test("regenerates the recorded public page and accounts for every initial disagr
     )?.[1];
   assert.ok(raw);
   const report = JSON.parse(readFileSync(`${home}${raw}`, "utf8")) as Report;
-  const triage = JSON.parse(readFileSync(`${home}triage.json`, "utf8")) as Judgment[];
+  const triage = JSON.parse(readFileSync(`${home}triage.json`, "utf8")).items as Judgment[];
   assert.equal(renderPage(page, report, raw, triage), page);
   const baseline = JSON.parse(readFileSync(`${home}2026-12.json`, "utf8")) as Report;
   for (const row of baseline.rows.filter(({ outcome }) => outcome === "differ")) {

@@ -7,7 +7,7 @@ import { test } from "node:test";
 import { readRegistries, syntheticRegistries } from "../bench/fixtures/scale.js";
 import { asOf } from "../src/index.js";
 import { type RegistryV2Rule } from "../src/registry.js";
-import { buildScaleProfile, readScaleDefinition } from "../tools/conformance-scale.js";
+import { buildScaleProfile, readScaleDefinition } from "../tools/conformance/conformance-scale.js";
 
 interface Vectors {
   profile: string;
@@ -46,7 +46,7 @@ test("the scale profile is deterministic", () => {
 test("the TS reader passes the scale profile from the built asset", async (t) => {
   const temp = await mkdtemp(join(tmpdir(), "ebb-conformance-scale-"));
   t.after(() => rm(temp, { recursive: true, force: true }));
-  execFileSync(process.execPath, ["--experimental-strip-types", "tools/conformance-asset.ts", temp]);
+  execFileSync(process.execPath, ["--experimental-strip-types", "tools/conformance/conformance-asset.ts", temp]);
   const archive = (await readdir(temp)).find((name) => name.endsWith(".tar.gz"));
   assert.ok(archive);
   execFileSync("tar", ["-xzf", join(temp, archive), "-C", temp, "conformance/profiles"]);

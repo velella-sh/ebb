@@ -27,8 +27,8 @@ on:
     paths:
       - "conformance/**"
       - "schemas/lifecycle/**"
-      - "tools/conformance-asset.ts"
-      - "tools/conformance-scale.ts"
+      - "tools/conformance/conformance-asset.ts"
+      - "tools/conformance/conformance-scale.ts"
       - "bench/fixtures/synthetic.ts"
       - ".github/workflows/conformance-asset.yml"
       - ".github/workflows/release.yml"
@@ -45,7 +45,7 @@ jobs:
         with:
           persist-credentials: false
       - run: |
-          node --experimental-strip-types tools/conformance-asset.ts "$RUNNER_TEMP/conformance"
+          node --experimental-strip-types tools/conformance/conformance-asset.ts "$RUNNER_TEMP/conformance"
           cd "$RUNNER_TEMP/conformance"
           sha256sum --check ./*.sha256
           tar -xzf ./*.tar.gz

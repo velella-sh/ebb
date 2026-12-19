@@ -46,7 +46,7 @@ jobs:
             today=$(jq -er .checkedAt "$snapshot")
             args+=(--input "$RECORDED_RESPONSE")
           fi
-          node dist/tools/purl-aliases-endoflife.js --checked-at "$today" "${args[@]}" \
+          node dist/tools/purl/purl-aliases-endoflife.js --checked-at "$today" "${args[@]}" \
             --output "$RUNNER_TEMP/aliases.json" --products-output "$RUNNER_TEMP/products.json" \
             2>"$RUNNER_TEMP/alias-notes.txt"
           cat "$RUNNER_TEMP/alias-notes.txt"

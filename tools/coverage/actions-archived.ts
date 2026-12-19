@@ -1,3 +1,4 @@
+import { metric } from "../metrics/header.js";
 import { readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -64,7 +65,10 @@ async function main() {
     readFile("registry/github-actions.json", "utf8"),
   ]);
   const report = archivedActionCoverage(JSON.parse(selection), JSON.parse(announced).rows, JSON.parse(registry).rules);
-  await writeFile(process.argv[2] ?? "metrics/coverage/actions-archived.json", `${JSON.stringify(report, null, 2)}\n`);
+  await writeFile(
+    process.argv[2] ?? "metrics/coverage/actions-archived.json",
+    `${JSON.stringify(metric(report), null, 2)}\n`,
+  );
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

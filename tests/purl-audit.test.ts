@@ -7,7 +7,7 @@ import {
   readRepositoryReviews,
   remainingIdentities,
   migrationMarkdown,
-} from "../tools/purl-audit.js";
+} from "../tools/purl/purl-audit.js";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 
@@ -96,14 +96,17 @@ test("remaining identity inventory requires a reviewed reason for each row", () 
 
 test("the published migration note and remaining inventory match the audit", () => {
   const audit = (option: string) =>
-    execFileSync(process.execPath, ["dist/tools/purl-audit.js", option], { encoding: "utf8" });
+    execFileSync(process.execPath, ["dist/tools/purl/purl-audit.js", option], { encoding: "utf8" });
   const heading = "## Rules migrated in 0.2.5\n\n";
   const migration = readFileSync("docs/MIGRATION-canonical-purls.md", "utf8");
   assert.equal(migration.slice(migration.indexOf(heading) + heading.length), audit("--migration-md"));
-  assert.deepEqual(JSON.parse(readFileSync("metrics/purl/remaining.json", "utf8")), JSON.parse(audit("--remaining")));
+  assert.deepEqual(
+    JSON.parse(readFileSync("metrics/purl/remaining.json", "utf8")).items,
+    JSON.parse(audit("--remaining")),
+  );
 });
 
-const script = resolve("dist/tools/purl-audit.js");
+const script = resolve("dist/tools/purl/purl-audit.js");
 
 const rule = (id: string, purl: string, ecosystem: string, url = "https://example.com/s") => ({
   id,

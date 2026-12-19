@@ -1,3 +1,4 @@
+import { metricItems } from "../metrics/header.js";
 import { execFile } from "node:child_process";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
@@ -63,7 +64,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const [reportPath, repo] = process.argv.slice(2);
   if (!reportPath || !repo) throw new Error("Usage: node dist/tools/accuracy/issues.js <report.json> <owner/repo>");
   const report = JSON.parse(await readFile(reportPath, "utf8")) as Report;
-  const triage = JSON.parse(await readFile("metrics/accuracy/triage.json", "utf8")) as Judgment[];
+  const triage = metricItems(await readFile("metrics/accuracy/triage.json", "utf8")) as Judgment[];
   if (!report.rows.some(({ outcome }) => outcome === "differ")) {
     console.log("No disagreements.");
   } else {

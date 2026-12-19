@@ -13,7 +13,7 @@ import {
   renderChangedRulesSummary,
   renderChangedRulesText,
   runChangedRules,
-} from "../tools/changed-rules.js";
+} from "../tools/rules/changed-rules.js";
 
 const RULE_ID = "npm.package.request.deprecated";
 
@@ -320,7 +320,7 @@ test("the command exits 1, names the case, and writes the summary when a case br
     const summary = join(root, "summary.md");
     const child = spawnSync(
       process.execPath,
-      [resolve("dist/tools/changed-rules.js"), "--base", base, "--summary", summary],
+      [resolve("dist/tools/rules/changed-rules.js"), "--base", base, "--summary", summary],
       { cwd: root, encoding: "utf8" },
     );
     assert.equal(child.status, 1, child.stderr);
@@ -365,11 +365,11 @@ test("the rules workflow runs on pushes to main and on pull requests for rule an
     "registry/**",
     "cases/**",
     "src/rule-lint.ts",
-    "tools/changed-rules.ts",
+    "tools/rules/changed-rules.ts",
     "tools/rule-checks/**",
-    "tools/source-independence.ts",
-    "tools/archive-reference.ts",
-    "tools/rule-cases.ts",
+    "tools/sources/source-independence.ts",
+    "tools/sources/archive-reference.ts",
+    "tools/rules/rule-cases.ts",
     ".github/workflows/rules.yml",
   ]) {
     assert.ok(paths.includes(path), path);
@@ -391,7 +391,7 @@ test("the base commit reaches the rules shell only through an environment variab
   assert.equal(check.env?.BASE_SHA, "${{ github.event.pull_request.base.sha || github.event.before }}");
   assert.match(check.run!, /git fetch --no-tags origin "\$BASE_SHA"/);
   assert.match(check.run!, /--base "\$BASE_SHA"/);
-  assert.match(check.run!, /\^0\+\$ \]\]; then\n\s+node dist\/tools\/changed-rules\.js --all/);
+  assert.match(check.run!, /\^0\+\$ \]\]; then\n\s+node dist\/tools\/rules\/changed-rules\.js --all/);
   assert.match(check.run!, /--summary "\$GITHUB_STEP_SUMMARY"/);
 });
 

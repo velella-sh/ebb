@@ -13,7 +13,7 @@ import {
   getMarkdownFiles,
   resolveInternalLink,
   runMarkdownCli,
-} from "../tools/markdown.js";
+} from "../tools/docs/markdown.js";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 

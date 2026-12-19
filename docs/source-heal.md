@@ -5,7 +5,7 @@ layout: doc
 permalink: /source-heal/
 ---
 
-Ebb relies on authoritative evidence sources to justify every lifecycle rule. When upstream documentation moves, gets reorganized, or experiences transient outages, the automated source checker (`tools/check-sources.ts`) and the healing pipeline (`tools/source-heal/`) work together to detect issues, verify candidates, and prepare focused pull requests with their verification results.
+Ebb relies on authoritative evidence sources to justify every lifecycle rule. When upstream documentation moves, gets reorganized, or experiences transient outages, the automated source checker (`tools/sources/check-sources.ts`) and the healing pipeline (`tools/source-heal/`) work together to detect issues, verify candidates, and prepare focused pull requests with their verification results.
 
 ## Problem Analysis
 
@@ -108,7 +108,7 @@ Maintainers and contributors can review automated heal pull requests with the fo
 
 ## Archive coverage
 
-The coverage report counts confirmed references in the rule data, including each rule that reuses a source. A reference is confirmed when its Wayback URL carries a real capture timestamp and the matching `archivedAt` day. Run `node dist/tools/archive-sources.js --report` after building Ebb to see the current counts.
+The coverage report counts confirmed references in the rule data, including each rule that reuses a source. A reference is confirmed when its Wayback URL carries a real capture timestamp and the matching `archivedAt` day. Run `node dist/tools/sources/archive-sources.js --report` after building Ebb to see the current counts.
 
 | Measurement | Source rows | Confirmed references | Coverage |
 | --- | ---: | ---: | ---: |
@@ -123,4 +123,4 @@ The weekly archive workflow looks up existing captures and requests a new captur
 
 ### Checking the packed package
 
-`node dist/tools/verify-packed-archives.js` packs the working tree, installs the tarball in a clean project, runs `sourcesOf()` on one rule per registry file and fetches 20 random archive URLs from the packed data. Each fetch must answer 200 with the recorded `Memento-Datetime`. The command reads archive references only from the packed data, never from the working tree, and exits unsuccessfully while any checked source lacks an `archiveUrl` or any fetch fails. Pass `--count <n>` or `--seed <n>` to change the sample.
+`node dist/tools/build/verify-packed-archives.js` packs the working tree, installs the tarball in a clean project, runs `sourcesOf()` on one rule per registry file and fetches 20 random archive URLs from the packed data. Each fetch must answer 200 with the recorded `Memento-Datetime`. The command reads archive references only from the packed data, never from the working tree, and exits unsuccessfully while any checked source lacks an `archiveUrl` or any fetch fails. Pass `--count <n>` or `--seed <n>` to change the sample.

@@ -1,5 +1,5 @@
 import { join } from "node:path";
-import { loadRegistries } from "../check-sources.js";
+import { loadRegistries } from "../sources/check-sources.js";
 import type { RegistryV2Rule } from "../../src/registry.js";
 import { sameClaim, type Ownership } from "./adopt.js";
 import type { Locators } from "../vendor-drift/locator.js";

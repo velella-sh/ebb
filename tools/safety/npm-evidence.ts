@@ -1,3 +1,4 @@
+import { metric } from "../metrics/header.js";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
@@ -10,7 +11,7 @@ import { versContains } from "../../src/vers.js";
 import { readRecording } from "../importers/recording.js";
 import { packageMetadataUrl } from "../importers/npm.js";
 import type { DraftRegistry } from "../importers/types.js";
-import { caseMatcher, type RuleCase } from "../rule-cases.js";
+import { caseMatcher, type RuleCase } from "../rules/rule-cases.js";
 import { matchingClaimReferences, type Capture } from "../rule-checks/machine/claim.js";
 import { readGateEvidence, saveGateEvidence, type GateEvidence } from "../rule-checks/machine/recording.js";
 import { successorEvidenceUrls } from "../rule-checks/machine/successor.js";
@@ -232,7 +233,7 @@ export async function prepareNpmEvidence(
       const selection = JSON.parse(await readFile(join(root, NPM_SELECTION), "utf8")) as NpmSelection;
       const coverage = JSON.parse(await readFile(coverageFile, "utf8"));
       coverage.registry = npmRegistryCoverage(selection, registry);
-      await writeFile(coverageFile, JSON.stringify(coverage, null, 2) + "\n");
+      await writeFile(coverageFile, JSON.stringify(metric(coverage), null, 2) + "\n");
       await writeFile(join(directory, "archive-head"), `${archive}\n`);
     },
   };

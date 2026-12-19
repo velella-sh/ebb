@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import { createEbb } from "../../src/create.js";
 import { purlIdentity } from "../../src/purl.js";
-import { hasArchiveReference } from "../../tools/archive-reference.js";
+import { hasArchiveReference } from "../../tools/sources/archive-reference.js";
 import { terraformDeprecationCoverage } from "../../tools/coverage/terraform-deprecations.js";
 import { runImporter } from "../../tools/importers/run.js";
 import { terraformBlockPurl, terraformSchemaImporter } from "../../tools/importers/terraform-3.js";
@@ -45,7 +45,7 @@ test("bounds provider drafts, distinguishes resource kinds, and withholds contra
 });
 
 test("rehearses the five archived draft identities on both sides of their provider ranges", async () => {
-  const draft = JSON.parse(await readFile("importer-drafts/terraform-3.json", "utf8")) as DraftRegistry;
+  const draft = JSON.parse(await readFile("tests/fixtures/importer-reviews/terraform-3.json", "utf8")) as DraftRegistry;
   const instance = createEbb({ ecosystems: [draft.rules] });
   const cases = [
     [
@@ -110,7 +110,10 @@ test("rehearses the five archived draft identities on both sides of their provid
     const rule = draft.rules.find((item) => item.purl === purl)!;
     assert.equal(rule.event, event);
     assert.equal(rule.replacements?.[0]?.purl, terraformBlockPurl(provider, kind, replacement));
-    assert.match(confidenceIssues("importer-drafts/terraform-3.json", rule, true)[0]?.message ?? "", /tentative/);
+    assert.match(
+      confidenceIssues("tests/fixtures/importer-reviews/terraform-3.json", rule, true)[0]?.message ?? "",
+      /tentative/,
+    );
     assert.ok(rule.sources.every((source) => hasArchiveReference(source.archiveUrl, source.archivedAt)));
     assert.equal(instance.rulesFor(purl).length, 1);
     assert.ok("matches" in instance.check(purl, affected) && instance.check(purl, affected).matches.length === 1);

@@ -1,8 +1,8 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { parseArgs } from "node:util";
-import { fetchObservation, isBotChallenge, loadRegistries } from "../check-sources.js";
-import type { SourceLock } from "../check-sources.js";
+import { fetchObservation, isBotChallenge, loadRegistries } from "../sources/check-sources.js";
+import type { SourceLock } from "../sources/check-sources.js";
 import { compare, type Drift } from "./compare.js";
 import { contentFingerprint } from "./content.js";
 import { type Locator, type Locators, dateLocators, validateLocators } from "./locator.js";

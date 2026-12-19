@@ -6,7 +6,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 import { validateRegistryV2 } from "../../src/registry.js";
-import { assignConfidence, proposeConfidence } from "../../tools/confidence-assign.js";
+import { assignConfidence, proposeConfidence } from "../../tools/rules/confidence-assign.js";
 import { gateConfidence } from "../../src/confidence.js";
 
 test("assignment writes gate confidence and preserves authored notes", async (context) => {
@@ -24,7 +24,7 @@ test("assignment writes gate confidence and preserves authored notes", async (co
   await writeFile(file, JSON.stringify({ ...registry, rules: [unverified] }));
   assert.match((await assignConfidence([file], { check: true })).violations[0] ?? "", /tentative/);
   const cli = (...args: string[]) =>
-    spawnSync(process.execPath, ["dist/tools/confidence-assign.js", ...args, file], { encoding: "utf8" });
+    spawnSync(process.execPath, ["dist/tools/rules/confidence-assign.js", ...args, file], { encoding: "utf8" });
   const invalid = cli("--check", "--write");
   assert.equal(invalid.status, 1);
   assert.match(invalid.stderr, /Choose --check or --write/u);

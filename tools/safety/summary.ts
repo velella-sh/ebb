@@ -1,3 +1,4 @@
+import { metric } from "../metrics/header.js";
 import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
@@ -124,7 +125,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const [mode, arg] = process.argv.slice(2);
   if (mode === "build") {
     const summary = await generate(arg ? new Date(arg) : undefined);
-    await writeFile("metrics/safety/summary.json", `${JSON.stringify(summary, null, 2)}\n`);
+    await writeFile("metrics/safety/summary.json", `${JSON.stringify(metric(summary), null, 2)}\n`);
     const path = "docs/accuracy.md";
     await writeFile(path, renderSafety(await readFile(path, "utf8"), summary));
   } else if (mode === "public") {

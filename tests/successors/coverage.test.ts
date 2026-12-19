@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import type { RegistryV2Rule } from "../../src/registry.js";
-import { auditSuccessors } from "../../tools/successors-audit.js";
+import { auditSuccessors } from "../../tools/rules/successors-audit.js";
 import { rule } from "../coverage-report/fixture.js";
 
 function loadRegistryRules(): RegistryV2Rule[] {

@@ -2,7 +2,7 @@ import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { packRelease } from "../pack-minify.js";
+import { packRelease } from "../build/pack-minify.js";
 
 type Target = string | null | { [condition: string]: Target };
 

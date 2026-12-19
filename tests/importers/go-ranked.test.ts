@@ -1,3 +1,4 @@
+import { metric } from "../../tools/metrics/header.js";
 import assert from "node:assert/strict";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -6,7 +7,7 @@ import { test } from "node:test";
 
 import { type RegistryV2, validateRegistryV2 } from "../../src/registry.js";
 import { versContains } from "../../src/vers.js";
-import { hasArchiveReference } from "../../tools/archive-reference.js";
+import { hasArchiveReference } from "../../tools/sources/archive-reference.js";
 import { goModuleCoverage, type GoObservations } from "../../tools/coverage/go-module-deprecated.js";
 import { GO_MODULE_CANDIDATES } from "../../tools/importers/go-2.js";
 import { goImporterFor, rankedGoImporter } from "../../tools/importers/go-ranked.js";
@@ -175,7 +176,7 @@ test("the opt-in importer requires a complete ranking before reading any module"
 });
 
 test("archived ranked Go drafts preserve exact retraction boundaries and pending review", async () => {
-  const draft = JSON.parse(await readFile("importer-drafts/go-ranked-review-sample.json", "utf8"));
+  const draft = JSON.parse(await readFile("tests/fixtures/importer-reviews/go-ranked-review-sample.json", "utf8"));
   const registry = validateRegistryV2({ schemaVersion: "ebb.registry.v2", ecosystem: "go", rules: draft.rules });
   assert.equal(registry.rules.length, 5);
   for (const rule of registry.rules) {
@@ -196,7 +197,7 @@ test("the published Go rules cover every ranked claim in the committed census", 
   const observations = JSON.parse(await readFile(`${coverage}-observations.json`, "utf8")) as GoObservations;
   const registry = validateRegistryV2(await readFile("registry/go.json", "utf8"));
   const report = goModuleCoverage(await readGoSelection(), observations, registry);
-  assert.deepEqual(report, JSON.parse(await readFile(`${coverage}.json`, "utf8")));
+  assert.deepEqual(metric(report), JSON.parse(await readFile(`${coverage}.json`, "utf8")));
   assert.equal(report.deprecatedCovered, report.deprecatedModules);
   assert.equal(report.retractionsCovered, report.retractingModules);
   assert.equal(diffDrafts(observations.drafts, registry).added.length, 0);

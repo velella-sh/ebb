@@ -10,7 +10,7 @@ import {
   assertWithinBaseline,
   MCP_START_BASELINE_MEDIAN_MS,
   MCP_START_REGRESSION_THRESHOLD,
-} from "../tools/mcp-start-baseline.ts";
+} from "../tools/bench/mcp-start-baseline.ts";
 import { type BenchmarkStats, computeStats, printBenchmarkTable } from "./harness.ts";
 
 export {
@@ -18,7 +18,7 @@ export {
   MCP_START_BASELINE_MEDIAN_MS,
   MCP_START_CI_CEILING_MS,
   MCP_START_REGRESSION_THRESHOLD,
-} from "../tools/mcp-start-baseline.ts";
+} from "../tools/bench/mcp-start-baseline.ts";
 
 const binPath = resolve(process.cwd(), "dist/src/bin.js");
 

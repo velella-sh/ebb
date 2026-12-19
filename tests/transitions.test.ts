@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { RegistryV2Rule } from "../src/registry.js";
-import { timeTransition } from "../tools/transitions.js";
+import { timeTransition } from "../tools/sources/transitions.js";
 
 test("the scheduled event remains on its deadline day and becomes effective the next day", () => {
   const rule = {

@@ -114,7 +114,7 @@ jobs:
         env:
           DATE: ${{ needs.prepare.outputs.date }}
         run: |
-          node dist/tools/cutoff-report.js --monthly-input "$RUNNER_TEMP/cutoff-input.json" \
+          node dist/tools/bench/cutoff-report.js --monthly-input "$RUNNER_TEMP/cutoff-input.json" \
             --raw-url "https://github.com/${GITHUB_REPOSITORY}/releases/tag/cutoff-${DATE}" --out cutoff-output
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
       - name: Sign and verify all raw assets and their checksum manifest

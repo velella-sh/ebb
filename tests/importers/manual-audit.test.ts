@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
-import { loadRegistries } from "../../tools/check-sources.js";
+import { loadRegistries } from "../../tools/sources/check-sources.js";
 import { MANUAL_AUDIT } from "../../tools/importers/adopt.js";
 import {
   manualRules,

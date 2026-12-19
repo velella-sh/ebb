@@ -8,7 +8,7 @@ import { gunzipSync } from "node:zlib";
 
 test("the bundle CLI emits identical JSON and gzip from the same inputs", async () => {
   const scratch = await mkdtemp(join(tmpdir(), "ebb-reproducible-"));
-  const cli = resolve("dist/tools/build-data-bundle.js");
+  const cli = resolve("dist/tools/release/build-data-bundle.js");
   const files = (await readdir("registry")).filter((name) => name.endsWith(".json")).sort();
   try {
     for (const [index, locale, zone] of [

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { after, before, test, describe } from "node:test";
-import { checkBudget, recordingSvg, render, summarize, QUICKSTART_PURL } from "../../tools/quickstart-time.js";
+import { checkBudget, recordingSvg, render, summarize, QUICKSTART_PURL } from "../../tools/bench/quickstart-time.js";
 import { spawnSync } from "node:child_process";
 import { chmod, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -64,7 +64,7 @@ test("the recording takes the last complete screen and escapes transcript charac
 });
 
 describe("quickstart time scenarios", () => {
-  const script = resolve("dist/tools/quickstart-time.js");
+  const script = resolve("dist/tools/bench/quickstart-time.js");
 
   // npm-cli.js and npx-cli.js stand-ins: no registry, no network, only the files the tool inspects afterwards.
   const fakeNpm = `

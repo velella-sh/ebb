@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { sample, interval } from "../../tools/precision/sample.js";
-import { registryRules } from "../../tools/rule-cases.js";
+import { registryRules } from "../../tools/rules/rule-cases.js";
 test("95% +/-10pp, census of small groups, independent of input order", async () => {
   const rules = await registryRules(".");
   const a = sample(rules, "seed");

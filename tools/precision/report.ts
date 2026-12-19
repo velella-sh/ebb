@@ -1,7 +1,8 @@
+import { metric } from "../metrics/header.js";
 import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { gunzipSync } from "node:zlib";
 import { pathToFileURL } from "node:url";
-import { registryRules } from "../rule-cases.js";
+import { registryRules } from "../rules/rule-cases.js";
 import { sample, interval } from "./sample.js";
 import { verifyRegistry, type Verdict } from "./verify-registry.js";
 import { verifyVendor } from "./verify-vendor.js";
@@ -88,6 +89,6 @@ async function run() {
       summarize(g.importer, g.population, new Map(g.rules.map((r) => [r.id, results.get(r.id)!]))),
     ),
   };
-  await writeFile(dir + "/" + date + ".json", JSON.stringify(report, null, 2) + "\n");
+  await writeFile(dir + "/" + date + ".json", JSON.stringify(metric(report), null, 2) + "\n");
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await run();

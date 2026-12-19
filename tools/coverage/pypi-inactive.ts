@@ -1,3 +1,4 @@
+import { metric } from "../metrics/header.js";
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
@@ -124,5 +125,5 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   ]);
   const selection = await selectionForPypiObservations(capture);
   const result = measurePypiInactive(selection, capture.date, capture.observations, registry, values.partial);
-  await writeFile(output, JSON.stringify(result, null, 2) + "\n");
+  await writeFile(output, JSON.stringify(metric(result), null, 2) + "\n");
 }

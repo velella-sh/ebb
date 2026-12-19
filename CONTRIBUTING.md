@@ -19,11 +19,17 @@ npm run lint:rules   # every registry and every case
 
 A rule is accepted when the required evidence gates and CI safety checks pass. A rule change also needs cases in `cases/<ecosystem>.json`: one version the rule must match and one it must not.
 
+## Tools and measurements
+
+Place scripts under the relevant feature in `tools/`. For example, `rules/` contains rule commands, `rule-checks/` discovers checks, and `testing/` runs the suite. Keep [the caller inventory](metrics/tools/inventory.json) current when changing entry points, tests, workflows or documented commands.
+
+Save reports as `metrics/<topic>/<name>.json` with a lowercase name and the `schemaVersion`, `measuredAt` and `commit` fields. Use [the metrics format](metrics/README.md) for lists and unknown values. Record moves in `metrics/renames.json`. The release check runs the layout tests included in `npm run check`.
+
 ## What a rule needs
 
 - An authoritative source, such as the vendor's own announcement, release schedule, or registry flag. A blog post or a forum answer is not one.
 - The exact versions the source covers, and the event in the source's own words.
-- A reproducible evidence trail from the versioned gates. Run `node dist/tools/review-trail.js --write <rule-id>` after recording the source evidence. A passing run records the derived confidence and gate version in the rule.
+- A reproducible evidence trail from the versioned gates. Run `node dist/tools/rules/review-trail.js --write <rule-id>` after recording the source evidence. A passing run records the derived confidence and gate version in the rule.
 
 If the source is vague about versions, the event, or a date, open an issue instead of guessing.
 

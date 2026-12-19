@@ -61,7 +61,7 @@ A comparison of measured model answers requires recorded raw outputs from matche
 ## Build the comparison offline
 
 ```bash
-node dist/tools/cutoff-report.js --preview --out cutoff-preview
+node dist/tools/bench/cutoff-report.js --preview --out cutoff-preview
 ```
 
 This produces a clearly labelled synthetic Markdown preview, a 1200×630 SVG and an audit sample. The manually dispatched **Cutoff report preview** workflow runs the same command and uploads its files as a GitHub Actions artifact.
@@ -69,7 +69,7 @@ This produces a clearly labelled synthetic Markdown preview, a 1200×630 SVG and
 For a measured run, provide one JSON file per pinned model. The JSON uses `schemaVersion: "ebb.cutoff.recorded.v1"` and `origin: "provider-api"`. Each file contains `provider`, `model`, `date` (UTC day), `cutoff` (provider-stated training or knowledge cutoff, `YYYY-MM` or `YYYY-MM-DD`), `cutoffSource` (the provider documentation URL), `settings` (`temperature` and `maxOutputTokens`), `questionSetSha256`, and an `answers` array. The digest is SHA-256 of `JSON.stringify()` applied to the parsed question set. Each answer has `questionId`, `arm` (`baseline` or `with-ebb`), `prompt` (the full text from `run.js --prompts`) and `raw` (the unchanged reply text). Transport or quota errors must be resolved separately, since the renderer requires one response per question and arm. Preserve refusals and unusual replies for scoring. Never repeat a request based on the content of its response.
 
 ```bash
-node dist/tools/cutoff-report.js --recorded recordings/cutoff-raw-*.json \
+node dist/tools/bench/cutoff-report.js --recorded recordings/cutoff-raw-*.json \
   --raw-url https://github.com/velella-sh/ebb/releases/tag/cutoff-YYYY-MM-DD \
   --out cutoff-output
 ```
@@ -126,7 +126,7 @@ report requires the same model snapshots for both sets and the method ID
 and digest in every recording.
 
 ```sh
-node dist/tools/cutoff-report.js --monthly-input paths.json \
+node dist/tools/bench/cutoff-report.js --monthly-input paths.json \
   --raw-url "https://github.com/velella-sh/ebb/releases/tag/$tag" \
   --out cutoff-output
 ```

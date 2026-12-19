@@ -1,3 +1,4 @@
+import { metric } from "../metrics/header.js";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -5,8 +6,8 @@ import { parseArgs } from "node:util";
 import { formatPurl, purlIdentity } from "../../src/purl.js";
 import { isIsoDate, type RegistryV2Rule } from "../../src/registry.js";
 import { versContains } from "../../src/vers.js";
-import { loadRegistries } from "../check-sources.js";
-import { markdownText } from "../successors-audit.js";
+import { loadRegistries } from "../sources/check-sources.js";
+import { markdownText } from "../rules/successors-audit.js";
 import { scanFlags, type FlagObservation } from "./top-flags.js";
 import { fetchTopList, packageRegistries, TOP_N, type PackageRegistry, type TopList } from "./top-lists.js";
 
@@ -188,8 +189,8 @@ async function main(args: string[]): Promise<void> {
   const metrics = { date, dataVersion, checkout, registries: observed.map(({ result }) => result) };
   // Complete all registry reads before making files visible to the publishing job.
   await mkdir(directory, { recursive: true });
-  const write = (name: string, value: unknown) =>
-    writeFile(join(directory, name), JSON.stringify(value, null, 2) + "\n");
+  const write = (name: string, value: object) =>
+    writeFile(join(directory, name), JSON.stringify(metric(value), null, 2) + "\n");
   await Promise.all([
     ...observed.map(({ list, observations }) =>
       write(`${list.registry}-${date}.json`, { ...list, packages: observations }),

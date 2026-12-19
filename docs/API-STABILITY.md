@@ -134,7 +134,7 @@ Every source module shipped in `0.1.0` resolves in `0.x` via `"./*"` so existing
 - Only operations that may do network I/O use an asynchronous interface. Local queries are synchronous.
 - Document each public type and its members, and use one current name for each type. List any older names in the deprecation table.
 
-Build the declarations and run `node dist/tools/api-audit.js` for the Markdown inventory or add `--json` for structured output. The inventory includes experimental declarations, including the internal implementation of `supportedVersions` in `pick-version`.
+Build the declarations and run `node dist/tools/contracts/api-audit.js` for the Markdown inventory or add `--json` for structured output. The inventory includes experimental declarations, including the internal implementation of `supportedVersions` in `pick-version`.
 
 ## Lookup identity behavior
 

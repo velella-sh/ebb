@@ -10,7 +10,7 @@ import {
   calculateArchiveCoverage,
   formatArchiveCoverageMarkdown,
   main,
-} from "../tools/archive-sources.js";
+} from "../tools/sources/archive-sources.js";
 
 const source = { title: "Support policy", url: "https://example.com/policy", accessedAt: "2026-11-07" };
 const capture = { archiveUrl: `https://web.archive.org/web/20261001130522/${source.url}`, archivedAt: "2026-10-01" };

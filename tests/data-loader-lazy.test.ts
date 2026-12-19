@@ -6,7 +6,7 @@ import { test } from "node:test";
 import { readRegistries } from "../bench/fixtures/scale.js";
 import { readPackedIndex } from "../src/packed/packed-index.js";
 import { fullRule } from "../src/packed/verdict-rules.js";
-import { packRegistry } from "../tools/pack-registry.js";
+import { packRegistry } from "../tools/build/pack-registry.js";
 
 test("verdict rows load without reading evidence, and resolve individual records on demand", (t) => {
   const temp = mkdtempSync(join(tmpdir(), "ebb-verdict-"));

@@ -1,3 +1,4 @@
+import { metric } from "../metrics/header.js";
 import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -79,5 +80,5 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       ...validateRegistryV2(json("registry/helm-charts.json")).rules,
     ],
   );
-  writeFileSync("metrics/coverage/k8s-helm-removals.json", `${JSON.stringify(report, null, 2)}\n`);
+  writeFileSync("metrics/coverage/k8s-helm-removals.json", `${JSON.stringify(metric(report), null, 2)}\n`);
 }

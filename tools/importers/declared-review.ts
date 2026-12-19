@@ -1,7 +1,7 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { REGISTRY_V2_SCHEMA_VERSION } from "../../src/registry.js";
-import { registryRules } from "../rule-cases.js";
+import { registryRules } from "../rules/rule-cases.js";
 import { readDeclarationIndex } from "./declared-index.js";
 import type { DeclaredIndexEntry } from "./declared-index.js";
 import { diffDrafts, hasChanges, loadAcknowledged } from "./diff.js";

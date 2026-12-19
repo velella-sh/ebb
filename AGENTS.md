@@ -7,7 +7,8 @@ Ebb is an open dataset of software lifecycle rules plus a small TypeScript reade
 - `src/`: Core library code (`check.ts`, `check-all.ts`, `rules-for.ts`, `replacement.ts`, `purl.ts`, `vers/`).
 - `registry/`: Canonical lifecycle rules organized by ecosystem JSON files (`registry/<ecosystem>.json`).
 - `schemas/`: JSON schemas for registry, rules, data bundles, and API results.
-- `tools/`: Development, linting, benchmarking, and release utilities.
+- `tools/` groups scripts by purpose. Keep entry points in subfolders such as `rules/`, `build/` and `release/`. Update callers and `metrics/tools/inventory.json` together.
+- `metrics/<topic>/<name>.json` uses lowercase names and the `schemaVersion`, `measuredAt`, `commit` header. Follow [the metrics format](metrics/README.md) and record moves in `metrics/renames.json`.
 - `tests/`: Automated test suite (unit, property, conformance, and consumer contracts).
 - `docs/`: Technical documentation, decision records, and API reference.
 

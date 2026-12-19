@@ -4,11 +4,13 @@ import { test } from "node:test";
 
 import { validateRegistryV2 } from "../../src/registry.js";
 import { parseVers, versContains } from "../../src/vers.js";
-import { hasArchiveReference, matchesCaptureSource } from "../../tools/archive-reference.js";
+import { hasArchiveReference, matchesCaptureSource } from "../../tools/sources/archive-reference.js";
 import { DRAFT_REVIEWER } from "../../tools/importers/types.js";
 
 test("the published NuGet rules agree with the original review sample", async () => {
-  const { ecosystem, rules } = JSON.parse(await readFile("importer-drafts/dotnet-2-ranked-review-sample.json", "utf8"));
+  const { ecosystem, rules } = JSON.parse(
+    await readFile("tests/fixtures/importer-reviews/dotnet-2-ranked-review-sample.json", "utf8"),
+  );
   const registry = validateRegistryV2({ schemaVersion: "ebb.registry.v2", ecosystem, rules });
   assert.equal(registry.rules.length, 9);
   const shipped = validateRegistryV2(await readFile("registry/dotnet.json", "utf8"));

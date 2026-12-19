@@ -60,7 +60,7 @@ args=(--created-at "$created_at" --sequence "$sequence")
 day=${created_at:0:10}
 day=${day//-/.}
 if [[ "$version" == "$day."* ]]; then args+=(--revision "${version#"$day."}"); fi
-node dist/tools/build-data-bundle.js "${args[@]}" --out "$work/rebuilt.json"
+node dist/tools/release/build-data-bundle.js "${args[@]}" --out "$work/rebuilt.json"
 cmp "$work/$bundle" "$work/rebuilt.json"
 ```
 
@@ -111,7 +111,7 @@ A maintainer can run the Release workflow on `main` to repeat those checks. To a
 A rule in Ebb is not a subjective opinion or community guess. Every rule requires an authoritative source: a vendor end-of-life announcement, an official release schedule, or a package registry deprecation notice.
 
 - **Schema enforcement**: The JSON Schema requires a non-empty `sources` array with valid URLs, titles, and access timestamps: [`schemas/registry.v2.schema.json`](https://github.com/velella-sh/ebb/blob/main/schemas/registry.v2.schema.json).
-- **Validation**: Enforced on every pull request by `npm run lint:rules` via [`tools/changed-rules.ts`](https://github.com/velella-sh/ebb/blob/main/tools/changed-rules.ts).
+- **Validation**: Enforced on every pull request by `npm run lint:rules` via [`tools/rules/changed-rules.ts`](https://github.com/velella-sh/ebb/blob/main/tools/rules/changed-rules.ts).
 - **Automated test**: Tested in [`tests/registry.test.ts`](https://github.com/velella-sh/ebb/blob/main/tests/registry.test.ts).
 
 #### Independent evidence coverage
@@ -152,7 +152,7 @@ Unreviewed, anonymous, or placeholder reviewers are rejected by schema validatio
 Evidence can drift: upstream links move, pages return 404s, or dates change. Ebb runs continuous automated health checks:
 
 - **Source link and content audit**: Every evidence URL is pinned in [`registry/sources.lock.json`](https://github.com/velella-sh/ebb/blob/main/registry/sources.lock.json) with its final redirect URL and page title.
-- **Continuous checking workflow**: [`.github/workflows/sources.yml`](https://github.com/velella-sh/ebb/blob/main/.github/workflows/sources.yml) runs [`tools/check-sources.ts`](https://github.com/velella-sh/ebb/blob/main/tools/check-sources.ts) weekly to flag moved, dead, or redirected sources.
+- **Continuous checking workflow**: [`.github/workflows/sources.yml`](https://github.com/velella-sh/ebb/blob/main/.github/workflows/sources.yml) runs [`tools/sources/check-sources.ts`](https://github.com/velella-sh/ebb/blob/main/tools/sources/check-sources.ts) weekly to flag moved, dead, or redirected sources.
 - **Stale rule audit**: [`.github/workflows/stale-rules.yml`](https://github.com/velella-sh/ebb/blob/main/.github/workflows/stale-rules.yml) detects any rule whose review date exceeds the registry's review age window (default: 365 days).
 - **Automated test**: Enforced in [`tests/stale.test.ts`](https://github.com/velella-sh/ebb/blob/main/tests/stale.test.ts).
 
@@ -306,7 +306,7 @@ Check a log, and optionally that it extends an older copy you kept:
 
 ```bash
 gh release download data-vYYYY.MM.DD --repo velella-sh/ebb --pattern 'release-log.jsonl*'
-node dist/tools/data-release-log.js check release-log.jsonl --previous older-release-log.jsonl
+node dist/tools/release/data-release-log.js check release-log.jsonl --previous older-release-log.jsonl
 ```
 
 ## Publishing a bundle
@@ -317,7 +317,7 @@ Ebb publishes lifecycle data bundles automatically on a weekly schedule and on d
 
 - **Schedule**: The workflow runs automatically every Wednesday at 07:00 UTC (`0 7 * * 3`), after the Monday source-freshness check and Tuesday importers.
 - **Branch protection**: Scheduled runs execute exclusively against the `main` branch.
-- **Change detection**: Before building, the workflow checks `tools/data-release-needed.js` against the latest entry in `release-log.jsonl`. If the bundle content digest is unchanged, the workflow halts early without creating a release or noise.
+- **Change detection**: Before building, the workflow checks `tools/release/data-release-needed.js` against the latest entry in `release-log.jsonl`. If the bundle content digest is unchanged, the workflow halts early without creating a release or noise.
 
 ### Release quality gates
 

@@ -6,9 +6,9 @@ import { join, resolve } from "node:path";
 import { test } from "node:test";
 
 import { validateRegistryV2 } from "../../src/registry.js";
-import { checkCases, readCases, registryRules } from "../../tools/rule-cases.js";
+import { checkCases, readCases, registryRules } from "../../tools/rules/rule-cases.js";
 
-const executable = resolve("dist/tools/new-rule.js");
+const executable = resolve("dist/tools/contrib/new-rule.js");
 
 test("the standalone tool confirms and writes a rule, its ecosystem module and passing cases", async () => {
   const root = await mkdtemp(join(tmpdir(), "ebb-new-rule-test-"));

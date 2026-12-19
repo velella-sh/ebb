@@ -9,8 +9,8 @@ import { declaredImporter } from "../../tools/importers/declared-drafts.js";
 import { readRecording, replayContext } from "../../tools/importers/recording.js";
 import { runImporter } from "../../tools/importers/run.js";
 import { mkdtemp } from "node:fs/promises";
-import { verifiedRetirements } from "../../tools/refresh-retirement.js";
-import { registryRules } from "../../tools/rule-cases.js";
+import { verifiedRetirements } from "../../tools/sources/refresh-retirement.js";
+import { registryRules } from "../../tools/rules/rule-cases.js";
 
 const commit = "1234567890abcdef1234567890abcdef12345678";
 const entry = (component: string, extra: Partial<DeclaredIndexEntry> = {}): DeclaredIndexEntry => ({

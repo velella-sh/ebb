@@ -1,3 +1,4 @@
+import { metric } from "../metrics/header.js";
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { validateRegistryV2 } from "../../src/registry.js";
@@ -66,5 +67,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const selection = await readGoSelection();
   const observations = JSON.parse(await readFile(observationsPath, "utf8")) as GoObservations;
   const registry = validateRegistryV2(await readFile("registry/go.json", "utf8"));
-  await writeFile(output, JSON.stringify(goModuleCoverage(selection, observations, registry), null, 2) + "\n");
+  await writeFile(output, JSON.stringify(metric(goModuleCoverage(selection, observations, registry)), null, 2) + "\n");
 }

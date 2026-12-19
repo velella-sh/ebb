@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { checkCases, matchingRules, renderCaseFailure } from "../tools/rule-cases.js";
+import { checkCases, matchingRules, renderCaseFailure } from "../tools/rules/rule-cases.js";
 import type { RegistryV2Rule } from "../src/registry.js";
 
 test("every case in cases/ is judged by exactly the rules it names", async () => {

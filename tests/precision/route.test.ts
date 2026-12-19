@@ -3,8 +3,8 @@ import { test } from "node:test";
 import { precisionSwitch, route } from "../../tools/precision/route.js";
 import { summarize } from "../../tools/precision/report.js";
 import { confidenceOf } from "../../src/confidence.js";
-import { registryRules } from "../../tools/rule-cases.js";
-import { selectReviews } from "../../tools/reverify.js";
+import { registryRules } from "../../tools/rules/rule-cases.js";
+import { selectReviews } from "../../tools/sources/reverify.js";
 test("disagreements queue unchanged claims and trip the switch once after consecutive weeks", async () => {
   const [rule, other] = await registryRules(".");
   const before = structuredClone(rule!);

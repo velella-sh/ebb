@@ -1,8 +1,9 @@
+import { metric } from "../../metrics/header.js";
 import { mkdir, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { confidenceOf, gateConfidence, type RuleConfidence } from "../../../src/confidence.js";
 import { isIsoDate, type RegistryV2Rule } from "../../../src/registry.js";
-import { loadRegistries } from "../../check-sources.js";
+import { loadRegistries } from "../../sources/check-sources.js";
 import { gateVersion, type GateEntry } from "../gates.js";
 import { ruleKind } from "./claim.js";
 import { machineGates } from "./run.js";
@@ -103,15 +104,15 @@ export async function writeMachineTrails(
   if (baseline && write) {
     const path = join(root, "metrics", "gates");
     await mkdir(path, { recursive: true });
-    await writeFile(join(path, "baseline.json"), `${JSON.stringify(summary, null, 2)}\n`);
-    await writeFile(join(path, "failures.json"), `${JSON.stringify(failures, null, 2)}\n`);
+    await writeFile(join(path, "baseline.json"), `${JSON.stringify(metric(summary), null, 2)}\n`);
+    await writeFile(join(path, "failures.json"), `${JSON.stringify(metric(failures), null, 2)}\n`);
   }
   if (migrateConfidence && write) {
     const path = join(root, "metrics", "confidence");
     await mkdir(path, { recursive: true });
     await writeFile(
       join(path, "before-after.json"),
-      `${JSON.stringify({ at: today, tool: gateVersion, ...confidence }, null, 2)}\n`,
+      `${JSON.stringify(metric({ at: today, tool: gateVersion, ...confidence }), null, 2)}\n`,
     );
   }
   return { changed, summary, failures };

@@ -1,5 +1,5 @@
-import { evaluateJsonPointer } from "../check-sources.js";
-import { type EvidenceDate, evidenceDates } from "../source-date.js";
+import { evaluateJsonPointer } from "../sources/check-sources.js";
+import { type EvidenceDate, evidenceDates } from "../sources/source-date.js";
 import { pageText } from "./content.js";
 import type { Locator, Target } from "./locator.js";
 

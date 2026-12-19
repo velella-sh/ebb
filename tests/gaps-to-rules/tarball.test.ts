@@ -5,8 +5,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { hasArchiveReference } from "../../tools/archive-reference.js";
-import { registryRules } from "../../tools/rule-cases.js";
+import { hasArchiveReference } from "../../tools/sources/archive-reference.js";
+import { registryRules } from "../../tools/rules/rule-cases.js";
 import { packageTarball } from "../package-tarball.js";
 
 const examples: Record<string, readonly [version: string, outside?: string]> = {

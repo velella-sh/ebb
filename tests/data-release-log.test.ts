@@ -13,7 +13,7 @@ import {
 } from "../src/data-release-log.js";
 import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { promisify } from "node:util";
-import { main } from "../tools/data-release-log.js";
+import { main } from "../tools/release/data-release-log.js";
 
 const digest = (char: string) => `sha256:${char.repeat(64)}`;
 const release = (version: string, char: string) => ({
@@ -91,7 +91,7 @@ test("the publication sequence advances across UTC days independently of the dai
   context.after(() => rmSync(directory, { force: true, recursive: true }));
   const file = join(directory, "log.jsonl");
   const releaseLog = (command: string, ...args: string[]) =>
-    execFileSync(process.execPath, ["dist/tools/data-release-log.js", command, file, ...args], {
+    execFileSync(process.execPath, ["dist/tools/release/data-release-log.js", command, file, ...args], {
       encoding: "utf8",
     }).trim();
 
@@ -204,7 +204,7 @@ describe("data release log main scenarios", () => {
 
   test("data-release-log CLI exits 1 with a message when a command fails", async () => {
     await assert.rejects(
-      exec(process.execPath, ["dist/tools/data-release-log.js", "bogus"]),
+      exec(process.execPath, ["dist/tools/release/data-release-log.js", "bogus"]),
       (error: { code: number; stderr: string }) => {
         assert.equal(error.code, 1);
         assert.match(error.stderr, /Usage/);

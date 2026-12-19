@@ -7,7 +7,7 @@ import { Ajv2020 } from "ajv/dist/2020.js";
 import { check } from "../../src/check.js";
 import { LookupError, type LookupResult, lookupProduct } from "../../src/lookup.js";
 import { fromLookupProduct } from "../../src/result-compat.js";
-import { readCases } from "../../tools/rule-cases.js";
+import { readCases } from "../../tools/rules/rule-cases.js";
 
 /** Fixed calendar day so daysLeft stays clock-free in tests. */
 const AS_OF = "2026-04-01";

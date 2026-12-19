@@ -1,4 +1,4 @@
-import { hasArchiveReference } from "../archive-reference.js";
+import { hasArchiveReference } from "../sources/archive-reference.js";
 import type { RuleCheck } from "./index.js";
 
 function sources(value: unknown): Record<string, unknown>[] {

@@ -1,3 +1,4 @@
+import { metric } from "../metrics/header.js";
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { validateRegistryV2 } from "../../src/registry.js";
@@ -107,7 +108,10 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     : await readNugetObservationSample(selection);
   const registry = validateRegistryV2(await readFile("registry/dotnet.json", "utf8"));
   const report = nugetCoverage(selection, observations, registry.rules);
-  await writeFile(process.argv[3] ?? "metrics/coverage/nuget-deprecated.json", JSON.stringify(report, null, 2) + "\n");
+  await writeFile(
+    process.argv[3] ?? "metrics/coverage/nuget-deprecated.json",
+    JSON.stringify(metric(report), null, 2) + "\n",
+  );
 }
 
 async function readNugetObservationSample(selection: NuGetSelection): Promise<NuGetObservation[]> {

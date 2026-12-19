@@ -1,3 +1,4 @@
+import { metric } from "../../tools/metrics/header.js";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
@@ -101,7 +102,7 @@ test("counts only confirmed whole-version rules and matching runner dates", asyn
   );
   assert.equal(baseline.actions.archived, 48);
   assert.equal(baseline.runners.announced, 18);
-  assert.deepEqual(archivedActionCoverage(selection, announcements.rows, registry.rules), baseline);
+  assert.deepEqual(metric(archivedActionCoverage(selection, announcements.rows, registry.rules)), baseline);
 });
 
 type Handler = (url: string, body?: string) => unknown;

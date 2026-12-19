@@ -53,7 +53,7 @@ jobs:
       - name: Refresh the reviewed check outcomes
         run: |
           npm run build --silent
-          node dist/tools/review-trail.js --report "$RUNNER_TEMP/review-trail/source-report.json" \
+          node dist/tools/rules/review-trail.js --report "$RUNNER_TEMP/review-trail/source-report.json" \
             --revision "$(git rev-parse --short HEAD)" --refresh --write > "$RUNNER_TEMP/review-trail/result.json"
       - name: Record the results and open one pull request
         env:

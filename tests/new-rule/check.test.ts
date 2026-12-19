@@ -6,7 +6,7 @@ import { join, resolve } from "node:path";
 import { test } from "node:test";
 
 import type { RegistryV2Rule } from "../../src/registry.js";
-import { inspectSources } from "../../tools/new-rule-check.js";
+import { inspectSources } from "../../tools/contrib/new-rule-check.js";
 
 const dated: RegistryV2Rule = {
   id: "nodejs.runtime.example",
@@ -87,7 +87,9 @@ test("the report checks only data blobs from an untrusted suggestion", async () 
     const head = git("rev-parse", "HEAD");
     git("checkout", "--quiet", "--detach", base);
 
-    execFileSync(process.execPath, [resolve("dist/tools/new-rule-check.js"), base, head, "report.md"], { cwd: root });
+    execFileSync(process.execPath, [resolve("dist/tools/contrib/new-rule-check.js"), base, head, "report.md"], {
+      cwd: root,
+    });
     const report = await readFile(join(root, "report.md"), "utf8");
     assert.match(report, /2 behavior cases passed/);
     assert.match(report, /schema passed, lint passed, match present, non-match present/);

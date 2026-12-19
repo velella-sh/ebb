@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, it } from "node:test";
 import { dataStatus } from "../src/data-status.js";
-import { GOLDEN_COMMANDS, runCommandCapture } from "../tools/refresh-cli-time-golden.js";
+import { GOLDEN_COMMANDS, runCommandCapture } from "../tools/testing/refresh-cli-time-golden.js";
 
 const fixturesDir = resolve(process.cwd(), "tests/fixtures/cli-time");
 

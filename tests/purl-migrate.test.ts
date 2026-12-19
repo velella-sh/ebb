@@ -6,8 +6,8 @@ import { test } from "node:test";
 import { createCanonicalAliases } from "../src/purl-alias-data.js";
 import { createEbb } from "../src/create.js";
 import type { RegistryV2Rule } from "../src/registry.js";
-import { canonicalByLegacy, migrateRegistry, rewritePurl, rewriteRule } from "../tools/purl-migrate.js";
-import { matchingRules, readCases, registryRules } from "../tools/rule-cases.js";
+import { canonicalByLegacy, migrateRegistry, rewritePurl, rewriteRule } from "../tools/purl/purl-migrate.js";
+import { matchingRules, readCases, registryRules } from "../tools/rules/rule-cases.js";
 
 type Instance = ReturnType<typeof createEbb>;
 const legacyByCanonical = createCanonicalAliases();

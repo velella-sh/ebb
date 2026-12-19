@@ -1,8 +1,8 @@
 import { readFileSync } from "node:fs";
 import { formatPurl, purlIdentity, PurlError } from "../../src/purl.js";
-import { compareText } from "../successors-audit.js";
+import { compareText } from "../rules/successors-audit.js";
 import { createHash } from "node:crypto";
-import { loadRegistries } from "../check-sources.js";
+import { loadRegistries } from "../sources/check-sources.js";
 import { publicComponents, type ScanRow } from "../repo-scan/report.js";
 import type { SelectionSnapshot } from "../repo-scan/select.js";
 import { newestTopPackages, TOP_PACKAGES_DIRECTORY } from "../coverage/top-packages.js";

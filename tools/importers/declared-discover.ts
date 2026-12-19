@@ -1,3 +1,4 @@
+import { metric } from "../metrics/header.js";
 import { httpTransport } from "./kit/http.js";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
@@ -172,7 +173,7 @@ async function baseline(out: string, limit?: number) {
   // A limited run is a sample of the first candidates, not the whole selection, and says so.
   const report = limit === undefined ? result : { ...result, sample: { limit, of: all.length } };
   await mkdir(dirname(out), { recursive: true });
-  await writeFile(out, `${JSON.stringify(report, null, 2)}\n`);
+  await writeFile(out, `${JSON.stringify(metric(report), null, 2)}\n`);
   return report;
 }
 
@@ -214,7 +215,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
             process.argv[flag + 1] ?? "metrics/declared/baseline.json",
             process.argv.includes("--limit") ? Number(process.argv[process.argv.indexOf("--limit") + 1]) : undefined,
           );
-    console.log(JSON.stringify(report, null, 2));
+    console.log(JSON.stringify(metric(report), null, 2));
   } catch (error) {
     console.error(error instanceof Error ? error.message : String(error));
     process.exitCode = 1;

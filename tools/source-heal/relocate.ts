@@ -1,8 +1,8 @@
 // Relocation finder for dead sources (sub-issue 5).
 // Handles HTTP redirects, renamed GitHub repositories, moved markdown files, and candidate validation.
 
-import { containsDate } from "../source-date.js";
-import { normalizeGitHubBlobUrl, fetchGitHubFileViaApi } from "../check-sources.js";
+import { containsDate } from "../sources/source-date.js";
+import { normalizeGitHubBlobUrl, fetchGitHubFileViaApi } from "../sources/check-sources.js";
 
 export interface RelocateResult {
   relocated: boolean;

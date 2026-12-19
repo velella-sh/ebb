@@ -15,9 +15,9 @@ import {
   readProducts,
   type AliasEntry,
   type Product,
-} from "../../tools/purl-aliases-endoflife.js";
-import { auditGenericPurls, readRepositoryReviews } from "../../tools/purl-audit.js";
-import { registryRules } from "../../tools/rule-cases.js";
+} from "../../tools/purl/purl-aliases-endoflife.js";
+import { auditGenericPurls, readRepositoryReviews } from "../../tools/purl/purl-audit.js";
+import { registryRules } from "../../tools/rules/rule-cases.js";
 import { execFile } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -159,7 +159,7 @@ test("canonical and legacy PURLs report equivalent direct and batch results", as
 });
 
 const exec = promisify(execFile);
-const SCRIPT = "dist/tools/purl-aliases-endoflife.js";
+const SCRIPT = "dist/tools/purl/purl-aliases-endoflife.js";
 
 const product = (name: string, ...identifiers: Product["identifiers"]): Product => ({ name, identifiers });
 

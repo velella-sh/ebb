@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { declarationStructure } from "../../src/validate/declaration.js";
 import { standaloneValidators, type SchemaValidator } from "../../src/validate/issues.js";
 import { tomlSource } from "../../src/validate/toml.js";
-import { declarationAnswer, type DeclarationRequest } from "../../tools/lifecycle-declaration.js";
+import { declarationAnswer, type DeclarationRequest } from "../../tools/rules/lifecycle-declaration.js";
 import { lifecycleValidators, readJson } from "../schemas/fixtures.js";
 
 test("the packed standalone schema implementation agrees with Ajv on each declaration vector and example", async () => {

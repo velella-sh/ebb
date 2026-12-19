@@ -9,7 +9,7 @@ import { test } from "node:test";
 import { REGISTRY_V2_SCHEMA_VERSION, validateRegistryV2, type RegistryV2Rule } from "../../src/registry.js";
 import { readCalendars } from "../../tools/importers/managed-calendars.js";
 import { managedCalendarEvidence } from "../../tools/rule-checks/machine/managed.js";
-import { loadRegistries } from "../../tools/check-sources.js";
+import { loadRegistries } from "../../tools/sources/check-sources.js";
 import { gateSets, gateVersion, requiredGates } from "../../tools/rule-checks/gates.js";
 import { recordMachineTrail } from "../../tools/rule-checks/machine/backfill.js";
 import { recordedClaimPointers, registryClaim, type Capture } from "../../tools/rule-checks/machine/claim.js";
@@ -303,19 +303,19 @@ test("Debian package claims require both matching archives and the exact range a
 test("changes to gate logic require a new version and fingerprint", async () => {
   const files = [
     "src/evidence-gates.ts",
-    "tools/extension-copy.ts",
+    "tools/contracts/extension-copy.ts",
     "tools/rule-checks/gates.ts",
     "tools/rule-checks/machine/claim.ts",
     "tools/rule-checks/machine/run.ts",
     "tools/rule-checks/machine/vendor.ts",
-    "tools/source-independence.ts",
+    "tools/sources/source-independence.ts",
     "tools/rule-checks/machine/drafts.ts",
     "tools/rule-checks/machine/successor.ts",
     "tools/rule-checks/machine/managed.ts",
     "tools/importers/managed-calendars.ts",
     "tools/importers/rustsec.ts",
     "tools/rule-checks/trail.ts",
-    "tools/rule-cases.ts",
+    "tools/rules/rule-cases.ts",
     "tools/importers/java-2.ts",
     "tools/importers/go-retract.ts",
     "tools/importers/container-tags.ts",
@@ -646,7 +646,7 @@ test("required outcomes are recomputed before a recorded trail can approve a rul
       }),
     );
     const cli = (...args: string[]) =>
-      spawnSync(process.execPath, [resolve("dist/tools/review-trail.js"), "--at", at, ...args], {
+      spawnSync(process.execPath, [resolve("dist/tools/rules/review-trail.js"), "--at", at, ...args], {
         cwd: root,
         encoding: "utf8",
       });

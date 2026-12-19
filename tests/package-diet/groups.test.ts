@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { groupSizes, packageBudgetErrors } from "../../tools/size.js";
+import { groupSizes, packageBudgetErrors } from "../../tools/bench/size.js";
 
 test("size groups partition every unpacked byte and sort largest first", () => {
   const paths = [

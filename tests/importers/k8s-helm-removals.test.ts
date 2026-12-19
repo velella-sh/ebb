@@ -1,3 +1,4 @@
+import { metric } from "../../tools/metrics/header.js";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test, describe } from "node:test";
@@ -183,7 +184,7 @@ test("offline coverage matches checked-in metrics and the importer rules can be 
     ...validateRegistryV2(json("registry/helm-charts.json")).rules,
   ];
   const baseline = k8sHelmCoverage(recordedGates, recordedCharts, rules);
-  assert.deepEqual(baseline, json("metrics/coverage/k8s-helm-removals.json"));
+  assert.deepEqual(metric(baseline), json("metrics/coverage/k8s-helm-removals.json"));
   assert.equal(baseline.gates.releases["1.33"]?.removed, 16);
   const gate = await runImporter(kubernetesGateImporter(recordedGates), context);
   const helm = await runImporter(helmDeprecatedImporter(recordedCharts), context);
@@ -215,12 +216,12 @@ test("review samples retain verified archives and pending maintainer provenance"
   const gate = validateRegistryV2({
     schemaVersion: REGISTRY_V2_SCHEMA_VERSION,
     ecosystem: "kubernetes",
-    rules: json("importer-drafts/kubernetes-gates-review-sample.json").rules,
+    rules: json("tests/fixtures/importer-reviews/kubernetes-gates-review-sample.json").rules,
   });
   const helm = validateRegistryV2({
     schemaVersion: REGISTRY_V2_SCHEMA_VERSION,
     ecosystem: "helm-charts",
-    rules: json("importer-drafts/helm-deprecated-review-sample.json").rules,
+    rules: json("tests/fixtures/importer-reviews/helm-deprecated-review-sample.json").rules,
   });
   assert.equal(gate.rules.length, 2);
   assert.equal(helm.rules.length, 3);

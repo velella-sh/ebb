@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { containsDate } from "../tools/source-date.js";
-import { checkSources } from "../tools/check-sources.js";
+import { containsDate } from "../tools/sources/source-date.js";
+import { checkSources } from "../tools/sources/check-sources.js";
 import type { RegistryV2Rule } from "../src/registry.js";
 
 const NOW = new Date("2026-10-15T12:00:00Z");

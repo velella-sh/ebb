@@ -242,18 +242,18 @@ describe("rank scenarios", () => {
     sources: [{ title: "Vendor", url: oldSource, accessedAt: asOf }],
   });
 
-  /** The CLI reads registry/, importer-drafts/ and the inventory relative to its working directory. */
+  /** The CLI reads registry/, tests/fixtures/importer-reviews/ and the inventory relative to its working directory. */
   async function run(args: string[], files: Record<string, unknown>) {
     const dir = await mkdtemp(join(tmpdir(), "ebb-rank-cli-"));
     await symlink(resolve("registry"), join(dir, "registry"));
-    await mkdir(join(dir, "importer-drafts"));
+    await mkdir(join(dir, "tests/fixtures/importer-reviews"), { recursive: true });
     await mkdir(join(dir, "tools/coverage"), { recursive: true });
     await symlink(resolve("tools/coverage/inventory-gaps.json"), join(dir, "tools/coverage/inventory-gaps.json"));
     await writeFile(
-      join(dir, "importer-drafts/go.json"),
+      join(dir, "tests/fixtures/importer-reviews/go.json"),
       JSON.stringify(draft("go", [wanted] as unknown as DraftRegistry["rules"])),
     );
-    await writeFile(join(dir, "importer-drafts/notes.txt"), "not a draft");
+    await writeFile(join(dir, "tests/fixtures/importer-reviews/notes.txt"), "not a draft");
     const paths: Record<string, string> = {};
     for (const [name, value] of Object.entries(files)) {
       paths[name] = join(dir, name);

@@ -1,8 +1,14 @@
 import { gzipSync } from "node:zlib";
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { triageProduct } from "../../tools/new-product-triage.js";
-import { evidenceUrl, publicAddress, readEvidence, requestArchive, safeRead } from "../../tools/new-rule-source.js";
+import { triageProduct } from "../../tools/contrib/new-product-triage.js";
+import {
+  evidenceUrl,
+  publicAddress,
+  readEvidence,
+  requestArchive,
+  safeRead,
+} from "../../tools/contrib/new-rule-source.js";
 import dns from "node:dns/promises";
 import { EventEmitter } from "node:events";
 import https from "node:https";

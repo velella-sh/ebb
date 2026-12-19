@@ -251,7 +251,7 @@ Every rule carries review metadata in `provenance`. Automated review is accepted
 
 Each check keeps the `check`, `result`, `at` and `tool` fields. The result is `pass`, `fail` or `skipped`. The [required gate map](https://github.com/velella-sh/ebb/blob/main/tools/rule-checks/gates.ts) covers schema, cases, reachability, archiving, claim and date evidence, PURL and VERS, disagreements, duplicates, and successors. Historical `second-source` and `vendor-drift` checks are also supported.
 
-After building, run `node dist/tools/review-trail.js --write <rule-id>` to replay the checks. For a registry flag, `--recording <file>` imports successful cited responses from a real importer recording. The evidence file holds the response URL, SHA-256, capture day and original body, with JSON pointers to the specific flags. The Go and Maven parsers project their text responses into JSON pointer targets while hashing the original text. For an HTML claim, capture the cited page and archive in the evidence file and configure its locator in `tools/vendor-drift/locators.json`. The locator identifies the version and event in one block and checks the deadline there. Free-form migration steps and notes are outside the claim.
+After building, run `node dist/tools/rules/review-trail.js --write <rule-id>` to replay the checks. For a registry flag, `--recording <file>` imports successful cited responses from a real importer recording. The evidence file holds the response URL, SHA-256, capture day and original body, with JSON pointers to the specific flags. The Go and Maven parsers project their text responses into JSON pointer targets while hashing the original text. For an HTML claim, capture the cited page and archive in the evidence file and configure its locator in `tools/vendor-drift/locators.json`. The locator identifies the version and event in one block and checks the deadline there. Free-form migration steps and notes are outside the claim.
 
 To compare an importer draft with a rule under review, save the importer output to `tools/rule-checks/drafts/<name>.json` before replaying the rule. CI reads that same directory so a disagreement can be reproduced from the pull request. The conflict result identifies the other rule or draft. Drafts are evidence for conflict detection and remain outside the packaged registry.
 
@@ -484,7 +484,7 @@ Supported version schemes are `semver`, `npm`, `cargo`, `golang`, `composer` (Se
 
 Reading the data never checks freshness and never uses the network, so results stay deterministic. Use [`stale()`](freshness.md#stale-rule-review) (or `ebb stale`) to list rules whose `provenance.reviewedAt` is older than the registry's `freshness.maxReviewAgeDays` (default 365), and rules that will cross that window within 30 days.
 
-A weekly workflow, [`.github/workflows/stale-rules.yml`](https://github.com/velella-sh/ebb/blob/main/.github/workflows/stale-rules.yml), opens one `good first issue` with that list. Separately, [`.github/workflows/sources.yml`](https://github.com/velella-sh/ebb/blob/main/.github/workflows/sources.yml) runs `tools/check-sources.ts` and reports:
+A weekly workflow, [`.github/workflows/stale-rules.yml`](https://github.com/velella-sh/ebb/blob/main/.github/workflows/stale-rules.yml), opens one `good first issue` with that list. Separately, [`.github/workflows/sources.yml`](https://github.com/velella-sh/ebb/blob/main/.github/workflows/sources.yml) runs `tools/sources/check-sources.ts` and reports:
 
 - **stale** rules, reviewed longer ago than their `freshness.maxReviewAgeDays`;
 - **changed** sources, whose final URL or title differs from the one recorded in `registry/sources.lock.json`;
@@ -496,7 +496,7 @@ The check never edits rules. When it reports something, review the source, updat
 
 :::terminal
 $ npm run build
-$ node dist/tools/check-sources.js --update-lock
+$ node dist/tools/sources/check-sources.js --update-lock
 :::
 
 Run it locally with `npm run check:sources`. The review policy (zero stale on `main`, no bulk date bumps) is in [Stale rule review](freshness.md#stale-rule-review).

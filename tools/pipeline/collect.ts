@@ -1,3 +1,4 @@
+import { metric, metricItems } from "../metrics/header.js";
 import { execFile } from "node:child_process";
 import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -116,7 +117,7 @@ export async function writeMonths(dir: string, records: RunRecord[]): Promise<st
         return undefined;
       },
     );
-    await writeFile(path, `${JSON.stringify(mergeMonth(existing, month, records), null, 2)}\n`);
+    await writeFile(path, `${JSON.stringify(metric(mergeMonth(existing, month, records)), null, 2)}\n`);
     written.push(path);
   }
   return written;
@@ -180,7 +181,7 @@ export async function collectFixes(repository: string, path = "metrics/pipeline/
     (a) => a.name.startsWith("ebb-pipeline-fix-") && !a.expired,
   );
   const existing = await readFile(path, "utf8").then(
-    (text) => JSON.parse(text) as FixRecord[],
+    (text) => metricItems(text) as FixRecord[],
     (error: NodeJS.ErrnoException) => {
       if (error.code !== "ENOENT") throw error;
       return [] as FixRecord[];
@@ -212,7 +213,7 @@ export async function collectFixes(repository: string, path = "metrics/pipeline/
       }
     }
   }
-  if (added.length) await writeFile(path, `${JSON.stringify([...existing, ...added], null, 2)}\n`);
+  if (added.length) await writeFile(path, `${JSON.stringify(metric([...existing, ...added]), null, 2)}\n`);
   return added.length;
 }
 

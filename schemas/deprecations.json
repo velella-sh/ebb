@@ -135,7 +135,7 @@
       "kind": "data-bundle",
       "name": "buildDataBundle v1 output",
       "guide": "https://velella.sh/ebb/api-stability/#v1-retirement",
-      "description": "Implicit v1 default (DATA_BUNDLE_SCHEMA_VERSION) and explicit format: \"v1\", including tools/build-data-bundle.ts --format v1 and the data-release-needed.ts digest check.",
+      "description": "Implicit v1 default (DATA_BUNDLE_SCHEMA_VERSION) and explicit format: \"v1\", including tools/release/build-data-bundle.ts --format v1 and the data-release-needed.ts digest check.",
       "replacement": "Use format: \"v2\" or --format v2. The default switches in 0.2.7.",
       "announcedIn": "0.2.6",
       "removeIn": "0.2.7"

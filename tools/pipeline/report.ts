@@ -1,3 +1,5 @@
+import { metricItems } from "../metrics/header.js";
+import { metric } from "../metrics/header.js";
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { type RunRecord, readMonths } from "./collect.js";
@@ -84,14 +86,14 @@ export async function main(): Promise<number> {
     .filter(([, s]) => s.status === "off")
     .map(([importer, s]) => ({ importer, reason: s.reason }));
   const fixes = await readFile("metrics/pipeline/fixes.json", "utf8").then(
-    (text) => JSON.parse(text) as FixRecord[],
+    (text) => metricItems(text) as FixRecord[],
     (error: NodeJS.ErrnoException) => {
       if (error.code !== "ENOENT") throw error;
       return [] as FixRecord[];
     },
   );
   const summary = summarizeWeek(runs, fixes, off, new Date());
-  await writeFile("metrics/pipeline/summary.json", `${JSON.stringify(summary, null, 2)}\n`);
+  await writeFile("metrics/pipeline/summary.json", `${JSON.stringify(metric(summary), null, 2)}\n`);
   const page = await readFile("docs/data-releases.md", "utf8");
   await writeFile("docs/data-releases.md", insertSummary(page, renderSummary(summary)));
   return 0;

@@ -9,7 +9,7 @@ import { test } from "node:test";
 test("the conformance asset builds a checksummed archive with the suite files", async (t) => {
   const temp = await mkdtemp(join(tmpdir(), "ebb-conformance-asset-"));
   t.after(() => rm(temp, { recursive: true, force: true }));
-  execFileSync(process.execPath, ["--experimental-strip-types", "tools/conformance-asset.ts", temp]);
+  execFileSync(process.execPath, ["--experimental-strip-types", "tools/conformance/conformance-asset.ts", temp]);
   const names = (await readdir(temp)).sort();
   assert.equal(names.length, 2);
   const [archive, sum] = names as [string, string];

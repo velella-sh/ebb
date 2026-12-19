@@ -1,3 +1,4 @@
+import { metric } from "../../metrics/header.js";
 // Run after a complete scheduled Monday run of Data schedule on main.
 // Usage: node dist/tools/importers/kit/after-kit.js <run-id> <artifact-directory>
 import { execFileSync } from "node:child_process";
@@ -86,6 +87,7 @@ await writeFile(
   "metrics/importers/after-kit.json",
   `${JSON.stringify(
     {
+      ...metric({ commit: run.headSha }),
       run: { url: run.url, headSha: run.headSha, conclusion: run.conclusion },
       baseline: "metrics/importers/inventory.json",
       comparison:

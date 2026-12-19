@@ -15,8 +15,8 @@ async function json(path: string) {
 test("replays the archived npm review sample without treating it as the full ranking", async () => {
   const [sample, latest, versions, registry] = await Promise.all([
     json("metrics/coverage/npm-deprecated-review-sample.json"),
-    json("importer-drafts/npm-ranked-latest-review-sample.json"),
-    json("importer-drafts/npm-ranked-versions-review-sample.json"),
+    json("tests/fixtures/importer-reviews/npm-ranked-latest-review-sample.json"),
+    json("tests/fixtures/importer-reviews/npm-ranked-versions-review-sample.json"),
     json("registry/npm.json"),
   ]);
   assert.equal(sample.complete, false);

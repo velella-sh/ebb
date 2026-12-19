@@ -1,3 +1,4 @@
+import { metric } from "../metrics/header.js";
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -80,5 +81,5 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
     }),
   );
   report.coverage = registryRestCoverage(report.measurements, rules.flat());
-  await writeFile(REGISTRIES_REST_PATH, JSON.stringify(report, null, 2) + "\n");
+  await writeFile(REGISTRIES_REST_PATH, JSON.stringify(metric(report), null, 2) + "\n");
 }

@@ -191,13 +191,13 @@ To check source health locally:
 
 ```bash
 npm run build
-node dist/tools/check-sources.js
+node dist/tools/sources/check-sources.js
 ```
 
 To update `registry/sources.lock.json` after reviewing reported changes:
 
 ```bash
-node dist/tools/check-sources.js --update-lock
+node dist/tools/sources/check-sources.js --update-lock
 ```
 
 ---
@@ -211,8 +211,8 @@ The archive tool counts an immutable reference for each source row. Synthetic Wa
 After building Ebb, measure coverage or backfill existing Wayback captures:
 
 ```bash
-node dist/tools/archive-sources.js --report
-node dist/tools/archive-sources.js --backfill --progress scratch/ebb-archive-progress.json
+node dist/tools/sources/archive-sources.js --report
+node dist/tools/sources/archive-sources.js --backfill --progress scratch/ebb-archive-progress.json
 ```
 
 Add `--submit` to request new captures after the index reports none. The tool records a snapshot only once the capture index lists it. The [weekly archive workflow](https://github.com/velella-sh/ebb/blob/main/.github/workflows/archive-sources.yml) proposes changes in a pull request for review.

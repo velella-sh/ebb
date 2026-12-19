@@ -11,7 +11,7 @@ import {
   type ChangelogRelease,
   main,
   regenerateChangelogs,
-} from "../tools/data-changelog.js";
+} from "../tools/release/data-changelog.js";
 import { diffRules } from "../src/diff.js";
 import { type RegistryV2Rule } from "../src/registry.js";
 
@@ -189,7 +189,7 @@ describe("data-changelog: atom feed generator", () => {
 });
 
 describe("data-changelog: CLI script execution", () => {
-  it("runs tools/data-changelog.ts via Node subprocess and writes files", async () => {
+  it("runs tools/release/data-changelog.ts via Node subprocess and writes files", async () => {
     const tmp = await mkdtemp(join(tmpdir(), "ebb-changelog-test-"));
     const outMd = join(tmp, "CHANGELOG.md");
     const outFeed = join(tmp, "feed.atom");
@@ -198,7 +198,7 @@ describe("data-changelog: CLI script execution", () => {
       execFileSync(
         process.execPath,
         [
-          "dist/tools/data-changelog.js",
+          "dist/tools/release/data-changelog.js",
           "--from",
           "bundled",
           "--to",

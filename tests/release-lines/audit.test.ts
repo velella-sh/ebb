@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { RegistryV2Rule } from "../../src/registry.js";
-import { auditReleaseLines } from "../../tools/release-lines-audit.js";
+import { auditReleaseLines } from "../../tools/rules/release-lines-audit.js";
 
 function rule(id: string, vers: string, dates?: Record<string, string>, title = id): RegistryV2Rule {
   return {

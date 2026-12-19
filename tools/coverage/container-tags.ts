@@ -1,3 +1,4 @@
+import { metric } from "../metrics/header.js";
 import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { deadlineForVersion, type RegistryV2Rule } from "../../src/registry.js";
@@ -96,5 +97,5 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
           },
         )
       : { ...containerTagsCoverage(selection, snapshot, mappings, rules), historicalTagLines: history.observations };
-  process.stdout.write(`${JSON.stringify(output, null, 2)}\n`);
+  process.stdout.write(`${JSON.stringify(process.argv.includes("--drafts") ? output : metric(output), null, 2)}\n`);
 }

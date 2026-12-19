@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile, readdir } from "node:fs/promises";
 import { test } from "node:test";
 
-import { registryRules } from "../../tools/rule-cases.js";
+import { registryRules } from "../../tools/rules/rule-cases.js";
 
 test("each thin registry has one dated vendor scope decision", async () => {
   const page = await readFile("docs/decisions/thin-registries.md", "utf8");

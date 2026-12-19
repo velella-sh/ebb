@@ -37,10 +37,10 @@ Scheduled runs stay in preview mode until a maintainer sets the repository Actio
 
 ## Reproduce a preview
 
-Build the tools with `npm ci` and `npm run build`. Download the complete signed Ebb bundle, detached signature, signed `release-log.jsonl` and its signature into one directory. Pass the month, verified data pin and artifact paths to `node dist/tools/tide-report.js`. The month fixes the UTC reference day.
+Build the tools with `npm ci` and `npm run build`. Download the complete signed Ebb bundle, detached signature, signed `release-log.jsonl` and its signature into one directory. Pass the month, verified data pin and artifact paths to `node dist/tools/docs/tide-report.js`. The month fixes the UTC reference day.
 
 ```bash
-node dist/tools/tide-report.js \
+node dist/tools/docs/tide-report.js \
   --month 2026-12 --data-version 2026.11.11 \
   --sha256 09f3f558e6708b6f7ec8fd4df0494601d4c1c99eb50526f7db20591a3852f3a4 \
   --bundle ebb-data-2026.11.11.json \

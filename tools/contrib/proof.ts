@@ -3,8 +3,8 @@ import { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { packRelease } from "../pack-minify.js";
-import { readCases } from "../rule-cases.js";
+import { packRelease } from "../build/pack-minify.js";
+import { readCases } from "../rules/rule-cases.js";
 
 export async function packedMatch(ids: string[]) {
   const cases = [...(await readCases(".")).values()].flat();

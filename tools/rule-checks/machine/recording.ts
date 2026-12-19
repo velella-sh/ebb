@@ -1,7 +1,7 @@
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { gzipSync, gunzipSync } from "node:zlib";
-import { loadRegistries } from "../../check-sources.js";
+import { loadRegistries } from "../../sources/check-sources.js";
 import { readRecording } from "../../importers/recording.js";
 import { type Capture, type ClaimReference, matchingClaimReferences, recordsClaim } from "./claim.js";
 

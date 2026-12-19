@@ -3,7 +3,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { createArchiveVerifier } from "../../tools/archive-verify.js";
+import { createArchiveVerifier } from "../../tools/sources/archive-verify.js";
 
 const source = "https://nodejs.org/en/about/previous-releases";
 const capture = `https://web.archive.org/web/20261106092546/${source}`;

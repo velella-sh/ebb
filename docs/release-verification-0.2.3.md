@@ -16,7 +16,7 @@ Evidence collected on 2026-12-13 for [release checklist #1957](https://github.co
 | npm and JSR | A clean consumer installed `@velella/ebb@0.2.3`. `npm audit signatures` verified one registry signature and one attestation. JSR serves 0.2.3. | [npm](https://www.npmjs.com/package/@velella/ebb/v/0.2.3) · [JSR](https://jsr.io/@velella/ebb@0.2.3) |
 | Tarball identity | The tarball from `npm pack @velella/ebb@0.2.3` and the GitHub release download have the same SHA-256. `gh attestation verify` passed for it. The Conformance bundle verified with the `conformance-recovery/v1` predicate against `refs/heads/main` at `7ad0d25`. | Table below |
 | OpenSSF Scorecard | 7.6 for `7ad0d25` (published 2026-12-13T12:21Z), above the minimum of 7. The release commit `a1ee32b` scored 6.9. Code-Review, Maintained and CII-Best-Practices score 0. | [Scorecard API](https://api.securityscorecards.dev/projects/github.com/velella-sh/ebb) |
-| Growth | 1 star, 3 forks, 1,470 weekly npm downloads (December 6–12). The December 7 baseline was 1 star and 3 forks. Dependents and integrations were not recorded because `tools/growth-snapshot.ts` could not run from this worktree. | |
+| Growth | 1 star, 3 forks, 1,470 weekly npm downloads (December 6–12). The December 7 baseline was 1 star and 3 forks. Dependents and integrations were not recorded because `tools/release/growth-snapshot.ts` could not run from this worktree. | |
 
 | GitHub Release asset | SHA-256 |
 | --- | --- |

@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 
-import { readCases, registryRules } from "../../tools/rule-cases.js";
+import { readCases, registryRules } from "../../tools/rules/rule-cases.js";
 import { packageTarball } from "../package-tarball.js";
 
 const baseline = {

@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
-import { matchingRules } from "../tools/rule-cases.js";
+import { matchingRules } from "../tools/rules/rule-cases.js";
 import { validateRegistryV2, type RegistryV2Rule } from "../src/registry.js";
 import { parseVers, versionScheme } from "../src/vers.js";
 

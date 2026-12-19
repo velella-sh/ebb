@@ -7,7 +7,7 @@ import { test } from "node:test";
 import { type CutoffMethod, sha256 } from "../../evals/cutoff/method.js";
 import { readQuestions } from "../../evals/cutoff/questions.js";
 import type { RecordedRun } from "../../evals/cutoff/recorded.js";
-import { type CutoffMonth, measureCutoffMonth } from "../../tools/cutoff-report.js";
+import { type CutoffMonth, measureCutoffMonth } from "../../tools/bench/cutoff-report.js";
 
 const months = process.env.EBB_CUTOFF_PUBLIC_MONTHS;
 const repository = "velella-sh/ebb";

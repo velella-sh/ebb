@@ -61,11 +61,11 @@ jobs:
             args+=(--source "$EVIDENCE_URL")
           fi
           code=0
-          node dist/tools/archive-sources.js --backfill --submit --max-sources 10 --max-requests 20 --requests-per-minute 12 \
+          node dist/tools/sources/archive-sources.js --backfill --submit --max-sources 10 --max-requests 20 --requests-per-minute 12 \
             --offset "$((GITHUB_RUN_NUMBER * 10))" --progress "$RUNNER_TEMP/archive-progress.json" \
             --out "$RUNNER_TEMP/archive-report.json" "${args[@]}" || code=$?
           test "$code" -le 1
-          node dist/tools/changed-rules.js --all
+          node dist/tools/rules/changed-rules.js --all
       - name: Prepare the registry patch
         id: patch
         if: steps.previous.outputs.pull_request == ''

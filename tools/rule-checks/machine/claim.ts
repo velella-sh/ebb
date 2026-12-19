@@ -1,7 +1,7 @@
 import { purlIdentity, parsePurl } from "../../../src/purl.js";
 import type { RegistryV2Rule } from "../../../src/registry.js";
 import { parseVers, validateVersVersions, versContains, versionScheme } from "../../../src/vers.js";
-import { evaluateJsonPointer } from "../../check-sources.js";
+import { evaluateJsonPointer } from "../../sources/check-sources.js";
 import { goModUrl, goModulePurl, moduleInfo } from "../../importers/go-mod.js";
 import { goRetractionsVers, parseGoRetractions } from "../../importers/go-retract.js";
 import { metadataUrl, pomUrl, relocationOf } from "../../importers/java-2.js";
@@ -9,7 +9,7 @@ import { packageMetadataUrl, registryUrl } from "../../importers/npm.js";
 import { abandonmentOf, PACKAGIST_LIST_URL } from "../../importers/packagist-list.js";
 import { simpleUrl } from "../../importers/pypi.js";
 import { rustSecUnmaintained, rustSecUrl } from "../../importers/rustsec.js";
-import { milestones } from "../../lifecycle-declaration.js";
+import { milestones } from "../../rules/lifecycle-declaration.js";
 import type { RuleKind } from "../gates.js";
 import { mavenInventory, nugetInventory } from "./successor.js";
 import { registrationUrl } from "../../importers/nuget-deprecation.js";

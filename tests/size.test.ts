@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test, after, before, mock, describe } from "node:test";
 import { readRegistries, syntheticRegistries } from "../bench/fixtures/scale.js";
-import { packageBudgetErrors, measureSize } from "../tools/size.js";
-import { readSizeBudget, registryPackageBudgets } from "../tools/size-budget.js";
+import { packageBudgetErrors, measureSize } from "../tools/bench/size.js";
+import { readSizeBudget, registryPackageBudgets } from "../tools/bench/size-budget.js";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";

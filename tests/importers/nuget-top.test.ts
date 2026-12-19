@@ -1,3 +1,4 @@
+import { metric } from "../../tools/metrics/header.js";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
@@ -82,7 +83,7 @@ test("the committed NuGet report accounts for every selected registration and me
   const report = nugetCoverage(selection, observations, rules);
   assert.equal(report.complete, true);
   assert.ok((report.coveragePercent ?? 0) >= 90, `Coverage is ${report.coveragePercent}%`);
-  assert.deepEqual(report, JSON.parse(await readFile("metrics/coverage/nuget-deprecated.json", "utf8")));
+  assert.deepEqual(metric(report), JSON.parse(await readFile("metrics/coverage/nuget-deprecated.json", "utf8")));
 });
 
 test("coverage accepts an exact upgrade inside a publisher range that also contains the affected version", async () => {

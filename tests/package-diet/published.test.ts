@@ -4,9 +4,9 @@ import { mkdtempSync, rmSync, statSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import type { PackResult } from "../../tools/pack-minify.js";
-import { packageBudgetErrors } from "../../tools/size.js";
-import { packagedRegistries, readSizeBudget, registryPackageBudgets } from "../../tools/size-budget.js";
+import type { PackResult } from "../../tools/build/pack-minify.js";
+import { packageBudgetErrors } from "../../tools/bench/size.js";
+import { packagedRegistries, readSizeBudget, registryPackageBudgets } from "../../tools/bench/size-budget.js";
 import { packageTarball } from "../package-tarball.js";
 
 const npm = process.platform === "win32" ? "npm.cmd" : "npm";

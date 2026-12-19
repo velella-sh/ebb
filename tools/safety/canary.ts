@@ -9,11 +9,11 @@ import { setDataLoader } from "../../src/data/load.js";
 import { purlIdentity } from "../../src/purl.js";
 import { registeredRuleAlias } from "../../src/purl-alias.js";
 import { REGISTRY_V2_SCHEMA_VERSION, type RegistryV2Rule } from "../../src/registry.js";
-import { caseMatcher, readCases, registryRules, type RuleCase } from "../rule-cases.js";
+import { caseMatcher, readCases, registryRules, type RuleCase } from "../rules/rule-cases.js";
 
 import { passingPromotionTrail } from "../importers/promote.js";
 import { vendorFeeds } from "../rule-checks/machine/vendor-feed.js";
-import { verifiedRetirements } from "../refresh-retirement.js";
+import { verifiedRetirements } from "../sources/refresh-retirement.js";
 
 export interface CanaryQuery {
   purl: string;

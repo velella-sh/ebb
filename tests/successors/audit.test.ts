@@ -4,7 +4,7 @@ import { test } from "node:test";
 import { check, replacementsFor } from "../../src/index.js";
 import { classifySuccessor } from "../../src/successor-text.js";
 import { versContains } from "../../src/vers.js";
-import { auditSuccessors, successorKinds, markdownText } from "../../tools/successors-audit.js";
+import { auditSuccessors, successorKinds, markdownText } from "../../tools/rules/successors-audit.js";
 import { rule } from "../coverage-report/fixture.js";
 import { spawnSync } from "node:child_process";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
@@ -127,7 +127,7 @@ test("removed Kubernetes flow control APIs point to stable v1 with cluster-versi
   }
 });
 
-const tool = "dist/tools/successors-audit.js";
+const tool = "dist/tools/rules/successors-audit.js";
 
 function run(...args: string[]) {
   return spawnSync(process.execPath, [tool, ...args], { encoding: "utf8" });

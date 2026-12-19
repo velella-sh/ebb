@@ -2,7 +2,7 @@ import { appendFile } from "node:fs/promises";
 import { isDeepStrictEqual } from "node:util";
 import { gateVersion, previousGateVersions, evidenceGateNames } from "../../src/evidence-gates.js";
 import type { RegistryV2Rule as Rule } from "../../src/registry.js";
-import { registryRules } from "../rule-cases.js";
+import { registryRules } from "../rules/rule-cases.js";
 import { machineGates, type GateRun } from "../rule-checks/machine/run.js";
 import { git } from "./git.js";
 

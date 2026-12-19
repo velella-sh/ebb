@@ -122,6 +122,8 @@ jobs:
           data_tag=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --limit 50 --json tagName --jq '[.[].tagName | select(startswith("data-v"))] | first')
           test -n "$data_tag"
           if [[ "$VERSION" == 0.2.6 ]]; then
+            node --test dist/tests/tools-layout.test.js
+            echo 'Tools and metrics layout: npm run check (metrics/tools/inventory.json)' >> "$GITHUB_STEP_SUMMARY"
             test -s metrics/tests/after-tidy.json
             echo 'Test consolidation: metrics/tests/after-tidy.json' >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -159,7 +161,7 @@ jobs:
           VERSION: ${{ needs.verify.outputs.version }}
         run: |
           branch="automation/release-evidence-v$VERSION"
-          git add metrics/releases.json metrics/scorecard/
+          git add metrics/growth/releases.json metrics/scorecard/
           git diff --cached --quiet && exit 0
           gh auth setup-git
           git switch -c "$branch"

@@ -179,12 +179,12 @@ Some registries have no list of what is deprecated (pub.dev, npm, and PyPI expos
 
 Set the repository variable `EBB_PACKAGIST_RANKED` to `true` to enable the monthly ranked selection proposal. A manual selection refresh produces a read-only artifact. Packagist orders the selection by weekly downloads. The stored count for the last package is the lifetime count returned on that row. The [coverage file](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/packagist-abandoned.json) counts package-wide deprecation and exact structured successors from the committed snapshot.
 
-Prepare ranked Packagist drafts and look up their archive captures before registry review. The archive command only updates the pending draft file. Its progress file lets the lookup resume without repeating successful requests. The [first review sample](https://github.com/velella-sh/ebb/blob/main/importer-drafts/php-2-review-sample.json) records seven pairs of captures.
+Prepare ranked Packagist drafts and look up their archive captures before registry review. The archive command only updates the pending draft file. Its progress file lets the lookup resume without repeating successful requests. The [first review sample](https://github.com/velella-sh/ebb/blob/main/tests/fixtures/importer-reviews/php-2-review-sample.json) records seven pairs of captures.
 
 ```sh
 npm run build --silent
 node dist/tools/importers/run.js php-2 --out scratch/ebb-packagist-drafts.json
-node dist/tools/archive-sources.js --backfill --draft scratch/ebb-packagist-drafts.json \
+node dist/tools/sources/archive-sources.js --backfill --draft scratch/ebb-packagist-drafts.json \
   --max-sources 50 --max-requests 50 --progress scratch/ebb-packagist-archives.json \
   --out scratch/ebb-packagist-archive-report.json
 ```
@@ -358,7 +358,7 @@ and lifecycle evidence are reconciled. A parser error fails the draft job, then 
 
 The [coverage report](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/managed-versions.json)
 records 273 rows, 185 with at least one exact day. It compares exact phase, range and date and
-explains each uncovered calendar row. The [archived sample](https://github.com/velella-sh/ebb/blob/main/importer-drafts/managed-versions-archive-sample.json)
+explains each uncovered calendar row. The [archived sample](https://github.com/velella-sh/ebb/blob/main/tests/fixtures/importer-reviews/managed-versions-archive-sample.json)
 records four pending phases for EKS 1.31, GKE 1.30, RDS PostgreSQL 13 and Azure PostgreSQL 12. It
 keeps the original source row text for maintainers. The current EKS and GKE recordings omit EKS
 1.31 and GKE 1.30. The verified historical rows retain their dates without treating a missing row

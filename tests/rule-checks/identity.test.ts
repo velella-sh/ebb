@@ -21,7 +21,7 @@ test("accepts canonical keys and identities with no accepted canonical PURL", ()
 });
 
 test("does not fail a managed-service identity listed with a reason in the remaining inventory", () => {
-  const remaining = JSON.parse(readFileSync("metrics/purl/remaining.json", "utf8")) as {
+  const remaining = JSON.parse(readFileSync("metrics/purl/remaining.json", "utf8")).items as {
     purl: string;
     reasonClass: string;
   }[];
@@ -31,7 +31,7 @@ test("does not fail a managed-service identity listed with a reason in the remai
 });
 
 test("no stored registry rule is flagged", async () => {
-  const { registryRules } = await import("../../tools/rule-cases.js");
+  const { registryRules } = await import("../../tools/rules/rule-cases.js");
   for (const rule of await registryRules(process.cwd())) {
     assert.deepEqual(checkIdentity({ file, rule: rule as never, before: rule as never }), {}, rule.id);
   }
