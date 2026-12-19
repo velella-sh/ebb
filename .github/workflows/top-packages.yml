@@ -41,7 +41,7 @@ jobs:
           git archive FETCH_HEAD .github/workflows/deploy-site.yml registry | tar -xf - -C "$baseline"
           node dist/tools/coverage/top-packages.js --date "$date" --checkout "$(git rev-parse FETCH_HEAD)" --root "$baseline" \
             --out "$RUNNER_TEMP/top-package-metrics" | tee -a "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: top-package-metrics
           path: ${{ runner.temp }}/top-package-metrics/

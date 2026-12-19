@@ -133,7 +133,7 @@ jobs:
           "$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" build docs --diagnose --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen" --out "$RUNNER_TEMP/site-profile"
           "$RUNNER_TEMP/site-tools/node_modules/.bin/mizzen" build docs --report --theme "$RUNNER_TEMP/site-tools/node_modules/@velella/lateen" --out "$RUNNER_TEMP/site-profile" > "$RUNNER_TEMP/build-report.txt" || true
       - if: always() && github.event_name != 'pull_request'
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site-build-profile
           path: |
@@ -216,7 +216,7 @@ jobs:
           (cd "$tools" && ./node_modules/.bin/playwright install --with-deps chromium)
           node "$tools/site-checks.mjs" docs "$RUNNER_TEMP/site" "$RUNNER_TEMP/site-shots"
       - if: always()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.1
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: site-shots
           path: ${{ runner.temp }}/site-shots
@@ -301,7 +301,7 @@ jobs:
         run: |
           cp llms.txt llms-full.txt "$RUNNER_TEMP/site/"
       - if: github.event_name != 'pull_request'
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: ${{ runner.temp }}/site
           include-hidden-files: true
