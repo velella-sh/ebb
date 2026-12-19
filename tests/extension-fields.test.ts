@@ -1,4 +1,4 @@
-import { ruleOutput } from "../src/data/rule-output.js";
+import { ruleOutput } from "../src/data-update/rule-output.js";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { readRegister, removalsFor } from "../tools/schema-evolution/register.js";
 import assert from "node:assert/strict";

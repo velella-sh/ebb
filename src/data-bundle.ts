@@ -1,4 +1,4 @@
-import { ruleOutput } from "./data/rule-output.js";
+import { ruleOutput } from "./data-update/rule-output.js";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";

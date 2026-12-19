@@ -1,4 +1,4 @@
-import { ruleOutput } from "../../data/rule-output.js";
+import { ruleOutput } from "../../data-update/rule-output.js";
 import { formatRulesText } from "../format/text.js";
 import { formatRulesMarkdown } from "../format/markdown.js";
 import type { RuleEvent } from "../../rules-for.js";
