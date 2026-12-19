@@ -4,7 +4,9 @@ import { metric, metricItems } from "../metrics/header.js";
 /** Record the release check evidence as a release asset and as an entry in metrics/growth/releases.json. */
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { mkdtempSync, rmSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { growthSnapshot } from "./growth-snapshot.js";
@@ -53,6 +55,19 @@ export function countRules(directory: string): ReleaseEvidence["rules"] {
   return { total: Object.values(byRegistry).reduce((a, b) => a + b, 0), byRegistry };
 }
 
+// Verification can run after main has gained or lost rules since the tag.
+export function packedRuleCounts(tarball: string): ReleaseEvidence["rules"] {
+  const directory = mkdtempSync(join(tmpdir(), "ebb-release-count-"));
+  try {
+    execFileSync("tar", ["-xzf", tarball, "-C", directory, "package/registry"]);
+    const counts = countRules(join(directory, "package/registry"));
+    if (!counts.total) throw Error("No rules in the release archive");
+    return counts;
+  } finally {
+    rmSync(directory, { recursive: true, force: true });
+  }
+}
+
 async function main(args: string[]): Promise<void> {
   const [version, tarball, dataVersion, reportOut, tag] = args;
   if (!version || !tarball || !dataVersion || !reportOut || tag !== `v${version}`)
@@ -85,7 +100,7 @@ async function main(args: string[]): Promise<void> {
     tarballSha256: createHash("sha256")
       .update(await readFile(tarball))
       .digest("hex"),
-    rules: countRules("registry"),
+    rules: packedRuleCounts(tarball),
     precision: {
       baselineDisagreements: safety.baselineDisagreements,
       candidateDisagreements: safety.candidateDisagreements,

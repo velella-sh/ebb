@@ -1,3 +1,5 @@
+import { execFileSync } from "node:child_process";
+import { delimiter, join } from "node:path";
 import { createHash } from "node:crypto";
 import { toolWorkspace } from "../tool-workspace.js";
 import assert from "node:assert/strict";
@@ -180,7 +182,7 @@ test("outside proof binds the rule and workflow links to an unreverted independe
 });
 
 test("the release CLIs carry the readiness decision through preparation, acceptance and recording", (t) => {
-  const { write, read, run, env } = toolWorkspace(t);
+  const { cwd, write, read, run, env } = toolWorkspace(t);
   const day = new Date().toISOString().slice(0, 10);
   const safety = { ...ready.safety, ...ready.precision, weekEnding: day };
   const json = (name: string, value: unknown) => write(name, JSON.stringify(value));
@@ -222,7 +224,10 @@ esac`,
     [true, false],
   );
   write("git", '#!/bin/sh\n[ "$2" = "refs/tags/v0.2.6^{commit}" ] && echo abc');
-  json("registry/sample.json", { rules: [{}, {}] });
+  json("registry/sample.json", { rules: [{}, {}, {}] });
+  json("package/registry/sample.json", { rules: [{}, {}] });
+  execFileSync("tar", ["-czf", "candidate.tgz", "package/registry"], { cwd });
+  env.PATH += delimiter + process.env.PATH;
   json("metrics/growth/integrations.json", []);
   json("metrics/growth/releases.json", []);
   env.GITHUB_RUN_ID = "42";
@@ -255,6 +260,11 @@ esac`,
   assert.equal(evidence.assets.data[0].name, "bundle");
   assert.equal(evidence.commit, "abc");
   assert.match(evidence.ciLinks[0], /runs\/42$/);
-  assert.equal(evidence.tarballSha256, createHash("sha256").update("sample").digest("hex"));
+  assert.equal(
+    evidence.tarballSha256,
+    createHash("sha256")
+      .update(readFileSync(join(cwd, "candidate.tgz")))
+      .digest("hex"),
+  );
   assert.equal(JSON.parse(read("metrics/growth/releases.json")).items[0].release.tarballSha256, evidence.tarballSha256);
 });
