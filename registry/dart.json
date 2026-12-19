@@ -1094,9 +1094,6 @@
           }
         ]
       },
-      "x-ical": {
-        "sequence": 1
-      },
       "confidence": "confirmed",
       "confidenceNote": "The date check on the cited Dart sources failed on 2026-12-06: neither page states 2025-05-20. The date is not verified against an official source."
     },
@@ -1670,9 +1667,6 @@
             "purpose": "Analyze and test a Dart package on the new SDK."
           }
         ]
-      },
-      "x-ical": {
-        "sequence": 1
       },
       "confidence": "confirmed",
       "confidenceNote": "The date check on the cited Dart sources failed on 2026-12-06: neither page states 2024-08-06. The date is not verified against an official source."
@@ -2248,9 +2242,6 @@
           }
         ]
       },
-      "x-ical": {
-        "sequence": 1
-      },
       "confidence": "confirmed",
       "confidenceNote": "The date check on the cited Dart sources failed on 2026-12-06: neither page states 2023-11-15. The date is not verified against an official source."
     },
@@ -2640,13 +2631,7 @@
         ]
       },
       "confidence": "confirmed",
-      "confidenceNote": "No passing date check, date pointer, or noDeadline entry.",
-      "x-release-line-deadlines": {
-        "2.16": "2022-05-11",
-        "2.17": "2022-08-30",
-        "2.18": "2023-01-24",
-        "2.19": "2023-05-10"
-      }
+      "confidenceNote": "No passing date check, date pointer, or noDeadline entry."
     },
     {
       "id": "dart.package.analysis-server-client.discontinued",
@@ -2807,8 +2792,7 @@
         ]
       },
       "x-dart": {
-        "kind": "package",
-        "package": "analysis_server_client"
+        "kind": "package"
       },
       "confidence": "confirmed",
       "confidenceNote": "The package publisher's discontinuation flag gives no effective day. Human review pending.",

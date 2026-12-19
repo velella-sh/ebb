@@ -1,3 +1,4 @@
+import { npmPackageName } from "../importers/npm.js";
 import { metric } from "../metrics/header.js";
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
@@ -31,9 +32,8 @@ export function npmDeprecationCoverage(
   let replacements = 0;
   for (const draft of latest.rules) {
     const item = draft["x-npm"];
-    if (typeof item?.package !== "string" || typeof item.latest !== "string")
-      throw new Error(`Missing latest observation in ${draft.id}.`);
-    if (!picked.has(item.package.toLowerCase())) continue;
+    if (!item || typeof item.latest !== "string") throw new Error(`Missing latest observation in ${draft.id}.`);
+    if (!picked.has(npmPackageName(draft.purl).toLowerCase())) continue;
     deprecations++;
     const purl = purlIdentity(draft.purl);
     if (!coversPackage(deprecated, purl, item.latest)) continue;
@@ -52,14 +52,14 @@ export function npmDeprecationCoverage(
   for (const draft of versions.rules) {
     const item = draft["x-npm"];
     if (
-      typeof item?.package !== "string" ||
+      !item ||
       !Array.isArray(item.versions) ||
       item.versions.length === 0 ||
       !item.versions.every((version) => typeof version === "string")
     ) {
       throw new Error(`Missing major range observations in ${draft.id}.`);
     }
-    if (!picked.has(item.package.toLowerCase())) continue;
+    if (!picked.has(npmPackageName(draft.purl).toLowerCase())) continue;
     const purl = purlIdentity(draft.purl);
     majorRanges++;
     if (item.versions.every((version) => coversPackage(deprecated, purl, version))) coveredMajorRanges++;

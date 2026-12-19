@@ -28,7 +28,7 @@ export function validateLocators(locators: Locators, rules: readonly RegistryV2R
   for (const rule of rules) {
     const sources = rule["x-release-line-sources"];
     if (!sources) continue;
-    const lines = Object.keys(rule["x-release-line-deadlines"] ?? {});
+    const lines = Object.keys(rule.releaseLineDeadlines ?? {});
     if (
       !lines.length ||
       Object.keys(sources).length !== lines.length ||
@@ -93,7 +93,7 @@ export function datedCoverage(
   watchedRules: string[];
   missingTargets: string[];
 } {
-  const dated = rules.filter((rule) => rule.deadline || rule["x-release-line-deadlines"]);
+  const dated = rules.filter((rule) => rule.deadline || rule.releaseLineDeadlines);
   const rulesById = new Map(dated.map((rule) => [rule.id, rule]));
   const watchedRules = new Set<string>();
   const missingTargets: string[] = [];
@@ -106,7 +106,7 @@ export function datedCoverage(
         const rule = rulesById.get(target.ruleId);
         if (!rule) continue;
         const hasDate =
-          target.releaseLine === undefined ? rule.deadline : rule["x-release-line-deadlines"]?.[target.releaseLine];
+          target.releaseLine === undefined ? rule.deadline : rule.releaseLineDeadlines?.[target.releaseLine];
         if (!hasDate) continue;
         targets.add(`${target.ruleId}:${target.releaseLine ?? ""}`);
       }
@@ -121,7 +121,7 @@ export function datedCoverage(
         )
       )
         continue;
-      const lines = Object.keys(rule["x-release-line-deadlines"] ?? {});
+      const lines = Object.keys(rule.releaseLineDeadlines ?? {});
       const keys = (lines.length ? lines : [""]).map((line) => `${rule.id}:${line}`);
       if (keys.every((key) => targets.has(key))) watchedRules.add(rule.id);
       else missingTargets.push(...keys.filter((key) => !targets.has(key)).map((key) => `${url} ${key}`));

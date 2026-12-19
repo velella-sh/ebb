@@ -7,7 +7,9 @@ permalink: /readers/
 
 ## JavaScript and TypeScript
 
-Install `@velella/ebb` and use the library or CLI to check components. [JavaScript quickstart](https://velella.sh/ebb/quickstart/)
+Use Node.js 22 or later. Install `@velella/ebb` and use the library or CLI to check components. [JavaScript quickstart](https://velella.sh/ebb/quickstart/)
+
+The v0.2.7 candidate keeps the published minimums for all three readers. We announce increases at least one release in advance. TypeScript 5.9 is the compiler used to build Ebb. JavaScript consumers do not need to install it.
 
 ## Go
 

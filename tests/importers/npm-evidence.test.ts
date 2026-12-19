@@ -136,7 +136,6 @@ async function seed() {
     ...base,
     id: `npm.package.${name}.deprecated`,
     purl: `pkg:npm/${name}`,
-    "x-npm": { package: name },
     sources: [{ ...base.sources[0]!, url: packageMetadataUrl(name) }],
     ...patch,
   });
@@ -174,7 +173,6 @@ test("prepareNpmEvidence reports each gate failure and prepares the valid rules"
     const noSuccessor = variant("nosuccessor");
     delete (noSuccessor as { replacements?: unknown }).replacements;
     delete (noSuccessor as { noSuccessor?: unknown }).noSuccessor;
-    const { "x-npm": _dropped, ...noPackage } = variant("nopackage");
     const missing = variant("missing");
     const wrongUrl = variant("wrongurl");
     const noHash = variant("nohash");
@@ -202,7 +200,7 @@ test("prepareNpmEvidence reports each gate failure and prepares the valid rules"
 
     const input: DraftRegistry = {
       ...drafts,
-      rules: [noSuccessor, noPackage, missing, wrongUrl, noHash, noVersions, shared, withSuccessor, good, incumbent],
+      rules: [noSuccessor, missing, wrongUrl, noHash, noVersions, shared, withSuccessor, good, incumbent],
     };
     const ids = input.rules.map(({ id }) => id);
     const incumbentRegistry = { ...emptyRegistry, rules: [{ ...incumbent, deadline: "2025-01-01" }] };

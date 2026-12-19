@@ -55,7 +55,7 @@ test("the v2 and lifecycle document schemas agree on the registry corpus and the
     [
       "invalid calendar sequence",
       (rule) => {
-        rule["x-ical"] = { sequence: -1 };
+        rule.calendarSequence = -1;
       },
       false,
       false,

@@ -129,12 +129,7 @@ export function deadlineMatchesOfficial(deadline: string | undefined, end: Expec
 }
 
 function monthPrecisionHint(rule: RegistryV2Rule): string | undefined {
-  for (const [key, value] of Object.entries(rule)) {
-    if (!key.startsWith("x-") || typeof value !== "object" || value === null) continue;
-    const month = (value as Record<string, unknown>).endOfLifeMonth;
-    if (typeof month === "string") return month;
-  }
-  return undefined;
+  return rule.endOfLifeMonth;
 }
 
 export function assessRuntime(expected: ExpectedRuntime, rules: readonly RegistryV2Rule[]): RuntimeCoverage {
@@ -244,7 +239,7 @@ export function assessRuntime(expected: ExpectedRuntime, rules: readonly Registr
             runtime: expected.runtime,
             line: line.id,
             kind: "deadline-mismatch",
-            detail: `month-precision end ${finalEnd.date} needs x-*.endOfLifeMonth=${finalEnd.date} on the covering scheduled rule`,
+            detail: `month-precision end ${finalEnd.date} needs endOfLifeMonth=${finalEnd.date} on the covering scheduled rule`,
           });
         }
       }

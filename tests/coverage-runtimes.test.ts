@@ -594,7 +594,7 @@ test("assessRuntime requires an endOfLifeMonth hint for month-precision schedule
   assert.match(bare.gaps[0]!.detail, /endOfLifeMonth=2025-04/u);
 
   const hinted = assessRuntime(runtime([monthLine]), [
-    { ...scheduled, "x-ebb": "ignored", "x-meta": { endOfLifeMonth: "2025-04" } } as unknown as RegistryV2Rule,
+    { ...scheduled, "x-ebb": "ignored", endOfLifeMonth: "2025-04" } as unknown as RegistryV2Rule,
   ]);
   assert.equal(hinted.complete, true);
 

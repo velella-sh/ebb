@@ -38,7 +38,7 @@ function ruleDate(rule: RegistryV2Rule, cycle: Cycle, preferred?: string): strin
   const versions = candidateVersions(cycle, preferred, range.scheme);
   const line = releaseLineFromVers(rule.vers)?.id.replace(/\.x$/u, "");
   // An aggregate deadline says nothing about an individual line without a line-specific date.
-  const lineDeadlines = rule["x-release-line-deadlines"];
+  const lineDeadlines = rule.releaseLineDeadlines;
   const date = lineDeadlines ? lineDeadlines[cycle.name] : line === cycle.name ? rule.deadline : undefined;
   if (!isIsoDate(date)) return undefined;
   for (const version of versions) {
@@ -51,12 +51,7 @@ function ruleDate(rule: RegistryV2Rule, cycle: Cycle, preferred?: string): strin
       if ((error as Error).name !== "VersError") throw error;
       continue;
     }
-    for (const [key, value] of Object.entries(rule)) {
-      if (!key.startsWith("x-") || typeof value !== "object" || value === null) continue;
-      const month = (value as Record<string, unknown>).endOfLifeMonth;
-      if (typeof month === "string" && /^\d{4}-\d{2}$/u.test(month) && date.startsWith(month)) return month;
-    }
-    return date;
+    return rule.endOfLifeMonth && date.startsWith(rule.endOfLifeMonth) ? rule.endOfLifeMonth : date;
   }
   return undefined;
 }
@@ -68,7 +63,7 @@ export function ebbCycles(mapping: Mapping, lookup = rulesFor): string[] {
     ...new Set(
       lookup(mapping.purl).flatMap((rule) => {
         if (!events.has(rule.event)) return [];
-        if (rule["x-release-line-deadlines"]) return Object.keys(rule["x-release-line-deadlines"]);
+        if (rule.releaseLineDeadlines) return Object.keys(rule.releaseLineDeadlines);
         const line = releaseLineFromVers(rule.vers)?.id.replace(/\.x$/u, "");
         return rule.deadline && line && line !== "*" ? [line] : [];
       }),

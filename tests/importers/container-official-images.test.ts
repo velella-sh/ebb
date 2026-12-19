@@ -96,7 +96,7 @@ test("an end date in the future or a supported older line stops 'and older' from
     ],
   );
   const python = output.rules.find((rule) => rule.purl === "pkg:docker/library/python");
-  assert.deepEqual(python?.["x-release-line-deadlines"], { "3.9": "2025-10-31" });
+  assert.deepEqual(python?.releaseLineDeadlines, { "3.9": "2025-10-31" });
 });
 
 const NODE_URL = "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json";

@@ -54,7 +54,6 @@ async function registryWithProbe(): Promise<string> {
       },
     ],
     provenance: { observedAt: "2099-01-15", reviewedAt: "2099-01-15", reviewer: "test", method: "manual" },
-    "x-npm": { package: "ebb-check-active-data-probe" },
   });
   await writeFile(npmPath, `${JSON.stringify(npm)}\n`);
   return packageRoot;

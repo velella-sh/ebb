@@ -50,19 +50,17 @@ async function registryCopy(): Promise<string> {
 const build = (root: string, extra: Partial<Parameters<typeof buildDataBundle>[0]> = {}) =>
   buildDataBundle({ root, createdAt, minimumEbbVersion: "0.2.0", ...extra });
 
-test("implicit and explicit v1 warn identically without changing bytes, v2 selections stay silent", async (t) => {
-  const warnings = t.mock.method(process, "emitWarning", () => {});
+test("default output is v2 and v1 is rejected even with a sequence", async () => {
   const implicit = await build(".");
-  assert.equal(implicit.manifest.schemaVersion, "ebb.data-bundle.v1");
-  assert.equal(warnings.mock.callCount(), 1);
-  assert.equal(serializeDataBundle(await build(".", { format: "v1" })), serializeDataBundle(implicit));
-  const [first, second] = warnings.mock.calls;
-  assert.deepEqual(second?.arguments, first?.arguments);
-  assert.match(String(first?.arguments[0]), /deprecated.*0\.2\.7.*format: "v2"/);
-  for (const options of [{ format: "v2" }, { sequence: 2 }, { ecosystem: "npm" }] as const) {
-    assert.equal((await build(".", options)).manifest.schemaVersion, "ebb.data-bundle.v2");
-  }
-  assert.equal(warnings.mock.callCount(), 2);
+  assert.equal(implicit.manifest.schemaVersion, "ebb.data-bundle.v2");
+  assert.equal(implicit.manifest.sequence, 1);
+  assert.equal(serializeDataBundle(await build(".", { format: "v2" })), serializeDataBundle(implicit));
+  // @ts-expect-error Test callers without TypeScript.
+  await assert.rejects(build(".", { format: "v1", sequence: 1 }), /Unsupported bundle format/);
+  assert.match(
+    dataBundleShapeProblems({ ...implicit, manifest: { ...implicit.manifest, sequence: undefined } }).join(),
+    /sequence/,
+  );
 });
 
 test("canonical JSON sorts keys at every level, drops whitespace, and refuses non-integers", () => {
@@ -150,7 +148,7 @@ test("the bundle lists every registry and the SHA map, and matches the published
     assert.equal(file.rules, rules, file.path);
     assert.ok(file.maxReviewAgeDays! >= 1);
   }
-  const schema = JSON.parse(await readFile(resolve("schemas/data-bundle.v1.schema.json"), "utf8")) as object;
+  const schema = JSON.parse(await readFile(resolve("schemas/data-bundle.v2.schema.json"), "utf8")) as object;
   const validate = new Ajv2020({ allErrors: true }).compile(schema);
   assert.equal(validate(JSON.parse(serializeDataBundle(bundle))), true, JSON.stringify(validate.errors));
   assert.deepEqual(dataBundleIntegrityProblems(bundle), []);
@@ -274,6 +272,7 @@ test("dataBundleShapeProblems accepts a well-formed bundle and names each proble
   const good = {
     manifest: {
       schemaVersion: DATA_BUNDLE_SCHEMA_VERSION,
+      sequence: 1,
       version: "2026.10.16",
       createdAt,
       minimumEbbVersion: "0.8.0",

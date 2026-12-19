@@ -33,7 +33,7 @@ export async function main(argv: string[]): Promise<void> {
     throw new Error("--created-at is required, for example 2026-10-16T09:30:00Z (the release commit's date).");
   const revision = option(argv, "--revision");
   const sequence = option(argv, "--sequence");
-  const format = (option(argv, "--format") as "v1" | "v2" | undefined) ?? "v2";
+  if (argv.includes("--format") && option(argv, "--format") !== "v2") throw new Error("--format must be v2.");
   const ecosystem = option(argv, "--ecosystem") as BundledEcosystem | undefined;
   const isGzip = flag(argv, "--gzip");
   const root = resolve(option(argv, "--root") ?? ".");
@@ -45,7 +45,6 @@ export async function main(argv: string[]): Promise<void> {
   const bundle = await buildDataBundle({
     root: ebbRoot,
     createdAt,
-    format,
     ...(revision !== undefined && revision !== "" ? { revision: Number(revision) } : {}),
     ...(sequence ? { sequence: Number(sequence) } : {}),
     ...(ecosystem ? { ecosystem } : {}),

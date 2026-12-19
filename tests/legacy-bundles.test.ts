@@ -41,6 +41,13 @@ const read = async (version: string) => ({
 
 describe("published bundles from 0.2.0 onward", () => {
   for (const published of expected.bundles) {
+    if (published.schemaVersion === "ebb.data-bundle.v1") {
+      it("refuses signed v1 data", async () => {
+        const { gz, signature } = await read(published.version);
+        assert.throws(() => loadBundle(gz, signature), /Unsupported bundle format/);
+      });
+      continue;
+    }
     it(`${published.version} verifies and replays its recorded verdicts`, async () => {
       const { gz, signature } = await read(published.version);
       assert.equal(`sha256:${sha256Hex(gunzipSync(gz))}`, published.publishedSha256, "fixture is the published asset");
@@ -62,23 +69,6 @@ describe("published bundles from 0.2.0 onward", () => {
     });
   }
 
-  it("normalizes the oldest bundle to the current contract only after verification", async () => {
-    const [oldest] = expected.bundles;
-    const { gz, signature } = await read(oldest!.version);
-    const verified = verifyDataBundle(gz, signature);
-    assert.equal(verified.legacy, true);
-    const original = JSON.parse(gunzipSync(gz).toString("utf8")) as DataBundle;
-    const before = original.files["registry/go.json"]!.rules as { provenance: Record<string, string> }[];
-    const after = verified.bundle.files["registry/go.json"]!.rules as { provenance: Record<string, string> }[];
-    assert.equal(before[0]!.provenance.method, undefined);
-    assert.equal(after[0]!.provenance.method, "manual");
-    assert.equal(after[0]!.provenance.reviewer, before[0]!.provenance.reviewer);
-    const imported = (
-      verified.bundle.files["registry/java.json"]!.rules as { provenance: { importer?: string; method: string } }[]
-    ).filter((rule) => rule.provenance.importer !== undefined);
-    assert.ok(imported.length > 0 && imported.every((rule) => rule.provenance.method === "imported"));
-  });
-
   it("rejects every published bundle whose bytes or signature were changed", async () => {
     for (const { version } of expected.bundles) {
       const { gz, signature } = await read(version);
@@ -97,13 +87,13 @@ describe("published bundles from 0.2.0 onward", () => {
     }
   });
 
-  it("does not normalize a legacy bundle that fails its digests, even with a valid shape", async () => {
-    const { gz } = await read(expected.bundles[0]!.version);
+  it("refuses published v2 data that fails its digests, even with a valid shape", async () => {
+    const { gz } = await read(expected.bundles[1]!.version);
     const bundle = JSON.parse(gunzipSync(gz).toString("utf8")) as DataBundle;
     const rules = bundle.files["registry/go.json"]!.rules as { summary: string }[];
     rules[0]!.summary = "changed after signing";
     const forged = Buffer.from(JSON.stringify(bundle));
-    const { signature } = await read(expected.bundles[0]!.version);
+    const { signature } = await read(expected.bundles[1]!.version);
     assert.throws(() => verifyDataBundle(forged, signature), DataBundleError);
     // The digest check alone also refuses it, with the signature stand-in.
     assert.throws(
@@ -157,6 +147,10 @@ describe("pinned historic data", () => {
       await writeFile(join(directory, SIGNATURE_FILE), signature);
 
       configureActiveData({ cacheDirectory: cache, pinnedVersion: version });
+      if (version === "2026.11.11") {
+        assert.throws(() => check(`pkg:github/actions/checkout@${checkoutV6}`), /Unsupported bundle format/);
+        continue;
+      }
       const result = check(`pkg:github/actions/checkout@${checkoutV6}`);
       assert.equal(result.status, "ok", version);
       assert.equal(result.version, checkoutV6);

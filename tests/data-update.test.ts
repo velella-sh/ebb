@@ -56,7 +56,6 @@ before(async () => {
     severity: "low",
     sources: [{ title: "test", url: "https://example.com/probe", accessedAt: "2099-01-01" }],
     provenance: { observedAt: "2099-01-01", reviewedAt: "2099-01-01", reviewer: "test", method: "manual" },
-    "x-npm": { package: "ebb-update-probe" },
   });
   await writeFile(npmPath, `${JSON.stringify(npm)}\n`);
 });
@@ -527,8 +526,8 @@ test("ELF-DIST-04: disk updates keep the verified sequence across updates and ca
   await assert.rejects(() => fromBundle("2099-01-05", 4, mutatedRepo), /older than active sequence 5/u);
   assert.equal((await fromBundle("2099-01-05", 4, mutatedRepo, { allowDowngrade: true })).status, "updated");
 
-  assert.equal((await fromBundle("2099-01-06", undefined)).status, "updated");
-  assert.equal((await readActive()).sequence, undefined);
+  await assert.rejects(() => fromBundle("2099-01-06", undefined), /older than active sequence 4/);
+  assert.equal((await readActive()).sequence, 4);
 });
 
 test("dataStatusFrom, dataInfoFrom, and getDataStatus compute ageDays and staleness", async () => {

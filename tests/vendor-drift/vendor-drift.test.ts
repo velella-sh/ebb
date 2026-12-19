@@ -331,7 +331,7 @@ describe("propose scenarios", () => {
         ...extra,
       });
       const registry = {
-        rules: [rule("one"), rule("two", { "x-ical": { sequence: 2 } }), { id: "untouched", sources: [] }],
+        rules: [rule("one"), rule("two", { calendarSequence: 2 }), { id: "untouched", sources: [] }],
       };
       await writeFile(join(dir, "registry", "eco.json"), JSON.stringify(registry));
       const changes = [
@@ -347,11 +347,11 @@ describe("propose scenarios", () => {
       assert.deepEqual(files, ["registry/eco.json"]);
       const out = JSON.parse(await readFile(join(dir, "registry", "eco.json"), "utf8"));
       assert.equal(out.rules[0].deadline, "2027-02-02");
-      assert.equal(out.rules[0]["x-ical"].sequence, 1);
-      assert.equal(out.rules[1]["x-release-line-deadlines"]["1.x"], "2027-03-03");
-      assert.equal(out.rules[1]["x-ical"].sequence, 3);
+      assert.equal(out.rules[0].calendarSequence, 1);
+      assert.equal(out.rules[1].releaseLineDeadlines["1.x"], "2027-03-03");
+      assert.equal(out.rules[1].calendarSequence, 3);
       assert.equal(out.rules[1].sources[0].archivedAt, TODAY);
-      assert.equal(out.rules[2]["x-ical"], undefined);
+      assert.equal(out.rules[2].calendarSequence, undefined);
     } finally {
       await rm(dir, { recursive: true, force: true });
     }

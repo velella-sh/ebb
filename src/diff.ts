@@ -134,6 +134,12 @@ interface ResolvedTarget {
   rules: RegistryV2Rule[];
 }
 
+function checkBundleFormat(target: object) {
+  const manifest = (target as { manifest?: { schemaVersion?: unknown } }).manifest;
+  if (manifest?.schemaVersion !== undefined && manifest.schemaVersion !== "ebb.data-bundle.v2")
+    throw new DiffError("Unsupported bundle format: " + String(manifest.schemaVersion));
+}
+
 async function resolveTarget(
   target: DiffTarget | undefined,
   defaultName: "bundled" | "active",
@@ -146,6 +152,7 @@ async function resolveTarget(
   }
 
   if (typeof effective === "object" && effective !== null) {
+    checkBundleFormat(effective);
     if ("rules" in effective && Array.isArray((effective as { rules: unknown }).rules)) {
       const manifest = (effective as { manifest?: { version?: string } }).manifest;
       return {
@@ -218,6 +225,7 @@ async function resolveTarget(
         }
         const text = Buffer.from(contentBytes).toString("utf8");
         const parsed = JSON.parse(text) as Record<string, unknown>;
+        checkBundleFormat(parsed);
         if (parsed.files && typeof parsed.files === "object") {
           const files = parsed.files as Record<string, Record<string, unknown>>;
           const rules = extractRulesFromFiles(files);
@@ -246,12 +254,14 @@ async function resolveTarget(
         contentBytes = gunzipSync(raw);
       }
       const parsed = JSON.parse(Buffer.from(contentBytes).toString("utf8")) as Record<string, unknown>;
+      checkBundleFormat(parsed);
       if (parsed.files && typeof parsed.files === "object") {
         const files = parsed.files as Record<string, Record<string, unknown>>;
         const rules = extractRulesFromFiles(files);
         return { description: `cached version ${effective}`, version: effective, rules };
       }
-    } catch {
+    } catch (error) {
+      if (error instanceof DiffError) throw error;
       const bundled = await resolveActiveData({ ...options, pinnedVersion: "bundled" });
       if (bundled.info.version === effective) {
         const rules = await extractAllRulesFromActiveData(bundled);
@@ -267,12 +277,14 @@ async function resolveTarget(
             contentBytes = gunzipSync(raw);
           }
           const parsed = JSON.parse(Buffer.from(contentBytes).toString("utf8")) as Record<string, unknown>;
+          checkBundleFormat(parsed);
           if (parsed.files && typeof parsed.files === "object") {
             const files = parsed.files as Record<string, Record<string, unknown>>;
             const rules = extractRulesFromFiles(files);
             return { description: `downloaded version ${effective}`, version: effective, rules };
           }
-        } catch {
+        } catch (error) {
+          if (error instanceof DiffError) throw error;
           // fall through to error
         }
       }

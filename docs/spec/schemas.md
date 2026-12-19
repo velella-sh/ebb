@@ -17,9 +17,9 @@ The draft 2020-12 schema files below describe the instances in the [Ebb Lifecycl
 - [Maintainer declaration](https://velella.sh/ebb/schemas/lifecycle/declaration.schema.json)
 - [Predictions](https://velella.sh/ebb/schemas/lifecycle/prediction.schema.json)
 
-## Deprecated Ebb formats
+## Retired Ebb formats
 
-Ebb 0.2.6 deprecates two earlier formats. Both are scheduled for removal in Ebb 0.2.7.
+Ebb 0.2.7 removes the two formats deprecated in 0.2.6.
 
 | Deprecated format | Replacement |
 | --- | --- |

@@ -6,6 +6,12 @@ An Atom feed of these data updates is published at [`data-changelog.atom`](data-
 
 ---
 
+## Removals in 0.2.7
+
+Ebb now builds and reads `ebb.data-bundle.v2` with a positive `manifest.sequence`. The v1 default, `format: "v1"`, `--format v1`, v1 verification and cache loading, `DATA_BUNDLE_V1_SCHEMA_VERSION`, and the shared manifest’s v1 option have been removed. The package drops `schemas/data-bundle.v1.schema.json` and `schemas/rule.v1.schema.json`. New releases omit `ebb-data-<version>-v1.json` and `ebb-data-<version>-v1.json.sigstore.json`. Use the signed `ebb-data-<version>.json` and v2 rules in `ebb.registry.v2`.
+
+Derive `x-npm.package`, `x-dart.package` and `x-github-actions.action` from the decoded PURL namespace and name. The registry drops `x-release-line-deadlines`, `x-*.endOfLifeMonth`, `x-ruby.estimated`, `x-usage.scope` and `x-ical.sequence`. Read `releaseLineDeadlines`, `endOfLifeMonth`, `estimated`, `usageScope` and `calendarSequence` respectively. Existing signed v2 downloads remain readable. Rule IDs and lifecycle claims are unchanged.
+
 ## Optional rule fields in 0.2.6
 
 The registry keeps both representations through 0.2.6. In 0.2.7, use `releaseLineDeadlines`, `endOfLifeMonth`, `estimated`, `usageScope` and `calendarSequence` in place of `x-release-line-deadlines`, `x-*.endOfLifeMonth`, `x-ruby.estimated`, `x-usage.scope` and `x-ical.sequence`. Read `x-npm.package`, `x-dart.package` and `x-github-actions.action` from the decoded PURL instead. Update closed-schema validators before ingesting the new data.

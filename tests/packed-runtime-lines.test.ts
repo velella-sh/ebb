@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, it } from "node:test";
@@ -65,6 +65,8 @@ describe("packed package exposes runtime release lines", () => {
         cwd: app,
         stdio: "pipe",
       });
+      const manifest = JSON.parse(readFileSync(join(app, "node_modules", "@velella", "ebb", "package.json"), "utf8"));
+      assert.equal(manifest.engines.node, ">=22");
       writeFileSync(join(app, "consumer.mjs"), consumer);
       const out = JSON.parse(
         execFileSync(process.execPath, ["consumer.mjs"], { cwd: app, encoding: "utf8" }),

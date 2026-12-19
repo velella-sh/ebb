@@ -9,7 +9,8 @@ const hex = (character: string) => character.repeat(64);
 function bundle() {
   return {
     manifest: {
-      schemaVersion: "ebb.data-bundle.v1",
+      schemaVersion: "ebb.data-bundle.v2",
+      sequence: 1,
       version: "2026.10.16",
       createdAt: "2026-10-16T09:30:00Z",
       minimumEbbVersion: "0.2.0",
@@ -36,7 +37,7 @@ function bundle() {
 }
 
 async function validator() {
-  const schema = JSON.parse(await readFile(resolve("schemas/data-bundle.v1.schema.json"), "utf8")) as object;
+  const schema = JSON.parse(await readFile(resolve("schemas/data-bundle.v2.schema.json"), "utf8")) as object;
   return new Ajv2020({ allErrors: true }).compile(schema);
 }
 
@@ -54,7 +55,7 @@ test("the schema rejects each malformed field", async () => {
     [
       "wrong schemaVersion",
       (value) => {
-        value.manifest.schemaVersion = "ebb.data-bundle.v2";
+        value.manifest.schemaVersion = "ebb.data-bundle.v1";
       },
     ],
     [
@@ -181,11 +182,11 @@ test("the schema rejects each malformed field", async () => {
 
 test("the decision record describes the same format as the schema", async () => {
   const record = await readFile(resolve("docs/decisions/0006-data-bundle.md"), "utf8");
-  const schema = JSON.parse(await readFile(resolve("schemas/data-bundle.v1.schema.json"), "utf8")) as {
+  const schema = JSON.parse(await readFile(resolve("schemas/data-bundle.v2.schema.json"), "utf8")) as {
     $defs: { manifest: { required: string[] } };
   };
   assert.match(record, /^Status: accepted$/m);
-  assert.ok(record.includes("schemas/data-bundle.v1.schema.json"));
+  assert.ok(record.includes("schemas/data-bundle.v2.schema.json"));
   for (const field of schema.$defs.manifest.required)
     assert.ok(record.includes(`"${field}"`) || record.includes(`\`${field}\``), `the record should explain ${field}`);
   for (const topic of ["Canonical form", "Content address", "Compatibility", "Trust", "Freshness and downgrade"])
