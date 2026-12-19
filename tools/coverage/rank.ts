@@ -1,3 +1,4 @@
+import { metric } from "../metrics/header.js";
 // Rank checkout gaps by urgency, linked open issues and cited primary evidence.
 // A known boundary contributes 366 - min(365, max(0, UTC days until it)).
 // Add 10 per distinct linked open issue (up to 10 issues) and 1 for an evidence URL.
@@ -269,7 +270,7 @@ async function main(args: string[]) {
   if (values.top)
     await writeFile(
       values.top,
-      json({ asOf, checkout: values.checkout, ranked: result.rows.length, rows: result.top }),
+      json(metric({ asOf, checkout: values.checkout, ranked: result.rows.length, rows: result.top })),
     );
 }
 

@@ -60,5 +60,5 @@ test("the catalog is validated and every action edits data or settings only", as
   const path = join(dir, "fixes.json");
   await recordFix({ workflow: "a.yml", runId: 1, importer: "go-1", failure: "x", action: "reset-cache" }, path);
   await recordFix({ workflow: "a.yml", runId: 2, importer: "go-1", failure: "unknown", action: "switch-off" }, path);
-  assert.equal((JSON.parse(await readFile(path, "utf8")) as unknown[]).length, 2);
+  assert.equal(JSON.parse(await readFile(path, "utf8")).items.length, 2);
 });

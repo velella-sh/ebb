@@ -1,3 +1,4 @@
+import { metric } from "../../tools/metrics/header.js";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -331,7 +332,8 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/importers/adopt.ts",
   ];
   const digests: Record<string, string> = {
-    "ebb-gates@21": "e75391c29f8e59079b5fdba4356ea7d24b216b8eb0c8807385d65e9783be96ca",
+    // #2304 changed only relative import paths in the gate sources.
+    "ebb-gates@21": "907b6445079ed50e0da84a6c6113fef04b772be9cfc28b553fc6fe67d4905cf9",
     "ebb-gates@20": "215d0271c9f531c486e87a485a7481df99cf4564e46dc99d9b801fdbd3fa1e1c",
     "ebb-gates@19": "63d618e4b55bc7fa5b144b4d06c2b27147e837df9282f0ec57193dd42a4422e5",
     "ebb-gates@18": "17e2c4e69cd4d4bbcbee6763cf1e836a1271e21ed148b7c364b53857dff96a23",
@@ -663,7 +665,10 @@ test("required outcomes are recomputed before a recorded trail can approve a rul
     const written = validateRegistryV2(await readFile(registryFile, "utf8"));
     assert.equal(written.rules[0]?.provenance.reviewer, gateVersion);
     assert.equal(written.rules[0]?.confidence, "confirmed");
-    assert.deepEqual(JSON.parse(await readFile(join(root, "metrics/gates/baseline.json"), "utf8")), result.summary);
+    assert.deepEqual(
+      JSON.parse(await readFile(join(root, "metrics/gates/baseline.json"), "utf8")),
+      metric(result.summary),
+    );
     const confidence = JSON.parse(await readFile(join(root, "metrics/confidence/before-after.json"), "utf8"));
     assert.deepEqual(confidence.after, { confirmed: 1, likely: 0, tentative: 1 });
     assert.equal(confidence.registryFlagsLikelyToConfirmed, 1);

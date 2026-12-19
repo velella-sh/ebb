@@ -85,7 +85,7 @@ export async function growthSnapshot(now: Date, documentedIntegrations: number, 
 
 async function main(args: string[]) {
   const { values } = parseArgs({ args, options: { stdout: { type: "boolean" } } });
-  const integrationsFile = new URL("../../../metrics/integrations.json", import.meta.url);
+  const integrationsFile = new URL("../../../metrics/growth/integrations.json", import.meta.url);
   const integrations = metricItems(await readFile(integrationsFile, "utf8")) as { status: string }[];
   const snapshot = await growthSnapshot(
     new Date(),
@@ -104,7 +104,7 @@ async function main(args: string[]) {
     process.stdout.write(format(snapshot));
     return;
   }
-  const history = new URL("../../../metrics/releases.json", import.meta.url);
+  const history = new URL("../../../metrics/growth/releases.json", import.meta.url);
   const entries = metricItems(await readFile(history, "utf8")) as unknown[];
   await writeFile(history, format(metric([...entries, snapshot])));
 }

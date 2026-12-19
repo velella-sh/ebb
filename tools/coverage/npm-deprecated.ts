@@ -1,3 +1,4 @@
+import { metric } from "../metrics/header.js";
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
@@ -96,7 +97,8 @@ async function main(args: string[]): Promise<void> {
     json("registry/npm.json") as Promise<RegistryV2>,
   ]);
   validateSelection(selection, selection.packages.length);
-  const output = JSON.stringify(npmDeprecationCoverage(selection, latest, versions, registry.rules), null, 2) + "\n";
+  const output =
+    JSON.stringify(metric(npmDeprecationCoverage(selection, latest, versions, registry.rules)), null, 2) + "\n";
   if (values.out === undefined) process.stdout.write(output);
   else await writeFile(values.out, output);
 }
