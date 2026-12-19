@@ -64,6 +64,8 @@ export function snapshotFrom(value: unknown): Snapshot {
 
 export function releaseFailures(snapshot: Snapshot, now: number): string[] {
   const failures: string[] = [];
+  if (snapshot.checks.find((c) => c.name === "Dangerous-Workflow")?.score !== 10)
+    failures.push("Dangerous-Workflow must score 10.");
   if (snapshot.score < 7) failures.push(`Published Scorecard ${snapshot.score} is below 7.`);
   const age = now - Date.parse(snapshot.date);
   if (age < 0) failures.push("The published Scorecard date is in the future.");

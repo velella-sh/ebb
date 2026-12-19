@@ -115,6 +115,15 @@ test("workflow jobs declare permissions within the inventory's reviewed limits",
       if (file === "_e2e.yml") allowed = { contents: "read" };
       if (file === "_wait-for-data.yml") allowed = { actions: "read", "pull-requests": "read" };
       // These jobs were introduced or extended after the inventory was recorded.
+      if (
+        (file === "release-prepare.yml" && ["ready", "tag"].includes(id)) ||
+        (file === "release.yml" && id === "prepare") ||
+        (file === "release-verify.yml" && id === "verify")
+      ) {
+        allowed = { ...allowed, issues: "read", checks: "read" };
+        if (file !== "release-prepare.yml") allowed.actions = "read";
+      }
+      if (file === "release-verify.yml" && id === "close-milestone") allowed = { issues: "write" };
       // Read the run's job links and the checked-in metrics template.
       if (file === "autopilot.yml" && id === "triage")
         allowed = {

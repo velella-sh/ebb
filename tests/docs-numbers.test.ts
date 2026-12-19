@@ -1,6 +1,7 @@
 import { toolWorkspace } from "./tool-workspace.js";
 import { gunzipSync } from "node:zlib";
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import test from "node:test";
 import { checkText, headline, loadNumbers, measures, refresh, render, scan } from "../tools/docs/docs-numbers.js";
@@ -27,6 +28,11 @@ test("current claims are generated, historical observations and examples stay se
     ],
   );
   checkText(numbers);
+  const tarball = process.env.EBB_TEST_TARBALL;
+  if (tarball) {
+    const readme = execFileSync("tar", ["-xOf", tarball, "package/README.md"], { encoding: "utf8" });
+    assert.ok(readme.includes(headline(numbers)));
+  }
 });
 
 test("release measurements pool confirmations, compare aligned dates and reject foreign samples", () => {

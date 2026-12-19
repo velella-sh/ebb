@@ -31,6 +31,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      issues: read
+      checks: read
+      actions: read
     outputs:
       version: ${{ steps.pack.outputs.version }}
       commit: ${{ steps.pack.outputs.commit }}
@@ -103,6 +106,15 @@ jobs:
             echo "version=$version"
             echo "commit=$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)"
           } >> "$GITHUB_OUTPUT"
+
+      - name: Run the roadmap against the exact 0.2.6 archive
+        if: github.event_name != 'pull_request' && steps.pack.outputs.version == '0.2.6'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node dist/tools/release/ready.js v0.2.6 "$RUNNER_TEMP/readiness.md"
+          node dist/tools/release/accept.js "$RUNNER_TEMP/readiness.md.json" "$RUNNER_TEMP/npm-release/velella-ebb-0.2.6.tgz" "$RUNNER_TEMP/candidate.json"
+          cat "$RUNNER_TEMP/candidate.json" >> "$GITHUB_STEP_SUMMARY"
 
       - name: Classify the release channel
         id: channel

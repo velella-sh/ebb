@@ -40,7 +40,15 @@ export function runKeys(
     }
     const outcome = runner(run, env);
     const ok = outcome.status === 0;
-    results.push({ key: row.key, ok, detail: ok ? "passed" : `exit ${outcome.status}: ${outcome.output.slice(-400)}` });
+    results.push({
+      key: row.key,
+      ok,
+      detail: ok
+        ? row.key === "tests-tidy-6"
+          ? outcome.output.trim()
+          : "passed"
+        : `exit ${outcome.status}: ${outcome.output.slice(-400)}`,
+    });
     if (!ok) break;
   }
   return results;
