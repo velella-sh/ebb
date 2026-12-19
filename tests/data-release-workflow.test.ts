@@ -61,8 +61,11 @@ test("it releases on data tags and weekly schedule, and a manual run is a dry ru
   assert.equal(schedule.jobs["data-release"]?.uses, "./.github/workflows/data-release.yml");
   const order = [
     "sources",
+    "wait-for-sources",
     "reverify",
+    "wait-for-reverify",
     "review-trail",
+    "wait-for-review-trail",
     "vendor-drift",
     "wait-for-refresh",
     "importers",
@@ -768,4 +771,62 @@ test("data safety is a blocking quality gate before signing", { skip: process.pl
   );
   assert.equal(result.status, 1, result.stderr);
   await assert.rejects(readFile(join(cwd, "afterwards")));
+});
+
+test("the release checkout must include every data merge", { skip: process.platform === "win32" }, async (t) => {
+  const cwd = await stepDirectory(t);
+  const script = job.steps.find(({ name }) => name === "Verify merged data in the release checkout")!.run!;
+  assert.equal(
+    schedule.jobs["data-release"]?.with?.merged_commits,
+    "${{ needs.wait-for-importers.outputs.merged_commits }}",
+  );
+  const setup = runStep(
+    cwd,
+    `
+    git init -q
+    git config user.name test
+    git config user.email test@example.com
+    git commit -qm first --allow-empty
+    git rev-parse HEAD
+    git commit -qm second --allow-empty
+    git rev-parse HEAD
+  `,
+  );
+  assert.equal(setup.status, 0, setup.stderr);
+  const commits = setup.stdout.trim().split("\n").join(" ");
+  assert.equal(runStep(cwd, script, { MERGED_COMMITS: "" }).status, 0);
+  assert.equal(runStep(cwd, script, { MERGED_COMMITS: commits }).status, 0);
+  assert.notEqual(runStep(cwd, "git checkout -q HEAD^\n" + script, { MERGED_COMMITS: commits }).status, 0);
+});
+
+test("weekly evidence rejects missing or overlapping stages across job pages", {
+  skip: spawnSync("jq", ["--version"]).status !== 0,
+}, () => {
+  const guard = schedule.jobs["release-check"]!.if!;
+  assert.match(guard, /github.event_name == 'schedule'/);
+  assert.match(guard, /github.event.schedule == '17 5 \* \* 1'/);
+  assert.match(guard, /published_tag != ''/);
+  const names = Object.keys(schedule.jobs).slice(0, Object.keys(schedule.jobs).indexOf("release-check"));
+  const jobs = names.map((name, index) => ({
+    name: name + " / nested",
+    conclusion: "success",
+    started_at: index,
+    completed_at: index + 1,
+    html_url: "https://example.org/" + name,
+  }));
+  const record = () =>
+    spawnSync("jq", ["-ef", "tools/workflows/weekly-cycle.jq"], {
+      encoding: "utf8",
+      input: JSON.stringify([{ jobs: jobs.slice(0, 5) }, { jobs: jobs.slice(5) }]),
+      env: { ...process.env, MERGED_COMMITS: "abc def", TAG: "data-v2026.12.21", GITHUB_RUN_ID: "123" },
+    });
+  const result = record();
+  assert.equal(result.status, 0, result.stderr);
+  const evidence = JSON.parse(result.stdout);
+  assert.equal(evidence.stages.length, jobs.length);
+  assert.deepEqual(evidence.mergedCommits, ["abc", "def"]);
+  jobs.at(-1)!.started_at = 0;
+  assert.match(record().stderr, /overlapping stage data-release/);
+  jobs.at(-1)!.conclusion = "skipped";
+  assert.match(record().stderr, /missing stage data-release/);
 });

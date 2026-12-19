@@ -3,6 +3,12 @@ name: Importer observation and promotion
 on:
   workflow_call:
     inputs:
+      operation:
+        description: Observe and gate an importer, publish a selection, or reconcile declarations
+        type: string
+        default: observe
+      measurement-date:
+        type: string
       importer:
         required: true
         type: string
@@ -35,7 +41,7 @@ permissions: {}
 
 jobs:
   draft:
-    if: inputs.observation == ''
+    if: inputs.operation == 'observe' && inputs.observation == ''
     permissions:
       contents: read
     runs-on: ubuntu-latest
@@ -75,7 +81,7 @@ jobs:
 
   dry-run:
     needs: draft
-    if: ${{ !cancelled() && inputs.dry-run }}
+    if: ${{ !cancelled() && inputs.operation == 'observe' && inputs.dry-run }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
@@ -103,7 +109,7 @@ jobs:
 
   propose:
     needs: draft
-    if: ${{ !cancelled() && inputs.promote && !inputs.dry-run && github.ref == 'refs/heads/main' }}
+    if: ${{ !cancelled() && inputs.operation == 'observe' && inputs.promote && !inputs.dry-run && github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     concurrency:
@@ -146,3 +152,326 @@ jobs:
           name: promotion-report-${{ inputs.importer }}
           path: ${{ runner.temp }}/importer-safety/${{ startsWith(inputs.importer, 'npm-') && 'npm-promotion-report.json' || 'promotion-report.json' }}
           if-no-files-found: ignore
+
+  selection:
+    if: inputs.operation == 'selection'
+    runs-on: ubuntu-latest
+    timeout-minutes: ${{ (inputs.importer == 'packagist-selection' || inputs.importer == 'pypi-selection') && 10 || 5 }}
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ contains(fromJSON('["go-selection","helm-selection","top-package-metrics","ranked-npm-selection"]'), inputs.importer) && github.event.repository.default_branch || github.sha }}
+          persist-credentials: ${{ contains(fromJSON('["actions-top","helm-selection","top-package-metrics","ranked-npm-selection"]'), inputs.importer) }}
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
+        with:
+          name: ${{ inputs.importer }}
+          path: >-
+            ${{ inputs.importer == 'go-selection' && format('{0}/go-proposal', runner.temp)
+              || inputs.importer == 'helm-selection' && 'helm-selection'
+              || inputs.importer == 'pypi-selection' && 'tools/importers/selection'
+              || contains(fromJSON('["nuget-selection","top-package-metrics","ranked-npm-selection"]'), inputs.importer) && format('{0}/{1}', runner.temp, inputs.importer)
+              || '.' }}
+      - uses: ./.github/actions/setup
+        if: inputs.importer == 'ranked-npm-selection'
+      - run: npm run build --silent
+        if: inputs.importer == 'ranked-npm-selection'
+      - name: Open or update the selection pull request
+        if: inputs.importer == 'actions-top'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          branch=importers/actions-top
+          selection=tools/importers/selection/actions-top.json
+          git switch -c "$branch"
+          mv actions-top.json "$selection"
+          git add "$selection"
+          if git diff --cached --quiet; then
+            exit 0
+          fi
+          git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m 'chore: refresh Action repository selection'
+          previous=$(git ls-remote --heads origin "refs/heads/$branch" | cut -f 1)
+          git push --force-with-lease="refs/heads/$branch:$previous" origin "$branch"
+          if ! gh pr view "$branch" --json number >/dev/null 2>&1; then
+            gh pr create --draft --head "$branch" --base "$BASE" \
+              --title 'chore: review Action repository selection' \
+              --body 'Refresh the official GitHub topic search and root Action manifest selection. Only the selection snapshot changes.'
+          fi
+      - name: Propose the refreshed ranking
+        if: inputs.importer == 'go-selection'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          incoming="$RUNNER_TEMP/go-proposal/go-top.json"
+          file=tools/importers/selection/go-top.json
+          title='data: refresh ranked Go module selection'
+          jq -e '.search.complete and (.modules | length == 3000)' "$incoming" > /dev/null
+          if cmp -s <(jq -S '.modules' "$file") <(jq -S '.modules' "$incoming"); then
+            exit 0
+          fi
+          cp "$incoming" "$file"
+          git add -- "$file"
+          test "$(git diff --cached --name-only)" = "$file"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "$title"
+          gh auth setup-git
+          branch="automation/go-ranked-selection"
+          ref="refs/heads/$branch"
+          remote=$(git ls-remote --refs origin "$ref")
+          git push --force-with-lease="$ref:${remote%%$'\t'*}" origin "HEAD:$ref"
+          pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --base "$BASE_BRANCH" \
+            --json number,isCrossRepository --jq '.[] | select(.isCrossRepository | not) | .number')
+          if [[ -z "$pr" ]]; then
+            gh pr create --draft --repo "$GITHUB_REPOSITORY" --head "$branch" --base "$BASE_BRANCH" --title "$title" \
+              --body "Review evidence from $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID."
+          fi
+      - name: Propose the reviewed ranking file
+        if: inputs.importer == 'helm-selection'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          selection=tools/importers/selection/helm-top.json
+          cp helm-selection/helm-top.json "$selection"
+          git add -- "$selection"
+          if git diff --cached --quiet; then exit 0; fi
+          test "$(git diff --cached --name-only)" = "$selection"
+          branch=automation/monthly-helm-selection
+          ref="refs/heads/$branch"
+          remote=$(git ls-remote --refs origin "$ref")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          title="data: refresh ranked Helm chart identities"
+          git commit -m "$title"
+          git push --force-with-lease="$ref:${remote%%$'\t'*}" origin "HEAD:$ref"
+          pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --base "$BASE_BRANCH" \
+            --json number,isCrossRepository --jq '.[] | select(.isCrossRepository | not) | .number')
+          if [ -z "$pr" ]; then
+            gh pr create --draft --repo "$GITHUB_REPOSITORY" --head "$branch" --base "$BASE_BRANCH" --title "$title" \
+              --body "Refreshes the ranked Artifact Hub identities and discovery URLs. Publisher flags are reviewed separately."
+          fi
+      - name: Open or update the selection pull request
+        if: inputs.importer == 'ranked-npm-selection'
+        env:
+          GH_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          selection=tools/importers/selection/npm-top.json
+          incoming="$RUNNER_TEMP/ranked-npm-selection/npm-top.json"
+          if [[ -f "$selection" ]] && cmp -s <(jq -S '.packages' "$selection") <(jq -S '.packages' "$incoming"); then
+            echo "The ranking already matches the weekly package counts."
+            exit 0
+          fi
+          cp "$incoming" "$selection"
+          coverage=metrics/coverage/npm-full.json
+          node dist/tools/coverage/npm-full.js --out "$coverage"
+          git add -- "$selection" "$coverage"
+          branch=automation/monthly-npm-selection
+          ref="refs/heads/$branch"
+          remote=$(git ls-remote --refs origin "$ref")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          title="data: refresh the npm selection"
+          git commit -m "$title"
+          gh auth setup-git
+          git -c http.https://github.com/.extraheader= push --force-with-lease="$ref:${remote%%$'\t'*}" origin "HEAD:$ref"
+          pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --base "$BASE_BRANCH" \
+            --json number,isCrossRepository --jq '.[] | select(.isCrossRepository | not) | .number')
+          if [[ -z "$pr" ]]; then
+            gh pr create --repo "$GITHUB_REPOSITORY" --head "$branch" --base "$BASE_BRANCH" --title "$title" \
+              --body "Refreshes the pinned npm ranking and recalculates its registry coverage. Generated by $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID."
+          fi
+      - name: Open or update the NuGet selection pull request
+        if: inputs.importer == 'nuget-selection'
+        env:
+          GH_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          for file in tools/importers/selection/nuget-top.json \
+            metrics/coverage/nuget-deprecated-observations.json metrics/coverage/nuget-deprecated.json; do
+            cp "$RUNNER_TEMP/nuget-selection/$file" "$file"
+            git add -- "$file"
+          done
+          if git diff --cached --quiet; then exit 0; fi
+          : "${GH_TOKEN:?Set EBB_DATA_AUTOMATION_TOKEN to publish the NuGet selection}"
+          # Auto-merge may merge at once when no checks are required, so insist on the production checks.
+          gh api "repos/$GITHUB_REPOSITORY/rules/branches/$BASE_BRANCH" | jq -e '
+            [ .[] | select(.type == "required_status_checks") | .parameters.required_status_checks[].context ] as $checks
+            | ["check (node 24)", "Registry gates", "Registry accuracy", "Registry canary"] - $checks == []
+          ' >/dev/null
+          gh auth setup-git
+          branch=automation/monthly-nuget-selection
+          ref="refs/heads/$branch"
+          remote=$(git ls-remote --refs origin "$ref")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          title="data: refresh the NuGet selection"
+          git commit -m "$title"
+          head=$(git rev-parse HEAD)
+          git -c http.https://github.com/.extraheader= push --force-with-lease="$ref:${remote%%$'\t'*}" origin "HEAD:$ref"
+          pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --base "$BASE_BRANCH" \
+            --json number,isCrossRepository --jq '.[] | select(.isCrossRepository | not) | .number')
+          if [ -z "$pr" ]; then
+            pr=$(gh pr create --repo "$GITHUB_REPOSITORY" --head "$branch" --base "$BASE_BRANCH" --title "$title" \
+              --body "Refreshes the pinned NuGet search sample, registrations and offline coverage. Generated by $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID.")
+          fi
+          gh pr merge "$pr" --repo "$GITHUB_REPOSITORY" --auto --squash --match-head-commit "$head"
+      - name: Propose the recorded Packagist selection
+        if: inputs.importer == 'packagist-selection'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          branch="importers/packagist-selection"
+          ref="refs/heads/$branch"
+          git add -- tools/importers/selection/packagist-top.json metrics/coverage/packagist-abandoned.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: refresh Packagist download selection"
+          gh auth setup-git
+          remote_head="$(git ls-remote --refs origin "$ref")"
+          expected="${remote_head%%$'\t'*}"
+          git push --force-with-lease="$ref:$expected" origin "HEAD:$ref"
+          if ! gh pr view "$branch" --json number >/dev/null 2>&1; then
+            gh pr create --head "$branch" --base "$DEFAULT_BRANCH" \
+              --title "chore: refresh Packagist download selection" \
+              --body "Refreshes the monthly ranked selection and its coverage from Packagist. The weekly php-2 importer independently confirms individual package flags."
+          fi
+      - name: Open or update the selection pull request
+        if: inputs.importer == 'pypi-selection'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          branch="importers/pypi-top"
+          ref="refs/heads/$branch"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add -- tools/importers/selection/pypi-top.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore: refresh PyPI importer selection"
+          gh auth setup-git
+          remote_head="$(git ls-remote --refs origin "$ref")"
+          expected="${remote_head%%$'\t'*}"
+          git push --force-with-lease="$ref:$expected" origin "HEAD:$ref"
+          title="chore: refresh the top 15,000 PyPI projects"
+          body="Refreshes normalized project names and rank from the pinned 30-day download export. Lifecycle evidence is read separately from PyPI."
+          open_pr="$(gh pr list --repo "$GH_REPO" --base "$DEFAULT_BRANCH" --head "$branch" \
+            --state open --json number,isCrossRepository --jq 'map(select(.isCrossRepository == false)) | .[0].number // empty')"
+          if [ -n "$open_pr" ]; then
+            gh pr edit "$open_pr" --title "$title" --body "$body"
+          else
+            gh pr create --draft --head "$branch" --base "$DEFAULT_BRANCH" --title "$title" --body "$body"
+          fi
+      - name: Open or update the metrics pull request
+        if: inputs.importer == 'top-package-metrics'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MEASUREMENT_DATE: ${{ inputs.measurement-date }}
+          BASE_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if [[ ! "$MEASUREMENT_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then
+            echo "Invalid measurement date." >&2
+            exit 1
+          fi
+          directory=metrics/top-packages
+          mkdir -p "$directory"
+          for file in "$MEASUREMENT_DATE.json" "npm-$MEASUREMENT_DATE.json" "pypi-$MEASUREMENT_DATE.json"; do
+            cp "$RUNNER_TEMP/top-package-metrics/$file" "$directory/$file"
+            git add -- "$directory/$file"
+          done
+          if git diff --cached --quiet; then
+            echo "The metrics on the default branch already match."
+            exit 0
+          fi
+
+          branch=automation/monthly-top-packages
+          ref="refs/heads/$branch"
+          remote=$(git ls-remote --refs origin "$ref")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          title="data: refresh monthly top-package coverage"
+          git commit -m "$title"
+          git push --force-with-lease="$ref:${remote%%$'\t'*}" origin "HEAD:$ref"
+
+          pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --base "$BASE_BRANCH" \
+            --json number,isCrossRepository --jq '.[] | select(.isCrossRepository | not) | .number')
+          if [ -z "$pr" ]; then
+            gh pr create --repo "$GITHUB_REPOSITORY" --head "$branch" --base "$BASE_BRANCH" --title "$title" \
+              --body "Refreshes the pinned npm and PyPI rankings, registry flag observations and coverage metrics. Generated by $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID."
+          else
+            echo "Updated pull request #$pr."
+          fi
+
+  declared:
+    if: inputs.operation == 'declared'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          # zizmor: ignore[artipacked] -- git pushes the promotion branch with the automation token
+          persist-credentials: true
+      - uses: ./.github/actions/setup
+        with:
+          cache: npm
+      - run: npm run build --silent
+      - name: Draft from commit-pinned declarations
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node dist/tools/importers/run.js declared --out drafts.json --http-metrics importer-http.json
+      - name: Keep declaration HTTP metrics
+        if: ${{ !cancelled() && hashFiles('importer-http.json') != '' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: ebb-importer-http-declared
+          path: importer-http.json
+          retention-days: 14
+      - name: Summarize the declaration changes in this run
+        run: |
+          node dist/tools/importers/declared-review.js drafts.json changes.md
+          if [ -f changes.md ]; then cat changes.md >> "$GITHUB_STEP_SUMMARY"; fi
+      - name: Promote through the gates, update the index and retire dropped declarations
+        run: node dist/tools/importers/declared-run.js drafts.json summary.md
+      - name: Record the run
+        run: cat summary.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Merge the verified result
+        if: github.ref_name == github.event.repository.default_branch && vars.EBB_DECLARED_WEEKLY == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN || github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          if [ -z "$(git status --porcelain registry cases tools/rule-checks metrics DATA-CHANGELOG.md)" ]; then
+            echo "No declaration changes."
+            exit 0
+          fi
+          branch="importers/declared"
+          title="data: update maintainer lifecycle declarations"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$branch"
+          git add registry cases tools/rule-checks metrics DATA-CHANGELOG.md
+          git commit -m "$title"
+          git push --force origin "$branch"
+          printf '\n[Importer run](%s/%s/actions/runs/%s)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> summary.md
+          open_pr=$(gh pr list --state open --head "$branch" --base "$DEFAULT_BRANCH" --json number --jq '.[0].number // empty')
+          if [ -z "$open_pr" ]; then
+            open_pr=$(gh pr create --head "$branch" --base "$DEFAULT_BRANCH" --title "$title" --body-file summary.md)
+          else
+            gh pr edit "$open_pr" --title "$title" --body-file summary.md
+          fi
+          gh pr merge "$open_pr" --auto --squash

@@ -7,7 +7,16 @@ name: Data release
 # Manual runs on main build and sign a dry-run artifact by default. Set dry_run to false to publish.
 on:
   workflow_call:
+    outputs:
+      published_tag:
+        value: ${{ jobs.release.outputs.published_tag }}
+      checkout:
+        value: ${{ jobs.release.outputs.checkout }}
     inputs:
+      merged_commits:
+        description: Merge commits from this cycle that must be present before publication
+        required: true
+        type: string
       source_run:
         description: Run containing the source report for this cycle
         required: true
@@ -42,6 +51,8 @@ jobs:
     outputs:
       version: ${{ steps.bundle.outputs.version }}
       published: ${{ steps.publish.outputs.published }}
+      published_tag: ${{ steps.publish.outputs.tag }}
+      checkout: ${{ steps.merges.outputs.checkout }}
     env:
       IDENTITY_PATTERN: ^https://github\.com/velella-sh/ebb/\.github/workflows/data-release\.yml@refs/(?:tags/data-v\d{4}\.\d{2}\.\d{2}(?:\.\d+)?|heads/main)$
       OIDC_ISSUER: https://token.actions.githubusercontent.com
@@ -62,6 +73,20 @@ jobs:
           printf 'Data release checkout: [%s](%s/%s/commit/%s)\n' \
             "$(git rev-parse HEAD)" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$(git rev-parse HEAD)" \
             | tee -a "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify merged data in the release checkout
+        id: merges
+        if: inputs.source_run
+        env:
+          MERGED_COMMITS: ${{ inputs.merged_commits }}
+        run: |
+          echo "checkout=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          read -ra commits <<< "$MERGED_COMMITS"
+          for commit in "${commits[@]}"; do
+            [[ "$commit" =~ ^[0-9a-f]{40}$ ]] || exit 1
+            git merge-base --is-ancestor "$commit" HEAD || exit 1
+            echo "Verified merged data: $commit" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
 
       - uses: ./.github/actions/setup
         with:
@@ -429,6 +454,7 @@ jobs:
             --notes-file github-release-notes.md \
             --verify-tag \
             --latest=false
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
           echo "published=true" >> "$GITHUB_OUTPUT"
 
       - name: Open pull request for package patch release

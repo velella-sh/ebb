@@ -31,16 +31,32 @@ jobs:
       managed_cycle: ${{ github.event.schedule == '17 5 * * 1' }}
     secrets: inherit
 
-  reverify:
+  wait-for-sources:
     needs: sources
+    permissions:
+      actions: read
+      pull-requests: read
+    uses: ./.github/workflows/_wait-for-data.yml
+    secrets: inherit
+
+  reverify:
+    needs: wait-for-sources
     permissions:
       actions: read
       contents: read
     uses: ./.github/workflows/reverify.yml
     secrets: inherit
 
-  review-trail:
+  wait-for-reverify:
     needs: reverify
+    permissions:
+      actions: read
+      pull-requests: read
+    uses: ./.github/workflows/_wait-for-data.yml
+    secrets: inherit
+
+  review-trail:
+    needs: wait-for-reverify
     if: github.event.schedule == '17 5 * * 1'
     permissions:
       actions: read
@@ -51,8 +67,16 @@ jobs:
       source_run: ${{ github.run_id }}
     secrets: inherit
 
-  vendor-drift:
+  wait-for-review-trail:
     needs: review-trail
+    permissions:
+      actions: read
+      pull-requests: read
+    uses: ./.github/workflows/_wait-for-data.yml
+    secrets: inherit
+
+  vendor-drift:
+    needs: wait-for-review-trail
     permissions:
       actions: read
       contents: read
@@ -97,7 +121,38 @@ jobs:
     uses: ./.github/workflows/data-release.yml
     with:
       source_run: ${{ github.run_id }}
+      merged_commits: ${{ needs.wait-for-importers.outputs.merged_commits }}
     secrets: inherit
+
+  release-check:
+    needs: [wait-for-importers, data-release]
+    if: github.event_name == 'schedule' && github.event.schedule == '17 5 * * 1' && github.ref == 'refs/heads/main' && needs.data-release.outputs.published_tag != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Record the scheduled release and ordered job links
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MERGED_COMMITS: ${{ needs.wait-for-importers.outputs.merged_commits }}
+          CHECKOUT: ${{ needs.data-release.outputs.checkout }}
+          TAG: ${{ needs.data-release.outputs.published_tag }}
+        run: |
+          set -euo pipefail
+          gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/jobs?per_page=100" |
+            jq -ef tools/workflows/weekly-cycle.jq > cycle.json
+          jq --slurpfile cycle cycle.json '.weeklyCycle = $cycle[0]' metrics/workflows/after.json > after.json
+          jq -r '"## [Weekly data release](\(.release)) · [Scheduled run](\(.run))", (.stages[] | "- [\(.name)](\(.url))")' cycle.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: weekly-cycle
+          path: after.json
+          if-no-files-found: error
 
   go:
     if: github.event.schedule == '31 5 1 * *'

@@ -12,62 +12,11 @@ concurrency:
 
 jobs:
   promote:
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
     permissions:
       contents: write
       pull-requests: write
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          # zizmor: ignore[artipacked] -- git pushes the promotion branch with the automation token
-          persist-credentials: true
-      - uses: ./.github/actions/setup
-        with:
-          cache: npm
-      - run: npm run build --silent
-      - name: Draft from commit-pinned declarations
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: node dist/tools/importers/run.js declared --out drafts.json --http-metrics importer-http.json
-      - name: Keep declaration HTTP metrics
-        if: ${{ !cancelled() && hashFiles('importer-http.json') != '' }}
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
-        with:
-          name: ebb-importer-http-declared
-          path: importer-http.json
-          retention-days: 14
-      - name: Summarize the declaration changes in this run
-        run: |
-          node dist/tools/importers/declared-review.js drafts.json changes.md
-          if [ -f changes.md ]; then cat changes.md >> "$GITHUB_STEP_SUMMARY"; fi
-      - name: Promote through the gates, update the index and retire dropped declarations
-        run: node dist/tools/importers/declared-run.js drafts.json summary.md
-      - name: Record the run
-        run: cat summary.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Merge the verified result
-        if: github.ref_name == github.event.repository.default_branch && vars.EBB_DECLARED_WEEKLY == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN || github.token }}
-          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
-        run: |
-          if [ -z "$(git status --porcelain registry cases tools/rule-checks metrics DATA-CHANGELOG.md)" ]; then
-            echo "No declaration changes."
-            exit 0
-          fi
-          branch="importers/declared"
-          title="data: update maintainer lifecycle declarations"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -C "$branch"
-          git add registry cases tools/rule-checks metrics DATA-CHANGELOG.md
-          git commit -m "$title"
-          git push --force origin "$branch"
-          printf '\n[Importer run](%s/%s/actions/runs/%s)\n' "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" >> summary.md
-          open_pr=$(gh pr list --state open --head "$branch" --base "$DEFAULT_BRANCH" --json number --jq '.[0].number // empty')
-          if [ -z "$open_pr" ]; then
-            open_pr=$(gh pr create --head "$branch" --base "$DEFAULT_BRANCH" --title "$title" --body-file summary.md)
-          else
-            gh pr edit "$open_pr" --title "$title" --body-file summary.md
-          fi
-          gh pr merge "$open_pr" --auto --squash
+    uses: ./.github/workflows/_importer.yml
+    with:
+      operation: declared
+      importer: declared
+    secrets: inherit

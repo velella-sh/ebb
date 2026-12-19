@@ -99,11 +99,17 @@ test("workflow jobs declare permissions within the inventory's reviewed limits",
       const permissions = job.permissions ?? workflow.permissions;
       assert.ok(permissions && typeof permissions === "object", `${location}: use explicit scopes`);
       let allowed = limits.get(file)?.[id]?.permissions ?? {};
-      if (file === "_importer.yml")
+      if (file === "_importer.yml" && id === "selection")
+        allowed = limits.get("go-selection.yml")?.propose?.permissions ?? {};
+      else if (file === "_importer.yml" && id === "declared")
+        allowed = limits.get("declared-importer.yml")?.promote?.permissions ?? {};
+      else if (file === "_importer.yml")
         allowed = limits.get("nuget-drafts.yml")?.[id === "dry-run" ? "draft" : id]?.permissions ?? {};
       if (file === "_e2e.yml") allowed = { contents: "read" };
       if (file === "_wait-for-data.yml") allowed = { actions: "read", "pull-requests": "read" };
       // These jobs were introduced or extended after the inventory was recorded.
+      // Read the run's job links and the checked-in metrics template.
+      if (file === "schedule.yml" && id === "release-check") allowed = { contents: "read", actions: "read" };
       if (file === "precision.yml" && id === "audit") allowed = { contents: "read" };
       if (file === "mutation.yml" && id === "mutation") allowed = { contents: "read" };
       if (file === "ci.yml" && id === "check") allowed = { ...allowed, actions: "read" }; // Reads main's flaky-test artifact.
@@ -125,5 +131,42 @@ test("workflow jobs declare permissions within the inventory's reviewed limits",
         assert.ok(rank[level] <= rank[allowed[scope] ?? "none"], `${location}: ${scope}: ${level} exceeds inventory`);
       }
     }
+  }
+});
+
+test("selection publishers use the artifact produced by their own acquisition job", async () => {
+  const load = async (name: string) => parse(await readFile(`.github/workflows/${name}.yml`, "utf8"));
+  const shared = await load("_importer");
+  const handlers = shared.jobs.selection.steps.filter((step: { name?: string }) => step.name);
+  const callers = [
+    "actions-top",
+    "go-selection",
+    "helm-selection",
+    "npm-ranked",
+    "nuget-selection",
+    "packagist-selection",
+    "pypi-selection",
+    "top-packages",
+  ];
+  assert.equal(handlers.length, callers.length);
+  for (const file of callers) {
+    const { jobs, on } = await load(file);
+    assert.equal(on.schedule, undefined);
+    const call = jobs.propose ?? jobs.publish ?? jobs["publish-selection"];
+    assert.equal(call.uses, "./.github/workflows/_importer.yml");
+    assert.equal(call.with.operation, "selection");
+    const artifact = call.with.importer;
+    assert.ok(
+      jobs[call.needs].steps.some(
+        (step: { uses?: string; with?: { name?: string } }) =>
+          step.uses?.startsWith("actions/upload-artifact@") && step.with?.name === artifact,
+      ),
+      file,
+    );
+    assert.equal(
+      handlers.filter((step: { if: string }) => step.if === `inputs.importer == '${artifact}'`).length,
+      1,
+      file,
+    );
   }
 });
