@@ -411,3 +411,8 @@ test("formatters report empty diffs", () => {
   assert.match(formatDiffMarkdown(result(false)), /No changes between versions\./);
   assert.match(formatDiffText(result(false), { color: false }), /No changes between versions\./);
 });
+
+test("diff rejects a v1 manifest before comparing rules", async () => {
+  const retired = JSON.parse('{"manifest":{"schemaVersion":"ebb.data-bundle.v1"},"files":{}}');
+  await assert.rejects(() => diff(retired, []), /Unsupported bundle format/);
+});

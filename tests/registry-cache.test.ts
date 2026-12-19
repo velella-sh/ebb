@@ -117,7 +117,7 @@ describe("registry validation coverage", () => {
     ["mismatched ecosystem", (r) => (r.ecosystem = "pypi"), 'does not match the registry ecosystem "npm"'],
     ["unknown field", (r) => (r.bogus = 1), 'unknown field "bogus"'],
     ["non-object extension", (r) => (r["x-thing"] = 1), "x-thing must be an object"],
-    ["bad ical sequence", (r) => (r["x-ical"] = { sequence: -1 }), "x-ical.sequence"],
+    ["bad ical sequence", (r) => (r.calendarSequence = -1), "calendarSequence"],
     ["bad severity", (r) => (r.severity = "huge"), "severity must be one of"],
     ["bad event", (r) => (r.event = "exploded"), "event must be one of"],
     ["empty replacement", (r) => (r.replacement = ""), "replacement must be a non-empty string"],
@@ -126,12 +126,8 @@ describe("registry validation coverage", () => {
     ["bad runtime version", (r) => (r.requires = { node: "x" }), "requires.node must be a version"],
     ["missing title", (r) => delete r.title, "title is required"],
     ["bad deadline", (r) => (r.deadline = "2026-02-30"), "deadline must be a valid date"],
-    ["empty line deadlines", (r) => (r["x-release-line-deadlines"] = {}), "x-release-line-deadlines must map"],
-    [
-      "bad line deadlines",
-      (r) => (r["x-release-line-deadlines"] = { "1": "nope" }),
-      "x-release-line-deadlines must map",
-    ],
+    ["empty line deadlines", (r) => (r.releaseLineDeadlines = {}), "releaseLineDeadlines must map"],
+    ["bad line deadlines", (r) => (r.releaseLineDeadlines = { "1": "nope" }), "releaseLineDeadlines must map"],
     [
       "active support without deadline",
       (r) => (r.event = "end-of-active-support"),
@@ -283,7 +279,7 @@ describe("registry validation coverage", () => {
     ],
     ["bad migration", (r) => (r.migration = {}), "migration is not valid migration guidance"],
     ["bad usage", (r) => (r.usage = "x"), "usage must be a list of valid usage matchers"],
-    ["source usage needs matcher", (r) => (r["x-usage"] = { scope: "source" }), "requires a usage matcher"],
+    ["source usage needs matcher", (r) => (r.usageScope = "source"), "requires a usage matcher"],
   ];
 
   for (const [name, mutate, expected] of cases) {
@@ -350,7 +346,7 @@ describe("registry validation coverage", () => {
     assert.equal(deadlineForVersion(rule, "1.0.0"), "2030-01-01");
     const grouped = {
       ...baseRule(),
-      "x-release-line-deadlines": { "1": "2026-05-05", "2.3": "2027-07-07" },
+      releaseLineDeadlines: { "1": "2026-05-05", "2.3": "2027-07-07" },
     } as never;
     assert.equal(deadlineForVersion(grouped, "v1.4.2"), "2026-05-05");
     assert.equal(deadlineForVersion(grouped, "2.3.1"), "2027-07-07");
@@ -365,10 +361,10 @@ describe("registry validation coverage", () => {
     assert.equal(isCalendarSequence(3_000_000_000), false);
     assert.equal(isCalendarSequence("1"), false);
     const base = baseRule() as never;
-    assert.equal(isSourceUsageRule({ ...baseRule(), "x-usage": { scope: "source" } } as never), true);
+    assert.equal(isSourceUsageRule({ ...baseRule(), usageScope: "source" } as never), true);
     assert.equal(isSourceUsageRule(base), false);
     assert.equal(isComponentRule(base), true);
-    assert.equal(isComponentRule({ ...baseRule(), "x-usage": { scope: "source" } } as never), false);
+    assert.equal(isComponentRule({ ...baseRule(), usageScope: "source" } as never), false);
     assert.equal(isComponentRule({ ...baseRule(), usage: [{ kind: "symbol" }] } as never), false);
     assert.equal(isComponentRule({ ...baseRule(), usage: [{ kind: "symbol" }, { kind: "import" }] } as never), true);
   });

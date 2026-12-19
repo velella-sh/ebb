@@ -65,7 +65,7 @@ export interface UpcomingItem {
   readonly deadline: string;
   /**
    * Precision of the vendor-announced end date. `"month"` when the rule carries
-   * `x-*.endOfLifeMonth`; omitted for day-precision deadlines.
+   * `endOfLifeMonth`; omitted for day-precision deadlines.
    */
   readonly datePrecision?: "day" | "month";
   /** Whole UTC calendar days from the reference day to the deadline. */

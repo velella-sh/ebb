@@ -60,7 +60,7 @@ function versionInRange(vers: string): string | undefined {
 
 // Derive the expected date directly from the sampled release line, independently of the reader.
 function sampleDeadline(rule: Rule, version: string): string | null {
-  const dates = rule["x-release-line-deadlines"];
+  const dates = rule.releaseLineDeadlines;
   if (!dates) return rule.deadline ?? null;
   const [major, minor] = version.replace(/^v/iu, "").split(".");
   const date = dates[`${Number(major)}.${Number(minor)}`] ?? dates[String(Number(major))];
@@ -91,7 +91,7 @@ export function buildScaleProfile(root: string, definition = readScaleDefinition
       if (rule.event === "scheduled-end-of-life" || (rule.deadline !== undefined && rule.deadline > definition.asOf))
         continue;
       // Source-usage and symbol-only rules do not give a component verdict.
-      if (rule["x-usage"]?.scope === "source" || rule.usage?.every(({ kind }) => kind === "symbol")) continue;
+      if (rule.usageScope === "source" || rule.usage?.every(({ kind }) => kind === "symbol")) continue;
       const version = versionInRange(rule.vers);
       if (version === undefined) continue;
       vectors.push({

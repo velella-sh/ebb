@@ -186,11 +186,7 @@
       },
       "confidence": "likely",
       "confidenceNote": "Oracle ties this cutoff to the next OpenJDK GA. Human review pending.",
-      "deadline": "2018-09-25",
-      "x-release-line-deadlines": {
-        "9": "2018-03-20",
-        "10": "2018-09-25"
-      }
+      "deadline": "2018-09-25"
     },
     {
       "id": "java.jdk.end-of-support-12-16",
@@ -397,14 +393,7 @@
       },
       "confidence": "likely",
       "confidenceNote": "Oracle ties this cutoff to the next OpenJDK GA. Human review pending.",
-      "deadline": "2021-09-14",
-      "x-release-line-deadlines": {
-        "12": "2019-09-17",
-        "13": "2020-03-17",
-        "14": "2020-09-15",
-        "15": "2021-03-16",
-        "16": "2021-09-14"
-      }
+      "deadline": "2021-09-14"
     },
     {
       "id": "java.jdk.end-of-support-18-20",
@@ -595,12 +584,7 @@
       },
       "confidence": "likely",
       "confidenceNote": "Oracle ties this cutoff to the next OpenJDK GA. Human review pending.",
-      "deadline": "2023-09-19",
-      "x-release-line-deadlines": {
-        "18": "2022-09-20",
-        "19": "2023-03-21",
-        "20": "2023-09-19"
-      }
+      "deadline": "2023-09-19"
     },
     {
       "id": "java.jdk.end-of-support-22-24",
@@ -791,12 +775,7 @@
       },
       "confidence": "likely",
       "confidenceNote": "Oracle ties this cutoff to the next OpenJDK GA. Human review pending.",
-      "deadline": "2025-09-16",
-      "x-release-line-deadlines": {
-        "22": "2024-09-17",
-        "23": "2025-03-18",
-        "24": "2025-09-16"
-      }
+      "deadline": "2025-09-16"
     },
     {
       "id": "java.jdk.end-of-support-26",
@@ -971,10 +950,7 @@
       },
       "confidence": "likely",
       "confidenceNote": "Oracle ties this cutoff to the next OpenJDK GA. Human review pending.",
-      "deadline": "2026-09-15",
-      "x-release-line-deadlines": {
-        "26": "2026-09-15"
-      }
+      "deadline": "2026-09-15"
     },
     {
       "id": "java.maven.mysql.mysql-connector-java.relocated",
@@ -2170,7 +2146,6 @@
         "vendor": "eclipse-temurin",
         "featureRelease": 27,
         "endOfAvailabilityMonth": "2027-03",
-        "endOfLifeMonth": "2027-03",
         "kind": "runtime",
         "scheduled": true
       },
@@ -3873,9 +3848,6 @@
           "module": "jdk.nashorn.api.scripting.NashornScriptEngineFactory"
         }
       ],
-      "x-usage": {
-        "scope": "source"
-      },
       "confidence": "likely",
       "confidenceNote": "Vendor lifecycle evidence checked. Maintainer review of this update is pending.",
       "deadline": "2020-09-15"

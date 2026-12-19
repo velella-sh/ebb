@@ -164,7 +164,7 @@ const githubActionsImporter = {
             url: `https://github.com/${action}/blob/v${firstSupported.major}/${firstSupported.file}`,
           },
         ],
-        "x-github-actions": { action, supportedFromMajor: firstSupported.major },
+        "x-github-actions": { supportedFromMajor: firstSupported.major },
       });
     }
 

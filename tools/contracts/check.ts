@@ -1,3 +1,4 @@
+import { nextPatch } from "../release/prepare.js";
 import { readFileSync } from "node:fs";
 import { compareStrictSemver } from "../../src/vers/semver.js";
 import { git } from "../schema-evolution/baseline.js";
@@ -13,6 +14,8 @@ const releases = publishedTags
   .filter((tag) => /^v\d+\.\d+\.\d+$/u.test(tag) && ancestors.has(tag))
   .map((tag) => tag.slice(1))
   .sort((a, b) => compareStrictSemver(b, a));
+const target = process.argv[2] !== "--release" && releases[0] === version ? nextPatch(version) : version;
+console.log("Public contract target: " + target);
 const previous = releases.find((release) => compareStrictSemver(release, version) < 0);
 const ref = process.argv[2] === "--release" ? previous && `refs/tags/v${previous}` : process.argv[2];
 if (!ref) throw new Error("Expected a base ref, or an earlier published release for --release.");
@@ -31,7 +34,7 @@ const changes = (Object.keys(generators) as (keyof typeof generators)[]).flatMap
   const before = files.has(path) ? JSON.parse(git(workspace, "show", `${base}:${path}`)) : undefined;
   return diffContract(path, before, readSnapshot(name));
 });
-const blocked = unannouncedBreaks(changes, readRegister(workspace).contracts ?? [], published, version);
+const blocked = unannouncedBreaks(changes, readRegister(workspace).contracts ?? [], published, target);
 console.log(`Public contract changes from ${ref} (${base.slice(0, 12)}):`);
 if (!changes.length) console.log("No changes.");
 for (const change of changes) {

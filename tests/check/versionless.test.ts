@@ -52,7 +52,7 @@ test("a missing version confirms only universal component rules", () => {
       [
         rawRule,
         { ...rawRule, id: "fixture.removed-version", event: "removed", vers: "vers:npm/<2.0.0" },
-        { ...rawRule, id: "fixture.removed-usage", event: "removed", "x-usage": { scope: "source" } },
+        { ...rawRule, id: "fixture.removed-usage", event: "removed", usageScope: "source" },
       ],
     ],
   });

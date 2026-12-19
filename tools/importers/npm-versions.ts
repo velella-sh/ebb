@@ -157,7 +157,7 @@ async function draft(
       note: "The npm registry publishes the maintainer's deprecation flags for these releases.",
     },
     sources: [{ title: `${name} registry metadata`, url: packageMetadataUrl(name) }],
-    "x-npm": { package: name, ...observation },
+    "x-npm": observation,
   };
 }
 

@@ -31,6 +31,16 @@
       "type": "object",
       "required": ["id", "ecosystem", "purl", "vers", "event", "title", "summary", "severity", "sources", "provenance"],
       "additionalProperties": false,
+      "allOf": [
+        {"properties": {"x-npm": {"type": "object", "properties": {"package": false}}}},
+        {"properties": {"x-dart": {"type": "object", "properties": {"package": false}}}},
+        {"properties": {"x-github-actions": {"type": "object", "properties": {"action": false}}}},
+        {"properties": {"x-release-line-deadlines": false}},
+        {"properties": {"x-usage": {"type": "object", "properties": {"scope": false}}}},
+        {"properties": {"x-ical": {"type": "object", "properties": {"sequence": false}}}},
+        {"properties": {"x-ruby": {"type": "object", "properties": {"estimated": false}}}},
+        {"patternProperties": {"^x-": {"type": "object", "properties": {"endOfLifeMonth": false}}}}
+      ],
       "patternProperties": {
         "^x-(?!ical$)[a-z0-9]+(?:-[a-z0-9]+)*$": {
           "description": "Ecosystem-specific matching hints, for example x-github-actions. Must agree with purl and vers.",

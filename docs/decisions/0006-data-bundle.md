@@ -1,6 +1,6 @@
 ---
 title: "0006 — Ship lifecycle data as a versioned, content-addressed bundle"
-description: "Lifecycle data can be published and consumed separately from the package release as a **data bundle**, one JSON document of type ebb.data-bundle.v1 (schema)."
+description: "Lifecycle data can be published and consumed separately from the package release as a **data bundle**, one JSON document of type ebb.data-bundle.v2 (schema)."
 layout: doc
 permalink: /decisions/0006-data-bundle/
 ---
@@ -9,13 +9,14 @@ Status: accepted
 
 ## Decision
 
-Lifecycle data can be published and consumed separately from the package release as a **data bundle**, one JSON document of type `ebb.data-bundle.v1` ([schema](https://github.com/velella-sh/ebb/blob/main/schemas/data-bundle.v1.schema.json)). It holds a manifest and the files the detectors read.
+Lifecycle data can be published and consumed separately from the package release as a **data bundle**, one JSON document of type `ebb.data-bundle.v2` ([schema](https://github.com/velella-sh/ebb/blob/main/schemas/data-bundle.v2.schema.json)). It holds a manifest and the files the detectors read.
 
 <!-- example: illustrative historical bundle uses shortened digests and registry content -->
 ```json
 {
   "manifest": {
-    "schemaVersion": "ebb.data-bundle.v1",
+    "schemaVersion": "ebb.data-bundle.v2",
+    "sequence": 1,
     "version": "2026.10.16",
     "createdAt": "2026-10-16T09:30:00Z",
     "minimumEbbVersion": "0.2.0",

@@ -884,12 +884,9 @@ test("weekly evidence rejects missing or overlapping stages across job pages", {
   assert.match(record().stderr, /missing stage data-release/);
 });
 
-test("the signed v1 companion omits v2 selectors and stays out of the primary release log", () => {
-  const build = job.steps.find(({ id }) => id === "bundle")!.run!;
-  const companion = build.slice(build.lastIndexOf("node dist/tools/release/build-data-bundle.js"));
-  assert.match(companion, /--format v1 --out "out\/ebb-data-\$\{VERSION\}-v1\.json"/);
-  assert.doesNotMatch(companion, /--sequence|--ecosystem/);
-  assert.match(commands, /cosign sign-blob --yes --bundle "\$\{V1_BUNDLE\}.sigstore.json" "\$\{V1_BUNDLE\}"/);
-  assert.match(commands, /for file in "\$BUNDLE" "\$V1_BUNDLE"/);
+test("only the primary v2 bundle is built, signed and logged", () => {
+  assert.doesNotMatch(commands, /--format v1|V1_BUNDLE|-v1\.json/);
+  assert.match(commands, /--sequence "\$SEQUENCE"/);
+  assert.match(commands, /cosign verify-blob/);
   assert.match(commands, /append previous-log.jsonl --bundle "\$\{BUNDLE\}"/);
 });

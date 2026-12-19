@@ -8,7 +8,6 @@ import {
   buildDataBundle,
   checkRollbackGuard,
   compressBundle,
-  DATA_BUNDLE_V1_SCHEMA_VERSION,
   DATA_BUNDLE_V2_SCHEMA_VERSION,
   dataBundleIntegrityProblems,
   dataBundleShapeProblems,
@@ -163,16 +162,7 @@ test("rollback guard refuses older sequence, older date, or older version", () =
   assert.match(verCheck.reason!, /older than active version/);
 });
 
-test("Ebb keeps reading and verifying v1 bundles alongside v2", async () => {
-  const v1Bundle = await buildDataBundle({
-    root: packageRoot,
-    createdAt: "2026-10-16T09:30:00Z",
-    format: "v1",
-    minimumEbbVersion: "0.2.0",
-  });
-  assert.equal(v1Bundle.manifest.schemaVersion, DATA_BUNDLE_V1_SCHEMA_VERSION);
-  assert.equal(v1Bundle.manifest.sequence, undefined);
-
+test("verification rejects retired v1 bundles", async () => {
   const v2Bundle = await buildDataBundle({
     root: packageRoot,
     createdAt: "2026-10-17T09:30:00Z",
@@ -183,8 +173,11 @@ test("Ebb keeps reading and verifying v1 bundles alongside v2", async () => {
   assert.equal(v2Bundle.manifest.schemaVersion, DATA_BUNDLE_V2_SCHEMA_VERSION);
   assert.equal(v2Bundle.manifest.sequence, 2);
 
-  // Shape validation accepts both
-  assert.deepEqual(dataBundleShapeProblems(v1Bundle), []);
+  const v1Bundle = {
+    ...v2Bundle,
+    manifest: { ...v2Bundle.manifest, schemaVersion: "ebb.data-bundle.v1", sequence: undefined },
+  };
+  assert.match(dataBundleShapeProblems(v1Bundle).join(), /Unsupported bundle format/);
   assert.deepEqual(dataBundleShapeProblems(v2Bundle), []);
 
   const verifySig = () => ({
@@ -192,24 +185,18 @@ test("Ebb keeps reading and verifying v1 bundles alongside v2", async () => {
     issuer: "https://token.actions.githubusercontent.com",
   });
 
-  const verifiedV1 = verifyDataBundle(Buffer.from(serializeDataBundle(v1Bundle), "utf8"), "{}", {
-    verifySignature: verifySig,
-  });
+  assert.throws(
+    () => verifyDataBundle(Buffer.from(JSON.stringify(v1Bundle)), "{}", { verifySignature: verifySig }),
+    /Unsupported bundle format/,
+  );
   const verifiedV2 = verifyDataBundle(Buffer.from(serializeDataBundle(v2Bundle), "utf8"), "{}", {
     verifySignature: verifySig,
   });
 
-  assert.equal(verifiedV1.bundle.manifest.schemaVersion, "ebb.data-bundle.v1");
   assert.equal(verifiedV2.bundle.manifest.schemaVersion, "ebb.data-bundle.v2");
 });
 
-test("measure size change between v1, v2, gzipped, and per-ecosystem bundles", async () => {
-  const v1 = await buildDataBundle({
-    root: packageRoot,
-    createdAt: "2026-10-16T09:30:00Z",
-    format: "v1",
-    minimumEbbVersion: "0.2.0",
-  });
+test("measure size change between v2, gzipped, and per-ecosystem bundles", async () => {
   const v2 = await buildDataBundle({
     root: packageRoot,
     createdAt: "2026-10-16T09:30:00Z",
@@ -226,13 +213,11 @@ test("measure size change between v1, v2, gzipped, and per-ecosystem bundles", a
     minimumEbbVersion: "0.2.0",
   });
 
-  const v1Bytes = Buffer.byteLength(serializeDataBundle(v1), "utf8");
   const v2Bytes = Buffer.byteLength(serializeDataBundle(v2), "utf8");
   const v2GzipBytes = compressBundle(serializeDataBundle(v2)).length;
   const npmScopedBytes = Buffer.byteLength(serializeDataBundle(npmScoped), "utf8");
   const npmScopedGzipBytes = compressBundle(serializeDataBundle(npmScoped)).length;
 
-  assert.ok(v1Bytes > 0);
   assert.ok(v2Bytes > 0);
   // Gzip achieves massive reduction (> 70% compression)
   const reduction = 1 - v2GzipBytes / v2Bytes;

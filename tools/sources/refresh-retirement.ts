@@ -16,7 +16,7 @@ function withdrawnNpmClaim(rule: RegistryV2Rule, observation: Capture): boolean 
   if (
     rule.event !== "deprecated" ||
     rule.deadline ||
-    rule["x-release-line-deadlines"] ||
+    rule.releaseLineDeadlines ||
     rule.sources.length !== 1 ||
     !rule.sources.some(({ url }) => url === observation.url) ||
     new URL(observation.finalUrl ?? observation.url).href !== new URL(observation.url).href

@@ -89,7 +89,7 @@ const dartPackagesImporter = {
           { title: `${name} package metadata`, url },
           { title: "Hosted Pub Repository Specification Version 2", url: PUB_REPOSITORY_SPEC },
         ],
-        "x-dart": { kind: "package", package: name },
+        "x-dart": { kind: "package" },
       });
     }
 

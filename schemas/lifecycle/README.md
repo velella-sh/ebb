@@ -9,7 +9,7 @@ changes only additively. A breaking change needs a new wire format identifier. [
 | --- | --- |
 | `rule.schema.json` | A standalone lifecycle rule. |
 | `document.schema.json` | An `ebb.registry.v2` registry. The optional instance `$schema` points to this schema. |
-| `bundle-manifest.schema.json` | An `ebb.data-bundle.v1` or `ebb.data-bundle.v2` bundle. Use `#/$defs/manifest` for an extracted manifest. The registry files in a bundle reference the document schema, which references the rule schema. |
+| `bundle-manifest.schema.json` | An `ebb.data-bundle.v2` bundle. Use `#/$defs/manifest` for an extracted manifest. The registry files in a bundle reference the document schema, which references the rule schema. |
 | `runtime-support.schema.json` | A documented or declared `ebb.compat.v1` table. Build-tool compatibility reuses this schema. |
 | `image-variants.schema.json` | An `ebb.image-variants.v1` table. |
 | `codenames.schema.json` | An `ebb.codenames.v1` release-codename table. |
@@ -34,7 +34,7 @@ registry files validate against both generations.
 | Tentative confidence | v2 JSON Schema validates `confidenceNote` if present. | `tentative` requires a non-empty `confidenceNote`. |
 | Evidence pointer | v2 JSON Schema checks the leading `/`. | The rest of the value must also use RFC 6901 escaping. |
 | Calendar revision | v2 registry schema checks `x-ical.sequence`. | The lifecycle document schema preserves that check. Both standalone rule schemas accept object-valued `x-ical` as an extension. |
-| Bundle registry files | The v1/v2 bundle schemas check that embedded files are objects. | The lifecycle bundle schema also validates registry files as lifecycle documents. Hashes, file sets, sizes and signatures still require the bundle verifier. |
+| Bundle registry files | The v2 bundle schema checks that embedded files are objects. | The lifecycle bundle schema also validates registry files as lifecycle documents. Hashes, file sets, sizes and signatures still require the bundle verifier. |
 
 The exported TypeScript `RegistryV2Rule` is a broader source-compatible type. Its
 `renamedFrom` diff hint is outside the wire schema, evidence `accessedAt` is

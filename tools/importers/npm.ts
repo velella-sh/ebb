@@ -1,8 +1,13 @@
-import { formatPurl } from "../../src/purl.js";
+import { formatPurl, parsePurl } from "../../src/purl.js";
 import { compareStrictSemver, isValidStrictSemver } from "../../src/vers/semver.js";
 import { NPM_CANDIDATES } from "./npm-candidates.js";
 import { fetchJson } from "./types.js";
 import type { DraftRule, Importer } from "./types.js";
+
+export function npmPackageName(purl: string): string {
+  const { namespace, name } = parsePurl(purl);
+  return namespace ? namespace + "/" + name : name;
+}
 
 const REGISTRY = "https://registry.npmjs.org";
 
@@ -113,7 +118,6 @@ export const npmDeprecatedImporter: Importer = {
           { title: `${name} on npm`, url: `https://www.npmjs.com/package/${name}` },
           { title: `${name} registry metadata`, url: metadataUrl },
         ],
-        "x-npm": { package: name },
       });
     }
 

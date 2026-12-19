@@ -1,3 +1,4 @@
+import { nextPatch } from "../release/prepare.js";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -5,7 +6,7 @@ import { isDeepStrictEqual } from "node:util";
 import { compareStrictSemver, isValidStrictSemver } from "../../src/vers/semver.js";
 import { git, readCommittedSchemas, readReleaseBaseline, readWorkingSchemas } from "./baseline.js";
 import { type Catalog, type Change, compareCatalogs } from "./diff.js";
-import { readRegister } from "./register.js";
+import { extensionRemoval, readRegister } from "./register.js";
 
 function schemaLocation(change: Change) {
   return `${JSON.stringify(change.file)}#${change.pointer}`;
@@ -24,7 +25,10 @@ function main() {
   const release = readReleaseBaseline(workspace);
   const working = readWorkingSchemas(workspace);
   const register = readRegister(workspace);
-  const version = readVersion(readFileSync(join(workspace, "package.json"), "utf8"));
+  const current = readVersion(readFileSync(join(workspace, "package.json"), "utf8"));
+  // Release preparation bumps the manifest only after the milestone closes.
+  const version = release.tag === "v" + current ? nextPatch(current) : current;
+  console.log("Schema target: " + version);
   const publishedRegisters = new Map<string, ReturnType<typeof readRegister>>();
   console.log(`Schema baseline: ${release.tag} (${release.commit})`);
 
@@ -52,6 +56,53 @@ function main() {
       return `The matching deprecation entry was not published unchanged in ${tag}.`;
     }
     if (compareStrictSemver(version, entry.removeIn) < 0) return `Earliest announced removal is ${entry.removeIn}.`;
+  }
+
+  // The same rule shape is embedded in the registry and mirrored in the lifecycle profile.
+  // Only exact, appended field prohibitions map to the canonical rule notice.
+  function compare(before: Catalog, after: Catalog) {
+    const changes: Change[] = [];
+    const projected = new Map(after);
+    for (const file of [
+      "schemas/rule.v2.schema.json",
+      "schemas/registry.v2.schema.json",
+      "schemas/lifecycle/rule.schema.json",
+    ]) {
+      const previous = before.get(file);
+      const current = structuredClone(after.get(file));
+      if (!previous || !current || typeof previous === "boolean" || typeof current === "boolean") continue;
+      function rule(schema: Record<string, unknown>) {
+        return file === "schemas/registry.v2.schema.json"
+          ? (schema.$defs as Record<string, Record<string, unknown>> | undefined)?.rule
+          : schema;
+      }
+      const old = rule(previous);
+      const next = rule(current);
+      if (!old || !next || !Array.isArray(next.allOf)) continue;
+      const prefix = old.allOf ?? [];
+      if (!Array.isArray(prefix) || !isDeepStrictEqual(prefix, next.allOf.slice(0, prefix.length))) continue;
+      const added = next.allOf.slice(prefix.length);
+      const notices = added.map((clause) =>
+        register.entries.find(
+          (entry) =>
+            entry.schema === "schemas/rule.v2.schema.json" &&
+            isDeepStrictEqual(extensionRemoval(entry.pointer), clause),
+        ),
+      );
+      if (!added.length || notices.some((entry) => !entry)) continue;
+      for (const entry of notices)
+        if (entry)
+          changes.push({
+            file: entry.schema,
+            pointer: entry.pointer,
+            class: "breaking",
+            message: "Retired field in " + file,
+          });
+      if (old.allOf === undefined) delete next.allOf;
+      else next.allOf = old.allOf;
+      projected.set(file, current);
+    }
+    return [...changes, ...compareCatalogs(before, projected)];
   }
 
   let blocking = 0;
@@ -86,12 +137,12 @@ function main() {
     git(workspace, "merge-base", "--is-ancestor", prBase, "HEAD");
     const base = readCommittedSchemas(workspace, prBase);
     console.log(`PR base: ${prBase}`);
-    original = compareCatalogs(release.schemas, base);
-    local = compareCatalogs(base, working);
+    original = compare(release.schemas, base);
+    local = compare(base, working);
     compareFrozen(prBase, base, true);
   }
 
-  const releaseChanges = compareCatalogs(release.schemas, working);
+  const releaseChanges = compare(release.schemas, working);
   const changes = [
     ...releaseChanges,
     ...local.filter((change) => !releaseChanges.some((other) => isDeepStrictEqual(change, other))),

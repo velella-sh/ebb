@@ -202,7 +202,7 @@ test("deadline months preserve leap boundaries, month precision and empty months
   };
   const rules = [
     { ...rule, id: "old", deadline: "2027-12-31" },
-    { ...rule, id: "month", deadline: "2028-02-29", "x-fixture": { endOfLifeMonth: "2028-02" } },
+    { ...rule, id: "month", deadline: "2028-02-29", endOfLifeMonth: "2028-02" },
     { ...rule, id: "day", deadline: "2028-02-29" },
     { ...rule, id: "next", deadline: "2028-03-01" },
     { ...rule, id: "unknown" },
@@ -250,7 +250,7 @@ test("comparison support dates require signed evidence covering the whole releas
       event: "end-of-extended-support",
       deadline: "2027-06-30",
       sources: [{ title: "Extended support fixture", url: "https://example.com/extended", accessedAt: "2026-11-01" }],
-      "x-fixture": { endOfLifeMonth: "2027-06" },
+      endOfLifeMonth: "2027-06",
     },
     {
       ...standard,

@@ -78,9 +78,8 @@ export async function updateDraftFiles(
     for (const { target, observed } of changes.filter(({ target }) => registries.get(target.ruleId) === file)) {
       const rule = registry.rules.find(({ id }) => id === target.ruleId)!;
       if (target.releaseLine) {
-        const lines = (rule.releaseLineDeadlines ??= { ...rule["x-release-line-deadlines"] } as Record<string, string>);
+        const lines = (rule.releaseLineDeadlines ??= {} as Record<string, string>);
         lines[target.releaseLine] = observed;
-        rule["x-release-line-deadlines"] = { ...lines };
       } else rule.deadline = observed;
       const evidence = rule.sources.find(({ url }) => url === source)!;
       evidence.archiveUrl = capture.url;
@@ -89,10 +88,7 @@ export async function updateDraftFiles(
     }
     for (const rule of registry.rules) {
       if (changes.some(({ target }) => target.ruleId === rule.id)) {
-        const revision = (rule["x-ical"] ??= {});
-        const sequence = typeof revision.sequence === "number" ? revision.sequence : 0;
-        rule.calendarSequence = (rule.calendarSequence ?? sequence) + 1;
-        revision.sequence = rule.calendarSequence;
+        rule.calendarSequence = (rule.calendarSequence ?? 0) + 1;
       }
     }
     await writeFile(

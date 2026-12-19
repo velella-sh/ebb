@@ -23,7 +23,7 @@ function rule(partial: Partial<RegistryV2Rule> & { id: string; deadline: string 
       method: "manual",
     },
     ...(partial.replacement ? { replacement: partial.replacement } : {}),
-    ...(partial["x-ical"] ? { "x-ical": partial["x-ical"] } : {}),
+    ...(partial.calendarSequence ? { calendarSequence: partial.calendarSequence } : {}),
   };
 }
 
@@ -80,7 +80,7 @@ describe("toICal", () => {
     const shared = { id: "npm.example.eol", purl: "pkg:npm/example" };
     const render = (deadline: string, sequence: number) =>
       toICal({
-        rules: [rule({ ...shared, deadline, "x-ical": { sequence } })],
+        rules: [rule({ ...shared, deadline, calendarSequence: sequence })],
         asOf: "2026-01-01",
         within: "10y",
       });

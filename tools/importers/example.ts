@@ -48,7 +48,6 @@ export const exampleImporter: Importer = {
         ...(product.replacement ? { replacement: product.replacement } : {}),
         ...(product.date ? { deadline: product.date } : {}),
         sources: [{ title: `${product.name} lifecycle notice`, url: product.url }],
-        "x-npm": { package: product.name },
       });
     }
     return { rules, notes };

@@ -119,7 +119,6 @@ test("replacementFor returns null without throwing for unmatched versions, unkno
     severity: "medium",
     sources: [{ title: "fixture", url: "https://example.com/no-repl", accessedAt: "2099-01-15" }],
     provenance: { observedAt: "2099-01-15", reviewedAt: "2099-01-15", reviewer: "test", method: "manual" },
-    "x-npm": { package: "ebb-no-repl-probe" },
   });
 
   const result = replacementFor("pkg:npm/ebb-no-repl-probe", "1.2.3");

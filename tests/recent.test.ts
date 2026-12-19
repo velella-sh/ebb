@@ -162,7 +162,7 @@ describe("recent coverage", () => {
   it("filters, dedupes, sorts and annotates custom rules", () => {
     const rules = [
       rule({ id: "a", deadline: "2026-01-10", severity: "low" }),
-      rule({ id: "b", deadline: "2026-01-10", severity: "critical", "x-ruby": { estimated: true } }),
+      rule({ id: "b", deadline: "2026-01-10", severity: "critical", estimated: true }),
       rule({ id: "c", deadline: "2026-01-10", severity: "critical", "x-estimated": true }),
       rule({ id: "a", deadline: "2026-01-11" }),
       rule({ id: "no-deadline", deadline: undefined }),
@@ -175,7 +175,7 @@ describe("recent coverage", () => {
         deadline: "2026-01-13",
         replacement: "pkg:npm/other",
         provenance: { reviewedAt: "2026-01-01" },
-        "x-vendor": { endOfLifeMonth: "2026-01" },
+        endOfLifeMonth: "2026-01",
         "x-skip": "string",
         "x-null": null,
       }),

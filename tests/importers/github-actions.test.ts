@@ -61,7 +61,7 @@ test("drafts a rule for every candidate that still has releases on a retired run
   );
   assert.equal(checkout.replacement, "actions/checkout@v5 or later");
   assert.equal(checkout.deadline, "2026-09-23");
-  assert.deepEqual(checkout["x-github-actions"], { action: "actions/checkout", supportedFromMajor: 5 });
+  assert.deepEqual(checkout["x-github-actions"], { supportedFromMajor: 5 });
   assert.deepEqual(withoutAccessDates(checkout.sources), [
     {
       title: "Node 20 is no longer available in GitHub Actions",

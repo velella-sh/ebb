@@ -593,7 +593,7 @@ export function vendorClaim(
             : match.block;
         if (!block || !wording[rule.event].test(block)) continue;
         const deadline = match.target.releaseLine
-          ? rule["x-release-line-deadlines"]?.[match.target.releaseLine]
+          ? rule.releaseLineDeadlines?.[match.target.releaseLine]
           : rule.deadline;
         const date = isIsoDate(deadline) && match.dates?.length === 1 && match.dates[0]?.iso === deadline;
         found.push({
@@ -606,7 +606,7 @@ export function vendorClaim(
       }
     }
   }
-  const datedLines = Object.keys(rule["x-release-line-deadlines"] ?? {});
+  const datedLines = Object.keys(rule.releaseLineDeadlines ?? {});
   const targets = [...new Map(found.map(({ target }) => [target.releaseLine ?? target.line, target])).values()];
   if (!found.length || !describesRange(rule, targets))
     return { reason: "No unambiguous archived vendor block establishes the event and affected range" };

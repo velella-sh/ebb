@@ -104,9 +104,8 @@ export async function promoteDrafts(
     }
     const candidate = overlayDraft(current, draft);
     if (current?.deadline !== undefined && current.deadline !== candidate.deadline) {
-      const sequence = current.calendarSequence ?? current["x-ical"]?.sequence;
+      const sequence = current.calendarSequence;
       candidate.calendarSequence = (isCalendarSequence(sequence) ? sequence : 0) + 1;
-      candidate["x-ical"] = { ...current["x-ical"], sequence: candidate.calendarSequence };
     }
     candidate.provenance.importer = drafts.importer;
     candidate.provenance.method = "imported";

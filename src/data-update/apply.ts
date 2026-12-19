@@ -1,12 +1,7 @@
 import { readdir, readFile, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { withCacheLock } from "../cache-lock.js";
-import {
-  BUNDLED_ECOSYSTEMS,
-  checkRollbackGuard,
-  DATA_BUNDLE_V2_SCHEMA_VERSION,
-  type RollbackCheckTarget,
-} from "../data-bundle.js";
+import { BUNDLED_ECOSYSTEMS, checkRollbackGuard, type RollbackCheckTarget } from "../data-bundle.js";
 import { ACTIVE_FILE, cachedBundleDirectory, defaultCacheDirectory, resolveActiveData } from "../data-source.js";
 import type { VerifiedDataBundle } from "../data-source.js";
 import {
@@ -157,8 +152,7 @@ export async function applyUpdate(pending: PendingUpdate, options: DataUpdateOpt
       async () => {
         const currentBefore = await resolveActiveData(options);
         const current = currentBefore.info;
-        const { schemaVersion, version, createdAt, contentDigest } = bundle.manifest;
-        const sequence = schemaVersion === DATA_BUNDLE_V2_SCHEMA_VERSION ? bundle.manifest.sequence : undefined;
+        const { sequence, version, createdAt, contentDigest } = bundle.manifest;
         const directory = cachedBundleDirectory(cache, version);
         const summary = computeRuleDeltaSummary(rules);
         if (releaseLog) await assertHistoryContinues(cache, releaseLog, options);
@@ -166,7 +160,7 @@ export async function applyUpdate(pending: PendingUpdate, options: DataUpdateOpt
         if (
           current.source === "cache" &&
           current.contentDigest === contentDigest &&
-          (options.version !== undefined || sequence === undefined || sequence === currentBefore.sequence)
+          (options.version !== undefined || sequence === currentBefore.sequence)
         ) {
           if (releaseLog) await writeVerifiedHistory(cache, releaseLog);
           if (releasesEtag) {

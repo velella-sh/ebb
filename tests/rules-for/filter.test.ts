@@ -34,7 +34,6 @@ function makeSyntheticRule(id: string, purl: string, vers: string, event: RuleEv
     summary: `Synthetic ${event} rule for filter test.`,
     sources: [{ title: "test fixture", url: `https://example.com/${id}`, accessedAt: "2099-01-15" }],
     provenance: { observedAt: "2099-01-15", reviewedAt: "2099-01-15", reviewer: "test", method: "manual" },
-    "x-npm": { package: "ebb-filter-probe" },
   };
 }
 

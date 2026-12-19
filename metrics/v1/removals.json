@@ -1,0 +1,113 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": null,
+  "commit": null,
+  "release": "0.2.7",
+  "items": [
+    {
+      "notice": "v0.2.6",
+      "path": "schemas/rule.v1.schema.json#",
+      "description": "Standalone ebb.rule.v1 schema",
+      "replacement": "schemas/rule.v2.schema.json",
+      "disposition": "removed"
+    },
+    {
+      "notice": "v0.2.6",
+      "path": "schemas/data-bundle.v1.schema.json#",
+      "description": "Full ebb.data-bundle.v1 schema",
+      "replacement": "schemas/data-bundle.v2.schema.json",
+      "disposition": "removed"
+    },
+    {
+      "notice": "v0.2.6",
+      "path": "schemas/lifecycle/bundle-manifest.schema.json#/$defs/manifest/properties/schemaVersion/enum",
+      "description": "ebb.data-bundle.v1 in the shared manifest format list",
+      "replacement": "ebb.data-bundle.v2",
+      "disposition": "removed"
+    },
+    {
+      "notice": "v0.2.6",
+      "path": "schemas/rule.v2.schema.json#/properties/x-npm/properties/package",
+      "description": "Legacy rule field x-npm.package",
+      "replacement": "Decoded purl namespace and name",
+      "disposition": "removed"
+    },
+    {
+      "notice": "v0.2.6",
+      "path": "schemas/rule.v2.schema.json#/properties/x-dart/properties/package",
+      "description": "Legacy rule field x-dart.package",
+      "replacement": "Decoded purl namespace and name",
+      "disposition": "removed"
+    },
+    {
+      "notice": "v0.2.6",
+      "path": "schemas/rule.v2.schema.json#/properties/x-github-actions/properties/action",
+      "description": "Legacy rule field x-github-actions.action",
+      "replacement": "Decoded purl namespace and name",
+      "disposition": "removed"
+    },
+    {
+      "notice": "v0.2.6",
+      "path": "schemas/rule.v2.schema.json#/properties/x-release-line-deadlines",
+      "description": "Legacy rule field x-release-line-deadlines",
+      "replacement": "releaseLineDeadlines",
+      "disposition": "removed"
+    },
+    {
+      "notice": "v0.2.6",
+      "path": "schemas/rule.v2.schema.json#/properties/x-usage/properties/scope",
+      "description": "Legacy rule field x-usage.scope",
+      "replacement": "usageScope",
+      "disposition": "removed"
+    },
+    {
+      "notice": "v0.2.6",
+      "path": "schemas/rule.v2.schema.json#/properties/x-ical/properties/sequence",
+      "description": "Legacy rule field x-ical.sequence",
+      "replacement": "calendarSequence",
+      "disposition": "removed"
+    },
+    {
+      "notice": "v0.2.6",
+      "path": "schemas/rule.v2.schema.json#/properties/x-ruby/properties/estimated",
+      "description": "Legacy rule field x-ruby.estimated",
+      "replacement": "estimated",
+      "disposition": "removed"
+    },
+    {
+      "notice": "v0.2.6",
+      "path": "schemas/rule.v2.schema.json#/properties/x-*/properties/endOfLifeMonth",
+      "description": "Legacy rule field x-*.endOfLifeMonth",
+      "replacement": "endOfLifeMonth",
+      "disposition": "removed"
+    },
+    {
+      "notice": "v0.2.6",
+      "path": "api/subpaths.contract.json#/names/.~1data-bundle/DATA_BUNDLE_V1_SCHEMA_VERSION",
+      "description": "Explicit v1 bundle identifier in @velella/ebb/data-bundle",
+      "replacement": "DATA_BUNDLE_V2_SCHEMA_VERSION",
+      "disposition": "removed"
+    },
+    {
+      "notice": "v0.2.6",
+      "path": "bundle-v1-output",
+      "description": "Implicit v1 default (DATA_BUNDLE_SCHEMA_VERSION) and explicit format: \"v1\", including tools/release/build-data-bundle.ts --format v1 and the data-release-needed.ts digest check.",
+      "replacement": "Use format: \"v2\" or --format v2. The default switches in 0.2.7.",
+      "disposition": "removed"
+    },
+    {
+      "notice": "v0.2.6",
+      "path": "bundle-v1-input",
+      "description": "V1 in SUPPORTED_BUNDLE_SCHEMA_VERSIONS and the validation, verification, cache and tooling paths listed in metrics/v1/inventory.json.",
+      "replacement": "Read ebb.data-bundle.v2 with manifest.sequence.",
+      "disposition": "removed"
+    },
+    {
+      "notice": "v0.2.6",
+      "path": "bundle-v1-asset",
+      "description": "ebb-data-<version>-v1.json and ebb-data-<version>-v1.json.sigstore.json",
+      "replacement": "Use ebb-data-<version>.json and ebb-data-<version>.json.sigstore.json.",
+      "disposition": "removed"
+    }
+  ]
+}

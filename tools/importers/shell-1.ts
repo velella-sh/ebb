@@ -104,7 +104,7 @@ export const powershellLifecycleImporter: Importer = {
         severity: "high",
         ...(replacement ? { replacement } : {}),
         deadline,
-        ...(lineDeadlines ? { releaseLineDeadlines: lineDeadlines, "x-release-line-deadlines": lineDeadlines } : {}),
+        ...(lineDeadlines ? { releaseLineDeadlines: lineDeadlines } : {}),
         sources: [{ title: "PowerShell support lifecycle", url: POWERSHELL_LIFECYCLE_URL }],
       });
 
