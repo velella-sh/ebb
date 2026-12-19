@@ -51,10 +51,16 @@ function release(version: string) {
   };
 }
 
-function collect() {
+function collect(asset: string) {
   const releases = ["v0.2.3", "v0.2.4", "v0.2.5", "v0.2.6", "v0.2.7", "v0.2.8 candidate"].map(release);
   const { baseline, rules, structured, sourcedAbsence, unresolved, measuredAt } = data("coverage/successors");
   assert.equal(releases[4]?.commit, baseline.commit);
+  const evidence = JSON.parse(readFileSync(asset, "utf8"));
+  const checks: { key: string; ok: boolean; detail: string }[] = evidence.acceptance;
+  const ci = JSON.parse(checks.find((c) => c.key === "tests-tidy-6")!.detail).mainCI;
+  assert.equal(ci.commit, baseline.commit);
+  assert(Number.isSafeInteger(ci.node24CheckStepSeconds) && ci.node24CheckStepSeconds > 0);
+  assert(checks.every((c) => c.ok === true));
   const numbers = JSON.parse(read(candidate, "docs/_data/numbers.json"));
   assert.equal(releases[4]?.rules, numbers.rules);
   assert.equal(releases[5]?.rules, rules);
@@ -77,6 +83,8 @@ function collect() {
   return {
     ...metric({ measuredAt, commit: candidate }),
     releases,
+    checks: checks.length,
+    seconds: ci.node24CheckStepSeconds,
     structured,
     previous: baseline.structured,
     sourcedAbsence,
@@ -104,7 +112,7 @@ permalink: /depth-review/
 
 The [candidate](${base}/commit/${candidate}) adds structured successors to a net ${review.structured - review.previous} more rules than v0.2.7 with the same rule count. The installed reader also avoided two false alarms on Maven boundary cases. These improvements support work on existing coverage. The measurements cannot establish how much maintainer time that work saved.
 
-The [v0.2.7 verification issue](${base}/issues/2446) tracks publication checks separately.
+All ${review.checks} acceptance checks passed in the [v0.2.7 candidate asset](${base}/releases/download/v0.2.7/candidate-v0.2.7.json). The Node 24 check on the tagged commit took ${review.seconds} seconds. This measures a single CI step. The [v0.2.7 verification issue](${base}/issues/2446) tracks publication checks separately.
 
 ## Release evidence
 
@@ -132,11 +140,12 @@ The [targeted canary](${metrics}/precision/false-positive-hunt.md) tests specifi
 
 ## Reproduce
 
-After \`npm run build\`, run \`node dist/tools/release/depth-review.js\` to render the page from the [recorded totals](${base}/blob/main/${snapshot}). Add \`--replay\` in a full checkout with tags to rebuild the totals from the pinned candidate and release trees.
+After \`npm run build\`, run \`node dist/tools/release/depth-review.js\` to render the page from the [recorded totals](${base}/blob/main/${snapshot}). To rebuild the totals from a full checkout with tags, download the v0.2.7 candidate asset linked above and append \`--replay candidate-v0.2.7.json\` to the command.
 `;
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  if (process.argv.includes("--replay")) writeFileSync(snapshot, JSON.stringify(collect(), null, 2) + "\n");
+  if (process.argv.includes("--replay"))
+    writeFileSync(snapshot, JSON.stringify(collect(process.argv[3] ?? "candidate-v0.2.7.json"), null, 2) + "\n");
   writeFileSync(page, render(JSON.parse(readFileSync(snapshot, "utf8"))));
 }

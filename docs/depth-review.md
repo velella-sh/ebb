@@ -7,7 +7,7 @@ permalink: /depth-review/
 
 The [candidate](https://github.com/velella-sh/ebb/commit/6edd7425ad883deaf73f6b44a72577c25398ad94) adds structured successors to a net 13 more rules than v0.2.7 with the same rule count. The installed reader also avoided two false alarms on Maven boundary cases. These improvements support work on existing coverage. The measurements cannot establish how much maintainer time that work saved.
 
-The [v0.2.7 verification issue](https://github.com/velella-sh/ebb/issues/2446) tracks publication checks separately.
+All 11 acceptance checks passed in the [v0.2.7 candidate asset](https://github.com/velella-sh/ebb/releases/download/v0.2.7/candidate-v0.2.7.json). The Node 24 check on the tagged commit took 325 seconds. This measures a single CI step. The [v0.2.7 verification issue](https://github.com/velella-sh/ebb/issues/2446) tracks publication checks separately.
 
 ## Release evidence
 
@@ -41,4 +41,4 @@ The [targeted canary](https://github.com/velella-sh/ebb/blob/6edd7425ad883deaf73
 
 ## Reproduce
 
-After `npm run build`, run `node dist/tools/release/depth-review.js` to render the page from the [recorded totals](https://github.com/velella-sh/ebb/blob/main/metrics/milestones/0.2.8.json). Add `--replay` in a full checkout with tags to rebuild the totals from the pinned candidate and release trees.
+After `npm run build`, run `node dist/tools/release/depth-review.js` to render the page from the [recorded totals](https://github.com/velella-sh/ebb/blob/main/metrics/milestones/0.2.8.json). To rebuild the totals from a full checkout with tags, download the v0.2.7 candidate asset linked above and append `--replay candidate-v0.2.7.json` to the command.

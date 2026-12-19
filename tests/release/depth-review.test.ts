@@ -23,6 +23,18 @@ test("depth review reconciles the tagged registries and candidate evidence", () 
       ["v0.2.8 candidate", 3064, 40, 119],
     ],
   );
+  assert.deepEqual([review.checks, review.seconds, review.runs, review.reruns], [11, 325, 48, 0]);
+  assert.deepEqual(
+    review.releases.map((r: { agreed: number; compared: number }) => [r.agreed, r.compared]),
+    [
+      [76, 87],
+      [76, 87],
+      [137, 154],
+      [137, 154],
+      [137, 154],
+      [137, 154],
+    ],
+  );
   assert.equal(review.releases[5].commit, review.commit);
   assert.equal(review.structured + review.sourcedAbsence + review.unresolved, review.releases[5].rules);
   assert.deepEqual([review.previous, review.structured, review.sampled, review.confirmed], [1566, 1579, 1238, 421]);
