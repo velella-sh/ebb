@@ -46,6 +46,8 @@ collections:
     id: id
     schema: _data/data-release.schema.json
   products:
+    limits:
+      bytes: 4194304
     source: _data/site-records/products.json
     template: _templates/product.md
     permalink: /products/{slug}/
@@ -65,6 +67,8 @@ collections:
     references:
       releaseLines: release-lines
   release-lines:
+    limits:
+      bytes: 6291456
     source: _data/site-records/release-lines.json
     template: _templates/release-line.md
     permalink: /release-lines/{slug}/
@@ -75,6 +79,8 @@ collections:
     references:
       product: products
   rules:
+    limits:
+      bytes: 10485760
     source: _data/site-records/rules.json
     template: _templates/rule.md
     permalink: /rules/{slug}/

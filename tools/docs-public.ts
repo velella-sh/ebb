@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { headline, loadNumbers } from "./docs-numbers.js";
 
@@ -29,5 +30,10 @@ export async function verifyPublic(version: string, request = fetch) {
   }
   if (failures.length) throw Error(failures.join(", ") + " missing " + expected);
 }
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
-  await verifyPublic(process.argv[2] ?? "");
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  if (process.argv[2] === "--built") {
+    if (!readFileSync(process.argv[3]!, "utf8").includes(headline(loadNumbers()))) {
+      throw Error("Missing released numbers in built homepage");
+    }
+  } else await verifyPublic(process.argv[2] ?? "");
+}
