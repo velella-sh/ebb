@@ -58,16 +58,12 @@ function main() {
     if (compareStrictSemver(version, entry.removeIn) < 0) return `Earliest announced removal is ${entry.removeIn}.`;
   }
 
-  // The same rule shape is embedded in the registry and mirrored in the lifecycle profile.
+  // The same rule shape is embedded in the registry.
   // Only exact, appended field prohibitions map to the canonical rule notice.
   function compare(before: Catalog, after: Catalog) {
     const changes: Change[] = [];
     const projected = new Map(after);
-    for (const file of [
-      "schemas/rule.v2.schema.json",
-      "schemas/registry.v2.schema.json",
-      "schemas/lifecycle/rule.schema.json",
-    ]) {
+    for (const file of ["schemas/rule.v2.schema.json", "schemas/registry.v2.schema.json"]) {
       const previous = before.get(file);
       const current = structuredClone(after.get(file));
       if (!previous || !current || typeof previous === "boolean" || typeof current === "boolean") continue;

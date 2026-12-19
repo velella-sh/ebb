@@ -86,7 +86,7 @@ export async function runVerify({
               status: "valid",
               version: verifiedBundle.bundle.manifest.version,
               schemaVersion: verifiedBundle.bundle.manifest.schemaVersion,
-              sequence: verifiedBundle.bundle.manifest.sequence ?? null,
+              sequence: verifiedBundle.bundle.manifest.sequence,
               ecosystem: verifiedBundle.bundle.manifest.ecosystem ?? null,
               contentDigest: verifiedBundle.bundle.manifest.contentDigest,
               files: verifiedBundle.bundle.manifest.files.length,
@@ -110,9 +110,7 @@ export async function runVerify({
       let text = `Verified: ${fileArg}\nStatus: valid\nSigner: ${verifiedSigner.identity}\nIssuer: ${verifiedSigner.issuer}\n`;
       if (isBundle && verifiedBundle) {
         text += `Version: ${verifiedBundle.bundle.manifest.version} (${verifiedBundle.bundle.manifest.schemaVersion})\n`;
-        if (verifiedBundle.bundle.manifest.sequence) {
-          text += `Sequence: ${verifiedBundle.bundle.manifest.sequence}\n`;
-        }
+        text += `Sequence: ${verifiedBundle.bundle.manifest.sequence}\n`;
         if (verifiedBundle.bundle.manifest.ecosystem) {
           text += `Ecosystem: ${verifiedBundle.bundle.manifest.ecosystem}\n`;
         }

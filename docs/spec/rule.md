@@ -63,7 +63,7 @@ The matched usage kinds and language sets are specified in the rule schema. An i
 
 ### ELF-RULE-05
 
-A producer MAY use an object-valued `x-<slug>` field for additional ecosystem data. The value MUST agree with the core fields. A core consumer MUST ignore extension fields it does not recognize. Ebb 0.2.7 retires `x-release-line-deadlines`, `x-*.endOfLifeMonth`, `x-ruby.estimated`, `x-usage.scope` and `x-ical.sequence` in favor of the core fields above. Derive the identities formerly in `x-npm.package`, `x-dart.package` and `x-github-actions.action` from the decoded PURL namespace and name joined with a slash, or the name alone for an unscoped package. Other extension members remain available.
+A producer MAY use an object-valued `x-<slug>` field for additional ecosystem data. The value MUST agree with the core fields. A core consumer MUST ignore extension fields it does not recognize. Readers MUST prefer the core fields above when both forms occur. Ebb 0.2.7 retires `x-release-line-deadlines`, `x-*.endOfLifeMonth`, `x-ruby.estimated`, `x-usage.scope` and `x-ical.sequence` in favor of the core fields above. Derive the identities formerly in `x-npm.package`, `x-dart.package` and `x-github-actions.action` from the decoded PURL namespace and name joined with a slash, or the name alone for an unscoped package. Other extension members remain available.
 
 For a core consumer, adding an unrecognized extension leaves the matched rules and their verdict the same as when the extension is absent.
 

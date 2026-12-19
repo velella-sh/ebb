@@ -1,3 +1,4 @@
+import { ruleOutput } from "../../rule-output.js";
 import { formatRulesText } from "../format/text.js";
 import { formatRulesMarkdown } from "../format/markdown.js";
 import type { RuleEvent } from "../../rules-for.js";
@@ -20,7 +21,7 @@ export async function runRules({
   const rules = rulesFor(purlArg, eventArg ? { event: eventArg } : undefined);
 
   if (format === "json") {
-    io.stdout.write(`${JSON.stringify(rules, null, 2)}\n`);
+    io.stdout.write(`${JSON.stringify(rules.map(ruleOutput), null, 2)}\n`);
   } else if (format === "markdown") {
     io.stdout.write(formatRulesMarkdown(purlArg, rules));
   } else {

@@ -1,3 +1,4 @@
+import { ruleOutput } from "../src/rule-output.js";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { readRegister, removalsFor } from "../tools/schema-evolution/register.js";
 import assert from "node:assert/strict";
@@ -60,4 +61,28 @@ test("each due extension is prohibited in new rules without closing sibling fiel
     const properties = field ? { [field]: "retired" } : {};
     assert.equal(validate({ ...rule, [key === "x-*" ? "x-sample" : key!]: properties }), false, entry.pointer);
   }
+});
+
+test("historical output preserves siblings, core precedence and signed input", () => {
+  const old = {
+    ...rule,
+    "x-npm": { package: "request", latest: "1.2.3" },
+    "x-ical": { sequence: 0 },
+    "x-release-line-deadlines": { "1": "2020-03-01" },
+    "x-usage": { scope: "source" },
+    "x-ruby": { estimated: true, endOfLifeMonth: "2020-03" },
+    estimated: false,
+  };
+  const original = structuredClone(old);
+  assert.deepEqual(ruleOutput(old), {
+    ...rule,
+    "x-npm": { latest: "1.2.3" },
+    calendarSequence: 0,
+    releaseLineDeadlines: { "1": "2020-03-01" },
+    usageScope: "source",
+    endOfLifeMonth: "2020-03",
+    estimated: false,
+  });
+  assert.deepEqual(old, original);
+  assert.equal(ruleOutput(rule), rule);
 });

@@ -67,7 +67,7 @@ function main(args: string[]): void {
   for (const f of files) writeFileSync(f, bumped[f]);
   const pulls = JSON.parse(readFileSync(pullsFile, "utf8")) as MergedPull[];
   const notes = releaseNotes(to, pulls, readFileSync(changelogFile, "utf8"));
-  const removals = readFileSync("DATA-CHANGELOG.md", "utf8")
+  const removals = readFileSync(new URL("../../../DATA-CHANGELOG.md", import.meta.url), "utf8")
     .split("## Removals in " + to + "\n")[1]
     ?.split("\n## ")[0];
   writeFileSync(notesFile, removals ? notes + "\n### Removals\n" + removals : notes);

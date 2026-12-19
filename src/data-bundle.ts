@@ -1,3 +1,4 @@
+import { ruleOutput } from "./rule-output.js";
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { resolve } from "node:path";
@@ -158,9 +159,13 @@ export async function buildDataBundle(options: BuildOptions): Promise<DataBundle
     const path = `registry/${ecosystem}.json`;
     const content = await readJson(root, path);
     const registry = validateRegistryV2(content);
+    const rules = registry.rules.map(ruleOutput);
+    if (rules.some((rule, i) => rule !== registry.rules[i])) {
+      files[path] = { ...content, rules };
+      validateRegistryV2(files[path]);
+    } else files[path] = content;
     if (registry.ecosystem !== ecosystem)
       throw new DataBundleError(`${path} declares ecosystem "${registry.ecosystem}".`);
-    files[path] = content;
     entries.push({
       path,
       kind: "registry",
@@ -168,7 +173,7 @@ export async function buildDataBundle(options: BuildOptions): Promise<DataBundle
       schemaVersion: registry.schemaVersion,
       rules: registry.rules.length,
       maxReviewAgeDays: registry.freshness?.maxReviewAgeDays ?? DEFAULT_MAX_REVIEW_AGE_DAYS,
-      ...describeFile(path, content),
+      ...describeFile(path, files[path]!),
     });
   }
 
