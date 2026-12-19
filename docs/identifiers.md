@@ -5,7 +5,7 @@ layout: doc
 permalink: /identifiers/
 ---
 
-Use a [registered Package URL type](https://github.com/package-url/purl-spec/blob/26671718c3da7225c582a94da319c0c6c3a60cf7/purl-types-index.json) when the identified artifact and namespace agree with its definition. For example, use `pkg:pypi/django` for the Python package, `pkg:docker/library/postgres` for the official image, and `pkg:github/nodejs/node` for the upstream Node.js repository. The registry version and VERS range remain separate from the component identity. See [rule fields](https://velella.sh/ebb/spec/rule/) and [component matching](https://velella.sh/ebb/spec/matching/#elf-match-01).
+Use a [registered Package URL type](https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json) when the identified artifact and namespace agree with its definition. For example, use `pkg:pypi/django` for the Python package, `pkg:docker/library/postgres` for the official image, and `pkg:github/nodejs/node` for the upstream Node.js repository. The registry version and VERS range remain separate from the component identity. See [rule fields](https://velella.sh/ebb/spec/rule/) and [component matching](https://velella.sh/ebb/spec/matching/#elf-match-01).
 
 | Audit class | Identifier to use |
 | --- | --- |
@@ -15,9 +15,36 @@ Use a [registered Package URL type](https://github.com/package-url/purl-spec/blo
 
 An image identified by Docker or OCI has its own lifecycle. The image variant table describes which base OS version an image contains. Use the base OS PURL to look up that OS separately. An image and its base OS are distinct entities.
 
+## Stable generic identities
+
+On 19 December 2026 the [type index](https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json) had no dedicated type for these identities. The [generic definition](https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/types/generic-definition.json) leaves namespace choice to publishers. [Virtual packages](https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/types/virtual-definition.json) represent abstract requirements. Ebb retains the following concrete keys. No migration is scheduled for 0.2.8.
+
+Use the exact case and path in the [reviewed inventory](https://github.com/velella-sh/ebb/blob/main/metrics/purl/remaining.json). Review new keys there before adding rules.
+
+- Managed services use a single provider-qualified service name such as `pkg:generic/azure-aks`. A hosted engine, runtime or runner selector uses the service as namespace, as in `pkg:generic/aws-rds/mysql`. Keep the selector intact. Its upstream package has a separate lifecycle.
+- Kubernetes API kinds use `pkg:generic/kubernetes/<api-group>/<Kind>`. Supply the API version separately. Preserve group changes even for the same Kind. Feature gates use `pkg:generic/kubernetes/feature-gate/<GateName>`. The Kubernetes repository alias applies only to Kubernetes releases.
+- Distributions and system release lines use a single unqualified name such as `pkg:generic/ubuntu` or `pkg:generic/linux-cip`. Package types such as deb, apk and rpm identify individual packages. Image tags and repository names do not alias a distribution.
+
+Only published pairs resolve as aliases. Store `azure-aks` and `google-gke` and accept their long forms below for queries. Never infer aliases from vendor names, case changes or shared suffixes.
+
+### Installed examples
+
+Call `check(purl, version, "2026-12-19")`. The route shows whether the match carries `matchedVia: "alias"`. An `ok` result with `coverage: "none"` means the identity is unknown and says nothing about support.
+
+| PURL | Version | Status | Route |
+| --- | --- | --- | --- |
+| `pkg:generic/azure-aks` | `1.23.0` | `end-of-life` | direct |
+| `pkg:generic/azure-kubernetes-service` | `1.23.0` | `end-of-life` | alias |
+| `pkg:generic/google-gke` | `1.23.0` | `end-of-life` | direct |
+| `pkg:generic/google-kubernetes-engine` | `1.23.0` | `end-of-life` | alias |
+| `pkg:generic/kubernetes/extensions/Ingress` | `1.0.0-beta.1` | `removed` | direct |
+| `pkg:generic/kubernetes/extensions/ingress` | `1.0.0-beta.1` | `ok` | coverage none |
+| `pkg:generic/ubuntu` | `18.04` | `end-of-life` | direct |
+| `pkg:generic/linux/ubuntu` | `18.04` | `ok` | coverage none |
+
 ## Reviewed aliases
 
-The [published alias table](https://velella.sh/ebb/api/v1/aliases.json) pairs canonical repository PURLs with their legacy Ebb keys. Lookup follows either direction when the requested identity has no exact stored rule. `check()` and `checkAll()` mark a match resolved through the table with `matchedVia: "alias"`. `rulesFor()` returns the original stored rules. All three compare the version using the original rule's VERS. An existing exact PURL takes precedence when the active data contains both identities.
+The [published alias table](https://velella.sh/ebb/api/v1/aliases.json) lists reviewed repository and service identities. Lookup follows either direction when the requested identity has no exact stored rule. `check()` and `checkAll()` mark a match resolved through the table with `matchedVia: "alias"`. `rulesFor()` returns the original stored rules. All three compare the version using the original rule's VERS. An existing exact PURL takes precedence when the active data contains both identities.
 
 ### endoflife.date product mappings
 
@@ -33,17 +60,19 @@ The audit counts stored rules and generic rules reachable through a reviewed reg
 | --- | ---: | ---: | ---: |
 | December baseline | 620 | 447 / 922 | 48.5% |
 | 0.2.2 with aliases | 620 | 530 / 922 | 57.5% |
-| After the planned 0.2.5 switch | 392 | 530 / 922 | 57.5% |
+| 0.2.5 projection | 392 | 530 / 922 | 57.5% |
+| 19 December 2026 | 779 | 2265 / 3064 | 73.9% |
 
-The reachable share is below 60% because the review retains generic keys for repository mirrors, release tags incompatible with the existing VERS scheme, and identities that refer to distributions, hosted services or features. Switching the stored key for already reachable rules leaves the reachable share unchanged.
+The current snapshot contains 442 generic identities. The counts below group them by the reason for retaining each key.
 
 | Reason to keep a generic identity | Identities | Rule rows |
 | --- | ---: | ---: |
-| Managed service awaiting a registered type | 144 | 201 |
-| Operating system distribution | 10 | 32 |
+| Managed service awaiting a registered type | 143 | 323 |
+| Distribution or system release line | 11 | 50 |
 | Kubernetes API kind | 42 | 50 |
-| Feature or setting inside a project | 11 | 12 |
-| Rejected repository candidate | 15 | 97 |
+| Feature or setting inside a project | 190 | 193 |
+| Helm chart | 40 | 40 |
+| Rejected repository candidate | 16 | 123 |
 
 [Baseline](https://github.com/velella-sh/ebb/blob/main/metrics/purl/baseline-2026-12.json) · [0.2.2 result](https://github.com/velella-sh/ebb/blob/main/metrics/purl/after-0.2.2.json) · [Remaining generic identities](https://github.com/velella-sh/ebb/blob/main/metrics/purl/remaining.json)
 

@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, it } from "node:test";
@@ -31,7 +31,14 @@ const contract = vectors.map(({ id, rules, query, expected }) => {
   const result = createEbb({ ecosystems: [rules] }).check(query.purl, query.version, query.asOf);
   return { id, status: result.status, coverage: result.coverage ?? null, expected: [expected.status, expected.coverage ?? null] };
 });
-console.log(JSON.stringify({ bundled, contract }));
+const identities = JSON.parse(readFileSync(path.replace("requirements.json", "aliases.json"), "utf8"))
+  .filter(({ id }) => id.startsWith("generic-policy-"))
+  .map(({ query, expected }) => {
+    const result = check(query.purl, query.version, query.asOf);
+    return { query, expected, status: result.status, coverage: result.coverage,
+      ids: result.matches.map(m => m.ruleId), via: result.matches[0]?.matchedVia };
+  });
+console.log(JSON.stringify({ bundled, contract, identities }));
 `;
 
 describe("packed package reports check statuses", () => {
@@ -50,9 +57,17 @@ describe("packed package reports check statuses", () => {
         stdio: "pipe",
       });
       writeFileSync(join(app, "consumer.mjs"), consumer);
-      const { bundled, contract } = JSON.parse(
+      const { bundled, contract, identities } = JSON.parse(
         execFileSync(process.execPath, ["consumer.mjs"], { cwd: app, encoding: "utf8" }),
       ) as {
+        identities: {
+          query: { purl: string; version: string };
+          expected: { event: string | null; matchedRuleIds: string[]; matchedVia?: string };
+          status: string;
+          coverage?: string;
+          ids: string[];
+          via?: string;
+        }[];
         bundled: Record<string, unknown>;
         contract: { id: string; status: string; coverage: string | null; expected: [string, string | null] }[];
       };
@@ -61,6 +76,17 @@ describe("packed package reports check statuses", () => {
       assert.deepEqual(bundled.notAffected, { status: "ok", matches: 0, coverage: null });
       assert.deepEqual(bundled.noData, { status: "ok", matches: 0, coverage: "none" });
       assert.equal(bundled.versionless, "no-data");
+
+      const page = readFileSync("docs/identifiers.md", "utf8");
+      assert.equal(identities.length, 8);
+      for (const { query, expected, status, coverage, ids, via } of identities) {
+        assert.deepEqual(ids, expected.matchedRuleIds, query.purl);
+        assert.equal(status, expected.event ?? "ok");
+        assert.equal(via, expected.matchedVia);
+        assert.equal(coverage, expected.event ? undefined : "none");
+        const route = coverage ? "coverage none" : (via ?? "direct");
+        assert.ok(page.includes(`| \`${query.purl}\` | \`${query.version}\` | \`${status}\` | ${route} |`), query.purl);
+      }
 
       assert.equal(contract.length, 3);
       for (const { id, status, coverage, expected } of contract) {

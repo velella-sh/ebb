@@ -9,6 +9,8 @@ permalink: /spec/matching/
 
 A consumer MUST compare canonical component identities according to the [Package URL specification](https://github.com/package-url/purl-spec). For lifecycle matching, retain the PURL type, namespace and name. Ignore the version, all qualifiers, and subpath for the identity comparison. Evaluate the version separately. For example, `pkg:npm/left-pad@1.3.0?repository_url=https%3A%2F%2Fregistry.npmjs.org#src` has the same component identity as `pkg:npm/left-pad`.
 
+For example, Ebb retains the case of a generic name and its namespace. Under its [generic identity policy](https://velella.sh/ebb/identifiers/#stable-generic-identities), `pkg:generic/kubernetes/extensions/Ingress` differs from the same Kind in another API group. Only an explicit pair under [ELF-MATCH-06](#elf-match-06) links a service key such as `pkg:generic/azure-aks` to its long form. A repository alias does not extend to nested kinds or features.
+
 ### ELF-MATCH-02
 
 A consumer MUST use the scheme in the rule's [VERS range](https://github.com/package-url/vers-spec/tree/v1.2.1) to evaluate the version. A version that the applicable scheme cannot parse or compare MUST produce an indeterminate or invalid-input result. The consumer MUST distinguish it from a successful comparison outside the range. For example, `1.25.4` is inside `vers:golang/>=1.25.0|<1.26.0`, `1.26.0` is outside, and `not-a-version` cannot be compared in that scheme.

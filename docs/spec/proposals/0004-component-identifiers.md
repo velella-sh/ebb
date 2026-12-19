@@ -34,3 +34,7 @@ Retrospective record. The source change records its review in the pull requests.
 ## Decision
 
 Recorded in the specification and implemented in the alias table on 2026-12-02 UTC. Explicit aliases let a verified upstream identity reach the same lifecycle evidence without changing stored keys. [Spec publication](https://github.com/velella-sh/ebb/pull/1134) · [Alias implementation](https://github.com/velella-sh/ebb/pull/1143)
+
+### Generic identities, 19 December 2026
+
+[Issue #2429](https://github.com/velella-sh/ebb/issues/2429) clarifies how Ebb applies ELF-MATCH-01 and ELF-MATCH-06. This is an editorial clarification of the format. The [published spellings and service aliases](https://velella.sh/ebb/identifiers/#stable-generic-identities) constrain Ebb's registry submissions only. Existing readers, rule IDs and documents remain compatible. The registered types do not identify the same hosted selectors, API kinds or system release lines, so Ebb retains their generic keys. The [alias vectors](https://github.com/velella-sh/ebb/blob/main/conformance/vectors/aliases.json) exercise exact matches, reviewed aliases and unknown identities.
