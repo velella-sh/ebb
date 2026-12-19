@@ -801,6 +801,31 @@ test("data safety is a blocking quality gate before signing", { skip: process.pl
   await assert.rejects(readFile(join(cwd, "afterwards")));
 });
 
+test("large safety reports preserve the gate failure and a concise job summary", {
+  skip: process.platform === "win32",
+}, async (t) => {
+  const gate = job.steps.find(({ name }) => name === "Quality gate - registry safety and public counts")!;
+  const cwd = await stepDirectory(t);
+  const result = runStep(
+    cwd,
+    `
+    node() {
+      printf '%1100000s\\n' 'details' > "$GITHUB_STEP_SUMMARY"
+      echo 'Data safety checks: {"gates":false}' >> "$GITHUB_STEP_SUMMARY"
+      return 2
+    }
+    ${gate.run}
+  `,
+    { RUNNER_TEMP: cwd },
+  );
+  assert.equal(result.status, 2, result.stderr);
+  const summary = await readFile(join(cwd, "summary.txt"), "utf8");
+  assert.match(summary, /data-safety artifact/);
+  assert.match(summary, /"gates":false/);
+  assert.ok(summary.length < 200);
+  assert.ok((await readFile(join(cwd, "data-safety.md"), "utf8")).length > 1048576);
+});
+
 test("the release checkout must include every data merge", { skip: process.platform === "win32" }, async (t) => {
   const cwd = await stepDirectory(t);
   const script = job.steps.find(({ name }) => name === "Verify merged data in the release checkout")!.run!;

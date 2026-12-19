@@ -187,8 +187,27 @@ jobs:
         env:
           PREVIOUS_TAG: ${{ steps.check_needed.outputs.previous_tag }}
         run: |
-          node dist/tools/safety/checks.js release "${PREVIOUS_TAG:-HEAD}"
+          report="${RUNNER_TEMP:-$TMPDIR}/data-safety.md"
+          status=0
+          GITHUB_STEP_SUMMARY="$report" node dist/tools/safety/checks.js release "${PREVIOUS_TAG:-HEAD}" || status=$?
+          if [[ -f "$report" ]]; then
+            if [[ $(wc -c < "$report") -lt 1000000 ]]; then
+              cat "$report" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "Full registry report in the data-safety artifact." >> "$GITHUB_STEP_SUMMARY"
+              grep '^Data safety checks:' "$report" >> "$GITHUB_STEP_SUMMARY" || true
+            fi
+          fi
+          if (( status != 0 )); then exit "$status"; fi
           if [[ "$GITHUB_REPOSITORY" == velella-sh/ebb ]]; then node dist/tools/safety/summary.js public; fi
+
+      - name: Preserve the registry safety report
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: data-safety
+          path: ${{ runner.temp }}/data-safety.md
+          if-no-files-found: ignore
 
       - name: Work out the version
         id: version

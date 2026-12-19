@@ -17,6 +17,7 @@ import type { RuleCaseResult } from "./rule-cases.js";
 import { runRuleChecks } from "./rule-checks/index.js";
 import type { RuleChange, RuleDocument } from "./rule-checks/index.js";
 import { gateVersion } from "./rule-checks/gates.js";
+import { readGateEvidence } from "./rule-checks/machine/recording.js";
 import { machineGates } from "./rule-checks/machine/run.js";
 import { gateTrailIssues, isAuxiliaryReviewChange } from "./rule-checks/trail.js";
 
@@ -277,14 +278,23 @@ export async function runChangedRules(options: ChangedRulesOptions): Promise<Cha
   if (base !== undefined && checks.length) {
     const rules = await registryRules(root);
     const byId = new Map(rules.map((rule) => [rule.id, rule]));
-    const runs = new Map<string, Awaited<ReturnType<typeof machineGates>>>();
+    // A release can span many review dates. Share the captures and keep only one date’s indexes live.
+    const byDate = new Map<string, RuleChange[]>();
     for (const change of checks) {
       const rule = byId.get(change.rule.id);
       if (!rule || isAuxiliaryReviewChange(change.before, rule)) continue;
       const at = rule.provenance.checks?.find(({ tool }) => tool === gateVersion)?.at ?? rule.provenance.reviewedAt;
-      const run = runs.get(at) ?? (await machineGates(root, rules, at));
-      runs.set(at, run);
-      lint.issues.push(...gateTrailIssues(change, rule, run(rule, change.before !== undefined)));
+      const group = byDate.get(at) ?? [];
+      group.push(change);
+      byDate.set(at, group);
+    }
+    const evidence = byDate.size ? await readGateEvidence(root) : undefined;
+    for (const [at, group] of byDate) {
+      const run = await machineGates(root, rules, at, evidence);
+      for (const change of group) {
+        const rule = byId.get(change.rule.id)!;
+        lint.issues.push(...gateTrailIssues(change, rule, run(rule, change.before !== undefined)));
+      }
     }
   }
   lint.warnings.push(...ruleChecks.warnings);

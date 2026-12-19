@@ -10,14 +10,14 @@ The [release-trust roadmap](https://github.com/velella-sh/ebb/issues/669) sets a
 The weekly watcher records the [OpenSSF API response](https://api.securityscorecards.dev/projects/github.com/velella-sh/ebb) in `metrics/scorecard.json`. A dash means the engine could not score the check. The release workflow requires a public score of at least 7 and a report published in the past seven days.
 
 <!-- scorecard-table:start -->
-Score **7.7** for `7849c70`, published `2026-12-15T02:02:44Z`.
+Score **7.8** for `a46de6d`, published `2026-12-19T11:11:17Z`.
 
 | Check | Score |
 | --- | ---: |
 | Binary-Artifacts | 10 |
-| Branch-Protection | 4 |
+| Branch-Protection | 3 |
 | CI-Tests | 10 |
-| CII-Best-Practices | 0 |
+| CII-Best-Practices | 5 |
 | Code-Review | 0 |
 | Contributors | 10 |
 | Dangerous-Workflow | 10 |
@@ -26,7 +26,7 @@ Score **7.7** for `7849c70`, published `2026-12-15T02:02:44Z`.
 | License | 10 |
 | Maintained | 0 |
 | Packaging | 10 |
-| Pinned-Dependencies | 9 |
+| Pinned-Dependencies | 10 |
 | SAST | 9 |
 | Security-Policy | 10 |
 | Signed-Releases | 8 |
@@ -34,15 +34,20 @@ Score **7.7** for `7849c70`, published `2026-12-15T02:02:44Z`.
 | Vulnerabilities | 10 |
 <!-- scorecard-table:end -->
 
-The owner tracks Branch-Protection and Code-Review in [#722](https://github.com/velella-sh/ebb/issues/722), CII-Best-Practices in [#724](https://github.com/velella-sh/ebb/issues/724), and the README badge in [#796](https://github.com/velella-sh/ebb/issues/796).
+## Progress toward 8 for v0.2.5
 
-## Published score and maintainer decisions
+The [14 December baseline](https://github.com/velella-sh/ebb/blob/main/metrics/scorecard/baseline-0.2.5.json) scored **7.6**. The pre-release scan of [a46de6d](https://github.com/velella-sh/ebb/commit/a46de6dff5224eaf0449971d9e5214991392cdd7) on 19 December 2026 scored **7.8**. These six checks scored below 10.
 
-OpenSSF published a score of **6** for `dadd37d` on 2 December 2026. Branch-Protection and Code-Review both scored 0 in that result. The subsequent [main ruleset](https://github.com/velella-sh/ebb/rules/28593791) requires the Schema compatibility check. Requiring a pull request and independent approval, and choosing a separate PR-author identity, are still tracked in [#722](https://github.com/velella-sh/ebb/issues/722). The [public Scorecard](https://scorecard.dev/viewer/?uri=github.com/velella-sh/ebb) reports the score for each published result.
+| Check | Score | Evidence on 19 December |
+| --- | ---: | --- |
+| Maintained | 0 | The repository was less than 90 days old. |
+| Code-Review | 0 | Scorecard found independent approval on 0 of 19 sampled changesets. |
+| Branch-Protection | 3 | The [main ruleset](https://github.com/velella-sh/ebb/rules/28593791) requires a status check. Approvers, code owner review, stale review dismissal, last-push approval and an up-to-date branch were optional. [#722](https://github.com/velella-sh/ebb/issues/722) tracks review policy. |
+| CII-Best-Practices | 5 | Ebb earned the [Passing badge](https://www.bestpractices.dev/en/projects/18385/passing) on 19 December. Scorecard awards more points for higher badge levels. |
+| SAST | 9 | Scorecard detected static analysis on only some sampled commits. |
+| Signed-Releases | 8 | All five sampled releases had signatures. Scorecard found no provenance for v0.2.1 through v0.2.4 or repo-scan-2026-12-05. |
 
-The [Preserve main history ruleset](https://github.com/velella-sh/ebb/rules/28638129) has blocked force pushes and deletion on `main` since 3 December 2026. Both rules apply without bypass and the separate Schema compatibility check remains required. Ebb's automation force-pushes only release tags or automation branches.
-
-Ebb deferred applying for the OpenSSF Best Practices badge on 3 December 2026. The [passing criteria](https://www.bestpractices.dev/en/criteria/0) require evidence for timely responses to vulnerability reports and for addressing known vulnerabilities. The evidence needed to answer those criteria has yet to be verified. The questionnaire is unsubmitted and there is no project badge link. [#724](https://github.com/velella-sh/ebb/issues/724) records this decision.
+The [public Scorecard](https://scorecard.dev/viewer/?uri=github.com/velella-sh/ebb) changes with each scan. The [post-release check](https://github.com/velella-sh/ebb/issues/2222) records a separate snapshot once OpenSSF has scanned the published release.
 
 ## Verify the candidate's file-based checks
 
