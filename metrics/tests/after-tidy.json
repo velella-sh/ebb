@@ -1,0 +1,1254 @@
+{
+  "base": "3bd1f2050f1f6c4ecf33bd7932a7009c2066dc0d",
+  "testFiles": 554,
+  "runner": "macOS arm64, Node 22.23.1, node --test --test-concurrency=5",
+  "failedSuites": [],
+  "coverageFields": [
+    "linesCovered",
+    "linesTotal",
+    "branchesCovered",
+    "branchesTotal"
+  ],
+  "coverage": {
+    "src/api.ts": [
+      102,
+      102,
+      61,
+      64
+    ],
+    "src/as-of.ts": [
+      65,
+      71,
+      59,
+      74
+    ],
+    "src/bin.ts": [
+      14,
+      28,
+      8,
+      30
+    ],
+    "src/bridge/grype.ts": [
+      76,
+      88,
+      71,
+      118
+    ],
+    "src/bridge/index.ts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "src/bridge/merge.ts": [
+      68,
+      68,
+      33,
+      41
+    ],
+    "src/bridge/trivy.ts": [
+      41,
+      48,
+      46,
+      71
+    ],
+    "src/bridge/types.ts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "src/browser.ts": [
+      2,
+      2,
+      0,
+      0
+    ],
+    "src/bundled-rules.ts": [
+      9,
+      9,
+      1,
+      2
+    ],
+    "src/cache-lock.ts": [
+      45,
+      54,
+      17,
+      28
+    ],
+    "src/cache-paths.ts": [
+      8,
+      13,
+      6,
+      17
+    ],
+    "src/check-all-core.ts": [
+      62,
+      62,
+      21,
+      22
+    ],
+    "src/check-all.ts": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "src/check-core.ts": [
+      178,
+      179,
+      148,
+      156
+    ],
+    "src/check.ts": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "src/cjs-error.cjs": [
+      2,
+      2,
+      0,
+      0
+    ],
+    "src/cle/index.ts": [
+      122,
+      174,
+      118,
+      197
+    ],
+    "src/cli.ts": [
+      70,
+      75,
+      60,
+      63
+    ],
+    "src/cli/cache.ts": [
+      115,
+      116,
+      76,
+      80
+    ],
+    "src/cli/ci-notices.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/cli/commands/as-of.ts": [
+      18,
+      21,
+      9,
+      14
+    ],
+    "src/cli/commands/bridge.ts": [
+      36,
+      37,
+      31,
+      37
+    ],
+    "src/cli/commands/check-all.ts": [
+      68,
+      96,
+      48,
+      74
+    ],
+    "src/cli/commands/check.ts": [
+      23,
+      24,
+      16,
+      18
+    ],
+    "src/cli/commands/data-status.ts": [
+      18,
+      24,
+      22,
+      40
+    ],
+    "src/cli/commands/diff.ts": [
+      18,
+      18,
+      10,
+      10
+    ],
+    "src/cli/commands/forecast.ts": [
+      24,
+      26,
+      11,
+      16
+    ],
+    "src/cli/commands/mcp.ts": [
+      13,
+      17,
+      6,
+      8
+    ],
+    "src/cli/commands/recent.ts": [
+      12,
+      12,
+      10,
+      14
+    ],
+    "src/cli/commands/replacement.ts": [
+      12,
+      15,
+      7,
+      10
+    ],
+    "src/cli/commands/rules.ts": [
+      9,
+      12,
+      5,
+      10
+    ],
+    "src/cli/commands/sbom.ts": [
+      26,
+      27,
+      17,
+      18
+    ],
+    "src/cli/commands/sources.ts": [
+      13,
+      13,
+      8,
+      8
+    ],
+    "src/cli/commands/stale.ts": [
+      8,
+      11,
+      7,
+      12
+    ],
+    "src/cli/commands/upcoming.ts": [
+      37,
+      41,
+      30,
+      32
+    ],
+    "src/cli/commands/update.ts": [
+      26,
+      37,
+      22,
+      40
+    ],
+    "src/cli/commands/verify.ts": [
+      34,
+      42,
+      22,
+      35
+    ],
+    "src/cli/commands/versions.ts": [
+      15,
+      17,
+      10,
+      16
+    ],
+    "src/cli/confidence.ts": [
+      23,
+      23,
+      20,
+      24
+    ],
+    "src/cli/context.ts": [
+      5,
+      5,
+      0,
+      0
+    ],
+    "src/cli/contract.ts": [
+      27,
+      30,
+      6,
+      6
+    ],
+    "src/cli/errors.ts": [
+      12,
+      12,
+      12,
+      15
+    ],
+    "src/cli/format/color.ts": [
+      9,
+      13,
+      9,
+      14
+    ],
+    "src/cli/format/index.ts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "src/cli/format/markdown.ts": [
+      170,
+      171,
+      117,
+      119
+    ],
+    "src/cli/format/openmetrics.ts": [
+      70,
+      75,
+      41,
+      52
+    ],
+    "src/cli/format/sources.ts": [
+      83,
+      86,
+      49,
+      65
+    ],
+    "src/cli/format/text.ts": [
+      143,
+      158,
+      133,
+      168
+    ],
+    "src/cli/format/versions.ts": [
+      29,
+      36,
+      12,
+      24
+    ],
+    "src/cli/format/xeol.ts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "src/cli/help.ts": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "src/cli/input.ts": [
+      105,
+      110,
+      96,
+      138
+    ],
+    "src/cli/mcp-config.ts": [
+      17,
+      17,
+      10,
+      11
+    ],
+    "src/cli/release-log.ts": [
+      30,
+      32,
+      15,
+      16
+    ],
+    "src/cli/severity.ts": [
+      6,
+      6,
+      6,
+      9
+    ],
+    "src/cli/stdin.ts": [
+      4,
+      4,
+      1,
+      2
+    ],
+    "src/compat.ts": [
+      57,
+      59,
+      36,
+      41
+    ],
+    "src/confidence.ts": [
+      40,
+      41,
+      43,
+      44
+    ],
+    "src/conformance/cli.ts": [
+      32,
+      38,
+      31,
+      41
+    ],
+    "src/conformance/consumer.ts": [
+      40,
+      41,
+      21,
+      25
+    ],
+    "src/conformance/producer.ts": [
+      52,
+      52,
+      64,
+      76
+    ],
+    "src/conformance/validator.generated.mjs": [
+      1,
+      1,
+      1301,
+      2597
+    ],
+    "src/countdown.ts": [
+      97,
+      102,
+      70,
+      71
+    ],
+    "src/create.ts": [
+      79,
+      88,
+      71,
+      86
+    ],
+    "src/data-bundle.ts": [
+      180,
+      193,
+      177,
+      191
+    ],
+    "src/data-release-log.ts": [
+      53,
+      58,
+      33,
+      37
+    ],
+    "src/data-signature.ts": [
+      94,
+      105,
+      78,
+      98
+    ],
+    "src/data-source.ts": [
+      190,
+      213,
+      121,
+      151
+    ],
+    "src/data-status.ts": [
+      49,
+      49,
+      45,
+      53
+    ],
+    "src/data-update.ts": [
+      75,
+      76,
+      67,
+      71
+    ],
+    "src/data-update/apply.ts": [
+      109,
+      113,
+      63,
+      72
+    ],
+    "src/data-update/cache.ts": [
+      35,
+      39,
+      8,
+      11
+    ],
+    "src/data-update/download.ts": [
+      109,
+      109,
+      124,
+      126
+    ],
+    "src/data-update/types.ts": [
+      5,
+      5,
+      3,
+      3
+    ],
+    "src/data-update/verify.ts": [
+      35,
+      39,
+      13,
+      16
+    ],
+    "src/data/bundled-data.ts": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "src/data/bundled-loader.ts": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "src/data/ecosystems.ts": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "src/data/ecosystems/android.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/ci-images.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/container.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/cpp.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/dart.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/database.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/deno.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/distro.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/dotnet.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/elixir.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/github-actions.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/go.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/helm-charts.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/index.ts": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "src/data/ecosystems/infrastructure.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/java.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/kubernetes.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/nodejs.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/npm.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/osv.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/php.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/python.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/ruby.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/rust.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/scala.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/serverless.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/shell.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/swift.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/ecosystems/terraform.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
+    "src/data/load.ts": [
+      88,
+      92,
+      39,
+      42
+    ],
+    "src/data/loader.ts": [
+      25,
+      26,
+      12,
+      16
+    ],
+    "src/diff.ts": [
+      277,
+      300,
+      202,
+      252
+    ],
+    "src/domain.ts": [
+      3,
+      3,
+      0,
+      0
+    ],
+    "src/errors.ts": [
+      21,
+      21,
+      26,
+      29
+    ],
+    "src/evidence-gates.ts": [
+      5,
+      5,
+      6,
+      6
+    ],
+    "src/export/cle.ts": [
+      69,
+      71,
+      53,
+      60
+    ],
+    "src/export/ical.ts": [
+      91,
+      93,
+      56,
+      64
+    ],
+    "src/forecast.ts": [
+      68,
+      68,
+      38,
+      40
+    ],
+    "src/image-variants.ts": [
+      17,
+      17,
+      14,
+      14
+    ],
+    "src/index-build.ts": [
+      18,
+      18,
+      3,
+      4
+    ],
+    "src/index.ts": [
+      2,
+      2,
+      0,
+      0
+    ],
+    "src/lifecycle-docs.ts": [
+      40,
+      46,
+      33,
+      38
+    ],
+    "src/lookup.ts": [
+      74,
+      74,
+      66,
+      66
+    ],
+    "src/mcp/format.ts": [
+      70,
+      72,
+      44,
+      63
+    ],
+    "src/mcp/index.ts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "src/mcp/package-meta.ts": [
+      6,
+      8,
+      4,
+      5
+    ],
+    "src/mcp/resources/upcoming.ts": [
+      18,
+      20,
+      8,
+      10
+    ],
+    "src/mcp/self-test.ts": [
+      16,
+      24,
+      7,
+      20
+    ],
+    "src/mcp/server.ts": [
+      90,
+      99,
+      61,
+      73
+    ],
+    "src/mcp/tools/check.ts": [
+      49,
+      50,
+      44,
+      48
+    ],
+    "src/mcp/tools/check_all.ts": [
+      27,
+      28,
+      29,
+      34
+    ],
+    "src/mcp/tools/check_install.ts": [
+      135,
+      156,
+      113,
+      157
+    ],
+    "src/mcp/tools/diff.ts": [
+      16,
+      19,
+      21,
+      22
+    ],
+    "src/mcp/tools/pick_version.ts": [
+      15,
+      17,
+      18,
+      24
+    ],
+    "src/mcp/tools/predict.ts": [
+      8,
+      10,
+      8,
+      12
+    ],
+    "src/mcp/tools/replacement.ts": [
+      12,
+      12,
+      8,
+      8
+    ],
+    "src/mcp/tools/runtime_support.ts": [
+      6,
+      7,
+      13,
+      17
+    ],
+    "src/mcp/tools/sources.ts": [
+      12,
+      12,
+      11,
+      12
+    ],
+    "src/mcp/tools/upcoming.ts": [
+      17,
+      17,
+      18,
+      18
+    ],
+    "src/mcp/transport.ts": [
+      19,
+      21,
+      8,
+      12
+    ],
+    "src/mcp/types.ts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "src/min-support.ts": [
+      11,
+      11,
+      10,
+      10
+    ],
+    "src/openeox/index.ts": [
+      65,
+      86,
+      47,
+      72
+    ],
+    "src/package-files.ts": [
+      22,
+      24,
+      6,
+      8
+    ],
+    "src/packed/compact-registry.ts": [
+      18,
+      21,
+      32,
+      36
+    ],
+    "src/packed/packed-index.ts": [
+      25,
+      28,
+      7,
+      10
+    ],
+    "src/packed/verdict-rules.ts": [
+      3,
+      3,
+      2,
+      2
+    ],
+    "src/pick-version.ts": [
+      214,
+      228,
+      196,
+      222
+    ],
+    "src/predict.ts": [
+      16,
+      16,
+      17,
+      17
+    ],
+    "src/product-name.ts": [
+      47,
+      48,
+      36,
+      38
+    ],
+    "src/purl-alias-data.ts": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "src/purl-alias.ts": [
+      10,
+      10,
+      10,
+      10
+    ],
+    "src/purl.ts": [
+      188,
+      193,
+      164,
+      171
+    ],
+    "src/recent.ts": [
+      86,
+      86,
+      78,
+      84
+    ],
+    "src/registry.ts": [
+      329,
+      330,
+      395,
+      398
+    ],
+    "src/release-metadata.ts": [
+      12,
+      12,
+      11,
+      13
+    ],
+    "src/replacement-core.ts": [
+      55,
+      59,
+      50,
+      64
+    ],
+    "src/replacement.ts": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "src/required.ts": [
+      3,
+      3,
+      2,
+      2
+    ],
+    "src/result-compat.ts": [
+      68,
+      71,
+      63,
+      67
+    ],
+    "src/result.ts": [
+      12,
+      12,
+      6,
+      6
+    ],
+    "src/rule-guards.ts": [
+      62,
+      69,
+      84,
+      93
+    ],
+    "src/rule-lint.ts": [
+      170,
+      188,
+      93,
+      131
+    ],
+    "src/rule-versions.ts": [
+      74,
+      76,
+      74,
+      79
+    ],
+    "src/rules-for-core.ts": [
+      46,
+      46,
+      41,
+      43
+    ],
+    "src/rules-for.ts": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "src/sbom/check.ts": [
+      18,
+      18,
+      10,
+      11
+    ],
+    "src/sbom/cyclonedx.ts": [
+      66,
+      72,
+      53,
+      59
+    ],
+    "src/sbom/detect.ts": [
+      13,
+      13,
+      14,
+      17
+    ],
+    "src/sbom/index.ts": [
+      10,
+      11,
+      14,
+      15
+    ],
+    "src/sbom/model.ts": [
+      53,
+      58,
+      62,
+      76
+    ],
+    "src/sbom/predictions.ts": [
+      22,
+      30,
+      26,
+      35
+    ],
+    "src/sbom/read.ts": [
+      64,
+      68,
+      55,
+      61
+    ],
+    "src/sbom/spdx-annotations.ts": [
+      69,
+      71,
+      78,
+      83
+    ],
+    "src/sbom/spdx.ts": [
+      80,
+      80,
+      76,
+      81
+    ],
+    "src/site-routes.ts": [
+      19,
+      19,
+      14,
+      14
+    ],
+    "src/sources-of.ts": [
+      106,
+      114,
+      126,
+      149
+    ],
+    "src/stale.ts": [
+      155,
+      161,
+      115,
+      124
+    ],
+    "src/successor-text.ts": [
+      29,
+      36,
+      32,
+      39
+    ],
+    "src/upcoming.ts": [
+      108,
+      114,
+      87,
+      95
+    ],
+    "src/validate/cli.ts": [
+      2,
+      41,
+      0,
+      52
+    ],
+    "src/validate/declaration.ts": [
+      31,
+      32,
+      56,
+      61
+    ],
+    "src/validate/discover.ts": [
+      56,
+      62,
+      61,
+      70
+    ],
+    "src/validate/issues.ts": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "src/validate/locations.ts": [
+      39,
+      45,
+      25,
+      33
+    ],
+    "src/validate/report.ts": [
+      10,
+      10,
+      9,
+      10
+    ],
+    "src/validate/semantic.ts": [
+      70,
+      71,
+      64,
+      65
+    ],
+    "src/validate/toml.ts": [
+      85,
+      91,
+      76,
+      85
+    ],
+    "src/verify.ts": [
+      15,
+      16,
+      16,
+      20
+    ],
+    "src/vers.ts": [
+      159,
+      161,
+      138,
+      138
+    ],
+    "src/vers/apk.ts": [
+      90,
+      97,
+      73,
+      83
+    ],
+    "src/vers/compile.ts": [
+      10,
+      10,
+      2,
+      2
+    ],
+    "src/vers/deb.ts": [
+      42,
+      43,
+      58,
+      62
+    ],
+    "src/vers/errors.ts": [
+      2,
+      2,
+      0,
+      0
+    ],
+    "src/vers/gem.ts": [
+      32,
+      33,
+      33,
+      34
+    ],
+    "src/vers/index.ts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "src/vers/maven.ts": [
+      133,
+      139,
+      113,
+      123
+    ],
+    "src/vers/nuget.ts": [
+      36,
+      36,
+      47,
+      48
+    ],
+    "src/vers/pep440.ts": [
+      112,
+      112,
+      147,
+      152
+    ],
+    "src/vers/rpm.ts": [
+      48,
+      62,
+      56,
+      68
+    ],
+    "src/vers/schemes.ts": [
+      15,
+      15,
+      11,
+      12
+    ],
+    "src/vers/semver.ts": [
+      110,
+      110,
+      114,
+      119
+    ],
+    "src/version.ts": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "src/xeol/index.ts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "src/xeol/options.ts": [
+      34,
+      35,
+      26,
+      30
+    ],
+    "src/xeol/output.ts": [
+      31,
+      34,
+      60,
+      77
+    ],
+    "src/xeol/syft.ts": [
+      29,
+      31,
+      32,
+      43
+    ]
+  },
+  "mainCI": null,
+  "instrumentation": "istanbul-lib-instrument 6.0.3 and istanbul-lib-coverage 3.2.2. Both runs load the same instrumented dist/src files via Node registerHooks in the test workers. Counts exclude subprocesses.",
+  "mainCIEvidence": "The main CI run publishes after-tidy.json with the Node 24 check duration in the after-tidy artifact and LCOV in module-coverage.",
+  "pullRequest": "https://github.com/velella-sh/ebb/pull/2388"
+}

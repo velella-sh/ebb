@@ -1,1247 +1,1250 @@
 {
   "base": "3bd1f2050f1f6c4ecf33bd7932a7009c2066dc0d",
   "testFiles": 614,
-  "runner": "local macOS arm64, Node 22.23.1, --experimental-test-coverage --test-coverage-include=dist/src/**",
-  "failedSuites": [
-    "tests/docs-commands.test.ts"
+  "runner": "macOS arm64, Node 22.23.1, node --test --test-concurrency=5",
+  "failedSuites": [],
+  "coverageFields": [
+    "linesCovered",
+    "linesTotal",
+    "branchesCovered",
+    "branchesTotal"
   ],
-  "coverageFields": "LCOV line hits, lines found, branch hits, branches found",
   "coverage": {
     "src/api.ts": [
-      201,
-      215,
-      74,
-      76
+      93,
+      102,
+      56,
+      64
     ],
     "src/as-of.ts": [
-      170,
-      183,
       65,
-      75
+      71,
+      59,
+      74
     ],
     "src/bin.ts": [
-      55,
-      57,
-      6,
-      9
+      14,
+      28,
+      8,
+      30
     ],
     "src/bridge/grype.ts": [
-      168,
-      183,
-      15,
-      41
+      76,
+      88,
+      71,
+      118
     ],
     "src/bridge/index.ts": [
-      6,
-      6,
-      1,
-      1
+      0,
+      0,
+      0,
+      0
     ],
     "src/bridge/merge.ts": [
-      161,
-      161,
-      38,
-      45
+      68,
+      68,
+      33,
+      41
     ],
     "src/bridge/trivy.ts": [
-      90,
-      101,
-      11,
-      24
+      41,
+      48,
+      46,
+      71
     ],
     "src/bridge/types.ts": [
-      3,
-      3,
-      1,
-      1
+      0,
+      0,
+      0,
+      0
     ],
     "src/browser.ts": [
-      28,
-      28,
       2,
-      2
+      2,
+      0,
+      0
     ],
     "src/bundled-rules.ts": [
-      27,
-      27,
-      5,
-      5
-    ],
-    "src/cache-lock.ts": [
-      108,
-      118,
-      18,
-      21
-    ],
-    "src/cache-paths.ts": [
-      28,
-      32,
-      6,
-      9
-    ],
-    "src/check-all-core.ts": [
-      151,
-      151,
-      45,
-      46
-    ],
-    "src/check-all.ts": [
-      13,
-      13,
+      9,
+      9,
       1,
-      1
-    ],
-    "src/check-core.ts": [
-      355,
-      357,
-      185,
-      191
-    ],
-    "src/check.ts": [
-      13,
-      13,
-      1,
-      1
-    ],
-    "src/cjs-error.cjs": [
-      4,
-      4,
-      1,
-      1
-    ],
-    "src/cle/index.ts": [
-      236,
-      282,
-      60,
-      102
-    ],
-    "src/cli.ts": [
-      168,
-      172,
-      54,
-      57
-    ],
-    "src/cli/cache.ts": [
-      214,
-      218,
-      93,
-      95
-    ],
-    "src/cli/ci-notices.ts": [
-      19,
-      19,
-      2,
       2
     ],
+    "src/cache-lock.ts": [
+      45,
+      54,
+      17,
+      28
+    ],
+    "src/cache-paths.ts": [
+      8,
+      13,
+      6,
+      17
+    ],
+    "src/check-all-core.ts": [
+      62,
+      62,
+      21,
+      22
+    ],
+    "src/check-all.ts": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "src/check-core.ts": [
+      178,
+      179,
+      148,
+      156
+    ],
+    "src/check.ts": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "src/cjs-error.cjs": [
+      2,
+      2,
+      0,
+      0
+    ],
+    "src/cle/index.ts": [
+      122,
+      174,
+      118,
+      197
+    ],
+    "src/cli.ts": [
+      70,
+      75,
+      60,
+      63
+    ],
+    "src/cli/cache.ts": [
+      115,
+      116,
+      75,
+      80
+    ],
+    "src/cli/ci-notices.ts": [
+      4,
+      4,
+      0,
+      0
+    ],
     "src/cli/commands/as-of.ts": [
-      30,
-      36,
-      7,
-      12
+      18,
+      21,
+      9,
+      14
     ],
     "src/cli/commands/bridge.ts": [
-      72,
-      72,
-      29,
-      31
+      36,
+      37,
+      31,
+      37
     ],
     "src/cli/commands/check-all.ts": [
-      136,
-      191,
-      42,
-      48
+      68,
+      96,
+      48,
+      74
     ],
     "src/cli/commands/check.ts": [
-      40,
-      42,
-      21,
-      23
+      23,
+      24,
+      16,
+      18
     ],
     "src/cli/commands/data-status.ts": [
-      53,
-      58,
-      15,
-      21
+      18,
+      24,
+      22,
+      40
     ],
     "src/cli/commands/diff.ts": [
-      36,
-      36,
-      12,
-      12
-    ],
-    "src/cli/commands/forecast.ts": [
-      39,
-      43,
-      4,
-      6
-    ],
-    "src/cli/commands/mcp.ts": [
-      33,
-      33,
-      4,
-      5
-    ],
-    "src/cli/commands/recent.ts": [
-      27,
-      27,
-      3,
-      6
-    ],
-    "src/cli/commands/replacement.ts": [
-      24,
-      28,
-      7,
-      9
-    ],
-    "src/cli/commands/rules.ts": [
-      19,
-      23,
-      2,
-      6
-    ],
-    "src/cli/commands/sbom.ts": [
-      50,
-      50,
-      12,
-      13
-    ],
-    "src/cli/commands/sources.ts": [
-      22,
-      22,
+      18,
+      18,
       10,
       10
     ],
-    "src/cli/commands/stale.ts": [
-      22,
+    "src/cli/commands/forecast.ts": [
       24,
+      26,
+      11,
+      16
+    ],
+    "src/cli/commands/mcp.ts": [
+      13,
+      17,
       6,
       8
     ],
-    "src/cli/commands/upcoming.ts": [
-      77,
-      79,
-      27,
-      27
-    ],
-    "src/cli/commands/update.ts": [
-      74,
-      74,
-      16,
-      16
-    ],
-    "src/cli/commands/verify.ts": [
-      112,
-      112,
-      24,
-      25
-    ],
-    "src/cli/commands/versions.ts": [
-      28,
-      30,
-      8,
-      11
-    ],
-    "src/cli/confidence.ts": [
-      69,
-      69,
-      17,
-      21
-    ],
-    "src/cli/context.ts": [
-      58,
-      58,
-      1,
-      1
-    ],
-    "src/cli/contract.ts": [
-      104,
-      104,
-      31,
-      31
-    ],
-    "src/cli/errors.ts": [
-      42,
-      42,
+    "src/cli/commands/recent.ts": [
       12,
-      13
-    ],
-    "src/cli/format/color.ts": [
-      31,
-      36,
-      16,
-      17
-    ],
-    "src/cli/format/index.ts": [
-      9,
-      9,
-      1,
-      1
-    ],
-    "src/cli/format/markdown.ts": [
-      284,
-      285,
-      112,
-      113
-    ],
-    "src/cli/format/openmetrics.ts": [
-      124,
-      134,
-      24,
-      31
-    ],
-    "src/cli/format/sources.ts": [
-      118,
-      124,
-      5,
+      12,
+      10,
       14
     ],
+    "src/cli/commands/replacement.ts": [
+      12,
+      15,
+      7,
+      10
+    ],
+    "src/cli/commands/rules.ts": [
+      9,
+      12,
+      5,
+      10
+    ],
+    "src/cli/commands/sbom.ts": [
+      26,
+      27,
+      17,
+      18
+    ],
+    "src/cli/commands/sources.ts": [
+      13,
+      13,
+      8,
+      8
+    ],
+    "src/cli/commands/stale.ts": [
+      8,
+      11,
+      7,
+      12
+    ],
+    "src/cli/commands/upcoming.ts": [
+      37,
+      41,
+      30,
+      32
+    ],
+    "src/cli/commands/update.ts": [
+      26,
+      37,
+      22,
+      40
+    ],
+    "src/cli/commands/verify.ts": [
+      34,
+      42,
+      22,
+      35
+    ],
+    "src/cli/commands/versions.ts": [
+      15,
+      17,
+      10,
+      16
+    ],
+    "src/cli/confidence.ts": [
+      23,
+      23,
+      18,
+      24
+    ],
+    "src/cli/context.ts": [
+      5,
+      5,
+      0,
+      0
+    ],
+    "src/cli/contract.ts": [
+      27,
+      30,
+      6,
+      6
+    ],
+    "src/cli/errors.ts": [
+      12,
+      12,
+      12,
+      15
+    ],
+    "src/cli/format/color.ts": [
+      9,
+      13,
+      9,
+      14
+    ],
+    "src/cli/format/index.ts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "src/cli/format/markdown.ts": [
+      170,
+      171,
+      117,
+      119
+    ],
+    "src/cli/format/openmetrics.ts": [
+      70,
+      75,
+      41,
+      52
+    ],
+    "src/cli/format/sources.ts": [
+      83,
+      86,
+      49,
+      65
+    ],
     "src/cli/format/text.ts": [
-      221,
-      239,
-      73,
-      95
+      143,
+      158,
+      133,
+      168
     ],
     "src/cli/format/versions.ts": [
-      55,
-      59,
-      14,
-      20
+      29,
+      36,
+      12,
+      24
     ],
     "src/cli/format/xeol.ts": [
-      3,
-      3,
-      1,
-      1
+      0,
+      0,
+      0,
+      0
     ],
     "src/cli/help.ts": [
-      92,
-      92,
       1,
-      1
+      1,
+      0,
+      0
     ],
     "src/cli/input.ts": [
-      181,
-      181,
-      55,
-      58
+      105,
+      110,
+      96,
+      138
     ],
     "src/cli/mcp-config.ts": [
-      104,
-      104,
-      14,
-      15
+      17,
+      17,
+      10,
+      11
     ],
     "src/cli/release-log.ts": [
-      65,
-      75,
-      13,
-      15
+      30,
+      32,
+      15,
+      16
     ],
     "src/cli/severity.ts": [
-      19,
-      19,
-      5,
-      7
+      6,
+      6,
+      6,
+      9
     ],
     "src/cli/stdin.ts": [
-      9,
-      9,
-      2,
-      3
+      4,
+      4,
+      1,
+      2
     ],
     "src/compat.ts": [
-      100,
-      100,
       57,
-      62
+      59,
+      36,
+      41
     ],
     "src/confidence.ts": [
-      67,
-      67,
-      54,
-      56
+      39,
+      41,
+      42,
+      44
     ],
     "src/conformance/cli.ts": [
-      71,
-      76,
-      14,
-      19
+      32,
+      38,
+      31,
+      41
     ],
     "src/conformance/consumer.ts": [
-      68,
-      70,
-      26,
-      29
+      40,
+      41,
+      21,
+      25
     ],
     "src/conformance/producer.ts": [
-      107,
-      107,
-      56,
-      66
+      52,
+      52,
+      64,
+      76
     ],
     "src/conformance/validator.generated.mjs": [
       1,
       1,
-      425,
-      706
+      1301,
+      2597
     ],
     "src/countdown.ts": [
-      204,
-      209,
-      86,
-      88
-    ],
-    "src/create.ts": [
-      162,
-      172,
-      64,
+      97,
+      102,
+      69,
       71
     ],
+    "src/create.ts": [
+      79,
+      88,
+      71,
+      86
+    ],
     "src/data-bundle.ts": [
-      375,
-      382,
-      159,
-      174
+      179,
+      193,
+      173,
+      191
     ],
     "src/data-release-log.ts": [
-      122,
-      124,
-      41,
-      46
+      53,
+      58,
+      33,
+      37
     ],
     "src/data-signature.ts": [
-      221,
-      235,
-      73,
-      88
+      94,
+      105,
+      78,
+      98
     ],
     "src/data-source.ts": [
-      401,
-      422,
-      135,
-      152
+      190,
+      213,
+      121,
+      151
     ],
     "src/data-status.ts": [
-      106,
-      108,
-      33,
-      36
+      49,
+      49,
+      45,
+      53
     ],
     "src/data-update.ts": [
-      191,
-      191,
-      62,
-      65
+      75,
+      76,
+      67,
+      71
     ],
     "src/data-update/apply.ts": [
-      249,
-      273,
-      65,
-      75
+      105,
+      113,
+      62,
+      72
     ],
     "src/data-update/cache.ts": [
-      70,
-      78,
-      19,
-      20
+      35,
+      39,
+      8,
+      11
     ],
     "src/data-update/download.ts": [
-      184,
-      184,
-      126,
-      128
+      109,
+      109,
+      121,
+      126
     ],
     "src/data-update/types.ts": [
-      13,
-      13,
       5,
-      5
+      5,
+      3,
+      3
     ],
     "src/data-update/verify.ts": [
-      73,
-      83,
-      23,
-      28
+      34,
+      39,
+      13,
+      16
     ],
     "src/data/bundled-data.ts": [
-      66,
-      66,
       1,
-      1
+      1,
+      0,
+      0
     ],
     "src/data/bundled-loader.ts": [
-      16,
-      16,
-      2,
-      2
+      1,
+      1,
+      0,
+      0
     ],
     "src/data/ecosystems.ts": [
-      37,
-      37,
       1,
-      1
+      1,
+      0,
+      0
     ],
     "src/data/ecosystems/android.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/ci-images.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/container.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/cpp.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/dart.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/database.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/deno.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/distro.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/dotnet.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/elixir.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/github-actions.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/go.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/helm-charts.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/index.ts": [
-      58,
-      58,
       1,
-      1
+      1,
+      0,
+      0
     ],
     "src/data/ecosystems/infrastructure.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/java.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/kubernetes.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/nodejs.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/npm.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/osv.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/php.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/python.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/ruby.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/rust.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/scala.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/serverless.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/shell.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/swift.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/ecosystems/terraform.ts": [
-      11,
-      11,
-      1,
-      1
+      4,
+      4,
+      0,
+      0
     ],
     "src/data/load.ts": [
-      236,
-      241,
-      46,
-      49
+      88,
+      92,
+      39,
+      42
     ],
     "src/data/loader.ts": [
-      55,
-      57,
-      16,
-      19
+      25,
+      26,
+      12,
+      16
     ],
     "src/diff.ts": [
-      572,
-      579,
-      136,
-      147
+      277,
+      300,
+      202,
+      252
     ],
     "src/domain.ts": [
-      26,
-      26,
-      1,
-      1
+      3,
+      3,
+      0,
+      0
     ],
     "src/errors.ts": [
-      81,
-      81,
-      20,
-      22
+      21,
+      21,
+      26,
+      29
     ],
     "src/evidence-gates.ts": [
-      41,
-      41,
+      5,
+      5,
       6,
       6
     ],
     "src/export/cle.ts": [
-      127,
-      130,
-      51,
-      56
+      69,
+      71,
+      53,
+      60
     ],
     "src/export/ical.ts": [
-      169,
-      169,
-      61,
-      66
+      91,
+      93,
+      56,
+      64
     ],
     "src/forecast.ts": [
-      131,
-      131,
-      52,
-      54
+      68,
+      68,
+      38,
+      40
     ],
     "src/image-variants.ts": [
-      40,
-      40,
-      24,
-      24
+      17,
+      17,
+      14,
+      14
     ],
     "src/index-build.ts": [
-      48,
-      48,
-      11,
-      12
-    ],
-    "src/index.ts": [
-      25,
-      25,
-      2,
-      2
-    ],
-    "src/lifecycle-docs.ts": [
-      121,
-      127,
-      36,
-      42
-    ],
-    "src/lookup.ts": [
-      178,
-      178,
-      93,
-      93
-    ],
-    "src/mcp/format.ts": [
-      172,
-      182,
-      39,
-      56
-    ],
-    "src/mcp/index.ts": [
-      15,
-      15,
-      1,
-      1
-    ],
-    "src/mcp/package-meta.ts": [
-      22,
-      27,
-      2,
+      18,
+      18,
+      3,
       4
     ],
+    "src/index.ts": [
+      2,
+      2,
+      0,
+      0
+    ],
+    "src/lifecycle-docs.ts": [
+      40,
+      46,
+      33,
+      38
+    ],
+    "src/lookup.ts": [
+      74,
+      74,
+      66,
+      66
+    ],
+    "src/mcp/format.ts": [
+      70,
+      72,
+      44,
+      63
+    ],
+    "src/mcp/index.ts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "src/mcp/package-meta.ts": [
+      6,
+      8,
+      4,
+      5
+    ],
     "src/mcp/resources/upcoming.ts": [
-      85,
-      91,
-      7,
+      18,
+      20,
+      8,
       10
     ],
     "src/mcp/self-test.ts": [
-      41,
-      63,
+      16,
+      24,
       7,
-      13
+      20
     ],
     "src/mcp/server.ts": [
-      223,
-      243,
-      58,
-      67
+      90,
+      99,
+      61,
+      73
     ],
     "src/mcp/tools/check.ts": [
-      171,
-      174,
-      42,
-      46
+      49,
+      50,
+      44,
+      48
     ],
     "src/mcp/tools/check_all.ts": [
-      126,
-      128,
-      24,
-      26
+      27,
+      28,
+      29,
+      34
     ],
     "src/mcp/tools/check_install.ts": [
-      303,
-      321,
-      72,
-      82
+      135,
+      156,
+      113,
+      157
     ],
     "src/mcp/tools/diff.ts": [
-      95,
-      95,
+      16,
+      19,
       21,
       22
     ],
     "src/mcp/tools/pick_version.ts": [
-      87,
-      91,
+      15,
       17,
-      23
+      18,
+      24
     ],
     "src/mcp/tools/predict.ts": [
-      48,
-      52,
-      3,
-      7
+      8,
+      10,
+      8,
+      12
     ],
     "src/mcp/tools/replacement.ts": [
-      84,
-      84,
+      12,
+      12,
+      8,
+      8
+    ],
+    "src/mcp/tools/runtime_support.ts": [
+      6,
+      7,
+      13,
+      17
+    ],
+    "src/mcp/tools/sources.ts": [
+      12,
+      12,
+      11,
+      12
+    ],
+    "src/mcp/tools/upcoming.ts": [
+      17,
+      17,
+      17,
+      18
+    ],
+    "src/mcp/transport.ts": [
+      19,
+      21,
+      8,
+      12
+    ],
+    "src/mcp/types.ts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "src/min-support.ts": [
+      11,
+      11,
       10,
       10
     ],
-    "src/mcp/tools/runtime_support.ts": [
-      61,
-      63,
-      2,
-      6
-    ],
-    "src/mcp/tools/sources.ts": [
-      93,
-      93,
-      13,
-      14
-    ],
-    "src/mcp/tools/upcoming.ts": [
-      97,
-      97,
-      21,
-      21
-    ],
-    "src/mcp/transport.ts": [
-      41,
-      43,
-      8,
-      9
-    ],
-    "src/mcp/types.ts": [
-      3,
-      3,
-      1,
-      1
-    ],
-    "src/min-support.ts": [
-      40,
-      40,
-      12,
-      12
-    ],
     "src/openeox/index.ts": [
-      130,
-      142,
-      23,
-      44
+      65,
+      86,
+      47,
+      72
     ],
     "src/package-files.ts": [
-      50,
-      50,
-      14,
-      16
+      22,
+      24,
+      6,
+      8
     ],
     "src/packed/compact-registry.ts": [
-      36,
-      38,
-      26,
-      29
+      18,
+      21,
+      32,
+      36
     ],
     "src/packed/packed-index.ts": [
-      49,
-      49,
-      10,
-      12
+      25,
+      28,
+      7,
+      10
     ],
     "src/packed/verdict-rules.ts": [
-      9,
-      9,
+      3,
+      3,
       2,
       2
     ],
     "src/pick-version.ts": [
-      373,
-      377,
-      215,
-      232
+      214,
+      228,
+      196,
+      222
     ],
     "src/predict.ts": [
-      40,
-      40,
-      27,
-      27
+      16,
+      16,
+      17,
+      17
     ],
     "src/product-name.ts": [
-      110,
-      110,
-      44,
-      46
+      47,
+      48,
+      36,
+      38
     ],
     "src/purl-alias-data.ts": [
-      23,
-      23,
+      1,
+      1,
+      0,
+      0
+    ],
+    "src/purl-alias.ts": [
+      10,
+      10,
+      10,
+      10
+    ],
+    "src/purl.ts": [
+      188,
+      193,
+      164,
+      171
+    ],
+    "src/recent.ts": [
+      86,
+      86,
+      78,
+      84
+    ],
+    "src/registry.ts": [
+      329,
+      330,
+      395,
+      398
+    ],
+    "src/release-metadata.ts": [
+      12,
+      12,
+      11,
+      13
+    ],
+    "src/replacement-core.ts": [
+      55,
+      59,
+      50,
+      64
+    ],
+    "src/replacement.ts": [
+      1,
+      1,
+      0,
+      0
+    ],
+    "src/required.ts": [
+      3,
+      3,
       2,
       2
     ],
-    "src/purl-alias.ts": [
-      24,
-      24,
-      16,
-      16
-    ],
-    "src/purl.ts": [
-      396,
-      397,
-      205,
-      211
-    ],
-    "src/recent.ts": [
-      185,
-      185,
-      78,
-      81
-    ],
-    "src/registry.ts": [
-      635,
-      635,
-      318,
-      320
-    ],
-    "src/release-metadata.ts": [
-      38,
-      38,
-      16,
-      17
-    ],
-    "src/replacement-core.ts": [
-      102,
-      104,
-      52,
-      56
-    ],
-    "src/replacement.ts": [
-      13,
-      13,
-      1,
-      1
-    ],
-    "src/required.ts": [
-      12,
-      12,
-      4,
-      4
-    ],
     "src/result-compat.ts": [
-      147,
-      151,
-      64,
-      66
+      68,
+      71,
+      63,
+      67
     ],
     "src/result.ts": [
-      32,
-      32,
-      11,
-      11
+      12,
+      12,
+      6,
+      6
     ],
     "src/rule-guards.ts": [
-      140,
-      151,
-      58,
-      65
+      62,
+      69,
+      84,
+      93
     ],
     "src/rule-lint.ts": [
-      405,
-      424,
-      95,
-      113
+      170,
+      188,
+      93,
+      131
     ],
     "src/rule-versions.ts": [
-      127,
-      127,
-      84,
-      92
+      71,
+      76,
+      71,
+      79
     ],
     "src/rules-for-core.ts": [
-      87,
-      87,
-      55,
-      56
+      46,
+      46,
+      41,
+      43
     ],
     "src/rules-for.ts": [
-      13,
-      13,
       1,
-      1
+      1,
+      0,
+      0
     ],
     "src/sbom/check.ts": [
-      39,
-      39,
+      18,
+      18,
+      10,
+      11
+    ],
+    "src/sbom/cyclonedx.ts": [
+      66,
+      72,
+      53,
+      59
+    ],
+    "src/sbom/detect.ts": [
+      13,
+      13,
+      14,
+      17
+    ],
+    "src/sbom/index.ts": [
+      10,
+      11,
       14,
       15
     ],
-    "src/sbom/cyclonedx.ts": [
-      104,
-      111,
-      60,
-      66
-    ],
-    "src/sbom/detect.ts": [
-      24,
-      24,
-      13,
-      14
-    ],
-    "src/sbom/index.ts": [
-      24,
-      24,
-      13,
-      14
-    ],
     "src/sbom/model.ts": [
-      113,
-      116,
-      64,
-      71
+      53,
+      58,
+      62,
+      76
     ],
     "src/sbom/predictions.ts": [
-      63,
-      71,
-      12,
-      20
+      22,
+      30,
+      26,
+      35
     ],
     "src/sbom/read.ts": [
-      132,
-      136,
       64,
-      69
-    ],
-    "src/sbom/spdx-annotations.ts": [
-      149,
-      149,
-      90,
-      93
-    ],
-    "src/sbom/spdx.ts": [
-      125,
-      125,
-      69,
-      72
-    ],
-    "src/site-routes.ts": [
-      47,
-      47,
-      19,
-      19
-    ],
-    "src/sources-of.ts": [
-      229,
-      235,
-      119,
-      133
-    ],
-    "src/stale.ts": [
-      312,
-      317,
-      102,
-      107
-    ],
-    "src/successor-text.ts": [
+      68,
       55,
-      67,
-      35,
-      38
-    ],
-    "src/upcoming.ts": [
-      256,
-      264,
-      91,
-      97
-    ],
-    "src/validate/cli.ts": [
-      72,
-      87,
-      3,
-      8
-    ],
-    "src/validate/declaration.ts": [
-      60,
-      62,
-      43,
-      47
-    ],
-    "src/validate/discover.ts": [
-      103,
-      103,
-      53,
-      56
-    ],
-    "src/validate/issues.ts": [
-      13,
-      13,
-      8,
-      8
-    ],
-    "src/validate/locations.ts": [
-      69,
-      69,
-      29,
-      32
-    ],
-    "src/validate/report.ts": [
-      23,
-      23,
-      13,
-      14
-    ],
-    "src/validate/semantic.ts": [
-      112,
-      112,
-      60,
       61
     ],
+    "src/sbom/spdx-annotations.ts": [
+      69,
+      71,
+      78,
+      83
+    ],
+    "src/sbom/spdx.ts": [
+      80,
+      80,
+      76,
+      81
+    ],
+    "src/site-routes.ts": [
+      19,
+      19,
+      14,
+      14
+    ],
+    "src/sources-of.ts": [
+      106,
+      114,
+      126,
+      149
+    ],
+    "src/stale.ts": [
+      155,
+      161,
+      115,
+      124
+    ],
+    "src/successor-text.ts": [
+      29,
+      36,
+      32,
+      39
+    ],
+    "src/upcoming.ts": [
+      108,
+      114,
+      87,
+      95
+    ],
+    "src/validate/cli.ts": [
+      2,
+      41,
+      0,
+      52
+    ],
+    "src/validate/declaration.ts": [
+      31,
+      32,
+      56,
+      61
+    ],
+    "src/validate/discover.ts": [
+      56,
+      62,
+      61,
+      70
+    ],
+    "src/validate/issues.ts": [
+      5,
+      5,
+      5,
+      5
+    ],
+    "src/validate/locations.ts": [
+      39,
+      45,
+      25,
+      33
+    ],
+    "src/validate/report.ts": [
+      10,
+      10,
+      9,
+      10
+    ],
+    "src/validate/semantic.ts": [
+      70,
+      71,
+      64,
+      65
+    ],
     "src/validate/toml.ts": [
-      123,
-      123,
-      65,
-      68
+      85,
+      91,
+      76,
+      85
     ],
     "src/verify.ts": [
-      76,
-      78,
       15,
-      17
+      16,
+      16,
+      20
     ],
     "src/vers.ts": [
-      258,
-      261,
-      185,
-      185
+      159,
+      161,
+      138,
+      138
     ],
     "src/vers/apk.ts": [
-      129,
-      134,
-      64,
-      68
+      90,
+      97,
+      73,
+      83
     ],
     "src/vers/compile.ts": [
-      32,
-      32,
-      7,
-      7
-    ],
-    "src/vers/deb.ts": [
-      65,
-      65,
-      53,
-      55
-    ],
-    "src/vers/errors.ts": [
       10,
       10,
       2,
       2
     ],
+    "src/vers/deb.ts": [
+      42,
+      43,
+      58,
+      62
+    ],
+    "src/vers/errors.ts": [
+      2,
+      2,
+      0,
+      0
+    ],
     "src/vers/gem.ts": [
-      52,
-      53,
-      38,
-      40
+      32,
+      33,
+      33,
+      34
     ],
     "src/vers/index.ts": [
-      4,
-      4,
-      1,
-      1
+      0,
+      0,
+      0,
+      0
     ],
     "src/vers/maven.ts": [
-      259,
-      264,
-      125,
-      132
+      133,
+      139,
+      113,
+      123
     ],
     "src/vers/nuget.ts": [
-      59,
-      59,
-      49,
-      49
+      36,
+      36,
+      47,
+      48
     ],
     "src/vers/pep440.ts": [
-      216,
-      216,
-      153,
-      154
+      112,
+      112,
+      147,
+      152
     ],
     "src/vers/rpm.ts": [
-      83,
-      83,
-      54,
-      56
+      48,
+      62,
+      56,
+      68
     ],
     "src/vers/schemes.ts": [
-      50,
-      50,
-      13,
-      14
+      15,
+      15,
+      11,
+      12
     ],
     "src/vers/semver.ts": [
-      158,
-      158,
-      129,
-      133
+      110,
+      110,
+      114,
+      119
     ],
     "src/version.ts": [
-      8,
-      8,
       1,
-      1
+      1,
+      0,
+      0
     ],
     "src/xeol/index.ts": [
-      8,
-      8,
-      1,
-      1
+      0,
+      0,
+      0,
+      0
     ],
     "src/xeol/options.ts": [
-      71,
-      73,
-      27,
+      34,
+      35,
+      26,
       30
     ],
     "src/xeol/output.ts": [
-      117,
-      123,
-      32,
-      35
+      31,
+      34,
+      60,
+      77
     ],
     "src/xeol/syft.ts": [
-      72,
-      74,
-      23,
-      31
+      29,
+      31,
+      32,
+      43
     ]
   },
   "mainCI": {
@@ -1251,620 +1254,620 @@
     "firstJobStartToLastJobFinishSeconds": 698
   },
   "durationMs": {
-    "tests/accuracy-cli-coverage.test.ts": 1524.36,
-    "tests/accuracy/compare.test.ts": 1014.01,
-    "tests/accuracy/ebb-side.test.ts": 952.66,
-    "tests/accuracy/fetch-coverage2.test.ts": 39.72,
-    "tests/accuracy/fetch.test.ts": 17.79,
-    "tests/accuracy/issues.test.ts": 4.86,
-    "tests/accuracy/page.test.ts": 15.97,
-    "tests/action-canary/report.test.ts": 16.29,
-    "tests/action.test.ts": 6029.3,
-    "tests/agent-evals.test.ts": 10629.11,
-    "tests/agent-evals/tool-run-coverage.test.ts": 5261.59,
-    "tests/android-registry.test.ts": 17.38,
-    "tests/api-coverage.test.ts": 20.3,
-    "tests/archive-sources-coverage.test.ts": 86.23,
-    "tests/archive-sources.test.ts": 74.56,
-    "tests/archive-verify/verify.test.ts": 60.06,
-    "tests/as-of.test.ts": 1078.91,
-    "tests/badges-coverage.test.ts": 157.85,
-    "tests/badges.test.ts": 753.38,
-    "tests/bench-compare.test.ts": 144.46,
-    "tests/bin-engine.test.ts": 5859.47,
-    "tests/bridge/cli.test.ts": 9732.07,
-    "tests/bridge/examples.test.ts": 2601.68,
-    "tests/bridge/grype.test.ts": 11.66,
-    "tests/bridge/merge.test.ts": 1020.54,
-    "tests/bridge/plugin.test.ts": 1082.72,
-    "tests/bridge/trivy.test.ts": 14.72,
-    "tests/browser/browser.test.ts": 44.64,
-    "tests/bun/bun.test.ts": 12262.76,
-    "tests/bundle-v2.test.ts": 9914.11,
-    "tests/cards/output.test.ts": 13598.02,
-    "tests/cards/render.test.ts": 8.68,
-    "tests/changed-rules.test.ts": 5680.14,
-    "tests/check-all/basic.test.ts": 326.29,
-    "tests/check-all/cyclonedx.test.ts": 447.84,
-    "tests/check-all/dedupe.test.ts": 219.56,
-    "tests/check-all/docs.test.ts": 1504.11,
-    "tests/check-all/errors.test.ts": 733.04,
-    "tests/check-all/iterable.test.ts": 650.1,
-    "tests/check-all/memory.test.ts": 2312.39,
-    "tests/check-all/options.test.ts": 1143.78,
-    "tests/check-all/order.test.ts": 567.3,
-    "tests/check-all/summary.test.ts": 570.06,
-    "tests/check-sources-coverage.test.ts": 1785.27,
-    "tests/check-sources-main.test.ts": 93.96,
-    "tests/check-sources.test.ts": 2180.66,
-    "tests/check/active-data.test.ts": 1763.75,
-    "tests/check/cases.test.ts": 1773.49,
-    "tests/check/github-actions-sha.test.ts": 572.09,
-    "tests/check/invalid-version.test.ts": 567.8,
-    "tests/check/match.test.ts": 605.5,
-    "tests/check/ok.test.ts": 536.57,
-    "tests/check/options.test.ts": 538.66,
-    "tests/check/order.test.ts": 300.17,
-    "tests/check/product-name.test.ts": 642.82,
-    "tests/check/property.test.ts": 1176.33,
-    "tests/check/resolve.test.ts": 507.64,
-    "tests/check/status-contract.test.ts": 318.65,
-    "tests/check/types.test.ts": 450.72,
-    "tests/check/version-input.test.ts": 662.66,
-    "tests/check/versionless.test.ts": 289.63,
-    "tests/ci-surface-notices.test.ts": 942.69,
-    "tests/cli-cache-coverage.test.ts": 60.37,
-    "tests/cli-coverage.test.ts": 206.72,
-    "tests/cli-coverage2.test.ts": 518.8,
-    "tests/cli-format-markdown-coverage.test.ts": 71.67,
-    "tests/cli-format-openmetrics.test.ts": 455.92,
-    "tests/cli-format.test.ts": 260.2,
-    "tests/cli-golden.test.ts": 13015.83,
-    "tests/cli-mcp-config.test.ts": 12.4,
-    "tests/cli-mcp.test.ts": 302.58,
-    "tests/cli-time-golden.test.ts": 1193.76,
-    "tests/cli.test.ts": 4793.64,
-    "tests/compat/api.test.ts": 153.23,
-    "tests/compat/docs.test.ts": 981.67,
-    "tests/compat/importer.test.ts": 824.83,
-    "tests/compat/schema.test.ts": 508.71,
-    "tests/compat/vectors.test.ts": 8.38,
-    "tests/confidence-assign/assign.test.ts": 491.24,
-    "tests/confidence-coverage.test.ts": 697.35,
-    "tests/confidence.test.ts": 10.14,
-    "tests/conformance-scale.test.ts": 10617.74,
-    "tests/conformance/asset.test.ts": 7552.68,
-    "tests/conformance/consumer.test.ts": 407.59,
-    "tests/conformance/declaration.test.ts": 843.77,
-    "tests/conformance/distribution.test.ts": 315.8,
-    "tests/conformance/edges.test.ts": 1550.95,
-    "tests/conformance/producer-vectors.test.ts": 197.62,
-    "tests/conformance/producer.test.ts": 1439.39,
-    "tests/conformance/requirement-vectors.test.ts": 1219.2,
-    "tests/conformance/sbom.test.ts": 511.98,
-    "tests/conformance/self.test.ts": 624.94,
-    "tests/consumers/offing/contract.test.ts": 499.28,
-    "tests/container-registry.test.ts": 81.83,
-    "tests/contracts/cli.test.ts": 14.3,
-    "tests/contracts/diff.test.ts": 2550.47,
-    "tests/contracts/json-outputs.test.ts": 6809.56,
-    "tests/contracts/mcp.test.ts": 39.15,
-    "tests/contracts/subpaths.test.ts": 5283.87,
-    "tests/countdown-coverage2.test.ts": 17.53,
-    "tests/countdown.test.ts": 13.81,
-    "tests/coverage-actions.test.ts": 755.77,
-    "tests/coverage-badge.test.ts": 349.83,
-    "tests/coverage-report/actions-coverage.test.ts": 1686.19,
-    "tests/coverage-report/card.test.ts": 43.26,
-    "tests/coverage-report/gaps.test.ts": 14.84,
-    "tests/coverage-report/npm-full-coverage2.test.ts": 10305.56,
-    "tests/coverage-report/publish-inventory-pr-coverage.test.ts": 5201.14,
-    "tests/coverage-report/pypi-maven-full-coverage2.test.ts": 1856.77,
-    "tests/coverage-report/rank-coverage.test.ts": 3153.24,
-    "tests/coverage-report/rank.test.ts": 20.1,
-    "tests/coverage-report/refresh-actions-inventory-coverage.test.ts": 155.6,
-    "tests/coverage-report/registries-rest-coverage2.test.ts": 163.45,
-    "tests/coverage-report/report-cli-coverage.test.ts": 1626.44,
-    "tests/coverage-report/report.test.ts": 448.39,
-    "tests/coverage-report/runtimes-coverage.test.ts": 1101.2,
-    "tests/coverage-report/top-packages-coverage.test.ts": 6026.83,
-    "tests/coverage-report/top-packages-public.test.ts": 3.71,
-    "tests/coverage-report/top-packages.test.ts": 40.52,
-    "tests/coverage-runtimes.test.ts": 926.62,
-    "tests/cpp-registry.test.ts": 14.14,
-    "tests/cutoff/anthropic.test.ts": 88.67,
-    "tests/cutoff/budget.test.ts": 19.72,
-    "tests/cutoff/method.test.ts": 40.51,
-    "tests/cutoff/openai.test.ts": 29.41,
-    "tests/cutoff/public.test.ts": 5.84,
-    "tests/cutoff/questions.test.ts": 8.21,
-    "tests/cutoff/report-coverage.test.ts": 797.96,
-    "tests/cutoff/report.test.ts": 136.98,
-    "tests/cutoff/score.test.ts": 7.01,
-    "tests/data-bundle-reproducible.test.ts": 1695.35,
-    "tests/data-bundle-schema.test.ts": 77.23,
-    "tests/data-bundle.test.ts": 14127.23,
-    "tests/data-changelog-coverage.test.ts": 373.26,
-    "tests/data-changelog.test.ts": 241.85,
-    "tests/data-loader-lazy.test.ts": 96.62,
-    "tests/data-loader.test.ts": 23.46,
-    "tests/data-release-log-main-coverage.test.ts": 133.8,
-    "tests/data-release-log.test.ts": 431.55,
-    "tests/data-release-needed.test.ts": 9251.04,
-    "tests/data-release-notes.test.ts": 225.1,
-    "tests/data-release-workflow.test.ts": 5299.09,
-    "tests/data-signature.test.ts": 28.78,
-    "tests/data-source.test.ts": 4158.27,
-    "tests/data-status.test.ts": 390.01,
-    "tests/data-update-coverage.test.ts": 2599.62,
-    "tests/data-update-coverage2.test.ts": 16207.21,
-    "tests/data-update.test.ts": 96405.99,
-    "tests/dataset-export.test.ts": 2489.76,
-    "tests/deadline-audit/audit.test.ts": 203.48,
-    "tests/deadline-audit/verified-dates.test.ts": 671.06,
-    "tests/deadline-coverage.test.ts": 75.65,
-    "tests/declared-badge.test.ts": 23.9,
-    "tests/declared-directory.test.ts": 99.98,
-    "tests/declared/directory.test.ts": 29.27,
-    "tests/declared/draft.test.ts": 124.91,
-    "tests/declared/find-candidates.test.ts": 397.23,
-    "tests/declared/outreach-status.test.ts": 8.31,
-    "tests/declared/public-directory.test.ts": 9.72,
-    "tests/deno/deno.test.ts": 10489.47,
-    "tests/diff-coverage.test.ts": 21.17,
-    "tests/diff.test.ts": 559.62,
-    "tests/docs-commands.test.ts": 164230.55,
-    "tests/docs-examples/inventory.test.ts": 8.03,
-    "tests/docs-examples/json.test.ts": 92.49,
-    "tests/docs-examples/library.test.ts": 4765.95,
-    "tests/docs-examples/numbers.test.ts": 275.67,
-    "tests/docs-examples/refs.test.ts": 20.9,
-    "tests/docs-examples/terminal.test.ts": 5424.84,
-    "tests/docs-importers.test.ts": 270.36,
-    "tests/docs-inventory.test.ts": 178.65,
-    "tests/docs-mcp.test.ts": 3724.46,
-    "tests/docs-redirects.test.ts": 53.38,
-    "tests/dotnet-registry.test.ts": 338.95,
-    "tests/edge/edge.test.ts": 4885.83,
-    "tests/eoldate-compat/generate.test.ts": 28.76,
-    "tests/eoldate-compat/ids.test.ts": 13.06,
-    "tests/eoldate-compat/shape.test.ts": 13230.38,
-    "tests/errors/codes.test.ts": 6.75,
-    "tests/errors/compat-errors.test.ts": 639.45,
-    "tests/errors/date-errors.test.ts": 4.75,
-    "tests/errors/docs.test.ts": 8.24,
-    "tests/errors/no-plain-throw.test.ts": 984.81,
-    "tests/errors/package-files-errors.test.ts": 9.66,
-    "tests/errors/reachable.test.ts": 539.07,
-    "tests/errors/required-errors.test.ts": 19.63,
-    "tests/errors/surfaces.test.ts": 755.84,
-    "tests/errors/tarball.test.ts": 8511.52,
-    "tests/examples.test.ts": 3702.73,
-    "tests/explorer.test.ts": 6.15,
-    "tests/export-cle.test.ts": 170.09,
-    "tests/export-ical-validate.test.ts": 12865.84,
-    "tests/export-ical.test.ts": 24.17,
-    "tests/export-openeox.test.ts": 8.18,
-    "tests/exports/api-audit.test.ts": 6377.02,
-    "tests/exports/cjs.test.ts": 45.96,
-    "tests/exports/conventions.test.ts": 6366.14,
-    "tests/exports/deprecations.test.ts": 19701.17,
-    "tests/exports/identity.test.ts": 899.63,
-    "tests/exports/legacy.test.ts": 102.09,
-    "tests/exports/pack.test.ts": 28160.12,
-    "tests/exports/readme.test.ts": 3828.92,
-    "tests/exports/root.test.ts": 334.32,
-    "tests/extended-support/check.test.ts": 10.61,
-    "tests/extended-support/format.test.ts": 342.63,
-    "tests/extended-support/schema.test.ts": 168.39,
-    "tests/flaky.test.ts": 22.54,
-    "tests/forecast.test.ts": 961.53,
-    "tests/freshness.test.ts": 403.74,
-    "tests/gaps-to-rules/stale.test.ts": 9.01,
-    "tests/gaps-to-rules/tarball.test.ts": 9126.27,
-    "tests/go-top-coverage.test.ts": 794.65,
-    "tests/growth-snapshot.test.ts": 201.28,
-    "tests/helm-charts-registry.test.ts": 109.15,
-    "tests/helm-deprecated-coverage.test.ts": 248.02,
-    "tests/image-variants/codenames.test.ts": 145.23,
-    "tests/image-variants/importer.test.ts": 287.28,
-    "tests/image-variants/vectors.test.ts": 1667.72,
-    "tests/importers/actions-archived.test.ts": 65.26,
-    "tests/importers/actions-retirement-review.test.ts": 40.74,
-    "tests/importers/actions-top-coverage2.test.ts": 22.45,
-    "tests/importers/actions-top.test.ts": 14.14,
-    "tests/importers/adopt.test.ts": 7.47,
-    "tests/importers/android-1.test.ts": 163.89,
-    "tests/importers/candidate-issues-args.test.ts": 60.24,
-    "tests/importers/candidate-issues-gh.test.ts": 2346.91,
-    "tests/importers/candidate-issues.test.ts": 53.45,
-    "tests/importers/canonical.test.ts": 83.71,
-    "tests/importers/ci-images-1.test.ts": 17.9,
-    "tests/importers/ci-images-skips.test.ts": 13.96,
-    "tests/importers/cle.test.ts": 314.09,
-    "tests/importers/container-official-images.test.ts": 36.16,
-    "tests/importers/container-tags.test.ts": 1833.59,
-    "tests/importers/cpp-1.test.ts": 27.92,
-    "tests/importers/dart-1.test.ts": 30.69,
-    "tests/importers/database-1.test.ts": 41.3,
-    "tests/importers/database-2.test.ts": 31.57,
-    "tests/importers/declared-coverage.test.ts": 11.33,
-    "tests/importers/declared-discover-live-coverage.test.ts": 3825.74,
-    "tests/importers/declared-discover.test.ts": 146.14,
-    "tests/importers/declared-drafts.test.ts": 45.81,
-    "tests/importers/declared-index.test.ts": 719.59,
-    "tests/importers/declared-npm.test.ts": 10.19,
-    "tests/importers/declared-pypi.test.ts": 26.44,
-    "tests/importers/declared-run.test.ts": 9873.94,
-    "tests/importers/declared-validate.test.ts": 16.26,
-    "tests/importers/diff.test.ts": 679.03,
-    "tests/importers/disagreements.test.ts": 26.81,
-    "tests/importers/distro-packages.test.ts": 114.88,
-    "tests/importers/distros-coverage2.test.ts": 9.69,
-    "tests/importers/distros.test.ts": 8.09,
-    "tests/importers/dotnet-2.test.ts": 134.42,
-    "tests/importers/dotnet.test.ts": 250.08,
-    "tests/importers/endoflife.test.ts": 59.2,
-    "tests/importers/freshness.test.ts": 1777.16,
-    "tests/importers/github-actions.test.ts": 833.39,
-    "tests/importers/go-1.test.ts": 44.47,
-    "tests/importers/go-2.test.ts": 81.38,
-    "tests/importers/go-ranked.test.ts": 181.4,
-    "tests/importers/go-replacement.test.ts": 13.32,
-    "tests/importers/go-retract.test.ts": 11.46,
-    "tests/importers/go-top.test.ts": 24.08,
-    "tests/importers/html.test.ts": 10.39,
-    "tests/importers/image-variants-coverage.test.ts": 127.03,
-    "tests/importers/java-1.test.ts": 54.18,
-    "tests/importers/java-2.test.ts": 110.53,
-    "tests/importers/k8s-helm-removals.test.ts": 225.05,
-    "tests/importers/kit/checkpoint.test.ts": 174.17,
-    "tests/importers/kit/http.test.ts": 24.51,
-    "tests/importers/kit/manifest.test.ts": 844.4,
-    "tests/importers/kubernetes-1.test.ts": 88.02,
-    "tests/importers/kubernetes-2.test.ts": 38.78,
-    "tests/importers/managed-versions.test.ts": 864.59,
-    "tests/importers/manual-audit-coverage2.test.ts": 300.06,
-    "tests/importers/manual-audit.test.ts": 640.31,
-    "tests/importers/nodejs.test.ts": 39.53,
-    "tests/importers/npm-cache.test.ts": 28.67,
-    "tests/importers/npm-candidates.test.ts": 5.22,
-    "tests/importers/npm-cli-coverage.test.ts": 28259.91,
-    "tests/importers/npm-coverage.test.ts": 23.1,
-    "tests/importers/npm-evidence-coverage2.test.ts": 797.76,
-    "tests/importers/npm-evidence.test.ts": 301.79,
-    "tests/importers/npm-ranked-review.test.ts": 275.3,
-    "tests/importers/npm-replacement.test.ts": 12.94,
-    "tests/importers/npm-top.test.ts": 26.84,
-    "tests/importers/npm-versions.test.ts": 21.44,
-    "tests/importers/npm.test.ts": 309.48,
-    "tests/importers/nuget-catalog.test.ts": 18.14,
-    "tests/importers/nuget-deprecation.test.ts": 356.12,
-    "tests/importers/nuget-evidence.test.ts": 16670.52,
-    "tests/importers/nuget-review.test.ts": 93.43,
-    "tests/importers/nuget-top.test.ts": 1335.13,
-    "tests/importers/osv.test.ts": 34.13,
-    "tests/importers/packagist-list.test.ts": 8.74,
-    "tests/importers/packagist-top.test.ts": 31.39,
-    "tests/importers/php-1.test.ts": 31.66,
-    "tests/importers/php-2.test.ts": 19.33,
-    "tests/importers/pr-body.test.ts": 341.74,
-    "tests/importers/promote.test.ts": 5363.85,
-    "tests/importers/pypi-audit-coverage2.test.ts": 25.97,
-    "tests/importers/pypi-http-coverage2.test.ts": 37.71,
-    "tests/importers/pypi-inactive.test.ts": 548.08,
-    "tests/importers/pypi-review.test.ts": 349.17,
-    "tests/importers/pypi-top.test.ts": 12.31,
-    "tests/importers/pypi.test.ts": 1893.74,
-    "tests/importers/python.test.ts": 41.52,
-    "tests/importers/recording.test.ts": 1622.0,
-    "tests/importers/registry-evidence-coverage2.test.ts": 2480.85,
-    "tests/importers/replay.test.ts": 1520.75,
-    "tests/importers/ruby-1.test.ts": 34.62,
-    "tests/importers/run-coverage.test.ts": 3405.32,
-    "tests/importers/run-coverage2.test.ts": 2754.49,
-    "tests/importers/run-main.test.ts": 998.88,
-    "tests/importers/runner-images.test.ts": 37.41,
-    "tests/importers/runner.test.ts": 4124.78,
-    "tests/importers/rust.test.ts": 33.54,
-    "tests/importers/rustsec.test.ts": 12.05,
-    "tests/importers/serverless-1-edges.test.ts": 9.98,
-    "tests/importers/serverless-1.test.ts": 31.85,
-    "tests/importers/serverless-2.test.ts": 27.78,
-    "tests/importers/shell-1.test.ts": 30.69,
-    "tests/importers/swift-1.test.ts": 112.99,
-    "tests/importers/terraform-1.test.ts": 41.13,
-    "tests/importers/terraform-2.test.ts": 18.95,
-    "tests/importers/terraform-3.test.ts": 16.38,
-    "tests/importers/terraform-schema-diff.test.ts": 11.69,
-    "tests/importers/terraform-schema.test.ts": 8.65,
-    "tests/importers/vendor-page.test.ts": 14.71,
-    "tests/index-build.test.ts": 7.56,
-    "tests/inventory-pr.test.ts": 1143.87,
-    "tests/java-registry.test.ts": 66.37,
-    "tests/kubernetes-gates-coverage.test.ts": 325.37,
-    "tests/kubernetes-registry.test.ts": 236.53,
-    "tests/lazy-data.test.ts": 1705.0,
-    "tests/legacy-bundles.test.ts": 1645.2,
-    "tests/lifecycle-format-spec.test.ts": 1192.91,
-    "tests/lifecycle-helpers.test.ts": 187.79,
-    "tests/lifecycle-read-packed.test.ts": 6993.58,
-    "tests/lifecycle-read.test.ts": 21.25,
-    "tests/llms-txt.test.ts": 785.95,
-    "tests/lookup-coverage.test.ts": 1217.16,
-    "tests/lookup.test.ts": 952.68,
-    "tests/markdown-links.test.ts": 99.51,
-    "tests/mcp-start-bench.test.ts": 12.06,
-    "tests/mcp/as-of.test.ts": 782.86,
-    "tests/mcp/check.test.ts": 846.95,
-    "tests/mcp/check_all.test.ts": 769.57,
-    "tests/mcp/check_install.test.ts": 362.57,
-    "tests/mcp/confidence.test.ts": 1064.15,
-    "tests/mcp/consistency.test.ts": 1320.48,
-    "tests/mcp/contract.test.ts": 14.07,
-    "tests/mcp/descriptions.test.ts": 19.48,
-    "tests/mcp/diff.test.ts": 651.99,
-    "tests/mcp/e2e.test.ts": 2002.85,
-    "tests/mcp/evidence.test.ts": 506.35,
-    "tests/mcp/hint.test.ts": 457.88,
-    "tests/mcp/no-network.test.ts": 1006.04,
-    "tests/mcp/packed.test.ts": 8385.94,
-    "tests/mcp/pick_version.test.ts": 649.99,
-    "tests/mcp/provenance.test.ts": 521.45,
-    "tests/mcp/registry-manifest.test.ts": 76.25,
-    "tests/mcp/replacement.test.ts": 187.19,
-    "tests/mcp/scorecard-public.test.ts": 4.42,
-    "tests/mcp/self-test.test.ts": 301.1,
-    "tests/mcp/sources.test.ts": 248.58,
-    "tests/mcp/stdio-process.test.ts": 680.29,
-    "tests/mcp/stdio-wait.test.ts": 51.25,
-    "tests/mcp/stdio.test.ts": 137.11,
-    "tests/mcp/unknown.test.ts": 541.26,
-    "tests/mcp/upcoming-tool.test.ts": 381.46,
-    "tests/mcp/upcoming.test.ts": 471.57,
-    "tests/new-rule/check.test.ts": 859.6,
-    "tests/new-rule/new-rule-source-coverage.test.ts": 15.36,
-    "tests/new-rule/tool.test.ts": 4199.8,
-    "tests/new-rule/triage.test.ts": 8.46,
-    "tests/npm-deprecated-coverage.test.ts": 443.4,
-    "tests/offline/no-network.test.ts": 816.78,
-    "tests/pack-compact.test.ts": 26066.2,
-    "tests/pack-routes-coverage.test.ts": 199.86,
-    "tests/package-diet/groups.test.ts": 21.14,
-    "tests/package-diet/helm-charts.test.ts": 10602.4,
-    "tests/package-diet/offline.test.ts": 8927.58,
-    "tests/package-diet/published.test.ts": 4734.85,
-    "tests/package-diet/size-coverage.test.ts": 23460.33,
-    "tests/package-diet/staging.test.ts": 10913.17,
-    "tests/packed-check-statuses.test.ts": 7087.07,
-    "tests/packed-ci-surfaces.test.ts": 8359.45,
-    "tests/packed-legacy-bundles.test.ts": 8428.54,
-    "tests/packed-pep440.test.ts": 7221.85,
-    "tests/packed-runtime-lines.test.ts": 7425.86,
-    "tests/packed-trail.test.ts": 22351.91,
-    "tests/perf-check.test.ts": 239.88,
-    "tests/pick-version/as-of.test.ts": 874.56,
-    "tests/pick-version/coverage.test.ts": 963.78,
-    "tests/pick-version/lines.test.ts": 595.37,
-    "tests/pick-version/lts-only.test.ts": 536.26,
-    "tests/pick-version/recommend.test.ts": 707.02,
-    "tests/pick-version/signature.test.ts": 251.93,
-    "tests/pipeline/cadence.test.ts": 11.31,
-    "tests/pipeline/collect.test.ts": 49.25,
-    "tests/pipeline/fixes.test.ts": 36.26,
-    "tests/pipeline/repair.test.ts": 14.44,
-    "tests/pipeline/report.test.ts": 8.09,
-    "tests/pipeline/rerun.test.ts": 6.59,
-    "tests/pipeline/summary.test.ts": 8.84,
-    "tests/pre-commit/hook.test.ts": 508.77,
-    "tests/pre-commit/manifest.test.ts": 10.61,
-    "tests/precision/page.test.ts": 17.51,
-    "tests/precision/route.test.ts": 899.91,
-    "tests/precision/sample.test.ts": 897.13,
-    "tests/precision/verify-registry.test.ts": 8.38,
-    "tests/precision/verify-vendor.test.ts": 1113.02,
-    "tests/predict/models.test.ts": 110.96,
-    "tests/predict/route-catalogue.test.ts": 306.57,
-    "tests/predict/surfaces.test.ts": 11403.35,
-    "tests/predict/vectors.test.ts": 448.53,
-    "tests/provenance.test.ts": 240.56,
-    "tests/purl-alias/aliases.test.ts": 1443.76,
-    "tests/purl-alias/endoflife-coverage.test.ts": 4465.1,
-    "tests/purl-alias/identity.test.ts": 1714.85,
-    "tests/purl-alias/public.test.ts": 5434.49,
-    "tests/purl-alias/reverse.test.ts": 365.81,
-    "tests/purl-audit-coverage2.test.ts": 1733.61,
-    "tests/purl-audit.test.ts": 337.5,
-    "tests/purl-migrate.test.ts": 159549.63,
-    "tests/purl.test.ts": 19.01,
-    "tests/purl/errors.test.ts": 16.13,
-    "tests/purl/roundtrip.test.ts": 79.56,
-    "tests/purl/spec.test.ts": 62.86,
-    "tests/quickstart/cli-lazy.test.ts": 739.31,
-    "tests/quickstart/lazy-ecosystem.test.ts": 1866.69,
-    "tests/quickstart/quickstart-time-coverage.test.ts": 3050.19,
-    "tests/quickstart/render.test.ts": 5.28,
-    "tests/quickstart/startup-trace.test.ts": 372.68,
-    "tests/recent-coverage.test.ts": 296.56,
-    "tests/recent.test.ts": 369.42,
-    "tests/registry-cache.test.ts": 132.06,
-    "tests/registry-coverage.test.ts": 35.12,
-    "tests/registry-v2-schema.test.ts": 568.93,
-    "tests/release-lines/audit.test.ts": 4.1,
-    "tests/release-lines/registry.test.ts": 656.88,
-    "tests/release-metadata/release-metadata.test.ts": 93.51,
-    "tests/release/accept.test.ts": 10.59,
-    "tests/release/prepare.test.ts": 17.73,
-    "tests/release/ready.test.ts": 11.08,
-    "tests/release/record.test.ts": 18.26,
-    "tests/release/rollback.test.ts": 6.05,
-    "tests/release/workflows.test.ts": 40.68,
-    "tests/renovate/behaviour.test.ts": 3.84,
-    "tests/renovate/determinism.test.ts": 2192.73,
-    "tests/renovate/feed-consistency.test.ts": 2242.36,
-    "tests/renovate/feed.test.ts": 21.86,
-    "tests/renovate/preset.test.ts": 13.69,
-    "tests/renovate/upstream-example.test.ts": 4.87,
-    "tests/renovate/weekly-alert.test.ts": 44.55,
-    "tests/repo-scan/public.test.ts": 7.04,
-    "tests/repo-scan/report.test.ts": 69.89,
-    "tests/repo-scan/run.test.ts": 3.69,
-    "tests/repo-scan/select-coverage.test.ts": 4800.39,
-    "tests/repo-scan/select.test.ts": 14.62,
-    "tests/result-v1-schema.test.ts": 804.97,
-    "tests/result/compat.test.ts": 2614.03,
-    "tests/result/days-left.test.ts": 925.84,
-    "tests/result/docs.test.ts": 52.61,
-    "tests/result/match-evidence.test.ts": 2596.89,
-    "tests/result/schema.test.ts": 1689.6,
-    "tests/result/stability.test.ts": 35.59,
-    "tests/result/status.test.ts": 7.4,
-    "tests/reverify-coverage2.test.ts": 6421.3,
-    "tests/reverify.test.ts": 428.77,
-    "tests/review-trail/pack.test.ts": 9790.17,
-    "tests/review-trail/review-trail-coverage.test.ts": 826.15,
-    "tests/review-trail/write.test.ts": 51.36,
-    "tests/rule-cases.test.ts": 4960.7,
-    "tests/rule-checks/archive.test.ts": 20.24,
-    "tests/rule-checks/claim-coverage2.test.ts": 30.24,
-    "tests/rule-checks/confidence.test.ts": 11.39,
-    "tests/rule-checks/deadline.test.ts": 3.8,
-    "tests/rule-checks/identity.test.ts": 1587.88,
-    "tests/rule-checks/machine-gates.test.ts": 20699.22,
-    "tests/rule-checks/release-lines.test.ts": 12.68,
-    "tests/rule-checks/run-coverage2.test.ts": 3101.01,
-    "tests/rule-checks/second-source.test.ts": 11.26,
-    "tests/rule-checks/successor-registry.test.ts": 18.5,
-    "tests/rule-checks/successor.test.ts": 6.72,
-    "tests/rule-checks/trail.test.ts": 6.44,
-    "tests/rule-checks/vendor-coverage2.test.ts": 22.56,
-    "tests/rule-lint.test.ts": 973.96,
-    "tests/rules-for/basic.test.ts": 924.17,
-    "tests/rules-for/docs.test.ts": 1833.46,
-    "tests/rules-for/filter.test.ts": 2394.15,
-    "tests/rules-for/many-rules.test.ts": 679.22,
-    "tests/rules-for/no-replacement.test.ts": 3106.49,
-    "tests/rules-for/no-rules.test.ts": 499.89,
-    "tests/rules-for/order.test.ts": 3521.58,
-    "tests/rules-for/replacement-purl.test.ts": 2102.79,
-    "tests/rules-for/replacement.test.ts": 529.26,
-    "tests/runtime-new-rule-cases.test.ts": 130.65,
-    "tests/rust-registry.test.ts": 12.28,
-    "tests/safety/budget.test.ts": 12.76,
-    "tests/safety/importer-coverage2.test.ts": 5679.96,
-    "tests/safety/policy.test.ts": 52.59,
-    "tests/safety/precision-gate.test.ts": 3.61,
-    "tests/safety/revert.test.ts": 1424.28,
-    "tests/safety/workflow-coverage.test.ts": 6261.27,
-    "tests/sbom/cli.test.ts": 484.75,
-    "tests/sbom/cyclonedx.test.ts": 304.5,
-    "tests/sbom/packed.test.ts": 5705.45,
-    "tests/sbom/read.test.ts": 427.09,
-    "tests/sbom/scoped.test.ts": 132.42,
-    "tests/sbom/spdx.test.ts": 428.59,
-    "tests/sbom/validate.test.ts": 1053.83,
-    "tests/schema-evolution/baseline.test.ts": 2679.53,
-    "tests/schema-evolution/diff.test.ts": 175.18,
-    "tests/schema-evolution/end-to-end.test.ts": 8001.87,
-    "tests/schema-evolution/register.test.ts": 49.95,
-    "tests/schemas/registry-lifecycle.test.ts": 3264.35,
-    "tests/schemas/types.test.ts": 33879.14,
-    "tests/schemas/v2-compat.test.ts": 545.16,
-    "tests/scorecard/osv-config.test.ts": 30.5,
-    "tests/scorecard/release-signatures-cli-coverage.test.ts": 5111.39,
-    "tests/scorecard/release-signatures-coverage2.test.ts": 4346.38,
-    "tests/scorecard/release-signatures.test.ts": 7.45,
-    "tests/scorecard/watch-cli-coverage.test.ts": 1089.12,
-    "tests/scorecard/watch.test.ts": 122.96,
-    "tests/serverless-registry.test.ts": 39.67,
-    "tests/sha-tags.test.ts": 17.0,
-    "tests/site-data-compat.test.ts": 5784.92,
-    "tests/site-data-signed.test.ts": 510.43,
-    "tests/site-data.test.ts": 73643.89,
-    "tests/site-data/release-coverage2.test.ts": 19.29,
-    "tests/site-data/validate-coverage.test.ts": 334.11,
-    "tests/site-feeds.test.ts": 5.82,
-    "tests/site-metadata.test.ts": 6.72,
-    "tests/size.test.ts": 2113.59,
-    "tests/skills/claude-plugin.test.ts": 17.35,
-    "tests/skills/docs-nav.test.ts": 10.2,
-    "tests/skills/skill-md.test.ts": 7.45,
-    "tests/skills/skills-sh.test.ts": 9.95,
-    "tests/skills/trigger.test.ts": 11.99,
-    "tests/software-release-workflow.test.ts": 52.14,
-    "tests/source-date.test.ts": 12.66,
-    "tests/source-heal/archive.test.ts": 36.47,
-    "tests/source-heal/index-coverage.test.ts": 23.38,
-    "tests/source-heal/pr.test.ts": 4.04,
-    "tests/source-heal/relocate.test.ts": 29.72,
-    "tests/source-independence/independence-coverage.test.ts": 205.62,
-    "tests/source-independence/independence.test.ts": 7.64,
-    "tests/sources-of.test.ts": 537.52,
-    "tests/spec/requirements.test.ts": 398.95,
-    "tests/stale.test.ts": 20.39,
-    "tests/static-api-compat.test.ts": 5759.66,
-    "tests/static-api-smoke/smoke-coverage.test.ts": 11134.15,
-    "tests/static-api.test.ts": 94176.43,
-    "tests/static-api/legacy-paths.test.ts": 26009.04,
-    "tests/subpaths.test.ts": 621.64,
-    "tests/successors/audit.test.ts": 418.66,
-    "tests/successors/coverage.test.ts": 59.69,
-    "tests/successors/no-successor.test.ts": 239.43,
-    "tests/successors/successors-audit-cli-coverage.test.ts": 352.73,
-    "tests/successors/verified-replacements.test.ts": 426.27,
-    "tests/symbol-rules-count.test.ts": 56.14,
-    "tests/thin-registries/decisions.test.ts": 638.05,
-    "tests/thin-registries/expected.test.ts": 1079.91,
-    "tests/thin-registries/subpaths.test.ts": 666.01,
-    "tests/thin-registries/tarball.test.ts": 13450.14,
-    "tests/tide-archive.test.ts": 4.32,
-    "tests/tide-report-coverage.test.ts": 1200.47,
-    "tests/tide-report.test.ts": 111.49,
-    "tests/tools-markdown-coverage.test.ts": 1050.14,
-    "tests/transitions.test.ts": 4.06,
-    "tests/upcoming.test.ts": 1135.4,
-    "tests/upgrade-rules/api-rules.test.ts": 398.54,
-    "tests/upgrade-rules/schema.test.ts": 506.5,
-    "tests/upgrade-rules/vectors.test.ts": 262.81,
-    "tests/validate/action.test.ts": 554.26,
-    "tests/validate/declaration.test.ts": 10.97,
-    "tests/validate/discover.test.ts": 121.52,
-    "tests/validate/document.test.ts": 1347.63,
-    "tests/validate/report.test.ts": 1133.68,
-    "tests/validate/schema-agreement.test.ts": 424.59,
-    "tests/validate/semantic.test.ts": 13.74,
-    "tests/validate/toml.test.ts": 12.48,
-    "tests/vendor-drift/propose-coverage.test.ts": 330.21,
-    "tests/vendor-drift/vendor-drift.test.ts": 8760.36,
-    "tests/verify.test.ts": 7105.06,
-    "tests/vers-maven.test.ts": 37.62,
-    "tests/vers-nuget-gem.test.ts": 13.89,
-    "tests/vers-pep440.test.ts": 34.81,
-    "tests/vers-semver.test.ts": 42.04,
-    "tests/vers.test.ts": 42.69,
-    "tests/vers/compile.test.ts": 11.87,
-    "tests/vers/distro-schemes.test.ts": 12.68,
-    "tests/vers/docs.test.ts": 379.41,
-    "tests/vers/errors.test.ts": 71.22,
-    "tests/vers/no-semver-dep.test.ts": 210.19,
-    "tests/vers/normalisation.test.ts": 12.44,
-    "tests/vers/not-equal.test.ts": 34.77,
-    "tests/vers/pep440-specifiers.test.ts": 547.2,
-    "tests/vers/roundtrip.test.ts": 177.61,
-    "tests/vers/schemes.test.ts": 7.31,
-    "tests/vers/semver-native.test.ts": 37.49,
-    "tests/vers/semver-parity.test.ts": 11172.58,
-    "tests/vers/spec.test.ts": 53.53,
-    "tests/vers/star-empty.test.ts": 75.11,
-    "tests/version.test.ts": 10.8,
-    "tests/workflow-scan.test.ts": 4132.91,
-    "tests/workflows.test.ts": 1999.35,
-    "tests/xeol-compat/example.test.ts": 601.27,
-    "tests/xeol-compat/golden.test.ts": 168.35,
-    "tests/xeol-compat/options.test.ts": 94.79,
-    "tests/xeol-compat/output.test.ts": 29.94,
-    "tests/xeol-compat/syft.test.ts": 7.48,
-    "tests/zero-dependencies.test.ts": 1246.76
+    "tests/accuracy-cli-coverage.test.ts": 567.57,
+    "tests/accuracy/compare.test.ts": 378.29,
+    "tests/accuracy/ebb-side.test.ts": 362.59,
+    "tests/accuracy/fetch-coverage2.test.ts": 26.07,
+    "tests/accuracy/fetch.test.ts": 14.45,
+    "tests/accuracy/issues.test.ts": 4.25,
+    "tests/accuracy/page.test.ts": 12.39,
+    "tests/action-canary/report.test.ts": 6.35,
+    "tests/action.test.ts": 1755.28,
+    "tests/agent-evals.test.ts": 4242.03,
+    "tests/agent-evals/tool-run-coverage.test.ts": 3672.52,
+    "tests/android-registry.test.ts": 21.06,
+    "tests/api-coverage.test.ts": 12.45,
+    "tests/archive-sources-coverage.test.ts": 62.14,
+    "tests/archive-sources.test.ts": 34.97,
+    "tests/archive-verify/verify.test.ts": 33.98,
+    "tests/as-of.test.ts": 474.78,
+    "tests/badges-coverage.test.ts": 171.1,
+    "tests/badges.test.ts": 399.68,
+    "tests/bench-compare.test.ts": 128.65,
+    "tests/bin-engine.test.ts": 2800.94,
+    "tests/bridge/cli.test.ts": 2929.61,
+    "tests/bridge/examples.test.ts": 1495.56,
+    "tests/bridge/grype.test.ts": 4.62,
+    "tests/bridge/merge.test.ts": 254.88,
+    "tests/bridge/plugin.test.ts": 729.78,
+    "tests/bridge/trivy.test.ts": 15.47,
+    "tests/browser/browser.test.ts": 15.57,
+    "tests/bun/bun.test.ts": 4840.27,
+    "tests/bundle-v2.test.ts": 4134.43,
+    "tests/cards/output.test.ts": 6256.66,
+    "tests/cards/render.test.ts": 7.07,
+    "tests/changed-rules.test.ts": 2951.82,
+    "tests/check-all/basic.test.ts": 172.29,
+    "tests/check-all/cyclonedx.test.ts": 367.47,
+    "tests/check-all/dedupe.test.ts": 148.66,
+    "tests/check-all/docs.test.ts": 668.13,
+    "tests/check-all/errors.test.ts": 333.8,
+    "tests/check-all/iterable.test.ts": 511.27,
+    "tests/check-all/memory.test.ts": 938.53,
+    "tests/check-all/options.test.ts": 657.32,
+    "tests/check-all/order.test.ts": 397.75,
+    "tests/check-all/summary.test.ts": 422.32,
+    "tests/check-sources-coverage.test.ts": 1447.91,
+    "tests/check-sources-main.test.ts": 46.35,
+    "tests/check-sources.test.ts": 2246.58,
+    "tests/check/active-data.test.ts": 1861.97,
+    "tests/check/cases.test.ts": 2051.05,
+    "tests/check/github-actions-sha.test.ts": 969.28,
+    "tests/check/invalid-version.test.ts": 843.69,
+    "tests/check/match.test.ts": 859.78,
+    "tests/check/ok.test.ts": 775.91,
+    "tests/check/options.test.ts": 724.23,
+    "tests/check/order.test.ts": 400.71,
+    "tests/check/product-name.test.ts": 1153.99,
+    "tests/check/property.test.ts": 1852.16,
+    "tests/check/resolve.test.ts": 1068.7,
+    "tests/check/status-contract.test.ts": 611.22,
+    "tests/check/types.test.ts": 1013.11,
+    "tests/check/version-input.test.ts": 824.58,
+    "tests/check/versionless.test.ts": 576.69,
+    "tests/ci-surface-notices.test.ts": 770.66,
+    "tests/cli-cache-coverage.test.ts": 21.88,
+    "tests/cli-coverage.test.ts": 308.8,
+    "tests/cli-coverage2.test.ts": 926.07,
+    "tests/cli-format-markdown-coverage.test.ts": 140.16,
+    "tests/cli-format-openmetrics.test.ts": 731.63,
+    "tests/cli-format.test.ts": 376.9,
+    "tests/cli-golden.test.ts": 10548.79,
+    "tests/cli-mcp-config.test.ts": 6.77,
+    "tests/cli-mcp.test.ts": 232.9,
+    "tests/cli-time-golden.test.ts": 1003.95,
+    "tests/cli.test.ts": 3042.13,
+    "tests/compat/api.test.ts": 199.66,
+    "tests/compat/docs.test.ts": 589.09,
+    "tests/compat/importer.test.ts": 799.91,
+    "tests/compat/schema.test.ts": 323.93,
+    "tests/compat/vectors.test.ts": 12.24,
+    "tests/confidence-assign/assign.test.ts": 269.55,
+    "tests/confidence-coverage.test.ts": 710.1,
+    "tests/confidence.test.ts": 7.85,
+    "tests/conformance-scale.test.ts": 13066.75,
+    "tests/conformance/asset.test.ts": 8641.74,
+    "tests/conformance/consumer.test.ts": 392.47,
+    "tests/conformance/declaration.test.ts": 374.24,
+    "tests/conformance/distribution.test.ts": 285.45,
+    "tests/conformance/edges.test.ts": 1086.18,
+    "tests/conformance/producer-vectors.test.ts": 311.04,
+    "tests/conformance/producer.test.ts": 1619.85,
+    "tests/conformance/requirement-vectors.test.ts": 572.68,
+    "tests/conformance/sbom.test.ts": 226.42,
+    "tests/conformance/self.test.ts": 216.76,
+    "tests/consumers/offing/contract.test.ts": 1007.33,
+    "tests/container-registry.test.ts": 101.52,
+    "tests/contracts/cli.test.ts": 7.18,
+    "tests/contracts/diff.test.ts": 1003.54,
+    "tests/contracts/json-outputs.test.ts": 6436.03,
+    "tests/contracts/mcp.test.ts": 63.63,
+    "tests/contracts/subpaths.test.ts": 5196.11,
+    "tests/countdown-coverage2.test.ts": 11.78,
+    "tests/countdown.test.ts": 23.57,
+    "tests/coverage-actions.test.ts": 747.55,
+    "tests/coverage-badge.test.ts": 78.97,
+    "tests/coverage-report/actions-coverage.test.ts": 162.84,
+    "tests/coverage-report/card.test.ts": 58.95,
+    "tests/coverage-report/gaps.test.ts": 26.93,
+    "tests/coverage-report/npm-full-coverage2.test.ts": 9512.51,
+    "tests/coverage-report/publish-inventory-pr-coverage.test.ts": 4259.17,
+    "tests/coverage-report/pypi-maven-full-coverage2.test.ts": 1248.97,
+    "tests/coverage-report/rank-coverage.test.ts": 2208.93,
+    "tests/coverage-report/rank.test.ts": 44.77,
+    "tests/coverage-report/refresh-actions-inventory-coverage.test.ts": 69.94,
+    "tests/coverage-report/registries-rest-coverage2.test.ts": 255.89,
+    "tests/coverage-report/report-cli-coverage.test.ts": 1463.89,
+    "tests/coverage-report/report.test.ts": 612.82,
+    "tests/coverage-report/runtimes-coverage.test.ts": 785.37,
+    "tests/coverage-report/top-packages-coverage.test.ts": 5583.98,
+    "tests/coverage-report/top-packages-public.test.ts": 8.55,
+    "tests/coverage-report/top-packages.test.ts": 129.27,
+    "tests/coverage-runtimes.test.ts": 2164.87,
+    "tests/cpp-registry.test.ts": 32.99,
+    "tests/cutoff/anthropic.test.ts": 90.94,
+    "tests/cutoff/budget.test.ts": 50.04,
+    "tests/cutoff/method.test.ts": 76.35,
+    "tests/cutoff/openai.test.ts": 47.67,
+    "tests/cutoff/public.test.ts": 6.06,
+    "tests/cutoff/questions.test.ts": 35.33,
+    "tests/cutoff/report-coverage.test.ts": 1582.19,
+    "tests/cutoff/report.test.ts": 213.02,
+    "tests/cutoff/score.test.ts": 26.57,
+    "tests/data-bundle-reproducible.test.ts": 2519.75,
+    "tests/data-bundle-schema.test.ts": 306.73,
+    "tests/data-bundle.test.ts": 13944.63,
+    "tests/data-changelog-coverage.test.ts": 550.4,
+    "tests/data-changelog.test.ts": 366.96,
+    "tests/data-loader-lazy.test.ts": 93.61,
+    "tests/data-loader.test.ts": 20.35,
+    "tests/data-release-log-main-coverage.test.ts": 96.67,
+    "tests/data-release-log.test.ts": 330.0,
+    "tests/data-release-needed.test.ts": 10203.67,
+    "tests/data-release-notes.test.ts": 234.34,
+    "tests/data-release-workflow.test.ts": 4471.69,
+    "tests/data-signature.test.ts": 27.52,
+    "tests/data-source.test.ts": 5507.82,
+    "tests/data-status.test.ts": 852.45,
+    "tests/data-update-coverage.test.ts": 3032.93,
+    "tests/data-update-coverage2.test.ts": 16070.61,
+    "tests/data-update.test.ts": 91032.11,
+    "tests/dataset-export.test.ts": 2509.26,
+    "tests/deadline-audit/audit.test.ts": 92.96,
+    "tests/deadline-audit/verified-dates.test.ts": 672.33,
+    "tests/deadline-coverage.test.ts": 133.07,
+    "tests/declared-badge.test.ts": 35.86,
+    "tests/declared-directory.test.ts": 15.21,
+    "tests/declared/directory.test.ts": 12.05,
+    "tests/declared/draft.test.ts": 90.98,
+    "tests/declared/find-candidates.test.ts": 213.59,
+    "tests/declared/outreach-status.test.ts": 6.89,
+    "tests/declared/public-directory.test.ts": 3.45,
+    "tests/deno/deno.test.ts": 9399.38,
+    "tests/diff-coverage.test.ts": 9.17,
+    "tests/diff.test.ts": 398.47,
+    "tests/docs-commands.test.ts": 40513.65,
+    "tests/docs-examples/inventory.test.ts": 6.24,
+    "tests/docs-examples/json.test.ts": 57.59,
+    "tests/docs-examples/library.test.ts": 4087.22,
+    "tests/docs-examples/numbers.test.ts": 232.78,
+    "tests/docs-examples/refs.test.ts": 8.23,
+    "tests/docs-examples/terminal.test.ts": 4064.83,
+    "tests/docs-importers.test.ts": 115.54,
+    "tests/docs-inventory.test.ts": 24.85,
+    "tests/docs-mcp.test.ts": 3359.98,
+    "tests/docs-redirects.test.ts": 28.74,
+    "tests/dotnet-registry.test.ts": 470.49,
+    "tests/edge/edge.test.ts": 2330.87,
+    "tests/eoldate-compat/generate.test.ts": 22.43,
+    "tests/eoldate-compat/ids.test.ts": 18.56,
+    "tests/eoldate-compat/shape.test.ts": 12062.33,
+    "tests/errors/codes.test.ts": 9.67,
+    "tests/errors/compat-errors.test.ts": 817.67,
+    "tests/errors/date-errors.test.ts": 7.65,
+    "tests/errors/docs.test.ts": 6.65,
+    "tests/errors/no-plain-throw.test.ts": 444.15,
+    "tests/errors/package-files-errors.test.ts": 9.76,
+    "tests/errors/reachable.test.ts": 518.52,
+    "tests/errors/required-errors.test.ts": 10.22,
+    "tests/errors/surfaces.test.ts": 930.19,
+    "tests/errors/tarball.test.ts": 8374.01,
+    "tests/examples.test.ts": 11353.4,
+    "tests/explorer.test.ts": 9.51,
+    "tests/export-cle.test.ts": 101.2,
+    "tests/export-ical-validate.test.ts": 8987.92,
+    "tests/export-ical.test.ts": 29.59,
+    "tests/export-openeox.test.ts": 3.93,
+    "tests/exports/api-audit.test.ts": 1821.63,
+    "tests/exports/cjs.test.ts": 46.92,
+    "tests/exports/conventions.test.ts": 2058.77,
+    "tests/exports/deprecations.test.ts": 12120.05,
+    "tests/exports/identity.test.ts": 1258.94,
+    "tests/exports/legacy.test.ts": 192.17,
+    "tests/exports/pack.test.ts": 26287.47,
+    "tests/exports/readme.test.ts": 3228.77,
+    "tests/exports/root.test.ts": 540.16,
+    "tests/extended-support/check.test.ts": 10.92,
+    "tests/extended-support/format.test.ts": 276.09,
+    "tests/extended-support/schema.test.ts": 419.8,
+    "tests/flaky.test.ts": 7.39,
+    "tests/forecast.test.ts": 1315.35,
+    "tests/freshness.test.ts": 598.93,
+    "tests/gaps-to-rules/stale.test.ts": 8.56,
+    "tests/gaps-to-rules/tarball.test.ts": 7976.17,
+    "tests/go-top-coverage.test.ts": 789.75,
+    "tests/growth-snapshot.test.ts": 121.96,
+    "tests/helm-charts-registry.test.ts": 80.37,
+    "tests/helm-deprecated-coverage.test.ts": 238.96,
+    "tests/image-variants/codenames.test.ts": 174.57,
+    "tests/image-variants/importer.test.ts": 135.58,
+    "tests/image-variants/vectors.test.ts": 900.39,
+    "tests/importers/actions-archived.test.ts": 28.43,
+    "tests/importers/actions-retirement-review.test.ts": 50.02,
+    "tests/importers/actions-top-coverage2.test.ts": 32.27,
+    "tests/importers/actions-top.test.ts": 12.8,
+    "tests/importers/adopt.test.ts": 8.2,
+    "tests/importers/android-1.test.ts": 192.26,
+    "tests/importers/candidate-issues-args.test.ts": 25.66,
+    "tests/importers/candidate-issues-gh.test.ts": 2141.19,
+    "tests/importers/candidate-issues.test.ts": 41.11,
+    "tests/importers/canonical.test.ts": 34.8,
+    "tests/importers/ci-images-1.test.ts": 17.91,
+    "tests/importers/ci-images-skips.test.ts": 16.81,
+    "tests/importers/cle.test.ts": 418.08,
+    "tests/importers/container-official-images.test.ts": 59.64,
+    "tests/importers/container-tags.test.ts": 1614.46,
+    "tests/importers/cpp-1.test.ts": 26.77,
+    "tests/importers/dart-1.test.ts": 27.07,
+    "tests/importers/database-1.test.ts": 44.42,
+    "tests/importers/database-2.test.ts": 46.09,
+    "tests/importers/declared-coverage.test.ts": 11.65,
+    "tests/importers/declared-discover-live-coverage.test.ts": 3101.05,
+    "tests/importers/declared-discover.test.ts": 160.66,
+    "tests/importers/declared-drafts.test.ts": 220.34,
+    "tests/importers/declared-index.test.ts": 1274.34,
+    "tests/importers/declared-npm.test.ts": 23.03,
+    "tests/importers/declared-pypi.test.ts": 27.97,
+    "tests/importers/declared-run.test.ts": 12911.62,
+    "tests/importers/declared-validate.test.ts": 50.15,
+    "tests/importers/diff.test.ts": 599.96,
+    "tests/importers/disagreements.test.ts": 18.89,
+    "tests/importers/distro-packages.test.ts": 173.8,
+    "tests/importers/distros-coverage2.test.ts": 19.64,
+    "tests/importers/distros.test.ts": 10.91,
+    "tests/importers/dotnet-2.test.ts": 302.6,
+    "tests/importers/dotnet.test.ts": 249.73,
+    "tests/importers/endoflife.test.ts": 126.43,
+    "tests/importers/freshness.test.ts": 1737.25,
+    "tests/importers/github-actions.test.ts": 421.62,
+    "tests/importers/go-1.test.ts": 58.37,
+    "tests/importers/go-2.test.ts": 38.86,
+    "tests/importers/go-ranked.test.ts": 91.38,
+    "tests/importers/go-replacement.test.ts": 9.42,
+    "tests/importers/go-retract.test.ts": 16.17,
+    "tests/importers/go-top.test.ts": 32.17,
+    "tests/importers/html.test.ts": 9.69,
+    "tests/importers/image-variants-coverage.test.ts": 33.38,
+    "tests/importers/java-1.test.ts": 70.54,
+    "tests/importers/java-2.test.ts": 97.74,
+    "tests/importers/k8s-helm-removals.test.ts": 108.62,
+    "tests/importers/kit/checkpoint.test.ts": 494.24,
+    "tests/importers/kit/http.test.ts": 23.67,
+    "tests/importers/kit/manifest.test.ts": 607.42,
+    "tests/importers/kubernetes-1.test.ts": 79.7,
+    "tests/importers/kubernetes-2.test.ts": 37.5,
+    "tests/importers/managed-versions.test.ts": 1397.98,
+    "tests/importers/manual-audit-coverage2.test.ts": 1209.64,
+    "tests/importers/manual-audit.test.ts": 1091.79,
+    "tests/importers/nodejs.test.ts": 69.08,
+    "tests/importers/npm-cache.test.ts": 57.73,
+    "tests/importers/npm-candidates.test.ts": 7.45,
+    "tests/importers/npm-cli-coverage.test.ts": 22611.54,
+    "tests/importers/npm-coverage.test.ts": 42.16,
+    "tests/importers/npm-evidence-coverage2.test.ts": 926.06,
+    "tests/importers/npm-evidence.test.ts": 401.0,
+    "tests/importers/npm-ranked-review.test.ts": 433.06,
+    "tests/importers/npm-replacement.test.ts": 11.8,
+    "tests/importers/npm-top.test.ts": 30.66,
+    "tests/importers/npm-versions.test.ts": 33.83,
+    "tests/importers/npm.test.ts": 250.12,
+    "tests/importers/nuget-catalog.test.ts": 16.16,
+    "tests/importers/nuget-deprecation.test.ts": 167.69,
+    "tests/importers/nuget-evidence.test.ts": 12374.84,
+    "tests/importers/nuget-review.test.ts": 117.53,
+    "tests/importers/nuget-top.test.ts": 973.29,
+    "tests/importers/osv.test.ts": 21.1,
+    "tests/importers/packagist-list.test.ts": 8.98,
+    "tests/importers/packagist-top.test.ts": 16.09,
+    "tests/importers/php-1.test.ts": 42.42,
+    "tests/importers/php-2.test.ts": 21.12,
+    "tests/importers/pr-body.test.ts": 259.83,
+    "tests/importers/promote.test.ts": 5251.66,
+    "tests/importers/pypi-audit-coverage2.test.ts": 34.31,
+    "tests/importers/pypi-http-coverage2.test.ts": 31.53,
+    "tests/importers/pypi-inactive.test.ts": 182.06,
+    "tests/importers/pypi-review.test.ts": 294.68,
+    "tests/importers/pypi-top.test.ts": 15.25,
+    "tests/importers/pypi.test.ts": 1266.63,
+    "tests/importers/python.test.ts": 74.86,
+    "tests/importers/recording.test.ts": 1146.97,
+    "tests/importers/registry-evidence-coverage2.test.ts": 1623.64,
+    "tests/importers/replay.test.ts": 951.63,
+    "tests/importers/ruby-1.test.ts": 49.21,
+    "tests/importers/run-coverage.test.ts": 3161.43,
+    "tests/importers/run-coverage2.test.ts": 2154.78,
+    "tests/importers/run-main.test.ts": 533.0,
+    "tests/importers/runner-images.test.ts": 23.73,
+    "tests/importers/runner.test.ts": 3713.64,
+    "tests/importers/rust.test.ts": 34.09,
+    "tests/importers/rustsec.test.ts": 8.84,
+    "tests/importers/serverless-1-edges.test.ts": 6.53,
+    "tests/importers/serverless-1.test.ts": 30.87,
+    "tests/importers/serverless-2.test.ts": 29.59,
+    "tests/importers/shell-1.test.ts": 34.5,
+    "tests/importers/swift-1.test.ts": 108.67,
+    "tests/importers/terraform-1.test.ts": 39.25,
+    "tests/importers/terraform-2.test.ts": 16.14,
+    "tests/importers/terraform-3.test.ts": 27.19,
+    "tests/importers/terraform-schema-diff.test.ts": 12.39,
+    "tests/importers/terraform-schema.test.ts": 10.79,
+    "tests/importers/vendor-page.test.ts": 15.53,
+    "tests/index-build.test.ts": 6.68,
+    "tests/inventory-pr.test.ts": 695.75,
+    "tests/java-registry.test.ts": 95.73,
+    "tests/kubernetes-gates-coverage.test.ts": 174.93,
+    "tests/kubernetes-registry.test.ts": 138.02,
+    "tests/lazy-data.test.ts": 1545.45,
+    "tests/legacy-bundles.test.ts": 1828.84,
+    "tests/lifecycle-format-spec.test.ts": 1294.24,
+    "tests/lifecycle-helpers.test.ts": 575.82,
+    "tests/lifecycle-read-packed.test.ts": 7946.9,
+    "tests/lifecycle-read.test.ts": 34.91,
+    "tests/llms-txt.test.ts": 861.06,
+    "tests/lookup-coverage.test.ts": 1243.95,
+    "tests/lookup.test.ts": 1056.07,
+    "tests/markdown-links.test.ts": 295.1,
+    "tests/mcp-start-bench.test.ts": 24.02,
+    "tests/mcp/as-of.test.ts": 1123.68,
+    "tests/mcp/check.test.ts": 1199.63,
+    "tests/mcp/check_all.test.ts": 802.0,
+    "tests/mcp/check_install.test.ts": 334.76,
+    "tests/mcp/confidence.test.ts": 635.39,
+    "tests/mcp/consistency.test.ts": 986.55,
+    "tests/mcp/contract.test.ts": 23.77,
+    "tests/mcp/descriptions.test.ts": 39.79,
+    "tests/mcp/diff.test.ts": 413.38,
+    "tests/mcp/e2e.test.ts": 1317.15,
+    "tests/mcp/evidence.test.ts": 261.76,
+    "tests/mcp/hint.test.ts": 222.42,
+    "tests/mcp/no-network.test.ts": 1047.96,
+    "tests/mcp/packed.test.ts": 6684.3,
+    "tests/mcp/pick_version.test.ts": 777.65,
+    "tests/mcp/provenance.test.ts": 777.11,
+    "tests/mcp/registry-manifest.test.ts": 95.76,
+    "tests/mcp/replacement.test.ts": 239.52,
+    "tests/mcp/scorecard-public.test.ts": 3.3,
+    "tests/mcp/self-test.test.ts": 493.97,
+    "tests/mcp/sources.test.ts": 504.08,
+    "tests/mcp/stdio-process.test.ts": 575.71,
+    "tests/mcp/stdio-wait.test.ts": 51.18,
+    "tests/mcp/stdio.test.ts": 141.58,
+    "tests/mcp/unknown.test.ts": 617.04,
+    "tests/mcp/upcoming-tool.test.ts": 616.58,
+    "tests/mcp/upcoming.test.ts": 543.38,
+    "tests/new-rule/check.test.ts": 681.13,
+    "tests/new-rule/new-rule-source-coverage.test.ts": 13.68,
+    "tests/new-rule/tool.test.ts": 3144.12,
+    "tests/new-rule/triage.test.ts": 12.71,
+    "tests/npm-deprecated-coverage.test.ts": 342.82,
+    "tests/offline/no-network.test.ts": 807.77,
+    "tests/pack-compact.test.ts": 23065.4,
+    "tests/pack-routes-coverage.test.ts": 198.86,
+    "tests/package-diet/groups.test.ts": 38.76,
+    "tests/package-diet/helm-charts.test.ts": 9268.61,
+    "tests/package-diet/offline.test.ts": 7284.84,
+    "tests/package-diet/published.test.ts": 5083.36,
+    "tests/package-diet/size-coverage.test.ts": 22716.03,
+    "tests/package-diet/staging.test.ts": 10464.98,
+    "tests/packed-check-statuses.test.ts": 5968.33,
+    "tests/packed-ci-surfaces.test.ts": 6836.99,
+    "tests/packed-legacy-bundles.test.ts": 8027.2,
+    "tests/packed-pep440.test.ts": 5688.23,
+    "tests/packed-runtime-lines.test.ts": 6874.42,
+    "tests/packed-trail.test.ts": 20522.66,
+    "tests/perf-check.test.ts": 354.14,
+    "tests/pick-version/as-of.test.ts": 899.15,
+    "tests/pick-version/coverage.test.ts": 1064.91,
+    "tests/pick-version/lines.test.ts": 1004.43,
+    "tests/pick-version/lts-only.test.ts": 957.69,
+    "tests/pick-version/recommend.test.ts": 711.0,
+    "tests/pick-version/signature.test.ts": 192.57,
+    "tests/pipeline/cadence.test.ts": 8.19,
+    "tests/pipeline/collect.test.ts": 16.38,
+    "tests/pipeline/fixes.test.ts": 11.9,
+    "tests/pipeline/repair.test.ts": 17.24,
+    "tests/pipeline/report.test.ts": 7.75,
+    "tests/pipeline/rerun.test.ts": 10.12,
+    "tests/pipeline/summary.test.ts": 7.1,
+    "tests/pre-commit/hook.test.ts": 718.0,
+    "tests/pre-commit/manifest.test.ts": 10.59,
+    "tests/precision/page.test.ts": 9.91,
+    "tests/precision/route.test.ts": 797.12,
+    "tests/precision/sample.test.ts": 843.23,
+    "tests/precision/verify-registry.test.ts": 9.73,
+    "tests/precision/verify-vendor.test.ts": 1016.76,
+    "tests/predict/models.test.ts": 109.77,
+    "tests/predict/route-catalogue.test.ts": 101.42,
+    "tests/predict/surfaces.test.ts": 13230.85,
+    "tests/predict/vectors.test.ts": 1128.51,
+    "tests/provenance.test.ts": 492.81,
+    "tests/purl-alias/aliases.test.ts": 1743.94,
+    "tests/purl-alias/endoflife-coverage.test.ts": 4009.51,
+    "tests/purl-alias/identity.test.ts": 1365.94,
+    "tests/purl-alias/public.test.ts": 7888.33,
+    "tests/purl-alias/reverse.test.ts": 761.29,
+    "tests/purl-audit-coverage2.test.ts": 1823.26,
+    "tests/purl-audit.test.ts": 311.6,
+    "tests/purl-migrate.test.ts": 110530.0,
+    "tests/purl.test.ts": 36.0,
+    "tests/purl/errors.test.ts": 20.88,
+    "tests/purl/roundtrip.test.ts": 46.4,
+    "tests/purl/spec.test.ts": 48.24,
+    "tests/quickstart/cli-lazy.test.ts": 954.34,
+    "tests/quickstart/lazy-ecosystem.test.ts": 4035.56,
+    "tests/quickstart/quickstart-time-coverage.test.ts": 2329.48,
+    "tests/quickstart/render.test.ts": 5.18,
+    "tests/quickstart/startup-trace.test.ts": 388.38,
+    "tests/recent-coverage.test.ts": 783.28,
+    "tests/recent.test.ts": 843.23,
+    "tests/registry-cache.test.ts": 319.45,
+    "tests/registry-coverage.test.ts": 49.92,
+    "tests/registry-v2-schema.test.ts": 305.62,
+    "tests/release-lines/audit.test.ts": 5.55,
+    "tests/release-lines/registry.test.ts": 694.74,
+    "tests/release-metadata/release-metadata.test.ts": 86.31,
+    "tests/release/accept.test.ts": 6.61,
+    "tests/release/prepare.test.ts": 9.94,
+    "tests/release/ready.test.ts": 7.51,
+    "tests/release/record.test.ts": 3.71,
+    "tests/release/rollback.test.ts": 6.56,
+    "tests/release/workflows.test.ts": 31.61,
+    "tests/renovate/behaviour.test.ts": 7.97,
+    "tests/renovate/determinism.test.ts": 1867.26,
+    "tests/renovate/feed-consistency.test.ts": 1864.0,
+    "tests/renovate/feed.test.ts": 14.82,
+    "tests/renovate/preset.test.ts": 6.44,
+    "tests/renovate/upstream-example.test.ts": 5.68,
+    "tests/renovate/weekly-alert.test.ts": 51.45,
+    "tests/repo-scan/public.test.ts": 6.19,
+    "tests/repo-scan/report.test.ts": 65.04,
+    "tests/repo-scan/run.test.ts": 3.83,
+    "tests/repo-scan/select-coverage.test.ts": 3675.96,
+    "tests/repo-scan/select.test.ts": 15.61,
+    "tests/result-v1-schema.test.ts": 726.22,
+    "tests/result/compat.test.ts": 1915.0,
+    "tests/result/days-left.test.ts": 616.39,
+    "tests/result/docs.test.ts": 58.49,
+    "tests/result/match-evidence.test.ts": 1966.71,
+    "tests/result/schema.test.ts": 1384.7,
+    "tests/result/stability.test.ts": 17.9,
+    "tests/result/status.test.ts": 4.74,
+    "tests/reverify-coverage2.test.ts": 3697.62,
+    "tests/reverify.test.ts": 341.22,
+    "tests/review-trail/pack.test.ts": 7996.12,
+    "tests/review-trail/review-trail-coverage.test.ts": 709.79,
+    "tests/review-trail/write.test.ts": 80.08,
+    "tests/rule-cases.test.ts": 3358.27,
+    "tests/rule-checks/archive.test.ts": 19.51,
+    "tests/rule-checks/claim-coverage2.test.ts": 18.11,
+    "tests/rule-checks/confidence.test.ts": 4.59,
+    "tests/rule-checks/deadline.test.ts": 7.2,
+    "tests/rule-checks/identity.test.ts": 1017.57,
+    "tests/rule-checks/machine-gates.test.ts": 25353.61,
+    "tests/rule-checks/release-lines.test.ts": 11.51,
+    "tests/rule-checks/run-coverage2.test.ts": 2586.16,
+    "tests/rule-checks/second-source.test.ts": 5.7,
+    "tests/rule-checks/successor-registry.test.ts": 24.04,
+    "tests/rule-checks/successor.test.ts": 4.4,
+    "tests/rule-checks/trail.test.ts": 4.12,
+    "tests/rule-checks/vendor-coverage2.test.ts": 15.67,
+    "tests/rule-lint.test.ts": 936.45,
+    "tests/rules-for/basic.test.ts": 1242.02,
+    "tests/rules-for/docs.test.ts": 1190.39,
+    "tests/rules-for/filter.test.ts": 2717.68,
+    "tests/rules-for/many-rules.test.ts": 584.55,
+    "tests/rules-for/no-replacement.test.ts": 3477.4,
+    "tests/rules-for/no-rules.test.ts": 1285.74,
+    "tests/rules-for/order.test.ts": 3751.63,
+    "tests/rules-for/replacement-purl.test.ts": 2348.09,
+    "tests/rules-for/replacement.test.ts": 695.37,
+    "tests/runtime-new-rule-cases.test.ts": 307.66,
+    "tests/rust-registry.test.ts": 15.23,
+    "tests/safety/budget.test.ts": 10.44,
+    "tests/safety/importer-coverage2.test.ts": 5364.06,
+    "tests/safety/policy.test.ts": 130.0,
+    "tests/safety/precision-gate.test.ts": 3.41,
+    "tests/safety/revert.test.ts": 1706.53,
+    "tests/safety/workflow-coverage.test.ts": 5510.98,
+    "tests/sbom/cli.test.ts": 1006.76,
+    "tests/sbom/cyclonedx.test.ts": 762.44,
+    "tests/sbom/packed.test.ts": 5282.47,
+    "tests/sbom/read.test.ts": 814.55,
+    "tests/sbom/scoped.test.ts": 205.36,
+    "tests/sbom/spdx.test.ts": 672.17,
+    "tests/sbom/validate.test.ts": 1344.4,
+    "tests/schema-evolution/baseline.test.ts": 2120.3,
+    "tests/schema-evolution/diff.test.ts": 252.33,
+    "tests/schema-evolution/end-to-end.test.ts": 9072.65,
+    "tests/schema-evolution/register.test.ts": 47.61,
+    "tests/schemas/registry-lifecycle.test.ts": 3515.44,
+    "tests/schemas/types.test.ts": 9948.9,
+    "tests/schemas/v2-compat.test.ts": 568.85,
+    "tests/scorecard/osv-config.test.ts": 35.57,
+    "tests/scorecard/release-signatures-cli-coverage.test.ts": 5283.93,
+    "tests/scorecard/release-signatures-coverage2.test.ts": 4866.72,
+    "tests/scorecard/release-signatures.test.ts": 10.67,
+    "tests/scorecard/watch-cli-coverage.test.ts": 881.61,
+    "tests/scorecard/watch.test.ts": 215.52,
+    "tests/serverless-registry.test.ts": 93.02,
+    "tests/sha-tags.test.ts": 11.77,
+    "tests/site-data-compat.test.ts": 4923.63,
+    "tests/site-data-signed.test.ts": 623.5,
+    "tests/site-data.test.ts": 52565.0,
+    "tests/site-data/release-coverage2.test.ts": 27.98,
+    "tests/site-data/validate-coverage.test.ts": 222.53,
+    "tests/site-feeds.test.ts": 5.83,
+    "tests/site-metadata.test.ts": 3.55,
+    "tests/size.test.ts": 2370.71,
+    "tests/skills/claude-plugin.test.ts": 7.66,
+    "tests/skills/docs-nav.test.ts": 9.88,
+    "tests/skills/skill-md.test.ts": 7.17,
+    "tests/skills/skills-sh.test.ts": 8.59,
+    "tests/skills/trigger.test.ts": 8.73,
+    "tests/software-release-workflow.test.ts": 48.21,
+    "tests/source-date.test.ts": 14.9,
+    "tests/source-heal/archive.test.ts": 22.06,
+    "tests/source-heal/index-coverage.test.ts": 41.05,
+    "tests/source-heal/pr.test.ts": 3.76,
+    "tests/source-heal/relocate.test.ts": 36.4,
+    "tests/source-independence/independence-coverage.test.ts": 124.47,
+    "tests/source-independence/independence.test.ts": 12.75,
+    "tests/sources-of.test.ts": 811.63,
+    "tests/spec/requirements.test.ts": 720.74,
+    "tests/stale.test.ts": 37.14,
+    "tests/static-api-compat.test.ts": 8573.83,
+    "tests/static-api-smoke/smoke-coverage.test.ts": 13582.52,
+    "tests/static-api.test.ts": 65177.31,
+    "tests/static-api/legacy-paths.test.ts": 19989.19,
+    "tests/subpaths.test.ts": 685.0,
+    "tests/successors/audit.test.ts": 773.25,
+    "tests/successors/coverage.test.ts": 93.21,
+    "tests/successors/no-successor.test.ts": 373.72,
+    "tests/successors/successors-audit-cli-coverage.test.ts": 215.86,
+    "tests/successors/verified-replacements.test.ts": 1283.63,
+    "tests/symbol-rules-count.test.ts": 126.61,
+    "tests/thin-registries/decisions.test.ts": 986.3,
+    "tests/thin-registries/expected.test.ts": 1627.52,
+    "tests/thin-registries/subpaths.test.ts": 1028.71,
+    "tests/thin-registries/tarball.test.ts": 8531.15,
+    "tests/tide-archive.test.ts": 6.96,
+    "tests/tide-report-coverage.test.ts": 1036.94,
+    "tests/tide-report.test.ts": 128.35,
+    "tests/tools-markdown-coverage.test.ts": 1018.57,
+    "tests/transitions.test.ts": 7.1,
+    "tests/upcoming.test.ts": 738.86,
+    "tests/upgrade-rules/api-rules.test.ts": 209.15,
+    "tests/upgrade-rules/schema.test.ts": 164.98,
+    "tests/upgrade-rules/vectors.test.ts": 212.47,
+    "tests/validate/action.test.ts": 420.41,
+    "tests/validate/declaration.test.ts": 11.59,
+    "tests/validate/discover.test.ts": 70.91,
+    "tests/validate/document.test.ts": 540.9,
+    "tests/validate/report.test.ts": 565.63,
+    "tests/validate/schema-agreement.test.ts": 108.53,
+    "tests/validate/semantic.test.ts": 16.03,
+    "tests/validate/toml.test.ts": 7.94,
+    "tests/vendor-drift/propose-coverage.test.ts": 130.4,
+    "tests/vendor-drift/vendor-drift.test.ts": 4742.59,
+    "tests/verify.test.ts": 3268.81,
+    "tests/vers-maven.test.ts": 29.79,
+    "tests/vers-nuget-gem.test.ts": 15.82,
+    "tests/vers-pep440.test.ts": 19.69,
+    "tests/vers-semver.test.ts": 12.64,
+    "tests/vers.test.ts": 33.7,
+    "tests/vers/compile.test.ts": 9.13,
+    "tests/vers/distro-schemes.test.ts": 9.04,
+    "tests/vers/docs.test.ts": 83.68,
+    "tests/vers/errors.test.ts": 41.59,
+    "tests/vers/no-semver-dep.test.ts": 453.22,
+    "tests/vers/normalisation.test.ts": 9.15,
+    "tests/vers/not-equal.test.ts": 9.55,
+    "tests/vers/pep440-specifiers.test.ts": 53.68,
+    "tests/vers/roundtrip.test.ts": 73.92,
+    "tests/vers/schemes.test.ts": 7.49,
+    "tests/vers/semver-native.test.ts": 9.58,
+    "tests/vers/semver-parity.test.ts": 4544.97,
+    "tests/vers/spec.test.ts": 49.6,
+    "tests/vers/star-empty.test.ts": 8.8,
+    "tests/version.test.ts": 4.83,
+    "tests/workflow-scan.test.ts": 919.81,
+    "tests/workflows.test.ts": 642.14,
+    "tests/xeol-compat/example.test.ts": 150.87,
+    "tests/xeol-compat/golden.test.ts": 13.29,
+    "tests/xeol-compat/options.test.ts": 26.77,
+    "tests/xeol-compat/output.test.ts": 66.54,
+    "tests/xeol-compat/syft.test.ts": 18.39,
+    "tests/zero-dependencies.test.ts": 841.37
   },
   "state": {
     "processIsolated": [
@@ -1924,5 +1927,6 @@
         "tests/badges.test.ts"
       ]
     }
-  }
+  },
+  "instrumentation": "istanbul-lib-instrument 6.0.3 and istanbul-lib-coverage 3.2.2. Both runs load the same instrumented dist/src files via Node registerHooks in the test workers. Counts exclude subprocesses."
 }

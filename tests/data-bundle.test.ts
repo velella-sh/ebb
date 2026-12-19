@@ -8,6 +8,8 @@ import { promisify } from "node:util";
 import { Ajv2020 } from "ajv/dist/2020.js";
 
 import {
+  compressBundle,
+  decompressBundle,
   buildDataBundle,
   bundleVersion,
   canonicalJson,
@@ -20,6 +22,13 @@ import {
   sha256Hex,
 } from "../src/data-bundle.js";
 import type { DataBundle } from "../src/data-bundle.js";
+
+test("bundle compression accepts bytes and plain text without reserializing", () => {
+  const text = '{"name":"é"}';
+  assert.equal(decompressBundle(text), text);
+  assert.equal(decompressBundle(compressBundle(Buffer.from(text))), text);
+  assert.equal(decompressBundle(compressBundle(text)), text);
+});
 
 const execute = promisify(execFile);
 const createdAt = "2026-10-16T09:30:00Z";

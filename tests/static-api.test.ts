@@ -1058,6 +1058,7 @@ test("purlToApiPath handles parsed purls, namespaces and plain strings", () => {
 });
 
 test("purlToApiPath falls back for strings parsePurl rejects", () => {
+  assert.equal(purlToApiPath(" pkg:npm/a%ZZ@1 "), "npm/a%ZZ.json");
   assert.equal(purlToApiPath("  pkg:foo "), "npm/pkg:foo.json");
 });
 
@@ -1130,6 +1131,7 @@ test("fetchRule filters by version and asOf", async () => {
   ];
   const f = jsonFetch({ rules });
   const ids = (r: { id: string }[] | null) => (r ?? []).map((x) => x.id);
+  assert.deepEqual(ids((await fetchRule("x", { fetch: f })) as never), ["a", "b", "c"]);
   assert.deepEqual(ids((await fetchRule("pkg:npm/x", { fetch: f })) as never), ["a", "b", "c"]);
   assert.deepEqual(ids((await fetchRule("pkg:npm/x@1.0.0", { fetch: f })) as never), ["a"]);
   assert.deepEqual(ids((await fetchRule("pkg:npm/x", { fetch: f, asOf: "2025-01-01" })) as never), ["a", "c"]);

@@ -114,6 +114,10 @@ describe("cache cli coverage", () => {
     runCache({ cacheDirectory: base }, badBundle.io);
     assert.doesNotMatch(badBundle.out.join(""), /Date created/);
     assert.match(badBundle.out.join(""), /Date fetched/);
+    writeFileSync(join(base, "data", "9999.99.99", "bundle.json"), "{}");
+    const noManifest = io();
+    runCache({ cacheDirectory: base }, noManifest.io);
+    assert.doesNotMatch(noManifest.out.join(""), /Date created/);
   });
 
   it("clears the cache and describes what was removed", () => {

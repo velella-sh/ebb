@@ -345,6 +345,10 @@ test("upcoming rows deduplicate subjects, fall back to purl or rule id, and hono
 });
 
 test("runCountdown prints a single upcoming frame off a terminal", async () => {
+  const limited = fakeIo(false);
+  await runCountdown({ upcoming: { items }, now, asOf: "2026-04-01", io: limited.io, limit: 1 });
+  assert.match(limited.writes.join(""), /Alpha/);
+  assert.doesNotMatch(limited.writes.join(""), /beta/);
   const { io, writes } = fakeIo(false);
   const code = await runCountdown({ upcoming: { items }, now, asOf: "2026-04-01", io });
   assert.equal(code, 0);

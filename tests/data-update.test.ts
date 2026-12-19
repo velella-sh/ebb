@@ -25,6 +25,9 @@ import {
 import { addDays } from "../src/upcoming.js";
 import { VERSION } from "../src/version.js";
 
+import { authenticateReleaseLog, readOptionalFile } from "../src/data-update/verify.js";
+import { download } from "../src/data-update/download.js";
+
 const SIGNER = { identity: "ci@example.com", issuer: "https://token.actions.githubusercontent.com" };
 const verifySignature = () => SIGNER;
 
@@ -337,14 +340,16 @@ test("updateData handles up-to-date, downloaded pin, updated, downgrade guard, a
     minimumEbbVersion: "0.0.1",
   });
 
-  // 1. Remote bundle not newer than bundled -> up-to-date
+  // Record the ETag even when the bundled snapshot is newer.
+  await mkdir(join(cache, "data"), { recursive: true });
   const bundledUpToDate = await updateData({
     cacheDirectory: cache,
     releasesUrl,
     ebbVersion: VERSION,
     verifySignature,
     fetch: mockFetch({
-      [releasesUrl]: () => new Response(JSON.stringify(releasesFor(oldBundled.manifest.version)), { status: 200 }),
+      [releasesUrl]: () =>
+        new Response(JSON.stringify(releasesFor(oldBundled.manifest.version)), { headers: { ETag: '"old"' } }),
       [`${baseUrl}/bundle-${oldBundled.manifest.version}.json`]: () =>
         new Response(serializeDataBundle(oldBundled), { status: 200 }),
       [`${baseUrl}/bundle-${oldBundled.manifest.version}.sigstore.json`]: () => new Response("{}", { status: 200 }),
@@ -354,6 +359,7 @@ test("updateData handles up-to-date, downloaded pin, updated, downgrade guard, a
   assert.equal(bundledUpToDate.status, "up-to-date");
   assert.equal(bundledUpToDate.from.source, "bundled");
   assert.equal(bundledUpToDate.createdAt, null);
+  assert.equal(await readFile(join(cache, "data", RELEASES_ETAG_FILE), "utf8"), '"old"\n');
 
   // 2. Newer bundle updates cache and sets active pointer
   const firstUpdate = await updateData({
@@ -401,7 +407,7 @@ test("updateData handles up-to-date, downloaded pin, updated, downgrade guard, a
     verifySignature,
     fetch: mockFetch({
       [releasesUrl]: () =>
-        new Response(JSON.stringify(releasesFor(olderDistinctBundle.manifest.version)), { status: 200 }),
+        new Response(JSON.stringify(releasesFor(olderDistinctBundle.manifest.version)), { headers: { ETag: '"pin"' } }),
       [`${baseUrl}/bundle-${olderDistinctBundle.manifest.version}.json`]: () =>
         new Response(serializeDataBundle(olderDistinctBundle), { status: 200 }),
       [`${baseUrl}/bundle-${olderDistinctBundle.manifest.version}.sigstore.json`]: () =>
@@ -409,6 +415,7 @@ test("updateData handles up-to-date, downloaded pin, updated, downgrade guard, a
     }),
   });
   assert.equal(pinnedDownload.status, "downloaded");
+  assert.equal(await readFile(join(cache, "data", RELEASES_ETAG_FILE), "utf8"), '"pin"\n');
   assert.deepEqual(pinnedDownload.to, { source: "pinned", version: "2099.01.15" });
 
   // 5. Older bundle with different contentDigest is refused without allowDowngrade, and allowed with it
@@ -1689,6 +1696,29 @@ describe("data update scenarios", () => {
       await chmod(join(cache, "data"), 0o700);
     }
   });
+});
+
+test("authenticated logs reject malformed UTF-8 and absent optional files are ignored", async () => {
+  assert.throws(() => authenticateReleaseLog(Uint8Array.of(255), "{}", { verifySignature }), /not valid UTF-8/);
+  assert.equal(await readOptionalFile(join(workspace, "absent")), undefined);
+});
+
+test("downloads handle empty bodies and transport errors without a status", async () => {
+  const url = "https://example.com/bundle";
+  const res = await download(url, 10, "bundle", async () => new Response(null));
+  assert.equal(res.bytes.length, 0);
+  await assert.rejects(
+    download(url, 10, "bundle", async () => {
+      throw new Error("DNS failure");
+    }),
+    /DNS resolution failed/,
+  );
+  await assert.rejects(
+    download(url, 10, "bundle", async () => {
+      throw Object.assign(new Error("proxy disconnected"), { code: "ECONNRESET" });
+    }),
+    /Proxy error/,
+  );
 });
 
 describe("data update edge cases", () => {

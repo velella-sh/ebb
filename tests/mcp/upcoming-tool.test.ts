@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { upcomingTool } from "../../src/mcp/tools/upcoming.js";
 import { McpServer } from "../../src/mcp/index.js";
 import type { McpToolResult } from "../../src/mcp/types.js";
 
@@ -94,6 +95,12 @@ describe("MCP upcoming tool", () => {
     assert.equal(parsed.count, 0);
     assert.deepEqual(parsed.events, []);
     assert.deepEqual(toolResult.structuredContent?.events, []);
+  });
+
+  it("validates the camelCase date alias", async () => {
+    const result = await upcomingTool.handler({ asOf: "invalid-date" });
+    assert.equal(result.isError, true);
+    assert.match(result.content[0]?.text ?? "", /must be a valid date/);
   });
 
   it("rejects invalid as_of date parameter", async () => {

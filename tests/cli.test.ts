@@ -1,4 +1,3 @@
-import { emptyBundle } from "./fixtures/empty-bundle.js";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
 import { readFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
@@ -11,6 +10,31 @@ import { extractPurlAndVersion, parseCheckAllInput, runCli } from "../src/cli.js
 import { getActiveDataSync } from "../src/data-source.js";
 import { addDays } from "../src/upcoming.js";
 import { VERSION } from "../src/version.js";
+
+import { emptyBundle } from "./fixtures/empty-bundle.js";
+import { filterResultByMinConfidence } from "../src/cli/confidence.js";
+import { check } from "../src/index.js";
+
+it("keeps matches at the default threshold when confidence information is absent", () => {
+  const result = check("pkg:npm/request", "2.88.2");
+  assert.ok(result.matches.length);
+  const matches = result.matches.map(({ confidence: _confidence, ...match }) => match);
+  assert.deepEqual(filterResultByMinConfidence({ ...result, matches }, "unknown").matches, matches);
+});
+
+it("reports command output failures", async () => {
+  const mock = createMockIo();
+  const code = await runCli(["check", "pkg:npm/request@2.88.2"], {
+    ...mock.io,
+    stdout: {
+      write() {
+        throw new Error("output failed");
+      },
+    },
+  });
+  assert.equal(code, 2);
+  assert.match(mock.stderr, /output failed/);
+});
 
 const execFileAsync = promisify(execFile);
 const cliPath = resolve(process.cwd(), "dist/src/cli.js");

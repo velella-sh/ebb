@@ -4,9 +4,16 @@ import { getActiveDataSync } from "../../src/data-source.js";
 import { setNodeLoaderProvider } from "../../src/data/load.js";
 import { type SupportedVersionsResult, supportedVersions } from "../../src/pick-version.js";
 import type { RegistryV2Rule } from "../../src/registry.js";
-import { releaseLineFromVers } from "../../src/rule-versions.js";
+import { releaseLineFromVers, kubernetesRuleVersion, ruleCoversLineRange } from "../../src/rule-versions.js";
 
 setNodeLoaderProvider(getActiveDataSync);
+
+it("rejects inverted release lines, malformed API versions and unconstrained targets", () => {
+  assert.throws(() => releaseLineFromVers("vers:npm/>=2.0.0|<1.0.0"), /not sorted/);
+  assert.equal(kubernetesRuleVersion("invalid"), undefined);
+  assert.equal(ruleCoversLineRange("vers:npm/>=1.0.0", "vers:npm/*"), false);
+  assert.equal(ruleCoversLineRange("vers:npm/>=1.0.0", "vers:npm/1.0.0"), false);
+});
 
 function rule(
   fields: Pick<RegistryV2Rule, "id" | "vers" | "event"> & { deadline?: string; purl?: string },

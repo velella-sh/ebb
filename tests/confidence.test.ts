@@ -35,6 +35,7 @@ test("older rules keep explicit confidence and never gain it from the review met
 test("known aggregators and invalid URLs are not primary sources", () => {
   assert.equal(isOfficialSource("https://nodejs.org/schedule"), true);
   assert.equal(isOfficialSource({ url: "https://mirror.endoflife.date/api" }), false);
+  assert.equal(isOfficialSource(""), false);
   assert.equal(isOfficialSource("not a URL"), false);
 });
 
