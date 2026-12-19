@@ -1,7 +1,7 @@
 {
   "schemaVersion": "ebb.metrics.v1",
-  "measuredAt": "2026-12-19T15:08:13Z",
-  "commit": "12dc4d6c308d20f40b1b67fcdbabd3e6543bfc5c",
+  "measuredAt": "2026-12-19T15:44:26Z",
+  "commit": "d42f7d9005beb90c3aa6b46ccda7d4ad871b885d",
   "tools": [
     {
       "path": "tools/accuracy/compare.ts",
@@ -71,6 +71,77 @@
         "tools/accuracy/issues.ts"
       ],
       "folder": "tools/accuracy",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/autopilot/duplicates.ts",
+      "callers": [
+        "tests/autopilot/duplicates.test.ts",
+        "tools/autopilot/index.ts"
+      ],
+      "folder": "tools/autopilot",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/autopilot/index.ts",
+      "callers": [
+        ".github/workflows/autopilot.yml",
+        "tests/autopilot/workflow.test.ts"
+      ],
+      "folder": "tools/autopilot",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/autopilot/label.ts",
+      "callers": [
+        "tests/autopilot/label.test.ts",
+        "tools/autopilot/index.ts",
+        "tools/autopilot/stale.ts"
+      ],
+      "folder": "tools/autopilot",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/autopilot/reply.ts",
+      "callers": [
+        "tests/autopilot/reply.test.ts",
+        "tools/autopilot/index.ts"
+      ],
+      "folder": "tools/autopilot",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/autopilot/report.ts",
+      "callers": [
+        "tests/autopilot/report.test.ts",
+        "tools/autopilot/index.ts"
+      ],
+      "folder": "tools/autopilot",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/autopilot/stale.ts",
+      "callers": [
+        "tests/autopilot/stale.test.ts",
+        "tools/autopilot/index.ts"
+      ],
+      "folder": "tools/autopilot",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/autopilot/update-branch.ts",
+      "callers": [
+        "tests/autopilot/update-branch.test.ts",
+        "tools/autopilot/index.ts"
+      ],
+      "folder": "tools/autopilot",
       "unused": false,
       "oneOff": false
     },
@@ -3243,6 +3314,7 @@
         "tools/accuracy/fetch.ts",
         "tools/accuracy/issues.ts",
         "tools/accuracy/page.ts",
+        "tools/autopilot/index.ts",
         "tools/bench/quickstart-time.ts",
         "tools/contracts/extension-audit.ts",
         "tools/contrib/weekly.ts",
@@ -4678,6 +4750,7 @@
         "tests/site-data-signed.test.ts",
         "tests/site-data/release.test.ts",
         "tests/site-feeds.test.ts",
+        "tests/site-metadata.test.ts",
         "tools/coverage/report.ts",
         "tools/docs/docs-numbers.ts",
         "tools/docs/tide-report.ts",

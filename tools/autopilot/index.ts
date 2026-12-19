@@ -1,3 +1,4 @@
+import { metric } from "../metrics/header.ts";
 import { readFileSync, writeFileSync, appendFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { formLabels, pathLabels, protectedItem } from "./label.ts";
@@ -206,7 +207,7 @@ async function report() {
     if (batch.length < 100) break;
     if (page === 10) throw Error("Weekly run query reached GitHub limit");
   }
-  const json = JSON.stringify(weekly(week, runs), null, 2);
+  const json = JSON.stringify(metric(weekly(week, runs)), null, 2);
   writeFileSync("weekly.json", json + "\n");
   appendFileSync(process.env.GITHUB_STEP_SUMMARY!, json + "\n");
 }
