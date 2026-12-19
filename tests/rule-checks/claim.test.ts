@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { createHash } from "node:crypto";
+import { at, capture } from "../fixtures/source-page.js";
 import { test } from "node:test";
 import type { RegistryV2Rule } from "../../src/registry.js";
 import {
@@ -11,8 +11,6 @@ import {
   type Capture,
   type ClaimReference,
 } from "../../tools/rule-checks/machine/claim.js";
-
-const at = "2026-12-07";
 
 function rule(purl: string, vers: string, urls: string[], event: RegistryV2Rule["event"] = "deprecated") {
   return {
@@ -27,10 +25,6 @@ function rule(purl: string, vers: string, urls: string[], event: RegistryV2Rule[
     sources: urls.map((url) => ({ title: url, url, accessedAt: at })),
     provenance: { observedAt: at, reviewedAt: at, reviewer: "fixture", method: "manual" },
   } as RegistryV2Rule;
-}
-
-function capture(url: string, body: string): Capture {
-  return { url, body, sha256: createHash("sha256").update(body).digest("hex"), at };
 }
 
 const captures = (...items: Capture[]) => new Map(items.map((item) => [item.url, item]));

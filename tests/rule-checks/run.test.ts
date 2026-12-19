@@ -1,11 +1,11 @@
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { at, capture } from "../fixtures/source-page.js";
 import { test } from "node:test";
 import type { RegistryV2Rule } from "../../src/registry.js";
-import type { Capture, ClaimReference } from "../../tools/rule-checks/machine/claim.js";
+import type { ClaimReference } from "../../tools/rule-checks/machine/claim.js";
 import { machineGates } from "../../tools/rule-checks/machine/run.js";
 
-const at = "2026-12-07";
 const npmUrl = "https://registry.npmjs.org/example";
 const nugetUrl = "https://api.nuget.org/v3/registration5-gz-semver2/example/index.json";
 const sha = "a".repeat(40);
@@ -24,10 +24,6 @@ function rule(purl: string, vers: string, url: string, extra: Partial<RegistryV2
     provenance: { observedAt: at, reviewedAt: at, reviewer: "fixture", method: "manual" },
     ...extra,
   } as RegistryV2Rule;
-}
-
-function capture(url: string, body: string): Capture {
-  return { url, body, sha256: createHash("sha256").update(body).digest("hex"), at };
 }
 
 const outcome = (results: ReturnType<Awaited<ReturnType<typeof machineGates>>>, check: string) =>

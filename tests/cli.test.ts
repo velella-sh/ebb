@@ -1,6 +1,7 @@
+import { emptyBundle } from "./fixtures/empty-bundle.js";
 import assert from "node:assert/strict";
 import { execFile } from "node:child_process";
-import { readFileSync } from "node:fs";
+import { readFileSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -408,16 +409,7 @@ describe("CLI - runCli commands", () => {
       // Stage bundle
       const versionDir = join(tmp, "data", version);
       await mkdir(versionDir, { recursive: true });
-      const bundleData = {
-        manifest: { version, schemaVersion: "ebb.data-bundle.v2" },
-        files: {
-          "registry/npm.json": {
-            schemaVersion: "ebb.registry.v2",
-            ecosystem: "npm",
-            rules: [],
-          },
-        },
-      };
+      const bundleData = emptyBundle(version);
       await writeFile(join(versionDir, "bundle.json"), JSON.stringify(bundleData), "utf8");
 
       // Known version
@@ -439,10 +431,19 @@ describe("CLI - runCli commands", () => {
   });
 
   it("runs update command with --rollback on bundled data and exits with error code 1", async () => {
-    const mock = createMockIo();
-    const code = await runCli(["update", "--rollback"], mock.io);
-    assert.equal(code, 1);
-    assert.match(mock.stderr, /Cannot roll back/);
+    const tmp = await mkdtemp(join(tmpdir(), "ebb-rollback-"));
+    const previous = process.env.EBB_DATA_DIR;
+    process.env.EBB_DATA_DIR = tmp;
+    try {
+      const mock = createMockIo();
+      const code = await runCli(["update", "--rollback"], mock.io);
+      assert.equal(code, 1);
+      assert.match(mock.stderr, /Cannot roll back/);
+    } finally {
+      if (previous === undefined) delete process.env.EBB_DATA_DIR;
+      else process.env.EBB_DATA_DIR = previous;
+      await rm(tmp, { recursive: true, force: true });
+    }
   });
 
   it("runs data-status command with text, markdown, and json formats", async () => {
@@ -1017,5 +1018,213 @@ describe("CLI release-log (release-log-1)", () => {
         await rm(tmp, { recursive: true, force: true });
       }
     });
+  });
+});
+
+function mockIo(stdin?: string) {
+  const out: string[] = [];
+  const err: string[] = [];
+  async function* gen() {
+    if (stdin !== undefined) yield Buffer.from(stdin, "utf8");
+  }
+  return {
+    io: {
+      stdout: { write: (s: string) => out.push(s) },
+      stderr: { write: (s: string) => err.push(s) },
+      ...(stdin === undefined ? {} : { stdin: gen() }),
+    },
+    stdout: () => out.join(""),
+    stderr: () => err.join(""),
+  };
+}
+
+describe("CLI argument parsing and errors", () => {
+  it("extractPurlAndVersion handles malformed purls", () => {
+    assert.deepEqual(extractPurlAndVersion("pkg:bad@1.0", "2.0"), { purl: "pkg:bad", version: "2.0" });
+    assert.deepEqual(extractPurlAndVersion("pkg:bad", "2.0"), { purl: "pkg:bad", version: "2.0" });
+    assert.deepEqual(extractPurlAndVersion("pkg:bad@1.0"), { purl: "pkg:bad", version: "1.0" });
+    assert.deepEqual(extractPurlAndVersion("pkg:bad@"), { purl: "pkg:bad", version: undefined });
+    assert.deepEqual(extractPurlAndVersion("pkg:bad"), { purl: "pkg:bad", version: undefined });
+    assert.deepEqual(extractPurlAndVersion("plain", "3"), { purl: "plain", version: "3" });
+  });
+
+  it("parseCheckAllInput accepts arrays of strings, objects and other values", () => {
+    const items = parseCheckAllInput(
+      JSON.stringify(["pkg:npm/a@1.0.0", { purl: "pkg:npm/b", version: "2.0.0" }, { version: 5 }, 42]),
+    );
+    assert.deepEqual(items, [
+      { purl: "pkg:npm/a", version: "1.0.0" },
+      { purl: "pkg:npm/b", version: "2.0.0" },
+      { purl: "", version: "" },
+      { purl: "42", version: "" },
+    ]);
+    assert.deepEqual(parseCheckAllInput("  "), []);
+  });
+
+  it("prints help and version subcommands", async () => {
+    const help = mockIo();
+    assert.equal(await runCli(["help"], help.io), 0);
+    assert.match(help.stdout(), /ebb/i);
+    const version = mockIo();
+    assert.equal(await runCli(["version"], version.io), 0);
+    assert.equal(version.stdout(), `ebb ${VERSION}\n`);
+  });
+
+  it("rejects unknown arguments", async () => {
+    const t = mockIo();
+    assert.equal(await runCli(["--definitely-not-an-option"], t.io), 2);
+    assert.match(t.stderr(), /--help/);
+  });
+
+  it("rejects an invalid min-confidence", async () => {
+    const t = mockIo();
+    assert.notEqual(await runCli(["check", "pkg:npm/request@2.88.2", "--min-confidence", "bogus"], t.io), 0);
+    assert.match(t.stderr(), /min-confidence/);
+  });
+
+  it("check-all filters by minimum confidence and keeps error entries", async () => {
+    const input = JSON.stringify(["pkg:npm/request@2.88.2", "pkg:npm/lodash@4.17.21", "pkg:npm/request"]);
+    const t = mockIo(input);
+    const code = await runCli(["check-all", "-", "--format", "json", "--min-confidence", "confirmed"], t.io);
+    assert.ok(code === 0 || code === 1);
+    const parsed = JSON.parse(t.stdout()) as { summary: { total: number; errors: number } };
+    assert.equal(parsed.summary.total, 3);
+    assert.ok(parsed.summary.errors >= 1);
+  });
+
+  it("check-all without a stdin stream fails cleanly", async () => {
+    const t = mockIo();
+    assert.notEqual(await runCli(["check-all", "-"], t.io), 0);
+    assert.match(t.stderr(), /No stdin stream available/);
+  });
+
+  it("recent renders markdown", async () => {
+    const t = mockIo();
+    const code = await runCli(
+      ["recent", "--within", "20y", "--as-of", "2026-06-01", "--ecosystem", "npm", "--format", "markdown"],
+      t.io,
+    );
+    assert.equal(code, 0);
+    assert.match(t.stdout(), /### Recent Lifecycle Deadlines/);
+  });
+});
+
+describe("CLI input and output formats", () => {
+  it("parseCheckAllInput falls back to newline parsing when JSON-looking input is malformed", () => {
+    assert.deepEqual(parseCheckAllInput("{not json\npkg:npm/request@2.88.2"), [
+      { purl: "{not json", version: "" },
+      { purl: "pkg:npm/request", version: "2.88.2" },
+    ]);
+    assert.deepEqual(parseCheckAllInput("[1, 2"), [{ purl: "[1, 2", version: "" }]);
+  });
+
+  it("check-all recounts statuses and events when --min-confidence keeps a finding", async () => {
+    const t = mockIo("pkg:npm/request@2.88.2\npkg:npm/lodash@4.17.21\n");
+    const code = await runCli(
+      ["check-all", "-", "--format", "json", "--min-confidence", "tentative", "--as-of", "2026-06-01"],
+      t.io,
+    );
+    assert.equal(code, 1);
+    const parsed = JSON.parse(t.stdout()) as {
+      summary: { total: number; byStatus: Record<string, number>; byEvent: Record<string, number> };
+    };
+    assert.equal(parsed.summary.total, 2);
+    assert.equal(parsed.summary.byStatus.deprecated, 1);
+    assert.equal(parsed.summary.byStatus.ok, 1);
+    assert.ok((parsed.summary.byEvent.deprecated ?? 0) >= 1);
+  });
+
+  it("check-all with --min-confidence keeps error entries and counts them", async () => {
+    const t = mockIo("not-a-purl\npkg:npm/lodash@4.17.21\n");
+    await runCli(["check-all", "-", "--format", "json", "--min-confidence", "likely"], t.io);
+    const parsed = JSON.parse(t.stdout()) as { summary: { errors: number; total: number } };
+    assert.equal(parsed.summary.total, 2);
+    assert.equal(parsed.summary.errors, 1);
+  });
+
+  it("sbom --help prints usage and exits 0", async () => {
+    const t = mockIo();
+    assert.equal(await runCli(["sbom", "--help"], t.io), 0);
+    assert.match(t.stdout(), /Usage: ebb sbom enrich/u);
+  });
+
+  it("bridge reads an empty stdin report when given '-' and reports a malformed report", async () => {
+    const ok = mockIo("{}");
+    assert.equal(await runCli(["bridge", "trivy", "-"], ok.io), 0);
+    assert.match(ok.stdout(), /Ebb Lifecycle Bridge Summary \(trivy\)/u);
+    const noStdin = mockIo();
+    assert.equal(await runCli(["bridge", "grype", "-"], noStdin.io), 2);
+    assert.match(noStdin.stderr(), /No stdin stream available/u);
+    const bad = mockIo("not json");
+    assert.equal(await runCli(["bridge", "grype", "-"], bad.io), 2);
+    assert.notEqual(bad.stderr(), "");
+    const badScanner = mockIo();
+    assert.equal(await runCli(["bridge", "nessus", "-"], badScanner.io), 2);
+    assert.match(badScanner.stderr(), /trivy or grype/u);
+  });
+
+  it("bridge reports an unreadable report path", async () => {
+    const t = mockIo();
+    assert.equal(await runCli(["bridge", "trivy", join(tmpdir(), "ebb-missing-report.json")], t.io), 2);
+    assert.match(t.stderr(), /Reading file/u);
+  });
+
+  it("update --rollback and --from report failures as text and JSON without touching the network", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "ebb-cli-update-"));
+    const previous = process.env.EBB_DATA_DIR;
+    process.env.EBB_DATA_DIR = dir;
+    try {
+      const text = mockIo();
+      assert.equal(await runCli(["update", "--rollback"], text.io), 1);
+      assert.match(text.stderr(), /Cannot roll back/u);
+      const json = mockIo();
+      assert.equal(await runCli(["update", "--rollback", "--json"], json.io), 1);
+      assert.equal((JSON.parse(json.stdout()) as { ok: boolean }).ok, false);
+      const missing = mockIo();
+      assert.equal(await runCli(["update", "--from", join(dir, "none.json"), "--format", "json"], missing.io), 1);
+      assert.match((JSON.parse(missing.stdout()) as { message: string }).message, /Could not read bundle file/u);
+      const bundle = join(dir, "bundle.json");
+      writeFileSync(bundle, "{}");
+      const noSignature = mockIo();
+      assert.equal(await runCli(["update", "--from", bundle], noSignature.io), 1);
+      assert.match(noSignature.stderr(), /Could not read signature file/u);
+      const offline = mockIo();
+      assert.equal(await runCli(["update", "--offline"], offline.io), 1);
+      assert.match(offline.stderr(), /offline mode/u);
+    } finally {
+      if (previous === undefined) delete process.env.EBB_DATA_DIR;
+      else process.env.EBB_DATA_DIR = previous;
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
+  it("verify reports a missing bundle or signature file and a rejected signature", async () => {
+    const dir = mkdtempSync(join(tmpdir(), "ebb-cli-verify-"));
+    const previous = process.env.EBB_DATA_DIR;
+    process.env.EBB_DATA_DIR = dir;
+    try {
+      const none = mockIo();
+      assert.equal(await runCli(["verify"], none.io), 2);
+      assert.match(none.stderr(), /Missing file argument/u);
+      const file = join(dir, "artifact.txt");
+      const absent = mockIo();
+      assert.equal(await runCli(["verify", file], absent.io), 2);
+      assert.match(absent.stderr(), /Bundle file not found/u);
+      writeFileSync(file, "payload");
+      const noSig = mockIo();
+      assert.equal(await runCli(["verify", file], noSig.io), 2);
+      assert.match(noSig.stderr(), /Signature file not found/u);
+      writeFileSync(`${file}.sigstore.json`, "{}");
+      const rejected = mockIo();
+      assert.equal(await runCli(["verify", file], rejected.io), 2);
+      assert.match(rejected.stderr(), /Verification failed/u);
+      const rejectedJson = mockIo();
+      assert.equal(await runCli(["verify", file, "--format", "json"], rejectedJson.io), 2);
+      assert.equal((JSON.parse(rejectedJson.stdout()) as { ok: boolean }).ok, false);
+    } finally {
+      if (previous === undefined) delete process.env.EBB_DATA_DIR;
+      else process.env.EBB_DATA_DIR = previous;
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });

@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
+import { at, capture } from "../fixtures/source-page.js";
 import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
@@ -23,7 +24,6 @@ import {
 import { gateTrailIssues } from "../../tools/rule-checks/trail.js";
 import type { Locators } from "../../tools/vendor-drift/locator.js";
 
-const at = "2026-12-07";
 const go = "https://proxy.golang.org/example.com/legacy/@v/v1.0.0.mod";
 const archiveUrl = `https://web.archive.org/web/20261001010203/${go}`;
 const original = "module example.com/legacy";
@@ -42,10 +42,6 @@ function rule(purl = "pkg:golang/example.com/legacy", vers = "vers:golang/*", ur
     sources: [{ title: "Registry response", url, accessedAt: at }],
     provenance: { observedAt: at, reviewedAt: at, reviewer: "fixture", method: "manual" },
   };
-}
-
-function capture(url: string, body: string): Capture {
-  return { url, body, sha256: createHash("sha256").update(body).digest("hex"), at };
 }
 
 const recording = async (file: string, url: string) => {

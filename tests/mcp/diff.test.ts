@@ -1,3 +1,4 @@
+import { emptyBundle } from "../fixtures/empty-bundle.js";
 import assert from "node:assert/strict";
 import { mkdir, mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -102,16 +103,7 @@ describe("MCP diff tool", () => {
 
       const versionDir = join(tmp, "data", version);
       await mkdir(versionDir, { recursive: true });
-      const bundleData = {
-        manifest: { version, schemaVersion: "ebb.data-bundle.v2" },
-        files: {
-          "registry/npm.json": {
-            schemaVersion: "ebb.registry.v2",
-            ecosystem: "npm",
-            rules: [],
-          },
-        },
-      };
+      const bundleData = emptyBundle(version);
       await writeFile(join(versionDir, "bundle.json"), JSON.stringify(bundleData), "utf8");
 
       const resp = await server.handleMessage({

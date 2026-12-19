@@ -3,7 +3,7 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { runTests, updateFlakes } from "../tools/flaky.js";
+import { partitionTests, runTests, updateFlakes } from "../tools/flaky.js";
 
 test("a flaky test becomes overdue on day 14 and retires after a clean stretch", () => {
   const retry = { test: { name: "test", passed_on_attempt: 1 } };
@@ -52,4 +52,12 @@ describe('fixture suite', () => it('fixture flake', () => {
   } finally {
     rmSync(dir, { recursive: true, force: true });
   }
+});
+
+test("summary writers run in series and every other suite runs once", () => {
+  const files = ["vers/spec.test.ts", "cli.test.ts", "purl\\spec.test.ts", "helpers.ts", "other/spec.test.ts"];
+  assert.deepEqual(partitionTests(files), {
+    parallel: ["dist/tests/cli.test.js", "dist/tests/other/spec.test.js"],
+    serial: ["dist/tests/purl/spec.test.js", "dist/tests/vers/spec.test.js"],
+  });
 });

@@ -4,25 +4,10 @@ import { readCle } from "../src/cle/index.js";
 import { LifecycleDocumentError } from "../src/lifecycle-docs.js";
 import { exportCle } from "../src/export/cle.js";
 import { readOpenEox } from "../src/openeox/index.js";
-import type { RegistryV2Rule } from "../src/registry.js";
+import { rule as base } from "./fixtures/lifecycle-rule.js";
 import { exportOpenEoX } from "../tools/static-api/openeox.js";
 
 const source = "https://example.test/doc.json";
-const base: RegistryV2Rule = {
-  id: "npm.example.eol",
-  ecosystem: "npm",
-  purl: "pkg:npm/example",
-  vers: "vers:npm/>=1.0.0|<2.0.0",
-  event: "end-of-life",
-  title: "t",
-  summary: "s",
-  severity: "high",
-  deadline: "2025-02-01",
-  sources: [{ title: "Vendor", url: "https://example.test/eol", accessedAt: "2025-02-02" }],
-  provenance: { observedAt: "2025-01-01", reviewedAt: "2025-02-02", reviewer: "test", method: "manual" },
-  "x-cle": { terminal: true },
-  "x-openeox": { vendorSupportEnd: true },
-};
 
 test("readCle round-trips an exported document and matches like check()", () => {
   const [document] = exportCle([base]).documents;

@@ -121,6 +121,10 @@ jobs:
           tarball="velella-ebb-$VERSION.tgz"
           data_tag=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --limit 50 --json tagName --jq '[.[].tagName | select(startswith("data-v"))] | first')
           test -n "$data_tag"
+          if [[ "$VERSION" == 0.2.6 ]]; then
+            test -s metrics/tests/after-tidy.json
+            echo 'Test consolidation: metrics/tests/after-tidy.json' >> "$GITHUB_STEP_SUMMARY"
+          fi
           if [[ "$VERSION" == 0.2.5 ]]; then
             node dist/tools/scorecard/release-signatures.js verify-provenance "$GITHUB_REPOSITORY" "$TAG"
             node dist/tools/scorecard/release-signatures.js verify-provenance "$GITHUB_REPOSITORY" "$data_tag"

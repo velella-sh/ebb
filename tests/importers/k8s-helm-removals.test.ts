@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { test } from "node:test";
+import { test, describe } from "node:test";
 import { createEbb } from "../../src/create.js";
 import { REGISTRY_V2_SCHEMA_VERSION, validateRegistryV2 } from "../../src/registry.js";
 import { k8sHelmCoverage } from "../../tools/coverage/k8s-helm-removals.js";
@@ -9,15 +9,22 @@ import {
   helmDeprecatedImporter,
   readHelmIndex,
   type HelmEvidence,
+  helmChartPurl,
+  selectedHelmImporter,
 } from "../../tools/importers/helm-deprecated.js";
 import {
   gateRemovals,
   kubernetesGateImporter,
   readGate,
   type GateSnapshot,
+  readGateDirectory,
 } from "../../tools/importers/kubernetes-gates.js";
 import { runImporter } from "../../tools/importers/run.js";
 import { readHelmSelection, type HelmSelection } from "../../tools/importers/selection/helm-top.js";
+import { spawnSync } from "node:child_process";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 
 const read = (file: string) => readFileSync(file, "utf8");
 const json = (file: string) => JSON.parse(read(file));
@@ -226,4 +233,234 @@ test("review samples retain verified archives and pending maintainer provenance"
   );
   assert.equal(helm.rules.find(({ id }) => id.includes(".k8s-monitoring."))?.vers, "vers:semver/1.6.54|2.0.46");
   assert.ok(helm.rules.every(({ noDeadline }) => noDeadline?.reason === "vendor-gives-no-date"));
+});
+
+const script = join(process.cwd(), "dist", "tools", "importers", "helm-deprecated.js");
+const ctx = { now: new Date("2026-12-07T00:00:00Z"), fetchText: async () => "" };
+
+const newest = { version: "2.0.0", deprecated: true, created: "2026-01-01T00:00:00Z" };
+
+const evidence: HelmEvidence = {
+  selectionDate: "2026-12-01",
+  indexes: [{ repository: "acme", url: "https://acme.test/index.yaml", sha256: "x" }],
+  observations: [
+    { repository: "acme", name: "all", newest, affected: "all", successor: "next", reason: "r1" },
+    {
+      repository: "acme",
+      name: "some",
+      newest: { ...newest, deprecated: false },
+      affected: ["1.0.0", "1.10.0", "1.2.0"],
+    },
+    { repository: "acme", name: "none", reason: "No data" },
+    { repository: "unknown", name: "orphan", newest, affected: "all" },
+  ],
+};
+
+test("importer turns observations into rules and notes from static evidence", async () => {
+  const importer = helmDeprecatedImporter(evidence);
+  assert.equal(importer.sources.length, 1);
+  const { rules, notes } = await importer.import(ctx);
+  assert.equal(rules.length, 2);
+  assert.deepEqual(notes, ["acme/all: r1", "acme/none: No data"]);
+  const all = rules.find((r) => r.id.endsWith(".all.deprecated"));
+  assert.equal(all?.vers, "vers:semver/*");
+  assert.match(all?.title ?? "", /is deprecated/);
+  assert.equal(all?.replacements?.[0]?.purl, helmChartPurl("acme", "next"));
+  const some = rules.find((r) => r.id.endsWith(".some.deprecated"));
+  assert.equal(some?.vers, "vers:semver/1.0.0|1.2.0|1.10.0");
+  assert.match(some?.title ?? "", /has deprecated versions/);
+  assert.equal(some?.replacements, undefined);
+});
+
+test("importer with a function input lists approved publisher indexes", async () => {
+  const importer = helmDeprecatedImporter(async () => evidence);
+  assert.ok(importer.sources.length > 5);
+  assert.ok(importer.sources.every((s) => s.url.endsWith("index.yaml")));
+  assert.ok(importer.sources.some((s) => s.url === "https://repo.broadcom.com/bitnami-files/index.yaml"));
+  const { rules } = await importer.import(ctx);
+  assert.equal(rules.length, 2);
+});
+
+test("selected importer reports unreachable publishers as notes", async () => {
+  const { rules, notes } = await selectedHelmImporter.import({
+    now: ctx.now,
+    fetchText: async () => {
+      throw new Error("offline in test");
+    },
+  });
+  assert.equal(rules.length, 0);
+  assert.ok(notes.length > 0);
+  assert.ok(
+    notes.some((n) => n.includes("could not be inspected") || n.includes("awaits verification") || n.includes("OCI")),
+  );
+});
+
+test("readHelmIndex rejects a missing entries map and flags ambiguous charts", () => {
+  assert.throws(() => readHelmIndex("r", ["a"], "foo: 1"), /Missing entries/);
+  assert.throws(() => readHelmIndex("r", ["a"], "entries: [1]"), /Missing entries/);
+});
+
+test("cli builds evidence from recorded publisher indexes", async () => {
+  const dir = await mkdtemp(join(tmpdir(), "ebb-helm-cli-"));
+  try {
+    const indexes = join(dir, "indexes");
+    await mkdir(indexes);
+    await writeFile(
+      join(indexes, "acme.yaml"),
+      [
+        "entries:",
+        "  old:",
+        "    - version: 1.0.0",
+        '      created: "2026-01-01T00:00:00Z"',
+        "      deprecated: true",
+        "      description: use acme/new instead",
+        "  new:",
+        "    - version: 1.0.0",
+        '      created: "2026-01-01T00:00:00Z"',
+      ].join("\n"),
+    );
+    await writeFile(join(indexes, "ignored.txt"), "x");
+    const selection = join(dir, "selection.json");
+    await writeFile(
+      selection,
+      JSON.stringify({
+        checkedAt: "2026-12-01",
+        repositories: { acme: "https://acme.test/charts" },
+        charts: [["acme", "old", 5]],
+      }),
+    );
+    const out = join(dir, "evidence.json");
+    const ok = spawnSync(process.execPath, [script, selection, indexes, out], { encoding: "utf8" });
+    assert.equal(ok.status, 0, ok.stderr);
+    const report = JSON.parse(await readFile(out, "utf8"));
+    assert.equal(report.indexes[0].repository, "acme");
+    assert.equal(report.observations[0].affected, "all");
+    assert.equal(report.observations[0].successor, "new");
+
+    const missing = spawnSync(process.execPath, [script], { encoding: "utf8" });
+    assert.notEqual(missing.status, 0);
+    assert.match(missing.stderr, /Usage: helm-deprecated/);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
+});
+
+describe("kubernetes gates scenarios", () => {
+  const SHA = "a".repeat(40);
+  const script = join(process.cwd(), "dist", "tools", "importers", "kubernetes-gates.js");
+
+  function gateText(
+    title: string,
+    removed: boolean | string | undefined,
+    toVersion: string | undefined,
+    stage = "stable",
+  ) {
+    const lines = ["---", `title: ${title}`, "content_type: feature_gate"];
+    if (removed !== undefined) lines.push(`removed: ${removed}`);
+    lines.push("stages:", `  - stage: ${stage}`, "    defaultValue: true", '    fromVersion: "1.20"');
+    if (toVersion) lines.push(`    toVersion: "${toVersion}"`);
+    lines.push("---", "body");
+    return lines.join("\n");
+  }
+
+  test("readGate parses front matter and rejects malformed input", () => {
+    const gate = readGate("a.md", gateText("Alpha", true, "1.27"));
+    assert.equal(gate?.name, "Alpha");
+    assert.equal(gate?.removed, true);
+    assert.equal(gate?.stages[0]?.toVersion, "1.27");
+    assert.equal(readGate("a.md", gateText("Alpha", undefined, undefined))?.removed, false);
+    assert.equal(readGate("a.md", "---\ncontent_type: concept\n---\n"), undefined);
+    assert.throws(() => readGate("a.md", "no front matter"), /missing YAML front matter/);
+    assert.throws(() => readGate("a.md", "---\ncontent_type: feature_gate\ntitle: 1bad\nstages: []\n---\n"), /invalid/);
+    assert.throws(() => readGate("bad name.md", gateText("Alpha", true, "1.27")), /invalid feature gate/);
+    assert.throws(() => readGate("a.md", gateText("Alpha", '"yes"', "1.27")), /invalid removed flag/);
+  });
+
+  test("readGateDirectory validates commit data and duplicate gates", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "ebb-gates-"));
+    try {
+      assert.throws(() => readGateDirectory(dir, "short"), /full Kubernetes website commit/);
+      assert.throws(() => readGateDirectory(dir, SHA, "not-a-date"), /YYYY-MM-DD/);
+      assert.throws(() => readGateDirectory(dir, SHA), /No Kubernetes feature gate/);
+      await writeFile(join(dir, "a.md"), gateText("Alpha", true, "1.27"));
+      await writeFile(join(dir, "b.md"), gateText("alpha", true, "1.27"));
+      await writeFile(join(dir, "note.txt"), "ignored");
+      assert.throws(() => readGateDirectory(dir, SHA), /Duplicate feature gate/);
+      await rm(join(dir, "b.md"));
+      const snapshot = readGateDirectory(dir, SHA, "2026-01-02");
+      assert.equal(snapshot.websiteCommitDate, "2026-01-02");
+      assert.equal(snapshot.gates.length, 1);
+      assert.equal(readGateDirectory(dir, SHA).websiteCommitDate, undefined);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
+
+  const entry = (name: string, last: object | undefined, removed = true) =>
+    ({ name, file: `${name}.md`, sha256: "x", removed, stages: last ? [last] : [] }) as never;
+
+  function snapshotOf(): GateSnapshot {
+    return {
+      websiteCommit: SHA,
+      websiteCommitDate: "2026-01-02",
+      gates: [
+        entry("Good", { stage: "stable", defaultValue: true, fromVersion: "1.20", toVersion: "1.27" }),
+        entry("Beta", { stage: "beta", defaultValue: false, fromVersion: "1.20", toVersion: "1.27" }),
+        entry("NoMinor", { stage: "stable", defaultValue: true, fromVersion: "1.20" }),
+        entry("Old", { stage: "stable", defaultValue: true, fromVersion: "1.1", toVersion: "1.10" }),
+        entry("BadStage", { stage: "weird", defaultValue: true, fromVersion: "1.20", toVersion: "1.27" }),
+        entry("BadDefault", { stage: "stable", defaultValue: "x", fromVersion: "1.20", toVersion: "1.27" }),
+        entry("Unannounced", { stage: "stable", defaultValue: true, fromVersion: "1.20", toVersion: "1.60" }),
+        entry("NoStages", undefined),
+        entry("Kept", { stage: "stable", defaultValue: true, fromVersion: "1.20" }, false),
+      ],
+    };
+  }
+
+  test("gateRemovals explains every unusable removal", () => {
+    const reasons = Object.fromEntries(gateRemovals(snapshotOf()).map((r) => [r.name, r.reason]));
+    assert.equal(reasons.Good, undefined);
+    assert.equal(reasons.Beta, undefined);
+    assert.match(reasons.NoMinor ?? "", /No final Kubernetes minor/);
+    assert.match(reasons.Old ?? "", /before Kubernetes 1\.25/);
+    assert.match(reasons.BadStage ?? "", /Unusable final stage/);
+    assert.match(reasons.BadDefault ?? "", /Unusable final stage/);
+    assert.match(reasons.Unannounced ?? "", /No verified release announcement/);
+    assert.match(reasons.NoStages ?? "", /No final Kubernetes minor/);
+    assert.equal("Kept" in reasons, false);
+  });
+
+  test("importer emits rules, notes, and requires a snapshot", async () => {
+    const ctx = { now: new Date("2026-12-07T00:00:00Z"), fetchText: async () => "" };
+    await assert.rejects(() => kubernetesGateImporter().import(ctx), /--gate-website/);
+    const withDate = await kubernetesGateImporter(snapshotOf()).import(ctx);
+    assert.equal(withDate.rules.length, 2);
+    const good = withDate.rules.find((r) => r.id.includes(".good."));
+    assert.match(good?.summary ?? "", /always enabled/);
+    assert.ok(good?.sources.some((s) => s.archiveUrl?.includes(SHA)));
+    const beta = withDate.rules.find((r) => r.id.includes(".beta."));
+    assert.doesNotMatch(beta?.summary ?? "", /always/);
+    assert.equal(withDate.notes.length, 6);
+
+    const undated = { ...snapshotOf() } as { websiteCommitDate?: string } & GateSnapshot;
+    delete undated.websiteCommitDate;
+    const result = await kubernetesGateImporter(undated).import(ctx);
+    assert.ok(result.rules[0]?.sources.every((s) => (s.title.includes("pinned") ? s.archiveUrl === undefined : true)));
+  });
+
+  test("cli writes a snapshot file and rejects missing arguments", async () => {
+    const dir = await mkdtemp(join(tmpdir(), "ebb-gates-cli-"));
+    try {
+      await writeFile(join(dir, "a.md"), gateText("Alpha", true, "1.27"));
+      const out = join(dir, "snapshot.json");
+      const ok = spawnSync(process.execPath, [script, dir, SHA, out, "2026-01-02"], { encoding: "utf8" });
+      assert.equal(ok.status, 0, ok.stderr);
+      assert.equal(JSON.parse(await readFile(out, "utf8")).gates[0].name, "Alpha");
+      const bad = spawnSync(process.execPath, [script], { encoding: "utf8" });
+      assert.notEqual(bad.status, 0);
+      assert.match(bad.stderr, /Usage: kubernetes-gates/);
+    } finally {
+      await rm(dir, { recursive: true, force: true });
+    }
+  });
 });

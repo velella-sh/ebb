@@ -5,27 +5,11 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import test from "node:test";
 import { exportCle } from "../src/export/cle.js";
-import type { RegistryV2Rule } from "../src/registry.js";
+import { rule } from "./fixtures/lifecycle-rule.js";
 import { exportOpenEoX } from "../tools/static-api/openeox.js";
 import { packageTarball } from "./package-tarball.js";
 
 const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
-
-const rule: RegistryV2Rule = {
-  id: "npm.example.eol",
-  ecosystem: "npm",
-  purl: "pkg:npm/example",
-  vers: "vers:npm/>=1.0.0|<2.0.0",
-  event: "end-of-life",
-  title: "t",
-  summary: "s",
-  severity: "high",
-  deadline: "2025-02-01",
-  sources: [{ title: "Vendor", url: "https://example.test/eol", accessedAt: "2025-02-02" }],
-  provenance: { observedAt: "2025-01-01", reviewedAt: "2025-02-02", reviewer: "test", method: "manual" },
-  "x-cle": { terminal: true },
-  "x-openeox": { vendorSupportEnd: true },
-};
 
 const consumer = `
 import { readFileSync } from "node:fs";

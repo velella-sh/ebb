@@ -1,5 +1,5 @@
 import { spawnSync } from "node:child_process";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -71,9 +71,40 @@ export function runTests(files: string[], options: { history?: string; today?: s
   }
 }
 
+// Each file gets a fresh Node process. Only these suites append to the same CI summary.
+export function partitionTests(paths: string[]) {
+  const parallel: string[] = [];
+  const serial: string[] = [];
+  for (const path of paths.sort()) {
+    const file = path.replaceAll("\\", "/");
+    if (!file.endsWith(".test.ts")) continue;
+    const group = file === "purl/spec.test.ts" || file === "vers/spec.test.ts" ? serial : parallel;
+    group.push("dist/tests/" + file.replace(/\.ts$/, ".js"));
+  }
+  return { parallel, serial };
+}
+
 if (process.argv[1] && pathToFileURL(resolve(process.argv[1])).href === import.meta.url) {
-  process.exitCode = runTests(process.argv.slice(2), {
+  const options = {
     rerun: process.env.EBB_FLAKY_HISTORY !== undefined,
     ...(process.env.EBB_FLAKY_HISTORY && { history: process.env.EBB_FLAKY_HISTORY }),
-  });
+  };
+  const args = process.argv.slice(2);
+  if (args[0] === "--suite" || args[0] === "--coverage") {
+    // Discover from source so stale build products cannot resurrect deleted tests.
+    const { parallel, serial } = partitionTests(readdirSync("tests", { recursive: true, encoding: "utf8" }));
+    const concurrency = process.env.EBB_TEST_CONCURRENCY;
+    const flags = concurrency ? [`--test-concurrency=${concurrency}`] : [];
+    if (args[0] === "--coverage") {
+      // A single V8 report needs one run. Disable summary writes so the spec files are independent.
+      delete process.env.GITHUB_STEP_SUMMARY;
+      process.exitCode = runTests([...args.slice(1), ...flags, ...parallel, ...serial]);
+    } else {
+      const independent = runTests([...flags, ...parallel], options);
+      const shared = runTests(["--test-concurrency=1", ...serial], options);
+      process.exitCode = independent || shared;
+    }
+  } else {
+    process.exitCode = runTests(args, options);
+  }
 }

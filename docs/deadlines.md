@@ -5,7 +5,7 @@ layout: doc
 permalink: /deadline-coverage/
 ---
 
-The 2026-12-06 full-coverage audit covered all 2,919 rules in `registry/` with zero unresolved entries. CI enforces the same policy for current rules in `tests/deadline-coverage.test.ts`. The earlier December 5, 2026 snapshot below shows the initial baseline and source review before the full-coverage pass.
+The 2026-12-06 full-coverage audit covered all 2,919 rules in `registry/` with zero unresolved entries. CI enforces the same policy for current rules in `tests/deadline-audit/audit.test.ts`. The earlier December 5, 2026 snapshot below shows the initial baseline and source review before the full-coverage pass.
 
 | Deadline status | Baseline (Dec 5) | After full-coverage pass (Dec 6) |
 | --- | ---: | ---: |

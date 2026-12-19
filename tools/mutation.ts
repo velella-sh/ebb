@@ -15,7 +15,7 @@ const modules = {
     ],
   },
   confidence: { mutate: ["dist/src/confidence.js"], tests: ['"dist/tests/confidence.test.js"'] },
-  registry: { mutate: ["dist/src/registry.js"], tests: ['"dist/tests/registry-{cache,coverage,v2-schema}.test.js"'] },
+  registry: { mutate: ["dist/src/registry.js"], tests: ['"dist/tests/registry-{cache,v2-schema}.test.js"'] },
 } as const;
 
 type Score = { detected: number; total: number; percent: number };
