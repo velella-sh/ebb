@@ -1,3 +1,4 @@
+import { history } from "./precision/report.js";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -35,18 +36,31 @@ export function selectReviews<T extends Entry>(
   day: string,
   count: number,
   retryUnpublished = true,
+  disagreements = new Map<string, string>(),
 ) {
   const cutoff = new Date(Date.parse(day) - Math.ceil(entries.length / count) * 86_400_000).toISOString().slice(0, 10);
+  const queued = (rule: RegistryV2Rule) =>
+    (prior[rule.id]?.day ?? "") < (disagreements.get(rule.id) ?? "") ||
+    (rule.provenance.checks?.some(
+      (c) => c.tool === "ebb-precision@1" && c.result === "fail" && (!prior[rule.id] || prior[rule.id]!.day < c.at),
+    ) ??
+      false);
   return entries
     .filter(({ rule }) => {
       const attempt = prior[rule.id];
+      if (queued(rule)) return true;
       if (!attempt || attempt.day <= cutoff) return true;
       if (attempt.day >= day) return false;
       return (
         !!attempt.withdrawal || (retryUnpublished && !!attempt.pending && rule.provenance.reviewedAt < attempt.day)
       );
     })
-    .sort((a, b) => a.reviewDue.localeCompare(b.reviewDue) || a.rule.id.localeCompare(b.rule.id))
+    .sort(
+      (a, b) =>
+        Number(queued(b.rule)) - Number(queued(a.rule)) ||
+        a.reviewDue.localeCompare(b.reviewDue) ||
+        a.rule.id.localeCompare(b.rule.id),
+    )
     .slice(0, count);
 }
 
@@ -97,6 +111,9 @@ async function run() {
   if (values.rule && (!requested || values.transitions || due.includes(requested))) {
     throw new Error("Provide an existing rule that is eligible for reverification.");
   }
+  const disagreements = new Map<string, string>();
+  for (const report of await history())
+    for (const group of report.groups) for (const id of group.disagreements) disagreements.set(id, report.date);
   const selected = values.transitions
     ? due
     : requested
@@ -107,6 +124,7 @@ async function run() {
           day,
           batchSize,
           values.write ?? false,
+          disagreements,
         );
   const observe = evidenceReader(day);
   const locators = await optionalJson<Locators>("tools/vendor-drift/locators.json", {});

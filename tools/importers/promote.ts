@@ -17,11 +17,22 @@ export function passingPromotionTrail(rule: RegistryV2Rule): boolean {
   const { reviewer, reviewedAt, checks = [] } = rule.provenance;
   const entries = checks.filter(({ tool }) => tool === reviewer);
   const required = requiredGates("registry-flag", rule);
-  const level = gateConfidence(rule);
+  // The audit can lower current confidence after a successful promotion.
+  // Validate the original machine run independently of that later observation.
+  const audited =
+    rule.confidence === "tentative" &&
+    checks.some(
+      (c) => c.tool === "ebb-precision@1" && c.check === "claim-on-source" && c.result === "fail" && c.at >= reviewedAt,
+    );
+  const level = gateConfidence(
+    audited
+      ? { ...rule, provenance: { ...rule.provenance, checks: checks.filter((c) => c.tool !== "ebb-precision@1") } }
+      : rule,
+  );
   return (
     [gateVersion, ...previousGateVersions].some((version) => reviewer === version) &&
     (level === "confirmed" || level === "likely") &&
-    rule.confidence === level &&
+    (audited || rule.confidence === level) &&
     entries.length === required.length &&
     entries.every(({ result, at, check }, index) => result === "pass" && at === reviewedAt && check === required[index])
   );

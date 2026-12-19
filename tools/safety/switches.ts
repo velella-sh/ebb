@@ -7,6 +7,7 @@ export interface ImporterSwitch {
   failures: number;
   cleanRuns: number;
   rollback?: string;
+  precisionDay?: string;
 }
 
 export function nextSwitch(

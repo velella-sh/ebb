@@ -21,6 +21,9 @@ import { packRelease } from "../pack-minify.js";
 import { packagedRegistries, readSizeBudget, registryPackageBudgets } from "../size-budget.js";
 import { packageBudgetErrors } from "../size.js";
 import { npmBundleBudgetErrors, workerBundleBudgetErrors } from "../bundle-size.js";
+import { history } from "../precision/report.js";
+import { precisionSwitch } from "../precision/route.js";
+import { holdAdditions } from "./precision-gate.js";
 import { nextSwitch, type ImporterSwitch } from "./switches.js";
 
 export interface SafetyState {
@@ -71,7 +74,8 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
   const state = JSON.parse(await readFile(stateFile, "utf8")) as SafetyState;
   const switches = JSON.parse(await readFile(switchFile, "utf8")) as Record<string, ImporterSwitch>;
   if (state.version !== policy.version || Number(run) <= state.lastRun) return;
-  const previous = switches[importer];
+  const audits = await history();
+  const previous = precisionSwitch(audits, importer, switches[importer]);
   const rollback = rollbackFor(importer);
   const switchedByRevert = rollback !== undefined && rollback !== previous?.rollback;
   const offAtStart = previous?.status === "off" || switchedByRevert;
@@ -126,6 +130,7 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
       ...(plan.hash && { hash: plan.hash }),
       reasons: plan.reasons,
     }));
+    if (plan.limited) holdAdditions(audits, importer, plan.limited);
     const counts = plan.limited?.carried ?? {};
     details = `Carried ${JSON.stringify(counts)}; ${plan.reasons.join(", ") || "no spike"}`;
     const batch = plan.limited?.batch;
