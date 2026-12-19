@@ -1,0 +1,649 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-19T21:12:25.217Z",
+  "commit": "322f40377732c855f5a15a0505b6de12cc4187e3",
+  "unit": "One rule per assembled registry. Counts describe recorded precision. Estimated days are separate from exact days.",
+  "baseline": {
+    "tag": "v0.2.7",
+    "commit": "6df3b43e20e662e71f2014e517fec5216eb6bec0",
+    "totals": {
+      "exactDay": 1303,
+      "estimatedDay": 1,
+      "month": 26,
+      "noDeadline": 1734,
+      "unresolved": 0
+    },
+    "byEcosystem": {
+      "android": {
+        "exactDay": 7,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 0,
+        "unresolved": 0
+      },
+      "ci-images": {
+        "exactDay": 5,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 0,
+        "unresolved": 0
+      },
+      "container": {
+        "exactDay": 88,
+        "estimatedDay": 0,
+        "month": 4,
+        "noDeadline": 2,
+        "unresolved": 0
+      },
+      "cpp": {
+        "exactDay": 8,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 0,
+        "unresolved": 0
+      },
+      "dart": {
+        "exactDay": 14,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 1,
+        "unresolved": 0
+      },
+      "database": {
+        "exactDay": 196,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 0,
+        "unresolved": 0
+      },
+      "deno": {
+        "exactDay": 8,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 0,
+        "unresolved": 0
+      },
+      "distro": {
+        "exactDay": 119,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 0,
+        "unresolved": 0
+      },
+      "dotnet": {
+        "exactDay": 33,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 795,
+        "unresolved": 0
+      },
+      "elixir": {
+        "exactDay": 4,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 3,
+        "unresolved": 0
+      },
+      "github-actions": {
+        "exactDay": 72,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 48,
+        "unresolved": 0
+      },
+      "go": {
+        "exactDay": 13,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 196,
+        "unresolved": 0
+      },
+      "helm-charts": {
+        "exactDay": 0,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 40,
+        "unresolved": 0
+      },
+      "infrastructure": {
+        "exactDay": 5,
+        "estimatedDay": 0,
+        "month": 14,
+        "noDeadline": 3,
+        "unresolved": 0
+      },
+      "java": {
+        "exactDay": 49,
+        "estimatedDay": 0,
+        "month": 1,
+        "noDeadline": 2,
+        "unresolved": 0
+      },
+      "kubernetes": {
+        "exactDay": 251,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 3,
+        "unresolved": 0
+      },
+      "nodejs": {
+        "exactDay": 83,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 0,
+        "unresolved": 0
+      },
+      "npm": {
+        "exactDay": 19,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 305,
+        "unresolved": 0
+      },
+      "osv": {
+        "exactDay": 0,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 2,
+        "unresolved": 0
+      },
+      "php": {
+        "exactDay": 22,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 248,
+        "unresolved": 0
+      },
+      "python": {
+        "exactDay": 109,
+        "estimatedDay": 0,
+        "month": 6,
+        "noDeadline": 72,
+        "unresolved": 0
+      },
+      "ruby": {
+        "exactDay": 17,
+        "estimatedDay": 1,
+        "month": 0,
+        "noDeadline": 1,
+        "unresolved": 0
+      },
+      "rust": {
+        "exactDay": 3,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 8,
+        "unresolved": 0
+      },
+      "scala": {
+        "exactDay": 7,
+        "estimatedDay": 0,
+        "month": 1,
+        "noDeadline": 1,
+        "unresolved": 0
+      },
+      "serverless": {
+        "exactDay": 134,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 4,
+        "unresolved": 0
+      },
+      "shell": {
+        "exactDay": 8,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 0,
+        "unresolved": 0
+      },
+      "swift": {
+        "exactDay": 6,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 0,
+        "unresolved": 0
+      },
+      "terraform": {
+        "exactDay": 23,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 0,
+        "unresolved": 0
+      }
+    }
+  },
+  "candidate": {
+    "totals": {
+      "exactDay": 1303,
+      "estimatedDay": 1,
+      "month": 29,
+      "noDeadline": 1731,
+      "unresolved": 0
+    },
+    "byEcosystem": {
+      "android": {
+        "exactDay": 7,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 0,
+        "unresolved": 0
+      },
+      "ci-images": {
+        "exactDay": 5,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 0,
+        "unresolved": 0
+      },
+      "container": {
+        "exactDay": 88,
+        "estimatedDay": 0,
+        "month": 4,
+        "noDeadline": 2,
+        "unresolved": 0
+      },
+      "cpp": {
+        "exactDay": 8,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 0,
+        "unresolved": 0
+      },
+      "dart": {
+        "exactDay": 14,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 1,
+        "unresolved": 0
+      },
+      "database": {
+        "exactDay": 196,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 0,
+        "unresolved": 0
+      },
+      "deno": {
+        "exactDay": 8,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 0,
+        "unresolved": 0
+      },
+      "distro": {
+        "exactDay": 119,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 0,
+        "unresolved": 0
+      },
+      "dotnet": {
+        "exactDay": 33,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 795,
+        "unresolved": 0
+      },
+      "elixir": {
+        "exactDay": 4,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 3,
+        "unresolved": 0
+      },
+      "github-actions": {
+        "exactDay": 72,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 48,
+        "unresolved": 0
+      },
+      "go": {
+        "exactDay": 13,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 196,
+        "unresolved": 0
+      },
+      "helm-charts": {
+        "exactDay": 0,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 40,
+        "unresolved": 0
+      },
+      "infrastructure": {
+        "exactDay": 5,
+        "estimatedDay": 0,
+        "month": 14,
+        "noDeadline": 3,
+        "unresolved": 0
+      },
+      "java": {
+        "exactDay": 49,
+        "estimatedDay": 0,
+        "month": 1,
+        "noDeadline": 2,
+        "unresolved": 0
+      },
+      "kubernetes": {
+        "exactDay": 251,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 3,
+        "unresolved": 0
+      },
+      "nodejs": {
+        "exactDay": 83,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 0,
+        "unresolved": 0
+      },
+      "npm": {
+        "exactDay": 19,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 305,
+        "unresolved": 0
+      },
+      "osv": {
+        "exactDay": 0,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 2,
+        "unresolved": 0
+      },
+      "php": {
+        "exactDay": 22,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 248,
+        "unresolved": 0
+      },
+      "python": {
+        "exactDay": 109,
+        "estimatedDay": 0,
+        "month": 6,
+        "noDeadline": 72,
+        "unresolved": 0
+      },
+      "ruby": {
+        "exactDay": 17,
+        "estimatedDay": 1,
+        "month": 0,
+        "noDeadline": 1,
+        "unresolved": 0
+      },
+      "rust": {
+        "exactDay": 3,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 8,
+        "unresolved": 0
+      },
+      "scala": {
+        "exactDay": 7,
+        "estimatedDay": 0,
+        "month": 1,
+        "noDeadline": 1,
+        "unresolved": 0
+      },
+      "serverless": {
+        "exactDay": 134,
+        "estimatedDay": 0,
+        "month": 3,
+        "noDeadline": 1,
+        "unresolved": 0
+      },
+      "shell": {
+        "exactDay": 8,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 0,
+        "unresolved": 0
+      },
+      "swift": {
+        "exactDay": 6,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 0,
+        "unresolved": 0
+      },
+      "terraform": {
+        "exactDay": 23,
+        "estimatedDay": 0,
+        "month": 0,
+        "noDeadline": 0,
+        "unresolved": 0
+      }
+    }
+  },
+  "timeline": {
+    "commands": [
+      "ebb upcoming",
+      "ebb recent"
+    ],
+    "timelineSubcommand": false,
+    "installedTest": "tests/exports/pack.test.ts",
+    "cases": [
+      "database.managed.aws-rds.mariadb.10.6.27.standard",
+      "java.jdk.scheduled-end-of-support-27",
+      "serverless.google-cloud-functions.nodejs8",
+      "npm.package.left-pad.deprecated"
+    ]
+  },
+  "review": "Three previously undated Google runtimes have a decommission month. The preceding day-level column describes deprecation. No exact decommission day is established. Other absence flags remain as recorded.",
+  "items": [
+    {
+      "id": "container.host-ubuntu.eol-22.04",
+      "reason": "vendor-month-only",
+      "value": "2027-05",
+      "source": "https://ubuntu.com/about/release-cycle",
+      "previous": "2027-05"
+    },
+    {
+      "id": "container.host-ubuntu.eol-24.04",
+      "reason": "vendor-month-only",
+      "value": "2029-05",
+      "source": "https://ubuntu.com/about/release-cycle",
+      "previous": "2029-05"
+    },
+    {
+      "id": "container.host-ubuntu.eol-26.04",
+      "reason": "vendor-month-only",
+      "value": "2031-05",
+      "source": "https://ubuntu.com/about/release-cycle",
+      "previous": "2031-05"
+    },
+    {
+      "id": "container.host-ubuntu.eol-26.10",
+      "reason": "vendor-month-only",
+      "value": "2027-07",
+      "source": "https://ubuntu.com/about/release-cycle",
+      "previous": "2027-07"
+    },
+    {
+      "id": "infrastructure.odoo-enterprise.end-of-standard-support-15",
+      "reason": "vendor-month-only",
+      "value": "2024-10",
+      "source": "https://www.odoo.com/documentation/18.0/administration/supported_versions.html",
+      "previous": "2024-10"
+    },
+    {
+      "id": "infrastructure.odoo-enterprise.end-of-standard-support-16",
+      "reason": "vendor-month-only",
+      "value": "2025-09",
+      "source": "https://www.odoo.com/documentation/18.0/administration/supported_versions.html",
+      "previous": "2025-09"
+    },
+    {
+      "id": "infrastructure.odoo-enterprise.end-of-standard-support-17",
+      "reason": "vendor-month-only",
+      "value": "2026-09",
+      "source": "https://www.odoo.com/documentation/18.0/administration/supported_versions.html",
+      "previous": "2026-09"
+    },
+    {
+      "id": "infrastructure.linux.lts-eol-5.10",
+      "reason": "vendor-month-only",
+      "value": "2026-12",
+      "source": "https://www.kernel.org/releases.html",
+      "previous": "2026-12"
+    },
+    {
+      "id": "infrastructure.linux.lts-eol-5.15",
+      "reason": "vendor-month-only",
+      "value": "2026-12",
+      "source": "https://www.kernel.org/releases.html",
+      "previous": "2026-12"
+    },
+    {
+      "id": "infrastructure.linux.lts-eol-6.1",
+      "reason": "vendor-month-only",
+      "value": "2027-12",
+      "source": "https://www.kernel.org/releases.html",
+      "previous": "2027-12"
+    },
+    {
+      "id": "infrastructure.linux.lts-eol-6.6",
+      "reason": "vendor-month-only",
+      "value": "2027-12",
+      "source": "https://www.kernel.org/releases.html",
+      "previous": "2027-12"
+    },
+    {
+      "id": "infrastructure.linux.lts-eol-6.12",
+      "reason": "vendor-month-only",
+      "value": "2028-12",
+      "source": "https://www.kernel.org/releases.html",
+      "previous": "2028-12"
+    },
+    {
+      "id": "infrastructure.linux.lts-eol-6.18",
+      "reason": "vendor-month-only",
+      "value": "2028-12",
+      "source": "https://www.kernel.org/releases.html",
+      "previous": "2028-12"
+    },
+    {
+      "id": "infrastructure.linux-cip.slts-eol-4.4",
+      "reason": "vendor-month-only",
+      "value": "2027-01",
+      "source": "https://wiki.linuxfoundation.org/civilinfrastructureplatform/start#kernel_maintainership",
+      "previous": "2027-01"
+    },
+    {
+      "id": "infrastructure.linux-cip.slts-eol-4.19",
+      "reason": "vendor-month-only",
+      "value": "2029-01",
+      "source": "https://wiki.linuxfoundation.org/civilinfrastructureplatform/start#kernel_maintainership",
+      "previous": "2029-01"
+    },
+    {
+      "id": "infrastructure.linux-cip.slts-eol-5.10",
+      "reason": "vendor-month-only",
+      "value": "2031-01",
+      "source": "https://wiki.linuxfoundation.org/civilinfrastructureplatform/start#kernel_maintainership",
+      "previous": "2031-01"
+    },
+    {
+      "id": "infrastructure.linux-cip.slts-eol-6.1",
+      "reason": "vendor-month-only",
+      "value": "2033-08",
+      "source": "https://wiki.linuxfoundation.org/civilinfrastructureplatform/start#kernel_maintainership",
+      "previous": "2033-08"
+    },
+    {
+      "id": "infrastructure.linux-cip.slts-eol-6.12",
+      "reason": "vendor-month-only",
+      "value": "2035-06",
+      "source": "https://wiki.linuxfoundation.org/civilinfrastructureplatform/start#kernel_maintainership",
+      "previous": "2035-06"
+    },
+    {
+      "id": "java.jdk.scheduled-end-of-support-27",
+      "reason": "vendor-month-only",
+      "value": "2027-03",
+      "source": "https://adoptium.net/support/",
+      "previous": "2027-03"
+    },
+    {
+      "id": "python.runtime.eol-3.11",
+      "reason": "vendor-month-only",
+      "value": "2027-10",
+      "source": "https://devguide.python.org/versions/",
+      "previous": "2027-10"
+    },
+    {
+      "id": "python.runtime.eol-3.12",
+      "reason": "vendor-month-only",
+      "value": "2028-10",
+      "source": "https://devguide.python.org/versions/",
+      "previous": "2028-10"
+    },
+    {
+      "id": "python.runtime.eol-3.13",
+      "reason": "vendor-month-only",
+      "value": "2029-10",
+      "source": "https://devguide.python.org/versions/",
+      "previous": "2029-10"
+    },
+    {
+      "id": "python.runtime.eol-3.14",
+      "reason": "vendor-month-only",
+      "value": "2030-10",
+      "source": "https://devguide.python.org/versions/",
+      "previous": "2030-10"
+    },
+    {
+      "id": "python.runtime.eol-3.15",
+      "reason": "vendor-month-only",
+      "value": "2031-10",
+      "source": "https://devguide.python.org/versions/",
+      "previous": "2031-10"
+    },
+    {
+      "id": "python.runtime.eol-3.16",
+      "reason": "vendor-month-only",
+      "value": "2032-10",
+      "source": "https://devguide.python.org/versions/",
+      "previous": "2032-10"
+    },
+    {
+      "id": "ruby.runtime.eol-3.3",
+      "reason": "vendor-estimate",
+      "value": "2027-03-31",
+      "source": "https://www.ruby-lang.org/en/downloads/branches/",
+      "previous": "2027-03-31"
+    },
+    {
+      "id": "scala.runtime.eol-3.3",
+      "reason": "vendor-month-only",
+      "value": "2027-09",
+      "source": "https://www.scala-lang.org/development/",
+      "previous": "2027-09"
+    },
+    {
+      "id": "serverless.google-cloud-functions.nodejs8",
+      "reason": "vendor-month-only",
+      "value": "2021-02",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "previous": "noDeadline"
+    },
+    {
+      "id": "serverless.google-cloud-functions.nodejs6",
+      "reason": "vendor-month-only",
+      "value": "2020-08",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "previous": "noDeadline"
+    },
+    {
+      "id": "serverless.google-cloud-functions.go111",
+      "reason": "vendor-month-only",
+      "value": "2021-02",
+      "source": "https://cloud.google.com/functions/docs/runtime-support",
+      "previous": "noDeadline"
+    }
+  ]
+}
