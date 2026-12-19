@@ -70,7 +70,7 @@ export function markdownFiles(root: string, dir = "docs"): string[] {
     .sort((a, b) => a.name.localeCompare(b.name))
     .flatMap((entry) => {
       const path = join(dir, entry.name);
-      if (entry.isDirectory()) return markdownFiles(root, path);
+      if (entry.isDirectory()) return entry.name === ".mizzen" ? [] : markdownFiles(root, path);
       return entry.isFile() && entry.name.endsWith(".md") ? [path] : [];
     });
 }

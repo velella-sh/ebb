@@ -27,6 +27,7 @@ Use five navigation groups. **Start** covers installation, runtimes, readers and
 | --- | --- |
 | Trust and verification | [Verify an Ebb release](../verify.md) |
 | Browser, Bun, Deno and Edge | [Ebb runtimes](../runtimes.md) |
+| Fixed-date evaluation | [Deadlines and fixed-date checks](../upcoming.md#evaluate-at-a-fixed-date) |
 | Calendar subscriptions and monthly deadlines | [Upcoming lifecycle deadlines](../upcoming.md) |
 | Stale rule review | [Data freshness](../freshness.md#stale-rule-review) |
 | Coverage inventories | [Coverage methods](../coverage.md#coverage-inventories) |
@@ -38,6 +39,32 @@ Mizzen emits the compatibility redirects from the site configuration. Individual
 The specification and its proposals retain their own change process and addresses. The format references stay available for their additional field descriptions, examples and matching guidance. Scorecard guidance remains independent. The generated coverage report, datasets and API routes keep their own build and publication process. Historical reports, integrations, decision records and the API reference keep their published routes.
 
 The baseline from commit [2156bf4](https://github.com/velella-sh/ebb/tree/2156bf4/docs) has 136 Markdown sources, 81 navigation links and 129 public documentation addresses. This includes six implicit routes. Of these addresses, 48 fall outside the original navigation. Templates and the unpublished launch draft are excluded from the route count. The permalink fixture records the complete baseline.
+
+## Maintenance and review
+
+The Ebb maintainers own every guide, redirect and generated collection below.
+The last route and example review was **2026-12-19**, based on
+[faaf1434](https://github.com/velella-sh/ebb/tree/faaf1434/docs) and
+[the documentation review](https://github.com/velella-sh/ebb/issues/2414).
+This date covers the inventory and runnable examples. Rule review dates come
+from the individual evidence records. Keep historical reports as published.
+Review generated pages through their templates and collection definitions in
+`mizzen.yml` on each data release.
+
+Before each software release, compare `node dist/tools/docs/docs-inventory.js`
+with this table, record new routes and update the review date from the release
+checklist. After building, pass the exact candidate archive to
+`node dist/tools/docs-examples/check.js --tarball <archive.tgz>`.
+After deployment, dispatch **Documentation examples** with the published
+npm version and record the run and archive digest in the release checklist.
+For a site-only retest, run
+`EBB_DOCS_LIVE=1 node --test dist/tests/docs-redirects.test.js`.
+
+The fixed-date and deadline guides shared CLI and TypeScript sections.
+The combined guide tests the deadline boundary and drops the stale handwritten
+`AsOfClient` declaration and observation-date assumptions. Go and Python share
+headings but require different installation steps. Decision and proposal
+templates intentionally repeat headings.
 
 ## Documentation inventory
 
@@ -55,7 +82,7 @@ The baseline from commit [2156bf4](https://github.com/velella-sh/ebb/tree/2156bf
 | agent-evals.md | Reached from this map · [/agent-evals/](/agent-evals/) |
 | API-STABILITY.md | Reached from this map · [/api-stability/](/api-stability/) |
 | api/README.md | Kept in Check dependencies · [/api/](/api/) |
-| as-of.md | Reached from this map · [/as-of/](/as-of/) |
+| as-of.md | Merged into [/upcoming/#evaluate-at-a-fixed-date](/upcoming/#evaluate-at-a-fixed-date) |
 | benchmarks.md | Reached from this map · [/benchmarks/](/benchmarks/) |
 | BROWSER.md | Merged into [/runtimes/#browser](/runtimes/#browser) |
 | BUN.md | Merged into [/runtimes/#bun](/runtimes/#bun) |
@@ -75,7 +102,8 @@ The baseline from commit [2156bf4](https://github.com/velella-sh/ebb/tree/2156bf
 | data-releases.md | Reached from this map · [/data-releases/](/data-releases/) |
 | DATA.md | Kept in Use and verify data · [/data/](/data/) |
 | dataset.md | Kept in Use and verify data · [/dataset/](/dataset/) |
-| deadlines.md | Merged into [/upcoming/#deadlines-by-month](/upcoming/#deadlines-by-month) |
+| deadlines.md | Rule audit · [/deadline-coverage/](/deadline-coverage/) |
+| deadlines.md (original calendar) | Merged into [/upcoming/#deadlines-by-month](/upcoming/#deadlines-by-month) |
 | decisions/0004-registry-v2.md | Reached from this map · [/decisions/0004-registry-v2/](/decisions/0004-registry-v2/) |
 | decisions/0005-lifecycle-importers.md | Reached from this map · [/decisions/0005-lifecycle-importers/](/decisions/0005-lifecycle-importers/) |
 | decisions/0006-data-bundle.md | Reached from this map · [/decisions/0006-data-bundle/](/decisions/0006-data-bundle/) |
@@ -183,3 +211,21 @@ The baseline from commit [2156bf4](https://github.com/velella-sh/ebb/tree/2156bf
 | vendor-drift.md | Kept in Use and verify data · [/vendor-drift/](/vendor-drift/) |
 | verify.md | Kept in Use and verify data · [/verify/](/verify/) |
 | vers.md | Reached from this map · [/vers/](/vers/) |
+| automated-merge-threat-model.md | Reached from this map · [/automated-merge-threat-model/](/automated-merge-threat-model/) |
+| ci-surface-migration.md | Reached from this map · [/ci-surface-migration/](/ci-surface-migration/) |
+| decisions/0012-docs-structure.md | Kept in Standard and contribute · [/decisions/0012-docs-structure/](/decisions/0012-docs-structure/) |
+| decisions/runtime-baseline-0.2.7.md | Reached from this map · [/decisions/runtime-baseline-0.2.7/](/decisions/runtime-baseline-0.2.7/) |
+| decisions/thin-registries.md | Reached from this map · [/decisions/thin-registries/](/decisions/thin-registries/) |
+| formats/release-metadata.v1.md | Reached from this map · [/formats/release-metadata/](/formats/release-metadata/) |
+| helm-charts.md | Kept in Standard and contribute · [/helm-charts/](/helm-charts/) |
+| pep440.md | Kept in Check dependencies · [/pep440/](/pep440/) |
+| read-cle-openeox.md | Reached from this map · [/read-cle-openeox/](/read-cle-openeox/) |
+| release-verification-0.2.2.md | Reached from this map · [/release-verification/0.2.2/](/release-verification/0.2.2/) |
+| release-verification-0.2.3.md | Reached from this map · [/release-verification/0.2.3/](/release-verification/0.2.3/) |
+| release-verification-0.2.4.md | Reached from this map · [/release-verification/0.2.4/](/release-verification/0.2.4/) |
+| release-verification-0.2.5.md | Reached from this map · [/release-verification/0.2.5/](/release-verification/0.2.5/) |
+| repo-scan-report.md | Kept in Use and verify data · [/repo-scan-report/](/repo-scan-report/) |
+| spec/proposals/0008-calendar-days.md | Reached from this map · [/spec/proposals/0008-calendar-days/](/spec/proposals/0008-calendar-days/) |
+| spec/proposals/0009-reader-verification.md | Reached from this map · [/spec/proposals/0009-reader-verification/](/spec/proposals/0009-reader-verification/) |
+| spec/proposals/0010-automated-evidence.md | Reached from this map · [/spec/proposals/0010-automated-evidence/](/spec/proposals/0010-automated-evidence/) |
+| spec/proposals/0011-rule-fields.md | Reached from this map · [/spec/proposals/0011-rule-fields/](/spec/proposals/0011-rule-fields/) |

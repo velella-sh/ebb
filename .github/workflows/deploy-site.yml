@@ -4,7 +4,7 @@ name: deploy-site
 # https://velella.sh/ebb/. Build only the trusted base branch after a merge into main.
 # Pages' source must be set to "GitHub Actions".
 on:
-  pull_request_target:
+  pull_request:
     types: [closed]
     branches: [main]
     paths: ["docs/**", "registry/**", "tools/cards/**", "tools/coverage/**", "metrics/top-packages/**", "tools/static-api/**", "tools/site-data/**", "schemas/site-data.v1.schema.json", "schemas/prediction.v1.schema.json", "schemas/lifecycle/**", "src/**", "llms.txt", "llms-full.txt", ".github/workflows/deploy-site.yml"]
@@ -17,7 +17,7 @@ concurrency:
 
 jobs:
   build:
-    if: github.event.pull_request.merged == true
+    if: github.event.pull_request.merged == true && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 75
     outputs:
@@ -302,6 +302,7 @@ jobs:
           include-hidden-files: true
 
   deploy:
+    if: github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 15
