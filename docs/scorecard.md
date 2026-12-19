@@ -10,7 +10,7 @@ The [release-trust roadmap](https://github.com/velella-sh/ebb/issues/669) sets a
 The weekly watcher records the [OpenSSF API response](https://api.securityscorecards.dev/projects/github.com/velella-sh/ebb) in `metrics/scorecard.json`. A dash means the engine could not score the check. The release workflow requires a public score of at least 7 and a report published in the past seven days.
 
 <!-- scorecard-table:start -->
-Score **7.8** for `a46de6d`, published `2026-12-19T11:11:17Z`.
+Score **8** for `3ba2fb6`, published `2026-12-19T14:08:57Z`.
 
 | Check | Score |
 | --- | ---: |
@@ -27,27 +27,25 @@ Score **7.8** for `a46de6d`, published `2026-12-19T11:11:17Z`.
 | Maintained | 0 |
 | Packaging | 10 |
 | Pinned-Dependencies | 10 |
-| SAST | 9 |
+| SAST | 10 |
 | Security-Policy | 10 |
-| Signed-Releases | 8 |
+| Signed-Releases | 10 |
 | Token-Permissions | 10 |
 | Vulnerabilities | 10 |
 <!-- scorecard-table:end -->
 
-## Progress toward 8 for v0.2.5
+## Ebb 0.2.5 reached 8
 
-The [14 December baseline](https://github.com/velella-sh/ebb/blob/main/metrics/scorecard/baseline-0.2.5.json) scored **7.6**. The pre-release scan of [a46de6d](https://github.com/velella-sh/ebb/commit/a46de6dff5224eaf0449971d9e5214991392cdd7) on 19 December 2026 scored **7.8**. These six checks scored below 10.
+The [14 December baseline](https://github.com/velella-sh/ebb/blob/main/metrics/scorecard/baseline-0.2.5.json) scored **7.6**. The pre-release scan of [a46de6d](https://github.com/velella-sh/ebb/commit/a46de6dff5224eaf0449971d9e5214991392cdd7) on 19 December 2026 scored **7.8**. The [post-release scan](https://github.com/velella-sh/ebb/blob/main/metrics/scorecard/after-0.2.5.json) reached **8.0** at 14:08:57 UTC on 19 December. Scorecard found signatures and provenance for all five sampled releases. Both Signed-Releases and SAST reached 10. The four remaining checks below 10 were as follows.
 
 | Check | Score | Evidence on 19 December |
 | --- | ---: | --- |
 | Maintained | 0 | The repository was less than 90 days old. |
-| Code-Review | 0 | Scorecard found independent approval on 0 of 19 sampled changesets. |
+| Code-Review | 0 | Scorecard found independent approval on 0 of 24 sampled changesets. |
 | Branch-Protection | 3 | The [main ruleset](https://github.com/velella-sh/ebb/rules/28593791) requires a status check. Approvers, code owner review, stale review dismissal, last-push approval and an up-to-date branch were optional. [#722](https://github.com/velella-sh/ebb/issues/722) tracks review policy. |
 | CII-Best-Practices | 5 | Ebb earned the [Passing badge](https://www.bestpractices.dev/en/projects/18385/passing) on 19 December. Scorecard awards more points for higher badge levels. |
-| SAST | 9 | Scorecard detected static analysis on only some sampled commits. |
-| Signed-Releases | 8 | All five sampled releases had signatures. Scorecard found no provenance for v0.2.1 through v0.2.4 or repo-scan-2026-12-05. |
 
-The [public Scorecard](https://scorecard.dev/viewer/?uri=github.com/velella-sh/ebb) changes with each scan. The [post-release check](https://github.com/velella-sh/ebb/issues/2222) records a separate snapshot once OpenSSF has scanned the published release.
+See the [release verification](release-verification-0.2.5.md) for the signed assets and data rebuild. The [public Scorecard](https://scorecard.dev/viewer/?uri=github.com/velella-sh/ebb) changes with each scan.
 
 ## Verify the candidate's file-based checks
 

@@ -56,12 +56,11 @@ npm ci
 npm run build --silent
 created_at=$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y-%m-%dT%H:%M:%SZ)
 sequence=$(node -p 'require(process.argv[1]).manifest.sequence' "$work/$bundle")
-args=()
+args=(--created-at "$created_at" --sequence "$sequence")
 day=${created_at:0:10}
 day=${day//-/.}
 if [[ "$version" == "$day."* ]]; then args+=(--revision "${version#"$day."}"); fi
-node dist/tools/build-data-bundle.js --created-at "$created_at" --sequence "$sequence" \
-  "${args[@]}" --out "$work/rebuilt.json"
+node dist/tools/build-data-bundle.js "${args[@]}" --out "$work/rebuilt.json"
 cmp "$work/$bundle" "$work/rebuilt.json"
 ```
 
