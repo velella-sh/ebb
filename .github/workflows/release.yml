@@ -440,7 +440,7 @@ jobs:
             echo "@velella/ebb@$VERSION is already published to JSR."
           else
             npm ci
-            tar -xzf "npm-release/velella-ebb-$VERSION.tgz" --strip-components=1 package/dist/src
+            tar -xzf "npm-release/velella-ebb-$VERSION.tgz" --strip-components=1 package/dist/src package/registry
             deno publish --allow-dirty
           fi
 
