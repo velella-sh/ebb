@@ -64,3 +64,9 @@ By contributing you agree that your code is licensed under MIT and your data und
 ### Testing lifecycle issue automation on a fork
 
 Use a dedicated fork with Actions enabled, the same checks on main and a fork-scoped `EBB_DATA_AUTOMATION_TOKEN` that can push, open and merge PRs, and reply to issues. Create the `new-product` label and set the repository variable `EBB_ISSUE_TEST=true` to opt in. Submit a [product form](.github/ISSUE_TEMPLATE/new-product.yml) backed by a verifiable vendor notice. A passing run should open a local data PR, verify the issue author's allowance and close the issue only after merge. The fork cannot use this path to merge into the upstream repository. Only upstream checks the rollout milestone and records public acceptance.
+
+## Issue and pull request triage
+
+The [repository autopilot](docs/LABELS.md#repository-autopilot) labels issues and pull requests, replies with next steps, links exact duplicates to the older discussion and updates eligible green auto-merge branches. If you see a waiting-on-author warning, reply in the thread within seven days to keep it open. Maintainers should remove `waiting-on-author` when work is back with the project.
+
+The bot records the first eligible examples in [release check #2370](https://github.com/velella-sh/ebb/issues/2370). Look for the public labeled issue with its bot reply and the closed duplicate linking to the original in [#2338](https://github.com/velella-sh/ebb/issues/2338). Both examples must come from genuine outside submissions. Maintainer tests do not count.

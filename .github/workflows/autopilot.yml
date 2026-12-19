@@ -1,0 +1,51 @@
+name: Repository autopilot
+on:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [opened, synchronize, ready_for_review]
+    branches: [main]
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 4 * * 1"
+    - cron: "17 4 * * 0,2-6"
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+  checks: read
+  statuses: read
+  actions: read
+
+jobs:
+  triage:
+    if: github.repository == 'velella-sh/ebb' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+        with:
+          install: "false"
+          package-manager-cache: "false"
+      - run: node tools/autopilot/index.ts
+        env:
+          GH_TOKEN: ${{ github.token }}
+          UPDATE_TOKEN: ${{ (github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && secrets.EBB_DATA_AUTOMATION_TOKEN || '' }}
+      - if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: counts-${{ github.run_attempt }}
+          path: counts.json
+          if-no-files-found: error
+      - if: github.event.schedule == '17 4 * * 1'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: weekly-autopilot
+          path: weekly.json
+          if-no-files-found: error

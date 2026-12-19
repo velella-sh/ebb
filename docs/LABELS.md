@@ -41,3 +41,17 @@ Ebb uses structured labels to categorize and route work efficiently for human ma
 - `area:release`: Packaging, size budgets, CI workflows, and publishing.
 - `area:docs`: Documentation, guides, and specifications (`docs/`).
 - `area:integration`: External integrations and consumer contracts.
+
+## Repository autopilot
+
+- `new-product` identifies a new product form. Both product and correction forms receive `area:data`, as do declared lifecycle requests.
+- `spec` identifies specification proposals and pairs with `area:standards`.
+- `waiting-on-author` means a maintainer needs information from the author. Remove it when the next step belongs to the project.
+
+On opening, the bot reads form headings and labels. On pull requests it maps changed paths to areas. It adds missing labels, leaves existing ones in place and posts a first reply on human issues and outside pull requests. Registry changes can qualify for automatic review. Task replies explain how to claim work. Other requests go to a project owner.
+
+A new issue can close as a duplicate of an older open issue with the same **Rule ID**, **Package URL (purl)** and **Event** pair, or **Failing workflow signature**. Use form headings or individual lines such as `Workflow signature: ci/check E42`. Similar prose never suffices. Maintainer authors, `lane:maintainer` and `priority:P0` are protected from automatic closure.
+
+After 30 inactive days with `waiting-on-author`, the daily check warns before closing. Reply on the issue or PR within seven days to keep it open. Open milestones are exempt from stale handling. When main advances, green auto-merge PRs can receive conflict-free updates. Forks must permit maintainer edits.
+
+The Monday run publishes the previous UTC week's counts as the **weekly-autopilot** artifact. The [initial report](https://github.com/velella-sh/ebb/blob/main/metrics/autopilot/2026-12-07.json) covers the last full week before activation.
