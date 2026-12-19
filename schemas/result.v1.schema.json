@@ -76,6 +76,112 @@
             }
           }
         },
+        "noSuccessor": {
+          "type": "object",
+          "required": [
+            "reason",
+            "source"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "reason": {
+              "enum": [
+                "vendor-names-none",
+                "removed-without-replacement"
+              ]
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^https://"
+            }
+          }
+        },
+        "migration": {
+          "type": "object",
+          "required": [
+            "constraints",
+            "steps",
+            "verification"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "constraints": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/nonEmpty"
+              }
+            },
+            "steps": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "title",
+                  "instructions",
+                  "targets"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "$ref": "#/$defs/nonEmpty"
+                  },
+                  "title": {
+                    "$ref": "#/$defs/nonEmpty"
+                  },
+                  "instructions": {
+                    "$ref": "#/$defs/nonEmpty"
+                  },
+                  "targets": {
+                    "enum": [
+                      "declaration",
+                      "usages",
+                      "all"
+                    ]
+                  }
+                }
+              }
+            },
+            "verification": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "type": "object",
+                "required": [
+                  "command",
+                  "purpose"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "command": {
+                    "$ref": "#/$defs/nonEmpty"
+                  },
+                  "purpose": {
+                    "$ref": "#/$defs/nonEmpty"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requires": {
+          "description": "Lowest runtime versions the replacement works on, such as {\"node\": \"18.0.0\"}.",
+          "type": "object",
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "node": {
+              "type": "string",
+              "pattern": "^\\d+(?:\\.\\d+){0,2}$"
+            },
+            "python": {
+              "type": "string",
+              "pattern": "^\\d+(?:\\.\\d+){0,2}$"
+            }
+          }
+        },
         "sources": {
           "type": "array",
           "minItems": 1,

@@ -3,7 +3,8 @@
  * Fields may grow; status values are never renamed.
  */
 
-import type { EvidenceSource, ReplacementItem } from "./domain.js";
+import type { NoSuccessor } from "./replacement-core.js";
+import type { EvidenceSource, ReplacementItem, MigrationGuidance, ReplacementRequirements } from "./domain.js";
 import { EbbError } from "./errors.js";
 import { isIsoDate } from "./registry.js";
 import type { RuleConfidence } from "./confidence.js";
@@ -74,6 +75,18 @@ export interface ResultMatch {
    * @experimental
    */
   replacements?: ReplacementItem[];
+  /** The recorded reason and source for an absent successor.
+   * @experimental
+   */
+  noSuccessor?: NoSuccessor;
+  /** Constraints, ordered steps and verification commands supplied by the rule.
+   * @experimental
+   */
+  migration?: MigrationGuidance;
+  /** Minimum runtime versions for the replacement.
+   * @experimental
+   */
+  requires?: ReplacementRequirements;
   /**
    * Authoritative evidence pages the rule cites.
    * @stable

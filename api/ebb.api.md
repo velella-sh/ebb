@@ -343,8 +343,11 @@ export interface ResultMatch {
     daysLeft: number | null;
     event: ResultEvent;
     matchedVia?: "alias";
+    migration?: MigrationGuidance;
+    noSuccessor?: NoSuccessor;
     replacement: string | null;
     replacements?: ReplacementItem[];
+    requires?: ReplacementRequirements;
     reviewedAt: string;
     ruleId: string;
     sources: EvidenceSource[];

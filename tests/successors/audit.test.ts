@@ -187,3 +187,28 @@ test("the CLI fails when no rules are loaded", async () => {
     await rm(dir, { recursive: true, force: true });
   }
 });
+
+test("separates cited absences with a reviewed claim from outstanding source and guidance checks", () => {
+  const absent = rule("reviewed", {
+    noSuccessor: { reason: "vendor-names-none", source: "https://vendor.example.com/older" },
+  });
+  const provenance = {
+    ...absent.provenance,
+    checks: [{ check: "claim-on-source", result: "pass", at: "2026-11-01", tool: "fixture" }] as const,
+  };
+  const verified = { ...absent, provenance: { ...provenance, checks: [...provenance.checks] } };
+  const audit = auditSuccessors([
+    verified,
+    { ...verified, id: "uncited", sources: [] },
+    { ...verified, id: "named", summary: "Use another package." },
+    { ...absent, id: "pending" },
+  ]);
+  assert.deepEqual(
+    audit.followUps.map(({ ruleId, action }) => [ruleId, action]),
+    [
+      ["named", "review-guidance"],
+      ["pending", "verify-source"],
+      ["uncited", "cite-absence"],
+    ],
+  );
+});
