@@ -42,3 +42,10 @@ test("conformance recovery requires a successful tagged release and an absent ar
   assert.match(provenance.run, /if \[\[ "\$GITHUB_REF" == refs\/heads\/main \]\]/);
   assert.equal((await load("release")).jobs["conformance-asset"].permissions.actions, "read");
 });
+
+test("release evidence records the Scorecard without editing the README", async () => {
+  const { jobs } = await load("release-verify");
+  const script = jobs.record.steps.map((s: { run?: string }) => s.run ?? "").join("\n");
+  assert.match(script, /metrics\/scorecard\/after-0\.2\.5\.json/);
+  assert.doesNotMatch(script, /README\.md/);
+});
