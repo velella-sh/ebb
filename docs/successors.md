@@ -36,6 +36,8 @@ Pass `{ details: true }` to `replacementFor()` to read the guidance, candidates,
 
 ## Evaluate a migration
 
+Follow the [inflight and uuid migration guides](/migrations/) to check a locked version and exercise its replacement.
+
 1. Match the source package and version, and read the relevant rule's sources and migration steps.
 2. Resolve the target PURL in the package registry. If the candidate has a [VERS range](/vers/), select an available version within it and check the target's lifecycle status.
 3. Check the rule's optional `requires.node` or `requires.python` against your pinned runtime. These fields record a minimum. Check the chosen release's package metadata for any further constraints. When the rule lists multiple alternatives, verify each candidate separately.

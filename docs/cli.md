@@ -195,6 +195,8 @@ ebb bridge trivy report.json --fail-on end-of-life # exit 1
 
 Finds suggested replacements or migration recommendations for deprecated packages.
 
+Try the [tested migration guides](/migrations/) for inflight and uuid.
+
 :::terminal
 $ ebb replacement pkg\:npm/request@2.88.2
 Native fetch or a maintained HTTP client
