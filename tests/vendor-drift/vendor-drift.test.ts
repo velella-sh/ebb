@@ -110,8 +110,12 @@ test("each recorded official source produces one date per configured locator lin
   const { captures } = await readGateEvidence(".");
   const recorded = new Map(captures.map(({ url, body }) => [url, body]));
   const snapshot = async (url: string) => {
-    // The full publisher response includes retired PHP branches that the older table fixture omits.
-    if (url === "https://www.php.net/eol.php" && recorded.has(url)) return recorded.get(url)!;
+    // The older table fixtures omit retired PHP branches and month-only Cloud Run decommissions.
+    if (
+      (url === "https://www.php.net/eol.php" || url === "https://cloud.google.com/functions/docs/runtime-support") &&
+      recorded.has(url)
+    )
+      return recorded.get(url)!;
     const file = sources[url];
     if (file) return readFile(`tests/fixtures/vendor-drift/${file}`, "utf8");
     const body = recorded.get(url);
@@ -172,6 +176,16 @@ test("date changes produce one draft body, and malformed or ambiguous data becom
     compare(table("June 15, 2027").replace("Deprecation date", "New header"), [selector], byId).errors.length,
     1,
   );
+});
+
+test("a vendor day refines a month even when it equals the sorting boundary", () => {
+  const rule = byId.get(target.ruleId)!;
+  const monthly = new Map([[rule.id, { ...rule, deadline: "2027-05-31", endOfLifeMonth: "2027-05" }]]);
+  assert.deepEqual(compare(table("May 2027"), [selector], monthly), { drift: [], errors: [] });
+  const result = compare(table("May 31, 2027"), [selector], monthly);
+  assert.equal(result.drift[0]?.previous, "2027-05");
+  assert.equal(result.drift[0]?.observed, "2027-05-31");
+  assert.equal(result.drift[0]?.dayPrecision, true);
 });
 
 test("fingerprints ignore render timestamps but report changed lifecycle dates without failing source checks", async () => {
@@ -331,7 +345,11 @@ describe("propose scenarios", () => {
         ...extra,
       });
       const registry = {
-        rules: [rule("one"), rule("two", { calendarSequence: 2 }), { id: "untouched", sources: [] }],
+        rules: [
+          rule("one", { endOfLifeMonth: "2026-01", deadline: "2026-01-31" }),
+          rule("two", { calendarSequence: 2 }),
+          { id: "untouched", sources: [] },
+        ],
       };
       await writeFile(join(dir, "registry", "eco.json"), JSON.stringify(registry));
       const changes = [
@@ -347,6 +365,7 @@ describe("propose scenarios", () => {
       assert.deepEqual(files, ["registry/eco.json"]);
       const out = JSON.parse(await readFile(join(dir, "registry", "eco.json"), "utf8"));
       assert.equal(out.rules[0].deadline, "2027-02-02");
+      assert.equal(out.rules[0].endOfLifeMonth, undefined);
       assert.equal(out.rules[0].calendarSequence, 1);
       assert.equal(out.rules[1].releaseLineDeadlines["1.x"], "2027-03-03");
       assert.equal(out.rules[1].calendarSequence, 3);

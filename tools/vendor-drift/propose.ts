@@ -80,7 +80,10 @@ export async function updateDraftFiles(
       if (target.releaseLine) {
         const lines = (rule.releaseLineDeadlines ??= {} as Record<string, string>);
         lines[target.releaseLine] = observed;
-      } else rule.deadline = observed;
+      } else {
+        rule.deadline = observed;
+        delete rule.endOfLifeMonth;
+      }
       const evidence = rule.sources.find(({ url }) => url === source)!;
       evidence.archiveUrl = capture.url;
       evidence.archivedAt = capture.day;

@@ -32,7 +32,9 @@ export function compare(
       const rule = rules.get(target.ruleId);
       if (!rule) throw new Error(`Unknown rule ${target.ruleId}`);
       const expected =
-        target.releaseLine === undefined ? rule.deadline : rule.releaseLineDeadlines?.[target.releaseLine];
+        target.releaseLine === undefined
+          ? (rule.endOfLifeMonth ?? rule.deadline)
+          : rule.releaseLineDeadlines?.[target.releaseLine];
       const previous = typeof expected === "string" ? expected : null;
       if (previous?.slice(0, date.iso.length) === date.iso) continue;
       drift.push({ target, previous, observed: date.iso, evidence: date.text, dayPrecision: date.precision === "day" });
