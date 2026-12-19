@@ -18,7 +18,7 @@ test("tagging waits for green checks and then dispatches the release, never tagg
   const steps = jobs.tag.steps.map((s: { name?: string }) => s.name);
   assert.ok(steps.indexOf("Wait for green checks on the merge commit") < steps.indexOf("Tag and start the release"));
   const tag = jobs.tag.steps.find((s: { name?: string }) => s.name === "Tag and start the release");
-  assert.match(tag.run, /gh workflow run release\.yml/);
+  assert.match(tag.run, /gh workflow run release\.yml .*--ref "v\$VERSION" -f "tag=v\$VERSION"/);
 });
 
 test("a failed verification deprecates the version and never unpublishes", async () => {
