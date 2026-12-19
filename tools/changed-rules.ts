@@ -9,7 +9,9 @@ import { readFile, readdir, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
-import { isCalendarSequence, REGISTRY_V2_SCHEMA_VERSION } from "../src/registry.js";
+import { isDeepStrictEqual } from "node:util";
+import { isExtensionCopy } from "./extension-copy.js";
+import { type RegistryV2Rule, isCalendarSequence, REGISTRY_V2_SCHEMA_VERSION } from "../src/registry.js";
 import { lintRuleFiles, renderRuleLintText } from "../src/rule-lint.js";
 import type { RuleLintIssue, RuleLintResult } from "../src/rule-lint.js";
 import { checkCases, registryRules, renderCaseFailure } from "./rule-cases.js";
@@ -291,9 +293,35 @@ export async function runChangedRules(options: ChangedRulesOptions): Promise<Cha
     const evidence = byDate.size ? await readGateEvidence(root) : undefined;
     for (const [at, group] of byDate) {
       const run = await machineGates(root, rules, at, evidence);
+      const originals = new Map<string, RegistryV2Rule>();
+      for (const change of group) {
+        const prior = change.before as unknown as RegistryV2Rule | undefined;
+        const current = byId.get(change.rule.id);
+        if (prior && current && isExtensionCopy(prior, current)) originals.set(current.id, prior);
+      }
+      const replay = originals.size
+        ? await machineGates(
+            root,
+            rules.map((r) => originals.get(r.id) ?? r),
+            at,
+            evidence,
+          )
+        : undefined;
       for (const change of group) {
         const rule = byId.get(change.rule.id)!;
-        lint.issues.push(...gateTrailIssues(change, rule, run(rule, change.before !== undefined)));
+        const evaluated = run(rule, change.before !== undefined);
+        const prior = originals.get(rule.id);
+        if (prior && replay) {
+          // Replaying both representations must reproduce every result, reason and evidence location.
+          if (!isDeepStrictEqual(replay(prior, true), evaluated))
+            lint.issues.push({
+              file: change.file,
+              line: 1,
+              ruleId: rule.id,
+              message: "Extension copy changed evidence replay",
+              hint: "Check each promoted field against its original value.",
+            });
+        } else lint.issues.push(...gateTrailIssues(change, rule, evaluated));
       }
     }
   }

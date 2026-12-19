@@ -300,6 +300,7 @@
       "src/export/ical.ts",
       "src/registry.ts",
       "tools/changed-rules.ts",
+      "tools/extension-copy.ts",
       "tools/importers/promote.ts",
       "tools/vendor-drift/propose.ts"
     ],
@@ -316,6 +317,7 @@
       "src/export/ical.ts",
       "src/registry.ts",
       "tools/changed-rules.ts",
+      "tools/extension-copy.ts",
       "tools/importers/promote.ts",
       "tools/vendor-drift/propose.ts"
     ],
@@ -767,6 +769,7 @@
       "src/registry.ts",
       "tools/accuracy/ebb-side.ts",
       "tools/conformance-scale.ts",
+      "tools/extension-copy.ts",
       "tools/importers/container-tags.ts",
       "tools/importers/container.ts",
       "tools/importers/python.ts",
@@ -840,7 +843,8 @@
     "readers": [
       "src/recent.ts",
       "src/registry.ts",
-      "src/upcoming.ts"
+      "src/upcoming.ts",
+      "tools/extension-copy.ts"
     ],
     "derivable": null,
     "outcome": "keep as extension"
@@ -853,7 +857,8 @@
     ],
     "readers": [
       "src/recent.ts",
-      "src/upcoming.ts"
+      "src/upcoming.ts",
+      "tools/extension-copy.ts"
     ],
     "derivable": null,
     "outcome": "core field",
@@ -948,6 +953,7 @@
     "readers": [
       "src/registry.ts",
       "tools/conformance-scale.ts",
+      "tools/extension-copy.ts",
       "tools/pack-registry.ts"
     ],
     "derivable": null,
@@ -961,7 +967,8 @@
     ],
     "readers": [
       "src/registry.ts",
-      "tools/conformance-scale.ts"
+      "tools/conformance-scale.ts",
+      "tools/extension-copy.ts"
     ],
     "derivable": null,
     "outcome": "core field",
