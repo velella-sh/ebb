@@ -359,12 +359,24 @@ export function collect(now: number, milestoneTitle: string, repository: string)
   });
   const mainChecks = attempt(() => {
     const head = gh("api", `repos/${repository}/commits/main`) as { sha: string };
-    const runs = gh("api", `repos/${repository}/commits/${head.sha}/check-runs?per_page=100`) as {
-      check_runs: { html_url: string; name: string; conclusion: string | null }[];
-    };
-    return runs.check_runs.filter(
-      (r) => !process.env.GITHUB_RUN_ID || !r.html_url.includes("/actions/runs/" + process.env.GITHUB_RUN_ID + "/"),
+    type Check = { html_url: string; name: string; conclusion: string | null };
+    const pages = <T>(path: string) =>
+      gh("api", `repos/${repository}/${path}&per_page=100`, "--paginate", "--slurp") as T[];
+    const runs = pages<{ check_runs: Check[] }>(`commits/${head.sha}/check-runs?filter=latest`).flatMap(
+      (page) => page.check_runs,
     );
+    const current = process.env.GITHUB_RUN_ID;
+    const checks = runs.filter((r) => !current || !r.html_url.includes("/actions/runs/" + current + "/"));
+    // A burst of issue workflows can evict even the entire push from the commit checks API.
+    // Also read the main push directly, including its CI jobs, on the very same SHA.
+    type Run = { id: number; path: string; name: string; conclusion: string | null };
+    const pushes = pages<{ workflow_runs: Run[] }>(`actions/runs?event=push&branch=main&head_sha=${head.sha}`)
+      .flatMap((page) => page.workflow_runs)
+      .filter((run) => String(run.id) !== current);
+    const ci = pushes.find((run) => run.path === ".github/workflows/ci.yml");
+    if (!ci) throw Error("Missing main CI workflow for " + head.sha);
+    const jobs = pages<{ jobs: Check[] }>(`actions/runs/${ci.id}/jobs?filter=latest`).flatMap((page) => page.jobs);
+    return [...checks, ...pushes, ...jobs];
   });
   const scorecard = attempt(() => JSON.parse(readFileSync("metrics/scorecard/latest.json", "utf8")) as unknown);
   const apiCheckPassed = attempt(() => {

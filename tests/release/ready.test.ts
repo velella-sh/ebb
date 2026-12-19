@@ -219,7 +219,9 @@ test("the release CLIs carry the readiness decision through preparation, accepta
 case "$2" in
  */milestones*) echo '[{"title":"patch","state":"closed","open_issues":0}]' ;;
  */commits/main) echo '{"sha":"abc"}' ;;
- */commits/abc/check-runs*) echo '${JSON.stringify({ check_runs: ready.mainChecks })}' ;;
+ */commits/abc/check-runs*) echo '[{"check_runs":[{"name":"triage","conclusion":"skipped"}]},{"check_runs":[]}]' ;;
+ */actions/runs?*head_sha=abc*) echo '[{"workflow_runs":[{"id":42,"name":"CI","path":".github/workflows/ci.yml","conclusion":"success"}]}]' ;;
+ */actions/runs/42/jobs*) echo '[{"jobs":[{"name":"check (node 24)","conclusion":"success"}]}]' ;;
  */issues/2152) echo '{"state":"closed"}' ;;
  *) exit 1 ;;
 esac`,
@@ -227,6 +229,17 @@ esac`,
   const check = run("release/ready", "patch", "report");
   assert.equal(check.status, 0, check.stderr);
   assert.match(read("report"), /Result: \*\*ready/);
+  const github = read("gh");
+  write("gh", github.replace('"check_runs":[]', '"check_runs":[{"name":"late failure","conclusion":"failure"}]'));
+  assert.equal(run("release/ready", "patch", "late").status, 1);
+  assert.match(read("late"), /late failure/);
+  write(
+    "gh",
+    github.replace('"name":"check (node 24)","conclusion":"success"', '"name":"check (node 24)","conclusion":null'),
+  );
+  assert.equal(run("release/ready", "patch", "pending").status, 1);
+  assert.match(read("pending"), /check \(node 24\)/);
+  write("gh", github);
   assert.equal(run("release/ready", "unknown", "missing").status, 1);
   assert.equal(JSON.parse(read("missing.json")).ready, false);
   json("pulls.json", [{ number: 12, title: "Fix CLI" }]);
