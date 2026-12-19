@@ -274,9 +274,6 @@
     "yaml": "^2.9.1"
   },
   "overrides": {
-    "typed-rest-client": {
-      "qs": "6.17.2"
-    },
     "@microsoft/api-extractor": {
       "semver": "7.8.6"
     },
@@ -288,6 +285,9 @@
     "miniflare": {
       "sharp": "0.35.5",
       "ws": "8.23.1"
+    },
+    "typed-rest-client": {
+      "qs": "6.17.2"
     }
   },
   "publishConfig": {
