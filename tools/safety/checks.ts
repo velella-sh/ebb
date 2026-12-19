@@ -5,22 +5,24 @@ import { runChangedRules } from "../changed-rules.js";
 import { checkAccuracy } from "./accuracy.js";
 import { checkCanary } from "./canary.js";
 import { changedFiles, git } from "./git.js";
+import { replaySnapshot, softwareSnapshot } from "./release-replay.js";
 import { restoredBase } from "./revert.js";
 
 // First supported safety-net baseline. Earlier registry changes were reviewed before these gates existed.
 const adoptionBase = "6ef1234c";
 
-export async function runSafetyChecks(base: string, accuracyBase: string, summaryPath?: string) {
+export async function runSafetyChecks(base: string, accuracyBase: string, summaryPath?: string, bridge = false) {
   const head = git(["rev-parse", "HEAD"]).trim();
   const rollbackBase = restoredBase(base, head);
+  const day = git(["show", "-s", "--format=%cs", head]).trim();
+  const replayed = !bridge || (await replaySnapshot(base, day, summaryPath));
   const gates = await runChangedRules({
-    ...(rollbackBase ? {} : { base }),
+    ...(rollbackBase ? {} : { base: bridge ? softwareSnapshot : base }),
     ...(summaryPath ? { summaryPath } : {}),
   });
   const accuracy = await checkAccuracy(rollbackBase ?? accuracyBase, summaryPath);
-  const day = git(["show", "-s", "--format=%cs", head]).trim();
-  const canary = await checkCanary(rollbackBase ?? base, day, summaryPath);
-  return { gates: gates.passed, accuracy: accuracy.passed, canary };
+  const canary = await checkCanary(rollbackBase ?? base, day, summaryPath, bridge);
+  return { gates: replayed && gates.passed, accuracy: accuracy.passed, canary };
 }
 
 async function main() {
@@ -49,7 +51,14 @@ async function main() {
           ? { accuracy: (await checkAccuracy(rollback ?? base, summary)).passed }
           : check === "canary"
             ? { canary: await checkCanary(rollback ?? base, day, summary) }
-            : await runSafetyChecks(base, mode === "release" || mode === "candidate" ? "HEAD" : ref, summary);
+            : await runSafetyChecks(
+                base,
+                mode === "release" || mode === "candidate" ? "HEAD" : ref,
+                summary,
+                mode === "release" &&
+                  base === adoptionBase &&
+                  spawnSync("git", ["merge-base", "--is-ancestor", softwareSnapshot, head]).status === 0,
+              );
     const message = `Data safety checks: ${JSON.stringify(result)}\n`;
     process.stdout.write(message);
     if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, message);

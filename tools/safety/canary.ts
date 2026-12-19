@@ -132,7 +132,33 @@ export function compareCanary(
   return { caseChanges, scanChanges, passed: caseChanges.length === 0 && scanChanges.every(({ allowed }) => allowed) };
 }
 
-export async function checkCanary(ref: string, date: string, summaryPath?: string) {
+// A release can span specification additions. Preserve every previous input and verdict.
+export function preservesVectors(before: unknown, after: unknown) {
+  if (isDeepStrictEqual(before, after)) return true;
+  if (!Array.isArray(before) || !Array.isArray(after)) return false;
+  return before.every(({ id, spec, ...rest }) => {
+    if (typeof id !== "string") return false;
+    const matches = after.filter((v) => v.id === id);
+    if (matches.length !== 1) return false;
+    const { id: nextId, spec: nextSpec, ...next } = matches[0];
+    // The coverage field was added to the no-match contract in 0.2.4.
+    if (
+      rest.expected?.status === "ok" &&
+      isDeepStrictEqual(rest.expected.matches, []) &&
+      !Object.hasOwn(rest.expected, "coverage") &&
+      next.expected?.coverage === "none"
+    ) {
+      rest.expected = { ...rest.expected, coverage: "none" };
+    }
+    return (
+      nextId === id &&
+      isDeepStrictEqual(rest, next) &&
+      (isDeepStrictEqual(spec, nextSpec) ||
+        (Array.isArray(spec) && Array.isArray(nextSpec) && spec.every((s) => nextSpec.includes(s))))
+    );
+  });
+}
+export async function checkCanary(ref: string, date: string, summaryPath?: string, bridge = false) {
   const temp = await mkdtemp(join(tmpdir(), "ebb-canary-"));
   try {
     const archive = join(temp, "base.tar");
@@ -176,11 +202,16 @@ export async function checkCanary(ref: string, date: string, summaryPath?: strin
         : parsed;
     };
     const vectorsUnchanged =
-      isDeepStrictEqual(knownVectors, baseVectors) &&
+      (bridge
+        ? baseVectors.every((name) => candidateVectors.includes(name))
+        : isDeepStrictEqual(knownVectors, baseVectors)) &&
       (
         await Promise.all(
           baseVectors.map(async (name) =>
-            isDeepStrictEqual(await readVector(temp, name), await readVector(process.cwd(), name)),
+            (bridge ? preservesVectors : isDeepStrictEqual)(
+              await readVector(temp, name),
+              await readVector(process.cwd(), name),
+            ),
           ),
         )
       ).every(Boolean);
