@@ -22,6 +22,7 @@
     "tools/vendor-drift/{publish,scan}.ts",
     "tools/workflows/inventory.ts"
   ],
+  "ignoreDependencies": ["lru-cache", "uuid"],
   "ignoreIssues": {
     "bench/check.bench.ts": ["exports"],
     "evals/**": ["exports", "types"],
