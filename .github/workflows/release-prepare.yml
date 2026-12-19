@@ -34,6 +34,7 @@ jobs:
       contents: read
       issues: read
       checks: read
+      actions: read
     outputs:
       version: ${{ steps.next.outputs.version }}
       eligible: ${{ steps.next.outputs.eligible }}
@@ -166,7 +167,12 @@ jobs:
         run: |
           # Never tag a commit whose checks are not green.
           for attempt in $(seq 1 190); do
-            runs=$(gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100" --jq '[.check_runs[] | select(.name != "Tag the merged version")]')
+            checks=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/check-runs?per_page=100")
+            pushes=$(gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$GITHUB_SHA&event=push&branch=main&per_page=100")
+            runs=$(printf '%s\n' "$checks" "$pushes" | jq -sc --argjson current "$GITHUB_RUN_ID" '[
+              (.[0][].check_runs[] | select(.name != "Tag the merged version")),
+              (.[1][].workflow_runs[] | select(.id != $current))
+            ]')
             pending=$(jq '[.[] | select(.status != "completed")] | length' <<<"$runs")
             failed=$(jq '[.[] | select(.status == "completed" and (.conclusion | IN("success","skipped","neutral") | not))] | length' <<<"$runs")
             if [ "$failed" -gt 0 ]; then echo "::error::Checks failed on $GITHUB_SHA; not tagging."; exit 1; fi
