@@ -1,0 +1,66 @@
+name: Check the release archive with three readers
+description: Replay the scoped consumer checks documented in docs/spec/conformance-claims.md
+inputs:
+  directory:
+    description: Directory containing the npm and conformance archives
+    required: true
+  version:
+    description: Exact package version
+    required: true
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5
+      with:
+        go-version: '1.26'
+        cache: false
+    - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0
+      with:
+        python-version: '3.11'
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        repository: velella-sh/ebb-go
+        ref: c7afbda866145724622d934338386840f477c051
+        persist-credentials: false
+        path: reader-go
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      with:
+        repository: velella-sh/ebb-python
+        ref: a33d177061e1c36da378b6c703c4f2ed296f26eb
+        persist-credentials: false
+        path: reader-python
+    - shell: bash
+      env:
+        ASSETS: ${{ inputs.directory }}
+        VERSION: ${{ inputs.version }}
+      run: |
+        git -C reader-go apply --unidiff-zero "$PWD/docs/spec/reader-patches/go.patch"
+        git -C reader-python apply "$PWD/docs/spec/reader-patches/python.patch"
+        grep -Fx 'go 1.26.0' reader-go/go.mod
+        grep -Fx 'requires-python = ">=3.11"' reader-python/pyproject.toml
+        work=$(mktemp -d)
+        go -C reader-go build -mod=readonly -o "$work/go-reader" ./cmd/ebb-conformance
+        export PYTHONPATH="$PWD/reader-python/src"
+        export EBB_OFFLINE=1
+        cd "$work"
+        archive="ebb-conformance-$VERSION.tar.gz"
+        (cd "$RUNNER_TEMP/conformance-release" && sha256sum --check "$archive.sha256")
+        tar -xzf "$RUNNER_TEMP/conformance-release/$archive"
+        bash "$GITHUB_WORKSPACE/tools/ci-pins/install-ebb.sh" "$ASSETS/velella-ebb-$VERSION.tgz"
+        jq -s add conformance/vectors/{matching,events,aliases,dates,predictions,vers-edges,extension-fields}.json > common.json
+        jq -s add common.json conformance/vectors/replacements.json > full.json
+        profiles=historical-projection,ebb.prediction.v1,purl-aliases
+        schemes=semver,npm,pep440,pypi
+        replay() {
+          local name=$1 expected=$2 vectors=$3 supported=$4 features=$5
+          shift 5
+          ./node_modules/.bin/ebb conformance consumer --schemes "$supported" --profiles "$features" \
+            --vectors "$vectors" --report "$name.json" -- "$@"
+          jq -e --argjson count "$expected" '.pass == $count and .fail == 0' "$name.json"
+        }
+        replay typescript 103 full.json "$schemes,golang,maven,gem" "$profiles,replacements" node --experimental-strip-types conformance/adapters/ebb-js.ts
+        replay go 93 common.json "$schemes,golang" "$profiles" ./go-reader
+        replay python 91 common.json "$schemes" "$profiles" python3 "$GITHUB_WORKSPACE/reader-python/conformance_adapter.py"
+        jq -s 'map({pass,fail,skipped}) | {typescript:.[0],patchedGo:.[1],patchedPython:.[2]}' \
+          typescript.json go.json python.json > "$RUNNER_TEMP/readers.json"
+        cat "$RUNNER_TEMP/readers.json" >> "$GITHUB_STEP_SUMMARY"

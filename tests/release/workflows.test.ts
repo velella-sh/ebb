@@ -53,17 +53,20 @@ test("release evidence records the Scorecard without editing the README", async 
   assert.doesNotMatch(script, /README\.md/);
 });
 
-test("0.2.6 requires public evidence before tagging, publishing and signing the report", async () => {
+test("0.2.6 and 0.2.7 require public evidence before tagging, publishing and signing the report", async () => {
   const { jobs } = await load("release-prepare");
   const names = jobs.tag.steps.map((s: { name: string }) => s.name);
   assert.ok(names.includes("Check the merged release candidate"));
   assert.ok(names.indexOf("Check the merged release candidate") < names.indexOf("Tag and start the release"));
   const release = await load("release");
   const commands = release.jobs.prepare.steps.map((s: { run: string }) => s.run).join("\n");
-  assert.match(commands, /ready\.js v0\.2\.6[\s\S]+accept\.js .*npm-release\/velella-ebb-0\.2\.6\.tgz/);
+  assert.match(commands, /ready\.js "\$TAG"[\s\S]+accept\.js .*npm-release\/velella-ebb-\$\{TAG#v\}\.tgz/);
   const verify = await load("release-verify");
   assert.ok(verify.jobs.record.needs.includes("outside-action"));
   const close = verify.jobs["close-milestone"];
+  for (const job of [release.jobs.prepare, verify.jobs.verify])
+    assert.ok(job.steps.some((step: { uses: string }) => step.uses === "./.github/actions/release-readers"));
+  assert.match(close.steps[0].run, /0\.2\.7\) milestone=15; issue=2446/);
   assert.deepEqual(close.needs, ["verify", "record"]);
   assert.deepEqual(close.permissions, { issues: "write" });
   assert.match(close.if, /needs.record.result == 'success'/);

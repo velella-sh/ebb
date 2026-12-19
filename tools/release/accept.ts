@@ -38,7 +38,10 @@ export function runKeys(
       results.push({ key: row.key, ok: false, detail: "Listed as usable but has no command." });
       break;
     }
-    const outcome = runner(run, env);
+    const outcome = runner(
+      run.map((arg) => (arg === "$TARBALL" ? env.EBB_TEST_TARBALL! : arg)),
+      env,
+    );
     const ok = outcome.status === 0;
     results.push({
       key: row.key,
@@ -65,7 +68,11 @@ export function compareHash(candidate: string, published: string): KeyResult {
 
 const spawnRunner: Runner = (argv, env) => {
   const [command, ...args] = argv;
-  const result = spawnSync(command ?? "", args, { env: { ...process.env, ...env }, encoding: "utf8" });
+  const result = spawnSync(command ?? "", args, {
+    env: { ...process.env, ...env },
+    encoding: "utf8",
+    maxBuffer: 8 * 1024 * 1024,
+  });
   return { status: result.status, output: `${result.stdout}${result.stderr}` };
 };
 

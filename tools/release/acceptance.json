@@ -109,6 +109,74 @@
       "key": "issue-to-rule-7",
       "epic": 2297,
       "run": ["node", "dist/tools/contrib/proof.js", "issues"]
+    },
+    {
+      "key": "deprecation-execute",
+      "epic": 2418,
+      "run": [
+        "node",
+        "--test",
+        "dist/tests/packed-v1-retire.test.js",
+        "dist/tests/exports/pack.test.js",
+        "dist/tests/bridge/cli.test.js",
+        "dist/tests/mcp/packed.test.js"
+      ]
+    },
+    {
+      "key": "security-review",
+      "epic": 2421,
+      "run": ["node", "--test", "dist/tests/contrib/*.test.js", "dist/tests/workflow-scan.test.js"]
+    },
+    {
+      "key": "registry-layout",
+      "epic": 2424,
+      "run": ["node", "--test", "dist/tests/registry-shards.test.js", "dist/tests/contracts/subpaths.test.js"]
+    },
+    {
+      "key": "deps-upgrade",
+      "epic": 2427,
+      "run": ["node", "--test", "dist/tests/packed-runtime-lines.test.js"]
+    },
+    {
+      "key": "generic-policy",
+      "epic": 2430,
+      "run": ["node", "--test", "dist/tests/purl-alias/public.test.js", "dist/tests/package-diet/helm-charts.test.js"]
+    },
+    {
+      "key": "perf-debt",
+      "epic": 2433,
+      "run": ["node", "dist/bench/scale.bench.js", "bench-scale-results.json", "$TARBALL"]
+    },
+    {
+      "key": "data-normalize",
+      "epic": 2436,
+      "run": ["node", "--test", "dist/tests/packed-trail.test.js"]
+    },
+    {
+      "key": "spec-debt",
+      "epic": 2439,
+      "run": [
+        "node",
+        "--test",
+        "dist/tests/conformance/requirement-vectors.test.js",
+        "dist/tests/conformance/self.test.js"
+      ]
+    },
+    {
+      "key": "surface-prune",
+      "epic": 2442,
+      "run": [
+        "node",
+        "--test",
+        "dist/tests/contracts/*.test.js",
+        "dist/tests/packed-ci-surfaces.test.js",
+        "dist/tests/exports/deprecations.test.js"
+      ]
+    },
+    {
+      "key": "docs-debt",
+      "epic": 2445,
+      "run": ["node", "dist/tools/docs-examples/check.js", "--tarball", "$TARBALL"]
     }
   ]
 }

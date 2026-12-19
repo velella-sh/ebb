@@ -28,6 +28,7 @@ export function withEntry(entries: unknown[], snapshot: object, evidence: Releas
   const entry = {
     ...snapshot,
     release: {
+      ...(evidence.version === "0.2.7" ? evidence : {}),
       version: evidence.version,
       commit: evidence.commit,
       dataVersion: evidence.dataVersion,
@@ -94,7 +95,7 @@ async function main(args: string[]): Promise<void> {
     ],
     recordedAt: new Date().toISOString(),
   };
-  if (version === "0.2.6") {
+  if (version === "0.2.6" || version === "0.2.7") {
     const directory = process.env.EBB_VERIFICATION_DIR;
     const dangerousWorkflow = score?.checks.find((c) => c.name === "Dangerous-Workflow")?.score;
     if (!score || score.score < 7 || dangerousWorkflow !== 10) throw Error("Missing passing post-release Scorecard");
@@ -105,6 +106,41 @@ async function main(args: string[]): Promise<void> {
     const ci = JSON.parse(verification.acceptance.find((r: { key: string }) => r.key === "tests-tidy-6").detail);
     if (!verification.ok || !readiness.ready || readiness.version !== version || ci.mainCI.commit !== commit)
       throw Error("Release verification does not match tag");
+    if (version === "0.2.7") {
+      const candidate = load("candidate");
+      const readers = load("readers");
+      for (const report of [candidate, { ...verification, readers }]) {
+        for (const row of readiness.epics) {
+          if (
+            row.status === "usable" &&
+            !report.acceptance.some(
+              (result: { key: string; ok: boolean }) => result.key === row.key && result.ok === true,
+            )
+          )
+            throw Error("Missing acceptance result for " + row.key);
+        }
+        for (const name of ["typescript", "patchedGo", "patchedPython"]) {
+          const reader = report.readers[name];
+          if (!(reader.pass > 0) || reader.fail !== 0) throw Error("Missing passing reader " + name);
+        }
+      }
+      const audit = JSON.parse(readFileSync("metrics/precision/2026-12-19.json", "utf8"));
+      const precisionByImporter = audit.groups.map(
+        ({
+          importer,
+          size,
+          precision,
+          interval,
+        }: {
+          importer: string;
+          size: number;
+          precision: number;
+          interval: number[];
+        }) => ({ importer, size, precision, interval }),
+      );
+      evidence.ciLinks.push(candidate.run);
+      Object.assign(evidence, { candidate, readers, precisionByImporter, precisionDate: audit.date });
+    }
     evidence.ciLinks.push(ci.mainCI.run);
     Object.assign(evidence, {
       readiness,

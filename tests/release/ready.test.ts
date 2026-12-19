@@ -103,7 +103,27 @@ test("0.2.6 permits only the three approved deferrals and the open verification 
     [2295, 2297, 2303],
   );
   for (const issue of [2312, 2453, 2454]) assert.match(renderReport(report), new RegExp("0.2.7.*#" + issue));
-  const next = { ...input, version: "0.2.7", milestone: { state: "closed", openIssues: 0 } };
+  const releases = JSON.parse(readFileSync("tools/release/acceptance.json", "utf8")).keys.filter(
+    (k: { epic: number }) => k.epic >= 2418,
+  );
+  assert.equal(releases.length, 10);
+  const current = {
+    ...input,
+    version: "0.2.7",
+    keys: [...keys, ...releases],
+    closedEpics: [...input.closedEpics, ...releases.map((k: { epic: number }) => k.epic)],
+    publicEvidence: [],
+  };
+  const verified = evaluate(current);
+  assert.equal(verified.ready, true);
+  for (const issue of [2312, 2453, 2454]) assert.match(renderReport(verified), new RegExp("0.2.8.*#" + issue));
+  for (const release of releases)
+    assert.equal(
+      evaluate({ ...current, closedEpics: current.closedEpics.filter((id) => id !== release.epic) }).ready,
+      false,
+    );
+  assert.equal(evaluate({ ...current, mainChecks: [] }).ready, false);
+  const next = { ...input, version: "0.2.8", milestone: { state: "closed", openIssues: 0 } };
   assert.equal(evaluate(next).ready, true);
   for (const proof of next.publicEvidence.slice(0, 3)) {
     assert.equal(evaluate({ ...next, publicEvidence: next.publicEvidence.filter((c) => c !== proof) }).ready, false);
