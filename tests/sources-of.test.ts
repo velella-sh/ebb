@@ -335,7 +335,7 @@ describe("sourcesOf", () => {
       const io = createMockIo();
       const code = await runCli(["sources"], io as any);
       assert.equal(code, 2);
-      assert.ok(io.getStderr().includes("Usage: ebb sources <rule-id>"));
+      assert.ok(io.getStderr().includes('Fix: Use "ebb sources <rule-id>".'));
     });
 
     it("exits with 2 on unknown rule id", async () => {

@@ -8,15 +8,20 @@ export async function runForecast({
   io,
   format,
   colors,
+  json,
   inputError,
-}: Pick<CommandContext, "values" | "io" | "format" | "colors" | "inputError">): Promise<number> {
+}: Pick<CommandContext, "json" | "values" | "io" | "format" | "colors" | "inputError">): Promise<number> {
   const { DEFAULT_FORECAST_MONTHS, buildForecast } = await import("../../forecast.js");
   const asOfArg = (values["as-of"] as string | undefined) ?? new Date().toISOString().slice(0, 10);
   let monthsArg = DEFAULT_FORECAST_MONTHS;
   if (values.months) {
     const m = Number.parseInt(values.months as string, 10);
     if (!Number.isFinite(m) || m < 1) {
-      return inputError("internal", "Invalid months argument.", "Supply a positive integer.");
+      return inputError(
+        "internal",
+        "Invalid months argument.",
+        json ? "Supply a positive integer." : 'Supply a positive integer, for example "ebb forecast --months 6".',
+      );
     }
     monthsArg = m;
   }

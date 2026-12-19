@@ -11,7 +11,24 @@ const version = "2026.12.04";
 const published = `${fixtures}/published-bundles/ebb-data-${version}.json`;
 const purl = "pkg:npm/request@2.88.2";
 
+// These probes specify their exact flags, including unsupported formats.
+const probes = {
+  "help-sbom": ["sbom", "--help"],
+  "help-validate": ["validate", "--help"],
+  "help-conformance": ["conformance", "--help"],
+  "missing-package": ["check"],
+  "missing-package-json": ["check", "--json"],
+  "missing-version": ["check", "pkg:npm/request"],
+  "missing-version-json": ["check", "pkg:npm/request", "--json"],
+  "invalid-months": ["forecast", "--months", "0"],
+  "invalid-months-json": ["forecast", "--months", "0", "--json"],
+  "invalid-cache": ["cache", "unknown"],
+  "unsupported-sarif": ["check", purl, "--format", "sarif"],
+  "unknown-command": ["chek"],
+} as const;
+
 const commands = {
+  ...probes,
   help: ["help"],
   version: ["version"],
   check: ["check", purl],
@@ -105,7 +122,7 @@ if (process.argv[2] === "sources") {
     for (const [name, args] of Object.entries(commands)) {
       for (const json of [false, true]) {
         if (checkOutput && !json) continue;
-        if (name === "validate-json-flag" && json) continue;
+        if ((Object.hasOwn(probes, name) || name === "validate-json-flag") && json) continue;
         mkdirSync(bundle, { recursive: true });
         writeFileSync(join(bundle, "bundle.json"), bytes);
         copyFileSync(`${published}.sigstore.json`, join(bundle, "bundle.json.sigstore.json"));
