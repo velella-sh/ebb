@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-19 · Publication examples and reader behavior
+
+[ELF-MATCH-05 and ELF-MATCH-06](https://velella.sh/ebb/spec/matching/#elf-match-05) illustrate the existing invalid-date response and direct-match priority. [ELF-VERSION-03](https://velella.sh/ebb/spec/versioning/#elf-version-03) illustrates prior notice. These [editorial clarifications](https://github.com/velella-sh/ebb/issues/2438) preserve the existing requirements, wire documents and expected answers. The [coverage review and reader results](https://velella.sh/ebb/spec/conformance-claims/) record the new publication examples and adapter differences.
+
 ## 2026-12-19 · Ebb v1 retirement notice
 
 [Schema guidance](https://velella.sh/ebb/schemas/lifecycle/) and [ELF-DIST-02](https://velella.sh/ebb/spec/distribution/#elf-dist-02) announce the migration from v1 bundles and standalone v1 rules to their v2 replacements in Ebb 0.2.6, ahead of removal in 0.2.7. This [editorial notice](https://github.com/velella-sh/ebb/issues/2342) leaves the accepted documents and reader requirements unchanged.

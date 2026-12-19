@@ -20,6 +20,10 @@ function readVersion(text: string): string {
   return version;
 }
 
+export function hasPriorNotice(tags: readonly string[], announcedIn: string | null, version: string): boolean {
+  return announcedIn !== null && tags.includes(`v${announcedIn}`) && compareStrictSemver(announcedIn, version) < 0;
+}
+
 function main() {
   const workspace = process.cwd();
   const release = readReleaseBaseline(workspace);
@@ -43,7 +47,7 @@ function main() {
       return "A whole-file retirement only covers removal of the schema.";
     }
     const tag = `v${entry.announcedIn}`;
-    if (!release.tags.includes(tag) || compareStrictSemver(entry.announcedIn, version) >= 0) {
+    if (!hasPriorNotice(release.tags, entry.announcedIn, version)) {
       return `The deprecation must be in an earlier stable release (${tag}).`;
     }
     const commit = git(workspace, "rev-parse", `${tag}^{commit}`).trim();

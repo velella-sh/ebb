@@ -85,3 +85,7 @@ The release archive includes `requirements.json`. It lists every requirement's c
 ```sh
 ebb conformance consumer --profiles spec-requirements --vectors conformance/vectors/requirements.json -- node --experimental-strip-types conformance/adapters/requirements-js.ts
 ```
+
+### Publication checks
+
+`vectors/publication.json` contains process examples independent of the consumer protocol. Compare each `input.address` with the canonical specification URL, classify each pair of JSON Schemas (`before` and `after`) under the same wire identifier, or check whether `announcedIn` is in the published package versions and strictly precedes `replacedIn`. A null announcement means no notice. Compare the resulting object with `expected`. These examples supplement the release checks against real tags and their deprecation registers.

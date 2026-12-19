@@ -2562,7 +2562,16 @@
           ]
         }
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/publication.json",
+          "id": "spec-canonical"
+        },
+        {
+          "file": "conformance/vectors/publication.json",
+          "id": "spec-package-version"
+        }
+      ],
       "tests": [],
       "process": {
         "check": "the specification has an unversioned canonical address and a dated changelog",
@@ -2586,7 +2595,16 @@
           ]
         }
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/publication.json",
+          "id": "spec-canonical"
+        },
+        {
+          "file": "conformance/vectors/publication.json",
+          "id": "spec-package-version"
+        }
+      ],
       "tests": [],
       "process": {
         "check": "the specification has an unversioned canonical address and a dated changelog",
@@ -2620,7 +2638,24 @@
           ]
         }
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/publication.json",
+          "id": "schema-remove-value"
+        },
+        {
+          "file": "conformance/vectors/publication.json",
+          "id": "schema-add-value"
+        },
+        {
+          "file": "conformance/vectors/publication.json",
+          "id": "schema-annotation"
+        },
+        {
+          "file": "conformance/vectors/publication.json",
+          "id": "schema-overlap"
+        }
+      ],
       "tests": [],
       "process": {
         "check": "Schema compatibility",
@@ -2653,7 +2688,20 @@
           ]
         }
       ],
-      "vectors": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/publication.json",
+          "id": "notice-earlier"
+        },
+        {
+          "file": "conformance/vectors/publication.json",
+          "id": "notice-simultaneous"
+        },
+        {
+          "file": "conformance/vectors/publication.json",
+          "id": "notice-missing"
+        }
+      ],
       "tests": [],
       "process": {
         "check": "Schema compatibility",
@@ -2734,7 +2782,24 @@
         "process"
       ],
       "sentences": [],
-      "vectors": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/publication.json",
+          "id": "schema-remove-value"
+        },
+        {
+          "file": "conformance/vectors/publication.json",
+          "id": "schema-add-value"
+        },
+        {
+          "file": "conformance/vectors/publication.json",
+          "id": "schema-annotation"
+        },
+        {
+          "file": "conformance/vectors/publication.json",
+          "id": "schema-overlap"
+        }
+      ],
       "tests": [],
       "process": {
         "check": "Schema compatibility",
@@ -2745,6 +2810,6 @@
   "totals": {
     "ids": 52,
     "keywords": 107,
-    "idsWithoutVectors": 5
+    "idsWithoutVectors": 0
   }
 }

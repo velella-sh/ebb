@@ -1,0 +1,169 @@
+[
+  {
+    "id": "spec-canonical",
+    "spec": [
+      "ELF-SCOPE-02",
+      "ELF-VERSION-01"
+    ],
+    "input": {
+      "address": "https://velella.sh/ebb/spec/"
+    },
+    "expected": {
+      "valid": true
+    }
+  },
+  {
+    "id": "spec-package-version",
+    "spec": [
+      "ELF-SCOPE-02",
+      "ELF-VERSION-01"
+    ],
+    "input": {
+      "address": "https://velella.sh/ebb/spec/0.2.7/"
+    },
+    "expected": {
+      "valid": false
+    }
+  },
+  {
+    "id": "schema-remove-value",
+    "spec": [
+      "ELF-VERSION-02",
+      "ELF-VERSION-05"
+    ],
+    "input": {
+      "before": {
+        "enum": [
+          "a",
+          "b"
+        ]
+      },
+      "after": {
+        "enum": [
+          "a"
+        ]
+      }
+    },
+    "expected": {
+      "class": "breaking"
+    }
+  },
+  {
+    "id": "schema-add-value",
+    "spec": [
+      "ELF-VERSION-02",
+      "ELF-VERSION-05"
+    ],
+    "input": {
+      "before": {
+        "enum": [
+          "a"
+        ]
+      },
+      "after": {
+        "enum": [
+          "a",
+          "b"
+        ]
+      }
+    },
+    "expected": {
+      "class": "additive"
+    }
+  },
+  {
+    "id": "schema-annotation",
+    "spec": [
+      "ELF-VERSION-02",
+      "ELF-VERSION-05"
+    ],
+    "input": {
+      "before": {
+        "title": "A"
+      },
+      "after": {
+        "title": "B"
+      }
+    },
+    "expected": {
+      "class": "editorial"
+    }
+  },
+  {
+    "id": "schema-overlap",
+    "spec": [
+      "ELF-VERSION-02",
+      "ELF-VERSION-05"
+    ],
+    "input": {
+      "before": {
+        "oneOf": [
+          {
+            "type": "number"
+          }
+        ]
+      },
+      "after": {
+        "oneOf": [
+          {
+            "type": "number"
+          },
+          {
+            "type": "integer"
+          }
+        ]
+      }
+    },
+    "expected": {
+      "class": "unknown"
+    }
+  },
+  {
+    "id": "notice-earlier",
+    "spec": [
+      "ELF-VERSION-03"
+    ],
+    "input": {
+      "published": [
+        "0.2.6"
+      ],
+      "announcedIn": "0.2.6",
+      "replacedIn": "0.2.7"
+    },
+    "expected": {
+      "priorNotice": true
+    }
+  },
+  {
+    "id": "notice-simultaneous",
+    "spec": [
+      "ELF-VERSION-03"
+    ],
+    "input": {
+      "published": [
+        "0.2.6"
+      ],
+      "announcedIn": "0.2.7",
+      "replacedIn": "0.2.7"
+    },
+    "expected": {
+      "priorNotice": false
+    }
+  },
+  {
+    "id": "notice-missing",
+    "spec": [
+      "ELF-VERSION-03"
+    ],
+    "input": {
+      "published": [
+        "0.2.6"
+      ],
+      "announcedIn": null,
+      "replacedIn": "0.2.7"
+    },
+    "expected": {
+      "priorNotice": false
+    }
+  }
+]

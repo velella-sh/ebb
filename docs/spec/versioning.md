@@ -19,6 +19,8 @@ A change to the specification or its schemas MUST preserve compatibility with co
 
 A producer of the specification MUST record a deprecation in the changelog before a later wire format identifier replaces the deprecated contract. Release CI MUST check schema compatibility against the last published package release and require a deprecation notice for a breaking change. The deployed [schema evolution report](https://velella.sh/ebb/schema-evolution/) compares the current package schemas against the last tagged package release. The [schema compatibility epic](https://github.com/velella-sh/ebb/issues/841) tracks the deprecation register.
 
+The announcement and replacement belong to separate releases. A notice first published with the replacement is too late. The release numbers identify packages, while the specification keeps its canonical address.
+
 ### ELF-VERSION-04
 
 A producer MAY add an object-valued `x-<name>` extension in a position that permits it. An extension MUST agree with the rule's required fields. A core consumer MUST ignore an extension it does not understand. A consumer claiming an extension profile must apply the additional profile requirements.

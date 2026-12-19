@@ -1,0 +1,21 @@
+diff --git a/cmd/ebb-conformance/main.go b/cmd/ebb-conformance/main.go
+index 4aef0a2..f1e11ab 100644
+--- a/cmd/ebb-conformance/main.go
++++ b/cmd/ebb-conformance/main.go
+@@ -58,3 +58,4 @@ func evaluate(input vector) (answer, error) {
+-	if query.Historical {
+-		if _, err := time.Parse(time.DateOnly, query.AsOf); err != nil {
+-			return answer{}, fmt.Errorf("invalid historical query date: %w", err)
++	if _, err := time.Parse(time.DateOnly, query.AsOf); err != nil {
++		out := answer{Status: "invalid-date", MatchedRuleIDs: []string{}}
++		if input.Predictions != nil {
++			out.Prediction = json.RawMessage("null")
+@@ -61,0 +63 @@ func evaluate(input vector) (answer, error) {
++		return out, nil
+@@ -100 +102,5 @@ func evaluate(input vector) (answer, error) {
+-			if alias.Canonical == identity {
++			if alias.PURL == identity && len(rules[alias.Canonical]) > 0 {
++				storedIdentity = alias.Canonical
++				break
++			}
++			if alias.Canonical == identity && len(rules[alias.PURL]) > 0 {
