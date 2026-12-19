@@ -60,6 +60,8 @@ On 2026-12-19 UTC the three consumers below ran against the same [candidate sour
 | [Go c7afbda](https://github.com/velella-sh/ebb-go/tree/c7afbda866145724622d934338386840f477c051) with [adapter patch](https://github.com/velella-sh/ebb/blob/main/docs/spec/reader-patches/go.patch) | 93 | 0 | 5 |
 | [Python a33d177](https://github.com/velella-sh/ebb-python/tree/a33d177061e1c36da378b6c703c4f2ed296f26eb) with [adapter patch](https://github.com/velella-sh/ebb/blob/main/docs/spec/reader-patches/python.patch) | 91 | 0 | 7 |
 
+All three readers also passed the scale profile with 100,000 rules and 1,000 queries each. The archive builder assembles sharded registries before sampling and checks the actual rule count against the profile.
+
 ### Gaps and decisions
 
 | Requirement | Evidence and disposition |

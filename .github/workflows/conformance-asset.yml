@@ -29,6 +29,7 @@ on:
       - "schemas/lifecycle/**"
       - "tools/conformance/conformance-asset.ts"
       - "tools/conformance/conformance-scale.ts"
+      - "tools/build/registry-shards.ts"
       - "bench/fixtures/synthetic.ts"
       - ".github/workflows/conformance-asset.yml"
       - ".github/workflows/release.yml"

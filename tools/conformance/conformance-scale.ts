@@ -5,6 +5,7 @@ import { join } from "node:path";
 
 import { syntheticRegistries } from "../../bench/fixtures/synthetic.ts";
 import type { RegistryV2 as Registry, RegistryV2Rule as Rule } from "../../src/registry.js";
+import { buildRegistries } from "../build/registry-shards.ts";
 
 export interface ScaleDefinition {
   profile: string;
@@ -68,6 +69,8 @@ function sampleDeadline(rule: Rule, version: string): string | null {
 }
 
 export function buildScaleProfile(root: string, definition = readScaleDefinition(root)): ScaleProfile {
+  // The standalone archive job runs before the package build assembles the shards.
+  buildRegistries(root);
   const originals = readRegistries(root);
   const random = generator(definition.seed);
   const registries = syntheticRegistries(
@@ -79,6 +82,7 @@ export function buildScaleProfile(root: string, definition = readScaleDefinition
   const all = [...registries.values()].flatMap((registry) =>
     registry.rules.map((rule) => ({ rule, file: registry.ecosystem })),
   );
+  if (all.length !== definition.rules) throw new Error(`Expected ${definition.rules} scale rules, got ${all.length}`);
   const vectors: ScaleVector[] = [];
   const stride = all.length / definition.samples;
   for (let sample = 0; sample < definition.samples; sample++) {
