@@ -19,11 +19,32 @@ interface CoverageCounts {
   neither: number;
 }
 
+// A citation alone cannot resolve a contradiction in the publisher's notice.
+function followUp(rule: RegistryV2Rule) {
+  if (rule.replacements?.length) return;
+  if (!rule.noSuccessor || !rule.sources.some(({ url }) => url === rule.noSuccessor?.source)) return "cite-absence";
+  if (
+    rule.replacement?.trim() ||
+    /\b(?:use|upgrade|update to|migrate|renamed|replaced by|moved to|in favor of|instead|switch to|bump to)\b/iu.test(
+      rule.summary,
+    )
+  )
+    return "review-guidance";
+  if (
+    !rule.provenance.checks?.some(
+      ({ check, result, tool }) =>
+        check === "claim-on-source" && result === "pass" && tool === rule.provenance.reviewer,
+    )
+  )
+    return "verify-source";
+}
+
 export function auditSuccessors(rules: readonly RegistryV2Rule[]) {
   const counts = Object.fromEntries(successorKinds.map((kind) => [kind, 0])) as Record<SuccessorKind, number>;
   const coverage: CoverageCounts = { rules: rules.length, structured: 0, noSuccessor: 0, textOnly: 0, neither: 0 };
   const rows = [];
   const missing = [];
+  const followUps = [];
   const ecosystems: Record<string, CoverageCounts> = Object.create(null);
   for (const rule of [...rules].sort((a, b) => compareText(a.ecosystem, b.ecosystem) || compareText(a.id, b.id))) {
     const ecosystem = (ecosystems[rule.ecosystem] ??= {
@@ -34,6 +55,8 @@ export function auditSuccessors(rules: readonly RegistryV2Rule[]) {
       neither: 0,
     });
     ecosystem.rules++;
+    const action = followUp(rule);
+    if (action) followUps.push({ ecosystem: rule.ecosystem, ruleId: rule.id, action });
     const replacement = rule.replacement?.trim();
     const category = rule.replacements?.length
       ? "structured"
@@ -59,7 +82,7 @@ export function auditSuccessors(rules: readonly RegistryV2Rule[]) {
       ...(classification === "no-target" ? { reviewNoSuccessor: true } : {}),
     });
   }
-  return { rules: rules.length, textOnly: rows.length, counts, coverage, ecosystems, rows, missing };
+  return { rules: rules.length, textOnly: rows.length, counts, coverage, ecosystems, rows, missing, followUps };
 }
 
 export function markdownText(value: string): string {
@@ -108,6 +131,12 @@ async function main(args: string[]) {
     ...Object.entries(audit.ecosystems).map(
       ([name, { rules, structured, noSuccessor, textOnly, neither }]) =>
         `| ${name} | ${rules} | ${structured} | ${noSuccessor} | ${textOnly} | ${neither} |`,
+    ),
+    "",
+    "| Ecosystem | Rule | Follow-up |",
+    "| --- | --- | --- |",
+    ...audit.followUps.map(
+      ({ ecosystem, ruleId, action }) => `| ${markdownText(ecosystem)} | ${markdownText(ruleId)} | ${action} |`,
     ),
     "",
     "| Ecosystem | Rule | Component | Candidate class | Replacement text |",

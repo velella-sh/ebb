@@ -13039,10 +13039,14 @@
         "reason": "sole-publisher",
         "note": "npm publishes the maintainer’s deprecation flag for these versions."
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://registry.npmjs.org/parse-json"
-      }
+      "replacement": "json-parse-async",
+      "replacements": [
+        {
+          "purl": "pkg:npm/json-parse-async",
+          "name": "json-parse-async",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "npm.package.petamoriken.float16.major-0.deprecated",
@@ -15673,10 +15677,14 @@
         "reason": "sole-publisher",
         "note": "npm publishes the maintainer’s deprecation flag for these versions."
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://registry.npmjs.org/@sentry%2fcli"
-      }
+      "replacement": "sentry",
+      "replacements": [
+        {
+          "purl": "pkg:npm/sentry",
+          "name": "sentry",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "npm.package.sequelize.major-0.deprecated",
@@ -16362,10 +16370,14 @@
         "reason": "sole-publisher",
         "note": "npm publishes the maintainer’s deprecation flag for these versions."
       },
-      "noSuccessor": {
-        "reason": "vendor-names-none",
-        "source": "https://registry.npmjs.org/@solana%2fweb3.js"
-      }
+      "replacement": "@solana/kit",
+      "replacements": [
+        {
+          "purl": "pkg:npm/%40solana/kit",
+          "name": "@solana/kit",
+          "kind": "successor"
+        }
+      ]
     },
     {
       "id": "npm.package.storybook.addon-actions.major-3.deprecated",

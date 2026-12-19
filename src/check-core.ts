@@ -340,6 +340,9 @@ function toCheckMatch(
   if (rule.replacements && rule.replacements.length > 0) {
     match.replacements = rule.replacements;
   }
+  if (rule.noSuccessor) match.noSuccessor = rule.noSuccessor;
+  if (rule.migration) match.migration = rule.migration;
+  if (rule.requires) match.requires = rule.requires;
   return match;
 }
 

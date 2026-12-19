@@ -20,17 +20,21 @@ export function formatVersionsText(
   const lines: string[] = [];
   const name = result.purl ?? "unknown";
   lines.push(`${name} as of ${result.asOf}`);
-  lines.push(`complete: ${result.complete ? "yes" : "no"}`);
+  lines.push(`Complete coverage: ${result.complete ? "yes" : "no"}`);
   if (result.lines.length === 0) {
-    lines.push("lines: none");
+    lines.push("No release lines.");
   } else {
+    const width = result.lines.reduce((max, line) => Math.max(max, line.id.length), 4);
+    const row = (id: string, status: string, end: string, rule: string) =>
+      `${id.padEnd(width)}  ${status.padEnd(8)}  ${end.padEnd(10)}  ${rule}`;
+    lines.push("", row("Line", "Status", "End date", "Rule"));
     for (const line of result.lines) {
       const end = line.endDate ?? "no date";
       const mark = result.recommendation?.lineId === line.id ? " recommended" : "";
-      lines.push(`${line.id}  ${line.status}  ${end}  ${line.ruleId}${mark}`);
+      lines.push(row(line.id, line.status, end, line.ruleId + mark));
     }
   }
-  lines.push(result.reason);
+  lines.push("", result.reason);
   for (const prediction of predicted) {
     const label = predictionLabel(prediction);
     lines.push(colors?.dim(label) ?? label);

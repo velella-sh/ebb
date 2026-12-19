@@ -135,7 +135,42 @@ Every valid entry in `results` has the schema documented in [Result model](resul
           "name": "sass",
           "kind": "successor"
         }
-      ]
+      ],
+      "migration": {
+        "constraints": [
+          "Preserve Sass include paths, importer behavior, output style, source maps, and generated CSS expected by the build."
+        ],
+        "steps": [
+          {
+            "id": "replace-sass-dependency",
+            "title": "Replace Node Sass",
+            "instructions": "Remove node-sass and add the maintained sass package in the same dependency section.",
+            "targets": "declaration"
+          },
+          {
+            "id": "update-sass-calls",
+            "title": "Update compiler usages",
+            "instructions": "Migrate render and renderSync imports and options to the supported Sass interface used by the project.",
+            "targets": "usages"
+          },
+          {
+            "id": "compare-css-output",
+            "title": "Compare compiled output",
+            "instructions": "Review generated CSS and source maps for behaviorally relevant differences.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm run test --if-present",
+            "purpose": "Run stylesheet and repository tests when defined."
+          },
+          {
+            "command": "npm run build --if-present",
+            "purpose": "Compile the project and its stylesheets with Sass."
+          }
+        ]
+      }
     },
     {
       "ruleId": "npm.package.node-sass.deprecated",
@@ -174,7 +209,42 @@ Every valid entry in `results` has the schema documented in [Result model](resul
           "name": "sass",
           "kind": "successor"
         }
-      ]
+      ],
+      "migration": {
+        "constraints": [
+          "Preserve Sass include paths, importer behavior, output style, source maps, and generated CSS expected by the build."
+        ],
+        "steps": [
+          {
+            "id": "replace-sass-dependency",
+            "title": "Replace Node Sass",
+            "instructions": "Remove node-sass and add the maintained sass package in the same dependency section.",
+            "targets": "declaration"
+          },
+          {
+            "id": "update-sass-calls",
+            "title": "Update compiler usages",
+            "instructions": "Migrate render and renderSync imports and options to the supported Sass interface used by the project.",
+            "targets": "usages"
+          },
+          {
+            "id": "compare-css-output",
+            "title": "Compare compiled output",
+            "instructions": "Review generated CSS and source maps for behaviorally relevant differences.",
+            "targets": "all"
+          }
+        ],
+        "verification": [
+          {
+            "command": "npm run test --if-present",
+            "purpose": "Run stylesheet and repository tests when defined."
+          },
+          {
+            "command": "npm run build --if-present",
+            "purpose": "Compile the project and its stylesheets with Sass."
+          }
+        ]
+      }
     }
   ],
   "version": "9.0.0"

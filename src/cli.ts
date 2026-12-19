@@ -31,8 +31,15 @@ export async function runCli(
       ...(exit !== undefined && { exit }),
       ...(remedy !== undefined && { remedy }),
     });
-  const inputError = (code: EbbErrorCode, message: string, remedy?: string) =>
-    fail(new EbbError(code, message), 2, remedy);
+  const inputError = (code: EbbErrorCode, message: string, remedy?: string) => {
+    if (!json && remedy?.startsWith("Usage: ebb ")) {
+      remedy = `Use "${remedy.slice("Usage: ".length)}".`;
+    } else if (!json && code === "invalid-version" && !remedy) {
+      remedy =
+        "Include the version in the PURL (pkg:npm/request@2.88.2) or pass it separately (pkg:npm/request 2.88.2).";
+    }
+    return fail(new EbbError(code, message), 2, remedy);
+  };
 
   let parsed: { values: CommandContext["values"]; positionals: string[] };
   try {

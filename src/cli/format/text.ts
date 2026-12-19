@@ -223,13 +223,13 @@ export function formatReplacementText(
 
 export function formatRulesText(purl: string, rules: RegistryV2Rule[]): string {
   if (rules.length === 0) {
-    return `No rules found for ${purl}\n`;
+    return `No rules found for ${purl}.\n`;
   }
 
   const lines: string[] = [`Found ${rules.length} rule${rules.length === 1 ? "" : "s"} for ${purl}:`];
   for (const rule of rules) {
-    const deadline = rule.deadline ? ` (deadline: ${rule.endOfLifeMonth ?? rule.deadline})` : "";
-    lines.push(`- ${rule.id} [${rule.event}] vers: "${rule.vers}"${deadline}`);
+    lines.push(`- ${rule.id} [${rule.event}]`, `    Versions: ${rule.vers}`);
+    if (rule.deadline) lines.push(`    Deadline: ${rule.endOfLifeMonth ?? rule.deadline}`);
     if (rule.replacement) {
       lines.push(`    Replacement: ${rule.replacement}`);
     }

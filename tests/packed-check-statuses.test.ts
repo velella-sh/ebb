@@ -11,10 +11,36 @@ const repoRoot = resolve(".");
 
 // Runs the three bundled-data cases and the status vectors against the installed package.
 const consumer = `
-import { readFileSync } from "node:fs";
+import assert from "node:assert/strict";
+import { readFileSync, readdirSync } from "node:fs";
+import { join } from "node:path";
 import { createRequire } from "node:module";
 import { check } from "@velella/ebb";
 import { createEbb } from "@velella/ebb/create";
+
+const root = process.argv[2];
+const fields = ["replacement", "replacements", "noSuccessor", "migration", "requires"];
+const seen = new Set();
+const read = (dir,file) => JSON.parse(readFileSync(join(root,dir,file),"utf8"));
+const files = readdirSync(join(root,"cases")).filter(file => file.endsWith(".json"));
+const rules = new Map(files.flatMap(file => read("registry",file).rules.map(rule => [rule.id,rule])));
+for (const file of files) {
+  for (const sample of read("cases",file).cases) {
+    if (sample.scope === "source") continue;
+    const {matches} = check(sample.purl,sample.version,"2026-12-19");
+    for (const id of sample.rules) {
+      const match = matches.find(m => m.ruleId === id);
+      assert.ok(match,id);
+      const rule = rules.get(id);
+      for (const field of fields) {
+        const expected = field === "replacement" ? rule.replacement ?? null : rule[field];
+        assert.deepEqual(match[field],expected,id + " " + field);
+        if (expected != null) seen.add(field);
+      }
+    }
+  }
+}
+assert.deepEqual(seen,new Set(fields));
 
 const AS_OF = "2026-04-01";
 const shape = ({ status, matches, coverage }) => ({ status, matches: matches.length, coverage: coverage ?? null });
@@ -58,7 +84,7 @@ describe("packed package reports check statuses", () => {
       });
       writeFileSync(join(app, "consumer.mjs"), consumer);
       const { bundled, contract, identities } = JSON.parse(
-        execFileSync(process.execPath, ["consumer.mjs"], { cwd: app, encoding: "utf8" }),
+        execFileSync(process.execPath, ["consumer.mjs", repoRoot], { cwd: app, encoding: "utf8" }),
       ) as {
         identities: {
           query: { purl: string; version: string };
