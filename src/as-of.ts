@@ -1,3 +1,4 @@
+import { checkUnmaintained } from "./data-update/unmaintained.js";
 /**
  * `asOf(date)`: scoped client to evaluate lifecycle rules as of a past or future calendar date.
  * Replays rules observed on or before `date`, and judges scheduled events relative to `date`.
@@ -111,24 +112,28 @@ export function asOf(date: string, options?: AsOfOptions): AsOfClient {
   const customRules = options?.rules;
 
   function evaluateCheck(purlOrName: string, version: string): CheckResult {
-    const { rules: candidates, matchedVia } =
-      customRules !== undefined
-        ? {
-            rules: filterCandidatesFromRules(purlOrName, customRules).filter((rule) => !isSourceUsageRule(rule)),
-            matchedVia: undefined,
-          }
-        : checkCandidates(purlOrName);
+    const {
+      rules: candidates,
+      matchedVia,
+      evidence,
+    } = customRules !== undefined
+      ? {
+          rules: filterCandidatesFromRules(purlOrName, customRules).filter((rule) => !isSourceUsageRule(rule)),
+          matchedVia: undefined,
+          evidence: undefined,
+        }
+      : checkCandidates(purlOrName);
 
     const normalised = resolveVersionForCheck(purlOrName, version);
     const effectiveVersion = normalised === normalizeVersionInput(version) ? version : normalised;
 
     // Hide rules observed after date
-    const visible = candidates.filter((rule) => rule.provenance.observedAt <= date);
+    const matching = candidates.filter(
+      (rule) => rule.provenance.observedAt <= date && ruleMatchesVersion(rule, effectiveVersion, normalised),
+    );
 
     const matches: CheckMatch[] = [];
-    for (const rule of visible) {
-      if (!ruleMatchesVersion(rule, effectiveVersion, normalised)) continue;
-
+    for (const rule of matching) {
       const isScheduled = rule.event === "scheduled-end-of-life" || rule.event === "end-of-extended-support";
       const ruleDate = deadlineForVersion(rule, normalised) ?? null;
       const deadlineReached = isScheduled && ruleDate !== null && ruleDate <= date;
@@ -155,9 +160,7 @@ export function asOf(date: string, options?: AsOfOptions): AsOfClient {
     }
 
     const ordered = orderMatches(matches);
-    const extRule = visible.find(
-      (rule) => rule.event === "end-of-extended-support" && ruleMatchesVersion(rule, effectiveVersion, normalised),
-    );
+    const extRule = matching.find((rule) => rule.event === "end-of-extended-support");
     const extendedSupportUntil = extRule?.deadline;
     let status = statusFromMatches(ordered);
     if (extendedSupportUntil) {
@@ -169,6 +172,7 @@ export function asOf(date: string, options?: AsOfOptions): AsOfClient {
     }
     return {
       schemaVersion: RESULT_SCHEMA_VERSION,
+      ...checkUnmaintained(evidence, matching, date),
       status,
       matches: ordered,
       version,

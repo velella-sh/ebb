@@ -1,7 +1,14 @@
 import type { RegistryV2Rule } from "../registry.js";
 import type { DataLoader } from "../data/loader.js";
 
-type VerdictReader = (ecosystem: string) => readonly RegistryV2Rule[] | undefined;
+import type { UnmaintainedPackage } from "../data-update/unmaintained.js";
+
+type VerdictReader = (ecosystem: string) =>
+  | {
+      rules: readonly RegistryV2Rule[];
+      unmaintained?: readonly UnmaintainedPackage[];
+    }
+  | undefined;
 
 // Only bundled Node loaders register this fast path. Application loaders and signed data
 // continue through the public DataLoader contract and full registry validation.

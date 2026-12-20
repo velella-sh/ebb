@@ -310,11 +310,12 @@ function bundledData(warnings: string[], ebbVersion: string): ActiveData {
   if (!bundledRegistries && import.meta.url.startsWith("file:")) {
     verdictReaders.set(data, (ecosystem) => {
       const path = `registry/${ecosystem}.json`;
-      const rules = readPackedIndex(fileURLToPath(new URL(`./registry-index/${ecosystem}.json`, import.meta.url)), () =>
-        findPackageFileSync(path, import.meta.url),
+      const indexed = readPackedIndex(
+        fileURLToPath(new URL(`./registry-index/${ecosystem}.json`, import.meta.url)),
+        () => findPackageFileSync(path, import.meta.url),
       );
-      if (rules) indexedIds.set(path, rules);
-      return rules;
+      if (indexed) indexedIds.set(path, indexed.rules);
+      return indexed;
     });
   }
   return data;

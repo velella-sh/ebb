@@ -1,0 +1,572 @@
+[
+  {
+    "id": "archive-observed",
+    "spec": [
+      "ELF-COMPONENT-05",
+      "ELF-COMPONENT-06",
+      "ELF-COMPONENT-07"
+    ],
+    "profiles": [
+      "unmaintained"
+    ],
+    "schemes": [
+      "npm"
+    ],
+    "rules": [],
+    "unmaintained": [
+      {
+        "purl": "pkg:npm/ebb-maintenance-fixture",
+        "evidence": [
+          {
+            "kind": "repository-archived",
+            "confidence": "confirmed",
+            "observedAt": "2026-12-20",
+            "source": {
+              "title": "repository archived",
+              "url": "https://example.test/repository-archived",
+              "accessedAt": "2026-12-20"
+            }
+          }
+        ]
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/ebb-maintenance-fixture",
+      "version": "1.0.0",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "unknown",
+      "event": null,
+      "deadline": null,
+      "matchedRuleIds": [],
+      "unmaintainedEvidence": [
+        {
+          "kind": "repository-archived",
+          "confidence": "confirmed",
+          "observedAt": "2026-12-20",
+          "source": {
+            "title": "repository archived",
+            "url": "https://example.test/repository-archived",
+            "accessedAt": "2026-12-20"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "registry-abandonment",
+    "spec": [
+      "ELF-COMPONENT-05",
+      "ELF-COMPONENT-06",
+      "ELF-COMPONENT-07"
+    ],
+    "profiles": [
+      "unmaintained"
+    ],
+    "schemes": [
+      "npm"
+    ],
+    "rules": [],
+    "unmaintained": [
+      {
+        "purl": "pkg:npm/ebb-maintenance-fixture",
+        "evidence": [
+          {
+            "kind": "registry-abandoned",
+            "confidence": "confirmed",
+            "observedAt": "2026-12-20",
+            "source": {
+              "title": "registry abandoned",
+              "url": "https://example.test/registry-abandoned",
+              "accessedAt": "2026-12-20"
+            }
+          }
+        ]
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/ebb-maintenance-fixture",
+      "version": "1.0.0",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "unknown",
+      "event": null,
+      "deadline": null,
+      "matchedRuleIds": [],
+      "unmaintainedEvidence": [
+        {
+          "kind": "registry-abandoned",
+          "confidence": "confirmed",
+          "observedAt": "2026-12-20",
+          "source": {
+            "title": "registry abandoned",
+            "url": "https://example.test/registry-abandoned",
+            "accessedAt": "2026-12-20"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "publication-inactivity-only",
+    "spec": [
+      "ELF-COMPONENT-05",
+      "ELF-COMPONENT-06",
+      "ELF-COMPONENT-07"
+    ],
+    "profiles": [
+      "unmaintained"
+    ],
+    "schemes": [
+      "npm"
+    ],
+    "rules": [],
+    "unmaintained": [
+      {
+        "purl": "pkg:npm/ebb-maintenance-fixture",
+        "evidence": [
+          {
+            "kind": "publication-inactive",
+            "confidence": "low",
+            "observedAt": "2026-12-20",
+            "source": {
+              "title": "publication inactive",
+              "url": "https://example.test/publication-inactive",
+              "accessedAt": "2026-12-20"
+            },
+            "thresholdDays": 730,
+            "lastPublishedAt": "2024-12-20"
+          }
+        ]
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/ebb-maintenance-fixture",
+      "version": "1.0.0",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "unknown",
+      "event": null,
+      "deadline": null,
+      "matchedRuleIds": [],
+      "unmaintainedEvidence": [
+        {
+          "kind": "publication-inactive",
+          "confidence": "low",
+          "observedAt": "2026-12-20",
+          "source": {
+            "title": "publication inactive",
+            "url": "https://example.test/publication-inactive",
+            "accessedAt": "2026-12-20"
+          },
+          "thresholdDays": 730,
+          "lastPublishedAt": "2024-12-20"
+        }
+      ]
+    }
+  },
+  {
+    "id": "active-package",
+    "spec": [
+      "ELF-COMPONENT-05",
+      "ELF-COMPONENT-06",
+      "ELF-COMPONENT-07"
+    ],
+    "profiles": [
+      "unmaintained"
+    ],
+    "schemes": [
+      "npm"
+    ],
+    "rules": [],
+    "query": {
+      "purl": "pkg:npm/ebb-maintenance-fixture",
+      "version": "1.0.0",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "unknown",
+      "event": null,
+      "deadline": null,
+      "matchedRuleIds": []
+    }
+  },
+  {
+    "id": "concurrent-maintenance-observations",
+    "spec": [
+      "ELF-COMPONENT-05",
+      "ELF-COMPONENT-06",
+      "ELF-COMPONENT-07"
+    ],
+    "profiles": [
+      "unmaintained"
+    ],
+    "schemes": [
+      "npm"
+    ],
+    "rules": [],
+    "unmaintained": [
+      {
+        "purl": "pkg:npm/ebb-maintenance-fixture",
+        "evidence": [
+          {
+            "kind": "repository-archived",
+            "confidence": "confirmed",
+            "observedAt": "2026-12-20",
+            "source": {
+              "title": "repository archived",
+              "url": "https://example.test/repository-archived",
+              "accessedAt": "2026-12-20"
+            }
+          },
+          {
+            "kind": "registry-abandoned",
+            "confidence": "confirmed",
+            "observedAt": "2026-12-20",
+            "source": {
+              "title": "registry abandoned",
+              "url": "https://example.test/registry-abandoned",
+              "accessedAt": "2026-12-20"
+            }
+          },
+          {
+            "kind": "publication-inactive",
+            "confidence": "low",
+            "observedAt": "2026-12-20",
+            "source": {
+              "title": "publication inactive",
+              "url": "https://example.test/publication-inactive",
+              "accessedAt": "2026-12-20"
+            },
+            "thresholdDays": 730,
+            "lastPublishedAt": "2024-12-20"
+          }
+        ]
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/ebb-maintenance-fixture",
+      "version": "1.0.0",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "unknown",
+      "event": null,
+      "deadline": null,
+      "matchedRuleIds": [],
+      "unmaintainedEvidence": [
+        {
+          "kind": "repository-archived",
+          "confidence": "confirmed",
+          "observedAt": "2026-12-20",
+          "source": {
+            "title": "repository archived",
+            "url": "https://example.test/repository-archived",
+            "accessedAt": "2026-12-20"
+          }
+        },
+        {
+          "kind": "registry-abandoned",
+          "confidence": "confirmed",
+          "observedAt": "2026-12-20",
+          "source": {
+            "title": "registry abandoned",
+            "url": "https://example.test/registry-abandoned",
+            "accessedAt": "2026-12-20"
+          }
+        },
+        {
+          "kind": "publication-inactive",
+          "confidence": "low",
+          "observedAt": "2026-12-20",
+          "source": {
+            "title": "publication inactive",
+            "url": "https://example.test/publication-inactive",
+            "accessedAt": "2026-12-20"
+          },
+          "thresholdDays": 730,
+          "lastPublishedAt": "2024-12-20"
+        }
+      ]
+    }
+  },
+  {
+    "id": "before-maintenance-observation",
+    "spec": [
+      "ELF-COMPONENT-05",
+      "ELF-COMPONENT-06",
+      "ELF-COMPONENT-07"
+    ],
+    "profiles": [
+      "unmaintained"
+    ],
+    "schemes": [
+      "npm"
+    ],
+    "rules": [],
+    "unmaintained": [
+      {
+        "purl": "pkg:npm/ebb-maintenance-fixture",
+        "evidence": [
+          {
+            "kind": "publication-inactive",
+            "confidence": "low",
+            "observedAt": "2026-12-20",
+            "source": {
+              "title": "publication inactive",
+              "url": "https://example.test/publication-inactive",
+              "accessedAt": "2026-12-20"
+            },
+            "thresholdDays": 730,
+            "lastPublishedAt": "2024-12-20"
+          }
+        ]
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/ebb-maintenance-fixture",
+      "version": "1.0.0",
+      "asOf": "2026-12-19"
+    },
+    "expected": {
+      "status": "unknown",
+      "event": null,
+      "deadline": null,
+      "matchedRuleIds": []
+    }
+  },
+  {
+    "id": "rule-scoped-maintenance-evidence",
+    "spec": [
+      "ELF-COMPONENT-05",
+      "ELF-COMPONENT-06",
+      "ELF-COMPONENT-07"
+    ],
+    "profiles": [
+      "unmaintained"
+    ],
+    "schemes": [
+      "npm"
+    ],
+    "rules": [
+      {
+        "id": "fixture.package.deprecated",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/ebb-maintenance-fixture",
+        "vers": "vers:npm/<2.0.0",
+        "event": "deprecated",
+        "title": "Synthetic deprecation",
+        "summary": "Fixture for maintenance evidence conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Deprecation notice",
+            "url": "https://example.test/deprecation",
+            "accessedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "fixture",
+          "method": "manual"
+        },
+        "unmaintainedEvidence": [
+          {
+            "kind": "repository-archived",
+            "confidence": "confirmed",
+            "observedAt": "2026-12-20",
+            "source": {
+              "title": "repository archived",
+              "url": "https://example.test/repository-archived",
+              "accessedAt": "2026-12-20"
+            }
+          }
+        ]
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/ebb-maintenance-fixture",
+      "version": "1.0.0",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "deprecated",
+      "deadline": null,
+      "matchedRuleIds": [
+        "fixture.package.deprecated"
+      ],
+      "unmaintainedEvidence": [
+        {
+          "kind": "repository-archived",
+          "confidence": "confirmed",
+          "observedAt": "2026-12-20",
+          "source": {
+            "title": "repository archived",
+            "url": "https://example.test/repository-archived",
+            "accessedAt": "2026-12-20"
+          }
+        }
+      ]
+    }
+  },
+  {
+    "id": "outside-rule-maintenance-scope",
+    "spec": [
+      "ELF-COMPONENT-05",
+      "ELF-COMPONENT-06",
+      "ELF-COMPONENT-07"
+    ],
+    "profiles": [
+      "unmaintained"
+    ],
+    "schemes": [
+      "npm"
+    ],
+    "rules": [
+      {
+        "id": "fixture.package.deprecated",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/ebb-maintenance-fixture",
+        "vers": "vers:npm/<2.0.0",
+        "event": "deprecated",
+        "title": "Synthetic deprecation",
+        "summary": "Fixture for maintenance evidence conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Deprecation notice",
+            "url": "https://example.test/deprecation",
+            "accessedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "fixture",
+          "method": "manual"
+        },
+        "unmaintainedEvidence": [
+          {
+            "kind": "repository-archived",
+            "confidence": "confirmed",
+            "observedAt": "2026-12-20",
+            "source": {
+              "title": "repository archived",
+              "url": "https://example.test/repository-archived",
+              "accessedAt": "2026-12-20"
+            }
+          }
+        ]
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/ebb-maintenance-fixture",
+      "version": "2.0.0",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "no-match",
+      "event": null,
+      "deadline": null,
+      "matchedRuleIds": []
+    }
+  },
+  {
+    "id": "deduplicated-maintenance-source",
+    "spec": [
+      "ELF-COMPONENT-05",
+      "ELF-COMPONENT-06",
+      "ELF-COMPONENT-07"
+    ],
+    "profiles": [
+      "unmaintained"
+    ],
+    "schemes": [
+      "npm"
+    ],
+    "rules": [
+      {
+        "id": "fixture.package.deprecated",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/ebb-maintenance-fixture",
+        "vers": "vers:npm/<2.0.0",
+        "event": "deprecated",
+        "title": "Synthetic deprecation",
+        "summary": "Fixture for maintenance evidence conformance.",
+        "severity": "low",
+        "sources": [
+          {
+            "title": "Deprecation notice",
+            "url": "https://example.test/deprecation",
+            "accessedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "fixture",
+          "method": "manual"
+        },
+        "unmaintainedEvidence": [
+          {
+            "kind": "repository-archived",
+            "confidence": "confirmed",
+            "observedAt": "2026-12-20",
+            "source": {
+              "title": "repository archived",
+              "url": "https://example.test/repository-archived",
+              "accessedAt": "2026-12-20"
+            }
+          }
+        ]
+      }
+    ],
+    "unmaintained": [
+      {
+        "purl": "pkg:npm/ebb-maintenance-fixture",
+        "evidence": [
+          {
+            "kind": "repository-archived",
+            "confidence": "confirmed",
+            "observedAt": "2026-12-20",
+            "source": {
+              "title": "repository archived",
+              "url": "https://example.test/repository-archived",
+              "accessedAt": "2026-12-20"
+            }
+          }
+        ]
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/ebb-maintenance-fixture",
+      "version": "1.0.0",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "deprecated",
+      "deadline": null,
+      "matchedRuleIds": [
+        "fixture.package.deprecated"
+      ],
+      "unmaintainedEvidence": [
+        {
+          "kind": "repository-archived",
+          "confidence": "confirmed",
+          "observedAt": "2026-12-20",
+          "source": {
+            "title": "repository archived",
+            "url": "https://example.test/repository-archived",
+            "accessedAt": "2026-12-20"
+          }
+        }
+      ]
+    }
+  }
+]

@@ -3280,6 +3280,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/unmaintained.ts",
+      "callers": [
+        "docs/unmaintained-evidence.md",
+        "tests/importers/unmaintained.test.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/vendor-lines.ts",
       "callers": [
         "tests/rule-checks/machine-gates.test.ts",

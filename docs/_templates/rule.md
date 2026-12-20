@@ -65,3 +65,9 @@ record:
 ## Evidence
 
 :evidence[status]
+
+:::if{field=unmaintained}
+## Maintenance evidence
+
+:evidence[unmaintained]
+:::

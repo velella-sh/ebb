@@ -13,6 +13,7 @@
     "deadline": { "type": ["string", "null"] },
     "precision": { "enum": ["day", "month", "No published date"] },
     "claims": { "type": "object" },
+    "unmaintained": { "const": true },
     "ecosystem": { "type": "string" },
     "ruleCount": { "type": "integer", "minimum": 1 },
     "comparisonUrl": { "type": "string" },

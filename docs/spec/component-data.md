@@ -42,3 +42,25 @@ The registry row for `pkg:docker/library/node` and tag `22` identifies Debian 12
 ## Release history
 
 The optional `ebb.release-history.v1` profile records published release lines with their product identities and source evidence. A row can include the highest stable version seen in an archived line and a documented command for querying the installed version. Lifecycle rules supply support events and dates. [Release history format](https://velella.sh/ebb/formats/release-history/)
+
+## Maintenance evidence
+
+### ELF-COMPONENT-05
+
+An optional `unmaintained` array on a registry contains package-wide observations. Each row has one canonical, versionless `purl` and a nonempty `evidence` array. A rule can supply the same observations under `unmaintainedEvidence` for versions in its range. A reader claiming the `unmaintained` profile MUST retain the signal kind, confidence, UTC `observedAt` day and authoritative `source` on each observation. The source includes a URL, title and access day.
+
+| Kind | Meaning | Confidence |
+| --- | --- | --- |
+| `repository-archived` | The identified source host marks the repository archived. | `confirmed` |
+| `registry-abandoned` | The registry publishes an explicit abandonment marker, including PyPI's archived project status. | `confirmed` |
+| `publication-inactive` | The observed interval since a package's latest publication reached a declared threshold. | `low` |
+
+### ELF-COMPONENT-06
+
+A producer of `publication-inactive` MUST supply `lastPublishedAt` from publication metadata and a positive integer `thresholdDays`. The difference in UTC calendar days at `observedAt` must meet or exceed that threshold. Ebb's initial sampling policy uses 730 days. Updates, commits, downloads, version numbers and catalog entries cannot supply a publication timestamp. A later query does not extend an earlier observation.
+
+### ELF-COMPONENT-07
+
+A consumer MUST keep maintenance evidence independent of the lifecycle verdict, retain concurrent kinds, and omit observations made after a supplied `asOf` day. Inactivity alone leaves lifecycle rules and events empty. Omit `unmaintainedEvidence` when no observation qualifies. An absent signal makes no assertion about maintenance.
+
+[Registry source matrix and initial coverage](/unmaintained-evidence/)
