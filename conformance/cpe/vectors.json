@@ -1,0 +1,314 @@
+[
+  {
+    "id": "official-node-lts",
+    "cpe": "cpe:2.3:a:nodejs:node.js:18.20.8:*:*:*:lts:*:*:*",
+    "expected": {
+      "purl": "pkg:github/nodejs/node",
+      "version": "18.20.8",
+      "matchedRuleIds": [
+        "nodejs.runtime.eol-18"
+      ]
+    },
+    "rules": [
+      {
+        "id": "nodejs.runtime.eol-18",
+        "ecosystem": "nodejs",
+        "purl": "pkg:github/nodejs/node",
+        "vers": "vers:semver/>=18.0.0|<19.0.0",
+        "event": "end-of-life",
+        "title": "Node.js 18 is end-of-life",
+        "summary": "Node.js 18 no longer receives security or bug fixes.",
+        "severity": "high",
+        "replacement": "Node.js 22 LTS or later",
+        "deadline": "2025-04-30",
+        "releaseDate": "2022-04-19",
+        "lts": true,
+        "x-release-line": {
+          "releaseDate": {
+            "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+            "pointer": "/v18/start"
+          },
+          "lts": {
+            "source": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+            "pointer": "/v18/lts"
+          }
+        },
+        "sources": [
+          {
+            "title": "Node.js Release Working Group schedule",
+            "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+            "accessedAt": "2026-12-13",
+            "archiveUrl": "https://web.archive.org/web/20261031163015/https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+            "archivedAt": "2026-10-31",
+            "pointer": "/v18/end"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-10-17",
+          "reviewedAt": "2026-12-13",
+          "reviewer": "ebb-gates@16",
+          "reviewers": [
+            "arminazimi"
+          ],
+          "method": "imported",
+          "checks": [
+            {
+              "check": "schema",
+              "result": "pass",
+              "at": "2026-12-13",
+              "tool": "ebb-gates@16"
+            },
+            {
+              "check": "rule-cases",
+              "result": "pass",
+              "at": "2026-12-13",
+              "tool": "ebb-gates@16"
+            },
+            {
+              "check": "source-reachable",
+              "result": "pass",
+              "at": "2026-12-13",
+              "tool": "ebb-gates@16"
+            },
+            {
+              "check": "archive-verified",
+              "result": "pass",
+              "at": "2026-12-13",
+              "tool": "ebb-gates@16"
+            },
+            {
+              "check": "claim-on-source",
+              "result": "pass",
+              "at": "2026-12-13",
+              "tool": "ebb-gates@16"
+            },
+            {
+              "check": "purl-canonical",
+              "result": "pass",
+              "at": "2026-12-13",
+              "tool": "ebb-gates@16"
+            },
+            {
+              "check": "range-sane",
+              "result": "pass",
+              "at": "2026-12-13",
+              "tool": "ebb-gates@16"
+            },
+            {
+              "check": "no-conflict",
+              "result": "pass",
+              "at": "2026-12-13",
+              "tool": "ebb-gates@16"
+            },
+            {
+              "check": "no-duplicate",
+              "result": "pass",
+              "at": "2026-12-13",
+              "tool": "ebb-gates@16"
+            },
+            {
+              "check": "successor-valid",
+              "result": "pass",
+              "at": "2026-12-13",
+              "tool": "ebb-gates@16"
+            },
+            {
+              "check": "date-on-source",
+              "result": "pass",
+              "at": "2026-12-13",
+              "tool": "ebb-gates@16"
+            },
+            {
+              "check": "claim-on-source",
+              "result": "pass",
+              "at": "2026-12-13",
+              "tool": "ebb-gates-authority@15"
+            }
+          ],
+          "importer": "nodejs-schedule"
+        },
+        "migration": {
+          "constraints": [
+            "Keep package metadata, local version files, CI matrices, and deployment runtimes on a mutually compatible Node.js release.",
+            "Confirm native modules and production dependencies support the target Node.js major."
+          ],
+          "steps": [
+            {
+              "id": "update-runtime-declaration",
+              "title": "Update the Node.js declaration",
+              "instructions": "Raise the reported engines or pinned runtime declaration to Node.js 22 LTS or later.",
+              "targets": "declaration"
+            },
+            {
+              "id": "align-runtime-surfaces",
+              "title": "Align runtime surfaces",
+              "instructions": "Update matching local version files, CI matrices, container images, and deployment configuration.",
+              "targets": "all"
+            }
+          ],
+          "verification": [
+            {
+              "command": "node --version",
+              "purpose": "Confirm the active Node.js runtime is supported."
+            },
+            {
+              "command": "npm run test --if-present",
+              "purpose": "Run the repository test suite on the target runtime when defined."
+            },
+            {
+              "command": "npm run build --if-present",
+              "purpose": "Verify the project builds on the target runtime."
+            }
+          ]
+        },
+        "x-nodejs": {
+          "major": 18
+        },
+        "replacements": [
+          {
+            "purl": "pkg:github/nodejs/node",
+            "vers": "vers:semver/>=22.0.0|<23.0.0",
+            "name": "Node.js 22 LTS",
+            "kind": "upgrade"
+          }
+        ],
+        "confidence": "confirmed",
+        "singleSource": {
+          "reason": "second-source-unavailable",
+          "note": "The Node.js support announcement confirms that 18.x was unsupported but gives no exact cutoff day."
+        }
+      }
+    ]
+  },
+  {
+    "id": "general-node",
+    "cpe": "cpe:2.3:a:nodejs:node.js:18.20.8:*:*:*:*:*:*:*",
+    "expected": {
+      "purl": "pkg:github/nodejs/node",
+      "version": "18.20.8"
+    }
+  },
+  {
+    "id": "case-insensitive-product",
+    "cpe": "CPE:2.3:A:NODEJS:NODE.JS:18.20.8:*:*:*:LTS:*:*:*",
+    "expected": {
+      "purl": "pkg:github/nodejs/node",
+      "version": "18.20.8"
+    }
+  },
+  {
+    "id": "escaped-colon",
+    "cpe": "cpe:2.3:a:nodejs:node.js:18\\:20:*:*:*:*:*:*:*",
+    "expected": {
+      "purl": "pkg:github/nodejs/node",
+      "version": "18:20"
+    }
+  },
+  {
+    "id": "escaped-wildcard-is-literal",
+    "cpe": "cpe:2.3:a:nodejs:node.js:18\\*:*:*:*:*:*:*:*",
+    "expected": {
+      "purl": "pkg:github/nodejs/node",
+      "version": "18*"
+    }
+  },
+  {
+    "id": "escaped-product-delimiter",
+    "cpe": "cpe:2.3:a:nodejs:node\\:js:18.20.8:*:*:*:*:*:*:*",
+    "expected": {
+      "version": "18.20.8"
+    }
+  },
+  {
+    "id": "concrete-version-case-preserved",
+    "cpe": "cpe:2.3:a:nodejs:node.js:18.20-RC:*:*:*:*:*:*:*",
+    "expected": {
+      "purl": "pkg:github/nodejs/node",
+      "version": "18.20-RC"
+    }
+  },
+  {
+    "id": "any-version",
+    "cpe": "cpe:2.3:a:nodejs:node.js:*:*:*:*:*:*:*:*",
+    "expected": {
+      "purl": "pkg:github/nodejs/node"
+    }
+  },
+  {
+    "id": "not-applicable-version",
+    "cpe": "cpe:2.3:a:nodejs:node.js:-:*:*:*:*:*:*:*",
+    "expected": {
+      "purl": "pkg:github/nodejs/node"
+    }
+  },
+  {
+    "id": "version-pattern",
+    "cpe": "cpe:2.3:a:nodejs:node.js:18.*:*:*:*:*:*:*:*",
+    "expected": {
+      "purl": "pkg:github/nodejs/node"
+    }
+  },
+  {
+    "id": "unknown-identity",
+    "cpe": "cpe:2.3:a:example:unknown:18.20.8:*:*:*:*:*:*:*",
+    "expected": {
+      "version": "18.20.8"
+    }
+  },
+  {
+    "id": "ambiguous-artifact",
+    "cpe": "cpe:2.3:a:jquery:jquery:3.6.0:*:*:*:*:*:*:*",
+    "expected": {
+      "version": "3.6.0"
+    }
+  },
+  {
+    "id": "different-part",
+    "cpe": "cpe:2.3:o:nodejs:node.js:18.20.8:*:*:*:*:*:*:*",
+    "expected": {
+      "version": "18.20.8"
+    }
+  },
+  {
+    "id": "unreviewed-edition",
+    "cpe": "cpe:2.3:a:nodejs:node.js:18.20.8:*:*:*:nightly:*:*:*",
+    "expected": {
+      "version": "18.20.8"
+    }
+  },
+  {
+    "id": "embedded-pattern",
+    "cpe": "cpe:2.3:a:nodejs:node.js:18.*.8:*:*:*:*:*:*:*",
+    "expected": {}
+  },
+  {
+    "id": "malformed-short-name",
+    "cpe": "cpe:2.3:a:nodejs:node.js:18.20.8:*:*:*:*:*:*",
+    "expected": {}
+  },
+  {
+    "id": "malformed-empty-attribute",
+    "cpe": "cpe:2.3:a:nodejs:node.js:18.20.8::*:*:*:*:*:*",
+    "expected": {}
+  },
+  {
+    "id": "malformed-escape",
+    "cpe": "cpe:2.3:a:nodejs:node.js:18\\x20:*:*:*:*:*:*:*",
+    "expected": {}
+  },
+  {
+    "id": "malformed-language",
+    "cpe": "cpe:2.3:a:nodejs:node.js:18.20.8:*:*:english:*:*:*:*",
+    "expected": {}
+  },
+  {
+    "id": "malformed-line-ending",
+    "cpe": "cpe:2.3:a:nodejs:node.js:18.20.8:*:*:*:lts:*:*:*\n",
+    "expected": {}
+  },
+  {
+    "id": "legacy-uri-binding",
+    "cpe": "cpe:/a:nodejs:node.js:18.20.8",
+    "expected": {}
+  }
+]

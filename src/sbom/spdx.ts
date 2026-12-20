@@ -2,6 +2,7 @@ import {
   type Evidence,
   type JsonRecord,
   type SbomSummary,
+  enrichmentRelease,
   evidenceComment,
   evidenceFor,
   isEbbReference,
@@ -69,8 +70,23 @@ function enrichPackage(
     );
   });
   const identity = spdxPackageIdentity(pkg, spdx3);
-  const evidence = evidenceFor(pkg, identity.purl, identity.version, summary, ebb);
-  const prediction = predictionFor(identity.purl, identity.version, ebb !== undefined, options.predictions);
+  let cpes: unknown[] = [];
+  if (identity.purl === undefined) {
+    cpes = spdx3
+      ? jsonLdRecords(pkg.externalIdentifier, "externalIdentifier")
+          .filter((id) => id.externalIdentifierType === "cpe23")
+          .map((id) => id.identifier)
+      : refs
+          .filter(
+            (ref) =>
+              ref.referenceCategory === "SECURITY" &&
+              ["cpe23Type", "cpe23", "http://spdx.org/rdf/references/cpe23Type"].includes(String(ref.referenceType)),
+          )
+          .map((ref) => ref.referenceLocator);
+  }
+  const release = enrichmentRelease(identity.purl, identity.version, cpes);
+  const evidence = evidenceFor(pkg, release, summary, ebb);
+  const prediction = predictionFor(release, ebb !== undefined, options.predictions);
   if (!old.length && !evidence.length) return { evidence, prediction };
 
   const dateKey = spdx3 ? "validUntilTime" : "validUntilDate";

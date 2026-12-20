@@ -287,7 +287,7 @@ Output:
 | Symbol | Role |
 | --- | --- |
 | `checkAll(items)` | Evaluates `Iterable<CheckAllItem>` synchronously and returns `CheckAllResult`. |
-| `CheckAllItem` | `{ readonly purl: string; readonly version: string }` — PURL or product name, plus required version string. |
+| `CheckAllItem` | `{ readonly purl: string; readonly version: string }` — PURL, [CPE 2.3 identifier](identifiers.md#cpe-23-input), or product name, plus required version string. |
 | `CheckAllResult` | `{ results: CheckAllEntry[]; summary: CheckAllSummary }` |
 | `CheckAllEntry` | `CheckResult \| CheckAllError` |
 | `isCheckAllError(entry)` | Type guard narrowing a `CheckAllEntry` to `CheckAllError` (`entry.status === "error"`). |

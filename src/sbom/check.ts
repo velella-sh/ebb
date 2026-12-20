@@ -54,7 +54,11 @@ export function checkSbom(input: unknown, options: CheckSbomOptions = {}): SbomC
   const components = read.components.map((component): CheckedSbomComponent => {
     const found = byComponent.get(component);
     if (!found) return { component };
-    const prediction = predictionFor(found.entry.purl, found.entry.release, options.ebb !== undefined, true);
+    const prediction = predictionFor(
+      { canonical: found.entry.purl, release: found.entry.release },
+      options.ebb !== undefined,
+      true,
+    );
     return {
       component,
       purl: found.entry.purl,
