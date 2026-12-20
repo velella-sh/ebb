@@ -35,8 +35,6 @@
       "import": "./dist/src/compat.js",
       "types": "./dist/src/compat.d.ts"
     },
-    "./cpe": null,
-    "./cpe-alias-data": null,
     "./create": {
       "default": "./dist/src/create.js",
       "import": "./dist/src/create.js",
@@ -410,6 +408,14 @@
       "renderCountdown": true,
       "renderCountdownJson": true,
       "runCountdown": true
+    },
+    "./cpe": {
+      "cpeFields": true,
+      "isCpeInput": true,
+      "resolveCpe": true
+    },
+    "./cpe-alias-data": {
+      "cpeAliases": true
     },
     "./create": {
       "createEbb": true

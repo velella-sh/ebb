@@ -4,6 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
 import type { ErrorObject } from "ajv";
+import { Ajv2020 } from "ajv/dist/2020.js";
 import { buildDataBundle } from "../../src/data-bundle.js";
 import type { RegistryV2 } from "../../src/registry.js";
 import {
@@ -28,19 +29,20 @@ test("every rule document and component table validates against its lifecycle sc
     }
   }
 
-  const profiles: Record<string, string> = {
-    "ebb.compat.v1": "runtime-support",
-    "ebb.image-variants.v1": "image-variants",
-    "ebb.codenames.v1": "codenames",
-    "ebb.release-metadata.v1": "release-metadata",
-    "ebb.prediction.v1": "prediction",
-  };
+  const cpeAliases = new Ajv2020({ allErrors: true }).compile(await readJson("schemas/cpe-aliases.v1.schema.json"));
+  const profiles = new Map([
+    ["ebb.compat.v1", schemas.get("runtime-support")],
+    ["ebb.image-variants.v1", schemas.get("image-variants")],
+    ["ebb.codenames.v1", schemas.get("codenames")],
+    ["ebb.release-metadata.v1", schemas.get("release-metadata")],
+    ["ebb.prediction.v1", schemas.get("prediction")],
+    ["ebb.cpe-aliases.v1", cpeAliases],
+  ]);
   for (const file of (await readdir("registry/tables")).filter((name) => name.endsWith(".json")).sort()) {
     const path = "registry/tables/" + file;
     const table = await readJson(path);
-    const profile = profiles[String(table.schemaVersion)];
-    assert.ok(profile, `No schema for ${path} (${String(table.schemaVersion)})`);
-    const validate = schemas.get(profile);
+    const validate = profiles.get(String(table.schemaVersion));
+    assert.ok(validate, `No schema for ${path} (${String(table.schemaVersion)})`);
     if (!validate(table)) {
       for (const issue of validate.errors ?? [])
         failures.push(`${path}${issue.instancePath}: ${issue.message}${detail(issue)}`);
