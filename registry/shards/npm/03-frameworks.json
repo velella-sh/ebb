@@ -1,6 +1,43 @@
 {
   "schemaVersion": "ebb.registry.v2",
   "ecosystem": "npm",
+  "runtimeSupport": [
+    {
+      "purl": "pkg:npm/request",
+      "latest": "2.88.2",
+      "runtime": "pkg:github/nodejs/node",
+      "source": {
+        "url": "https://registry.npmjs.org/request/latest",
+        "accessedAt": "2026-12-20"
+      },
+      "constraint": ">= 6",
+      "history": {
+        "url": "https://nodejs.org/dist/index.json",
+        "accessedAt": "2026-12-20"
+      },
+      "lines": [
+        {
+          "version": "22.24.0",
+          "ruleId": "nodejs.runtime.eol-22",
+          "vers": "vers:semver/>=22.0.0|<23.0.0",
+          "deadline": "2027-04-30",
+          "source": {
+            "url": "https://raw.githubusercontent.com/nodejs/Release/main/schedule.json",
+            "accessedAt": "2026-12-13"
+          }
+        }
+      ]
+    },
+    {
+      "purl": "pkg:npm/left-pad",
+      "latest": "1.3.0",
+      "runtime": "pkg:github/nodejs/node",
+      "source": {
+        "url": "https://registry.npmjs.org/left-pad/latest",
+        "accessedAt": "2026-12-20"
+      }
+    }
+  ],
   "rules": [
     {
       "id": "npm.framework.angularjs.angular-animate.1.8.support",

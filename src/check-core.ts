@@ -1,4 +1,5 @@
 import { unpatchedAfterEol } from "./data-update/unpatched.js";
+import { checkRuntimeSupport, loadedRuntimeSupport, type RuntimeSupport } from "./data-update/runtime-support.js";
 import { fullRule, verdictReaders } from "./packed/verdict-rules.js";
 /**
  * `check(purlOrName, version, asOf?)`: one answer for a component's lifecycle status.
@@ -59,6 +60,12 @@ export interface VersionlessCheckResult {
   candidateRuleIds?: string[];
   /** Observations about maintenance, independent of the lifecycle verdict. */
   unmaintainedEvidence?: UnmaintainedEvidence[];
+  /** Latest package release, independent of the version checked. */
+  runtimeSupport?: RuntimeSupport;
+  /** Runtime compatibility on the observation date. */
+  runtimeStatus?: "no-data" | "compatible" | "stranded";
+  /** Present only when every admitted runtime line has ended. */
+  stranded?: true;
   /** UTC reference day, when supplied. */
   asOf?: string;
 }
@@ -97,6 +104,7 @@ export function normalizeVersionInput(version: string): string {
 let rulesByIdentity: Map<string, RegistryV2Rule[]> | undefined;
 let allRulesByIdentity: Map<string, RegistryV2Rule[]> | undefined;
 const unmaintainedByIdentity = new Map<string, UnmaintainedEvidence[]>();
+const runtimeIndex = new Map<string, RuntimeSupport>();
 const loadedEcosystems = new Set<string>();
 const allIndexedRules: RegistryV2Rule[] = [];
 /** Product catalog for bare-name resolution (same shape lookup builds). */
@@ -132,6 +140,7 @@ function ensureEcosystemsLoaded(ecosystems: Iterable<string>): void {
     allRulesByIdentity = new Map();
     allIndexedRules.length = 0;
     unmaintainedByIdentity.clear();
+    runtimeIndex.clear();
     loadedEcosystems.clear();
     productCatalog = undefined;
     indexedVersion = version;
@@ -144,6 +153,8 @@ function ensureEcosystemsLoaded(ecosystems: Iterable<string>): void {
     if (loadedEcosystems.has(ecosystem)) continue;
     const packed = verdictReaders.get(getDataLoader())?.(ecosystem);
     const rules = packed?.rules ?? loadEcosystemSync(ecosystem);
+    for (const row of (packed ? packed.runtimeSupport : loadedRuntimeSupport.get(ecosystem)) ?? [])
+      runtimeIndex.set(row.purl, row);
     for (const row of (packed ? packed.unmaintained : loadedUnmaintained.get(ecosystem)) ?? []) {
       const current = unmaintainedByIdentity.get(row.purl) ?? [];
       current.push(...row.evidence);
@@ -154,6 +165,7 @@ function ensureEcosystemsLoaded(ecosystems: Iterable<string>): void {
     for (const rule of rules) {
       allIndexedRules.push(rule);
       const identity = purlIdentity(rule.purl);
+      if (rule.runtimeSupport) runtimeIndex.set(identity, rule.runtimeSupport);
       pushRule(allRulesByIdentity, identity, rule);
       if (isComponentRule(rule)) pushRule(rulesByIdentity, identity, rule);
     }
@@ -224,6 +236,7 @@ interface CheckCandidates {
   rules: readonly RegistryV2Rule[];
   matchedVia?: "alias";
   evidence?: readonly UnmaintainedEvidence[] | undefined;
+  runtime?: RuntimeSupport | undefined;
 }
 
 function verdictCandidates(
@@ -239,18 +252,24 @@ function verdictCandidates(
     const alias = registeredRuleAlias(identity);
     ensureEcosystemsLoaded(ruleEcosystems(identity, alias));
     const direct = rulesByIdentity?.get(identity);
+    const runtime = runtimeIndex.get(identity);
     const evidence = unmaintainedByIdentity.get(identity);
-    if (direct) return { rules: direct, evidence };
+    if (direct) return { rules: direct, evidence, runtime };
     return alias && !allRulesByIdentity?.has(identity)
       ? {
           rules: rulesByIdentity?.get(alias) ?? [],
           matchedVia: "alias",
+          runtime: runtime ?? runtimeIndex.get(alias),
           evidence: evidence ?? unmaintainedByIdentity.get(alias),
         }
-      : { rules: [], evidence };
+      : { rules: [], evidence, runtime };
   }
   const identity = purlIdentity(resolveProductName(purlOrName));
-  return { rules: rulesByIdentity?.get(identity) ?? [], evidence: unmaintainedByIdentity.get(identity) };
+  return {
+    rules: rulesByIdentity?.get(identity) ?? [],
+    runtime: runtimeIndex.get(identity),
+    evidence: unmaintainedByIdentity.get(identity),
+  };
 }
 
 /** Registry events use longer names; the check result keeps the short forms from the signature. */
@@ -409,12 +428,14 @@ export function checkWithoutVersion(
   asOf: string | undefined,
   matchedVia?: "alias",
   evidence: readonly UnmaintainedEvidence[] = [],
+  runtime?: RuntimeSupport,
 ): VersionlessCheckResult {
   const universal = candidates.filter((rule) => getCompiledVers(rule).all);
   const context = {
     version: null,
     ...(asOf !== undefined ? { asOf } : {}),
     ...checkUnmaintained(evidence, universal, asOf),
+    ...checkRuntimeSupport(runtime, asOf),
   };
   const matches = orderMatches(
     universal.map((rule) =>
@@ -455,9 +476,9 @@ export function check(purlOrName: string, versionInput?: string, asOf?: string):
   // Validate asOf even when no rule matches, so callers never see an unchecked day.
   if (asOf !== undefined) daysUntil(null, asOf);
   const cpe = isCpeInput(purlOrName) ? resolveCpe(purlOrName) : undefined;
-  const { rules: candidates, matchedVia, evidence } = verdictCandidates(purlOrName, cpe);
+  const { rules: candidates, matchedVia, evidence, runtime } = verdictCandidates(purlOrName, cpe);
   const version = cpe ? (versionInput ?? cpe.version) : versionForCheck(purlOrName, versionInput);
-  if (version === undefined) return checkWithoutVersion(candidates, asOf, matchedVia, evidence);
+  if (version === undefined) return checkWithoutVersion(candidates, asOf, matchedVia, evidence, runtime);
   const normalised = resolveVersionForCheck(purlOrName, version);
   const effectiveVersion = normalised === normalizeVersionInput(version) ? version : normalised;
   const matchingRules = candidates.filter((rule) => ruleMatchesVersion(rule, effectiveVersion, normalised));
@@ -481,6 +502,7 @@ export function check(purlOrName: string, versionInput?: string, asOf?: string):
   return {
     schemaVersion: RESULT_SCHEMA_VERSION,
     ...checkUnmaintained(evidence, matchingRules, asOf),
+    ...checkRuntimeSupport(runtime, asOf),
     status,
     matches,
     version,

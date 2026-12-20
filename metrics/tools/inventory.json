@@ -1420,6 +1420,7 @@
         "tools/importers/helm-deprecated.ts",
         "tools/importers/image-variants.ts",
         "tools/importers/kubernetes-gates.ts",
+        "tools/importers/latest-runtime.ts",
         "tools/importers/managed-draft.ts",
         "tools/importers/nodejs.ts",
         "tools/importers/php-1.ts",
@@ -1487,6 +1488,7 @@
       "path": "tools/importers/compat-ranges.ts",
       "callers": [
         "tests/compat/importer.test.ts",
+        "tools/importers/latest-runtime.ts",
         "tools/importers/runtime-support.ts"
       ],
       "folder": "tools/importers",
@@ -2205,6 +2207,16 @@
         "tools/importers/manifest.ts",
         "tools/importers/run.ts",
         "tools/rule-checks/machine/vendor.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/latest-runtime.ts",
+      "callers": [
+        "docs/runtime-support.md",
+        "tests/compat/importer.test.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -3258,6 +3270,7 @@
         "tools/importers/kubernetes-1.ts",
         "tools/importers/kubernetes-2.ts",
         "tools/importers/kubernetes-gates.ts",
+        "tools/importers/latest-runtime.ts",
         "tools/importers/managed-calendars.ts",
         "tools/importers/managed-draft.ts",
         "tools/importers/managed.ts",

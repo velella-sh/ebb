@@ -1,3 +1,4 @@
+import { checkRuntimeSupport } from "./data-update/runtime-support.js";
 /**
  * Compatibility mapping from the legacy {@link LookupResult} (`lookupProduct`) shape
  * to the stable v1 {@link Result} model (#119).
@@ -176,10 +177,12 @@ export function fromLookupProduct(old: LookupResult, asOf?: string): Result {
     }
   }
 
+  const { runtime, evidence } = checkCandidates(old.product.purl);
   return {
     schemaVersion: RESULT_SCHEMA_VERSION,
+    ...checkRuntimeSupport(runtime, asOf),
     ...checkUnmaintained(
-      checkCandidates(old.product.purl).evidence,
+      evidence,
       entries.map(({ meta }) => meta),
       asOf,
     ),

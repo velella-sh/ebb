@@ -34,6 +34,14 @@
         }
       }
     },
+    "runtimeSupport": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "https://velella.sh/ebb/schemas/lifecycle/rule.schema.json#/properties/runtimeSupport"
+      },
+      "description": "ELF-COMPONENT-02. Latest release observations with declared runtime compatibility."
+    },
     "unmaintained": {
       "description": "ELF-COMPONENT-05. Package-wide maintenance observations.",
       "type": "array",

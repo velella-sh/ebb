@@ -258,6 +258,7 @@ export interface RegistryV2Rule {
     replacements?: ReplacementItem[];
     // Warning: (ae-forgotten-export) The symbol "ReplacementRequirements" needs to be exported by the entry point index.d.ts
     requires?: ReplacementRequirements;
+    runtimeSupport?: RuntimeSupport;
     severity: Severity;
     singleSource?: {
         reason: "sole-publisher" | "second-source-unavailable";
@@ -327,9 +328,12 @@ export interface Result {
     coverage?: "none";
     extendedSupportUntil?: string;
     matches: ResultMatch[];
+    runtimeStatus?: "no-data" | "compatible" | "stranded";
+    runtimeSupport?: RuntimeSupport;
     // Warning: (ae-forgotten-export) The symbol "RESULT_SCHEMA_VERSION" needs to be exported by the entry point index.d.ts
     schemaVersion: typeof RESULT_SCHEMA_VERSION;
     status: ResultStatus;
+    stranded?: true;
     unmaintainedEvidence?: UnmaintainedEvidence[];
     version: string;
 }
@@ -384,6 +388,32 @@ export function rulesFor(purl: string, options?: RulesForOptions): Rule[];
 // @public
 export interface RulesForOptions {
     event?: RuleEvent | undefined;
+}
+
+// @public
+export interface RuntimeSupport {
+    constraint?: string;
+    history?: {
+        url: string;
+        accessedAt: string;
+    };
+    latest: string;
+    lines?: {
+        version: string;
+        ruleId: string;
+        vers: string;
+        deadline: string;
+        source: {
+            url: string;
+            accessedAt: string;
+        };
+    }[];
+    purl: string;
+    runtime: string;
+    source: {
+        url: string;
+        accessedAt: string;
+    };
 }
 
 // @public
@@ -579,7 +609,10 @@ export interface VersionlessCheckResult {
     asOf?: string;
     candidateRuleIds?: string[];
     matches: CheckMatch[];
+    runtimeStatus?: "no-data" | "compatible" | "stranded";
+    runtimeSupport?: RuntimeSupport;
     status: Exclude<CheckStatus, "ok"> | "version-dependent" | "no-data";
+    stranded?: true;
     unmaintainedEvidence?: UnmaintainedEvidence[];
     version: null;
 }
@@ -592,8 +625,8 @@ export interface VersionRecommendation {
 
 // Warnings were encountered during analysis:
 //
-// dist/src/registry.d.ts:40:9 - (ae-forgotten-export) The symbol "provenanceCheckNames" needs to be exported by the entry point index.d.ts
-// dist/src/registry.d.ts:42:9 - (ae-forgotten-export) The symbol "provenanceCheckResults" needs to be exported by the entry point index.d.ts
+// dist/src/registry.d.ts:41:9 - (ae-forgotten-export) The symbol "provenanceCheckNames" needs to be exported by the entry point index.d.ts
+// dist/src/registry.d.ts:43:9 - (ae-forgotten-export) The symbol "provenanceCheckResults" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 

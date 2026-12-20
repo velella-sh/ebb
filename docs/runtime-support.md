@@ -68,3 +68,54 @@ node dist/tools/importers/run.js runtime-support --out runtime-support-drafts.js
 ```
 
 The command reads all npm and PyPI subjects in the canonical lifecycle registry and adds the documented frameworks from those registries. The output contains a reviewable `table` and `notes`. Review the registry evidence, then copy the `table` object into `registry/tables/runtime-support-declared.compat.json`. Reports list packages whose registry entry disappeared and count releases skipped for missing, conflicting, or unsupported metadata. The importer groups exact versions with the same requirement, so releases without evidence stay uncovered.
+
+## Latest release and end-of-life runtimes
+
+`check()` can return a package-wide `runtimeSupport` observation even when you check an
+older installed version. The lifecycle `status` and `matches` still describe that installed
+version. The optional `runtimeStatus` describes the latest release on the registry access
+day. Queries before that day omit the observation.
+
+| runtimeStatus | Meaning |
+| --- | --- |
+| `stranded` | Every admitted published line has reached its end-of-life deadline. Only this case includes `stranded: true`. |
+| `compatible` | At least one admitted runtime release has a later deadline. |
+| `no-data` | No constraint was declared, the metadata disagrees, or the evidence cannot establish either outcome. |
+
+For example, [doctrine/doctrine-cache-bundle](https://packagist.org/packages/doctrine/doctrine-cache-bundle.json)
+1.4.0 declares `^7.1`. Its admitted PHP lines 7.1 through 7.4 are all on the
+[PHP unsupported branches list](https://www.php.net/eol.php).
+The observation includes the original constraint, registry and runtime inventory sources,
+and the exact witness versions, lifecycle ranges, rule IDs, deadlines and citations.
+An observation freezes the evidence on its access day. Refresh it before drawing
+conclusions about a later release.
+
+### Refresh package observations
+
+After building, run this from the checkout to print draft rows. Review the rows before
+updating the optional `runtimeSupport` list on each registry. A rule can also carry one
+observation for its own package. The importer reads npm's latest tag and `engines.node`,
+PyPI's current release with consistent non-yanked file declarations of `Requires-Python`,
+and the highest stable three-part Packagist release with `require.php`. Unsupported
+constraints and missing lifecycle gates cannot establish an end-of-life claim.
+
+```sh
+node --input-type=module <<'JS'
+import { readFileSync } from "node:fs";
+import { liveContext } from "./dist/tools/importers/kit/http.js";
+import { latestRuntimeSupport } from "./dist/tools/importers/latest-runtime.js";
+const read = name => JSON.parse(readFileSync("registry/" + name + ".json", "utf8"));
+const rules = ["nodejs", "python", "php"].flatMap(name => read(name).rules);
+const context = liveContext();
+for (const name of ["npm", "python", "php"]) {
+  for (const { purl } of read(name).runtimeSupport ?? []) {
+    console.log(JSON.stringify(await latestRuntimeSupport(context, purl, rules)));
+  }
+}
+JS
+```
+
+The [0.2.9 baseline](https://github.com/velella-sh/ebb/blob/main/metrics/top-packages/stranded-baseline.json)
+counts distinct identities in the two pinned top-1,000 selections. Each count intersects
+the selection with the corresponding ecosystem rules, declared compatibility subjects
+or release metadata rows. Packagist has no corresponding ranking snapshot in that baseline.

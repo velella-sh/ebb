@@ -14,13 +14,15 @@ function checkSize(path: string, text: string) {
 export function assemble(name: string, parts: Map<string, string>) {
   let document: RegistryV2 | undefined;
   const ids = new Set<string>();
+  const runtimeSupport: NonNullable<RegistryV2["runtimeSupport"]> = [];
   const unmaintained: NonNullable<RegistryV2["unmaintained"]> = [];
   for (const [path, text] of [...parts].sort(([a], [b]) => a.localeCompare(b))) {
     checkSize(path, text);
-    const { rules, unmaintained: evidence, ...header } = JSON.parse(text) as RegistryV2;
+    const { rules, unmaintained: evidence, runtimeSupport: support, ...header } = JSON.parse(text) as RegistryV2;
     document ??= { ...header, rules: [] };
     const { rules: _, ...expected } = document;
     unmaintained.push(...(evidence ?? []));
+    runtimeSupport.push(...(support ?? []));
     if (header.ecosystem !== name || header.schemaVersion !== "ebb.registry.v2" || !isDeepStrictEqual(header, expected))
       throw Error("Inconsistent registry header: " + path);
     for (const rule of rules) {
@@ -32,6 +34,7 @@ export function assemble(name: string, parts: Map<string, string>) {
   }
   if (!document) throw Error("Empty shard directory: " + name);
   if (unmaintained.length) document.unmaintained = unmaintained;
+  if (runtimeSupport.length) document.runtimeSupport = runtimeSupport;
   return JSON.stringify(document, null, 2) + "\n";
 }
 
@@ -66,7 +69,7 @@ export function writeRegistry(path: string, text: string) {
   const dir = join(dirname(path), "shards", name);
   if (existsSync(dir)) {
     const parts = readParts(dir);
-    const { rules, unmaintained, ...header } = JSON.parse(text) as RegistryV2;
+    const { rules, unmaintained, runtimeSupport, ...header } = JSON.parse(text) as RegistryV2;
     const owners = new Map<string, string>();
     const buckets = new Map<string, RegistryV2["rules"]>();
     const evidenceOwners = new Map<string, string>();
@@ -90,7 +93,16 @@ export function writeRegistry(path: string, text: string) {
       const evidence = evidenceBuckets.get(file);
       next.set(
         file,
-        JSON.stringify({ ...header, rules: group, ...(evidence && { unmaintained: evidence }) }, null, 2) + "\n",
+        JSON.stringify(
+          {
+            ...header,
+            rules: group,
+            ...(evidence && { unmaintained: evidence }),
+            ...(file === last && runtimeSupport && { runtimeSupport }),
+          },
+          null,
+          2,
+        ) + "\n",
       );
     }
     if (!isDeepStrictEqual(JSON.parse(assemble(name, next)), JSON.parse(text)))

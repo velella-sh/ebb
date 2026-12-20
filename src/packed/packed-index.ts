@@ -1,3 +1,4 @@
+import type { RuntimeSupport } from "../data-update/runtime-support.js";
 import { EbbError } from "../errors.js";
 import { decodeRegistryRule } from "./compact-registry.js";
 import { closeSync, openSync, readFileSync, readSync } from "node:fs";
@@ -18,12 +19,18 @@ export type VerdictRule = Pick<
   | "releaseLineDeadlines"
   | "endOfLifeMonth"
   | "unmaintainedEvidence"
+  | "runtimeSupport"
 > &
   Pick<RegistryV2Rule, `x-${string}`>;
 export type PackedIndex = readonly [VerdictRule, number, number][];
 
 export function readPackedIndex(indexPath: string, registryPath: () => string) {
-  let index: { rows: PackedIndex; dictionary?: string[]; unmaintained?: UnmaintainedPackage[] };
+  let index: {
+    rows: PackedIndex;
+    dictionary?: string[];
+    unmaintained?: UnmaintainedPackage[];
+    runtimeSupport?: RuntimeSupport[];
+  };
   try {
     index = JSON.parse(readFileSync(indexPath, "utf8")) as typeof index;
   } catch (error) {
@@ -59,5 +66,9 @@ export function readPackedIndex(indexPath: string, registryPath: () => string) {
     });
     return rule;
   });
-  return { rules, ...(index.unmaintained && { unmaintained: index.unmaintained }) };
+  return {
+    rules,
+    ...(index.runtimeSupport && { runtimeSupport: index.runtimeSupport }),
+    ...(index.unmaintained && { unmaintained: index.unmaintained }),
+  };
 }

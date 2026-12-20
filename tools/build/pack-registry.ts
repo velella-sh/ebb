@@ -23,6 +23,7 @@ export function packRegistry(registry: RegistryV2, compact = compactNpmRegistry)
       event,
       ...(deadline === undefined ? {} : { deadline }),
       ...(usage === undefined ? {} : { usage }),
+      ...(rule.runtimeSupport && { runtimeSupport: rule.runtimeSupport }),
       ...(rule.unmaintainedEvidence && { unmaintainedEvidence: rule.unmaintainedEvidence }),
       ...(rule.endOfLifeMonth && { endOfLifeMonth: rule.endOfLifeMonth }),
       ...(rule.usageScope && { usageScope: rule.usageScope }),
@@ -36,6 +37,7 @@ export function packRegistry(registry: RegistryV2, compact = compactNpmRegistry)
     json: `${prefix}${records.join(",")}]}`,
     index: JSON.stringify({
       ...(dictionary && { dictionary }),
+      ...(registry.runtimeSupport && { runtimeSupport: registry.runtimeSupport }),
       ...(registry.unmaintained && { unmaintained: registry.unmaintained }),
       rows: index,
     }),

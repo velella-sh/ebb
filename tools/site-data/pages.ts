@@ -1,4 +1,5 @@
 import { unpatchedAfterEol } from "../../src/data-update/unpatched.js";
+import { checkRuntimeSupport, type RuntimeSupport } from "../../src/data-update/runtime-support.js";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -34,6 +35,37 @@ function sourcesOf(rule: RuleRecord | undefined): Claim[] {
     title: source.title,
     url: source.url,
   }));
+}
+
+function runtimeClaims(row: RuntimeSupport | undefined, day: string) {
+  const result = checkRuntimeSupport(row, day);
+  if (!result.runtimeSupport) return {};
+  const { latest, runtime, source, constraint, lines, history } = result.runtimeSupport;
+  const claims: Claim[] = [
+    {
+      id: "registry",
+      title:
+        latest +
+        " · " +
+        runtime +
+        " · " +
+        (constraint ?? "undeclared") +
+        " · " +
+        result.runtimeStatus +
+        " (" +
+        source.accessedAt +
+        ")",
+      url: source.url,
+    },
+  ];
+  if (history) claims.push({ id: "history", title: "Runtime releases (" + history.accessedAt + ")", url: history.url });
+  for (const line of lines ?? [])
+    claims.push({
+      id: line.ruleId,
+      title: line.version + " · " + line.vers + " · end of life " + line.deadline,
+      url: line.source.url,
+    });
+  return { result, claims };
 }
 
 function maintenanceClaims(observations: readonly UnmaintainedEvidence[], asOf: string): Claim[] | undefined {
@@ -87,13 +119,17 @@ export async function writeSitePages(options: {
   version: string;
   rules: readonly RegistryV2Rule[];
   registries?: readonly RegistryV2[] | undefined;
-  packageMaintenance?: { version: string; observations: NonNullable<RegistryV2["unmaintained"]> } | undefined;
+  packageMaintenance?:
+    | { version: string; runtimeSupport?: RuntimeSupport[]; observations: NonNullable<RegistryV2["unmaintained"]> }
+    | undefined;
   asOf?: string | undefined;
   releaseLog?: readonly ReleaseLogEntry[] | undefined;
 }): Promise<void> {
   const { from, out, version, rules, asOf = version.split(".").slice(0, 3).join("-") } = options;
   const observations = new Map<string, UnmaintainedEvidence[]>();
+  const runtimes = new Map(options.packageMaintenance?.runtimeSupport?.map((row) => [row.purl, row]));
   for (const registry of options.registries ?? []) {
+    for (const row of registry.runtimeSupport ?? []) runtimes.set(row.purl, row);
     for (const { purl, evidence } of registry.unmaintained ?? []) {
       const items = observations.get(purl) ?? [];
       items.push(...evidence);
@@ -280,6 +316,7 @@ export async function writeSitePages(options: {
     const rule = rulesById.get(record.id);
     const component = componentsBySlug.get(record.links.component);
     if (!rule || !component) throw new Error(`Missing signed rule or product for ${record.id}.`);
+    const support = runtimeClaims(rule.runtimeSupport ?? runtimes.get(rule.purl), asOf);
     const { provenance } = rule;
     const unmaintained =
       maintenanceClaims([...evidenceFor(rule.purl), ...(rule.unmaintainedEvidence ?? [])], asOf) ??
@@ -311,7 +348,12 @@ export async function writeSitePages(options: {
       requires: rule.requires && Object.entries(rule.requires).map(([runtime, minimum]) => `${runtime} ≥ ${minimum}`),
       apiUrl: record.links.apiUrl,
       ...(unmaintained && { unmaintained: true }),
-      claims: { status: sourcesOf(record), ...(unmaintained && { unmaintained }) },
+      ...support.result,
+      claims: {
+        status: sourcesOf(record),
+        ...(support.claims && { runtimeStatus: support.claims }),
+        ...(unmaintained && { unmaintained }),
+      },
     };
   });
 
