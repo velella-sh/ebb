@@ -6,13 +6,7 @@ import { fullRule, verdictReaders } from "./packed/verdict-rules.js";
 
 import { BUNDLED_ECOSYSTEMS } from "./data/ecosystems.js";
 import { isCpeInput, resolveCpe } from "./cpe.js";
-import {
-  getDataLoader,
-  getDataLoaderVersion,
-  loadEcosystemSync,
-  loadUnmaintainedSync,
-  ruleEcosystems,
-} from "./data/load.js";
+import { getDataLoader, getDataLoaderVersion, loadEcosystemSync, ruleEcosystems } from "./data/load.js";
 import { productsFromRules, productVersionScopeCount, rankProductsForName } from "./product-name.js";
 import type { ProductRecord } from "./product-name.js";
 import { registeredRuleAlias } from "./purl-alias.js";
@@ -29,7 +23,7 @@ import {
   type ResultStatus,
 } from "./result.js";
 import { getCompiledVers } from "./vers/compile.js";
-import { visibleUnmaintained, type UnmaintainedEvidence } from "./unmaintained.js";
+import { checkUnmaintained, loadedUnmaintained, type UnmaintainedEvidence } from "./data/unmaintained.js";
 import { VersError, versContains } from "./vers.js";
 
 /** Thrown when a product name is unknown or matches more than one package. */
@@ -149,7 +143,7 @@ function ensureEcosystemsLoaded(ecosystems: Iterable<string>): void {
     if (loadedEcosystems.has(ecosystem)) continue;
     const packed = verdictReaders.get(getDataLoader())?.(ecosystem);
     const rules = packed?.rules ?? loadEcosystemSync(ecosystem);
-    for (const row of (packed ? packed.unmaintained : loadUnmaintainedSync(ecosystem)) ?? []) {
+    for (const row of (packed ? packed.unmaintained : loadedUnmaintained.get(ecosystem)) ?? []) {
       const current = unmaintainedByIdentity.get(row.purl) ?? [];
       current.push(...row.evidence);
       unmaintainedByIdentity.set(row.purl, current);
@@ -433,15 +427,6 @@ export function checkWithoutVersion(
   if (status !== "ok") return { ...context, status, matches };
   if (candidates.length === 0) return { ...context, status: "no-data", matches };
   return { ...context, status: "version-dependent", matches, candidateRuleIds: candidates.map((rule) => rule.id) };
-}
-
-/** @internal Merge package-wide observations with signals on matching rules. */
-export function checkUnmaintained(
-  evidence: readonly UnmaintainedEvidence[] = [],
-  rules: readonly RegistryV2Rule[],
-  asOf?: string,
-) {
-  return visibleUnmaintained([...evidence, ...rules.flatMap((rule) => rule.unmaintainedEvidence ?? [])], asOf);
 }
 
 /**

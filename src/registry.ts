@@ -14,7 +14,7 @@ import { isMigrationGuidance, isUsageMatcher, RegistryValidationError, validateR
 import type { Registry, RegistryDefinition } from "./rule-guards.js";
 import { parseVers, validateVersVersions, versionScheme } from "./vers/index.js";
 
-import { publicationAge, type UnmaintainedEvidence, type UnmaintainedPackage } from "./unmaintained.js";
+import { publicationAge, type UnmaintainedEvidence, type UnmaintainedPackage } from "./data/unmaintained.js";
 
 export const REGISTRY_V2_SCHEMA_VERSION = "ebb.registry.v2" as const;
 

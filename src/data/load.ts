@@ -10,7 +10,7 @@ import { BUNDLED_ECOSYSTEMS } from "./ecosystems.js";
 import type { DataLoader } from "./loader.js";
 import { validateRegistryV2 } from "./../registry.js";
 import type { RegistryV2Rule } from "./../registry.js";
-import type { UnmaintainedPackage } from "../unmaintained.js";
+import { loadedUnmaintained } from "./unmaintained.js";
 import { parsePurl } from "./../purl.js";
 import { compileRulesVers } from "./../vers/compile.js";
 
@@ -77,7 +77,6 @@ const PURL_TYPE_TO_ECOSYSTEMS: Record<string, readonly string[]> = {
 
 /** In-memory cache of loaded and compiled ecosystem rules. */
 const loadedRulesByEcosystem = new Map<string, readonly RegistryV2Rule[]>();
-const loadedUnmaintained = new Map<string, readonly UnmaintainedPackage[]>();
 
 /** In-flight load promises to ensure a single async load per ecosystem. */
 const inFlightLoads = new Map<string, Promise<readonly RegistryV2Rule[]>>();
@@ -255,12 +254,6 @@ export function loadEcosystemSync(ecosystem: string): readonly RegistryV2Rule[] 
   loadedRulesByEcosystem.set(ecosystem, validated.rules);
   loadedUnmaintained.set(ecosystem, validated.unmaintained ?? []);
   return validated.rules;
-}
-
-/** @internal Read observations alongside eagerly loaded ecosystem rules. */
-export function loadUnmaintainedSync(ecosystem: string): readonly UnmaintainedPackage[] {
-  loadEcosystemSync(ecosystem);
-  return loadedUnmaintained.get(ecosystem) ?? [];
 }
 
 /**

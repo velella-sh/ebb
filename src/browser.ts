@@ -22,7 +22,7 @@ import { setDataLoader } from "./data/load.js";
 // Ensure bundled in-memory data loader is active by default in browser/edge
 setDataLoader(createBundledLoader());
 
-export type { UnmaintainedEvidence } from "./unmaintained.js";
+export type { UnmaintainedEvidence } from "./data/unmaintained.js";
 export type { CheckEvent, CheckMatch, CheckOptions, CheckResult, CheckStatus, VersionlessCheckResult };
 
 export {

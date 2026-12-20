@@ -616,11 +616,11 @@ test("public rule records show sourced maintenance evidence without adding lifec
     slug: string;
     status: string;
     purl: string;
-    hasUnmaintainedEvidence?: true;
+    unmaintained?: true;
     claims: { unmaintained?: { title: string; url: string }[] };
   }[];
   const action = records.find(({ id }) => id === "github-actions.archived.actions-rs.cargo")!;
-  assert.equal(action.hasUnmaintainedEvidence, true);
+  assert.equal(action.unmaintained, true);
   assert.deepEqual(
     action.claims.unmaintained?.map(({ url }) => url),
     ["https://github.com/actions-rs/cargo", "https://api.github.com/repos/actions-rs/cargo/releases"],
@@ -637,6 +637,7 @@ test("public rule records show sourced maintenance evidence without adding lifec
   if (siteTools) {
     await mkdir(join(dir, "_templates"));
     await writeFile(join(dir, "_templates", "rule.md"), await readFile("docs/_templates/rule.md"));
+    await writeFile(join(dir, "records", "schema.json"), await readFile("docs/_data/site-page.schema.json"));
     await writeFile(
       join(dir, "mizzen.yml"),
       `title: Ebb maintenance evidence
@@ -647,17 +648,16 @@ collections:
     source: records/rules.json
     template: _templates/rule.md
     permalink: /rules/{slug}/
+    schema: records/schema.json
+    evidence: claims
 `,
     );
     const site = join(dir, "_site");
-    execFileSync(join(siteTools, ".bin", "mizzen"), [
-      "build",
-      dir,
-      "--theme",
-      join(siteTools, "@velella/lateen"),
-      "--out",
-      site,
-    ]);
+    execFileSync(
+      join(siteTools, ".bin", "mizzen"),
+      ["build", dir, "--theme", join(siteTools, "@velella/lateen"), "--out", site],
+      { stdio: "inherit" },
+    );
     const html = await readFile(join(site, "rules", action.slug, "index.html"), "utf8");
     assert.match(html, /Maintenance evidence/);
     assert.match(html, /Publication inactivity/);

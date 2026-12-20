@@ -41,7 +41,7 @@ The timeline uses **Ongoing** when an endpoint has no published date. Check the 
 
 :evidence[ruleCount]
 
-:::if{field=hasUnmaintainedEvidence}
+:::if{field=unmaintained}
 ## Maintenance evidence
 
 :evidence[unmaintained]

@@ -1,4 +1,5 @@
-import type { EvidenceSource } from "./domain.js";
+import type { EvidenceSource } from "../domain.js";
+import type { RegistryV2Rule } from "../registry.js";
 
 /** Evidence of maintenance status observed at an identified source. */
 export type UnmaintainedEvidence = {
@@ -31,4 +32,16 @@ export function visibleUnmaintained(
     if (previous === undefined || previous.observedAt < item.observedAt) evidence.set(key, item);
   }
   return evidence.size ? { unmaintainedEvidence: structuredClone([...evidence.values()]) } : {};
+}
+
+/** @internal Package-wide observations loaded with the current registry snapshot. */
+export const loadedUnmaintained = new Map<string, readonly UnmaintainedPackage[]>();
+
+/** @internal Merge package-wide observations with signals on matching rules. */
+export function checkUnmaintained(
+  evidence: readonly UnmaintainedEvidence[] = [],
+  rules: readonly RegistryV2Rule[],
+  asOf?: string,
+) {
+  return visibleUnmaintained([...evidence, ...rules.flatMap((rule) => rule.unmaintainedEvidence ?? [])], asOf);
 }

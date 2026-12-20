@@ -6,7 +6,7 @@ import { build } from "esbuild";
 import type { ReleaseLogEntry } from "../../src/data-release-log.js";
 import { isComponentRule, type RegistryV2, type RegistryV2Rule } from "../../src/registry.js";
 import { registeredRuleAlias } from "../../src/purl-alias.js";
-import { visibleUnmaintained, type UnmaintainedEvidence } from "../../src/unmaintained.js";
+import { visibleUnmaintained, type UnmaintainedEvidence } from "../../src/data/unmaintained.js";
 import { releaseLineFromVers } from "../../src/rule-versions.js";
 import { comparisonPages, supportRules } from "./comparisons.js";
 import type { ComponentRecord } from "./components.js";
@@ -240,7 +240,7 @@ export async function writeSitePages(options: {
       releaseLines: productLines.map((line) => line.id),
       timeline: timelineLines.length > 0 ? releaseTimeline(timelineLines) : undefined,
       comparisonUrl,
-      ...(unmaintained && { hasUnmaintainedEvidence: true }),
+      ...(unmaintained && { unmaintained: true }),
       claims: {
         ...(unmaintained && { unmaintained }),
         deadline: sourcesOf(first),
@@ -293,7 +293,7 @@ export async function writeSitePages(options: {
       ),
       requires: rule.requires && Object.entries(rule.requires).map(([runtime, minimum]) => `${runtime} ≥ ${minimum}`),
       apiUrl: record.links.apiUrl,
-      ...(unmaintained && { hasUnmaintainedEvidence: true }),
+      ...(unmaintained && { unmaintained: true }),
       claims: { status: sourcesOf(record), ...(unmaintained && { unmaintained }) },
     };
   });

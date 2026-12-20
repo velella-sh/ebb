@@ -134,6 +134,7 @@
         "version": { "type": "string" },
         "generatedAt": { "type": "string" },
         "ecosystem": { "type": "string" },
+        "unmaintained": { "$ref": "registry.v2.schema.json#/properties/unmaintained" },
         "rulesCount": { "type": "integer", "minimum": 0 },
         "componentsCount": { "type": "integer", "minimum": 0 },
         "provenance": {

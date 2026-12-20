@@ -9,7 +9,6 @@ import {
   type CheckMatch,
   type CheckOptions,
   checkReferenceDay,
-  checkUnmaintained,
   type CheckResult,
   type CheckStatus,
   type VersionlessCheckResult,
@@ -23,7 +22,7 @@ import {
 import { type CheckAllItem, type CheckAllResult, checkAllWith } from "./check-all-core.js";
 import { formatReplacement } from "./replacement-core.js";
 import { daysLeft as daysUntil, RESULT_SCHEMA_VERSION } from "./result.js";
-import { loadEcosystemSync, loadUnmaintainedSync } from "./data/load.js";
+import { loadEcosystemSync } from "./data/load.js";
 import { productsFromRules, rankProductsForName, type ProductRecord } from "./product-name.js";
 import { registeredRuleAlias } from "./purl-alias.js";
 import { isCpeInput, resolveCpe } from "./cpe.js";
@@ -38,7 +37,12 @@ import {
 } from "./registry.js";
 import { confidenceOf } from "./confidence.js";
 import type { Rule, RulesForOptions } from "./rules-for-core.js";
-import type { UnmaintainedEvidence, UnmaintainedPackage } from "./unmaintained.js";
+import {
+  checkUnmaintained,
+  loadedUnmaintained,
+  type UnmaintainedEvidence,
+  type UnmaintainedPackage,
+} from "./data/unmaintained.js";
 import { compileRulesVers } from "./vers/compile.js";
 
 /** Preloaded ecosystem data accepted by createEbb. */
@@ -168,7 +172,7 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
       loadedNames.push(input);
       const rules = loadEcosystemSync(input);
       indexRules(rules);
-      indexEvidence(loadUnmaintainedSync(input));
+      indexEvidence(loadedUnmaintained.get(input));
     } else if (Array.isArray(input)) {
       indexRules(input as RegistryV2Rule[]);
       const first = (input as RegistryV2Rule[])[0];
