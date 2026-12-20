@@ -1,8 +1,17 @@
 {
   "schemaVersion": "ebb.metrics.v1",
   "measuredAt": "2026-12-20",
-  "commit": "677baa1a19f4e8d76de13f227d3ee8e1eae1f9cf",
+  "commit": null,
   "items": [
+  {
+    "purl": "pkg:generic/almalinux",
+    "rules": 6,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
   {
     "purl": "pkg:generic/alpine",
     "rules": 5,
@@ -887,6 +896,24 @@
     "rules": 9,
     "reasonClass": "jvm-runtime-distribution",
     "reason": "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/fedora",
+    "rules": 5,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/freebsd",
+    "rules": 15,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
     "references": [
       "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
     ]
@@ -4127,6 +4154,15 @@
     ]
   },
   {
+    "purl": "pkg:generic/opensuse-leap",
+    "rules": 1,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/oracle-graalvm/java-se",
     "rules": 1,
     "reasonClass": "jvm-runtime-distribution",
@@ -4140,6 +4176,15 @@
     "rules": 7,
     "reasonClass": "jvm-runtime-distribution",
     "reason": "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/oracle-linux",
+    "rules": 8,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
     "references": [
       "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
     ]
@@ -4185,6 +4230,15 @@
     ]
   },
   {
+    "purl": "pkg:generic/rocky-linux",
+    "rules": 6,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/scala",
     "rules": 8,
     "reasonClass": "rejected-repository-candidate",
@@ -4214,6 +4268,51 @@
     ]
   },
   {
+    "purl": "pkg:generic/windows-10-enterprise-education",
+    "rules": 1,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/windows-10-home-pro",
+    "rules": 1,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/windows-11-enterprise-education",
+    "rules": 4,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/windows-11-home-pro",
+    "rules": 3,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/windows-server",
+    "rules": 8,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/xcode",
     "rules": 2,
     "reasonClass": "rejected-repository-candidate",
@@ -4222,5 +4321,5 @@
       "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
     ]
   }
-]
+  ]
 }

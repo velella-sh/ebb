@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta content="text/html; charset=UTF-8" http-equiv="Content-Type">
+<title>openSUSE Calendar</title>
+<meta content="width=device-width,initial-scale=1" name="viewport">
+<meta name="csrf-param" content="authenticity_token" />
+<meta name="csrf-token" content="gwkBqh1BK-eXBjQU6N7kIVxMU2Ahyb1kNxYGt3oFHMeGxr9xLBbzr1sb8xiJAoZ3OY34l-Ste4ZH1jmSGaS6Tg" />
+
+<link rel="stylesheet" href="/assets/application-9959799e95f42b81b68f3b710cb204557f018423c28053ab44d7b05cbd9e3d86.css" data-turbo-track="reload" />
+<script type="importmap" data-turbo-track="reload">{
+  "imports": {
+    "application": "/assets/application-f0267ea71232ee74c0d9be25994c9e81954921d0f6e805b9a827228eb2539863.js",
+    "@hotwired/turbo-rails": "/assets/turbo.min-dfd93b3092d1d0ff56557294538d069bdbb28977d3987cb39bc0dd892f32fc57.js",
+    "@hotwired/stimulus": "/assets/stimulus.min-dd364f16ec9504dfb72672295637a1c8838773b01c0b441bd41008124c407894.js",
+    "@hotwired/stimulus-loading": "/assets/stimulus-loading-3576ce92b149ad5d6959438c6f291e2426c86df3b874c525b30faad51b0d96b3.js",
+    "bootstrap": "/assets/bootstrap.min-9ee0fd7380316889d8d5f8283a48a5595b96b58408b4058855a3b84db5c599a2.js",
+    "@popperjs/core": "/assets/popper-003a40d80fd205e1fa00da117d5bdc19720ba330706eaa17f9ba9513fa502304.js",
+    "local-time": "/assets/local-time-821d43d4efe5c285055b57aea1a1f04a89a1019f689de214873d5af45a3ab3d7.js",
+    "@rails/actioncable": "/assets/actioncable.esm-06609b0ecaffe2ab952021b9c8df8b6c68f65fc23bee728fc678a2605e1ce132.js",
+    "controllers/alarm_form_controller": "/assets/controllers/alarm_form_controller-c64eac373dfc2aa0ccdabc1784fdc5f03b0d4e7b3c8858b94e24a57d06d8ac28.js",
+    "controllers/application": "/assets/controllers/application-368d98631bccbf2349e0d4f8269afb3fe9625118341966de054759d96ea86c7e.js",
+    "controllers/clipboard_controller": "/assets/controllers/clipboard_controller-ad1d3367e14fe05008017fdfad040677485c3faefe5245a2c396598459039e21.js",
+    "controllers/event_form_controller": "/assets/controllers/event_form_controller-c58478b33a9b524fdb24d2cf3d0ef4c2bfc621da42eb325ac5659995b262c93b.js",
+    "controllers/exception_form_controller": "/assets/controllers/exception_form_controller-129be421c903637de7de3b46ffabd4193756d935333b2a9a1d58da2790867758.js",
+    "controllers": "/assets/controllers/index-2db729dddcc5b979110e98de4b6720f83f91a123172e87281d5a58410fc43806.js",
+    "controllers/recurrence_form_controller": "/assets/controllers/recurrence_form_controller-2459422a3d84539b84edfa50a1eb941ebe42db22ddabbaca63eee4c7c8ad39a2.js",
+    "controllers/slug_form_controller": "/assets/controllers/slug_form_controller-dc8908f65abaec488d3ea4714d6e4cacd27588658e9d8cc7e3e0548d85659fdd.js",
+    "channels/consumer": "/assets/channels/consumer-b0ce945e7ae055dba9cceb062a47080dd9c7794a600762c19d38dbde3ba8ff0d.js",
+    "channels": "/assets/channels/index-58dcce1b156be84aeebf3b9a3cd14a7833ba960f5ee39d858738e62cf880f192.js",
+    "channels/notification_channel": "/assets/channels/notification_channel-c29fbe4c36689f4adb5a700226ffc9be3684f1b5062ac29594040fb933f671a2.js"
+  }
+}</script>
+<link rel="modulepreload" href="/assets/application-f0267ea71232ee74c0d9be25994c9e81954921d0f6e805b9a827228eb2539863.js">
+<link rel="modulepreload" href="/assets/turbo.min-dfd93b3092d1d0ff56557294538d069bdbb28977d3987cb39bc0dd892f32fc57.js">
+<link rel="modulepreload" href="/assets/stimulus.min-dd364f16ec9504dfb72672295637a1c8838773b01c0b441bd41008124c407894.js">
+<link rel="modulepreload" href="/assets/stimulus-loading-3576ce92b149ad5d6959438c6f291e2426c86df3b874c525b30faad51b0d96b3.js">
+<link rel="modulepreload" href="/assets/bootstrap.min-9ee0fd7380316889d8d5f8283a48a5595b96b58408b4058855a3b84db5c599a2.js">
+<link rel="modulepreload" href="/assets/popper-003a40d80fd205e1fa00da117d5bdc19720ba330706eaa17f9ba9513fa502304.js">
+<link rel="modulepreload" href="/assets/local-time-821d43d4efe5c285055b57aea1a1f04a89a1019f689de214873d5af45a3ab3d7.js">
+<link rel="modulepreload" href="/assets/actioncable.esm-06609b0ecaffe2ab952021b9c8df8b6c68f65fc23bee728fc678a2605e1ce132.js">
+<link rel="modulepreload" href="/assets/controllers/alarm_form_controller-c64eac373dfc2aa0ccdabc1784fdc5f03b0d4e7b3c8858b94e24a57d06d8ac28.js">
+<link rel="modulepreload" href="/assets/controllers/application-368d98631bccbf2349e0d4f8269afb3fe9625118341966de054759d96ea86c7e.js">
+<link rel="modulepreload" href="/assets/controllers/clipboard_controller-ad1d3367e14fe05008017fdfad040677485c3faefe5245a2c396598459039e21.js">
+<link rel="modulepreload" href="/assets/controllers/event_form_controller-c58478b33a9b524fdb24d2cf3d0ef4c2bfc621da42eb325ac5659995b262c93b.js">
+<link rel="modulepreload" href="/assets/controllers/exception_form_controller-129be421c903637de7de3b46ffabd4193756d935333b2a9a1d58da2790867758.js">
+<link rel="modulepreload" href="/assets/controllers/index-2db729dddcc5b979110e98de4b6720f83f91a123172e87281d5a58410fc43806.js">
+<link rel="modulepreload" href="/assets/controllers/recurrence_form_controller-2459422a3d84539b84edfa50a1eb941ebe42db22ddabbaca63eee4c7c8ad39a2.js">
+<link rel="modulepreload" href="/assets/controllers/slug_form_controller-dc8908f65abaec488d3ea4714d6e4cacd27588658e9d8cc7e3e0548d85659fdd.js">
+<link rel="modulepreload" href="/assets/channels/consumer-b0ce945e7ae055dba9cceb062a47080dd9c7794a600762c19d38dbde3ba8ff0d.js">
+<link rel="modulepreload" href="/assets/channels/index-58dcce1b156be84aeebf3b9a3cd14a7833ba960f5ee39d858738e62cf880f192.js">
+<link rel="modulepreload" href="/assets/channels/notification_channel-c29fbe4c36689f4adb5a700226ffc9be3684f1b5062ac29594040fb933f671a2.js">
+<script type="module">import "application"</script>
+<link rel="icon" type="image/x-icon" href="/assets/favicon-369d0e0c0095eaec54eebd1aa2d198055194868b9516a0dbadbc37a63b4834f9.ico" />
+
+</head>
+<body>
+<nav class="navbar navbar-expand-sm">
+<div class="container-fluid">
+<a class="navbar-brand" href="/"><img height="30" width="30" src="//static.opensuse.org/favicon.svg" />
+Calendar
+</a>
+<button aria-controls="navbar-content" aria-expanded="false" aria-label="Toggle navigation" class="navbar-toggler" data-bs-target="#navbar-content" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="navbar-content">
+<ul class="navbar-nav me-auto">
+<li class="nav-item">
+<a class="nav-link" href="/teams">Teams</a>
+</li>
+<li class="nav-item">
+<span class="dropdown">
+<a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#">Subscribe</a>
+<ul class="dropdown-menu">
+<li class="dropdown-item">
+<a class="dropdown-item" href="webcal://calendar.opensuse.org/main.ics">Webcal</a>
+</li>
+<li class="dropdown-item">
+<a class="dropdown-item" href="https://www.google.com/calendar/render?cid=webcal://calendar.opensuse.org/main.ics">Google Calendar</a>
+</li>
+<li class="dropdown-item" data-controller="clipboard">
+<input class="visually-hidden" data-clipboard-target="source" value="https://calendar.opensuse.org/main.ics">
+<a class="dropdown-item" data-action="clipboard#copy" href="https://calendar.opensuse.org/main.ics">Copy iCalendar URL</a>
+</li>
+</ul>
+</span>
+
+</li>
+</ul>
+<div class="navbar-nav">
+<button class="btn btn-primary" data-bs-target="#sign-in-modal" data-bs-toggle="modal" type="button">Sign in</button>
+<div class="modal fade" id="sign-in-modal" tabindex="-1">
+<div class="modal-dialog">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="mb-0">Sign in</h5>
+<button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<a class="btn btn-light d-block mb-1" href="https://idp-portal.suse.com/univention/self-service/#page=createaccount">Sign up to SUSEID</a>
+</div>
+<div class="text-center">
+or
+</div>
+<div class="modal-body">
+<form class="button_to" method="post" action="/users/auth/oidc"><button data-turbo="false" class="btn btn-light w-100 mb-1" type="submit">Log in with SUSEID</button><input type="hidden" name="authenticity_token" value="CWOaY-ETsSABX_e6iGcXbDcTcuJ81cvBFrCSmlX98vORkiVV_sfo6hUjxvKjLqsI3hM2g9wwxBKSjJg4HJPtMQ" autocomplete="off" /></form>
+</div>
+</div>
+</div>
+</div>
+
+</div>
+</div>
+</div>
+</nav>
+
+<div class="toast-container position-fixed bottom-0 end-0 p-3">
+</div>
+<main class="flex-fill d-flex h-100">
+<div class="container my-3 flex-fill">
+<div class="row">
+<div class="col-md-8 mb-5">
+<h1 class="d-flex justify-content-between text-break flex-wrap">
+Leap 15.6: End of Life
+<span class="buttons ms-2 text-end">
+<span class="dropdown">
+<a class="btn btn-secondary dropdown-toggle" data-bs-toggle="dropdown" href="#">Subscribe</a>
+<ul class="dropdown-menu">
+<li class="dropdown-item">
+<a class="dropdown-item" href="webcal://calendar.opensuse.org/teams/product-schedule/events/leap-15-6-eol.ics">Webcal</a>
+</li>
+<li class="dropdown-item">
+<a class="dropdown-item" href="https://www.google.com/calendar/render?cid=webcal://calendar.opensuse.org/teams/product-schedule/events/leap-15-6-eol.ics">Google Calendar</a>
+</li>
+<li class="dropdown-item" data-controller="clipboard">
+<input class="visually-hidden" data-clipboard-target="source" value="https://calendar.opensuse.org/teams/product-schedule/events/leap-15-6-eol.ics">
+<a class="dropdown-item" data-action="clipboard#copy" href="https://calendar.opensuse.org/teams/product-schedule/events/leap-15-6-eol.ics">Copy iCalendar URL</a>
+</li>
+</ul>
+</span>
+
+</span>
+</h1>
+<div class="row g-2 mb-2">
+<div class="col-auto">
+<i class="fas fa-fw fa-align-left"></i>
+</div>
+<div class="col">
+<p>o Leap 15.6 will be End of life. See https://en.opensuse.org/SDB:How_to_migrate_to_SLE for a longer support.<br />
+o The plan is to extend deadline and deliver users 6 months of overlap with Leap 16.0.</p>
+
+</div>
+</div>
+<div class="row g-2 mb-2">
+<div class="col-auto">
+<i class="fas fa-fw fa-user-group"></i>
+</div>
+<div class="col">
+Run by the <a href="/teams/product-schedule">Product Schedule</a>
+</div>
+</div>
+<div class="row g-2 mb-2">
+<div class="col-auto">
+<i class="fas fa-fw fa-clock"></i>
+</div>
+<div class="col">
+<div><time datetime="2026-04-30T13:00:00Z" data-local="time" data-format="%B %d, %Y %H:%M %Z">April 30, 2026 13:00 UTC</time></div>
+<div><time datetime="2026-04-30T13:30:00Z" data-local="time" data-format="%B %d, %Y %H:%M %Z">April 30, 2026 13:30 UTC</time></div>
+</div>
+</div>
+</div>
+<div class="col-md-4">
+</div>
+</div>
+
+</div>
+</main>
+<footer class="footer">
+<div class="container">
+<div class="d-flex justify-content-between align-items-center">
+<div class="copyright">
+&copy; 2023-2026 openSUSE Contributors
+</div>
+<div class="text-muted text-align-end">
+All times on this page are in <time datetime="2026-12-20T06:38:39Z" data-local="time" data-format="%Z">UTC</time> timezone
+</div>
+<ul class="list-inline mb-0">
+<li class="list-inline-item">
+<a href="https://github.com/openSUSE/calendar-o-o">Source Code</a>
+</li>
+<li class="list-inline-item">
+<a href="https://github.com/openSUSE/calendar-o-o/blob/main/LICENSE">License</a>
+</li>
+</ul>
+</div>
+</div>
+</footer>
+
+</body>
+</html>

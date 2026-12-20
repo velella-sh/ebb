@@ -1,11 +1,11 @@
 {
   "schemaVersion": "ebb.release-history-coverage.v1",
   "measuredAt": "2026-12-20",
-  "commit": "d35e38baaf207c9e008276bb11b26850e3abe6fa",
+  "commit": "1f39028da927596a867914cc849c26f4ce66b2f0",
   "catalog": {
     "accessedAt": "2026-12-16",
     "total": 211,
-    "mapped": 42
+    "mapped": 45
   },
   "items": [
     {
@@ -21,6 +21,23 @@
           "purl": "pkg:npm/aws-cdk",
           "ruleLines": 0,
           "publicationOnly": 34,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "amazon-corretto",
+      "purls": [
+        "pkg:docker/library/amazoncorretto"
+      ],
+      "first": "8.202",
+      "lines": 5,
+      "gap": "The catalog history records Java feature and update versions derived from Corretto tags. Corretto build counters and feature lines outside the cited repositories are outside this snapshot.",
+      "byPurl": [
+        {
+          "purl": "pkg:docker/library/amazoncorretto",
+          "ruleLines": 0,
+          "publicationOnly": 5,
           "ruleOnly": []
         }
       ]
@@ -54,6 +71,23 @@
           "purl": "pkg:docker/library/couchdb",
           "ruleLines": 1,
           "publicationOnly": 21,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "apache-maven",
+      "purls": [
+        "pkg:maven/org.apache.maven/maven"
+      ],
+      "first": "2.2.0",
+      "lines": 10,
+      "gap": "The Apache Maven repository contributes numbered stable Maven tags. Release candidates, milestones, branch archives and plugin releases are excluded.",
+      "byPurl": [
+        {
+          "purl": "pkg:maven/org.apache.maven/maven",
+          "ruleLines": 0,
+          "publicationOnly": 10,
           "ruleOnly": []
         }
       ]
@@ -386,6 +420,23 @@
           "purl": "pkg:nuget/jQuery",
           "ruleLines": 0,
           "publicationOnly": 4,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "kotlin",
+      "purls": [
+        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib"
+      ],
+      "first": "1.0.1",
+      "lines": 16,
+      "gap": "The JetBrains Kotlin repository contributes the numbered compiler release tags. Preview, IDE build and compiler build-suffix tags are excluded.",
+      "byPurl": [
+        {
+          "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+          "ruleLines": 0,
+          "publicationOnly": 16,
           "ruleOnly": []
         }
       ]

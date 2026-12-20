@@ -13,14 +13,14 @@ async function rules() {
   return validateRegistryV2(JSON.parse(await readFile(join(packageRoot, "registry/container.json"), "utf8"))).rules;
 }
 
-test("container registry has sixty-nine image rules, two Dockerfile rules, and thirty-five host OS rules with vendor sources", async () => {
+test("container registry has sixty-nine image rules, two Dockerfile rules, and host OS rules with vendor sources", async () => {
   const all = await rules();
   const images = all.filter((rule) => rule.purl.startsWith("pkg:docker/library/"));
   const dockerfile = all.filter((rule) => rule.purl === "pkg:generic/dockerfile");
   const hosts = all.filter((rule) => rule.purl.startsWith("pkg:generic/") && rule.purl !== "pkg:generic/dockerfile");
   assert.equal(images.length, 69);
   assert.equal(dockerfile.length, 2);
-  assert.equal(hosts.length, 35);
+  assert.equal(hosts.length, 93);
   assert.equal(all.length, images.length + dockerfile.length + hosts.length);
   for (const rule of all) {
     assert.ok(rule.sources.every((source) => source.url.startsWith("https://")));
@@ -123,6 +123,54 @@ test("scheduled image and host lines have low-severity rules for exactly the sou
       ["container.jvm.azul-zulu.27", "vers:semver/27-jdk-almalinux|27-jdk-alpine", "low", "2027-03-31"],
       ["container.jvm.azul-zulu.8", "vers:semver/8-jdk-almalinux|8-jdk-alpine", "low", "2030-12-31"],
       ["container.jvm.eclipse-temurin.27", "vers:semver/27-jdk|27-jdk-alpine|27", "low", "2027-03-31"],
+      ["container.host-almalinux.end-of-life-10", "vers:semver/>=10.0.0|<11.0.0", "low", "2035-05-31"],
+      ["container.host-almalinux.end-of-life-8", "vers:semver/>=8.0.0|<9.0.0", "low", "2029-05-31"],
+      ["container.host-almalinux.end-of-life-9", "vers:semver/>=9.0.0|<10.0.0", "low", "2032-05-31"],
+      ["container.host-fedora.end-of-life-44", "vers:semver/>=44.0.0|<45.0.0", "low", "2027-06-02"],
+      ["container.host-fedora.end-of-life-45", "vers:semver/>=45.0.0|<46.0.0", "low", "2027-12-08"],
+      ["container.host-freebsd.end-of-life-14.4", "vers:semver/14.4.0-RELEASE|14.4.0", "low", "2026-12-31"],
+      ["container.host-freebsd.end-of-life-14.5", "vers:semver/14.5.0-RELEASE|14.5.0", "low", "2027-06-30"],
+      ["container.host-freebsd.end-of-life-15.1", "vers:semver/15.1.0-RELEASE|15.1.0", "low", "2027-03-31"],
+      ["container.host-freebsd.end-of-life-15.2", "vers:semver/15.2.0-RELEASE|15.2.0", "low", "2027-09-30"],
+      ["container.host-rocky-linux.end-of-life-10", "vers:semver/>=10.0.0|<11.0.0", "low", "2035-05-31"],
+      ["container.host-rocky-linux.end-of-life-8", "vers:semver/>=8.0.0|<9.0.0", "low", "2029-05-31"],
+      ["container.host-rocky-linux.end-of-life-9", "vers:semver/>=9.0.0|<10.0.0", "low", "2032-05-31"],
+      [
+        "container.host-windows-11-enterprise-education.end-of-life-24h2",
+        "vers:intdot/>=10.0.26100|<10.0.26101",
+        "low",
+        "2027-10-12",
+      ],
+      [
+        "container.host-windows-11-enterprise-education.end-of-life-25h2",
+        "vers:intdot/>=10.0.26200|<10.0.26201",
+        "low",
+        "2028-10-10",
+      ],
+      [
+        "container.host-windows-11-enterprise-education.end-of-life-26h1",
+        "vers:intdot/>=10.0.28000|<10.0.28001",
+        "low",
+        "2029-03-13",
+      ],
+      [
+        "container.host-windows-11-enterprise-education.end-of-life-26h2",
+        "vers:intdot/>=10.0.26300|<10.0.26301",
+        "low",
+        "2029-10-09",
+      ],
+      [
+        "container.host-windows-11-home-pro.end-of-life-25h2",
+        "vers:intdot/>=10.0.26200|<10.0.26201",
+        "low",
+        "2027-10-12",
+      ],
+      [
+        "container.host-windows-11-home-pro.end-of-life-26h1",
+        "vers:intdot/>=10.0.28000|<10.0.28001",
+        "low",
+        "2028-03-14",
+      ],
     ],
   );
   for (const [rule, version, affected] of [
