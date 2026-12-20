@@ -91,3 +91,5 @@ The RHEL package cohort adds exact RPM build lists, source references, and revie
 The Alpine package cohort raised those measurements to 557,185 bytes and 545,135 bytes. The corresponding limits are 560,500 bytes and 536 KiB.
 
 With the Debian package cohort, the gzip all-rules response and gzipped Worker bundle have limits of 565,500 bytes and 542 KiB, respectively.
+
+The operating-system coverage batch (#2519) raised the gzip all-rules response to 572,884 bytes. Its `ebb.staticApiBudgets.allGzip` limit is 579,000 bytes.

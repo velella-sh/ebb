@@ -123,17 +123,18 @@ function sameKindBranches(before: unknown[], after: unknown[]): boolean {
   );
 }
 
-function preservesPropertyAlternative(before: SchemaObject, after: SchemaObject): boolean {
-  const fields = object(before.properties);
+function preservesLocalAlternative(before: SchemaObject, after: SchemaObject): boolean {
+  // Moving a branch under anyOf can change the scope or target of a reference.
+  // Restrict this proof to self-contained constraints and an unconditional union.
+  function local(value: unknown): boolean {
+    if (Array.isArray(value)) return value.every(local);
+    const node = object(value);
+    return !node || Object.entries(node).every(([key, child]) => !key.startsWith("$") && local(child));
+  }
   return (
-    !!fields &&
-    Object.keys(before).length === 1 &&
-    Object.values(fields).every((field) => {
-      const validator = object(field);
-      return validator && Object.keys(validator).every((keyword) => keyword === "type" || keyword === "pattern");
-    }) &&
     Object.keys(after).length === 1 &&
-    (list(after.anyOf)?.some((branch) => isDeepStrictEqual(branch, before)) ?? false)
+    (list(after.anyOf)?.some((branch) => isDeepStrictEqual(branch, before)) ?? false) &&
+    local(after)
   );
 }
 
@@ -181,9 +182,9 @@ export function compareCatalogs(before: Catalog, after: Catalog): Change[] {
         emit(pointer, "unknown", "Changes inside a nested schema resource need a scope review.");
         return;
       }
-      // A plain property constraint retained verbatim as an alternative accepts all its earlier instances.
-      if (preservesPropertyAlternative(a, b)) {
-        emit(pointer, "additive", "The earlier property constraint remains an unconditional alternative.");
+      // A self-contained constraint retained verbatim as an alternative accepts its earlier instances.
+      if (preservesLocalAlternative(a, b)) {
+        emit(pointer, "additive", "The earlier constraint remains an unconditional alternative.");
         return;
       }
 
