@@ -13,6 +13,9 @@ import { REGISTRY_V2_SCHEMA_VERSION, type RegistryV2Rule } from "../../src/regis
 import { caseMatcher, readCases, registryRules, type RuleCase } from "../rules/rule-cases.js";
 
 import { passingPromotionTrail } from "../importers/promote.js";
+import { readCalendars } from "../importers/managed-calendars.js";
+import { managedCalendarEvidence } from "../rule-checks/machine/managed.js";
+import { readGateEvidence } from "../rule-checks/machine/recording.js";
 import { vendorFeeds } from "../rule-checks/machine/vendor-feed.js";
 import { verifiedRetirements } from "../sources/refresh-retirement.js";
 
@@ -80,6 +83,7 @@ export function compareCanary(
   date: string,
   retired: ReadonlySet<string> = new Set(),
   recordedCases: readonly RuleCase[] = [],
+  managed?: ReturnType<typeof managedCalendarEvidence>,
 ) {
   const touched = touchedPurls(before, after);
   const matchBefore = caseMatcher(before);
@@ -90,9 +94,15 @@ export function compareCanary(
       .filter(
         (rule) =>
           !previousIds.has(rule.id) &&
-          rule.event === "scheduled-end-of-life" &&
-          !!rule.provenance.importer &&
-          vendorFeeds.has(rule.provenance.importer) &&
+          ((rule.event === "scheduled-end-of-life" &&
+            !!rule.provenance.importer &&
+            vendorFeeds.has(rule.provenance.importer)) ||
+            (rule.event === "deprecated" &&
+              rule.provenance.importer === "managed-google-database" &&
+              !!rule.deadline &&
+              rule.deadline > date &&
+              rule.confidence === "confirmed" &&
+              managed?.claim(rule)?.date === true)) &&
           passingPromotionTrail(rule),
       )
       .map(({ id }) => id),
@@ -173,6 +183,18 @@ export async function checkCanary(ref: string, date: string, summaryPath?: strin
       readFile("tools/repo-scan/canary-sample.json", "utf8").then((raw) => JSON.parse(raw) as CanaryQuery[]),
       readCases(process.cwd()),
     ]);
+    // Verify additions to existing Cloud SQL verdicts against the archived deprecation column.
+    const existing = new Set(before.map((rule) => rule.id));
+    const needsCalendar = after.some(
+      (rule) =>
+        !existing.has(rule.id) && rule.provenance.importer === "managed-google-database" && rule.event === "deprecated",
+    );
+    const managed = needsCalendar
+      ? managedCalendarEvidence(
+          await readCalendars(),
+          new Map((await readGateEvidence(".")).captures.map((capture) => [capture.url, capture])),
+        )
+      : undefined;
     const result = compareCanary(
       before,
       after,
@@ -181,6 +203,7 @@ export async function checkCanary(ref: string, date: string, summaryPath?: strin
       date,
       await verifiedRetirements(process.cwd(), before, after),
       [...recordedCases.values()].flat(),
+      managed,
     );
     const details = JSON.stringify({ cases: result.caseChanges, repoScan: result.scanChanges }, null, 2);
     const report = `### Registry canary\n\n${cases.size} case files and ${sample.length} pinned scan findings.\n\n~~~json\n${details}\n~~~\n`;
