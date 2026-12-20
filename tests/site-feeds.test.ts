@@ -161,6 +161,12 @@ test("model calendars and Atom entries match the published directory", { skip: !
   const base = "https://velella.sh/ebb/ai-models/";
   const sitemap = await readFile(join(htmlDir, "sitemap.xml"), "utf8");
   assert.ok(sitemap.includes(`<loc>${base}</loc>`));
+  const directory = await readFile(join(htmlDir, "ai-models/index.html"), "utf8");
+  const links = [...directory.matchAll(/href="\/ebb\/ai-models\/([^/"]+)\/"/gu)].map((match) => match[1]);
+  assert.deepEqual(
+    links,
+    models.map((model) => model.id),
+  );
   const keys = new Set(models.map((model) => model.key));
   assert.equal(keys.size, 4);
   for (const key of keys) {

@@ -35,7 +35,7 @@ export function modelPages(
       if (seen.has(id)) throw new Error(`Duplicate model route: ${id}`);
       seen.add(id);
       const region = parts.join("/");
-      const title = `${provider} · ${model}${region ? " (" + region + ")" : ""}`;
+      const title = `${provider}${region ? " (" + region + ")" : ""} · ${model}`;
       const notice = rule["x-model-notice"] as { announcedAt?: string } | undefined;
       const announced = notice?.announcedAt;
       const shutdown = rule.event === "deprecated" ? undefined : rule.deadline;
