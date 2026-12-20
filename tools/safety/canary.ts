@@ -193,7 +193,8 @@ export async function checkCanary(ref: string, date: string, summaryPath?: strin
     const baseVectors = (await readdir(join(temp, vectors))).sort();
     const candidateVectors = (await readdir(vectors)).sort();
     const knownVectors = candidateVectors.filter(
-      (name) => !["evidence.json", "extension-fields.json"].includes(name) || baseVectors.includes(name),
+      (name) =>
+        !["evidence.json", "extension-fields.json", "unmaintained.json"].includes(name) || baseVectors.includes(name),
     );
     const readVector = async (path: string, name: string) => {
       const raw = await readFile(join(path, vectors, name), "utf8");
