@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { createArchivedActionsImporter } from "../../tools/importers/actions-archived.js";
 import { declaredImporter } from "../../tools/importers/declared-drafts.js";
@@ -14,15 +15,43 @@ import { terraformSchemaImporter } from "../../tools/importers/terraform-3.js";
 import type { ProviderSnapshot } from "../../tools/importers/terraform-schema.js";
 import { readRecording, replayContext } from "../../tools/importers/recording.js";
 import { runImporter } from "../../tools/importers/run.js";
+import { readGateEvidence } from "../../tools/rule-checks/machine/recording.js";
 import type { RegisteredImporter } from "../../tools/importers/types.js";
 
 const recordings = "tests/importers/recordings";
 const read = (path: string) => readFile(path, "utf8");
 const json = async <T>(path: string) => JSON.parse(await read(path)) as T;
 
+let frameworkEvidence: ReturnType<typeof readGateEvidence> | undefined;
+
+async function replayFramework(importer: import("../../tools/importers/types.js").Importer) {
+  const { captures } = await (frameworkEvidence ??= readGateEvidence(process.cwd()));
+  const recordedAt = "2026-12-20";
+  const responses = importer.sources.map(({ url }) => {
+    const capture = captures.find((item) => item.url === url);
+    if (!capture) throw new Error(`The framework source ${url} was not captured.`);
+    const archived = captures.find(
+      (item) =>
+        item.url.includes(`/importer-evidence/vendor-feeds/${recordedAt}/`) &&
+        item.url.endsWith(`-${item.sha256}`) &&
+        item.url.includes(`/${createHash("sha256").update(url).digest("hex")}-`),
+    );
+    if (!archived) throw new Error(`The framework source ${url} was not archived.`);
+    return { url, body: archived.body, sha256: archived.sha256 };
+  });
+  const context = replayContext({
+    schemaVersion: "ebb.importer-recording.v1",
+    importer: importer.id,
+    recordedAt,
+    responses,
+  });
+  return { drafts: await runImporter(importer, context), used: responses };
+}
+
 /** Replay smaller recorded candidate pins through the same importer factories used by the CLI. */
 export async function replayFixture(registered: RegisteredImporter) {
   const id = registered.id;
+  if (!("format" in registered) && id.startsWith("framework-")) return replayFramework(registered);
   let importer = registered;
   let path = `${recordings}/${id}.json`;
   switch (id) {

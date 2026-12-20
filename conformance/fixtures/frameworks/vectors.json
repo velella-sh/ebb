@@ -1,0 +1,1775 @@
+[
+  {
+    "id": "framework-angularjs-primary",
+    "spec": [
+      "ELF-MATCH-01",
+      "ELF-MATCH-02",
+      "ELF-MATCH-07"
+    ],
+    "rules": [
+      {
+        "id": "npm.framework.angularjs.angular.1.8.support",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/angular",
+        "vers": "vers:npm/>=1.8.0|<1.9.0-0",
+        "event": "end-of-support",
+        "title": "angular 1.8 upstream support ended",
+        "summary": "AngularJS 1.8 upstream support has ended for this package.",
+        "severity": "high",
+        "sources": [
+          {
+            "title": "AngularJS supported versions",
+            "url": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/2ac0d5d470af37c3b1cbd6365b3d8e0940740d079ad4e482f9fba71cf30d11b1-8d869e2c33f8585a2fdebcf1a72c0f81a815b254d17278d2ef72569274b8719f",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "AngularJS 1.8.3 distribution build",
+            "url": "https://raw.githubusercontent.com/angular/angular.js/v1.8.3/Gruntfile.js",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/c0ae76f7c2c7fb6bf2c5d0f22f8b9e5311d4b153aa123224cc87401ddaa496bb-56a698799325d7c5f58f78df053e010192b4fdefb2c90ede08206c20f82506e1",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "angularjs",
+          "line": "1.8",
+          "primary": "pkg:npm/angular"
+        }
+      },
+      {
+        "id": "npm.framework.angularjs.angular-route.1.8.support",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/angular-route",
+        "vers": "vers:npm/>=1.8.0|<1.9.0-0",
+        "event": "end-of-support",
+        "title": "angular-route 1.8 upstream support ended",
+        "summary": "AngularJS 1.8 upstream support has ended for this package.",
+        "severity": "high",
+        "sources": [
+          {
+            "title": "AngularJS supported versions",
+            "url": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/2ac0d5d470af37c3b1cbd6365b3d8e0940740d079ad4e482f9fba71cf30d11b1-8d869e2c33f8585a2fdebcf1a72c0f81a815b254d17278d2ef72569274b8719f",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "AngularJS 1.8.3 distribution build",
+            "url": "https://raw.githubusercontent.com/angular/angular.js/v1.8.3/Gruntfile.js",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/c0ae76f7c2c7fb6bf2c5d0f22f8b9e5311d4b153aa123224cc87401ddaa496bb-56a698799325d7c5f58f78df053e010192b4fdefb2c90ede08206c20f82506e1",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "angularjs",
+          "line": "1.8",
+          "primary": "pkg:npm/angular"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/angular",
+      "version": "1.8.3",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-support",
+      "deadline": null,
+      "matchedRuleIds": [
+        "npm.framework.angularjs.angular.1.8.support"
+      ]
+    },
+    "schemes": [
+      "npm"
+    ]
+  },
+  {
+    "id": "framework-angularjs-member",
+    "spec": [
+      "ELF-MATCH-01",
+      "ELF-MATCH-02",
+      "ELF-MATCH-07"
+    ],
+    "rules": [
+      {
+        "id": "npm.framework.angularjs.angular.1.8.support",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/angular",
+        "vers": "vers:npm/>=1.8.0|<1.9.0-0",
+        "event": "end-of-support",
+        "title": "angular 1.8 upstream support ended",
+        "summary": "AngularJS 1.8 upstream support has ended for this package.",
+        "severity": "high",
+        "sources": [
+          {
+            "title": "AngularJS supported versions",
+            "url": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/2ac0d5d470af37c3b1cbd6365b3d8e0940740d079ad4e482f9fba71cf30d11b1-8d869e2c33f8585a2fdebcf1a72c0f81a815b254d17278d2ef72569274b8719f",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "AngularJS 1.8.3 distribution build",
+            "url": "https://raw.githubusercontent.com/angular/angular.js/v1.8.3/Gruntfile.js",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/c0ae76f7c2c7fb6bf2c5d0f22f8b9e5311d4b153aa123224cc87401ddaa496bb-56a698799325d7c5f58f78df053e010192b4fdefb2c90ede08206c20f82506e1",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "angularjs",
+          "line": "1.8",
+          "primary": "pkg:npm/angular"
+        }
+      },
+      {
+        "id": "npm.framework.angularjs.angular-route.1.8.support",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/angular-route",
+        "vers": "vers:npm/>=1.8.0|<1.9.0-0",
+        "event": "end-of-support",
+        "title": "angular-route 1.8 upstream support ended",
+        "summary": "AngularJS 1.8 upstream support has ended for this package.",
+        "severity": "high",
+        "sources": [
+          {
+            "title": "AngularJS supported versions",
+            "url": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/2ac0d5d470af37c3b1cbd6365b3d8e0940740d079ad4e482f9fba71cf30d11b1-8d869e2c33f8585a2fdebcf1a72c0f81a815b254d17278d2ef72569274b8719f",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "AngularJS 1.8.3 distribution build",
+            "url": "https://raw.githubusercontent.com/angular/angular.js/v1.8.3/Gruntfile.js",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/c0ae76f7c2c7fb6bf2c5d0f22f8b9e5311d4b153aa123224cc87401ddaa496bb-56a698799325d7c5f58f78df053e010192b4fdefb2c90ede08206c20f82506e1",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "angularjs",
+          "line": "1.8",
+          "primary": "pkg:npm/angular"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/angular-route",
+      "version": "1.8.3",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-support",
+      "deadline": null,
+      "matchedRuleIds": [
+        "npm.framework.angularjs.angular-route.1.8.support"
+      ]
+    },
+    "schemes": [
+      "npm"
+    ]
+  },
+  {
+    "id": "framework-angular-primary",
+    "spec": [
+      "ELF-MATCH-01",
+      "ELF-MATCH-02",
+      "ELF-MATCH-07"
+    ],
+    "rules": [
+      {
+        "id": "npm.package.angular.core.v20.scheduled-end-of-life",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/%40angular/core",
+        "vers": "vers:npm/>=20.0.0-0|<21.0.0-0",
+        "event": "end-of-support",
+        "title": "Angular 20 long-term support ended on 2026-11-28",
+        "summary": "Angular lists November 28, 2026 as the end of long-term support for Angular 20. The current Angular release policy lists v20 among the unsupported releases.",
+        "severity": "low",
+        "deadline": "2026-11-28",
+        "sources": [
+          {
+            "title": "Angular v21 release policy and historical Angular v20 schedule",
+            "url": "https://v21.angular.dev/reference/releases",
+            "archiveUrl": "https://web.archive.org/web/20260722015055id_/https://v21.angular.dev/reference/releases",
+            "archivedAt": "2026-07-22",
+            "accessedAt": "2026-12-09"
+          },
+          {
+            "title": "Angular release policy and current support status",
+            "url": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
+            "archiveUrl": "https://raw.githubusercontent.com/angular/angular/040df751c4552fa6f4c84b03d967111871db598b/adev/src/content/reference/releases.md",
+            "archivedAt": "2026-12-02",
+            "accessedAt": "2026-12-09"
+          },
+          {
+            "title": "Angular Update Guide",
+            "url": "https://angular.dev/update-guide",
+            "archiveUrl": "https://web.archive.org/web/20261027235406id_/https://angular.dev/update-guide",
+            "archivedAt": "2026-10-27",
+            "accessedAt": "2026-12-09"
+          },
+          {
+            "title": "Angular supported Node.js versions",
+            "url": "https://angular.dev/reference/versions",
+            "archiveUrl": "https://web.archive.org/web/20261203195133id_/https://angular.dev/reference/versions",
+            "archivedAt": "2026-12-03",
+            "accessedAt": "2026-12-09"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-10-21",
+          "reviewedAt": "2026-12-09",
+          "reviewer": "ebb-gates@5",
+          "method": "manual"
+        }
+      },
+      {
+        "id": "npm.framework.angular.angular.router.20.support",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/%40angular/router",
+        "vers": "vers:npm/>=20.0.0-0|<21.0.0-0",
+        "event": "end-of-support",
+        "title": "@angular/router 20 upstream LTS ended",
+        "summary": "Angular 20 upstream LTS has ended for this package.",
+        "severity": "high",
+        "deadline": "2026-11-28",
+        "sources": [
+          {
+            "title": "Angular v21 historical release schedule",
+            "url": "https://v21.angular.dev/reference/releases",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/5e88749e96ad38afdcb0d4a269c001e83cf7b5f89f0f5e34ef999c893333588a-851d0e0caf518217c22c4f567d6cd90fd9187adaac39b50980035a262c6b74f4",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Angular current support status",
+            "url": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/d726d3e445f989c1751672a0c0fc9e04f19fdaef818f844012e0a76e99b110b8-81d80413b235720714c6c636626103265194aa79317e8480b514c9372f63b351",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Angular Core 20.3.0 published npm manifest",
+            "url": "https://unpkg.com/@angular/core@20.3.0/package.json",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/678d8d018f5475af82499052a47168a7e087e9ffa946c6ae84d4134d01ab1569-8b327136d3946cfcaa8af3f1c72e7702f792d4df50c9cb7da90cf19ff385f244",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "angular",
+          "line": "20",
+          "primary": "pkg:npm/%40angular/core"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/%40angular/core",
+      "version": "20.3.0",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-support",
+      "deadline": "2026-11-28",
+      "matchedRuleIds": [
+        "npm.package.angular.core.v20.scheduled-end-of-life"
+      ]
+    },
+    "schemes": [
+      "npm"
+    ]
+  },
+  {
+    "id": "framework-angular-member",
+    "spec": [
+      "ELF-MATCH-01",
+      "ELF-MATCH-02",
+      "ELF-MATCH-07"
+    ],
+    "rules": [
+      {
+        "id": "npm.package.angular.core.v20.scheduled-end-of-life",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/%40angular/core",
+        "vers": "vers:npm/>=20.0.0-0|<21.0.0-0",
+        "event": "end-of-support",
+        "title": "Angular 20 long-term support ended on 2026-11-28",
+        "summary": "Angular lists November 28, 2026 as the end of long-term support for Angular 20. The current Angular release policy lists v20 among the unsupported releases.",
+        "severity": "low",
+        "deadline": "2026-11-28",
+        "sources": [
+          {
+            "title": "Angular v21 release policy and historical Angular v20 schedule",
+            "url": "https://v21.angular.dev/reference/releases",
+            "archiveUrl": "https://web.archive.org/web/20260722015055id_/https://v21.angular.dev/reference/releases",
+            "archivedAt": "2026-07-22",
+            "accessedAt": "2026-12-09"
+          },
+          {
+            "title": "Angular release policy and current support status",
+            "url": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
+            "archiveUrl": "https://raw.githubusercontent.com/angular/angular/040df751c4552fa6f4c84b03d967111871db598b/adev/src/content/reference/releases.md",
+            "archivedAt": "2026-12-02",
+            "accessedAt": "2026-12-09"
+          },
+          {
+            "title": "Angular Update Guide",
+            "url": "https://angular.dev/update-guide",
+            "archiveUrl": "https://web.archive.org/web/20261027235406id_/https://angular.dev/update-guide",
+            "archivedAt": "2026-10-27",
+            "accessedAt": "2026-12-09"
+          },
+          {
+            "title": "Angular supported Node.js versions",
+            "url": "https://angular.dev/reference/versions",
+            "archiveUrl": "https://web.archive.org/web/20261203195133id_/https://angular.dev/reference/versions",
+            "archivedAt": "2026-12-03",
+            "accessedAt": "2026-12-09"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-10-21",
+          "reviewedAt": "2026-12-09",
+          "reviewer": "ebb-gates@5",
+          "method": "manual"
+        }
+      },
+      {
+        "id": "npm.framework.angular.angular.router.20.support",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/%40angular/router",
+        "vers": "vers:npm/>=20.0.0-0|<21.0.0-0",
+        "event": "end-of-support",
+        "title": "@angular/router 20 upstream LTS ended",
+        "summary": "Angular 20 upstream LTS has ended for this package.",
+        "severity": "high",
+        "deadline": "2026-11-28",
+        "sources": [
+          {
+            "title": "Angular v21 historical release schedule",
+            "url": "https://v21.angular.dev/reference/releases",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/5e88749e96ad38afdcb0d4a269c001e83cf7b5f89f0f5e34ef999c893333588a-851d0e0caf518217c22c4f567d6cd90fd9187adaac39b50980035a262c6b74f4",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Angular current support status",
+            "url": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/d726d3e445f989c1751672a0c0fc9e04f19fdaef818f844012e0a76e99b110b8-81d80413b235720714c6c636626103265194aa79317e8480b514c9372f63b351",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Angular Core 20.3.0 published npm manifest",
+            "url": "https://unpkg.com/@angular/core@20.3.0/package.json",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/678d8d018f5475af82499052a47168a7e087e9ffa946c6ae84d4134d01ab1569-8b327136d3946cfcaa8af3f1c72e7702f792d4df50c9cb7da90cf19ff385f244",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "angular",
+          "line": "20",
+          "primary": "pkg:npm/%40angular/core"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/%40angular/router",
+      "version": "20.3.0",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-support",
+      "deadline": "2026-11-28",
+      "matchedRuleIds": [
+        "npm.framework.angular.angular.router.20.support"
+      ]
+    },
+    "schemes": [
+      "npm"
+    ]
+  },
+  {
+    "id": "framework-known-unaffected-version",
+    "spec": [
+      "ELF-MATCH-01",
+      "ELF-MATCH-02",
+      "ELF-MATCH-07"
+    ],
+    "rules": [
+      {
+        "id": "npm.package.angular.core.v20.scheduled-end-of-life",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/%40angular/core",
+        "vers": "vers:npm/>=20.0.0-0|<21.0.0-0",
+        "event": "end-of-support",
+        "title": "Angular 20 long-term support ended on 2026-11-28",
+        "summary": "Angular lists November 28, 2026 as the end of long-term support for Angular 20. The current Angular release policy lists v20 among the unsupported releases.",
+        "severity": "low",
+        "deadline": "2026-11-28",
+        "sources": [
+          {
+            "title": "Angular v21 release policy and historical Angular v20 schedule",
+            "url": "https://v21.angular.dev/reference/releases",
+            "archiveUrl": "https://web.archive.org/web/20260722015055id_/https://v21.angular.dev/reference/releases",
+            "archivedAt": "2026-07-22",
+            "accessedAt": "2026-12-09"
+          },
+          {
+            "title": "Angular release policy and current support status",
+            "url": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
+            "archiveUrl": "https://raw.githubusercontent.com/angular/angular/040df751c4552fa6f4c84b03d967111871db598b/adev/src/content/reference/releases.md",
+            "archivedAt": "2026-12-02",
+            "accessedAt": "2026-12-09"
+          },
+          {
+            "title": "Angular Update Guide",
+            "url": "https://angular.dev/update-guide",
+            "archiveUrl": "https://web.archive.org/web/20261027235406id_/https://angular.dev/update-guide",
+            "archivedAt": "2026-10-27",
+            "accessedAt": "2026-12-09"
+          },
+          {
+            "title": "Angular supported Node.js versions",
+            "url": "https://angular.dev/reference/versions",
+            "archiveUrl": "https://web.archive.org/web/20261203195133id_/https://angular.dev/reference/versions",
+            "archivedAt": "2026-12-03",
+            "accessedAt": "2026-12-09"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-10-21",
+          "reviewedAt": "2026-12-09",
+          "reviewer": "ebb-gates@5",
+          "method": "manual"
+        }
+      },
+      {
+        "id": "npm.framework.angular.angular.router.20.support",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/%40angular/router",
+        "vers": "vers:npm/>=20.0.0-0|<21.0.0-0",
+        "event": "end-of-support",
+        "title": "@angular/router 20 upstream LTS ended",
+        "summary": "Angular 20 upstream LTS has ended for this package.",
+        "severity": "high",
+        "deadline": "2026-11-28",
+        "sources": [
+          {
+            "title": "Angular v21 historical release schedule",
+            "url": "https://v21.angular.dev/reference/releases",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/5e88749e96ad38afdcb0d4a269c001e83cf7b5f89f0f5e34ef999c893333588a-851d0e0caf518217c22c4f567d6cd90fd9187adaac39b50980035a262c6b74f4",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Angular current support status",
+            "url": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/d726d3e445f989c1751672a0c0fc9e04f19fdaef818f844012e0a76e99b110b8-81d80413b235720714c6c636626103265194aa79317e8480b514c9372f63b351",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Angular Core 20.3.0 published npm manifest",
+            "url": "https://unpkg.com/@angular/core@20.3.0/package.json",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/678d8d018f5475af82499052a47168a7e087e9ffa946c6ae84d4134d01ab1569-8b327136d3946cfcaa8af3f1c72e7702f792d4df50c9cb7da90cf19ff385f244",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "angular",
+          "line": "20",
+          "primary": "pkg:npm/%40angular/core"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/%40angular/router",
+      "version": "21.0.0",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "no-match",
+      "event": null,
+      "deadline": null,
+      "matchedRuleIds": []
+    },
+    "schemes": [
+      "npm"
+    ]
+  },
+  {
+    "id": "framework-independent-package-has-no-data",
+    "spec": [
+      "ELF-MATCH-01",
+      "ELF-MATCH-02",
+      "ELF-MATCH-07"
+    ],
+    "rules": [
+      {
+        "id": "npm.package.angular.core.v20.scheduled-end-of-life",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/%40angular/core",
+        "vers": "vers:npm/>=20.0.0-0|<21.0.0-0",
+        "event": "end-of-support",
+        "title": "Angular 20 long-term support ended on 2026-11-28",
+        "summary": "Angular lists November 28, 2026 as the end of long-term support for Angular 20. The current Angular release policy lists v20 among the unsupported releases.",
+        "severity": "low",
+        "deadline": "2026-11-28",
+        "sources": [
+          {
+            "title": "Angular v21 release policy and historical Angular v20 schedule",
+            "url": "https://v21.angular.dev/reference/releases",
+            "archiveUrl": "https://web.archive.org/web/20260722015055id_/https://v21.angular.dev/reference/releases",
+            "archivedAt": "2026-07-22",
+            "accessedAt": "2026-12-09"
+          },
+          {
+            "title": "Angular release policy and current support status",
+            "url": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
+            "archiveUrl": "https://raw.githubusercontent.com/angular/angular/040df751c4552fa6f4c84b03d967111871db598b/adev/src/content/reference/releases.md",
+            "archivedAt": "2026-12-02",
+            "accessedAt": "2026-12-09"
+          },
+          {
+            "title": "Angular Update Guide",
+            "url": "https://angular.dev/update-guide",
+            "archiveUrl": "https://web.archive.org/web/20261027235406id_/https://angular.dev/update-guide",
+            "archivedAt": "2026-10-27",
+            "accessedAt": "2026-12-09"
+          },
+          {
+            "title": "Angular supported Node.js versions",
+            "url": "https://angular.dev/reference/versions",
+            "archiveUrl": "https://web.archive.org/web/20261203195133id_/https://angular.dev/reference/versions",
+            "archivedAt": "2026-12-03",
+            "accessedAt": "2026-12-09"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-10-21",
+          "reviewedAt": "2026-12-09",
+          "reviewer": "ebb-gates@5",
+          "method": "manual"
+        }
+      },
+      {
+        "id": "npm.framework.angular.angular.router.20.support",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/%40angular/router",
+        "vers": "vers:npm/>=20.0.0-0|<21.0.0-0",
+        "event": "end-of-support",
+        "title": "@angular/router 20 upstream LTS ended",
+        "summary": "Angular 20 upstream LTS has ended for this package.",
+        "severity": "high",
+        "deadline": "2026-11-28",
+        "sources": [
+          {
+            "title": "Angular v21 historical release schedule",
+            "url": "https://v21.angular.dev/reference/releases",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/5e88749e96ad38afdcb0d4a269c001e83cf7b5f89f0f5e34ef999c893333588a-851d0e0caf518217c22c4f567d6cd90fd9187adaac39b50980035a262c6b74f4",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Angular current support status",
+            "url": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/d726d3e445f989c1751672a0c0fc9e04f19fdaef818f844012e0a76e99b110b8-81d80413b235720714c6c636626103265194aa79317e8480b514c9372f63b351",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Angular Core 20.3.0 published npm manifest",
+            "url": "https://unpkg.com/@angular/core@20.3.0/package.json",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/678d8d018f5475af82499052a47168a7e087e9ffa946c6ae84d4134d01ab1569-8b327136d3946cfcaa8af3f1c72e7702f792d4df50c9cb7da90cf19ff385f244",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "angular",
+          "line": "20",
+          "primary": "pkg:npm/%40angular/core"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/angularjs-slider",
+      "version": "7.0.0",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "unknown",
+      "event": null,
+      "deadline": null,
+      "matchedRuleIds": []
+    },
+    "schemes": [
+      "npm"
+    ]
+  },
+  {
+    "id": "framework-spring-framework-primary",
+    "spec": [
+      "ELF-MATCH-01",
+      "ELF-MATCH-02",
+      "ELF-MATCH-07"
+    ],
+    "rules": [
+      {
+        "id": "java.framework.spring-framework.org.springframework.spring-core.5.3.support",
+        "ecosystem": "java",
+        "purl": "pkg:maven/org.springframework/spring-core",
+        "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+        "event": "end-of-support",
+        "title": "org.springframework/spring-core 5.3 open-source support ended",
+        "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+        "severity": "high",
+        "deadline": "2024-08-31",
+        "sources": [
+          {
+            "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+            "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Spring Framework 5.3.39 published BOM",
+            "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "spring-framework",
+          "line": "5.3",
+          "primary": "pkg:maven/org.springframework/spring-core"
+        }
+      },
+      {
+        "id": "java.framework.spring-framework.org.springframework.spring-context.5.3.support",
+        "ecosystem": "java",
+        "purl": "pkg:maven/org.springframework/spring-context",
+        "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+        "event": "end-of-support",
+        "title": "org.springframework/spring-context 5.3 open-source support ended",
+        "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+        "severity": "high",
+        "deadline": "2024-08-31",
+        "sources": [
+          {
+            "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+            "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Spring Framework 5.3.39 published BOM",
+            "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "spring-framework",
+          "line": "5.3",
+          "primary": "pkg:maven/org.springframework/spring-core"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:maven/org.springframework/spring-core",
+      "version": "5.3.39",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-support",
+      "deadline": "2024-08-31",
+      "matchedRuleIds": [
+        "java.framework.spring-framework.org.springframework.spring-core.5.3.support"
+      ]
+    },
+    "schemes": [
+      "maven"
+    ]
+  },
+  {
+    "id": "framework-spring-framework-member",
+    "spec": [
+      "ELF-MATCH-01",
+      "ELF-MATCH-02",
+      "ELF-MATCH-07"
+    ],
+    "rules": [
+      {
+        "id": "java.framework.spring-framework.org.springframework.spring-core.5.3.support",
+        "ecosystem": "java",
+        "purl": "pkg:maven/org.springframework/spring-core",
+        "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+        "event": "end-of-support",
+        "title": "org.springframework/spring-core 5.3 open-source support ended",
+        "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+        "severity": "high",
+        "deadline": "2024-08-31",
+        "sources": [
+          {
+            "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+            "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Spring Framework 5.3.39 published BOM",
+            "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "spring-framework",
+          "line": "5.3",
+          "primary": "pkg:maven/org.springframework/spring-core"
+        }
+      },
+      {
+        "id": "java.framework.spring-framework.org.springframework.spring-context.5.3.support",
+        "ecosystem": "java",
+        "purl": "pkg:maven/org.springframework/spring-context",
+        "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+        "event": "end-of-support",
+        "title": "org.springframework/spring-context 5.3 open-source support ended",
+        "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+        "severity": "high",
+        "deadline": "2024-08-31",
+        "sources": [
+          {
+            "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+            "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Spring Framework 5.3.39 published BOM",
+            "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "spring-framework",
+          "line": "5.3",
+          "primary": "pkg:maven/org.springframework/spring-core"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:maven/org.springframework/spring-context",
+      "version": "5.3.39",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-support",
+      "deadline": "2024-08-31",
+      "matchedRuleIds": [
+        "java.framework.spring-framework.org.springframework.spring-context.5.3.support"
+      ]
+    },
+    "schemes": [
+      "maven"
+    ]
+  },
+  {
+    "id": "framework-laravel-primary",
+    "spec": [
+      "ELF-MATCH-01",
+      "ELF-MATCH-02",
+      "ELF-MATCH-07"
+    ],
+    "rules": [
+      {
+        "id": "php.framework.laravel.laravel.framework.8.support",
+        "ecosystem": "php",
+        "purl": "pkg:composer/laravel/framework",
+        "vers": "vers:composer/>=8.0.0|<9.0.0-0",
+        "event": "end-of-support",
+        "title": "laravel/framework 8 upstream security support ended",
+        "summary": "Laravel 8 upstream security support has ended for this package.",
+        "severity": "high",
+        "deadline": "2023-01-24",
+        "sources": [
+          {
+            "title": "Laravel 8 security support table",
+            "url": "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/fdc9dd5ffc2197a9ef43c9874c2522ef7cb3a3a59d189291f8589ee977eb5a1e-41e7d72a9c83209a013bd8ea388113985666695a38a546c109e2f6f7f22ca4e5",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Laravel 8.83.0 Composer manifest",
+            "url": "https://raw.githubusercontent.com/laravel/framework/v8.83.0/composer.json",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/d8116585fb283f5a26645061e90534141d1ab16709a386e4ce4f970e8b170c4c-90f39add21f87447adf452de764dcf30c139cbf40415444e894cc28e9862e098",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "laravel",
+          "line": "8",
+          "primary": "pkg:composer/laravel/framework"
+        }
+      },
+      {
+        "id": "php.framework.laravel.illuminate.database.8.support",
+        "ecosystem": "php",
+        "purl": "pkg:composer/illuminate/database",
+        "vers": "vers:composer/>=8.0.0|<9.0.0-0",
+        "event": "end-of-support",
+        "title": "illuminate/database 8 upstream security support ended",
+        "summary": "Laravel 8 upstream security support has ended for this package.",
+        "severity": "high",
+        "deadline": "2023-01-24",
+        "sources": [
+          {
+            "title": "Laravel 8 security support table",
+            "url": "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/fdc9dd5ffc2197a9ef43c9874c2522ef7cb3a3a59d189291f8589ee977eb5a1e-41e7d72a9c83209a013bd8ea388113985666695a38a546c109e2f6f7f22ca4e5",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Laravel 8.83.0 Composer manifest",
+            "url": "https://raw.githubusercontent.com/laravel/framework/v8.83.0/composer.json",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/d8116585fb283f5a26645061e90534141d1ab16709a386e4ce4f970e8b170c4c-90f39add21f87447adf452de764dcf30c139cbf40415444e894cc28e9862e098",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "laravel",
+          "line": "8",
+          "primary": "pkg:composer/laravel/framework"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:composer/laravel/framework",
+      "version": "8.83.0",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-support",
+      "deadline": "2023-01-24",
+      "matchedRuleIds": [
+        "php.framework.laravel.laravel.framework.8.support"
+      ]
+    },
+    "schemes": [
+      "composer"
+    ]
+  },
+  {
+    "id": "framework-laravel-member",
+    "spec": [
+      "ELF-MATCH-01",
+      "ELF-MATCH-02",
+      "ELF-MATCH-07"
+    ],
+    "rules": [
+      {
+        "id": "php.framework.laravel.laravel.framework.8.support",
+        "ecosystem": "php",
+        "purl": "pkg:composer/laravel/framework",
+        "vers": "vers:composer/>=8.0.0|<9.0.0-0",
+        "event": "end-of-support",
+        "title": "laravel/framework 8 upstream security support ended",
+        "summary": "Laravel 8 upstream security support has ended for this package.",
+        "severity": "high",
+        "deadline": "2023-01-24",
+        "sources": [
+          {
+            "title": "Laravel 8 security support table",
+            "url": "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/fdc9dd5ffc2197a9ef43c9874c2522ef7cb3a3a59d189291f8589ee977eb5a1e-41e7d72a9c83209a013bd8ea388113985666695a38a546c109e2f6f7f22ca4e5",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Laravel 8.83.0 Composer manifest",
+            "url": "https://raw.githubusercontent.com/laravel/framework/v8.83.0/composer.json",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/d8116585fb283f5a26645061e90534141d1ab16709a386e4ce4f970e8b170c4c-90f39add21f87447adf452de764dcf30c139cbf40415444e894cc28e9862e098",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "laravel",
+          "line": "8",
+          "primary": "pkg:composer/laravel/framework"
+        }
+      },
+      {
+        "id": "php.framework.laravel.illuminate.database.8.support",
+        "ecosystem": "php",
+        "purl": "pkg:composer/illuminate/database",
+        "vers": "vers:composer/>=8.0.0|<9.0.0-0",
+        "event": "end-of-support",
+        "title": "illuminate/database 8 upstream security support ended",
+        "summary": "Laravel 8 upstream security support has ended for this package.",
+        "severity": "high",
+        "deadline": "2023-01-24",
+        "sources": [
+          {
+            "title": "Laravel 8 security support table",
+            "url": "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/fdc9dd5ffc2197a9ef43c9874c2522ef7cb3a3a59d189291f8589ee977eb5a1e-41e7d72a9c83209a013bd8ea388113985666695a38a546c109e2f6f7f22ca4e5",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Laravel 8.83.0 Composer manifest",
+            "url": "https://raw.githubusercontent.com/laravel/framework/v8.83.0/composer.json",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/d8116585fb283f5a26645061e90534141d1ab16709a386e4ce4f970e8b170c4c-90f39add21f87447adf452de764dcf30c139cbf40415444e894cc28e9862e098",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "laravel",
+          "line": "8",
+          "primary": "pkg:composer/laravel/framework"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:composer/illuminate/database",
+      "version": "8.83.0",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-support",
+      "deadline": "2023-01-24",
+      "matchedRuleIds": [
+        "php.framework.laravel.illuminate.database.8.support"
+      ]
+    },
+    "schemes": [
+      "composer"
+    ]
+  },
+  {
+    "id": "framework-rails-primary",
+    "spec": [
+      "ELF-MATCH-01",
+      "ELF-MATCH-02",
+      "ELF-MATCH-07"
+    ],
+    "rules": [
+      {
+        "id": "ruby.framework.rails.rails.6.0.support",
+        "ecosystem": "ruby",
+        "purl": "pkg:gem/rails",
+        "vers": "vers:gem/>=6.0.0|<6.1.0.a",
+        "event": "end-of-support",
+        "title": "rails 6.0 upstream security support ended",
+        "summary": "Rails 6.0 upstream security support has ended for this package.",
+        "severity": "high",
+        "sources": [
+          {
+            "title": "Rails maintenance policy when 7.1 development started",
+            "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/01f1eb64630673b487a4f5ad5e4fba2267810b2009ab7f6d9ecaf1731703cb00-9343149d1efc07fdd4298802f6a48cb5402fe28a509fab73dfef79047b5294b9",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Rails maintenance policy before 7.1 development",
+            "url": "https://raw.githubusercontent.com/rails/rails/1b455e2e9d6937d4107e19cb32e2f98aa08886b9/guides/source/maintenance_policy.md",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/a94ce5826859baaa96d85b59e585c629a6b270c8dfb301665979d6dc0893c931-13cbb0baf94f7ba790e71374bed3897def7ecb75efdd6d5106e36f77d4d9316b",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Rails 6.0.0 gem specification",
+            "url": "https://raw.githubusercontent.com/rails/rails/v6.0.0/rails.gemspec",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/a6fb524319cec2f499d79064c91054259d40c1ccf998915dc277b37cf6012e00-2ca9e9f11e4e7cf76cb6c8bbcd370590de98b880b81f7b6c29166d685e8e25b1",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "rails",
+          "line": "6.0",
+          "primary": "pkg:gem/rails"
+        }
+      },
+      {
+        "id": "ruby.framework.rails.activerecord.6.0.support",
+        "ecosystem": "ruby",
+        "purl": "pkg:gem/activerecord",
+        "vers": "vers:gem/>=6.0.0|<6.1.0.a",
+        "event": "end-of-support",
+        "title": "activerecord 6.0 upstream security support ended",
+        "summary": "Rails 6.0 upstream security support has ended for this package.",
+        "severity": "high",
+        "sources": [
+          {
+            "title": "Rails maintenance policy when 7.1 development started",
+            "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/01f1eb64630673b487a4f5ad5e4fba2267810b2009ab7f6d9ecaf1731703cb00-9343149d1efc07fdd4298802f6a48cb5402fe28a509fab73dfef79047b5294b9",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Rails maintenance policy before 7.1 development",
+            "url": "https://raw.githubusercontent.com/rails/rails/1b455e2e9d6937d4107e19cb32e2f98aa08886b9/guides/source/maintenance_policy.md",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/a94ce5826859baaa96d85b59e585c629a6b270c8dfb301665979d6dc0893c931-13cbb0baf94f7ba790e71374bed3897def7ecb75efdd6d5106e36f77d4d9316b",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Rails 6.0.0 gem specification",
+            "url": "https://raw.githubusercontent.com/rails/rails/v6.0.0/rails.gemspec",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/a6fb524319cec2f499d79064c91054259d40c1ccf998915dc277b37cf6012e00-2ca9e9f11e4e7cf76cb6c8bbcd370590de98b880b81f7b6c29166d685e8e25b1",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "rails",
+          "line": "6.0",
+          "primary": "pkg:gem/rails"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:gem/rails",
+      "version": "6.0.0",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-support",
+      "deadline": null,
+      "matchedRuleIds": [
+        "ruby.framework.rails.rails.6.0.support"
+      ]
+    },
+    "schemes": [
+      "gem"
+    ]
+  },
+  {
+    "id": "framework-rails-member",
+    "spec": [
+      "ELF-MATCH-01",
+      "ELF-MATCH-02",
+      "ELF-MATCH-07"
+    ],
+    "rules": [
+      {
+        "id": "ruby.framework.rails.rails.6.0.support",
+        "ecosystem": "ruby",
+        "purl": "pkg:gem/rails",
+        "vers": "vers:gem/>=6.0.0|<6.1.0.a",
+        "event": "end-of-support",
+        "title": "rails 6.0 upstream security support ended",
+        "summary": "Rails 6.0 upstream security support has ended for this package.",
+        "severity": "high",
+        "sources": [
+          {
+            "title": "Rails maintenance policy when 7.1 development started",
+            "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/01f1eb64630673b487a4f5ad5e4fba2267810b2009ab7f6d9ecaf1731703cb00-9343149d1efc07fdd4298802f6a48cb5402fe28a509fab73dfef79047b5294b9",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Rails maintenance policy before 7.1 development",
+            "url": "https://raw.githubusercontent.com/rails/rails/1b455e2e9d6937d4107e19cb32e2f98aa08886b9/guides/source/maintenance_policy.md",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/a94ce5826859baaa96d85b59e585c629a6b270c8dfb301665979d6dc0893c931-13cbb0baf94f7ba790e71374bed3897def7ecb75efdd6d5106e36f77d4d9316b",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Rails 6.0.0 gem specification",
+            "url": "https://raw.githubusercontent.com/rails/rails/v6.0.0/rails.gemspec",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/a6fb524319cec2f499d79064c91054259d40c1ccf998915dc277b37cf6012e00-2ca9e9f11e4e7cf76cb6c8bbcd370590de98b880b81f7b6c29166d685e8e25b1",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "rails",
+          "line": "6.0",
+          "primary": "pkg:gem/rails"
+        }
+      },
+      {
+        "id": "ruby.framework.rails.activerecord.6.0.support",
+        "ecosystem": "ruby",
+        "purl": "pkg:gem/activerecord",
+        "vers": "vers:gem/>=6.0.0|<6.1.0.a",
+        "event": "end-of-support",
+        "title": "activerecord 6.0 upstream security support ended",
+        "summary": "Rails 6.0 upstream security support has ended for this package.",
+        "severity": "high",
+        "sources": [
+          {
+            "title": "Rails maintenance policy when 7.1 development started",
+            "url": "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/01f1eb64630673b487a4f5ad5e4fba2267810b2009ab7f6d9ecaf1731703cb00-9343149d1efc07fdd4298802f6a48cb5402fe28a509fab73dfef79047b5294b9",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Rails maintenance policy before 7.1 development",
+            "url": "https://raw.githubusercontent.com/rails/rails/1b455e2e9d6937d4107e19cb32e2f98aa08886b9/guides/source/maintenance_policy.md",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/a94ce5826859baaa96d85b59e585c629a6b270c8dfb301665979d6dc0893c931-13cbb0baf94f7ba790e71374bed3897def7ecb75efdd6d5106e36f77d4d9316b",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Rails 6.0.0 gem specification",
+            "url": "https://raw.githubusercontent.com/rails/rails/v6.0.0/rails.gemspec",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/a6fb524319cec2f499d79064c91054259d40c1ccf998915dc277b37cf6012e00-2ca9e9f11e4e7cf76cb6c8bbcd370590de98b880b81f7b6c29166d685e8e25b1",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "rails",
+          "line": "6.0",
+          "primary": "pkg:gem/rails"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:gem/activerecord",
+      "version": "6.0.0",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-support",
+      "deadline": null,
+      "matchedRuleIds": [
+        "ruby.framework.rails.activerecord.6.0.support"
+      ]
+    },
+    "schemes": [
+      "gem"
+    ]
+  },
+  {
+    "id": "framework-symfony-primary",
+    "spec": [
+      "ELF-MATCH-01",
+      "ELF-MATCH-02",
+      "ELF-MATCH-07"
+    ],
+    "rules": [
+      {
+        "id": "php.framework.symfony.symfony.symfony.7.2.support",
+        "ecosystem": "php",
+        "purl": "pkg:composer/symfony/symfony",
+        "vers": "vers:composer/>=7.2.0|<7.3.0-0",
+        "event": "end-of-support",
+        "title": "symfony/symfony 7.2 upstream security support ended",
+        "summary": "Symfony 7.2 upstream security support has ended for this package.",
+        "severity": "high",
+        "deadline": "2025-07-31",
+        "endOfLifeMonth": "2025-07",
+        "sources": [
+          {
+            "title": "Symfony 7.2 release status JSON",
+            "url": "https://symfony.com/releases/7.2.json",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1ad7d8e9ec5fe6663a142e233f726d9c3547b128d85ae99879fb23800ad3a4e6-5d24c9f81db9649849be62d42a91904c8bed6d3cf57d37c7d8b1b63fce6a996c",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Symfony 7.2.9 Composer manifest",
+            "url": "https://raw.githubusercontent.com/symfony/symfony/v7.2.9/composer.json",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/b56ae0b8de645cc23cfd39af6de748ea5de491a6cb61ac04fb1a814b970dad76-dfa6f1dc1dbc55b5bb61a008729408aed0b23fdb67068ce6145f35aedb514bd6",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "symfony",
+          "line": "7.2",
+          "primary": "pkg:composer/symfony/symfony"
+        }
+      },
+      {
+        "id": "php.framework.symfony.symfony.console.7.2.support",
+        "ecosystem": "php",
+        "purl": "pkg:composer/symfony/console",
+        "vers": "vers:composer/>=7.2.0|<7.3.0-0",
+        "event": "end-of-support",
+        "title": "symfony/console 7.2 upstream security support ended",
+        "summary": "Symfony 7.2 upstream security support has ended for this package.",
+        "severity": "high",
+        "deadline": "2025-07-31",
+        "endOfLifeMonth": "2025-07",
+        "sources": [
+          {
+            "title": "Symfony 7.2 release status JSON",
+            "url": "https://symfony.com/releases/7.2.json",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1ad7d8e9ec5fe6663a142e233f726d9c3547b128d85ae99879fb23800ad3a4e6-5d24c9f81db9649849be62d42a91904c8bed6d3cf57d37c7d8b1b63fce6a996c",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Symfony 7.2.9 Composer manifest",
+            "url": "https://raw.githubusercontent.com/symfony/symfony/v7.2.9/composer.json",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/b56ae0b8de645cc23cfd39af6de748ea5de491a6cb61ac04fb1a814b970dad76-dfa6f1dc1dbc55b5bb61a008729408aed0b23fdb67068ce6145f35aedb514bd6",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "symfony",
+          "line": "7.2",
+          "primary": "pkg:composer/symfony/symfony"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "7.2.9",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-support",
+      "deadline": "2025-07-31",
+      "matchedRuleIds": [
+        "php.framework.symfony.symfony.symfony.7.2.support"
+      ]
+    },
+    "schemes": [
+      "composer"
+    ]
+  },
+  {
+    "id": "framework-symfony-member",
+    "spec": [
+      "ELF-MATCH-01",
+      "ELF-MATCH-02",
+      "ELF-MATCH-07"
+    ],
+    "rules": [
+      {
+        "id": "php.framework.symfony.symfony.symfony.7.2.support",
+        "ecosystem": "php",
+        "purl": "pkg:composer/symfony/symfony",
+        "vers": "vers:composer/>=7.2.0|<7.3.0-0",
+        "event": "end-of-support",
+        "title": "symfony/symfony 7.2 upstream security support ended",
+        "summary": "Symfony 7.2 upstream security support has ended for this package.",
+        "severity": "high",
+        "deadline": "2025-07-31",
+        "endOfLifeMonth": "2025-07",
+        "sources": [
+          {
+            "title": "Symfony 7.2 release status JSON",
+            "url": "https://symfony.com/releases/7.2.json",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1ad7d8e9ec5fe6663a142e233f726d9c3547b128d85ae99879fb23800ad3a4e6-5d24c9f81db9649849be62d42a91904c8bed6d3cf57d37c7d8b1b63fce6a996c",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Symfony 7.2.9 Composer manifest",
+            "url": "https://raw.githubusercontent.com/symfony/symfony/v7.2.9/composer.json",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/b56ae0b8de645cc23cfd39af6de748ea5de491a6cb61ac04fb1a814b970dad76-dfa6f1dc1dbc55b5bb61a008729408aed0b23fdb67068ce6145f35aedb514bd6",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "symfony",
+          "line": "7.2",
+          "primary": "pkg:composer/symfony/symfony"
+        }
+      },
+      {
+        "id": "php.framework.symfony.symfony.console.7.2.support",
+        "ecosystem": "php",
+        "purl": "pkg:composer/symfony/console",
+        "vers": "vers:composer/>=7.2.0|<7.3.0-0",
+        "event": "end-of-support",
+        "title": "symfony/console 7.2 upstream security support ended",
+        "summary": "Symfony 7.2 upstream security support has ended for this package.",
+        "severity": "high",
+        "deadline": "2025-07-31",
+        "endOfLifeMonth": "2025-07",
+        "sources": [
+          {
+            "title": "Symfony 7.2 release status JSON",
+            "url": "https://symfony.com/releases/7.2.json",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1ad7d8e9ec5fe6663a142e233f726d9c3547b128d85ae99879fb23800ad3a4e6-5d24c9f81db9649849be62d42a91904c8bed6d3cf57d37c7d8b1b63fce6a996c",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Symfony 7.2.9 Composer manifest",
+            "url": "https://raw.githubusercontent.com/symfony/symfony/v7.2.9/composer.json",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/b56ae0b8de645cc23cfd39af6de748ea5de491a6cb61ac04fb1a814b970dad76-dfa6f1dc1dbc55b5bb61a008729408aed0b23fdb67068ce6145f35aedb514bd6",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "symfony",
+          "line": "7.2",
+          "primary": "pkg:composer/symfony/symfony"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:composer/symfony/console",
+      "version": "7.2.9",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-support",
+      "deadline": "2025-07-31",
+      "matchedRuleIds": [
+        "php.framework.symfony.symfony.console.7.2.support"
+      ]
+    },
+    "schemes": [
+      "composer"
+    ]
+  },
+  {
+    "id": "framework-electron-primary",
+    "spec": [
+      "ELF-MATCH-01",
+      "ELF-MATCH-02",
+      "ELF-MATCH-07"
+    ],
+    "rules": [
+      {
+        "id": "npm.framework.electron.electron.30.support",
+        "ecosystem": "npm",
+        "purl": "pkg:npm/electron",
+        "vers": "vers:npm/>=30.0.0|<31.0.0-0",
+        "event": "end-of-life",
+        "title": "electron 30 upstream support ended",
+        "summary": "Electron 30 upstream support has ended for this package.",
+        "severity": "high",
+        "deadline": "2024-10-14",
+        "sources": [
+          {
+            "title": "Electron release schedule",
+            "url": "https://releases.electronjs.org/schedule",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "electron",
+          "line": "30",
+          "primary": "pkg:npm/electron"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:npm/electron",
+      "version": "30.0.0",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-life",
+      "deadline": "2024-10-14",
+      "matchedRuleIds": [
+        "npm.framework.electron.electron.30.support"
+      ]
+    },
+    "schemes": [
+      "npm"
+    ]
+  },
+  {
+    "id": "framework-quarkus-primary",
+    "spec": [
+      "ELF-MATCH-01",
+      "ELF-MATCH-02",
+      "ELF-MATCH-07"
+    ],
+    "rules": [
+      {
+        "id": "java.framework.quarkus.io.quarkus.quarkus-core.3.8.support",
+        "ecosystem": "java",
+        "purl": "pkg:maven/io.quarkus/quarkus-core",
+        "vers": "vers:maven/>=3.8.0|<3.9.0-alpha",
+        "event": "end-of-support",
+        "title": "io.quarkus/quarkus-core 3.8 community maintenance ended",
+        "summary": "Quarkus 3.8 community maintenance has ended for this package.",
+        "severity": "high",
+        "deadline": "2025-02-28",
+        "sources": [
+          {
+            "title": "Quarkus community end-of-life releases",
+            "url": "https://quarkus.io/eol/",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/80d8781a77df46fcd677e08af87cc97f165a12aed7bf75c7eff8f1d471d7e1f8-70343bd06121f25b49756e977bf1a89e5e6f15b19cfec6366cdae04860a3aee7",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Quarkus 3.8.6.1 published BOM",
+            "url": "https://repo.maven.apache.org/maven2/io/quarkus/quarkus-bom/3.8.6.1/quarkus-bom-3.8.6.1.pom",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/c7054d855dd35a4ca12558469787e1bfdbff5167c8c27945bf415ea272a36f1c-97557dad106934ba50f7fd411bc04426a4f9b2c9311b1eed7c688831be64770b",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "quarkus",
+          "line": "3.8",
+          "primary": "pkg:maven/io.quarkus/quarkus-core"
+        }
+      },
+      {
+        "id": "java.framework.quarkus.io.quarkus.quarkus-arc.3.8.support",
+        "ecosystem": "java",
+        "purl": "pkg:maven/io.quarkus/quarkus-arc",
+        "vers": "vers:maven/>=3.8.0|<3.9.0-alpha",
+        "event": "end-of-support",
+        "title": "io.quarkus/quarkus-arc 3.8 community maintenance ended",
+        "summary": "Quarkus 3.8 community maintenance has ended for this package.",
+        "severity": "high",
+        "deadline": "2025-02-28",
+        "sources": [
+          {
+            "title": "Quarkus community end-of-life releases",
+            "url": "https://quarkus.io/eol/",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/80d8781a77df46fcd677e08af87cc97f165a12aed7bf75c7eff8f1d471d7e1f8-70343bd06121f25b49756e977bf1a89e5e6f15b19cfec6366cdae04860a3aee7",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Quarkus 3.8.6.1 published BOM",
+            "url": "https://repo.maven.apache.org/maven2/io/quarkus/quarkus-bom/3.8.6.1/quarkus-bom-3.8.6.1.pom",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/c7054d855dd35a4ca12558469787e1bfdbff5167c8c27945bf415ea272a36f1c-97557dad106934ba50f7fd411bc04426a4f9b2c9311b1eed7c688831be64770b",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "quarkus",
+          "line": "3.8",
+          "primary": "pkg:maven/io.quarkus/quarkus-core"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.8.6.1",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-support",
+      "deadline": "2025-02-28",
+      "matchedRuleIds": [
+        "java.framework.quarkus.io.quarkus.quarkus-core.3.8.support"
+      ]
+    },
+    "schemes": [
+      "maven"
+    ]
+  },
+  {
+    "id": "framework-quarkus-member",
+    "spec": [
+      "ELF-MATCH-01",
+      "ELF-MATCH-02",
+      "ELF-MATCH-07"
+    ],
+    "rules": [
+      {
+        "id": "java.framework.quarkus.io.quarkus.quarkus-core.3.8.support",
+        "ecosystem": "java",
+        "purl": "pkg:maven/io.quarkus/quarkus-core",
+        "vers": "vers:maven/>=3.8.0|<3.9.0-alpha",
+        "event": "end-of-support",
+        "title": "io.quarkus/quarkus-core 3.8 community maintenance ended",
+        "summary": "Quarkus 3.8 community maintenance has ended for this package.",
+        "severity": "high",
+        "deadline": "2025-02-28",
+        "sources": [
+          {
+            "title": "Quarkus community end-of-life releases",
+            "url": "https://quarkus.io/eol/",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/80d8781a77df46fcd677e08af87cc97f165a12aed7bf75c7eff8f1d471d7e1f8-70343bd06121f25b49756e977bf1a89e5e6f15b19cfec6366cdae04860a3aee7",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Quarkus 3.8.6.1 published BOM",
+            "url": "https://repo.maven.apache.org/maven2/io/quarkus/quarkus-bom/3.8.6.1/quarkus-bom-3.8.6.1.pom",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/c7054d855dd35a4ca12558469787e1bfdbff5167c8c27945bf415ea272a36f1c-97557dad106934ba50f7fd411bc04426a4f9b2c9311b1eed7c688831be64770b",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "quarkus",
+          "line": "3.8",
+          "primary": "pkg:maven/io.quarkus/quarkus-core"
+        }
+      },
+      {
+        "id": "java.framework.quarkus.io.quarkus.quarkus-arc.3.8.support",
+        "ecosystem": "java",
+        "purl": "pkg:maven/io.quarkus/quarkus-arc",
+        "vers": "vers:maven/>=3.8.0|<3.9.0-alpha",
+        "event": "end-of-support",
+        "title": "io.quarkus/quarkus-arc 3.8 community maintenance ended",
+        "summary": "Quarkus 3.8 community maintenance has ended for this package.",
+        "severity": "high",
+        "deadline": "2025-02-28",
+        "sources": [
+          {
+            "title": "Quarkus community end-of-life releases",
+            "url": "https://quarkus.io/eol/",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/80d8781a77df46fcd677e08af87cc97f165a12aed7bf75c7eff8f1d471d7e1f8-70343bd06121f25b49756e977bf1a89e5e6f15b19cfec6366cdae04860a3aee7",
+            "archivedAt": "2026-12-20"
+          },
+          {
+            "title": "Quarkus 3.8.6.1 published BOM",
+            "url": "https://repo.maven.apache.org/maven2/io/quarkus/quarkus-bom/3.8.6.1/quarkus-bom-3.8.6.1.pom",
+            "accessedAt": "2026-12-20",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/c7054d855dd35a4ca12558469787e1bfdbff5167c8c27945bf415ea272a36f1c-97557dad106934ba50f7fd411bc04426a4f9b2c9311b1eed7c688831be64770b",
+            "archivedAt": "2026-12-20"
+          }
+        ],
+        "provenance": {
+          "observedAt": "2026-12-20",
+          "reviewedAt": "2026-12-20",
+          "reviewer": "ebb-gates@25",
+          "method": "manual"
+        },
+        "x-framework-family": {
+          "id": "quarkus",
+          "line": "3.8",
+          "primary": "pkg:maven/io.quarkus/quarkus-core"
+        }
+      }
+    ],
+    "query": {
+      "purl": "pkg:maven/io.quarkus/quarkus-arc",
+      "version": "3.8.6.1",
+      "asOf": "2026-12-20"
+    },
+    "expected": {
+      "status": "affected",
+      "event": "end-of-support",
+      "deadline": "2025-02-28",
+      "matchedRuleIds": [
+        "java.framework.quarkus.io.quarkus.quarkus-arc.3.8.support"
+      ]
+    },
+    "schemes": [
+      "maven"
+    ]
+  }
+]

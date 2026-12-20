@@ -43,6 +43,14 @@ In the reviewed alias profile, a matching rule for the queried identity takes pr
 
 A consumer MUST report one of three coverage outcomes for each evaluation: `affected` when one or more rules match, `not-affected` when the component has rules and none matches the version, and `no-data` when the component has no known rules. A consumer MUST give `no-data` a representation that differs from `not-affected`, such as a distinct status or a coverage field. A consumer MUST NOT change the meaning of an established status without announcing the change at least one release in advance. For example, a known Go version outside every rule is `not-affected`, and `pkg:npm/ebb-spec-unknown-example` is `no-data`.
 
+## Co-versioned framework packages
+
+A framework family shares a release line when the maintainer publishes package-level evidence of coordinated versions. Examples include a Spring Framework BOM, the Rails gem's exact-version dependencies, and a Composer manifest that lists replacements as `self.version`.
+
+Ebb publishes one rule per affected package and release line. Each rule carries that package's own canonical PURL and VERS, the framework lifecycle source, and the maintainer evidence for package membership. New family rules carry the optional `x-framework-family` object with the family identifier (`id`), release line (`line`), and primary package PURL (`primary`). A primary package can already have an equivalent rule under an established ID. The extension records the relationship for displays and review. Matching follows ELF-MATCH-01 and ELF-MATCH-02 using the rule's own PURL and VERS. A family relationship confers no alias, dependency traversal, or coverage outside the evidenced range.
+
+Projects using a shared scope, independent first-party tools, and downstream distributions retain their own lifecycle. A known member outside its stored range is `not-affected` when no other rule applies. A component with no applicable identity has `no-data`. Neither result establishes vendor support. The [framework coverage inventory](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/frameworks.json) lists the evidenced lines, packages, and source gaps.
+
 ## Conformance examples
 
 The examples use the current repository's rules. Each cites the requirement it exercises.

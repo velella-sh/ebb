@@ -1844,6 +1844,13 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/frameworks.ts",
+      "callers": ["tools/importers/manifest.ts", "tools/rule-checks/machine/vendor-feed.ts"],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/freshness.ts",
       "callers": [
         ".github/workflows/sources.yml",
