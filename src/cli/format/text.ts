@@ -1,5 +1,6 @@
 import type { CheckResult, CheckMatch } from "../../check.js";
 import type { CheckAllResult, CheckAllItem } from "../../check-all.js";
+import { isCpeInput } from "../../cpe.js";
 import type { Forecast } from "../../forecast.js";
 import type { RegistryV2Rule } from "../../registry.js";
 import type { RecentResult } from "../../recent.js";
@@ -27,7 +28,11 @@ export function formatCheckText(
   const lines: string[] = [];
 
   if (result.status === "ok") {
-    lines.push(`${c.green("✓")} ${purl}@${version} is ok`);
+    lines.push(
+      result.coverage === "none" && isCpeInput(purl)
+        ? `${purl}@${version}: no-data`
+        : `${c.green("✓")} ${purl}@${version} is ok`,
+    );
     if (options?.dataStatus) {
       const s = options.dataStatus;
       lines.push(c.dim(`Data: ${s.source} (${s.version}), ${s.ageDays}d old (reviewed ${s.reviewedThrough})`));

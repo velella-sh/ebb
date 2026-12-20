@@ -1,7 +1,7 @@
 import { PurlError } from "../purl.js";
 import { type EolPrediction, predictEol } from "../predict.js";
 import { VersError } from "../vers.js";
-import { type JsonRecord, isRecord, profilePrefix, releaseOf } from "./model.js";
+import { type JsonRecord, type SbomRelease, isRecord, profilePrefix } from "./model.js";
 
 /** Name of the CycloneDX property and the `profile` member of the SPDX statements that carry a prediction. */
 export const predictionProfile = `${profilePrefix}prediction`;
@@ -13,13 +13,11 @@ export const predictionProfile = `${profilePrefix}prediction`;
 export type PredictionWrite = EolPrediction | null | undefined;
 
 export function predictionFor(
-  purl: unknown,
-  version: unknown,
+  identity: SbomRelease | undefined,
   customData: boolean,
   enabled: boolean | undefined,
 ): PredictionWrite {
   if (!enabled) return undefined;
-  const identity = releaseOf(purl, version);
   if (!identity || customData) return null;
   try {
     return predictEol(identity.canonical, identity.release);

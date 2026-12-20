@@ -10,7 +10,7 @@ import { EbbError, type EbbErrorCode } from "./errors.js";
 
 /** One component to judge in a batch passed to {@link checkAll}. */
 export interface CheckAllItem {
-  /** Package URL of the component to evaluate. */
+  /** Package URL, CPE 2.3 identifier, or product name of the component to evaluate. */
   readonly purl: string;
   /** Component version to evaluate. */
   readonly version: string;

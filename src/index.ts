@@ -31,7 +31,7 @@ export {
 export { preload } from "./data/load.js";
 
 /**
- * Judges a package at `version` against the active lifecycle rules without network access.
+ * Judges a PURL, CPE 2.3 identifier, or product name against the active rules without network access.
  * @throws PurlError for an invalid PURL; CheckError for an unknown or ambiguous name.
  * @throws VersError for an invalid version; EbbError for an invalid UTC reference day.
  */
@@ -42,7 +42,7 @@ export function check(purlOrName: string, version: string, options?: CheckOption
  * @deprecated Use `check(purlOrName, version, { asOf })` instead.
  */
 export function check(purlOrName: string, version: string, asOf?: string): CheckResult;
-/** Uses the PURL's version if present, or checks rules that cover every version. */
+/** Uses the PURL or CPE version if present, or checks rules that cover every version. */
 export function check(
   purlOrName: string,
   version?: string,

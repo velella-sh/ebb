@@ -4,7 +4,9 @@ import type { PredictionWrite } from "./predictions.js";
 import {
   type JsonRecord,
   type SbomLifecycle,
+  type SbomRelease,
   type SbomSummary,
+  enrichmentRelease,
   evidenceComment,
   evidenceFor,
   isEbbReference,
@@ -42,8 +44,9 @@ function enrichComponent(
   summary: SbomSummary,
   type: "documentation" | "evidence",
   ebb: SbomLifecycle | undefined,
+  release: SbomRelease | undefined,
 ): void {
-  const evidence = evidenceFor(component, component.purl, component.version, summary, ebb);
+  const evidence = evidenceFor(component, release, summary, ebb);
   const refs = records(component.externalReferences, "externalReferences");
   const profileRefs = refs.filter((ref) => ref.type === type);
   const old = profileRefs.filter((ref) => isEbbReference(ref.url, ref.comment));
@@ -123,11 +126,9 @@ export function enrichCycloneDx(document: JsonRecord, summary: SbomSummary, opti
     components.unshift(document.metadata.component);
 
   for (const component of components) {
-    enrichComponent(component, summary, type, ebb);
-    writePrediction(
-      component,
-      predictionFor(component.purl, component.version, ebb !== undefined, options.predictions),
-    );
+    const release = enrichmentRelease(component.purl, component.version, [component.cpe]);
+    enrichComponent(component, summary, type, ebb, release);
+    writePrediction(component, predictionFor(release, ebb !== undefined, options.predictions));
     for (const child of records(component.components, "components")) components.push(child);
     if (isRecord(component.pedigree)) {
       for (const key of ["ancestors", "descendants", "variants"]) {
