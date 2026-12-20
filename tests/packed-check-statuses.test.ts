@@ -22,6 +22,17 @@ const root = process.argv[2];
 const fields = ["replacement", "replacements", "noSuccessor", "migration", "requires"];
 const seen = new Set();
 const read = (dir,file) => JSON.parse(readFileSync(join(root,dir,file),"utf8"));
+for (const {purl,version,expected} of read("tests/stranded","vectors.json")) {
+  for(const result of [check(purl,version),check(purl),createEbb({ecosystems:["npm","python","php"]}).check(purl,version)]) {
+    assert.deepEqual(result.runtimeSupport,expected.runtimeSupport,purl);
+    assert.equal(result.runtimeStatus,expected.runtimeStatus,purl);
+    assert.equal(result.stranded,expected.stranded,purl);
+  }
+  const before=check(purl,version,"2026-12-19");
+  assert.equal(before.runtimeSupport,undefined);
+  assert.equal(before.status,check(purl,version).status);
+}
+
 const files = readdirSync(join(root,"cases")).filter(file => file.endsWith(".json"));
 const rules = new Map(files.flatMap(file => read("registry",file).rules.map(rule => [rule.id,rule])));
 for (const file of files) {

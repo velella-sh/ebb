@@ -1,3 +1,4 @@
+import { checkRuntimeSupport, loadedRuntimeSupport, type RuntimeSupport } from "./data-update/runtime-support.js";
 /**
  * `createEbb({ ecosystems })`: factory to create a scoped Ebb instance
  * with rules for specific ecosystems only.
@@ -140,6 +141,7 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
   const versionIndex = new Map<string, RegistryV2Rule[]>();
   const fullIndex = new Map<string, RegistryV2Rule[]>();
   const evidenceIndex = new Map<string, UnmaintainedEvidence[]>();
+  const runtimeIndex = new Map<string, RuntimeSupport>();
 
   function indexEvidence(rows: readonly UnmaintainedPackage[] = []) {
     for (const { purl, evidence } of rows) {
@@ -155,6 +157,7 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
     for (const rule of mutableRules) {
       allRules.push(rule);
       const identity = purlIdentity(rule.purl);
+      if (rule.runtimeSupport) runtimeIndex.set(identity, rule.runtimeSupport);
       const fullBucket = fullIndex.get(identity);
       if (fullBucket) fullBucket.push(rule);
       else fullIndex.set(identity, [rule]);
@@ -173,6 +176,7 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
       const rules = loadEcosystemSync(input);
       indexRules(rules);
       indexEvidence(loadedUnmaintained.get(input));
+      for (const row of loadedRuntimeSupport.get(input) ?? []) runtimeIndex.set(row.purl, row);
     } else if (Array.isArray(input)) {
       indexRules(input as RegistryV2Rule[]);
       const first = (input as RegistryV2Rule[])[0];
@@ -182,6 +186,7 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
       if (dataInput.ecosystem) loadedNames.push(dataInput.ecosystem);
       indexRules(dataInput.rules);
       indexEvidence(dataInput.data?.unmaintained);
+      for (const row of dataInput.data?.runtimeSupport ?? []) runtimeIndex.set(row.purl, row);
     }
   }
 
@@ -191,22 +196,33 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
     rules: readonly RegistryV2Rule[];
     matchedVia?: "alias";
     evidence?: readonly UnmaintainedEvidence[] | undefined;
+    runtime?: RuntimeSupport | undefined;
   } {
     if (purlOrName.toLowerCase().startsWith("pkg:")) {
       const identity = purlIdentity(parsePurl(normalizePurl(purlOrName)));
+      const runtime = runtimeIndex.get(identity);
       const evidence = evidenceIndex.get(identity);
-      if (fullIndex.has(identity)) return { rules: versionIndex.get(identity) ?? [], evidence };
+      if (fullIndex.has(identity)) return { rules: versionIndex.get(identity) ?? [], evidence, runtime };
       const alias = registeredRuleAlias(identity);
       return alias
-        ? { rules: versionIndex.get(alias) ?? [], matchedVia: "alias", evidence: evidence ?? evidenceIndex.get(alias) }
-        : { rules: [], evidence };
+        ? {
+            rules: versionIndex.get(alias) ?? [],
+            matchedVia: "alias",
+            runtime: runtime ?? runtimeIndex.get(alias),
+            evidence: evidence ?? evidenceIndex.get(alias),
+          }
+        : { rules: [], evidence, runtime };
     }
     const ranked = rankProductsForName(purlOrName, productCatalog);
     if (ranked.length === 0) return { rules: [] };
     const widest = ranked[0] as ProductRecord;
     if (ranked.length === 1 || widest.rules.length > (ranked[1] as ProductRecord).rules.length) {
       const identity = purlIdentity(widest.purl);
-      return { rules: versionIndex.get(identity) ?? [], evidence: evidenceIndex.get(identity) };
+      return {
+        rules: versionIndex.get(identity) ?? [],
+        runtime: runtimeIndex.get(identity),
+        evidence: evidenceIndex.get(identity),
+      };
     }
     return { rules: [] };
   }
@@ -229,10 +245,11 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
       rules: candidates,
       matchedVia,
       evidence,
+      runtime,
     } = cpe && !cpe.purl ? { rules: [] } : candidatesFor(cpe?.purl ?? purlOrName);
     const alias = cpe?.purl ? "alias" : matchedVia;
     const version = cpe ? (versionInput ?? cpe.version) : versionForCheck(purlOrName, versionInput);
-    if (version === undefined) return checkWithoutVersion(candidates, effectiveAsOf, alias, evidence);
+    if (version === undefined) return checkWithoutVersion(candidates, effectiveAsOf, alias, evidence, runtime);
     const normalised = resolveVersionForCheck(purlOrName, version);
     const effectiveVersion = normalised === normalizeVersionInput(version) ? version : normalised;
 
@@ -248,6 +265,7 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
     return {
       schemaVersion: RESULT_SCHEMA_VERSION,
       ...checkUnmaintained(evidence, matching, effectiveAsOf),
+      ...checkRuntimeSupport(runtime, effectiveAsOf),
       status: statusFromMatches(matches),
       matches,
       version,

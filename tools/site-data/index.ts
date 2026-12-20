@@ -78,19 +78,19 @@ export async function main(argv: string[]): Promise<void> {
   }
   if (mizzenOut && rules && releaseLog) {
     // Package observations have their own provenance and do not change the signed rule set.
-    const packageMaintenance = argv.includes("--package-maintenance")
-      ? {
-          version: JSON.parse(await readFile(join(root, "package.json"), "utf8")).version,
-          observations: (
-            await Promise.all(
-              BUNDLED_ECOSYSTEMS.map(async (name) => {
-                const registry: RegistryV2 = JSON.parse(await readFile(join(root, "registry", name + ".json"), "utf8"));
-                return registry.unmaintained ?? [];
-              }),
-            )
-          ).flat(),
-        }
+    const bundled = argv.includes("--package-maintenance")
+      ? await Promise.all(
+          BUNDLED_ECOSYSTEMS.map(
+            async (name): Promise<RegistryV2> =>
+              JSON.parse(await readFile(join(root, "registry", name + ".json"), "utf8")),
+          ),
+        )
       : undefined;
+    const packageMaintenance = bundled && {
+      version: JSON.parse(await readFile(join(root, "package.json"), "utf8")).version,
+      observations: bundled.flatMap((r) => r.unmaintained ?? []),
+      runtimeSupport: bundled.flatMap((r) => r.runtimeSupport ?? []),
+    };
     await writeSitePages({
       packageMaintenance,
       from: outDir,

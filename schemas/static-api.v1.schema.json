@@ -134,6 +134,7 @@
         "version": { "type": "string" },
         "generatedAt": { "type": "string" },
         "ecosystem": { "type": "string" },
+        "runtimeSupport": {"$ref":"registry.v2.schema.json#/properties/runtimeSupport"},
         "unmaintained": { "$ref": "registry.v2.schema.json#/properties/unmaintained" },
         "rulesCount": { "type": "integer", "minimum": 0 },
         "componentsCount": { "type": "integer", "minimum": 0 },
