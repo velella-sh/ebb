@@ -51,14 +51,21 @@ function range(label: string) {
 
 type Row = { label: string; vers: string; supported: boolean };
 export function supportTable(body: string): { rows: Row[]; reason?: string } {
-  const lines = body.replace(/<!--[^]*?-->/g, "").split(/\r?\n/);
+  const lines = body.split(/\r?\n/);
   const headings = lines.flatMap((line, i) => (/^## Supported Versions *$/i.test(line) ? [i] : []));
   const reject = (reason: string) => ({ rows: [], reason });
   if (headings.length !== 1) return reject("missing or repeated section");
   const start = headings[0]! + 1;
   const stop = lines.findIndex((line, i) => i >= start && /^#{1,6} /.test(line));
   const section = lines.slice(start, stop < 0 ? undefined : stop);
-  if (/^ {0,3}(?:```|~~~|<!--)/m.test(lines.slice(0, stop < 0 ? undefined : stop).join("\n")))
+  if (
+    lines
+      .slice(0, stop < 0 ? undefined : stop)
+      .some(
+        (line) =>
+          line !== "<!-- TOC -->" && (/^ {0,3}(?:```|~~~)/.test(line) || line.includes("<!--") || line.includes("-->")),
+      )
+  )
     return reject("commented or fenced table");
   const header = section.findIndex((line) => /^\| *(Version|Release line) *\| *Supported *\| *$/i.test(line));
   if (
@@ -105,6 +112,7 @@ export const securityMd: Importer = {
   async import(context) {
     const rules: DraftRule[] = [],
       notes: string[] = [];
+    const day = context.now.toISOString().slice(0, 10);
     for (const pin of policies) {
       const { name, version, repository, url } = pin;
       const skip = (reason: string) => notes.push(`Quarantined ${name} at ${url}: ${reason}`);
@@ -139,7 +147,7 @@ export const securityMd: Importer = {
           continue;
         }
         rules.push({
-          id: `npm.package.${name}.security-${row.vers.slice("vers:npm/".length).replace(">=", "from-").replace("|", "-").replace("<", "before-")}`,
+          id: `npm.package.${name}.security-${row.vers.slice("vers:npm/".length).replaceAll(">=", "from-").replaceAll("|", "-").replaceAll("<", "before-")}`,
           ecosystem: "npm",
           purl: "pkg:npm/" + name,
           vers: row.vers,
@@ -147,12 +155,18 @@ export const securityMd: Importer = {
           severity: "medium",
           title: `${name} ${row.label} no longer receives security support`,
           summary: `The ${name} security policy marks ${row.label} as unsupported.`,
+          noDeadline: { reason: "vendor-gives-no-date", source: url, checkedAt: day },
+          noSuccessor: { reason: "vendor-names-none", source: url },
+          singleSource: {
+            reason: "sole-publisher",
+            note: `The ${name} maintainers publish the security support table for their package.`,
+          },
           sources: [
             {
               title: name + " security policy",
               url,
               archiveUrl: url,
-              archivedAt: context.now.toISOString().slice(0, 10),
+              archivedAt: day,
             },
           ],
         });

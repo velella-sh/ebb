@@ -30,7 +30,18 @@ test("replay the selected release policies and independently audit every promote
   assert.equal(bundled.rules.length, drafts.rules.length);
   for (const rule of bundled.rules) {
     const draft = drafts.rules.find((d) => d.id === rule.id)!;
-    for (const key of ["purl", "vers", "event", "sources", "title", "summary", "severity"] as const)
+    for (const key of [
+      "purl",
+      "vers",
+      "event",
+      "sources",
+      "title",
+      "summary",
+      "severity",
+      "noDeadline",
+      "noSuccessor",
+      "singleSource",
+    ] as const)
       assert.deepEqual(rule[key], draft[key]);
     assert.equal(rule.provenance.method, "upstream");
     assert.equal(rule.provenance.importer, securityMd.id);
