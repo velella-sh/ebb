@@ -96,7 +96,7 @@ test("valid vers-spec fixtures round-trip canonically through formatVers", async
   }
 
   assert.equal(covered, seen.size, "covered count must equal unique valid fixture strings");
-  assert.equal(covered, 30, `expected 30 unique valid fixture strings, covered ${covered}`);
+  assert.equal(covered, 32, `expected 32 unique valid fixture strings, covered ${covered}`);
   assert.deepEqual(
     roundTripMismatches,
     [],
