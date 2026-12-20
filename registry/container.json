@@ -13800,55 +13800,6 @@
       "confidence": "confirmed"
     },
     {
-      "id": "container.host-windows-11-home-pro.end-of-life-26h2",
-      "ecosystem": "container",
-      "purl": "pkg:generic/windows-11-home-pro",
-      "vers": "vers:intdot/>=10.0.26300|<10.0.26301",
-      "event": "scheduled-end-of-life",
-      "title": "Windows 11 Home and Pro 26H2 end of updates",
-      "summary": "Windows 11 Home and Pro lifecycle gives 2028-10-09 as the end of updates date for Windows 11 Home and Pro 26H2.",
-      "severity": "low",
-      "deadline": "2028-10-09",
-      "sources": [
-        {
-          "title": "Windows 11 Home and Pro lifecycle",
-          "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro",
-          "accessedAt": "2026-12-20",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/9fd1bcf0285119c296dd2994eb13c4a8e8385682fe2f3d955851b426443ff894-2f82a1ce5cce3ac16aa47ddbb3df8e364e2d09358aa6252b0af068e271e9331d",
-          "archivedAt": "2026-12-20"
-        },
-        {
-          "title": "Windows 11 release information",
-          "url": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information",
-          "accessedAt": "2026-12-20",
-          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/ae9ebda3371d5529b4952ebc590ef7b197c72f32e5ea28c90c4a023e386888ee-e942582c49538e77822e8708cbface1ea4bd6bcfa2647811a65a3c0b31293ed5",
-          "archivedAt": "2026-12-20"
-        }
-      ],
-      "provenance": {
-        "method": "imported",
-        "importer": "os-releases",
-        "observedAt": "2026-12-20",
-        "reviewedAt": "2026-12-20",
-        "reviewer": "ebb-gates@25",
-        "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
-        ]
-      },
-      "confidence": "confirmed"
-    },
-    {
       "id": "container.host-windows-server.end-of-active-support-2016",
       "ecosystem": "container",
       "purl": "pkg:generic/windows-server",

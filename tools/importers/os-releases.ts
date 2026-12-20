@@ -229,7 +229,12 @@ export function osReleaseDrafts(url: string, body: string, today: string, read: 
       // A raw build only identifies the feature release within the caller's edition-specific PURL.
       const build = row && "block" in row ? /Latest build: (\d+)\.\d+$/u.exec(row.block)?.[1] : undefined;
       const day = tableDate(body, "Version", "End Date", line, true);
-      if (build && day)
+      const audience =
+        suffix === "home-pro"
+          ? "Home, Pro, Pro Education, and Pro for Workstations"
+          : "Enterprise, Education, IoT Enterprise, and Enterprise multi-session";
+      const corroboratingDate = tableDate(inventory, "Version", `End of updates: ${audience}`, feature);
+      if (build && day && (!corroboratingDate || corroboratingDate === day))
         add(
           `windows-${major}-${suffix}`,
           label,

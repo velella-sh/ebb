@@ -12,12 +12,12 @@
   "totals": {
     "catalogLines": 260,
     "coveredCatalogLinesBefore": 0,
-    "coveredCatalogLinesAfter": 45,
+    "coveredCatalogLinesAfter": 44,
     "productsWithRulesBefore": 0,
     "productsWithRulesAfter": 8,
     "officialImageTagsBefore": 0,
     "officialImageTagsAfter": 65,
-    "rulesAdded": 59
+    "rulesAdded": 58
   },
   "items": [
     {
@@ -583,8 +583,7 @@
         "11-25h2-w",
         "11-26h1-e",
         "11-26h1-w",
-        "11-26h2-e",
-        "11-26h2-w"
+        "11-26h2-e"
       ],
       "sources": [
         "https://learn.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro",
@@ -594,7 +593,7 @@
         "https://learn.microsoft.com/en-us/windows/release-health/release-information",
         "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information"
       ],
-      "scope": "Use the edition-specific PURL and full numeric OS build. Microsoft release information maps the build to the feature release. Microsoft Lifecycle dates use the Pacific calendar. The client base-image identity, bare feature names, generic Windows, LTSC, IoT, ESU, SE, and older feature releases are outside the verdict.",
+      "scope": "Use the edition-specific PURL and full numeric OS build. Microsoft release information maps the build to the feature release. Microsoft Lifecycle dates use the Pacific calendar. The client base-image identity, bare feature names, generic Windows, LTSC, IoT, ESU, SE, and older feature releases are outside the verdict. The Home and Pro 26H2 date is omitted because Microsoft Lifecycle and Windows release information show different Pacific calendar days.",
       "checks": [
         {
           "purl": "pkg:generic/windows-10-home-pro",
@@ -635,6 +634,12 @@
         {
           "purl": "pkg:generic/windows",
           "version": "10.0.26100.1234",
+          "status": "ok",
+          "dates": []
+        },
+        {
+          "purl": "pkg:generic/windows-11-home-pro",
+          "version": "10.0.26300.10253",
           "status": "ok",
           "dates": []
         }
@@ -706,7 +711,7 @@
         "imageTags": 0
       },
       "after": {
-        "coveredLines": 9,
+        "coveredLines": 8,
         "imageTags": 0
       }
     },
