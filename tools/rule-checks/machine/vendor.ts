@@ -12,7 +12,7 @@ import { officialDocument } from "../../sources/source-independence.js";
 import type { Capture } from "./claim.js";
 import { osReleaseUrl } from "../../importers/os-releases.js";
 import { vendorPhasePair } from "../../importers/vendor-lines.js";
-import { vendorDistroSuccessor, vendorFeedClaim } from "./vendor-feed.js";
+import { serverVendorSuccessor, vendorDistroSuccessor, vendorFeedClaim } from "./vendor-feed.js";
 
 const wording: Record<LifecycleEvent, RegExp> = {
   deprecated: /\bdeprecat(?:ed|ion)\b/i,
@@ -455,6 +455,7 @@ export function documentedVendorSuccessor(
     const estimate = /: [A-Z][a-z]+(?:\/[A-Z][a-z]+)? (\d{4})$/u.exec(result?.block ?? "");
     return !!estimate && estimate[1]! > today.slice(0, 4);
   }
+  if (serverVendorSuccessor(rule, purl, range, captures)) return true;
   if (purl !== rule.purl || !range) return false;
   if (vendorDistroSuccessor(rule, range, today, captures)) return true;
   if (purl === "pkg:github/ruby/ruby") {

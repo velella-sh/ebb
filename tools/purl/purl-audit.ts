@@ -381,6 +381,21 @@ export function migrationMarkdown(entries: ReturnType<typeof migrationRules>): s
 
 const jvmDistributions = new Set<string>(Object.values(jvmPolicies).map(([, purl]) => purl));
 
+const serverProducts = new Set([
+  "apache-http-server",
+  "cassandra",
+  "elasticsearch",
+  "envoy",
+  "hashicorp-vault-enterprise",
+  "istio",
+  "keycloak",
+  "opensearch",
+  "oracle-database",
+  "rabbitmq",
+  "sql-server",
+  "valkey",
+]);
+
 type AuditRow = ReturnType<typeof auditGenericPurls>["rows"][number];
 
 export function remainingIdentities(rows: readonly AuditRow[], publishedAliases: ReadonlySet<string>) {
@@ -399,6 +414,8 @@ export function remainingIdentities(rows: readonly AuditRow[], publishedAliases:
       reasonClass = "helm-chart";
     } else if (key.startsWith("kubernetes/")) {
       reasonClass = "kubernetes-api-kind";
+    } else if ((ecosystem === "database" || ecosystem === "infrastructure") && serverProducts.has(key)) {
+      reasonClass = "server-product";
     } else if (ecosystem === "java" && jvmDistributions.has(row.purl)) {
       reasonClass = "jvm-runtime-distribution";
     } else if (
@@ -422,7 +439,11 @@ export function remainingIdentities(rows: readonly AuditRow[], publishedAliases:
     }
     const references =
       reasonClass === "managed-service" ? [...new Set([serviceProposal, ...row.references])] : row.references;
-    return [{ purl: row.purl, rules: row.rules, reasonClass, reason: row.reason, references }];
+    const reason =
+      reasonClass === "server-product"
+        ? "The maintainer's support policy applies to the server distribution. Source repositories, client libraries and container artifacts have separate identities."
+        : row.reason;
+    return [{ purl: row.purl, rules: row.rules, reasonClass, reason, references }];
   });
 }
 

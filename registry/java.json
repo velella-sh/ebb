@@ -11554,6 +11554,336 @@
         "primary": "pkg:maven/io.quarkus/quarkus-core"
       },
       "confidence": "confirmed"
+    },
+    {
+      "id": "java.server.tomcat.8.5",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.apache.tomcat/tomcat",
+      "vers": "vers:maven/>=8.5.0|<8.6.0",
+      "event": "end-of-life",
+      "deadline": "2024-03-31",
+      "title": "Apache Tomcat 8.5 end of life",
+      "summary": "Apache Tomcat 8.5.x support announcement publishes 2024-03-31 for the end of life of Apache Tomcat 8.5.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "Apache Tomcat 8.5.x support announcement",
+          "url": "https://tomcat.apache.org/tomcat-85-eol.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/544b087b982fbc2ccb471e6f846b9ea9409caca0684e4bfa93b22058c8c38765-57827a9eee7d0f215b18c883b2dc6a40874bffe9551b46c65bdbdbd4f060df80",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://tomcat.apache.org/tomcat-85-eol.html"
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@32",
+        "method": "imported",
+        "importer": "server-software-java",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.server.tomcat.9.0",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.apache.tomcat/tomcat",
+      "vers": "vers:maven/>=9.0.0|<9.1.0",
+      "event": "scheduled-end-of-life",
+      "deadline": "2027-03-31",
+      "title": "Apache Tomcat 9.0 end of support",
+      "summary": "Apache Tomcat 9.0.x support announcement publishes 2027-03-31 for the end of support of Apache Tomcat 9.0.",
+      "severity": "low",
+      "sources": [
+        {
+          "title": "Apache Tomcat 9.0.x support announcement",
+          "url": "https://tomcat.apache.org/tomcat-9.0.x-eos.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/8296d15efd570286df6a216e4acfb6b93800ae313090c53d7e42042be196ad4b-c0cf1bd15e7cf42231cc8c92124bff5b720d5137c6df32836c1b327f54d556b8",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://tomcat.apache.org/tomcat-9.0.x-eos.html"
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@32",
+        "method": "imported",
+        "importer": "server-software-java",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.server.tomcat.10.0",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.apache.tomcat/tomcat",
+      "vers": "vers:maven/>=10.0.0|<10.1.0",
+      "event": "end-of-life",
+      "deadline": "2022-10-31",
+      "title": "Apache Tomcat 10.0 end of life",
+      "summary": "Apache Tomcat 10.0.x support announcement publishes 2022-10-31 for the end of life of Apache Tomcat 10.0.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "Apache Tomcat 10.0.x support announcement",
+          "url": "https://tomcat.apache.org/tomcat-10.0-eol.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/bca170821c2b31973a1233904ded3639ded99664defcb775520986279423136a-89435ee3bcf70f453a1a388b755460e0f24dea7ab0109e2319b2b9b28463db0a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://tomcat.apache.org/tomcat-10.0-eol.html"
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@32",
+        "method": "imported",
+        "importer": "server-software-java",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
     }
   ],
   "unmaintained": [

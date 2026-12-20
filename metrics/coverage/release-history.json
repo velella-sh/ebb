@@ -5,7 +5,7 @@
   "catalog": {
     "accessedAt": "2026-12-16",
     "total": 211,
-    "mapped": 52
+    "mapped": 62
   },
   "items": [
     {
@@ -105,6 +105,23 @@
           "purl": "pkg:maven/org.apache.maven/maven",
           "ruleLines": 0,
           "publicationOnly": 10,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "bazel",
+      "purls": [
+        "pkg:github/bazelbuild/bazel"
+      ],
+      "first": "0.1.0",
+      "lines": 49,
+      "gap": "Release tags include stable Bazel versions. Lifecycle claims cover only the LTS majors in the official support matrix.",
+      "byPurl": [
+        {
+          "purl": "pkg:github/bazelbuild/bazel",
+          "ruleLines": 6,
+          "publicationOnly": 43,
           "ruleOnly": []
         }
       ]
@@ -389,6 +406,23 @@
       ]
     },
     {
+      "id": "ghc",
+      "purls": [
+        "pkg:generic/ghc"
+      ],
+      "first": "0.29",
+      "lines": 38,
+      "gap": "Numbered release directories exclude dated snapshots and prereleases. The GHC LTS announcement gives a minimum support window and illustrative schedules without establishing historical retirement dates.",
+      "byPurl": [
+        {
+          "purl": "pkg:generic/ghc",
+          "ruleLines": 0,
+          "publicationOnly": 38,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
       "id": "go",
       "purls": [
         "pkg:docker/library/golang",
@@ -407,6 +441,23 @@
           "purl": "pkg:generic/golang",
           "ruleLines": 21,
           "publicationOnly": 7,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "godot",
+      "purls": [
+        "pkg:github/godotengine/godot"
+      ],
+      "first": "1.0",
+      "lines": 20,
+      "gap": "Only stable releases in the official archive are listed. The release policy identifies unsupported lines without retirement dates.",
+      "byPurl": [
+        {
+          "purl": "pkg:github/godotengine/godot",
+          "ruleLines": 16,
+          "publicationOnly": 4,
           "ruleOnly": []
         }
       ]
@@ -448,6 +499,23 @@
           "purl": "pkg:nuget/jQuery",
           "ruleLines": 0,
           "publicationOnly": 4,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "julia",
+      "purls": [
+        "pkg:github/julialang/julia"
+      ],
+      "first": "0.1.2",
+      "lines": 21,
+      "gap": "The binary index contributes stable versions. Lifecycle claims come from separate release team announcements.",
+      "byPurl": [
+        {
+          "purl": "pkg:github/julialang/julia",
+          "ruleLines": 1,
+          "publicationOnly": 20,
           "ruleOnly": []
         }
       ]
@@ -518,6 +586,40 @@
           "ruleOnly": [
             "1.x"
           ]
+        }
+      ]
+    },
+    {
+      "id": "lua",
+      "purls": [
+        "pkg:generic/lua"
+      ],
+      "first": "1.0",
+      "lines": 16,
+      "gap": "Stable source tarballs are listed. The version archive identifies retired lines but does not supply the date maintenance stopped.",
+      "byPurl": [
+        {
+          "purl": "pkg:generic/lua",
+          "ruleLines": 7,
+          "publicationOnly": 9,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "magento",
+      "purls": [
+        "pkg:github/magento/magento2"
+      ],
+      "first": "2.0.0",
+      "lines": 5,
+      "gap": "History covers stable Magento Open Source 2 base versions. Adobe Commerce entitlements, security patch suffixes, Magento 1, and Bitnami Helm chart versions have separate scope.",
+      "byPurl": [
+        {
+          "purl": "pkg:github/magento/magento2",
+          "ruleLines": 1,
+          "publicationOnly": 4,
+          "ruleOnly": []
         }
       ]
     },
@@ -602,6 +704,40 @@
       ]
     },
     {
+      "id": "nix",
+      "purls": [
+        "pkg:github/nixos/nix"
+      ],
+      "first": "0.1",
+      "lines": 65,
+      "gap": "The Nix publisher tags establish releases. NixOS channel end-of-life dates apply to NixOS, and are independent of the standalone Nix package manager.",
+      "byPurl": [
+        {
+          "purl": "pkg:github/nixos/nix",
+          "ruleLines": 0,
+          "publicationOnly": 65,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "nixos",
+      "purls": [
+        "pkg:generic/nixos"
+      ],
+      "first": "15.09",
+      "lines": 23,
+      "gap": "Stable NixOS channel tags are YY.MM. Channel update build numbers and unstable branches are outside this history.",
+      "byPurl": [
+        {
+          "purl": "pkg:generic/nixos",
+          "ruleLines": 5,
+          "publicationOnly": 18,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
       "id": "nodejs",
       "purls": [
         "pkg:docker/library/node",
@@ -640,6 +776,26 @@
           "ruleLines": 0,
           "publicationOnly": 15,
           "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "perl",
+      "purls": [
+        "pkg:generic/perl"
+      ],
+      "first": "5.10.0",
+      "lines": 18,
+      "gap": "Scope is the even-minor stable Perl 5 series from 5.6 onward. Odd development minors and legacy pre-5.6 numbering are excluded.",
+      "byPurl": [
+        {
+          "purl": "pkg:generic/perl",
+          "ruleLines": 17,
+          "publicationOnly": 3,
+          "ruleOnly": [
+            "5.6",
+            "5.8"
+          ]
         }
       ]
     },
@@ -760,6 +916,23 @@
           "ruleOnly": [
             "3.16"
           ]
+        }
+      ]
+    },
+    {
+      "id": "r",
+      "purls": [
+        "pkg:generic/r"
+      ],
+      "first": "2.0.0",
+      "lines": 30,
+      "gap": "CRAN distinguishes stable tarballs from prerelease snapshots. The source archive does not give defined end-of-support dates per release line.",
+      "byPurl": [
+        {
+          "purl": "pkg:generic/r",
+          "ruleLines": 0,
+          "publicationOnly": 30,
+          "ruleOnly": []
         }
       ]
     },
@@ -1006,6 +1179,23 @@
       ]
     },
     {
+      "id": "tomcat",
+      "purls": [
+        "pkg:maven/org.apache.tomcat/tomcat"
+      ],
+      "first": "7.0.0",
+      "lines": 6,
+      "gap": "The Apache Tomcat repository provides numbered releases for the distribution. Milestones, release candidates and historical releases absent from the repository remain outside this inventory.",
+      "byPurl": [
+        {
+          "purl": "pkg:maven/org.apache.tomcat/tomcat",
+          "ruleLines": 3,
+          "publicationOnly": 3,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
       "id": "traefik",
       "purls": [
         "pkg:docker/library/traefik"
@@ -1017,212 +1207,6 @@
           "purl": "pkg:docker/library/traefik",
           "ruleLines": 8,
           "publicationOnly": 21,
-          "ruleOnly": []
-        }
-      ]
-    },
-    {
-      "id": "vue",
-      "purls": [
-        "pkg:npm/vue"
-      ],
-      "first": "0.0.0",
-      "lines": 11,
-      "byPurl": [
-        {
-          "purl": "pkg:npm/vue",
-          "ruleLines": 1,
-          "publicationOnly": 10,
-          "ruleOnly": []
-        }
-      ]
-    },
-    {
-      "id": "zookeeper",
-      "purls": [
-        "pkg:docker/library/zookeeper"
-      ],
-      "first": "0.0.1",
-      "lines": 14,
-      "gap": "Pre-Apache tags and Apache release tags are both recorded where they use a numbered version.",
-      "byPurl": [
-        {
-          "purl": "pkg:docker/library/zookeeper",
-          "ruleLines": 3,
-          "publicationOnly": 11,
-          "ruleOnly": []
-        }
-      ]
-    },
-    {
-      "id": "bazel",
-      "purls": [
-        "pkg:github/bazelbuild/bazel"
-      ],
-      "first": "0.1.0",
-      "lines": 49,
-      "gap": "Release tags include stable Bazel versions. Lifecycle claims cover only the LTS majors in the official support matrix.",
-      "byPurl": [
-        {
-          "purl": "pkg:github/bazelbuild/bazel",
-          "ruleLines": 6,
-          "publicationOnly": 43,
-          "ruleOnly": []
-        }
-      ]
-    },
-    {
-      "id": "ghc",
-      "purls": [
-        "pkg:generic/ghc"
-      ],
-      "first": "0.29",
-      "lines": 38,
-      "gap": "Numbered release directories exclude dated snapshots and prereleases. The GHC LTS announcement gives a minimum support window and illustrative schedules without establishing historical retirement dates.",
-      "byPurl": [
-        {
-          "purl": "pkg:generic/ghc",
-          "ruleLines": 0,
-          "publicationOnly": 38,
-          "ruleOnly": []
-        }
-      ]
-    },
-    {
-      "id": "godot",
-      "purls": [
-        "pkg:github/godotengine/godot"
-      ],
-      "first": "1.0",
-      "lines": 20,
-      "gap": "Only stable releases in the official archive are listed. The release policy identifies unsupported lines without retirement dates.",
-      "byPurl": [
-        {
-          "purl": "pkg:github/godotengine/godot",
-          "ruleLines": 16,
-          "publicationOnly": 4,
-          "ruleOnly": []
-        }
-      ]
-    },
-    {
-      "id": "julia",
-      "purls": [
-        "pkg:github/julialang/julia"
-      ],
-      "first": "0.1.2",
-      "lines": 21,
-      "gap": "The binary index contributes stable versions. Lifecycle claims come from separate release team announcements.",
-      "byPurl": [
-        {
-          "purl": "pkg:github/julialang/julia",
-          "ruleLines": 1,
-          "publicationOnly": 20,
-          "ruleOnly": []
-        }
-      ]
-    },
-    {
-      "id": "lua",
-      "purls": [
-        "pkg:generic/lua"
-      ],
-      "first": "1.0",
-      "lines": 16,
-      "gap": "Stable source tarballs are listed. The version archive identifies retired lines but does not supply the date maintenance stopped.",
-      "byPurl": [
-        {
-          "purl": "pkg:generic/lua",
-          "ruleLines": 7,
-          "publicationOnly": 9,
-          "ruleOnly": []
-        }
-      ]
-    },
-    {
-      "id": "magento",
-      "purls": [
-        "pkg:github/magento/magento2"
-      ],
-      "first": "2.0.0",
-      "lines": 5,
-      "gap": "History covers stable Magento Open Source 2 base versions. Adobe Commerce entitlements, security patch suffixes, Magento 1, and Bitnami Helm chart versions have separate scope.",
-      "byPurl": [
-        {
-          "purl": "pkg:github/magento/magento2",
-          "ruleLines": 1,
-          "publicationOnly": 4,
-          "ruleOnly": []
-        }
-      ]
-    },
-    {
-      "id": "nix",
-      "purls": [
-        "pkg:github/nixos/nix"
-      ],
-      "first": "0.1",
-      "lines": 65,
-      "gap": "The Nix publisher tags establish releases. NixOS channel end-of-life dates apply to NixOS, and are independent of the standalone Nix package manager.",
-      "byPurl": [
-        {
-          "purl": "pkg:github/nixos/nix",
-          "ruleLines": 0,
-          "publicationOnly": 65,
-          "ruleOnly": []
-        }
-      ]
-    },
-    {
-      "id": "nixos",
-      "purls": [
-        "pkg:generic/nixos"
-      ],
-      "first": "15.09",
-      "lines": 23,
-      "gap": "Stable NixOS channel tags are YY.MM. Channel update build numbers and unstable branches are outside this history.",
-      "byPurl": [
-        {
-          "purl": "pkg:generic/nixos",
-          "ruleLines": 5,
-          "publicationOnly": 18,
-          "ruleOnly": []
-        }
-      ]
-    },
-    {
-      "id": "perl",
-      "purls": [
-        "pkg:generic/perl"
-      ],
-      "first": "5.10.0",
-      "lines": 18,
-      "gap": "Scope is the even-minor stable Perl 5 series from 5.6 onward. Odd development minors and legacy pre-5.6 numbering are excluded.",
-      "byPurl": [
-        {
-          "purl": "pkg:generic/perl",
-          "ruleLines": 17,
-          "publicationOnly": 3,
-          "ruleOnly": [
-            "5.6",
-            "5.8"
-          ]
-        }
-      ]
-    },
-    {
-      "id": "r",
-      "purls": [
-        "pkg:generic/r"
-      ],
-      "first": "2.0.0",
-      "lines": 30,
-      "gap": "CRAN distinguishes stable tarballs from prerelease snapshots. The source archive does not give defined end-of-support dates per release line.",
-      "byPurl": [
-        {
-          "purl": "pkg:generic/r",
-          "ruleLines": 0,
-          "publicationOnly": 30,
           "ruleOnly": []
         }
       ]
@@ -1262,6 +1246,22 @@
       ]
     },
     {
+      "id": "vue",
+      "purls": [
+        "pkg:npm/vue"
+      ],
+      "first": "0.0.0",
+      "lines": 11,
+      "byPurl": [
+        {
+          "purl": "pkg:npm/vue",
+          "ruleLines": 1,
+          "publicationOnly": 10,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
       "id": "wordpress",
       "purls": [
         "pkg:github/wordpress/wordpress-develop"
@@ -1291,6 +1291,23 @@
           "purl": "pkg:generic/zig",
           "ruleLines": 0,
           "publicationOnly": 17,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "zookeeper",
+      "purls": [
+        "pkg:docker/library/zookeeper"
+      ],
+      "first": "0.0.1",
+      "lines": 14,
+      "gap": "Pre-Apache tags and Apache release tags are both recorded where they use a numbered version.",
+      "byPurl": [
+        {
+          "purl": "pkg:docker/library/zookeeper",
+          "ruleLines": 3,
+          "publicationOnly": 11,
           "ruleOnly": []
         }
       ]

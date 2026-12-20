@@ -134,8 +134,11 @@ export async function replayFixture(registered: RegisteredImporter) {
   )
     path = `${recordings}/kit/${id}.json`;
   const recording =
-    id === "jvm-vendors" && !("format" in importer)
-      ? await jvmRecording(importer.sources.map(({ url }) => url))
+    (id === "jvm-vendors" || id.startsWith("server-software-")) && !("format" in importer)
+      ? await vendorRecording(
+          id,
+          importer.sources.map(({ url }) => url),
+        )
       : await readRecording(path);
   const context = replayContext(recording);
   const missing: string[] = [];
@@ -156,13 +159,13 @@ export async function replayFixture(registered: RegisteredImporter) {
   return { drafts, used: recording.responses.filter((response) => !unused.has(response)) };
 }
 
-async function jvmRecording(urls: readonly string[]): Promise<Recording> {
+async function vendorRecording(id: string, urls: readonly string[]): Promise<Recording> {
   const { captures } = await readGateEvidence(".");
   const responses = urls.map((url) => {
     const capture = captures.find((item) => item.url === url);
-    if (!capture) throw new Error("Missing JVM policy capture for " + url);
+    if (!capture) throw new Error("Missing vendor policy capture for " + url);
     const { body, sha256 } = capture;
     return { url, body, sha256 };
   });
-  return { schemaVersion: "ebb.importer-recording.v1", importer: "jvm-vendors", recordedAt: "2026-12-20", responses };
+  return { schemaVersion: "ebb.importer-recording.v1", importer: id, recordedAt: "2026-12-20", responses };
 }

@@ -7,6 +7,8 @@ permalink: /coverage/
 
 Ebb aims to know every release line for the runtimes below: ended lines and scheduled end dates, taken only from each project's own support schedule.
 
+See [Server software and database coverage](server-software-coverage.md) for the separately measured server and database cohorts.
+
 ## What "complete" means
 
 A runtime is **complete** when both are true:

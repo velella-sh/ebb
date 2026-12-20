@@ -131,7 +131,7 @@ test("committed coverage matches the current pin and makes no historical tag cla
   const report = containerTagsCoverage(inputs.selection, current, inputs.mappings, inputs.rules);
   assert.equal(report.officialImages, 141);
   assert.equal(report.withVendorPolicy, 27);
-  assert.equal(report.withRules, 24);
+  assert.equal(report.withRules, 27);
   assert.equal(report.endedLinesWithDeclaredTags, 0);
   assert.deepEqual(report.endedLinesMissingRules, []);
   const history = historicalTagEvidence(await readContainerTagHistory(), inputs.mappings, inputs.rules);

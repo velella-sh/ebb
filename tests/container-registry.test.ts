@@ -13,12 +13,12 @@ async function rules() {
   return validateRegistryV2(JSON.parse(await readFile(join(packageRoot, "registry/container.json"), "utf8"))).rules;
 }
 
-test("container registry has sixty-nine image rules, two Dockerfile rules, and host OS rules with vendor sources", async () => {
+test("container registry has eighty image rules, two Dockerfile rules, and host OS rules with vendor sources", async () => {
   const all = await rules();
   const images = all.filter((rule) => rule.purl.startsWith("pkg:docker/library/"));
   const dockerfile = all.filter((rule) => rule.purl === "pkg:generic/dockerfile");
   const hosts = all.filter((rule) => rule.purl.startsWith("pkg:generic/") && rule.purl !== "pkg:generic/dockerfile");
-  assert.equal(images.length, 69);
+  assert.equal(images.length, 80);
   assert.equal(dockerfile.length, 2);
   assert.equal(hosts.length, 93);
   assert.equal(all.length, images.length + dockerfile.length + hosts.length);
@@ -76,7 +76,9 @@ test("scheduled image and host lines have low-severity rules for exactly the sou
   const allRules = await rules();
   const scheduled = allRules.filter((rule) => rule.event === "scheduled-end-of-life");
   assert.deepEqual(
-    scheduled.map((rule) => [rule.id, rule.vers, rule.severity, rule.deadline]),
+    scheduled
+      .filter((rule) => !rule.id.startsWith("container.server."))
+      .map((rule) => [rule.id, rule.vers, rule.severity, rule.deadline]),
     [
       ["container.node.eol-22-and-older", "vers:semver/>=22.0.0|<23.0.0", "low", "2027-04-30"],
       ["container.python.eol-3.11-and-older", "vers:semver/>=3.11.0|<3.12.0", "low", "2027-10-31"],
@@ -171,6 +173,17 @@ test("scheduled image and host lines have low-severity rules for exactly the sou
         "low",
         "2028-03-14",
       ],
+    ],
+  );
+  assert.deepEqual(
+    scheduled
+      .filter((rule) => rule.id.startsWith("container.server."))
+      .map((rule) => [rule.id, rule.severity, rule.deadline]),
+    [
+      ["container.server.tomcat.9.0", "low", "2027-03-31"],
+      ["container.server.rabbitmq.4.4", "low", "2027-07-31"],
+      ["container.server.rabbitmq.4.3", "low", "2027-01-31"],
+      ["container.server.elasticsearch.8", "low", "2027-07-15"],
     ],
   );
   for (const [rule, version, affected] of [

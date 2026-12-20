@@ -1,4 +1,4 @@
-Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 49 events
+Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 53 events
 
 - 2026-04-01 (0d ago) [high] pkg:docker/library/alpine
     Rule: container.alpine.eol-3.20-and-older (end-of-life) - Alpine Linux image release lines 3.20 and older are end-of-life
@@ -116,12 +116,16 @@ Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 49 events
 - 2026-02-01 (59d ago) [high] pkg:generic/google-cloud-sql-postgresql
     Rule: database.google-cloud-sql-postgresql.extended-support-13 (end-of-support) - Cloud SQL for PostgreSQL 13 is in extended support
     Replacement: PostgreSQL 14 or later
+- 2026-01-31 (60d ago) [high] pkg:docker/library/rabbitmq
+    Rule: container.server.rabbitmq.4.1 (end-of-support) - rabbitmq official image: RabbitMQ 4.1 end of community support
 - 2026-01-31 (60d ago) [high] pkg:generic/aws-elasticache/redis
     Rule: database.aws-elasticache-redis.end-of-support-4 (end-of-support) - ElastiCache for Redis OSS 4 is past end of standard support
     Replacement: Valkey or Redis OSS 7.1 or later
 - 2026-01-31 (60d ago) [high] pkg:generic/aws-elasticache/redis
     Rule: database.aws-elasticache-redis.end-of-support-5 (end-of-support) - ElastiCache for Redis OSS 5 is past end of standard support
     Replacement: Valkey or Redis OSS 7.1 or later
+- 2026-01-31 (60d ago) [high] pkg:generic/rabbitmq
+    Rule: infrastructure.server.rabbitmq.4.1 (end-of-support) - RabbitMQ 4.1 end of community support
 - 2026-01-22 (69d ago) [high] pkg:generic/scala
     Rule: scala.runtime.eos-3.7 (end-of-support) - Scala 3.7 no longer receives patches
     Replacement: Scala 3.3 LTS or Scala 3.9 LTS
@@ -131,9 +135,13 @@ Recent deadlines within 90d (as of 2026-04-01, since 2026-01-01): 49 events
 - 2026-01-15 (76d ago) [high] pkg:generic/gemini-api/gemini-2.5-flash-image-preview
     Rule: ai-models.gemini-api.gemini-2.5-flash-image-preview.shutdown (end-of-life) - gemini-2.5-flash-image-preview shutdown
     Replacement: gemini-nano-banana-3
+- 2026-01-15 (76d ago) [high] pkg:generic/elasticsearch
+    Rule: database.server.elasticsearch.7.17 (end-of-support) - Elasticsearch 7.17 end of the Elastic Support Term
 - 2026-01-14 (77d ago) [high] pkg:generic/gemini-api/text-embedding-004
     Rule: ai-models.gemini-api.text-embedding-004.shutdown (end-of-life) - text-embedding-004 shutdown
     Replacement: gemini-embedding-2
+- 2026-01-14 (77d ago) [high] pkg:generic/envoy
+    Rule: infrastructure.server.envoy.1.33 (end-of-life) - Envoy Proxy 1.33 end of life
 - 2026-01-05 (86d ago) [high] pkg:generic/anthropic-api/claude-3-opus-20240229
     Rule: ai-models.anthropic-api.claude-3-opus-20240229.shutdown (end-of-life) - claude-3-opus-20240229 shutdown
     Replacement: claude-opus-4-8

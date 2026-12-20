@@ -1,0 +1,2127 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "database",
+  "freshness": {
+    "maxReviewAgeDays": 90
+  },
+  "rules": [
+    {
+      "id": "database.server.elasticsearch.8",
+      "ecosystem": "database",
+      "purl": "pkg:generic/elasticsearch",
+      "vers": "vers:intdot/>=8|<9",
+      "event": "scheduled-end-of-life",
+      "deadline": "2027-07-15",
+      "title": "Elasticsearch 8 end of the Elastic Support Term",
+      "summary": "Elastic Product and Version End of Life Policy publishes 2027-07-15 for the end of the Elastic Support Term of Elasticsearch 8.",
+      "severity": "low",
+      "sources": [
+        {
+          "title": "Elastic Product and Version End of Life Policy",
+          "url": "https://www.elastic.co/support/eol",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/3e4948a7a08dba7827690691bb723b45b3ed5bd626853e6b674003dce188bd34-68afdd7bdecfb9165d7b1d8a11098a31e4d04345f4ce5bbbc21bbfaa2a92c811",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.elastic.co/support/eol"
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@32",
+        "method": "imported",
+        "importer": "server-software-database",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.server.elasticsearch.7.17",
+      "ecosystem": "database",
+      "purl": "pkg:generic/elasticsearch",
+      "vers": "vers:intdot/>=7.17|<7.18",
+      "event": "end-of-support",
+      "deadline": "2026-01-15",
+      "title": "Elasticsearch 7.17 end of the Elastic Support Term",
+      "summary": "Elastic Product and Version End of Life Policy publishes 2026-01-15 for the end of the Elastic Support Term of Elasticsearch 7.17.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "Elastic Product and Version End of Life Policy",
+          "url": "https://www.elastic.co/support/eol",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/3e4948a7a08dba7827690691bb723b45b3ed5bd626853e6b674003dce188bd34-68afdd7bdecfb9165d7b1d8a11098a31e4d04345f4ce5bbbc21bbfaa2a92c811",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.elastic.co/support/eol"
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@32",
+        "method": "imported",
+        "importer": "server-software-database",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.server.opensearch.1",
+      "ecosystem": "database",
+      "purl": "pkg:generic/opensearch",
+      "vers": "vers:intdot/>=1|<2",
+      "event": "end-of-life",
+      "deadline": "2025-05-06",
+      "title": "OpenSearch 1 end of maintenance",
+      "summary": "OpenSearch release schedule and maintenance policy publishes 2025-05-06 for the end of maintenance of OpenSearch 1.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "OpenSearch release schedule and maintenance policy",
+          "url": "https://opensearch.org/releases/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/e3dcfceaea77efba1f3a6ad5985ade51b2270e4a42c7a7bfa045e24e7fe1a746-b7b270ef7a8c504c7cf4a4d54ee23689e38fc0218433b647878c64709fda9c02",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://opensearch.org/releases/"
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@32",
+        "method": "imported",
+        "importer": "server-software-database",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.server.cassandra.3.0",
+      "ecosystem": "database",
+      "purl": "pkg:generic/cassandra",
+      "vers": "vers:intdot/>=3.0|<3.1",
+      "event": "end-of-life",
+      "deadline": "2024-09-05",
+      "title": "Apache Cassandra 3.0 end of life",
+      "summary": "Apache Cassandra 5.0 release and 3.x end of life publishes 2024-09-05 for the end of life of Apache Cassandra 3.0.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "Apache Cassandra 5.0 release and 3.x end of life",
+          "url": "https://cassandra.apache.org/_/blog/Apache-Cassandra-5.0-Announcement.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/ef1299488b1ab70039a1223791b67e098993d77b148ccaebe5da271feffc434b-f411c39fee926566827462d84534f8d82419e672efa8a7b90bfdb8335b581a9d",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/cassandra",
+          "vers": "vers:intdot/>=4.0",
+          "name": "Apache Cassandra 4.0 or later",
+          "kind": "upgrade"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@32",
+        "method": "imported",
+        "importer": "server-software-database",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.server.cassandra.3.11",
+      "ecosystem": "database",
+      "purl": "pkg:generic/cassandra",
+      "vers": "vers:intdot/>=3.11|<3.12",
+      "event": "end-of-life",
+      "deadline": "2024-09-05",
+      "title": "Apache Cassandra 3.11 end of life",
+      "summary": "Apache Cassandra 5.0 release and 3.x end of life publishes 2024-09-05 for the end of life of Apache Cassandra 3.11.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "Apache Cassandra 5.0 release and 3.x end of life",
+          "url": "https://cassandra.apache.org/_/blog/Apache-Cassandra-5.0-Announcement.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/ef1299488b1ab70039a1223791b67e098993d77b148ccaebe5da271feffc434b-f411c39fee926566827462d84534f8d82419e672efa8a7b90bfdb8335b581a9d",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/cassandra",
+          "vers": "vers:intdot/>=4.0",
+          "name": "Apache Cassandra 4.0 or later",
+          "kind": "upgrade"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@32",
+        "method": "imported",
+        "importer": "server-software-database",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.server.valkey.9.2",
+      "ecosystem": "database",
+      "purl": "pkg:generic/valkey",
+      "vers": "vers:intdot/>=9.2|<9.3",
+      "event": "scheduled-end-of-life",
+      "deadline": "2031-11-19",
+      "title": "Valkey 9.2 end of security support",
+      "summary": "Valkey releases and versioning publishes 2031-11-19 for the end of security support of Valkey 9.2.",
+      "severity": "low",
+      "sources": [
+        {
+          "title": "Valkey releases and versioning",
+          "url": "https://valkey.io/topics/releases/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/76f6edf848079718eae6e76bee02b2b15481d04d7d32f0e07819840fad4127a7-671b1b896792b7c8433cee1f1b5ec380c0354432f6d76382e49ef08e86d5b8d6",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://valkey.io/topics/releases/"
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@32",
+        "method": "imported",
+        "importer": "server-software-database",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.server.valkey.9.1",
+      "ecosystem": "database",
+      "purl": "pkg:generic/valkey",
+      "vers": "vers:intdot/>=9.1|<9.2",
+      "event": "scheduled-end-of-life",
+      "deadline": "2031-05-19",
+      "title": "Valkey 9.1 end of security support",
+      "summary": "Valkey releases and versioning publishes 2031-05-19 for the end of security support of Valkey 9.1.",
+      "severity": "low",
+      "sources": [
+        {
+          "title": "Valkey releases and versioning",
+          "url": "https://valkey.io/topics/releases/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/76f6edf848079718eae6e76bee02b2b15481d04d7d32f0e07819840fad4127a7-671b1b896792b7c8433cee1f1b5ec380c0354432f6d76382e49ef08e86d5b8d6",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://valkey.io/topics/releases/"
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@32",
+        "method": "imported",
+        "importer": "server-software-database",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.server.valkey.9.0",
+      "ecosystem": "database",
+      "purl": "pkg:generic/valkey",
+      "vers": "vers:intdot/>=9.0|<9.1",
+      "event": "scheduled-end-of-life",
+      "deadline": "2028-10-21",
+      "title": "Valkey 9.0 end of security support",
+      "summary": "Valkey releases and versioning publishes 2028-10-21 for the end of security support of Valkey 9.0.",
+      "severity": "low",
+      "sources": [
+        {
+          "title": "Valkey releases and versioning",
+          "url": "https://valkey.io/topics/releases/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/76f6edf848079718eae6e76bee02b2b15481d04d7d32f0e07819840fad4127a7-671b1b896792b7c8433cee1f1b5ec380c0354432f6d76382e49ef08e86d5b8d6",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://valkey.io/topics/releases/"
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@32",
+        "method": "imported",
+        "importer": "server-software-database",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.server.valkey.8.1",
+      "ecosystem": "database",
+      "purl": "pkg:generic/valkey",
+      "vers": "vers:intdot/>=8.1|<8.2",
+      "event": "scheduled-end-of-life",
+      "deadline": "2030-03-31",
+      "title": "Valkey 8.1 end of security support",
+      "summary": "Valkey releases and versioning publishes 2030-03-31 for the end of security support of Valkey 8.1.",
+      "severity": "low",
+      "sources": [
+        {
+          "title": "Valkey releases and versioning",
+          "url": "https://valkey.io/topics/releases/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/76f6edf848079718eae6e76bee02b2b15481d04d7d32f0e07819840fad4127a7-671b1b896792b7c8433cee1f1b5ec380c0354432f6d76382e49ef08e86d5b8d6",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://valkey.io/topics/releases/"
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@32",
+        "method": "imported",
+        "importer": "server-software-database",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.server.valkey.8.0",
+      "ecosystem": "database",
+      "purl": "pkg:generic/valkey",
+      "vers": "vers:intdot/>=8.0|<8.1",
+      "event": "scheduled-end-of-life",
+      "deadline": "2027-09-15",
+      "title": "Valkey 8.0 end of security support",
+      "summary": "Valkey releases and versioning publishes 2027-09-15 for the end of security support of Valkey 8.0.",
+      "severity": "low",
+      "sources": [
+        {
+          "title": "Valkey releases and versioning",
+          "url": "https://valkey.io/topics/releases/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/76f6edf848079718eae6e76bee02b2b15481d04d7d32f0e07819840fad4127a7-671b1b896792b7c8433cee1f1b5ec380c0354432f6d76382e49ef08e86d5b8d6",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://valkey.io/topics/releases/"
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@32",
+        "method": "imported",
+        "importer": "server-software-database",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.server.valkey.7.2",
+      "ecosystem": "database",
+      "purl": "pkg:generic/valkey",
+      "vers": "vers:intdot/>=7.2|<7.3",
+      "event": "scheduled-end-of-life",
+      "deadline": "2029-04-16",
+      "title": "Valkey 7.2 end of security support",
+      "summary": "Valkey releases and versioning publishes 2029-04-16 for the end of security support of Valkey 7.2.",
+      "severity": "low",
+      "sources": [
+        {
+          "title": "Valkey releases and versioning",
+          "url": "https://valkey.io/topics/releases/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/76f6edf848079718eae6e76bee02b2b15481d04d7d32f0e07819840fad4127a7-671b1b896792b7c8433cee1f1b5ec380c0354432f6d76382e49ef08e86d5b8d6",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://valkey.io/topics/releases/"
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@32",
+        "method": "imported",
+        "importer": "server-software-database",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.server.oracle-database.18",
+      "ecosystem": "database",
+      "purl": "pkg:generic/oracle-database",
+      "vers": "vers:intdot/>=18|<19",
+      "event": "end-of-active-support",
+      "deadline": "2021-06-30",
+      "title": "Oracle Database 18 end of Premier Support",
+      "summary": "Oracle Lifetime Support Policy for Technology Products publishes 2021-06 for the end of Premier Support of Oracle Database 18.",
+      "severity": "low",
+      "sources": [
+        {
+          "title": "Oracle Lifetime Support Policy for Technology Products",
+          "url": "https://www.oracle.com/assets/lsp-tech-chart-069290.pdf",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/c8a86c5cd2d291e0af4a36422d3c47781ee1eaee1cd3dfbf6e6adddcd76a18ef-46e5419b54674628cb3cb3390988e359b7420475fb95dbaec061043a53fd4c9e",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "endOfLifeMonth": "2021-06",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.oracle.com/assets/lsp-tech-chart-069290.pdf"
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@32",
+        "method": "imported",
+        "importer": "server-software-database",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.server.oracle-database.21",
+      "ecosystem": "database",
+      "purl": "pkg:generic/oracle-database",
+      "vers": "vers:intdot/>=21|<22",
+      "event": "end-of-active-support",
+      "deadline": "2027-07-31",
+      "title": "Oracle Database 21 end of Premier Support",
+      "summary": "Oracle Lifetime Support Policy for Technology Products publishes 2027-07 for the end of Premier Support of Oracle Database 21.",
+      "severity": "low",
+      "sources": [
+        {
+          "title": "Oracle Lifetime Support Policy for Technology Products",
+          "url": "https://www.oracle.com/assets/lsp-tech-chart-069290.pdf",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/c8a86c5cd2d291e0af4a36422d3c47781ee1eaee1cd3dfbf6e6adddcd76a18ef-46e5419b54674628cb3cb3390988e359b7420475fb95dbaec061043a53fd4c9e",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "endOfLifeMonth": "2027-07",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.oracle.com/assets/lsp-tech-chart-069290.pdf"
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@32",
+        "method": "imported",
+        "importer": "server-software-database",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.server.sql-server.12.0",
+      "ecosystem": "database",
+      "purl": "pkg:generic/sql-server",
+      "vers": "vers:intdot/>=12.0|<12.1",
+      "event": "end-of-support",
+      "deadline": "2024-07-09",
+      "title": "Microsoft SQL Server 2014 end of Extended Support for the product",
+      "summary": "Microsoft SQL Server 2014 lifecycle publishes 2024-07-09 for the end of Extended Support for the product of Microsoft SQL Server 2014.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "Microsoft SQL Server 2014 lifecycle",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2014",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/a26b09c1995ed332577b716bb876994df7d2b8a3563a14c7b0a86d4442bd99c3-c945f3567559325271dc90c84641141f0b70bdc4db83547bdc730fffa0bcc433",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Microsoft SQL Server build versions",
+          "url": "https://support.microsoft.com/en-us/servicing/sql/kb321185-download-and-install-latest-updates",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/4836304a9b80d3213c4a0463799ce08080ea8cc296b2cbfc68d3cb8c0caf60a1-1842ea4949edcae4b9302adeff8bfd9fd26dfefc9fbccd21f0f0dd66d2544161",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2014"
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@32",
+        "method": "imported",
+        "importer": "server-software-database",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.server.sql-server.13.0",
+      "ecosystem": "database",
+      "purl": "pkg:generic/sql-server",
+      "vers": "vers:intdot/>=13.0|<13.1",
+      "event": "end-of-support",
+      "deadline": "2026-07-14",
+      "title": "Microsoft SQL Server 2016 end of Extended Support for the product",
+      "summary": "Microsoft SQL Server 2016 lifecycle publishes 2026-07-14 for the end of Extended Support for the product of Microsoft SQL Server 2016.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "Microsoft SQL Server 2016 lifecycle",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2016",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/25d11ffdb2bf3b4712084a59fef9220fca9ae2354445ec0544b37fd863c199b2-1f0f085d16cef1e6bca63bb8e81fb6123684010fff5ca5d75703f65a8333f11c",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Microsoft SQL Server build versions",
+          "url": "https://support.microsoft.com/en-us/servicing/sql/kb321185-download-and-install-latest-updates",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/4836304a9b80d3213c4a0463799ce08080ea8cc296b2cbfc68d3cb8c0caf60a1-1842ea4949edcae4b9302adeff8bfd9fd26dfefc9fbccd21f0f0dd66d2544161",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2016"
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@32",
+        "method": "imported",
+        "importer": "server-software-database",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.server.sql-server.14.0",
+      "ecosystem": "database",
+      "purl": "pkg:generic/sql-server",
+      "vers": "vers:intdot/>=14.0|<14.1",
+      "event": "scheduled-end-of-life",
+      "deadline": "2027-10-12",
+      "title": "Microsoft SQL Server 2017 end of Extended Support for the product",
+      "summary": "Microsoft SQL Server 2017 lifecycle publishes 2027-10-12 for the end of Extended Support for the product of Microsoft SQL Server 2017.",
+      "severity": "low",
+      "sources": [
+        {
+          "title": "Microsoft SQL Server 2017 lifecycle",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2017",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/12d2bb5736bc5162f391d8209097a90bffd60bb8256c99a4935e4b890d901d4d-faa85daf1505a31e6000bedb02a32409351aec85ac0858f5bbf6b184391af269",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Microsoft SQL Server build versions",
+          "url": "https://support.microsoft.com/en-us/servicing/sql/kb321185-download-and-install-latest-updates",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/4836304a9b80d3213c4a0463799ce08080ea8cc296b2cbfc68d3cb8c0caf60a1-1842ea4949edcae4b9302adeff8bfd9fd26dfefc9fbccd21f0f0dd66d2544161",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2017"
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@32",
+        "method": "imported",
+        "importer": "server-software-database",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.server.sql-server.15.0",
+      "ecosystem": "database",
+      "purl": "pkg:generic/sql-server",
+      "vers": "vers:intdot/>=15.0|<15.1",
+      "event": "scheduled-end-of-life",
+      "deadline": "2030-01-08",
+      "title": "Microsoft SQL Server 2019 end of Extended Support for the product",
+      "summary": "Microsoft SQL Server 2019 lifecycle publishes 2030-01-08 for the end of Extended Support for the product of Microsoft SQL Server 2019.",
+      "severity": "low",
+      "sources": [
+        {
+          "title": "Microsoft SQL Server 2019 lifecycle",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2019",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/5718d03f3f8963c3b477af3cd0b21a95a5ac98b42f65e28ec2f3a04062510ca1-4c7c6a73d0dc4179663c7d1155ba1801a41da7bcc9750c2bb14a7b8f12639f54",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Microsoft SQL Server build versions",
+          "url": "https://support.microsoft.com/en-us/servicing/sql/kb321185-download-and-install-latest-updates",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/4836304a9b80d3213c4a0463799ce08080ea8cc296b2cbfc68d3cb8c0caf60a1-1842ea4949edcae4b9302adeff8bfd9fd26dfefc9fbccd21f0f0dd66d2544161",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2019"
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@32",
+        "method": "imported",
+        "importer": "server-software-database",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.server.sql-server.16.0",
+      "ecosystem": "database",
+      "purl": "pkg:generic/sql-server",
+      "vers": "vers:intdot/>=16.0|<16.1",
+      "event": "scheduled-end-of-life",
+      "deadline": "2033-01-11",
+      "title": "Microsoft SQL Server 2022 end of Extended Support for the product",
+      "summary": "Microsoft SQL Server 2022 lifecycle publishes 2033-01-11 for the end of Extended Support for the product of Microsoft SQL Server 2022.",
+      "severity": "low",
+      "sources": [
+        {
+          "title": "Microsoft SQL Server 2022 lifecycle",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2022",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/c79b82e19d8554095a40c541c1f89861548adce8aba8a5e6f0c6b47285d6c5e1-4189a6f691aea16b4956a5af38fdf48ee267ed19128e593430e9e18a039d75be",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Microsoft SQL Server build versions",
+          "url": "https://support.microsoft.com/en-us/servicing/sql/kb321185-download-and-install-latest-updates",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/4836304a9b80d3213c4a0463799ce08080ea8cc296b2cbfc68d3cb8c0caf60a1-1842ea4949edcae4b9302adeff8bfd9fd26dfefc9fbccd21f0f0dd66d2544161",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2022"
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@32",
+        "method": "imported",
+        "importer": "server-software-database",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "database.server.sql-server.17.0",
+      "ecosystem": "database",
+      "purl": "pkg:generic/sql-server",
+      "vers": "vers:intdot/>=17.0|<17.1",
+      "event": "scheduled-end-of-life",
+      "deadline": "2036-01-06",
+      "title": "Microsoft SQL Server 2025 end of Extended Support for the product",
+      "summary": "Microsoft SQL Server 2025 lifecycle publishes 2036-01-06 for the end of Extended Support for the product of Microsoft SQL Server 2025.",
+      "severity": "low",
+      "sources": [
+        {
+          "title": "Microsoft SQL Server 2025 lifecycle",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2025",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/c00cdc0b57a3f7f94a3e22cbcce0577f34aa7e030734b4016e92840712d10e65-9d511c2f42a405108c79c6c6bafbef9a3502f5a5c097b370bd89bb15e5eea2a6",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Microsoft SQL Server build versions",
+          "url": "https://support.microsoft.com/en-us/servicing/sql/kb321185-download-and-install-latest-updates",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/4836304a9b80d3213c4a0463799ce08080ea8cc296b2cbfc68d3cb8c0caf60a1-1842ea4949edcae4b9302adeff8bfd9fd26dfefc9fbccd21f0f0dd66d2544161",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2025"
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@32",
+        "method": "imported",
+        "importer": "server-software-database",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    }
+  ]
+}

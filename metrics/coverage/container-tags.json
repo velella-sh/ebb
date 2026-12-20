@@ -6,7 +6,7 @@
   "observedAt": "2026-12-05",
   "officialImages": 141,
   "withVendorPolicy": 27,
-  "withRules": 24,
+  "withRules": 27,
   "endedLinesWithDeclaredTags": 0,
   "endedLinesMissingRules": [],
   "policyImagesWithoutRules": [
@@ -41,10 +41,6 @@
     {
       "image": "oraclelinux",
       "reason": "The Oracle lifecycle document separates Premier and Extended Support and lists dates at month precision."
-    },
-    {
-      "image": "rabbitmq",
-      "reason": "The vendor distinguishes community and commercial support deadlines; only explicitly mapped image versions are eligible."
     },
     {
       "image": "rockylinux",

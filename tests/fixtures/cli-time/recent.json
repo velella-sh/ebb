@@ -2,7 +2,7 @@
   "asOf": "2026-04-01",
   "within": "90d",
   "since": "2026-01-01",
-  "count": 49,
+  "count": 53,
   "items": [
     {
       "ruleId": "container.alpine.eol-3.20-and-older",
@@ -1066,6 +1066,35 @@
       "reviewedAt": "2026-11-28"
     },
     {
+      "ruleId": "container.server.rabbitmq.4.1",
+      "purl": "pkg:docker/library/rabbitmq",
+      "ecosystem": "container",
+      "event": "end-of-support",
+      "title": "rabbitmq official image: RabbitMQ 4.1 end of community support",
+      "severity": "high",
+      "deadline": "2026-01-31",
+      "daysAgo": 60,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "RabbitMQ Release Information",
+          "url": "https://www.rabbitmq.com/release-information",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/e1e4f2cb93aa5a1582a455153e62980da4140bac531c1c045b675b8b11a34864-3abfe1244f6eeced06dcf417022b0f1a718658d96bf531ae5a2d5a07ba45b35a",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Docker Official Images library/rabbitmq",
+          "url": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/rabbitmq",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/rabbitmq",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-20"
+    },
+    {
       "ruleId": "database.aws-elasticache-redis.end-of-support-4",
       "purl": "pkg:generic/aws-elasticache/redis",
       "ecosystem": "database",
@@ -1122,6 +1151,28 @@
         }
       ],
       "reviewedAt": "2026-11-28"
+    },
+    {
+      "ruleId": "infrastructure.server.rabbitmq.4.1",
+      "purl": "pkg:generic/rabbitmq",
+      "ecosystem": "infrastructure",
+      "event": "end-of-support",
+      "title": "RabbitMQ 4.1 end of community support",
+      "severity": "high",
+      "deadline": "2026-01-31",
+      "daysAgo": 60,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "RabbitMQ Release Information",
+          "url": "https://www.rabbitmq.com/release-information",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/e1e4f2cb93aa5a1582a455153e62980da4140bac531c1c045b675b8b11a34864-3abfe1244f6eeced06dcf417022b0f1a718658d96bf531ae5a2d5a07ba45b35a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-20"
     },
     {
       "ruleId": "scala.runtime.eos-3.7",
@@ -1195,6 +1246,28 @@
       "reviewedAt": "2026-12-20"
     },
     {
+      "ruleId": "database.server.elasticsearch.7.17",
+      "purl": "pkg:generic/elasticsearch",
+      "ecosystem": "database",
+      "event": "end-of-support",
+      "title": "Elasticsearch 7.17 end of the Elastic Support Term",
+      "severity": "high",
+      "deadline": "2026-01-15",
+      "daysAgo": 76,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Elastic Product and Version End of Life Policy",
+          "url": "https://www.elastic.co/support/eol",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/3e4948a7a08dba7827690691bb723b45b3ed5bd626853e6b674003dce188bd34-68afdd7bdecfb9165d7b1d8a11098a31e4d04345f4ce5bbbc21bbfaa2a92c811",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-20"
+    },
+    {
       "ruleId": "ai-models.gemini-api.text-embedding-004.shutdown",
       "purl": "pkg:generic/gemini-api/text-embedding-004",
       "ecosystem": "ai-models",
@@ -1211,6 +1284,28 @@
           "url": "https://aistudio.google.com/docs/deprecations.md",
           "accessedAt": "2026-12-20",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/426f0cdd7537904cd4200affba91a5ec6cf37c8e4945af191d874ca27b1ea761-0732d1dec76fa5ab8d81f130d71249c8fe61ac6932c09becc1700a19944f1d17",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "ruleId": "infrastructure.server.envoy.1.33",
+      "purl": "pkg:generic/envoy",
+      "ecosystem": "infrastructure",
+      "event": "end-of-life",
+      "title": "Envoy Proxy 1.33 end of life",
+      "severity": "high",
+      "deadline": "2026-01-14",
+      "daysAgo": 77,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Envoy Proxy release process",
+          "url": "https://raw.githubusercontent.com/envoyproxy/envoy/main/RELEASES.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/bb03f072d7f8f6365a48b854f07873389b48198f405758d79f1eca590d5ce179-77a3919e615f2738bd46b4f16e5852563d2f724bf96be9376dcc3f7c1aacdcac",
           "archivedAt": "2026-12-20"
         }
       ],

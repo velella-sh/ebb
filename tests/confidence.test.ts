@@ -19,6 +19,10 @@ test("confidence uses a complete gate run and its recorded source authority", ()
   assert.equal(confidenceOf(rule("pass")), "confirmed");
   const previous = checks.map((entry) => ({ ...entry, tool: "ebb-gates@23" }));
   assert.equal(confidenceOf(rule("pass", previous)), "confirmed");
+  for (const tool of ["ebb-gates@28", "ebb-gates@29", "ebb-gates@30", "ebb-gates@31"]) {
+    const previousRun = checks.map((entry) => ({ ...entry, tool }));
+    assert.equal(confidenceOf(rule("pass", previousRun)), "confirmed");
+  }
   assert.equal(confidenceOf(rule("skipped")), "likely");
   assert.equal(confidenceOf(rule("fail")), "tentative");
   assert.equal(confidenceOf(rule("pass", checks.slice(1))), "tentative");

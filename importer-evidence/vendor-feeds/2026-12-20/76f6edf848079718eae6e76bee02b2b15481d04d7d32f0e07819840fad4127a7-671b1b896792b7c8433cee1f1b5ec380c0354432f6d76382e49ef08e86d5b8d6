@@ -1,0 +1,1706 @@
+
+
+
+
+
+
+    
+    
+    
+    
+        
+     
+
+
+
+
+
+
+
+    
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="ROBOTS" content="ALL" />
+    <meta name="MSSmartTagsPreventParsing" content="true" />
+    <meta name="Copyright" content="" />
+    <meta name="keywords" content="open-source, valkey" />
+    <meta property="og:image" content="https://valkey.io/img/valkey-logo-og.png" />
+    
+    
+
+    
+
+    <!-- Favicons -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/img/favicon/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="/img/favicon/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/img/favicon/favicon-16x16.png">
+    <link rel="manifest" href="/img/favicon/site.webmanifest">
+    <link rel="mask-icon" href="/img/favicon/safari-pinned-tab.svg" color="#5bbad5">
+    <link rel="shortcut icon" href="/img/favicon/favicon.ico">
+    <meta name="msapplication-TileColor" content="#2d89ef">
+    <meta name="msapplication-TileImage" content="/img/favicon/mstile-144x144.png">
+    <meta name="msapplication-config" content="/img/favicon/browserconfig.xml">
+    <meta name="theme-color" content="#ffffff">
+
+    <title>Valkey Documentation &middot; Releases and versioning schema</title>
+    <meta name="title" property="og:title" content="Valkey Documentation: Releases and versioning schema">
+    <meta name="twitter:title" content="Valkey Documentation: Releases and versioning schema" />
+    <meta property="og:site_name" content="Valkey" />
+    <meta property="og:url" content="https://valkey.io/topics/releases/" />
+    <meta property="og:type" content="website" />
+
+    <link rel="stylesheet" href="/css/styles.css">
+    <link rel="alternate" type="application/atom+xml" title="Atom feed" href="https://valkey.io/atom.xml" />
+
+    <!-- Site search -->
+    <link rel="stylesheet" href="/pagefind/pagefind-component-ui.css">
+    <script src="/pagefind/pagefind-component-ui.js" defer></script>
+    <script src="/assets/js/search.js" defer></script>
+
+    <!-- Nav JS -->
+    <script src="/assets/js/nav.js"></script>
+
+    <!-- Carousel JS -->
+    <script src="/assets/js/carousel.js"></script>
+
+    <!-- Copy-to-clipboard for .copy-code blocks -->
+    <script src="/assets/js/copy-code.js"></script>
+
+    <!-- cookie banner, LF standard -->
+    <script
+      src="https://transcend-cdn.com/cm/f484e2d0-ad2e-43a9-9d64-d07f6fa20966/airgap.js"
+      data-cfasync="false"
+      data-prompt="auto"
+    ></script>
+
+    <!-- google analytics, LF standard -->
+    <!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MFFCB7SR');</script>
+    <!-- End Google Tag Manager -->
+
+    
+</head>
+<script>
+// Banner state management: Check localStorage before DOM renders to prevent layout shift
+// and ensure banner visibility state is consistent with user's previous interactions.
+(function() {
+  const bannerClosedTime = localStorage.getItem('bannerClosedTime');
+  if (bannerClosedTime) {
+    const closedTime = parseInt(bannerClosedTime, 10);
+    const twentyFourHours = 24 * 60 * 60 * 1000; // 24 hours in ms
+    if (Date.now() - closedTime < twentyFourHours) {
+      document.documentElement.classList.add('banner-hidden');
+    } else {
+      // Clear expired timestamp
+      localStorage.removeItem('bannerClosedTime');
+    }
+  }
+})();
+</script>
+<body
+  
+  ><div class="header">
+    <div class="width-limiter">
+      <a href="/" class="logo">
+        <img src="/img/valkey-horizontal.svg" alt="Valkey Logo" width="130" height="46"/>
+      </a>
+      <div role="button" 
+        class="btn-menu"
+        onclick="window.toggleHeaderMenu();"
+      ></div>
+      <nav role="navigation" aria-label="Main">
+        <a role="menuitem" href="/download/">Download</a>
+
+        <div class="has-submenu">
+          <a role="menuitem" href="/topics/">Documentation</a>
+          <div class="submenu">
+            <a role="menuitem" href="/commands/">Command Reference</a>
+            <a role="menuitem" href="/topics/">Documentation by Topic</a>
+            <a role="menuitem" href="/clients/">Clients</a>
+            <a role="menuitem" href="/integrations/">Integrations</a>
+          </div>
+        </div>
+        <a role="menuitem" href="/blog/">Blog</a>
+        <div class="has-submenu">
+          <a role="menuitem" href="/community/">Community</a>
+          <div class="submenu">
+            <a role="menuitem" href="/events/">Events</a>
+            <a role="menuitem" href="/participants/">Participants</a>
+            <a role="menuitem" href="https://planet.valkey.io/" target="_blank">Planet</a>
+          </div>
+        </div>
+        <a role="menuitem" href="/try-valkey/">Try Valkey</a>
+        <div id="site-search"></div>
+        
+<template id="search-modal-contents">
+    <pagefind-modal-header><pagefind-input></pagefind-input></pagefind-modal-header>
+    <pagefind-modal-body>
+        <pagefind-summary></pagefind-summary>
+        <pagefind-results>
+            
+<script type="text/pagefind-template">
+    <li class="pf-result">
+        <div class="pf-result-card">
+            <div class="pf-result-content">
+                {{#if meta.breadcrumb}}<p class="search-result-breadcrumb">{{ meta.breadcrumb }}</p>{{/if}}
+                <p class="pf-result-title">
+                    <a class="pf-result-link" href="{{ meta.url | default(url) | safeUrl }}">{{ meta.title }}</a>
+                </p>
+                {{#if excerpt}}<p class="pf-result-excerpt">{{+ excerpt +}}</p>{{/if}}
+            </div>
+        </div>
+        {{#if sub_results}}
+        <ul class="pf-heading-chips">
+            {{#each sub_results as sub}}
+            <li class="pf-heading-chip">
+                <a class="pf-heading-link" href="{{ sub.url | safeUrl }}">{{ sub.title }}</a>
+                <p class="pf-heading-excerpt">{{+ sub.excerpt +}}</p>
+            </li>
+            {{/each}}
+        </ul>
+        {{/if}}
+    </li>
+</script>
+
+        </pagefind-results>
+    </pagefind-modal-body>
+    <pagefind-modal-footer><pagefind-keyboard-hints></pagefind-keyboard-hints></pagefind-modal-footer>
+</template>
+
+        <a role="menuitem" href="https://github.com/valkey-io" target="_blank" class="github-button">
+          <img src="/img/IconGithub.svg" alt="GitHub Icon" width="16" height="16" />
+          GitHub
+          <!-- Star count will be injected here by JS -->
+        </a>
+        
+      </nav>
+    </div>
+  </div>
+  <div class="body" data-pagefind-meta="title:Releases and versioning schema">
+      <span hidden data-pagefind-filter="exact_title:releases and versioning schema"></span><span hidden data-pagefind-filter="breadcrumb:Topics › About Valkey"></span>
+      
+
+<div class="left-aside-bg">
+    <div class="left-aside">
+        <main>
+            
+
+<nav class="breadcrumbs" aria-label="Breadcrumb">
+    <ul class="breadcrumb-list">
+        <li class="breadcrumb-item">
+            <a href="/topics/" class="breadcrumb-link">Topics</a>
+        </li>
+        
+        <li class="breadcrumb-item">
+            <img src="/img/caret-right.svg" alt="" width="8" height="10"/>
+            
+            About Valkey
+            
+        </li>
+        
+        <li class="breadcrumb-item breadcrumb-current" aria-current="page">
+            <img src="/img/caret-right.svg" alt="Caret Right Icon" width="8" height="10"/>
+            Releases and versioning schema
+        </li>
+    </ul>
+</nav>
+
+            <div class="main-inner">
+                
+
+
+
+<h1 class="docs-page-title">Releases and versioning schema</h1>
+
+
+<p>Valkey is usually among the most critical pieces of a software stack.
+For this reason, Valkey's release cycle prioritizes highly stable releases at the cost of slower release cycles.</p>
+<p>All Valkey releases are published in the <a rel="external" href="https://github.com/valkey-io/valkey/releases">Valkey GitHub repository</a>.</p>
+<h2 id="versioning">Versioning<a class="heading-link" href="#versioning" aria-label="Link to this section">#</a></h2>
+<p>Valkey stable releases will generally follow <code>major.minor.patch</code> <a rel="external" href="https://semver.org/">semantic versioning schema</a>.
+We follow semantic versioning to provide explicit guarantees regarding backward compatibility.</p>
+<p>When discussing compatibility, we refer to the following API contracts:</p>
+<ol>
+<li>Valkey commands including their inputs, outputs, and defined behavior</li>
+<li>The functions and APIs that can be executed from a Lua script</li>
+<li>The RDB version</li>
+<li>The protocol used to establish and replicate data from primaries to replicas</li>
+<li>The protocol between nodes within a Valkey cluster</li>
+<li>The Valkey Module API interface</li>
+<li>The AOF on disk format</li>
+</ol>
+<h3 id="patch-versions">Patch versions<a class="heading-link" href="#patch-versions" aria-label="Link to this section">#</a></h3>
+<p><em>Patch</em> versions are released with backwards compatible bug fixes and should not introduce new features.</p>
+<p>Upgrading from a previous patch version should be safe and seamless.
+It should be safe to run a primary-replica pair or a Valkey cluster with servers running on different patch versions.</p>
+<p><em>Patch</em> versions may also introduce small improvements such as performance or memory optimizations that are easy to verify as safe.</p>
+<h3 id="minor-versions">Minor versions<a class="heading-link" href="#minor-versions" aria-label="Link to this section">#</a></h3>
+<p><em>Minor</em> versions are released with new functionality that is added in a backward compatible manner.
+Examples of new functionality include new commands, info fields, or configuration parameters.</p>
+<p>Upgrading from a previous minor version should be safe, and will not introduce incompatibilities between servers in the cluster when default server configurations are used.</p>
+<p><strong>NOTE:</strong> Minor releases may include new commands and data types that can introduce incompatibility between servers in the cluster, but users need to opt-in to these features to cause this type of incompatibility.
+For this reason, it is not recommended to run a Valkey cluster with servers running on different minor versions.
+Users should avoid new features until all servers in the cluster have been upgraded.</p>
+<p>Commands may also be marked as <strong>deprecated</strong> in minor versions.
+Deprecated commands are not removed, instead a replacement command or an alternative to using the command will be defined in the same minor version.</p>
+<h3 id="major-versions">Major versions<a class="heading-link" href="#major-versions" aria-label="Link to this section">#</a></h3>
+<p><em>Major</em> versions are released with significant functionality that may break backwards compatibility or alter key performance characteristics.
+Examples of significant functionality includes altering the behavior of an existing command, removing previously deprecated commands, changing the default value of configs, and significant refactoring for performance improvements.</p>
+<p>Upgrading from a previous major version is intended to be safe, but should be approached with caution.
+You should carefully read the release notes before performing a major version upgrade.
+Although Major versions can introduce breaking changes, data replicated from primaries to replicas will always be sent in a backward compatible format.
+You should always upgrade replicas before upgrading primaries in order to ensure data consistency.</p>
+<p>The Valkey community strives to make as few backwards breaking changes as possible.
+When breaking changes are required, we will also strive to provide a way to mitigate the impact without incurring downtime to your application.</p>
+<h2 id="release-schedule">Release schedule<a class="heading-link" href="#release-schedule" aria-label="Link to this section">#</a></h2>
+<p>The Valkey community typically releases a stable major version once each year.
+Stable minor versions are introduced as needed between major releases,
+with at least one minor version published annually.</p>
+<h3 id="release-candidate">Release candidate<a class="heading-link" href="#release-candidate" aria-label="Link to this section">#</a></h3>
+<p>New minor and major versions of Valkey begin by branching off the <code>unstable</code> branch as an initial release candidate branch with a name that takes the form of <em><code>major.minor</code></em>, example <code>7.2</code>.
+The first release candidate, or rc1, is released once it can be used for development purposes and for testing the new version.
+Release candidate versions will start with a patch version of "0" and will take the form <em><code>major.minor.patch-rcN</code></em>, example <code>7.2.0-rc1</code> followed by <code>7.2.0-rc2</code>.
+At this stage, most of the new features and changes in the new version are ready for review, and the version is released for the purpose of collecting public feedback.
+Subsequent release candidates are released every couple of weeks, primarily for fixing bugs and refining features based off of user input.</p>
+<h3 id="stable-release">Stable release<a class="heading-link" href="#stable-release" aria-label="Link to this section">#</a></h3>
+<p>Once development has ended and the feedback for release candidate slows down, it is ready for the final release.
+At this point, the release is marked as stable and is released with "0" as its patch-level version.</p>
+<p>Patches are released as needed to fix high-urgency issues, or once a stable version accumulates enough fixes to justify it.</p>
+<h2 id="support">Support<a class="heading-link" href="#support" aria-label="Link to this section">#</a></h2>
+<p>The latest stable release is always fully supported and maintained.</p>
+<p>The Valkey community will provide maintenance support, providing patch releases for bug fixes and all security fixes, for 3 years from when a minor version was first released.</p>
+<p>The Valkey community will also provide extended security support for the latest minor version of each major version for 5 years from when a version was first released.
+The minor version to be used for this extended security support will be decided once the next major version has been launched.
+The Valkey community will only patch security issues we believe to be possible to exploit, which will be up to the discretion of the TSC.</p>
+<p>For contacting the TSC on sensitive matters and security issues, please see <a rel="external" href="https://github.com/valkey-io/valkey/blob/unstable/SECURITY.md">SECURITY.md</a>.</p>
+<h3 id="list-of-supported-versions">List of supported versions<a class="heading-link" href="#list-of-supported-versions" aria-label="Link to this section">#</a></h3>
+<table><thead><tr><th>Version</th><th>Initial release</th><th>Maintenance support end</th><th>Security support end</th></tr></thead><tbody>
+<tr><td>9.2</td><td>2026-11-19</td><td>2029-11-19</td><td>2031-11-19</td></tr>
+<tr><td>9.1</td><td>2026-05-19</td><td>2029-05-19</td><td>2031-05-19</td></tr>
+<tr><td>9.0</td><td>2025-10-21</td><td>2028-10-21</td><td>2028-10-21</td></tr>
+<tr><td>8.1</td><td>2025-03-31</td><td>2028-03-31</td><td>2030-03-31</td></tr>
+<tr><td>8.0</td><td>2024-09-15</td><td>2027-09-15</td><td>2027-09-15</td></tr>
+<tr><td>7.2</td><td>2024-04-16</td><td>2027-04-16</td><td>2029-04-16</td></tr>
+</tbody></table>
+<h2 id="unstable-tree">Unstable tree<a class="heading-link" href="#unstable-tree" aria-label="Link to this section">#</a></h2>
+<p>The development tree of Valkey is located in the <code>unstable</code> branch in the <a rel="external" href="https://github.com/valkey-io/valkey">Valkey GitHub repository</a>.</p>
+<p>This branch is the source tree where most of the new features are under development.
+<code>unstable</code> is not considered production-ready: it may contain critical bugs, incomplete features, and is potentially unstable.</p>
+<p>However, we try hard to make sure that even the unstable branch is usable most of the time in a development environment without significant issues.</p>
+
+
+<div class="edit_box">
+    See an error?
+    <a href="https://github.com/valkey-io/valkey-doc/edit/main/topics/releases.md">Update this Page on GitHub!</a>
+</div>
+
+<nav class="docs-pager" aria-label="Previous and next topics">
+    <a class="docs-pager-prev" href="/topics/sentinel-clients/" rel="prev">
+        <span class="docs-pager-label">Previous</span>
+        <span class="docs-pager-title">Sentinel client spec</span>
+    </a>
+    <a class="docs-pager-next" href="/topics/history/" rel="next">
+        <span class="docs-pager-label">Next</span>
+        <span class="docs-pager-title">History</span>
+    </a>
+</nav>
+
+
+            </div>
+        </main>
+        <aside class="docs-aside">
+            <details class="docs-sidebar" open>
+                <summary>Documentation menu</summary>
+                
+
+
+
+
+
+<nav class="docs-menu" aria-label="Documentation">
+    <h2 class="docs-menu-title">Documentation</h2>
+    <ul class="docs-menu-sections">
+        <li>
+            <details>
+                <summary>Getting started</summary>
+                <ul>
+                    
+<li>
+    <a href="/topics/introduction/">Introduction</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/quickstart/">Quick start guide</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/installation/">Installation</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/faq/">FAQ</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/migration/">Migration from Redis to Valkey</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/valkey-bundle/">Valkey Bundle</a>
+</li>
+
+                    <li><a href="https://valkey-admin.valkey.io/" class="docs-menu-external">Valkey Admin</a></li>
+                </ul>
+            </details>
+        </li>
+        
+<li>
+    <details>
+        <summary>Command reference</summary>
+        <ul>
+            <li><a href="/commands/">All commands</a></li>
+            <li><a href="/commands/#bitmap">Bitmap</a></li>
+            <li><a href="/commands/#bloom">Bloom filter</a></li>
+            <li><a href="/commands/#cluster">Cluster</a></li>
+            <li><a href="/commands/#connection">Connection</a></li>
+            <li><a href="/commands/#generic">Generic</a></li>
+            <li><a href="/commands/#geo">Geospatial indices</a></li>
+            <li><a href="/commands/#hash">Hash</a></li>
+            <li><a href="/commands/#hyperloglog">HyperLogLog</a></li>
+            <li><a href="/commands/#json">JSON</a></li>
+            <li><a href="/commands/#large-object">Large object</a></li>
+            <li><a href="/commands/#list">List</a></li>
+            <li><a href="/commands/#pathhash">Path Hash</a></li>
+            <li><a href="/commands/#pubsub">Pub/Sub</a></li>
+            <li><a href="/commands/#scripting">Scripting and Functions</a></li>
+            <li><a href="/commands/#search">Search</a></li>
+            <li><a href="/commands/#server">Server</a></li>
+            <li><a href="/commands/#set">Set</a></li>
+            <li><a href="/commands/#sorted-set">Sorted Set</a></li>
+            <li><a href="/commands/#stream">Stream</a></li>
+            <li><a href="/commands/#string">String</a></li>
+            <li><a href="/commands/#transactions">Transactions</a></li>
+        </ul>
+    </details>
+</li>
+
+        <li>
+            <details>
+                <summary>Data types</summary>
+                <ul>
+                    
+<li>
+    <a href="/topics/data-types/">Overview</a>
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/strings/">Strings</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Strings commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Strings commands">
+        <li><a href="/commands/append/">APPEND</a></li>
+        <li><a href="/commands/decr/">DECR</a></li>
+        <li><a href="/commands/decrby/">DECRBY</a></li>
+        <li><a href="/commands/delex/">DELEX</a></li>
+        <li><a href="/commands/delifeq/">DELIFEQ</a></li>
+        <li><a href="/commands/get/">GET</a></li>
+        <li><a href="/commands/getdel/">GETDEL</a></li>
+        <li><a href="/commands/getex/">GETEX</a></li>
+        <li><a href="/commands/getrange/">GETRANGE</a></li>
+        <li><a href="/commands/getset/">GETSET</a></li>
+        <li><a href="/commands/incr/">INCR</a></li>
+        <li><a href="/commands/incrby/">INCRBY</a></li>
+        <li><a href="/commands/incrbyfloat/">INCRBYFLOAT</a></li>
+        <li><a href="/commands/increx/">INCREX</a></li>
+        <li><a href="/commands/lcs/">LCS</a></li>
+        <li><a href="/commands/mget/">MGET</a></li>
+        <li><a href="/commands/mset/">MSET</a></li>
+        <li><a href="/commands/msetex/">MSETEX</a></li>
+        <li><a href="/commands/msetnx/">MSETNX</a></li>
+        <li><a href="/commands/psetex/">PSETEX</a></li>
+        <li><a href="/commands/set/">SET</a></li>
+        <li><a href="/commands/setex/">SETEX</a></li>
+        <li><a href="/commands/setnx/">SETNX</a></li>
+        <li><a href="/commands/setrange/">SETRANGE</a></li>
+        <li><a href="/commands/strlen/">STRLEN</a></li>
+        <li><a href="/commands/substr/">SUBSTR</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/lists/">Lists</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Lists commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Lists commands">
+        <li><a href="/commands/blmove/">BLMOVE</a></li>
+        <li><a href="/commands/blmpop/">BLMPOP</a></li>
+        <li><a href="/commands/blpop/">BLPOP</a></li>
+        <li><a href="/commands/brpop/">BRPOP</a></li>
+        <li><a href="/commands/brpoplpush/">BRPOPLPUSH</a></li>
+        <li><a href="/commands/lindex/">LINDEX</a></li>
+        <li><a href="/commands/linsert/">LINSERT</a></li>
+        <li><a href="/commands/llen/">LLEN</a></li>
+        <li><a href="/commands/lmove/">LMOVE</a></li>
+        <li><a href="/commands/lmpop/">LMPOP</a></li>
+        <li><a href="/commands/lpop/">LPOP</a></li>
+        <li><a href="/commands/lpos/">LPOS</a></li>
+        <li><a href="/commands/lpush/">LPUSH</a></li>
+        <li><a href="/commands/lpushx/">LPUSHX</a></li>
+        <li><a href="/commands/lrange/">LRANGE</a></li>
+        <li><a href="/commands/lrem/">LREM</a></li>
+        <li><a href="/commands/lset/">LSET</a></li>
+        <li><a href="/commands/ltrim/">LTRIM</a></li>
+        <li><a href="/commands/rpop/">RPOP</a></li>
+        <li><a href="/commands/rpoplpush/">RPOPLPUSH</a></li>
+        <li><a href="/commands/rpush/">RPUSH</a></li>
+        <li><a href="/commands/rpushx/">RPUSHX</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/sets/">Sets</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Sets commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Sets commands">
+        <li><a href="/commands/sadd/">SADD</a></li>
+        <li><a href="/commands/scard/">SCARD</a></li>
+        <li><a href="/commands/sdiff/">SDIFF</a></li>
+        <li><a href="/commands/sdiffstore/">SDIFFSTORE</a></li>
+        <li><a href="/commands/sinter/">SINTER</a></li>
+        <li><a href="/commands/sintercard/">SINTERCARD</a></li>
+        <li><a href="/commands/sinterstore/">SINTERSTORE</a></li>
+        <li><a href="/commands/sismember/">SISMEMBER</a></li>
+        <li><a href="/commands/smembers/">SMEMBERS</a></li>
+        <li><a href="/commands/smismember/">SMISMEMBER</a></li>
+        <li><a href="/commands/smove/">SMOVE</a></li>
+        <li><a href="/commands/spop/">SPOP</a></li>
+        <li><a href="/commands/srandmember/">SRANDMEMBER</a></li>
+        <li><a href="/commands/srem/">SREM</a></li>
+        <li><a href="/commands/sscan/">SSCAN</a></li>
+        <li><a href="/commands/sunion/">SUNION</a></li>
+        <li><a href="/commands/sunionstore/">SUNIONSTORE</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/hashes/">Hashes</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Hashes commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Hashes commands">
+        <li><a href="/commands/hdel/">HDEL</a></li>
+        <li><a href="/commands/hexists/">HEXISTS</a></li>
+        <li><a href="/commands/hexpire/">HEXPIRE</a></li>
+        <li><a href="/commands/hexpireat/">HEXPIREAT</a></li>
+        <li><a href="/commands/hexpiretime/">HEXPIRETIME</a></li>
+        <li><a href="/commands/hget/">HGET</a></li>
+        <li><a href="/commands/hgetall/">HGETALL</a></li>
+        <li><a href="/commands/hgetdel/">HGETDEL</a></li>
+        <li><a href="/commands/hgetex/">HGETEX</a></li>
+        <li><a href="/commands/hincrby/">HINCRBY</a></li>
+        <li><a href="/commands/hincrbyfloat/">HINCRBYFLOAT</a></li>
+        <li><a href="/commands/hkeys/">HKEYS</a></li>
+        <li><a href="/commands/hlen/">HLEN</a></li>
+        <li><a href="/commands/hmget/">HMGET</a></li>
+        <li><a href="/commands/hmset/">HMSET</a></li>
+        <li><a href="/commands/hpersist/">HPERSIST</a></li>
+        <li><a href="/commands/hpexpire/">HPEXPIRE</a></li>
+        <li><a href="/commands/hpexpireat/">HPEXPIREAT</a></li>
+        <li><a href="/commands/hpexpiretime/">HPEXPIRETIME</a></li>
+        <li><a href="/commands/hpttl/">HPTTL</a></li>
+        <li><a href="/commands/hrandfield/">HRANDFIELD</a></li>
+        <li><a href="/commands/hscan/">HSCAN</a></li>
+        <li><a href="/commands/hset/">HSET</a></li>
+        <li><a href="/commands/hsetex/">HSETEX</a></li>
+        <li><a href="/commands/hsetnx/">HSETNX</a></li>
+        <li><a href="/commands/hstrlen/">HSTRLEN</a></li>
+        <li><a href="/commands/httl/">HTTL</a></li>
+        <li><a href="/commands/hvals/">HVALS</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/path-hashes/">Path Hashes</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Path Hashes commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Path Hashes commands">
+        <li><a href="/commands/phdel/">PHDEL</a></li>
+        <li><a href="/commands/phget/">PHGET</a></li>
+        <li><a href="/commands/phgetall/">PHGETALL</a></li>
+        <li><a href="/commands/phmget/">PHMGET</a></li>
+        <li><a href="/commands/phmset/">PHMSET</a></li>
+        <li><a href="/commands/phpathcount/">PHPATHCOUNT</a></li>
+        <li><a href="/commands/phpathdel/">PHPATHDEL</a></li>
+        <li><a href="/commands/phpathexists/">PHPATHEXISTS</a></li>
+        <li><a href="/commands/phpathscan/">PHPATHSCAN</a></li>
+        <li><a href="/commands/phprefixes/">PHPREFIXES</a></li>
+        <li><a href="/commands/phscan/">PHSCAN</a></li>
+        <li><a href="/commands/phset/">PHSET</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/sorted-sets/">Sorted Sets</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Sorted Sets commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Sorted Sets commands">
+        <li><a href="/commands/bzmpop/">BZMPOP</a></li>
+        <li><a href="/commands/bzpopmax/">BZPOPMAX</a></li>
+        <li><a href="/commands/bzpopmin/">BZPOPMIN</a></li>
+        <li><a href="/commands/zadd/">ZADD</a></li>
+        <li><a href="/commands/zcard/">ZCARD</a></li>
+        <li><a href="/commands/zcount/">ZCOUNT</a></li>
+        <li><a href="/commands/zdiff/">ZDIFF</a></li>
+        <li><a href="/commands/zdiffstore/">ZDIFFSTORE</a></li>
+        <li><a href="/commands/zincrby/">ZINCRBY</a></li>
+        <li><a href="/commands/zinter/">ZINTER</a></li>
+        <li><a href="/commands/zintercard/">ZINTERCARD</a></li>
+        <li><a href="/commands/zinterstore/">ZINTERSTORE</a></li>
+        <li><a href="/commands/zlexcount/">ZLEXCOUNT</a></li>
+        <li><a href="/commands/zmpop/">ZMPOP</a></li>
+        <li><a href="/commands/zmscore/">ZMSCORE</a></li>
+        <li><a href="/commands/zpopmax/">ZPOPMAX</a></li>
+        <li><a href="/commands/zpopmin/">ZPOPMIN</a></li>
+        <li><a href="/commands/zrandmember/">ZRANDMEMBER</a></li>
+        <li><a href="/commands/zrange/">ZRANGE</a></li>
+        <li><a href="/commands/zrangebylex/">ZRANGEBYLEX</a></li>
+        <li><a href="/commands/zrangebyscore/">ZRANGEBYSCORE</a></li>
+        <li><a href="/commands/zrangestore/">ZRANGESTORE</a></li>
+        <li><a href="/commands/zrank/">ZRANK</a></li>
+        <li><a href="/commands/zrem/">ZREM</a></li>
+        <li><a href="/commands/zremrangebylex/">ZREMRANGEBYLEX</a></li>
+        <li><a href="/commands/zremrangebyrank/">ZREMRANGEBYRANK</a></li>
+        <li><a href="/commands/zremrangebyscore/">ZREMRANGEBYSCORE</a></li>
+        <li><a href="/commands/zrevrange/">ZREVRANGE</a></li>
+        <li><a href="/commands/zrevrangebylex/">ZREVRANGEBYLEX</a></li>
+        <li><a href="/commands/zrevrangebyscore/">ZREVRANGEBYSCORE</a></li>
+        <li><a href="/commands/zrevrank/">ZREVRANK</a></li>
+        <li><a href="/commands/zscan/">ZSCAN</a></li>
+        <li><a href="/commands/zscore/">ZSCORE</a></li>
+        <li><a href="/commands/zunion/">ZUNION</a></li>
+        <li><a href="/commands/zunionstore/">ZUNIONSTORE</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/streams-intro/">Streams</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Streams commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Streams commands">
+        <li><a href="/commands/xack/">XACK</a></li>
+        <li><a href="/commands/xackdel/">XACKDEL</a></li>
+        <li><a href="/commands/xadd/">XADD</a></li>
+        <li><a href="/commands/xautoclaim/">XAUTOCLAIM</a></li>
+        <li><a href="/commands/xclaim/">XCLAIM</a></li>
+        <li><a href="/commands/xdel/">XDEL</a></li>
+        <li><a href="/commands/xdelex/">XDELEX</a></li>
+        <li><a href="/commands/xgroup/">XGROUP</a></li>
+        <li><a href="/commands/xgroup-create/">XGROUP CREATE</a></li>
+        <li><a href="/commands/xgroup-createconsumer/">XGROUP CREATECONSUMER</a></li>
+        <li><a href="/commands/xgroup-delconsumer/">XGROUP DELCONSUMER</a></li>
+        <li><a href="/commands/xgroup-destroy/">XGROUP DESTROY</a></li>
+        <li><a href="/commands/xgroup-help/">XGROUP HELP</a></li>
+        <li><a href="/commands/xgroup-setid/">XGROUP SETID</a></li>
+        <li><a href="/commands/xinfo/">XINFO</a></li>
+        <li><a href="/commands/xinfo-consumers/">XINFO CONSUMERS</a></li>
+        <li><a href="/commands/xinfo-groups/">XINFO GROUPS</a></li>
+        <li><a href="/commands/xinfo-help/">XINFO HELP</a></li>
+        <li><a href="/commands/xinfo-stream/">XINFO STREAM</a></li>
+        <li><a href="/commands/xlen/">XLEN</a></li>
+        <li><a href="/commands/xpending/">XPENDING</a></li>
+        <li><a href="/commands/xrange/">XRANGE</a></li>
+        <li><a href="/commands/xread/">XREAD</a></li>
+        <li><a href="/commands/xreadgroup/">XREADGROUP</a></li>
+        <li><a href="/commands/xrevrange/">XREVRANGE</a></li>
+        <li><a href="/commands/xsetid/">XSETID</a></li>
+        <li><a href="/commands/xtrim/">XTRIM</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/geospatial/">Geospatial</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Geospatial commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Geospatial commands">
+        <li><a href="/commands/geoadd/">GEOADD</a></li>
+        <li><a href="/commands/geodist/">GEODIST</a></li>
+        <li><a href="/commands/geohash/">GEOHASH</a></li>
+        <li><a href="/commands/geopos/">GEOPOS</a></li>
+        <li><a href="/commands/georadius/">GEORADIUS</a></li>
+        <li><a href="/commands/georadiusbymember/">GEORADIUSBYMEMBER</a></li>
+        <li><a href="/commands/georadiusbymember_ro/">GEORADIUSBYMEMBER_RO</a></li>
+        <li><a href="/commands/georadius_ro/">GEORADIUS_RO</a></li>
+        <li><a href="/commands/geosearch/">GEOSEARCH</a></li>
+        <li><a href="/commands/geosearchstore/">GEOSEARCHSTORE</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/bitmaps/">Bitmaps</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Bitmaps commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Bitmaps commands">
+        <li><a href="/commands/bitcount/">BITCOUNT</a></li>
+        <li><a href="/commands/bitop/">BITOP</a></li>
+        <li><a href="/commands/bitpos/">BITPOS</a></li>
+        <li><a href="/commands/getbit/">GETBIT</a></li>
+        <li><a href="/commands/setbit/">SETBIT</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/bitfields/">Bitfields</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Bitfields commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Bitfields commands">
+        <li><a href="/commands/bitfield/">BITFIELD</a></li>
+        <li><a href="/commands/bitfield_ro/">BITFIELD_RO</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/hyperloglogs/">HyperLogLog</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">HyperLogLog commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="HyperLogLog commands">
+        <li><a href="/commands/pfadd/">PFADD</a></li>
+        <li><a href="/commands/pfcount/">PFCOUNT</a></li>
+        <li><a href="/commands/pfdebug/">PFDEBUG</a></li>
+        <li><a href="/commands/pfmerge/">PFMERGE</a></li>
+        <li><a href="/commands/pfselftest/">PFSELFTEST</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/bloomfilters/">Bloom Filters <span class="docs-menu-badge">module</span></a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Bloom Filters commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Bloom Filters commands">
+        <li><a href="/commands/bf.add/">BF.ADD</a></li>
+        <li><a href="/commands/bf.card/">BF.CARD</a></li>
+        <li><a href="/commands/bf.exists/">BF.EXISTS</a></li>
+        <li><a href="/commands/bf.info/">BF.INFO</a></li>
+        <li><a href="/commands/bf.insert/">BF.INSERT</a></li>
+        <li><a href="/commands/bf.load/">BF.LOAD</a></li>
+        <li><a href="/commands/bf.madd/">BF.MADD</a></li>
+        <li><a href="/commands/bf.mexists/">BF.MEXISTS</a></li>
+        <li><a href="/commands/bf.reserve/">BF.RESERVE</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/valkey-json/">JSON <span class="docs-menu-badge">module</span></a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">JSON commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="JSON commands">
+        <li><a href="/commands/json.arrappend/">JSON.ARRAPPEND</a></li>
+        <li><a href="/commands/json.arrindex/">JSON.ARRINDEX</a></li>
+        <li><a href="/commands/json.arrinsert/">JSON.ARRINSERT</a></li>
+        <li><a href="/commands/json.arrlen/">JSON.ARRLEN</a></li>
+        <li><a href="/commands/json.arrpop/">JSON.ARRPOP</a></li>
+        <li><a href="/commands/json.arrtrim/">JSON.ARRTRIM</a></li>
+        <li><a href="/commands/json.clear/">JSON.CLEAR</a></li>
+        <li><a href="/commands/json.debug/">JSON.DEBUG</a></li>
+        <li><a href="/commands/json.del/">JSON.DEL</a></li>
+        <li><a href="/commands/json.forget/">JSON.FORGET</a></li>
+        <li><a href="/commands/json.get/">JSON.GET</a></li>
+        <li><a href="/commands/json.merge/">JSON.MERGE</a></li>
+        <li><a href="/commands/json.mget/">JSON.MGET</a></li>
+        <li><a href="/commands/json.mset/">JSON.MSET</a></li>
+        <li><a href="/commands/json.numincrby/">JSON.NUMINCRBY</a></li>
+        <li><a href="/commands/json.nummultby/">JSON.NUMMULTBY</a></li>
+        <li><a href="/commands/json.objkeys/">JSON.OBJKEYS</a></li>
+        <li><a href="/commands/json.objlen/">JSON.OBJLEN</a></li>
+        <li><a href="/commands/json.resp/">JSON.RESP</a></li>
+        <li><a href="/commands/json.set/">JSON.SET</a></li>
+        <li><a href="/commands/json.strappend/">JSON.STRAPPEND</a></li>
+        <li><a href="/commands/json.strlen/">JSON.STRLEN</a></li>
+        <li><a href="/commands/json.toggle/">JSON.TOGGLE</a></li>
+        <li><a href="/commands/json.type/">JSON.TYPE</a></li>
+    </ul>
+</details>
+
+</li>
+
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details>
+                <summary>Application development</summary>
+                <ul>
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/keyspace/">Keyspace</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Keyspace commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Keyspace commands">
+        <li><a href="/commands/copy/">COPY</a></li>
+        <li><a href="/commands/dbsize/">DBSIZE</a></li>
+        <li><a href="/commands/del/">DEL</a></li>
+        <li><a href="/commands/dump/">DUMP</a></li>
+        <li><a href="/commands/exists/">EXISTS</a></li>
+        <li><a href="/commands/expire/">EXPIRE</a></li>
+        <li><a href="/commands/expireat/">EXPIREAT</a></li>
+        <li><a href="/commands/expiretime/">EXPIRETIME</a></li>
+        <li><a href="/commands/flushall/">FLUSHALL</a></li>
+        <li><a href="/commands/flushdb/">FLUSHDB</a></li>
+        <li><a href="/commands/keys/">KEYS</a></li>
+        <li><a href="/commands/migrate/">MIGRATE</a></li>
+        <li><a href="/commands/move/">MOVE</a></li>
+        <li><a href="/commands/object/">OBJECT</a></li>
+        <li><a href="/commands/object-encoding/">OBJECT ENCODING</a></li>
+        <li><a href="/commands/object-freq/">OBJECT FREQ</a></li>
+        <li><a href="/commands/object-help/">OBJECT HELP</a></li>
+        <li><a href="/commands/object-idletime/">OBJECT IDLETIME</a></li>
+        <li><a href="/commands/object-refcount/">OBJECT REFCOUNT</a></li>
+        <li><a href="/commands/persist/">PERSIST</a></li>
+        <li><a href="/commands/pexpire/">PEXPIRE</a></li>
+        <li><a href="/commands/pexpireat/">PEXPIREAT</a></li>
+        <li><a href="/commands/pexpiretime/">PEXPIRETIME</a></li>
+        <li><a href="/commands/pttl/">PTTL</a></li>
+        <li><a href="/commands/randomkey/">RANDOMKEY</a></li>
+        <li><a href="/commands/rename/">RENAME</a></li>
+        <li><a href="/commands/renamenx/">RENAMENX</a></li>
+        <li><a href="/commands/restore/">RESTORE</a></li>
+        <li><a href="/commands/scan/">SCAN</a></li>
+        <li><a href="/commands/sort/">SORT</a></li>
+        <li><a href="/commands/sort_ro/">SORT_RO</a></li>
+        <li><a href="/commands/swapdb/">SWAPDB</a></li>
+        <li><a href="/commands/touch/">TOUCH</a></li>
+        <li><a href="/commands/ttl/">TTL</a></li>
+        <li><a href="/commands/type/">TYPE</a></li>
+        <li><a href="/commands/unlink/">UNLINK</a></li>
+        <li><a href="/commands/wait/">WAIT</a></li>
+        <li><a href="/commands/waitaof/">WAITAOF</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li>
+    <a href="/topics/pipelining/">Pipelining</a>
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/transactions/">Transactions</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Transactions commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Transactions commands">
+        <li><a href="/commands/discard/">DISCARD</a></li>
+        <li><a href="/commands/exec/">EXEC</a></li>
+        <li><a href="/commands/multi/">MULTI</a></li>
+        <li><a href="/commands/unwatch/">UNWATCH</a></li>
+        <li><a href="/commands/watch/">WATCH</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/pubsub/">Pub/Sub</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Pub/Sub commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Pub/Sub commands">
+        <li><a href="/commands/psubscribe/">PSUBSCRIBE</a></li>
+        <li><a href="/commands/publish/">PUBLISH</a></li>
+        <li><a href="/commands/pubsub/">PUBSUB</a></li>
+        <li><a href="/commands/pubsub-channels/">PUBSUB CHANNELS</a></li>
+        <li><a href="/commands/pubsub-help/">PUBSUB HELP</a></li>
+        <li><a href="/commands/pubsub-numpat/">PUBSUB NUMPAT</a></li>
+        <li><a href="/commands/pubsub-numsub/">PUBSUB NUMSUB</a></li>
+        <li><a href="/commands/pubsub-shardchannels/">PUBSUB SHARDCHANNELS</a></li>
+        <li><a href="/commands/pubsub-shardnumsub/">PUBSUB SHARDNUMSUB</a></li>
+        <li><a href="/commands/punsubscribe/">PUNSUBSCRIBE</a></li>
+        <li><a href="/commands/spublish/">SPUBLISH</a></li>
+        <li><a href="/commands/ssubscribe/">SSUBSCRIBE</a></li>
+        <li><a href="/commands/subscribe/">SUBSCRIBE</a></li>
+        <li><a href="/commands/sunsubscribe/">SUNSUBSCRIBE</a></li>
+        <li><a href="/commands/unsubscribe/">UNSUBSCRIBE</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li>
+    <a href="/topics/notifications/">Keyspace notifications</a>
+</li>
+
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details>
+                <summary>Patterns and tutorials</summary>
+                <ul>
+                    
+<li>
+    <a href="/topics/lru-cache/">Key eviction</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/client-side-caching/">Client-side caching</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/distlock/">Distributed Locks</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/indexing/">Secondary indexing</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/twitter-clone/">Patterns example</a>
+</li>
+
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details>
+                <summary>Scripting and functions</summary>
+                <ul>
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/programmability/">Overview</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Scripting and functions commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Scripting and functions commands">
+        <li><a href="/commands/eval/">EVAL</a></li>
+        <li><a href="/commands/evalsha/">EVALSHA</a></li>
+        <li><a href="/commands/evalsha_ro/">EVALSHA_RO</a></li>
+        <li><a href="/commands/eval_ro/">EVAL_RO</a></li>
+        <li><a href="/commands/fcall/">FCALL</a></li>
+        <li><a href="/commands/fcall_ro/">FCALL_RO</a></li>
+        <li><a href="/commands/function/">FUNCTION</a></li>
+        <li><a href="/commands/function-delete/">FUNCTION DELETE</a></li>
+        <li><a href="/commands/function-dump/">FUNCTION DUMP</a></li>
+        <li><a href="/commands/function-flush/">FUNCTION FLUSH</a></li>
+        <li><a href="/commands/function-help/">FUNCTION HELP</a></li>
+        <li><a href="/commands/function-kill/">FUNCTION KILL</a></li>
+        <li><a href="/commands/function-list/">FUNCTION LIST</a></li>
+        <li><a href="/commands/function-load/">FUNCTION LOAD</a></li>
+        <li><a href="/commands/function-restore/">FUNCTION RESTORE</a></li>
+        <li><a href="/commands/function-stats/">FUNCTION STATS</a></li>
+        <li><a href="/commands/script/">SCRIPT</a></li>
+        <li><a href="/commands/script-debug/">SCRIPT DEBUG</a></li>
+        <li><a href="/commands/script-exists/">SCRIPT EXISTS</a></li>
+        <li><a href="/commands/script-flush/">SCRIPT FLUSH</a></li>
+        <li><a href="/commands/script-help/">SCRIPT HELP</a></li>
+        <li><a href="/commands/script-kill/">SCRIPT KILL</a></li>
+        <li><a href="/commands/script-load/">SCRIPT LOAD</a></li>
+        <li><a href="/commands/script-show/">SCRIPT SHOW</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li>
+    <a href="/topics/eval-intro/">Scripting with Lua</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/functions-intro/">Functions</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/lua-api/">Lua API reference</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/ldb/">Debugging Lua scripts</a>
+</li>
+
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details>
+                <summary>Search <span class="docs-menu-badge">module</span></summary>
+                <ul>
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/search/">Overview</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Search commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Search commands">
+        <li><a href="/commands/ft.aggregate/">FT.AGGREGATE</a></li>
+        <li><a href="/commands/ft.create/">FT.CREATE</a></li>
+        <li><a href="/commands/ft.cursor/">FT.CURSOR</a></li>
+        <li><a href="/commands/ft.dropindex/">FT.DROPINDEX</a></li>
+        <li><a href="/commands/ft.hybrid/">FT.HYBRID</a></li>
+        <li><a href="/commands/ft.info/">FT.INFO</a></li>
+        <li><a href="/commands/ft.search/">FT.SEARCH</a></li>
+        <li><a href="/commands/ft._list/">FT._LIST</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li>
+    <a href="/topics/search-query/">Queries</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/search-scoring/">Scoring</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/search-scoring-examples/">Scoring examples</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/search-expressions/">Aggregation expressions</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/search-data-formats/">Data formats</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/search-configurables/">Configuration</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/search-monitoring/">Metrics and configurations</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/search-observables/">INFO SEARCH metrics</a>
+</li>
+
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details>
+                <summary>Large object <span class="docs-menu-badge">module</span></summary>
+                <ul>
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/large-object/">Overview</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Large object commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Large object commands">
+        <li><a href="/commands/blob.info/">BLOB.INFO</a></li>
+        <li><a href="/commands/blob.rdma_get/">BLOB.RDMA_GET</a></li>
+        <li><a href="/commands/blob.rdma_hello/">BLOB.RDMA_HELLO</a></li>
+        <li><a href="/commands/blob.rdma_set/">BLOB.RDMA_SET</a></li>
+        <li><a href="/commands/blob.tcp_get/">BLOB.TCP_GET</a></li>
+        <li><a href="/commands/blob.tcp_set/">BLOB.TCP_SET</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li>
+    <a href="/topics/large-object-getting-started/">Getting started</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/large-object-use-cases/">Use cases and examples</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/large-object-rdma/">RDMA transfers</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/large-object-configuration/">Configuration and monitoring</a>
+</li>
+
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details>
+                <summary>Administration</summary>
+                <ul>
+                    
+<li>
+    <a href="/topics/server/">The Valkey server</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/cli/">CLI</a>
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/valkey.conf/">Configuration</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Configuration commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Configuration commands">
+        <li><a href="/commands/config/">CONFIG</a></li>
+        <li><a href="/commands/config-get/">CONFIG GET</a></li>
+        <li><a href="/commands/config-help/">CONFIG HELP</a></li>
+        <li><a href="/commands/config-info/">CONFIG INFO</a></li>
+        <li><a href="/commands/config-resetstat/">CONFIG RESETSTAT</a></li>
+        <li><a href="/commands/config-rewrite/">CONFIG REWRITE</a></li>
+        <li><a href="/commands/config-set/">CONFIG SET</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/persistence/">Persistence</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Persistence commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Persistence commands">
+        <li><a href="/commands/bgrewriteaof/">BGREWRITEAOF</a></li>
+        <li><a href="/commands/bgsave/">BGSAVE</a></li>
+        <li><a href="/commands/lastsave/">LASTSAVE</a></li>
+        <li><a href="/commands/save/">SAVE</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/replication/">Replication</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Replication commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Replication commands">
+        <li><a href="/commands/failover/">FAILOVER</a></li>
+        <li><a href="/commands/psync/">PSYNC</a></li>
+        <li><a href="/commands/replconf/">REPLCONF</a></li>
+        <li><a href="/commands/replicaof/">REPLICAOF</a></li>
+        <li><a href="/commands/role/">ROLE</a></li>
+        <li><a href="/commands/slaveof/">SLAVEOF</a></li>
+        <li><a href="/commands/sync/">SYNC</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li>
+    <a href="/topics/forkless/">Forkless operations</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/sentinel/">High availability with Valkey Sentinel</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/admin/">Administration</a>
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/clients/">Client handling</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Client handling commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Client handling commands">
+        <li><a href="/commands/auth/">AUTH</a></li>
+        <li><a href="/commands/client/">CLIENT</a></li>
+        <li><a href="/commands/client-caching/">CLIENT CACHING</a></li>
+        <li><a href="/commands/client-capa/">CLIENT CAPA</a></li>
+        <li><a href="/commands/client-getname/">CLIENT GETNAME</a></li>
+        <li><a href="/commands/client-getredir/">CLIENT GETREDIR</a></li>
+        <li><a href="/commands/client-help/">CLIENT HELP</a></li>
+        <li><a href="/commands/client-id/">CLIENT ID</a></li>
+        <li><a href="/commands/client-import-source/">CLIENT IMPORT-SOURCE</a></li>
+        <li><a href="/commands/client-info/">CLIENT INFO</a></li>
+        <li><a href="/commands/client-kill/">CLIENT KILL</a></li>
+        <li><a href="/commands/client-list/">CLIENT LIST</a></li>
+        <li><a href="/commands/client-no-evict/">CLIENT NO-EVICT</a></li>
+        <li><a href="/commands/client-no-touch/">CLIENT NO-TOUCH</a></li>
+        <li><a href="/commands/client-pause/">CLIENT PAUSE</a></li>
+        <li><a href="/commands/client-reply/">CLIENT REPLY</a></li>
+        <li><a href="/commands/client-setinfo/">CLIENT SETINFO</a></li>
+        <li><a href="/commands/client-setname/">CLIENT SETNAME</a></li>
+        <li><a href="/commands/client-tracking/">CLIENT TRACKING</a></li>
+        <li><a href="/commands/client-trackinginfo/">CLIENT TRACKINGINFO</a></li>
+        <li><a href="/commands/client-unblock/">CLIENT UNBLOCK</a></li>
+        <li><a href="/commands/client-unpause/">CLIENT UNPAUSE</a></li>
+        <li><a href="/commands/echo/">ECHO</a></li>
+        <li><a href="/commands/hello/">HELLO</a></li>
+        <li><a href="/commands/ping/">PING</a></li>
+        <li><a href="/commands/quit/">QUIT</a></li>
+        <li><a href="/commands/reset/">RESET</a></li>
+        <li><a href="/commands/select/">SELECT</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li>
+    <a href="/topics/signals/">Signal handling</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/ARM/">ARM support</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/RDMA/">RDMA experimental support</a>
+</li>
+
+                    <li>
+                        <details class="docs-menu-other-commands">
+                            <summary>Other commands</summary>
+                            <ul class="docs-menu-commands" aria-label="Administration commands">
+                                <li><a href="/commands/debug/">DEBUG</a></li>
+                                <li><a href="/commands/info/">INFO</a></li>
+                                <li><a href="/commands/lolwut/">LOLWUT</a></li>
+                                <li><a href="/commands/monitor/">MONITOR</a></li>
+                                <li><a href="/commands/restore-asking/">RESTORE-ASKING</a></li>
+                                <li><a href="/commands/shutdown/">SHUTDOWN</a></li>
+                                <li><a href="/commands/time/">TIME</a></li>
+                            </ul>
+                        </details>
+                    </li>
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details>
+                <summary>Cluster</summary>
+                <ul>
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/cluster-tutorial/">Cluster tutorial</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Cluster tutorial commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Cluster tutorial commands">
+        <li><a href="/commands/asking/">ASKING</a></li>
+        <li><a href="/commands/cluster/">CLUSTER</a></li>
+        <li><a href="/commands/cluster-addslots/">CLUSTER ADDSLOTS</a></li>
+        <li><a href="/commands/cluster-addslotsrange/">CLUSTER ADDSLOTSRANGE</a></li>
+        <li><a href="/commands/cluster-bumpepoch/">CLUSTER BUMPEPOCH</a></li>
+        <li><a href="/commands/cluster-cancelslotmigrations/">CLUSTER CANCELSLOTMIGRATIONS</a></li>
+        <li><a href="/commands/cluster-count-failure-reports/">CLUSTER COUNT-FAILURE-REPORTS</a></li>
+        <li><a href="/commands/cluster-countkeysinslot/">CLUSTER COUNTKEYSINSLOT</a></li>
+        <li><a href="/commands/cluster-delslots/">CLUSTER DELSLOTS</a></li>
+        <li><a href="/commands/cluster-delslotsrange/">CLUSTER DELSLOTSRANGE</a></li>
+        <li><a href="/commands/cluster-failover/">CLUSTER FAILOVER</a></li>
+        <li><a href="/commands/cluster-flushslots/">CLUSTER FLUSHSLOTS</a></li>
+        <li><a href="/commands/cluster-forget/">CLUSTER FORGET</a></li>
+        <li><a href="/commands/cluster-getkeysinslot/">CLUSTER GETKEYSINSLOT</a></li>
+        <li><a href="/commands/cluster-getslotmigrations/">CLUSTER GETSLOTMIGRATIONS</a></li>
+        <li><a href="/commands/cluster-help/">CLUSTER HELP</a></li>
+        <li><a href="/commands/cluster-info/">CLUSTER INFO</a></li>
+        <li><a href="/commands/cluster-keyslot/">CLUSTER KEYSLOT</a></li>
+        <li><a href="/commands/cluster-links/">CLUSTER LINKS</a></li>
+        <li><a href="/commands/cluster-meet/">CLUSTER MEET</a></li>
+        <li><a href="/commands/cluster-migrateslots/">CLUSTER MIGRATESLOTS</a></li>
+        <li><a href="/commands/cluster-myid/">CLUSTER MYID</a></li>
+        <li><a href="/commands/cluster-myshardid/">CLUSTER MYSHARDID</a></li>
+        <li><a href="/commands/cluster-nodes/">CLUSTER NODES</a></li>
+        <li><a href="/commands/cluster-replicas/">CLUSTER REPLICAS</a></li>
+        <li><a href="/commands/cluster-replicate/">CLUSTER REPLICATE</a></li>
+        <li><a href="/commands/cluster-reset/">CLUSTER RESET</a></li>
+        <li><a href="/commands/cluster-saveconfig/">CLUSTER SAVECONFIG</a></li>
+        <li><a href="/commands/cluster-set-config-epoch/">CLUSTER SET-CONFIG-EPOCH</a></li>
+        <li><a href="/commands/cluster-setslot/">CLUSTER SETSLOT</a></li>
+        <li><a href="/commands/cluster-shards/">CLUSTER SHARDS</a></li>
+        <li><a href="/commands/cluster-slaves/">CLUSTER SLAVES</a></li>
+        <li><a href="/commands/cluster-slot-stats/">CLUSTER SLOT-STATS</a></li>
+        <li><a href="/commands/cluster-slots/">CLUSTER SLOTS</a></li>
+        <li><a href="/commands/cluster-syncslots/">CLUSTER SYNCSLOTS</a></li>
+        <li><a href="/commands/clusterscan/">CLUSTERSCAN</a></li>
+        <li><a href="/commands/readonly/">READONLY</a></li>
+        <li><a href="/commands/readwrite/">READWRITE</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li>
+    <a href="/topics/cluster-spec/">Cluster specification</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/atomic-slot-migration/">Atomic slot migration</a>
+</li>
+
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details>
+                <summary>Security</summary>
+                <ul>
+                    
+<li>
+    <a href="/topics/security/">Overview</a>
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/acl/">ACL</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">ACL commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="ACL commands">
+        <li><a href="/commands/acl/">ACL</a></li>
+        <li><a href="/commands/acl-cat/">ACL CAT</a></li>
+        <li><a href="/commands/acl-delrole/">ACL DELROLE</a></li>
+        <li><a href="/commands/acl-deluser/">ACL DELUSER</a></li>
+        <li><a href="/commands/acl-digest/">ACL DIGEST</a></li>
+        <li><a href="/commands/acl-dryrun/">ACL DRYRUN</a></li>
+        <li><a href="/commands/acl-genpass/">ACL GENPASS</a></li>
+        <li><a href="/commands/acl-getrole/">ACL GETROLE</a></li>
+        <li><a href="/commands/acl-getuser/">ACL GETUSER</a></li>
+        <li><a href="/commands/acl-help/">ACL HELP</a></li>
+        <li><a href="/commands/acl-list/">ACL LIST</a></li>
+        <li><a href="/commands/acl-load/">ACL LOAD</a></li>
+        <li><a href="/commands/acl-log/">ACL LOG</a></li>
+        <li><a href="/commands/acl-roles/">ACL ROLES</a></li>
+        <li><a href="/commands/acl-save/">ACL SAVE</a></li>
+        <li><a href="/commands/acl-setrole/">ACL SETROLE</a></li>
+        <li><a href="/commands/acl-setuser/">ACL SETUSER</a></li>
+        <li><a href="/commands/acl-users/">ACL USERS</a></li>
+        <li><a href="/commands/acl-whoami/">ACL WHOAMI</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li>
+    <a href="/topics/tls/">TLS</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/ldap/">LDAP authentication <span class="docs-menu-badge">module</span></a>
+</li>
+
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details>
+                <summary>Performance and troubleshooting</summary>
+                <ul>
+                    
+<li>
+    <a href="/topics/problems/">Troubleshooting Valkey</a>
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/memory-optimization/">Memory optimization</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Memory optimization commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Memory optimization commands">
+        <li><a href="/commands/memory/">MEMORY</a></li>
+        <li><a href="/commands/memory-doctor/">MEMORY DOCTOR</a></li>
+        <li><a href="/commands/memory-help/">MEMORY HELP</a></li>
+        <li><a href="/commands/memory-malloc-stats/">MEMORY MALLOC-STATS</a></li>
+        <li><a href="/commands/memory-purge/">MEMORY PURGE</a></li>
+        <li><a href="/commands/memory-stats/">MEMORY STATS</a></li>
+        <li><a href="/commands/memory-usage/">MEMORY USAGE</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/latency-monitor/">Latency monitoring</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Latency monitoring commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Latency monitoring commands">
+        <li><a href="/commands/latency/">LATENCY</a></li>
+        <li><a href="/commands/latency-doctor/">LATENCY DOCTOR</a></li>
+        <li><a href="/commands/latency-graph/">LATENCY GRAPH</a></li>
+        <li><a href="/commands/latency-help/">LATENCY HELP</a></li>
+        <li><a href="/commands/latency-histogram/">LATENCY HISTOGRAM</a></li>
+        <li><a href="/commands/latency-history/">LATENCY HISTORY</a></li>
+        <li><a href="/commands/latency-latest/">LATENCY LATEST</a></li>
+        <li><a href="/commands/latency-reset/">LATENCY RESET</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/latency/">Diagnosing latency issues</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Diagnosing latency issues commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Diagnosing latency issues commands">
+        <li><a href="/commands/commandlog/">COMMANDLOG</a></li>
+        <li><a href="/commands/commandlog-get/">COMMANDLOG GET</a></li>
+        <li><a href="/commands/commandlog-help/">COMMANDLOG HELP</a></li>
+        <li><a href="/commands/commandlog-len/">COMMANDLOG LEN</a></li>
+        <li><a href="/commands/commandlog-reset/">COMMANDLOG RESET</a></li>
+        <li><a href="/commands/slowlog/">SLOWLOG</a></li>
+        <li><a href="/commands/slowlog-get/">SLOWLOG GET</a></li>
+        <li><a href="/commands/slowlog-help/">SLOWLOG HELP</a></li>
+        <li><a href="/commands/slowlog-len/">SLOWLOG LEN</a></li>
+        <li><a href="/commands/slowlog-reset/">SLOWLOG RESET</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/hotkeys/">Hot key tracking</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Hot key tracking commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Hot key tracking commands">
+        <li><a href="/commands/hotkeys/">HOTKEYS</a></li>
+        <li><a href="/commands/hotkeys-get/">HOTKEYS GET</a></li>
+        <li><a href="/commands/hotkeys-help/">HOTKEYS HELP</a></li>
+        <li><a href="/commands/hotkeys-reset/">HOTKEYS RESET</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li>
+    <a href="/topics/benchmark/">Benchmarking tool</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/performance-on-cpu/">CPU profiling</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/debugging/">Debugging</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/mass-insertion/">Bulk loading</a>
+</li>
+
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details>
+                <summary>Module development</summary>
+                <ul>
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/modules-intro/">Overview</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Module development commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Module development commands">
+        <li><a href="/commands/module/">MODULE</a></li>
+        <li><a href="/commands/module-help/">MODULE HELP</a></li>
+        <li><a href="/commands/module-list/">MODULE LIST</a></li>
+        <li><a href="/commands/module-load/">MODULE LOAD</a></li>
+        <li><a href="/commands/module-loadex/">MODULE LOADEX</a></li>
+        <li><a href="/commands/module-unload/">MODULE UNLOAD</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li>
+    <a href="/topics/modules-native-types/">Modules API for native types</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/modules-blocking-ops/">Modules and blocking commands</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/modules-api-ref/">Modules API reference</a>
+</li>
+
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details>
+                <summary>Client development</summary>
+                <ul>
+                    
+<li>
+    <a href="/topics/protocol/">Serialization protocol specification</a>
+</li>
+
+                    
+<li class="docs-menu-has-commands">
+    <a href="/topics/command-arguments/">Command arguments</a>
+    
+<details class="docs-menu-commands-toggle">
+    <summary><span class="sr-only">Command arguments commands</span></summary>
+    <ul class="docs-menu-commands" aria-label="Command arguments commands">
+        <li><a href="/commands/command/">COMMAND</a></li>
+        <li><a href="/commands/command-count/">COMMAND COUNT</a></li>
+        <li><a href="/commands/command-docs/">COMMAND DOCS</a></li>
+        <li><a href="/commands/command-getkeys/">COMMAND GETKEYS</a></li>
+        <li><a href="/commands/command-getkeysandflags/">COMMAND GETKEYSANDFLAGS</a></li>
+        <li><a href="/commands/command-help/">COMMAND HELP</a></li>
+        <li><a href="/commands/command-info/">COMMAND INFO</a></li>
+        <li><a href="/commands/command-list/">COMMAND LIST</a></li>
+    </ul>
+</details>
+
+</li>
+
+                    
+<li>
+    <a href="/topics/key-specs/">Command key specifications</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/command-tips/">Command tips</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/sentinel-clients/">Sentinel client spec</a>
+</li>
+
+                    <li><a href="/clients/" class="docs-menu-external">Clients</a></li>
+                    <li><a href="/integrations/" class="docs-menu-external">Integrations</a></li>
+                </ul>
+            </details>
+        </li>
+        <li>
+            <details open>
+                <summary>About Valkey</summary>
+                <ul>
+                    
+<li>
+    <a href="/topics/releases/" class="docs-menu-current" aria-current="page">Releases and versioning schema</a>
+</li>
+
+                    
+<li>
+    <a href="/topics/history/">History</a>
+</li>
+
+                </ul>
+            </details>
+        </li>
+    </ul>
+</nav>
+
+
+            </details>
+            <script>
+            // Wide screens always show the menu. Narrow screens start with the
+            // menu closed.
+            (function () {
+                var sidebar = document.querySelector('.docs-sidebar');
+                var wide = window.matchMedia('(min-width: 1024px)');
+                sidebar.open = wide.matches;
+                wide.addEventListener('change', function () {
+                    sidebar.open = wide.matches;
+                });
+            })();
+            </script>
+        </aside>
+    </div>
+</div>
+
+  </div>
+  <div class="footer">
+      <div class="row">
+        <div class="col col-6 icon-links">
+          <a href="https://valkey.io/slack" target="_blank">
+            <img src="/img/IconSlack.svg" alt="Slack Icon" width="20" height="20" />
+            Slack
+          </a>
+          <a href="https://github.com/valkey-io" target="_blank">
+            <img src="/img/IconGithub.svg" alt="GitHub Icon" width="20" height="20" />
+            GitHub
+          </a>
+          <a href="https://www.linkedin.com/company/valkey/" target="_blank">
+            <img src="/img/IconLinkedin.svg" alt="LinkedIn Icon" width="20" height="20" />
+            LinkedIn
+          </a>
+          <a href="https://x.com/valkey_io" target="_blank">
+            <img src="/img/IconX.svg" alt="X Icon" width="20" height="20" />
+            X.com
+          </a>
+          <a href="https://www.youtube.com/@valkeyproject" target="_blank">
+            <img src="/img/IconYoutube.svg" alt="YouTube Icon" width="24" height="24" />
+            YouTube
+          </a>
+          <a href="/connect">
+            <img src="/img/IconMail.svg" alt="Mail Icon" width="20" height="20" />
+            Connect
+          </a>
+        </div>
+        <div class="col col-6 links">
+          <a href="/code_of_conduct">Code of Conduct</a>
+          <a href="/community/meetup-groups/">Meetup Groups</a>
+          <a href="https://github.com/orgs/valkey-io/discussions" target="_blank">Forum</a>
+          <a href="https://planet.valkey.io/" target="_blank">Planet</a>
+          <a href="/about">About</a>
+          <a href="/leadership">Leadership</a>
+          <a href="/topics/faq">FAQ</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer">
+      <div class="row">
+        <div class="row footer-email-list" id="email-signup">
+    <div class="col col-4">
+        <h2>Subscribe for updates, event info, and the latest Valkey news</h2>
+
+        <p>Stay connected with everything happening in the Valkey ecosystem: news, community stories, updates, and opportunities to get involved.</p>
+        <p>Subscriptions are open to all, so invite a friend or teammate. Thanks for joining and happy reading!</p>
+    </div>
+    <div class="footer-form col col-8">
+        <script charset="utf-8" type="text/javascript" src="//js.hsforms.net/forms/embed/v2.js"></script>
+        <script>
+        hbspt.forms.create({
+            portalId: "8112310",
+            formId: "7d793edf-4628-41c5-8c66-1a40a5b345b6",
+            region: "na1"
+        });
+        </script>
+    </div>
+</div>
+      </div>
+    </div>
+    <div class="footer">
+      <div class="footer_bottom">
+        <p>&copy; Valkey contributors.</p>
+        <p>Valkey and the Valkey logo are trademarks of LF Projects, LLC.</p>
+        <p>
+          <a href="https://lfprojects.org/policies/trademark-policy/">Trademark Policy</a>.
+          <a href="https://lfprojects.org/policies/privacy-policy/">Privacy Policy</a>.
+          <a href="https://lfprojects.org/policies/terms-of-use/">Terms of Use</a>.
+          For other policies, please see <a href="https://lfprojects.org/">lfprojects.org</a>.
+        </p>
+        <p>Valkey includes certain 3-Clause BSD-licensed Redis code from Redis Ltd. and other source code. Redis Ltd. is
+          not the source of that other source code. Redis is a registered trademark of Redis Ltd.</p>
+        <p>
+          Logo design by <a href="https://github.com/dizys" target="_blank">Ziyang.</a>
+        </p>
+      </div>
+      <img referrerpolicy="no-referrer-when-downgrade" src="https://static.scarf.sh/a.png?x-pxid=4682283c-f8b7-410c-9c31-c6d7944cee8b" />
+      <!-- Google Tag Manager (noscript) -->
+      <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MFFCB7SR"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+      <!-- End Google Tag Manager (noscript) -->
+    </div>
+    
+
+</body>
+</html>

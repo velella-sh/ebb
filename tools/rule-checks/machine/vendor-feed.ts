@@ -26,16 +26,26 @@ import { frameworkForImporter, frameworkImporters, frameworkRules } from "../../
 import { modelDrafts, modelImporters, modelSources, type ModelProvider } from "../../importers/ai-models.js";
 import type { DraftRule } from "../../importers/types.js";
 import { osReleaseDrafts, osReleaseUrl } from "../../importers/os-releases.js";
+import {
+  serverImageDefinitions,
+  serverImageRules,
+  serverImageSource,
+  serverImporters,
+  serverRules,
+  serverSuccessor,
+} from "../../importers/server-software.js";
 import { devToolDrafts, isDevToolSource } from "../../importers/dev-tools.js";
 import type { Capture } from "./claim.js";
 
 export const vendorFeeds = new Set([
   "distro-packages",
-  ...[...distroImporters, ...vendorPageImporters, ...frameworkImporters, ...modelImporters].map(({ id }) => id),
+  ...[...distroImporters, ...vendorPageImporters, ...frameworkImporters, ...modelImporters, ...serverImporters].map(
+    ({ id }) => id,
+  ),
 ]);
 const vendorUrls = new Set(
-  [...distroImporters, ...vendorPageImporters, ...frameworkImporters, ...modelImporters].flatMap(({ sources }) =>
-    sources.map(({ url }) => url),
+  [...distroImporters, ...vendorPageImporters, ...frameworkImporters, ...modelImporters, ...serverImporters].flatMap(
+    ({ sources }) => sources.map(({ url }) => url),
   ),
 );
 
@@ -224,7 +234,65 @@ export function documentedModelSuccessor(
   return modelClaim(rule, captures)?.draft.replacements?.some((candidate) => candidate.purl === purl) ?? false;
 }
 
+function serverClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  const [source] = rule.sources;
+  if (!source) return;
+  const archive = citedVendorArchive(rule, source.url, captures);
+  const live = captures.get(source.url);
+  if (!archive || !live) return;
+  const read = (url: string) => citedVendorArchive(rule, url, captures)?.body;
+  const today = rule.event === "scheduled-end-of-life" ? rule.deadline! : "9999-12-31";
+  const image = serverImageDefinitions.find(
+    ([name, , commit]) =>
+      rule.purl === `pkg:docker/library/${name}` &&
+      (rule["x-container-tags"] as { commit?: string } | undefined)?.commit === commit,
+  );
+  const definition = image && serverImageSource(image[0], image[2]);
+  const pin = definition && rule.sources.find(({ url, archiveUrl }) => url === definition.url && archiveUrl === url);
+  const imageBody = pin && captures.get(pin.url)?.body;
+  if (rule.ecosystem === "container" && (!image || !imageBody)) return;
+  const valid = [live, archive].every((capture) => {
+    const products = serverRules(source.url, capture.body, today, read);
+    const drafts = image && imageBody ? serverImageRules(image[0], image[1], image[2], imageBody, products) : products;
+    return drafts.some(
+      (draft) =>
+        draft.id === rule.id &&
+        sameClaim(rule, draft) &&
+        draft.endOfLifeMonth === rule.endOfLifeMonth &&
+        isDeepStrictEqual(draft["x-container-tags"], rule["x-container-tags"]),
+    );
+  });
+  if (valid) return { authoritative: true, date: true, location: archive.url };
+}
+
+export function serverVendorSuccessor(
+  rule: RegistryV2Rule,
+  purl: string,
+  vers: string | undefined,
+  captures: ReadonlyMap<string, Capture>,
+) {
+  if (!/^((container|infrastructure|database)\.server\.)/u.test(rule.id)) return false;
+  const [source] = rule.sources;
+  if (!source) return false;
+  const archive = citedVendorArchive(rule, source.url, captures);
+  const live = captures.get(source.url);
+  return (
+    !!archive &&
+    !!live &&
+    [live, archive].every(({ body }) =>
+      serverSuccessor(source.url, body)?.some((target) => target.purl === purl && target.vers === vers),
+    )
+  );
+}
+
 export function vendorFeedClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  if (serverImporters.some(({ id }) => id === rule.provenance.importer)) {
+    try {
+      return serverClaim(rule, captures);
+    } catch {
+      return;
+    }
+  }
   if (rule.provenance.importer === "dev-tools") {
     try {
       const archived = (url: string) => citedVendorArchive(rule, url, captures);
