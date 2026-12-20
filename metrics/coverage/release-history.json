@@ -1,11 +1,11 @@
 {
   "schemaVersion": "ebb.release-history-coverage.v1",
   "measuredAt": "2026-12-20",
-  "commit": "d35e38baaf207c9e008276bb11b26850e3abe6fa",
+  "commit": "04bcf054643d520c91d0c540a76421ec195cfc1a",
   "catalog": {
     "accessedAt": "2026-12-16",
     "total": 211,
-    "mapped": 42
+    "mapped": 47
   },
   "items": [
     {
@@ -21,6 +21,23 @@
           "purl": "pkg:npm/aws-cdk",
           "ruleLines": 0,
           "publicationOnly": 34,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "amazon-corretto",
+      "purls": [
+        "pkg:docker/library/amazoncorretto"
+      ],
+      "first": "8",
+      "lines": 6,
+      "gap": "The pinned Docker Official Images manifest lists current plain numeric tags. It omits removed tags and treats Java 8 update tags as a separate naming format.",
+      "byPurl": [
+        {
+          "purl": "pkg:docker/library/amazoncorretto",
+          "ruleLines": 0,
+          "publicationOnly": 6,
           "ruleOnly": []
         }
       ]
@@ -43,6 +60,23 @@
       ]
     },
     {
+      "id": "angularjs",
+      "purls": [
+        "pkg:npm/angular"
+      ],
+      "first": "0.9.0",
+      "lines": 11,
+      "gap": "Official AngularJS release tags include versions that predate the official npm distribution under angular.",
+      "byPurl": [
+        {
+          "purl": "pkg:npm/angular",
+          "ruleLines": 0,
+          "publicationOnly": 11,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
       "id": "apache-couchdb",
       "purls": [
         "pkg:docker/library/couchdb"
@@ -54,6 +88,23 @@
           "purl": "pkg:docker/library/couchdb",
           "ruleLines": 1,
           "publicationOnly": 21,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "apache-maven",
+      "purls": [
+        "pkg:maven/org.apache.maven/maven"
+      ],
+      "first": "2.2.0",
+      "lines": 10,
+      "gap": "The Apache Maven tag archive represents the Maven source releases and excludes release candidates.",
+      "byPurl": [
+        {
+          "purl": "pkg:maven/org.apache.maven/maven",
+          "ruleLines": 0,
+          "publicationOnly": 10,
           "ruleOnly": []
         }
       ]
@@ -386,6 +437,23 @@
           "purl": "pkg:nuget/jQuery",
           "ruleLines": 0,
           "publicationOnly": 4,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "kotlin",
+      "purls": [
+        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib"
+      ],
+      "first": "1.0.1",
+      "lines": 16,
+      "gap": "These are stable Kotlin project release tags. IDE-specific builds and previews are excluded.",
+      "byPurl": [
+        {
+          "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+          "ruleLines": 0,
+          "publicationOnly": 16,
           "ruleOnly": []
         }
       ]
@@ -799,6 +867,114 @@
             "2.x",
             "3.x"
           ]
+        }
+      ]
+    },
+    {
+      "id": "spring-framework",
+      "purls": [
+        "pkg:maven/org.springframework/spring-aop",
+        "pkg:maven/org.springframework/spring-beans",
+        "pkg:maven/org.springframework/spring-context",
+        "pkg:maven/org.springframework/spring-core",
+        "pkg:maven/org.springframework/spring-expression",
+        "pkg:maven/org.springframework/spring-jdbc",
+        "pkg:maven/org.springframework/spring-jms",
+        "pkg:maven/org.springframework/spring-messaging",
+        "pkg:maven/org.springframework/spring-orm",
+        "pkg:maven/org.springframework/spring-oxm",
+        "pkg:maven/org.springframework/spring-tx",
+        "pkg:maven/org.springframework/spring-web",
+        "pkg:maven/org.springframework/spring-webmvc",
+        "pkg:maven/org.springframework/spring-websocket"
+      ],
+      "first": "3.0.0.RELEASE",
+      "lines": 16,
+      "gap": "The Spring Framework repository tags describe releases of the framework and its co-versioned modules. Previews and milestones are excluded.",
+      "byPurl": [
+        {
+          "purl": "pkg:maven/org.springframework/spring-aop",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-beans",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-context",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-core",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-expression",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-jdbc",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-jms",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-messaging",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-orm",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-oxm",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-tx",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-web",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-webmvc",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-websocket",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
         }
       ]
     },

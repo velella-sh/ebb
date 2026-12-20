@@ -11,6 +11,17 @@
     "exclude": ["0.0.0", "3.0.0"],
     "gap": "The npm archive describes the AWS CDK CLI package. The deprecated placeholder and the version npm marks as accidentally published are excluded."
   },
+  "amazon-corretto": {
+    "majorFrom": 8,
+    "captures": [
+      {
+        "file": "amazon-corretto.raw",
+        "url": "https://raw.githubusercontent.com/docker-library/official-images/82dd4fe49fd18b793f9f38a8b2ffda331ee1553e/library/amazoncorretto",
+        "pattern": "(?:^Tags: |, )(\\d+(?:\\.\\d+){0,3})(?=,|$)"
+      }
+    ],
+    "gap": "The pinned Docker Official Images manifest lists current plain numeric tags. It omits removed tags and treats Java 8 update tags as a separate naming format."
+  },
   "angular": {
     "majorFrom": 2,
     "captures": [
@@ -22,6 +33,16 @@
     ],
     "gap": "AngularJS is a separate product. The Angular npm package begins with major version 2."
   },
+  "angularjs": {
+    "captures": [
+      {
+        "file": "angularjs.tags",
+        "git": "angular/angular.js",
+        "pattern": "^v?(\\d+(?:\\.\\d+){1,3})$"
+      }
+    ],
+    "gap": "Official AngularJS release tags include versions that predate the official npm distribution under angular."
+  },
   "apache-couchdb": {
     "captures": [
       {
@@ -30,6 +51,16 @@
         "pattern": "^v?(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)$"
       }
     ]
+  },
+  "apache-maven": {
+    "captures": [
+      {
+        "file": "apache-maven.tags",
+        "git": "apache/maven",
+        "pattern": "^maven-(\\d+(?:\\.\\d+){1,3})$"
+      }
+    ],
+    "gap": "The Apache Maven tag archive represents the Maven source releases and excludes release candidates."
   },
   "bootstrap": {
     "majorFrom": 1,
@@ -230,6 +261,16 @@
     ],
     "gap": "Early jQuery versions predate npm; the publisher's tag archive supplements npm."
   },
+  "kotlin": {
+    "captures": [
+      {
+        "file": "kotlin.tags",
+        "git": "JetBrains/kotlin",
+        "pattern": "^v?(\\d+(?:\\.\\d+){1,3})$"
+      }
+    ],
+    "gap": "These are stable Kotlin project release tags. IDE-specific builds and previews are excluded."
+  },
   "kubernetes": {
     "captures": [
       {
@@ -389,7 +430,7 @@
         "pattern": "^v?(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)$"
       }
     ],
-    "gap": "The PowerShell project archive excludes Windows PowerShell 1\u20135.1."
+    "gap": "The PowerShell project archive excludes Windows PowerShell 1–5.1."
   },
   "protractor": {
     "majorFrom": 1,
@@ -489,6 +530,16 @@
         "pattern": "^v(\\d+\\.\\d+\\.\\d+(?:\\.RELEASE)?)$"
       }
     ]
+  },
+  "spring-framework": {
+    "captures": [
+      {
+        "file": "spring-framework.tags",
+        "git": "spring-projects/spring-framework",
+        "pattern": "^v(\\d+(?:\\.\\d+){1,3}(?:\\.RELEASE)?)$"
+      }
+    ],
+    "gap": "The Spring Framework repository tags describe releases of the framework and its co-versioned modules. Previews and milestones are excluded."
   },
   "terraform": {
     "captures": [
