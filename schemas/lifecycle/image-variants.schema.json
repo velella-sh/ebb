@@ -76,7 +76,8 @@
                 "type": "string",
                 "pattern": "^pkg:docker/[a-z0-9]+([._-][a-z0-9]+)*(/[a-z0-9]+([._-][a-z0-9]+)*)+$"
               }
-            ]
+            ],
+            "description": "ELF-COMPONENT-04. Versionless PURL of the official image."
           },
           "tag": {
             "$ref": "#/$defs/tag",
@@ -228,14 +229,17 @@
                       "opensuse-leap",
                       "freebsd",
                       "windows-server"
-                    ]
+                    ],
+                    "description": "ELF-COMPONENT-04. Operating system or release family."
                   },
                   "version": {
                     "type": "string",
-                    "pattern": "^[1-9][0-9]*(\\.[0-9]+)?$"
+                    "pattern": "^[1-9][0-9]*(\\.[0-9]+)?$",
+                    "description": "ELF-COMPONENT-04. Version of the base operating system."
                   },
                   "codename": {
-                    "type": "null"
+                    "type": "null",
+                    "description": "ELF-COMPONENT-04. Codename for the release, when published."
                   },
                   "purl": {
                     "enum": [
@@ -246,132 +250,162 @@
                       "pkg:generic/opensuse-leap",
                       "pkg:generic/freebsd",
                       "pkg:generic/windows-server"
-                    ]
+                    ],
+                    "description": "ELF-COMPONENT-04. Versionless base operating-system PURL."
                   }
                 },
                 "oneOf": [
                   {
                     "properties": {
                       "family": {
-                        "const": "fedora"
+                        "const": "fedora",
+                        "description": "ELF-COMPONENT-04. Operating system or release family."
                       },
                       "version": {
                         "type": "string",
-                        "pattern": "^[1-9][0-9]*$"
+                        "pattern": "^[1-9][0-9]*$",
+                        "description": "ELF-COMPONENT-04. Version of the base operating system."
                       },
                       "codename": {
-                        "type": "null"
+                        "type": "null",
+                        "description": "ELF-COMPONENT-04. Codename for the release, when published."
                       },
                       "purl": {
-                        "const": "pkg:generic/fedora"
+                        "const": "pkg:generic/fedora",
+                        "description": "ELF-COMPONENT-04. Versionless base operating-system PURL."
                       }
                     }
                   },
                   {
                     "properties": {
                       "family": {
-                        "const": "almalinux"
+                        "const": "almalinux",
+                        "description": "ELF-COMPONENT-04. Operating system or release family."
                       },
                       "version": {
                         "type": "string",
-                        "pattern": "^[1-9][0-9]*\\.[0-9]+$"
+                        "pattern": "^[1-9][0-9]*\\.[0-9]+$",
+                        "description": "ELF-COMPONENT-04. Version of the base operating system."
                       },
                       "codename": {
-                        "type": "null"
+                        "type": "null",
+                        "description": "ELF-COMPONENT-04. Codename for the release, when published."
                       },
                       "purl": {
-                        "const": "pkg:generic/almalinux"
+                        "const": "pkg:generic/almalinux",
+                        "description": "ELF-COMPONENT-04. Versionless base operating-system PURL."
                       }
                     }
                   },
                   {
                     "properties": {
                       "family": {
-                        "const": "rocky-linux"
+                        "const": "rocky-linux",
+                        "description": "ELF-COMPONENT-04. Operating system or release family."
                       },
                       "version": {
                         "type": "string",
-                        "pattern": "^[1-9][0-9]*\\.[0-9]+$"
+                        "pattern": "^[1-9][0-9]*\\.[0-9]+$",
+                        "description": "ELF-COMPONENT-04. Version of the base operating system."
                       },
                       "codename": {
-                        "type": "null"
+                        "type": "null",
+                        "description": "ELF-COMPONENT-04. Codename for the release, when published."
                       },
                       "purl": {
-                        "const": "pkg:generic/rocky-linux"
+                        "const": "pkg:generic/rocky-linux",
+                        "description": "ELF-COMPONENT-04. Versionless base operating-system PURL."
                       }
                     }
                   },
                   {
                     "properties": {
                       "family": {
-                        "const": "oracle-linux"
+                        "const": "oracle-linux",
+                        "description": "ELF-COMPONENT-04. Operating system or release family."
                       },
                       "version": {
                         "type": "string",
-                        "pattern": "^[1-9][0-9]*$"
+                        "pattern": "^[1-9][0-9]*$",
+                        "description": "ELF-COMPONENT-04. Version of the base operating system."
                       },
                       "codename": {
-                        "type": "null"
+                        "type": "null",
+                        "description": "ELF-COMPONENT-04. Codename for the release, when published."
                       },
                       "purl": {
-                        "const": "pkg:generic/oracle-linux"
+                        "const": "pkg:generic/oracle-linux",
+                        "description": "ELF-COMPONENT-04. Versionless base operating-system PURL."
                       }
                     }
                   },
                   {
                     "properties": {
                       "family": {
-                        "const": "opensuse-leap"
+                        "const": "opensuse-leap",
+                        "description": "ELF-COMPONENT-04. Operating system or release family."
                       },
                       "version": {
                         "type": "string",
-                        "pattern": "^[1-9][0-9]*\\.[0-9]+$"
+                        "pattern": "^[1-9][0-9]*\\.[0-9]+$",
+                        "description": "ELF-COMPONENT-04. Version of the base operating system."
                       },
                       "codename": {
-                        "type": "null"
+                        "type": "null",
+                        "description": "ELF-COMPONENT-04. Codename for the release, when published."
                       },
                       "purl": {
-                        "const": "pkg:generic/opensuse-leap"
+                        "const": "pkg:generic/opensuse-leap",
+                        "description": "ELF-COMPONENT-04. Versionless base operating-system PURL."
                       }
                     }
                   },
                   {
                     "properties": {
                       "family": {
-                        "const": "freebsd"
+                        "const": "freebsd",
+                        "description": "ELF-COMPONENT-04. Operating system or release family."
                       },
                       "version": {
                         "type": "string",
-                        "pattern": "^[1-9][0-9]*\\.[0-9]+$"
+                        "pattern": "^[1-9][0-9]*\\.[0-9]+$",
+                        "description": "ELF-COMPONENT-04. Version of the base operating system."
                       },
                       "codename": {
-                        "type": "null"
+                        "type": "null",
+                        "description": "ELF-COMPONENT-04. Codename for the release, when published."
                       },
                       "purl": {
-                        "const": "pkg:generic/freebsd"
+                        "const": "pkg:generic/freebsd",
+                        "description": "ELF-COMPONENT-04. Versionless base operating-system PURL."
                       }
                     }
                   },
                   {
                     "properties": {
                       "family": {
-                        "const": "windows-server"
+                        "const": "windows-server",
+                        "description": "ELF-COMPONENT-04. Operating system or release family."
                       },
                       "version": {
                         "type": "string",
-                        "pattern": "^[1-9][0-9]*$"
+                        "pattern": "^[1-9][0-9]*$",
+                        "description": "ELF-COMPONENT-04. Version of the base operating system."
                       },
                       "codename": {
-                        "type": "null"
+                        "type": "null",
+                        "description": "ELF-COMPONENT-04. Codename for the release, when published."
                       },
                       "purl": {
-                        "const": "pkg:generic/windows-server"
+                        "const": "pkg:generic/windows-server",
+                        "description": "ELF-COMPONENT-04. Versionless base operating-system PURL."
                       }
                     }
                   }
                 ]
               }
-            ]
+            ],
+            "description": "ELF-COMPONENT-04. Operating system and release used by the image."
           },
           "digests": {
             "type": "array",
@@ -438,23 +472,28 @@
                 ],
                 "properties": {
                   "repository": {
-                    "const": "https://github.com/velella-sh/ebb"
+                    "const": "https://github.com/velella-sh/ebb",
+                    "description": "ELF-COMPONENT-04. Repository holding the archived publisher response."
                   },
                   "commit": {
                     "type": "string",
-                    "pattern": "^[0-9a-f]{40}$"
+                    "pattern": "^[0-9a-f]{40}$",
+                    "description": "ELF-COMPONENT-04. Identifier of the pinned archive commit."
                   },
                   "path": {
                     "pattern": "^importer-evidence/vendor-feeds/\\d{4}-\\d{2}-\\d{2}/[0-9a-f]{64}-[0-9a-f]{64}$",
-                    "type": "string"
+                    "type": "string",
+                    "description": "ELF-COMPONENT-04. Path of the archived response within the repository."
                   },
                   "url": {
                     "type": "string",
-                    "pattern": "^https://"
+                    "pattern": "^https://",
+                    "description": "ELF-COMPONENT-04. Public URL of the publisher registry metadata."
                   }
                 }
               }
-            ]
+            ],
+            "description": "ELF-COMPONENT-04. Source evidence for the record."
           }
         }
       },

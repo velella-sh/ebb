@@ -132,7 +132,7 @@ function preservesLocalAlternative(before: SchemaObject, after: SchemaObject): b
     return !node || Object.entries(node).every(([key, child]) => !key.startsWith("$") && local(child));
   }
   return (
-    Object.keys(after).length === 1 &&
+    Object.keys(after).every((key) => key === "anyOf" || annotations.has(key)) &&
     (list(after.anyOf)?.some((branch) => isDeepStrictEqual(branch, before)) ?? false) &&
     local(after)
   );
