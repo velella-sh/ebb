@@ -839,6 +839,328 @@
       "purl": "pkg:generic/sles",
       "version": "16.1.1",
       "rules": ["container.host-sles.eol-16.1"]
+    },
+    {
+      "purl": "pkg:generic/almalinux",
+      "version": "10.0.0",
+      "rules": ["container.host-almalinux.end-of-active-support-10", "container.host-almalinux.end-of-life-10"]
+    },
+    {
+      "purl": "pkg:generic/almalinux",
+      "version": "999",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/almalinux",
+      "version": "8.0.0",
+      "rules": ["container.host-almalinux.end-of-active-support-8", "container.host-almalinux.end-of-life-8"]
+    },
+    {
+      "purl": "pkg:generic/almalinux",
+      "version": "9.0.0",
+      "rules": ["container.host-almalinux.end-of-active-support-9", "container.host-almalinux.end-of-life-9"]
+    },
+    {
+      "purl": "pkg:generic/fedora",
+      "version": "41.0.0",
+      "rules": ["container.host-fedora.end-of-life-41"]
+    },
+    {
+      "purl": "pkg:generic/fedora",
+      "version": "999",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/fedora",
+      "version": "42.0.0",
+      "rules": ["container.host-fedora.end-of-life-42"]
+    },
+    {
+      "purl": "pkg:generic/fedora",
+      "version": "43.0.0",
+      "rules": ["container.host-fedora.end-of-life-43"]
+    },
+    {
+      "purl": "pkg:generic/fedora",
+      "version": "44.0.0",
+      "rules": ["container.host-fedora.end-of-life-44"]
+    },
+    {
+      "purl": "pkg:generic/fedora",
+      "version": "45.0.0",
+      "rules": ["container.host-fedora.end-of-life-45"]
+    },
+    {
+      "purl": "pkg:generic/freebsd",
+      "version": "13.0.0",
+      "rules": ["container.host-freebsd.end-of-life-13.0"]
+    },
+    {
+      "purl": "pkg:generic/freebsd",
+      "version": "999",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/freebsd",
+      "version": "13.1.0",
+      "rules": ["container.host-freebsd.end-of-life-13.1"]
+    },
+    {
+      "purl": "pkg:generic/freebsd",
+      "version": "13.2.0",
+      "rules": ["container.host-freebsd.end-of-life-13.2"]
+    },
+    {
+      "purl": "pkg:generic/freebsd",
+      "version": "13.3.0",
+      "rules": ["container.host-freebsd.end-of-life-13.3"]
+    },
+    {
+      "purl": "pkg:generic/freebsd",
+      "version": "13.4.0",
+      "rules": ["container.host-freebsd.end-of-life-13.4"]
+    },
+    {
+      "purl": "pkg:generic/freebsd",
+      "version": "13.5.0",
+      "rules": ["container.host-freebsd.end-of-life-13.5"]
+    },
+    {
+      "purl": "pkg:generic/freebsd",
+      "version": "14.0.0",
+      "rules": ["container.host-freebsd.end-of-life-14.0"]
+    },
+    {
+      "purl": "pkg:generic/freebsd",
+      "version": "14.1.0",
+      "rules": ["container.host-freebsd.end-of-life-14.1"]
+    },
+    {
+      "purl": "pkg:generic/freebsd",
+      "version": "14.2.0",
+      "rules": ["container.host-freebsd.end-of-life-14.2"]
+    },
+    {
+      "purl": "pkg:generic/freebsd",
+      "version": "14.3.0",
+      "rules": ["container.host-freebsd.end-of-life-14.3"]
+    },
+    {
+      "purl": "pkg:generic/freebsd",
+      "version": "14.4.0",
+      "rules": ["container.host-freebsd.end-of-life-14.4"]
+    },
+    {
+      "purl": "pkg:generic/freebsd",
+      "version": "14.5.0",
+      "rules": ["container.host-freebsd.end-of-life-14.5"]
+    },
+    {
+      "purl": "pkg:generic/freebsd",
+      "version": "15.0.0",
+      "rules": ["container.host-freebsd.end-of-life-15.0"]
+    },
+    {
+      "purl": "pkg:generic/freebsd",
+      "version": "15.1.0",
+      "rules": ["container.host-freebsd.end-of-life-15.1"]
+    },
+    {
+      "purl": "pkg:generic/freebsd",
+      "version": "15.2.0",
+      "rules": ["container.host-freebsd.end-of-life-15.2"]
+    },
+    {
+      "purl": "pkg:generic/opensuse-leap",
+      "version": "15.6.0",
+      "rules": ["container.host-opensuse-leap.end-of-life-15.6"]
+    },
+    {
+      "purl": "pkg:generic/opensuse-leap",
+      "version": "999",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/oracle-linux",
+      "version": "10.0.0",
+      "rules": ["container.host-oracle-linux.end-of-active-support-10"]
+    },
+    {
+      "purl": "pkg:generic/oracle-linux",
+      "version": "999",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/oracle-linux",
+      "version": "3.0.0",
+      "rules": ["container.host-oracle-linux.end-of-active-support-3"]
+    },
+    {
+      "purl": "pkg:generic/oracle-linux",
+      "version": "4.0.0",
+      "rules": ["container.host-oracle-linux.end-of-active-support-4"]
+    },
+    {
+      "purl": "pkg:generic/oracle-linux",
+      "version": "5.0.0",
+      "rules": ["container.host-oracle-linux.end-of-active-support-5"]
+    },
+    {
+      "purl": "pkg:generic/oracle-linux",
+      "version": "6.0.0",
+      "rules": ["container.host-oracle-linux.end-of-active-support-6"]
+    },
+    {
+      "purl": "pkg:generic/oracle-linux",
+      "version": "7.0.0",
+      "rules": ["container.host-oracle-linux.end-of-active-support-7"]
+    },
+    {
+      "purl": "pkg:generic/oracle-linux",
+      "version": "8.0.0",
+      "rules": ["container.host-oracle-linux.end-of-active-support-8"]
+    },
+    {
+      "purl": "pkg:generic/oracle-linux",
+      "version": "9.0.0",
+      "rules": ["container.host-oracle-linux.end-of-active-support-9"]
+    },
+    {
+      "purl": "pkg:generic/rocky-linux",
+      "version": "10.0.0",
+      "rules": ["container.host-rocky-linux.end-of-active-support-10", "container.host-rocky-linux.end-of-life-10"]
+    },
+    {
+      "purl": "pkg:generic/rocky-linux",
+      "version": "999",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/rocky-linux",
+      "version": "8.0.0",
+      "rules": ["container.host-rocky-linux.end-of-active-support-8", "container.host-rocky-linux.end-of-life-8"]
+    },
+    {
+      "purl": "pkg:generic/rocky-linux",
+      "version": "9.0.0",
+      "rules": ["container.host-rocky-linux.end-of-active-support-9", "container.host-rocky-linux.end-of-life-9"]
+    },
+    {
+      "purl": "pkg:generic/windows-10-enterprise-education",
+      "version": "10.0.19045",
+      "rules": ["container.host-windows-10-enterprise-education.end-of-life-22h2"]
+    },
+    {
+      "purl": "pkg:generic/windows-10-enterprise-education",
+      "version": "999",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/windows-10-home-pro",
+      "version": "10.0.19045",
+      "rules": ["container.host-windows-10-home-pro.end-of-life-22h2"]
+    },
+    {
+      "purl": "pkg:generic/windows-10-home-pro",
+      "version": "999",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/windows-11-enterprise-education",
+      "version": "10.0.26100",
+      "rules": ["container.host-windows-11-enterprise-education.end-of-life-24h2"]
+    },
+    {
+      "purl": "pkg:generic/windows-11-enterprise-education",
+      "version": "999",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/windows-11-enterprise-education",
+      "version": "10.0.26200",
+      "rules": ["container.host-windows-11-enterprise-education.end-of-life-25h2"]
+    },
+    {
+      "purl": "pkg:generic/windows-11-enterprise-education",
+      "version": "10.0.28000",
+      "rules": ["container.host-windows-11-enterprise-education.end-of-life-26h1"]
+    },
+    {
+      "purl": "pkg:generic/windows-11-enterprise-education",
+      "version": "10.0.26300",
+      "rules": ["container.host-windows-11-enterprise-education.end-of-life-26h2"]
+    },
+    {
+      "purl": "pkg:generic/windows-11-home-pro",
+      "version": "10.0.26100",
+      "rules": ["container.host-windows-11-home-pro.end-of-life-24h2"]
+    },
+    {
+      "purl": "pkg:generic/windows-11-home-pro",
+      "version": "999",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/windows-11-home-pro",
+      "version": "10.0.26200",
+      "rules": ["container.host-windows-11-home-pro.end-of-life-25h2"]
+    },
+    {
+      "purl": "pkg:generic/windows-11-home-pro",
+      "version": "10.0.28000",
+      "rules": ["container.host-windows-11-home-pro.end-of-life-26h1"]
+    },
+    {
+      "purl": "pkg:generic/windows-11-home-pro",
+      "version": "10.0.26300",
+      "rules": ["container.host-windows-11-home-pro.end-of-life-26h2"]
+    },
+    {
+      "purl": "pkg:generic/windows-server",
+      "version": "2016",
+      "rules": [
+        "container.host-windows-server.end-of-active-support-2016",
+        "container.host-windows-server.end-of-extended-support-2016"
+      ]
+    },
+    {
+      "purl": "pkg:generic/windows-server",
+      "version": "999",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/windows-server",
+      "version": "2019",
+      "rules": [
+        "container.host-windows-server.end-of-active-support-2019",
+        "container.host-windows-server.end-of-extended-support-2019"
+      ]
+    },
+    {
+      "purl": "pkg:generic/windows-server",
+      "version": "2022",
+      "rules": [
+        "container.host-windows-server.end-of-active-support-2022",
+        "container.host-windows-server.end-of-extended-support-2022"
+      ]
+    },
+    {
+      "purl": "pkg:generic/windows-server",
+      "version": "2025",
+      "rules": [
+        "container.host-windows-server.end-of-active-support-2025",
+        "container.host-windows-server.end-of-extended-support-2025"
+      ]
+    },
+    {
+      "purl": "pkg:generic/freebsd",
+      "version": "15.1-RELEASE",
+      "rules": ["container.host-freebsd.end-of-life-15.1"]
+    },
+    {
+      "purl": "pkg:generic/freebsd",
+      "version": "15.1-STABLE",
+      "rules": []
     }
   ]
 }

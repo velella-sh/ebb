@@ -54,12 +54,40 @@ export function fieldList(value: string | undefined, pattern: RegExp): string[] 
   return items;
 }
 
+export const officialBaseImages = ["almalinux", "fedora", "oraclelinux", "rockylinux"] as const;
+
+function baseDistribution(
+  name: string,
+  directory: string,
+  gitFetch: string,
+  tags: readonly string[],
+): BaseOs | undefined {
+  const family = (
+    { almalinux: "almalinux", fedora: "fedora", oraclelinux: "oracle-linux", rockylinux: "rocky-linux" } as const
+  )[name as (typeof officialBaseImages)[number]];
+  if (!family) return;
+  const ref = /^refs\/heads\/(\d+)$/u.exec(gitFetch)?.[1];
+  const version =
+    name === "rockylinux"
+      ? /^refs\/heads\/Rocky-(\d+\.\d+)\.\d{8}-(?:Base|Minimal)-[a-z0-9_]+$/u.exec(gitFetch)?.[1]
+      : name === "oraclelinux"
+        ? /^(\d+)(?:-slim(?:-fips)?)?\/?$/u.exec(directory)?.[1]
+        : name === "almalinux"
+          ? tags.map((tag) => /^(\d+\.\d+)(?:-minimal)?$/u.exec(tag)?.[1]).find((tag) => tag?.split(".")[0] === ref)
+          : tags.includes("rawhide")
+            ? undefined
+            : ref;
+  if (version) return { family, version, codename: null, purl: `pkg:generic/${family}` };
+}
+
 function osForDirectory(
   name: string,
   directory: string,
   gitFetch: string,
   codenames: readonly CodenameRow[],
+  tags: readonly string[],
 ): BaseOs | undefined {
+  if (officialBaseImages.some((image) => image === name)) return baseDistribution(name, directory, gitFetch, tags);
   const parts = directory.replace(/\/$/, "").split("/");
   if (parts.some((part) => !part || part === "." || part === ".." || part.includes("\\"))) return undefined;
   const leaf = parts.at(-1) ?? "";
@@ -135,6 +163,7 @@ function rowsFromLibrary(
               value(`${arch}-directory`) ?? value("directory") ?? "",
               value(`${arch}-gitfetch`) ?? value("gitfetch") ?? "",
               codenames,
+              tags,
             ),
       ),
     );
@@ -182,7 +211,10 @@ export const imageVariantsImporter: ImageVariantsImporter = {
     const commit = head.sha;
     if (!commitId.test(commit)) throw new Error("Official Images HEAD did not contain a full Git SHA.");
     const names = [
-      ...new Set(container.rules.flatMap(({ purl }) => /^pkg:docker\/library\/([a-z0-9._-]+)$/.exec(purl)?.[1] ?? [])),
+      ...new Set([
+        ...officialBaseImages,
+        ...container.rules.flatMap(({ purl }) => /^pkg:docker\/library\/([a-z0-9._-]+)$/.exec(purl)?.[1] ?? []),
+      ]),
     ].sort();
     const entries = await Promise.all(
       names.map(async (name) => {
@@ -208,6 +240,7 @@ export const imageVariantsImporter: ImageVariantsImporter = {
     const verified = new Map(
       previous?.rows.filter((row) => row.digests).map((row) => [`${row.imagePurl}@${row.tag}`, row]),
     );
+    const vendorRows = previous?.rows.filter(({ source }) => source.url !== undefined) ?? [];
     const rows = entries.flatMap((entry) =>
       entry.rows.map((row) => {
         const old = verified.get(`${row.imagePurl}@${row.tag}`);
@@ -230,7 +263,7 @@ export const imageVariantsImporter: ImageVariantsImporter = {
           accessedAt: isoDate(context.now),
           files: Object.fromEntries(entries.map(({ path, sha256 }) => [path, sha256])),
         },
-        rows,
+        rows: [...rows, ...vendorRows],
       },
       notes: entries.flatMap(({ note }) => note ?? []),
     };

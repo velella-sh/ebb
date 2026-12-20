@@ -10,6 +10,7 @@ import { pageText } from "../../vendor-drift/content.js";
 import type { Locators, Target } from "../../vendor-drift/locator.js";
 import { officialDocument } from "../../sources/source-independence.js";
 import type { Capture } from "./claim.js";
+import { osReleaseUrl } from "../../importers/os-releases.js";
 import { vendorPhasePair } from "../../importers/vendor-lines.js";
 import { vendorDistroSuccessor, vendorFeedClaim } from "./vendor-feed.js";
 
@@ -382,6 +383,25 @@ export function documentedVendorPhases(
 ) {
   if (left.purl === "pkg:generic/debian" && vendorPhasePair(left, right))
     return !!vendorFeedClaim(left, captures) && !!vendorFeedClaim(right, captures);
+  if (
+    left.purl === right.purl &&
+    left.vers === right.vers &&
+    left.sources.some(({ url }) => osReleaseUrl(url)) &&
+    right.sources.some(({ url }) => osReleaseUrl(url))
+  ) {
+    const [active, end] = left.event === "end-of-active-support" ? [left, right] : [right, left];
+    return (
+      active.event === "end-of-active-support" &&
+      (end.event === "scheduled-end-of-life" ||
+        end.event === "end-of-life" ||
+        end.event === "end-of-extended-support") &&
+      !!active.deadline &&
+      !!end.deadline &&
+      active.deadline < end.deadline &&
+      !!vendorFeedClaim(active, captures) &&
+      !!vendorFeedClaim(end, captures)
+    );
+  }
   if (left.purl !== "pkg:generic/php" || right.purl !== left.purl || right.vers !== left.vers) return false;
   const [active, security] = left.event === "end-of-active-support" ? [left, right] : [right, left];
   return (

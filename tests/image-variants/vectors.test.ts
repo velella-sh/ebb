@@ -14,6 +14,7 @@ import {
   type ImageVariantTable,
 } from "../../src/image-variants.js";
 import { isIsoDate, type RegistryV2 } from "../../src/registry.js";
+import { officialBaseImages } from "../../tools/importers/image-variants.js";
 import { measureFreshness } from "../../tools/importers/freshness.js";
 
 test("image lookup conformance vectors cover exact tags, verified digests, and release names", async () => {
@@ -84,16 +85,23 @@ test("published variants validate and account for every official image in the ru
   assert.ok(isIsoDate(table.snapshot.accessedAt));
   const container = JSON.parse(await readFile("registry/container.json", "utf8")) as RegistryV2;
   const paths = [
-    ...new Set(
-      container.rules.flatMap(({ purl }) => {
+    ...new Set([
+      ...officialBaseImages.map((name) => `library/${name}`),
+      ...container.rules.flatMap(({ purl }) => {
         const path = /^pkg:docker\/(library\/.+)$/.exec(purl)?.[1];
         return path ? [path] : [];
       }),
-    ),
+    ]),
   ].sort();
   assert.deepEqual(Object.keys(table.snapshot.files), paths);
   assert.equal(new Set(table.rows.map(({ imagePurl, tag }) => `${imagePurl}@${tag}`)).size, table.rows.length);
-  assert.ok(table.rows.every(({ source }) => source.commit === table.snapshot?.commit));
+  for (const { source } of table.rows) {
+    if (!source.url) assert.equal(source.commit, table.snapshot.commit);
+    else {
+      const body = await readFile(source.path);
+      assert.equal(source.path.split("-").at(-1), createHash("sha256").update(body).digest("hex"));
+    }
+  }
   const docs = await readFile("docs/image-variants.md", "utf8");
   const mapped = new Set(table.rows.map(({ source }) => source.path));
   for (const path of paths.filter((path) => !mapped.has(path)))

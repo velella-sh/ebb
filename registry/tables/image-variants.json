@@ -4,6 +4,7 @@
     "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
     "accessedAt": "2026-12-05",
     "files": {
+      "library/almalinux": "16ff63473b8abfa95207d07b116d065feab8ace8631d361514bd7e9e1269810e",
       "library/alpine": "b21929c572adbef90c93f1cd87f7f0821ad3b9ef16266de42d86e09a149d45a3",
       "library/caddy": "3bc1d02726426c8383162e63e8f2b23b908629d18e1623893c459de81bb755ba",
       "library/clickhouse": "c293bdc14429a4126d2c59d313386c8ac046585417dbb9ffbb8d7b2d061bdb3b",
@@ -11,15 +12,18 @@
       "library/couchdb": "d629ca290b2fba3cdf09fa1c85751c6d22b67fda928ac3bd74209d13bc8d41ca",
       "library/debian": "c3413e0b485be626734dce6230badbf3f8a68be088422c30aecb911d41100e39",
       "library/drupal": "38f10375bc45ce729a3cacd70e4a884a5ae9c79c80619f3e413745778a77bd34",
+      "library/fedora": "550868ba0eff29539a6f490bbc9f3cdf783385ea40f572e1a73d93bfac04c2bc",
       "library/golang": "bab1538065cf2e18f6893ee1170de90d04fd3ac05c9f2e3b452eb3a4d5845bcb",
       "library/mariadb": "792272c9d992528e7d4e4103d85aef76e3308a7aa2f036a98fcdc3951a1daa4c",
       "library/mysql": "1ebc3ca7139c2d3d0c3c32b9f10687fce774968e523958f7a104d65f9538e2d7",
       "library/node": "a1cfcae2bb623788559322b9b4eac6fb7678545d9b4edbcc07a40becffd758b8",
+      "library/oraclelinux": "2d09daadc82fa6c296814e53902eedee95bfc5fc6d4a2eb74e55e2308dc06b24",
       "library/php": "f41a77855e5e2bedc9cdca2e3c754785bdf5c4f5718451bc61457e620c5a4674",
       "library/phpmyadmin": "a358b36cb9e60cb9f164ba9336f1d766c2f494a05cc60807ff4e61ef3c54d6c5",
       "library/postgres": "3636bbe1f13be70c9aa9a5600dd34126309a789037d01ca9492b3ebf7b990a1d",
       "library/python": "c56ab44471f12ddff1ee38203358f448b90bcbeca3aec64bd7b595f1d11dd265",
       "library/redis": "a0ccf0270c40f2a3827f7aa3a3a0231d8313e967164a1026a98a7dcdc8a826dd",
+      "library/rockylinux": "dad7124ff4f533ba857538e88742a3de6e5ca818535143701bc83e36ddb1c29c",
       "library/ruby": "4c15a5ea9c9cc87d90b3ebacca18fa962917aab3992b1b50a16ab57b9e6af672",
       "library/tomcat": "19a358d1c391b01bbd8c5acb651275c83eb95073d6cdf401cf671bd18cf9ec39",
       "library/traefik": "a2ca7a4c76a105ae372ead7a64e27b298984df724631536e73432e4dc11ad7d9",
@@ -21442,6 +21446,1399 @@
         "repository": "https://github.com/docker-library/official-images",
         "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
         "path": "library/ubuntu"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/almalinux",
+      "tag": "10",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "i386",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "almalinux",
+        "version": "10.3",
+        "codename": null,
+        "purl": "pkg:generic/almalinux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/almalinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/almalinux",
+      "tag": "10-minimal",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "i386",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "almalinux",
+        "version": "10.3",
+        "codename": null,
+        "purl": "pkg:generic/almalinux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/almalinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/almalinux",
+      "tag": "10.3",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "i386",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "almalinux",
+        "version": "10.3",
+        "codename": null,
+        "purl": "pkg:generic/almalinux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/almalinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/almalinux",
+      "tag": "10.3-20261116",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "i386",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "almalinux",
+        "version": "10.3",
+        "codename": null,
+        "purl": "pkg:generic/almalinux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/almalinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/almalinux",
+      "tag": "10.3-minimal",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "i386",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "almalinux",
+        "version": "10.3",
+        "codename": null,
+        "purl": "pkg:generic/almalinux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/almalinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/almalinux",
+      "tag": "10.3-minimal-20261116",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "i386",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "almalinux",
+        "version": "10.3",
+        "codename": null,
+        "purl": "pkg:generic/almalinux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/almalinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/almalinux",
+      "tag": "8",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "almalinux",
+        "version": "8.10",
+        "codename": null,
+        "purl": "pkg:generic/almalinux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/almalinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/almalinux",
+      "tag": "8-minimal",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "almalinux",
+        "version": "8.10",
+        "codename": null,
+        "purl": "pkg:generic/almalinux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/almalinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/almalinux",
+      "tag": "8.10",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "almalinux",
+        "version": "8.10",
+        "codename": null,
+        "purl": "pkg:generic/almalinux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/almalinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/almalinux",
+      "tag": "8.10-20261114",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "almalinux",
+        "version": "8.10",
+        "codename": null,
+        "purl": "pkg:generic/almalinux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/almalinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/almalinux",
+      "tag": "8.10-minimal",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "almalinux",
+        "version": "8.10",
+        "codename": null,
+        "purl": "pkg:generic/almalinux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/almalinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/almalinux",
+      "tag": "8.10-minimal-20261114",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "almalinux",
+        "version": "8.10",
+        "codename": null,
+        "purl": "pkg:generic/almalinux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/almalinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/almalinux",
+      "tag": "9",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "almalinux",
+        "version": "9.9",
+        "codename": null,
+        "purl": "pkg:generic/almalinux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/almalinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/almalinux",
+      "tag": "9-minimal",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "almalinux",
+        "version": "9.9",
+        "codename": null,
+        "purl": "pkg:generic/almalinux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/almalinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/almalinux",
+      "tag": "9.9",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "almalinux",
+        "version": "9.9",
+        "codename": null,
+        "purl": "pkg:generic/almalinux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/almalinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/almalinux",
+      "tag": "9.9-20261116",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "almalinux",
+        "version": "9.9",
+        "codename": null,
+        "purl": "pkg:generic/almalinux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/almalinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/almalinux",
+      "tag": "9.9-minimal",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "almalinux",
+        "version": "9.9",
+        "codename": null,
+        "purl": "pkg:generic/almalinux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/almalinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/almalinux",
+      "tag": "9.9-minimal-20261116",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "almalinux",
+        "version": "9.9",
+        "codename": null,
+        "purl": "pkg:generic/almalinux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/almalinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/almalinux",
+      "tag": "latest",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "i386",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "almalinux",
+        "version": "10.3",
+        "codename": null,
+        "purl": "pkg:generic/almalinux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/almalinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/almalinux",
+      "tag": "minimal",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "i386",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "almalinux",
+        "version": "10.3",
+        "codename": null,
+        "purl": "pkg:generic/almalinux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/almalinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/fedora",
+      "tag": "43",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "fedora",
+        "version": "43",
+        "codename": null,
+        "purl": "pkg:generic/fedora"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/fedora"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/fedora",
+      "tag": "44",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "fedora",
+        "version": "44",
+        "codename": null,
+        "purl": "pkg:generic/fedora"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/fedora"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/fedora",
+      "tag": "45",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "fedora",
+        "version": "45",
+        "codename": null,
+        "purl": "pkg:generic/fedora"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/fedora"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/fedora",
+      "tag": "latest",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "fedora",
+        "version": "45",
+        "codename": null,
+        "purl": "pkg:generic/fedora"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/fedora"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/oraclelinux",
+      "tag": "10",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8"
+      ],
+      "baseOs": {
+        "family": "oracle-linux",
+        "version": "10",
+        "codename": null,
+        "purl": "pkg:generic/oracle-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/oraclelinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/oraclelinux",
+      "tag": "10-slim",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8"
+      ],
+      "baseOs": {
+        "family": "oracle-linux",
+        "version": "10",
+        "codename": null,
+        "purl": "pkg:generic/oracle-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/oraclelinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/oraclelinux",
+      "tag": "7",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8"
+      ],
+      "baseOs": {
+        "family": "oracle-linux",
+        "version": "7",
+        "codename": null,
+        "purl": "pkg:generic/oracle-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/oraclelinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/oraclelinux",
+      "tag": "7-slim",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8"
+      ],
+      "baseOs": {
+        "family": "oracle-linux",
+        "version": "7",
+        "codename": null,
+        "purl": "pkg:generic/oracle-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/oraclelinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/oraclelinux",
+      "tag": "7-slim-fips",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8"
+      ],
+      "baseOs": {
+        "family": "oracle-linux",
+        "version": "7",
+        "codename": null,
+        "purl": "pkg:generic/oracle-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/oraclelinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/oraclelinux",
+      "tag": "7.9",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8"
+      ],
+      "baseOs": {
+        "family": "oracle-linux",
+        "version": "7",
+        "codename": null,
+        "purl": "pkg:generic/oracle-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/oraclelinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/oraclelinux",
+      "tag": "8",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8"
+      ],
+      "baseOs": {
+        "family": "oracle-linux",
+        "version": "8",
+        "codename": null,
+        "purl": "pkg:generic/oracle-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/oraclelinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/oraclelinux",
+      "tag": "8-slim",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8"
+      ],
+      "baseOs": {
+        "family": "oracle-linux",
+        "version": "8",
+        "codename": null,
+        "purl": "pkg:generic/oracle-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/oraclelinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/oraclelinux",
+      "tag": "8-slim-fips",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8"
+      ],
+      "baseOs": {
+        "family": "oracle-linux",
+        "version": "8",
+        "codename": null,
+        "purl": "pkg:generic/oracle-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/oraclelinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/oraclelinux",
+      "tag": "8.10",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8"
+      ],
+      "baseOs": {
+        "family": "oracle-linux",
+        "version": "8",
+        "codename": null,
+        "purl": "pkg:generic/oracle-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/oraclelinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/oraclelinux",
+      "tag": "9",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8"
+      ],
+      "baseOs": {
+        "family": "oracle-linux",
+        "version": "9",
+        "codename": null,
+        "purl": "pkg:generic/oracle-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/oraclelinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/oraclelinux",
+      "tag": "9-slim",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8"
+      ],
+      "baseOs": {
+        "family": "oracle-linux",
+        "version": "9",
+        "codename": null,
+        "purl": "pkg:generic/oracle-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/oraclelinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/oraclelinux",
+      "tag": "9-slim-fips",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8"
+      ],
+      "baseOs": {
+        "family": "oracle-linux",
+        "version": "9",
+        "codename": null,
+        "purl": "pkg:generic/oracle-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/oraclelinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/rockylinux",
+      "tag": "10",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "riscv64",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "rocky-linux",
+        "version": "10.3",
+        "codename": null,
+        "purl": "pkg:generic/rocky-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/rockylinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/rockylinux",
+      "tag": "10-minimal",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "riscv64",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "rocky-linux",
+        "version": "10.3",
+        "codename": null,
+        "purl": "pkg:generic/rocky-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/rockylinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/rockylinux",
+      "tag": "10.3",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "riscv64",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "rocky-linux",
+        "version": "10.3",
+        "codename": null,
+        "purl": "pkg:generic/rocky-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/rockylinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/rockylinux",
+      "tag": "10.3-minimal",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "riscv64",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "rocky-linux",
+        "version": "10.3",
+        "codename": null,
+        "purl": "pkg:generic/rocky-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/rockylinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/rockylinux",
+      "tag": "10.3.20261112",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "riscv64",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "rocky-linux",
+        "version": "10.3",
+        "codename": null,
+        "purl": "pkg:generic/rocky-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/rockylinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/rockylinux",
+      "tag": "10.3.20261112-minimal",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "riscv64",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "rocky-linux",
+        "version": "10.3",
+        "codename": null,
+        "purl": "pkg:generic/rocky-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/rockylinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/rockylinux",
+      "tag": "8",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8"
+      ],
+      "baseOs": {
+        "family": "rocky-linux",
+        "version": "8.10",
+        "codename": null,
+        "purl": "pkg:generic/rocky-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/rockylinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/rockylinux",
+      "tag": "8-minimal",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8"
+      ],
+      "baseOs": {
+        "family": "rocky-linux",
+        "version": "8.10",
+        "codename": null,
+        "purl": "pkg:generic/rocky-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/rockylinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/rockylinux",
+      "tag": "8.10",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8"
+      ],
+      "baseOs": {
+        "family": "rocky-linux",
+        "version": "8.10",
+        "codename": null,
+        "purl": "pkg:generic/rocky-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/rockylinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/rockylinux",
+      "tag": "8.10-minimal",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8"
+      ],
+      "baseOs": {
+        "family": "rocky-linux",
+        "version": "8.10",
+        "codename": null,
+        "purl": "pkg:generic/rocky-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/rockylinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/rockylinux",
+      "tag": "8.10.20240528",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8"
+      ],
+      "baseOs": {
+        "family": "rocky-linux",
+        "version": "8.10",
+        "codename": null,
+        "purl": "pkg:generic/rocky-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/rockylinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/rockylinux",
+      "tag": "8.10.20240528-minimal",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8"
+      ],
+      "baseOs": {
+        "family": "rocky-linux",
+        "version": "8.10",
+        "codename": null,
+        "purl": "pkg:generic/rocky-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/rockylinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/rockylinux",
+      "tag": "9",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "rocky-linux",
+        "version": "9.9",
+        "codename": null,
+        "purl": "pkg:generic/rocky-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/rockylinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/rockylinux",
+      "tag": "9-minimal",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "rocky-linux",
+        "version": "9.9",
+        "codename": null,
+        "purl": "pkg:generic/rocky-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/rockylinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/rockylinux",
+      "tag": "9.9",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "rocky-linux",
+        "version": "9.9",
+        "codename": null,
+        "purl": "pkg:generic/rocky-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/rockylinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/rockylinux",
+      "tag": "9.9-minimal",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "rocky-linux",
+        "version": "9.9",
+        "codename": null,
+        "purl": "pkg:generic/rocky-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/rockylinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/rockylinux",
+      "tag": "9.9.20261112",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "rocky-linux",
+        "version": "9.9",
+        "codename": null,
+        "purl": "pkg:generic/rocky-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/rockylinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/rockylinux",
+      "tag": "9.9.20261112-minimal",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "rocky-linux",
+        "version": "9.9",
+        "codename": null,
+        "purl": "pkg:generic/rocky-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/rockylinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/library/rockylinux",
+      "tag": "latest",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64v8",
+        "ppc64le",
+        "riscv64",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "rocky-linux",
+        "version": "10.3",
+        "codename": null,
+        "purl": "pkg:generic/rocky-linux"
+      },
+      "source": {
+        "repository": "https://github.com/docker-library/official-images",
+        "commit": "56f2a55d11088aa87768b9ff77a934584f5bcefd",
+        "path": "library/rockylinux"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/opensuse/leap",
+      "tag": "16.0",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64",
+        "ppc64le",
+        "s390x"
+      ],
+      "baseOs": {
+        "family": "opensuse-leap",
+        "version": "16.0",
+        "codename": null,
+        "purl": "pkg:generic/opensuse-leap"
+      },
+      "source": {
+        "repository": "https://github.com/velella-sh/ebb",
+        "commit": "8171239bd79db6c5e2ed662a9fa73832e1d2db30",
+        "path": "importer-evidence/vendor-feeds/2026-12-20/e8d5d441f7badaa0112a356e222a62d624203890b6b6064ec5013991dabe33ff-0cd62d75ab06c702941dfc9b247b8cfa25eabd938c0fe48019c941496acce964",
+        "url": "https://hub.docker.com/v2/repositories/opensuse/leap/tags/16.0"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/freebsd/freebsd-runtime",
+      "tag": "15.1",
+      "sharedTags": [],
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "baseOs": {
+        "family": "freebsd",
+        "version": "15.1",
+        "codename": null,
+        "purl": "pkg:generic/freebsd"
+      },
+      "source": {
+        "repository": "https://github.com/velella-sh/ebb",
+        "commit": "8171239bd79db6c5e2ed662a9fa73832e1d2db30",
+        "path": "importer-evidence/vendor-feeds/2026-12-20/25a985833c977c16f56cc8a7d983b88bed1074a303a09c912803eb52d0ea0a0f-31be0ed3d42bf6dee8faeb30ca562ea6af29ba55d3c1340526ec1f3cf19172e4",
+        "url": "https://hub.docker.com/v2/repositories/freebsd/freebsd-runtime/tags/15.1"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/mcr.microsoft.com/windows/servercore",
+      "tag": "ltsc2016",
+      "sharedTags": [],
+      "architectures": [
+        "windows-amd64"
+      ],
+      "baseOs": {
+        "family": "windows-server",
+        "version": "2016",
+        "codename": null,
+        "purl": "pkg:generic/windows-server"
+      },
+      "source": {
+        "repository": "https://github.com/velella-sh/ebb",
+        "commit": "8171239bd79db6c5e2ed662a9fa73832e1d2db30",
+        "path": "importer-evidence/vendor-feeds/2026-12-20/63b32375bbe8e6a61326aebcfc92af9787c3aae7d4d6592c6d02b4097d5b765e-0dafb74916d520498dee9280554d495cbdec6262a3989deec54e5d1396314bbe",
+        "url": "https://mcr.microsoft.com/v2/windows/servercore/tags/list"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/mcr.microsoft.com/windows/servercore",
+      "tag": "ltsc2019",
+      "sharedTags": [],
+      "architectures": [
+        "windows-amd64"
+      ],
+      "baseOs": {
+        "family": "windows-server",
+        "version": "2019",
+        "codename": null,
+        "purl": "pkg:generic/windows-server"
+      },
+      "source": {
+        "repository": "https://github.com/velella-sh/ebb",
+        "commit": "8171239bd79db6c5e2ed662a9fa73832e1d2db30",
+        "path": "importer-evidence/vendor-feeds/2026-12-20/63b32375bbe8e6a61326aebcfc92af9787c3aae7d4d6592c6d02b4097d5b765e-0dafb74916d520498dee9280554d495cbdec6262a3989deec54e5d1396314bbe",
+        "url": "https://mcr.microsoft.com/v2/windows/servercore/tags/list"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/mcr.microsoft.com/windows/servercore",
+      "tag": "ltsc2022",
+      "sharedTags": [],
+      "architectures": [
+        "windows-amd64"
+      ],
+      "baseOs": {
+        "family": "windows-server",
+        "version": "2022",
+        "codename": null,
+        "purl": "pkg:generic/windows-server"
+      },
+      "source": {
+        "repository": "https://github.com/velella-sh/ebb",
+        "commit": "8171239bd79db6c5e2ed662a9fa73832e1d2db30",
+        "path": "importer-evidence/vendor-feeds/2026-12-20/63b32375bbe8e6a61326aebcfc92af9787c3aae7d4d6592c6d02b4097d5b765e-0dafb74916d520498dee9280554d495cbdec6262a3989deec54e5d1396314bbe",
+        "url": "https://mcr.microsoft.com/v2/windows/servercore/tags/list"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/mcr.microsoft.com/windows/servercore",
+      "tag": "ltsc2025",
+      "sharedTags": [],
+      "architectures": [
+        "windows-amd64"
+      ],
+      "baseOs": {
+        "family": "windows-server",
+        "version": "2025",
+        "codename": null,
+        "purl": "pkg:generic/windows-server"
+      },
+      "source": {
+        "repository": "https://github.com/velella-sh/ebb",
+        "commit": "8171239bd79db6c5e2ed662a9fa73832e1d2db30",
+        "path": "importer-evidence/vendor-feeds/2026-12-20/63b32375bbe8e6a61326aebcfc92af9787c3aae7d4d6592c6d02b4097d5b765e-0dafb74916d520498dee9280554d495cbdec6262a3989deec54e5d1396314bbe",
+        "url": "https://mcr.microsoft.com/v2/windows/servercore/tags/list"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/mcr.microsoft.com/windows/nanoserver",
+      "tag": "ltsc2019",
+      "sharedTags": [],
+      "architectures": [
+        "windows-amd64"
+      ],
+      "baseOs": {
+        "family": "windows-server",
+        "version": "2019",
+        "codename": null,
+        "purl": "pkg:generic/windows-server"
+      },
+      "source": {
+        "repository": "https://github.com/velella-sh/ebb",
+        "commit": "8171239bd79db6c5e2ed662a9fa73832e1d2db30",
+        "path": "importer-evidence/vendor-feeds/2026-12-20/74ebdb08313818f8cbeaf3401b192e4970e29b8a289de364b28582300b95e4f3-d8c1e3838cfcfc9e3ad82839e38120d00a559073d0cde44e656ea70ac2879601",
+        "url": "https://mcr.microsoft.com/v2/windows/nanoserver/tags/list"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/mcr.microsoft.com/windows/nanoserver",
+      "tag": "ltsc2022",
+      "sharedTags": [],
+      "architectures": [
+        "windows-amd64"
+      ],
+      "baseOs": {
+        "family": "windows-server",
+        "version": "2022",
+        "codename": null,
+        "purl": "pkg:generic/windows-server"
+      },
+      "source": {
+        "repository": "https://github.com/velella-sh/ebb",
+        "commit": "8171239bd79db6c5e2ed662a9fa73832e1d2db30",
+        "path": "importer-evidence/vendor-feeds/2026-12-20/74ebdb08313818f8cbeaf3401b192e4970e29b8a289de364b28582300b95e4f3-d8c1e3838cfcfc9e3ad82839e38120d00a559073d0cde44e656ea70ac2879601",
+        "url": "https://mcr.microsoft.com/v2/windows/nanoserver/tags/list"
+      }
+    },
+    {
+      "imagePurl": "pkg:docker/mcr.microsoft.com/windows/nanoserver",
+      "tag": "ltsc2025",
+      "sharedTags": [],
+      "architectures": [
+        "windows-amd64"
+      ],
+      "baseOs": {
+        "family": "windows-server",
+        "version": "2025",
+        "codename": null,
+        "purl": "pkg:generic/windows-server"
+      },
+      "source": {
+        "repository": "https://github.com/velella-sh/ebb",
+        "commit": "8171239bd79db6c5e2ed662a9fa73832e1d2db30",
+        "path": "importer-evidence/vendor-feeds/2026-12-20/74ebdb08313818f8cbeaf3401b192e4970e29b8a289de364b28582300b95e4f3-d8c1e3838cfcfc9e3ad82839e38120d00a559073d0cde44e656ea70ac2879601",
+        "url": "https://mcr.microsoft.com/v2/windows/nanoserver/tags/list"
       }
     }
   ]

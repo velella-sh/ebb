@@ -2,7 +2,16 @@ import { readFileSync } from "node:fs";
 import { findPackageFileSync } from "./package-files.js";
 
 export type CodenameFamily = "debian" | "ubuntu" | "nodejs-lts";
-export type BaseOsFamily = Exclude<CodenameFamily, "nodejs-lts"> | "alpine";
+export type BaseOsFamily =
+  | Exclude<CodenameFamily, "nodejs-lts">
+  | "alpine"
+  | "fedora"
+  | "rocky-linux"
+  | "almalinux"
+  | "oracle-linux"
+  | "opensuse-leap"
+  | "freebsd"
+  | "windows-server";
 
 export interface CodenameRow {
   readonly family: CodenameFamily;
@@ -38,7 +47,12 @@ export interface ImageVariantRow {
   readonly sharedTags: readonly string[];
   readonly architectures: readonly string[];
   readonly baseOs: BaseOs;
-  readonly source: { readonly repository: string; readonly commit: string; readonly path: string };
+  readonly source: {
+    readonly repository: string;
+    readonly commit: string;
+    readonly path: string;
+    readonly url?: string;
+  };
   readonly digests?: readonly DigestEvidence[];
 }
 

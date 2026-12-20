@@ -4,6 +4,15 @@
   "commit": "677baa1a19f4e8d76de13f227d3ee8e1eae1f9cf",
   "items": [
   {
+    "purl": "pkg:generic/almalinux",
+    "rules": 6,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The PURL identifies a vendor operating-system release scope independently of its packages and images.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/alpine",
     "rules": 5,
     "reasonClass": "operating-system-distribution",
@@ -853,6 +862,24 @@
       "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json",
       "https://github.com/dotnet/runtime",
       "https://github.com/dotnet/runtime/tree/v8.0.0"
+    ]
+  },
+  {
+    "purl": "pkg:generic/fedora",
+    "rules": 5,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The PURL identifies a vendor operating-system release scope independently of its packages and images.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/freebsd",
+    "rules": 15,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The PURL identifies a vendor operating-system release scope independently of its packages and images.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
     ]
   },
   {
@@ -4082,6 +4109,24 @@
     ]
   },
   {
+    "purl": "pkg:generic/opensuse-leap",
+    "rules": 1,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The PURL identifies a vendor operating-system release scope independently of its packages and images.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/oracle-linux",
+    "rules": 8,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The PURL identifies a vendor operating-system release scope independently of its packages and images.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/php",
     "rules": 15,
     "reasonClass": "rejected-repository-candidate",
@@ -4113,6 +4158,15 @@
     ]
   },
   {
+    "purl": "pkg:generic/rocky-linux",
+    "rules": 6,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The PURL identifies a vendor operating-system release scope independently of its packages and images.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/scala",
     "rules": 8,
     "reasonClass": "rejected-repository-candidate",
@@ -4137,6 +4191,51 @@
     "rules": 7,
     "reasonClass": "operating-system-distribution",
     "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/windows-10-enterprise-education",
+    "rules": 1,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The PURL identifies a vendor operating-system release scope independently of its packages and images.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/windows-10-home-pro",
+    "rules": 1,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The PURL identifies a vendor operating-system release scope independently of its packages and images.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/windows-11-enterprise-education",
+    "rules": 4,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The PURL identifies a vendor operating-system release scope independently of its packages and images.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/windows-11-home-pro",
+    "rules": 4,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The PURL identifies a vendor operating-system release scope independently of its packages and images.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/windows-server",
+    "rules": 8,
+    "reasonClass": "operating-system-distribution",
+    "reason": "The PURL identifies a vendor operating-system release scope independently of its packages and images.",
     "references": [
       "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
     ]
