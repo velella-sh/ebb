@@ -4732,7 +4732,27 @@
     ]
   },
   {
+    "purl": "pkg:generic/aws-documentdb",
+    "rules": 2,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/aws-elasticache/redis",
+    "rules": 3,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-glue/spark",
     "rules": 3,
     "reasonClass": "managed-service",
     "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
@@ -5254,6 +5274,56 @@
   {
     "purl": "pkg:generic/aws-lambda-runtime/ruby4.0",
     "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-mq/activemq",
+    "rules": 4,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-mq/rabbitmq",
+    "rules": 2,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-msk",
+    "rules": 24,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-neptune",
+    "rules": 37,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/aws-opensearch/opensearch",
+    "rules": 10,
     "reasonClass": "managed-service",
     "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
     "references": [
@@ -6966,7 +7036,7 @@
   },
   {
     "purl": "pkg:generic/google-cloud-sql-mysql",
-    "rules": 1,
+    "rules": 4,
     "reasonClass": "managed-service",
     "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
     "references": [
@@ -6976,7 +7046,7 @@
   },
   {
     "purl": "pkg:generic/google-cloud-sql-postgresql",
-    "rules": 4,
+    "rules": 12,
     "reasonClass": "managed-service",
     "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
     "references": [
@@ -7414,6 +7484,16 @@
     "reasonClass": "feature-or-setting",
     "reason": "This row identifies a repository of charts. No individual chart identity or source mapping is represented by this rule.",
     "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/heroku-postgres",
+    "rules": 3,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
       "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
     ]
   },

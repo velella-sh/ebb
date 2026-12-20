@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Engine releases for Amazon Neptune - Amazon Neptune</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="engine-releases" /><meta name="default_state" content="engine-releases" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.md" title="Markdown version" /><meta name="description" content="Describes updates to the Neptune engine." /><meta name="deployment_region" content="IAD" /><meta name="product" content="Amazon Neptune" /><meta name="guide" content="User Guide" /><meta name="abstract" content="Amazon Neptune is a fast, reliable, fully managed graph database service that makes it easy to build and run applications that work with highly connected datasets." /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/neptune/latest/userguide/engine-releases.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/neptune/latest/userguide/engine-releases.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/neptune/latest/userguide/engine-releases.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/neptune/latest/userguide/engine-releases.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/neptune/latest/userguide/engine-releases.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/neptune/latest/userguide/engine-releases.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/neptune/latest/userguide/engine-releases.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/neptune/latest/userguide/engine-releases.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/neptune/latest/userguide/engine-releases.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/neptune/latest/userguide/engine-releases.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/neptune/latest/userguide/engine-releases.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/neptune/latest/userguide/engine-releases.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/neptune/latest/userguide/engine-releases.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/neptune/latest/userguide/engine-releases.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/neptune/latest/userguide/engine-releases.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/neptune/latest/userguide/engine-releases.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/neptune/latest/userguide/engine-releases.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/neptune/latest/userguide/engine-releases.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html" hreflang="x-default" /><meta name="feedback-item" content="Neptune" /><meta name="this_doc_product" content="Amazon Neptune" /><meta name="this_doc_guide" content="User Guide" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'neptune'}"></script><meta id="panorama-serviceSubSection" value="User Guide" /><meta id="panorama-serviceConsolePage" value="Engine releases for Amazon Neptune" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="engine-releases.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>Engine releases for Amazon Neptune - Amazon Neptune</title><meta name="pdf" content="/pdfs/neptune/latest/userguide/neptune-ug.pdf#engine-releases" /><meta name="rss" content="rssupdates.rss" /><meta name="forums" content="https://repost.aws/tags/TAxVAEdWg1SrS0lClUSX-m_Q" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Neptune&amp;topic_url=https://docs.aws.amazon.com/en_us/neptune/latest/userguide/engine-releases.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/neptune/latest/userguide/engine-releases.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/neptune/latest/userguide/engine-releases.html" /><meta name="keywords" content="Neptune Graph database,Amazon Neptune Graph database,Graph,Graph database,Database,SPARQL,Gremlin,Cypher,openCypher,Spatial Types,Geospatial" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "Neptune",
+        "item" : "https://docs.aws.amazon.com/neptune/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "User Guide",
+        "item" : "https://docs.aws.amazon.com/neptune/latest/userguide"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "Engine releases for Amazon Neptune",
+        "item" : "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/neptune/latest/userguide/neptune-ug.pdf#engine-releases" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/neptune/index.html">Neptune</a><a href="intro.html">User Guide</a></div><div id="page-toc-src"><a href="#eol-planning">Engine version life-span planning</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="engine-releases">Engine releases for Amazon Neptune</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>Amazon Neptune releases engine updates regularly.</p><p>You can determine which engine release version you currently have installed using
+    the <a href="./access-graph-status.html">instance-status API</a> or the Neptune
+    console. The version number tells you whether you are running an original major
+    release, or a minor release, or a patch release.. For more information about release
+    numbering, see <a href="./cluster-maintenance.html#engine-version-numbers">Engine version numbers</a>.</p><p>For more information about updates in general, see <a href="./cluster-maintenance.html">Cluster maintenance</a>.</p><p>From engine release 1.3.0.0 going forward, engine versions will have the structure
+    shown in the table below. The minor version number is the one that will be evaluated for
+    <a href="./engine-maintenance-management.html#using-amvu">AutoMinorVersionUpgrade</a> processing.</p><div class="table-container"><div class="table-contents"><table id="d0e1"><thead>
+        <tr>
+          <th>Version</th>
+          <th>Product version</th>
+          <th>Major version</th>
+          <th>Minor version</th>
+          <th>Patch version</th>
+          <th>Status</th>
+          <th>Released</th>
+          <th>End of life</th>
+          <th>Upgrade to:</th>
+        </tr>
+      </thead>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.5.0.1.html">1.5.0.1</a></p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>5</p></td>
+          <td tabindex="-1"><p>0</p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2026-11-12</p></td>
+          <td tabindex="-1"><p>TBD</p></td>
+          <td tabindex="-1"><p>N/A</p></td>
+        </tr>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.5.0.0.html">1.5.0.0</a></p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>5</p></td>
+          <td tabindex="-1"><p>0</p></td>
+          <td tabindex="-1"><p>0</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2026-10-13</p></td>
+          <td tabindex="-1"><p>TBD</p></td>
+          <td tabindex="-1"><p>1.5.0.1</p></td>
+        </tr>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.4.8.1.html">1.4.8.1</a></p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>4</p></td>
+          <td tabindex="-1"><p>8</p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2026-10-06</p></td>
+          <td tabindex="-1"><p>TBD</p></td>
+          <td tabindex="-1"><p>1.5.0.0</p></td>
+        </tr>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.4.8.0.html">1.4.8.0</a></p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>4</p></td>
+          <td tabindex="-1"><p>8</p></td>
+          <td tabindex="-1"><p>0</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2026-07-27</p></td>
+          <td tabindex="-1"><p>2027-10-27</p></td>
+          <td tabindex="-1"><p>1.4.8.1</p></td>
+        </tr>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.4.7.1.html">1.4.7.1</a></p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>4</p></td>
+          <td tabindex="-1"><p>7</p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2026-09-16</p></td>
+          <td tabindex="-1"><p>2027-06-03</p></td>
+          <td tabindex="-1"><p>1.4.8.0</p></td>
+        </tr>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.4.7.0.html">1.4.7.0</a></p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>4</p></td>
+          <td tabindex="-1"><p>7</p></td>
+          <td tabindex="-1"><p>0</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2026-03-03</p></td>
+          <td tabindex="-1"><p>2027-06-03</p></td>
+          <td tabindex="-1"><p>1.4.7.1</p></td>
+        </tr>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.4.6.3.html">1.4.6.3</a></p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>4</p></td>
+          <td tabindex="-1"><p>6</p></td>
+          <td tabindex="-1"><p>3</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2025-12-18</p></td>
+          <td tabindex="-1"><p>2027-06-03</p></td>
+          <td tabindex="-1"><p>1.4.7.0</p></td>
+        </tr>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.4.6.2.html">1.4.6.2</a></p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>4</p></td>
+          <td tabindex="-1"><p>6</p></td>
+          <td tabindex="-1"><p>2</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2025-11-18</p></td>
+          <td tabindex="-1"><p>2027-06-03</p></td>
+          <td tabindex="-1"><p>1.4.7.0</p></td>
+        </tr>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.4.6.1.html">1.4.6.1</a></p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>4</p></td>
+          <td tabindex="-1"><p>6</p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2025-09-18</p></td>
+          <td tabindex="-1"><p>2027-03-06</p></td>
+          <td tabindex="-1"><p>1.4.6.2</p></td>
+        </tr>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.4.6.0.html">1.4.6.0</a></p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>4</p></td>
+          <td tabindex="-1"><p>6</p></td>
+          <td tabindex="-1"><p>0</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2025-09-02</p></td>
+          <td tabindex="-1"><p>2027-03-06</p></td>
+          <td tabindex="-1"><p>1.4.6.1</p></td>
+        </tr>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.4.5.1.html">1.4.5.1</a></p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>4</p></td>
+          <td tabindex="-1"><p>5</p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2025-06-30</p></td>
+          <td tabindex="-1"><p>2027-03-06</p></td>
+          <td tabindex="-1"><p>1.4.6.0</p></td>
+        </tr>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.4.5.0.html">1.4.5.0</a></p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>4</p></td>
+          <td tabindex="-1"><p>5</p></td>
+          <td tabindex="-1"><p>0</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2025-04-09</p></td>
+          <td tabindex="-1"><p>2027-03-06</p></td>
+          <td tabindex="-1"><p>1.4.5.1</p></td>
+        </tr>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.4.4.0.html">1.4.4.0</a></p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>4</p></td>
+          <td tabindex="-1"><p>4</p></td>
+          <td tabindex="-1"><p>0</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2025-02-24</p></td>
+          <td tabindex="-1"><p>2027-03-06</p></td>
+          <td tabindex="-1"><p>1.4.5.0</p></td>
+        </tr>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.4.3.0.html">1.4.3.0</a></p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>4</p></td>
+          <td tabindex="-1"><p>3</p></td>
+          <td tabindex="-1"><p>0</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2025-01-21</p></td>
+          <td tabindex="-1"><p>2027-03-06</p></td>
+          <td tabindex="-1"><p>1.4.4.0</p></td>
+        </tr>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.4.2.0.html">1.4.2.0</a></p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>4</p></td>
+          <td tabindex="-1"><p>2</p></td>
+          <td tabindex="-1"><p>0</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2024-12-19</p></td>
+          <td tabindex="-1"><p>2027-03-06</p></td>
+          <td tabindex="-1"><p>1.4.3.0</p></td>
+        </tr>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.4.1.0.html">1.4.1.0</a></p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>4</p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>0</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2024-11-21</p></td>
+          <td tabindex="-1"><p>2027-03-06</p></td>
+          <td tabindex="-1"><p>1.4.2.0</p></td>
+        </tr>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.4.0.0.html">1.4.0.0</a></p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>4</p></td>
+          <td tabindex="-1"><p>0</p></td>
+          <td tabindex="-1"><p>0</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2024-11-06</p></td>
+          <td tabindex="-1"><p>2027-03-06</p></td>
+          <td tabindex="-1"><p>1.4.1.0</p></td>
+        </tr>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.3.4.0.html">1.3.4.0</a></p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>3</p></td>
+          <td tabindex="-1"><p>4</p></td>
+          <td tabindex="-1"><p>0</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2024-10-01</p></td>
+          <td tabindex="-1"><p>2027-03-06</p></td>
+          <td tabindex="-1"><p>1.4.0.0</p></td>
+        </tr>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.3.3.0.html">1.3.3.0</a></p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>3</p></td>
+          <td tabindex="-1"><p>3</p></td>
+          <td tabindex="-1"><p>0</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2024-08-05</p></td>
+          <td tabindex="-1"><p>2027-03-06</p></td>
+          <td tabindex="-1"><p>1.3.4.0</p></td>
+        </tr>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.3.2.1.html">1.3.2.1</a></p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>3</p></td>
+          <td tabindex="-1"><p>2</p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2024-06-20</p></td>
+          <td tabindex="-1"><p>2027-03-06</p></td>
+          <td tabindex="-1"><p>1.3.3.0</p></td>
+        </tr>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.3.2.0.html">1.3.2.0</a></p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>3</p></td>
+          <td tabindex="-1"><p>2</p></td>
+          <td tabindex="-1"><p>0</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2024-06-10</p></td>
+          <td tabindex="-1"><p>2027-03-06</p></td>
+          <td tabindex="-1"><p>1.3.2.1</p></td>
+        </tr>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.3.1.0.html">1.3.1.0</a></p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>3</p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>0</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2024-03-06</p></td>
+          <td tabindex="-1"><p>2027-03-06</p></td>
+          <td tabindex="-1"><p>1.3.2.1</p></td>
+        </tr>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.3.0.0.html">1.3.0.0</a></p></td>
+          <td tabindex="-1"><p>1</p></td>
+          <td tabindex="-1"><p>3</p></td>
+          <td tabindex="-1"><p>0</p></td>
+          <td tabindex="-1"><p>0</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2023-11-15</p></td>
+          <td tabindex="-1"><p>2027-03-06</p></td>
+          <td tabindex="-1"><p>1.3.2.1</p></td>
+        </tr>
+      </table></div></div><p>The table below lists all the engine releases since 1.0.1.0, along with
+    information about version end-of-life. You can use the dates in this table
+    to plan your testing and upgrade cycles.</p><div class="table-container"><div class="table-contents"><table id="d0e2"><thead>
+        <tr>
+          <th>Version</th>
+          <th>Major version</th>
+          <th>Minor version</th>
+          <th>Status</th>
+          <th>Released</th>
+          <th>End of life</th>
+          <th>Upgrade to:</th>
+        </tr>
+      </thead>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.2.1.2.html">1.2.1.2</a></p></td>
+          <td tabindex="-1"><p>1.2</p></td>
+          <td tabindex="-1"><p>1.2</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2024-08-05</p></td>
+          <td tabindex="-1"><p>2026-12-04</p></td>
+          <td tabindex="-1"><p>1.3.0.0</p></td>
+        </tr>
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.2.1.1.html">1.2.1.1</a></p></td>
+          <td tabindex="-1"><p>1.2</p></td>
+          <td tabindex="-1"><p>1.1</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2024-03-11</p></td>
+          <td tabindex="-1"><p>2026-12-04</p></td>
+          <td tabindex="-1"><p>1.3.0.0</p></td>
+        </tr>
+        
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.2.1.0.html">1.2.1.0</a></p></td>
+          <td tabindex="-1"><p>1.2</p></td>
+          <td tabindex="-1"><p>1.0</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2023-03-08</p></td>
+          <td tabindex="-1"><p>2026-12-04</p></td>
+          <td tabindex="-1"><p>1.3.0.0</p></td>
+        </tr>
+
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.2.0.2.html">1.2.0.2</a></p></td>
+          <td tabindex="-1"><p>1.2</p></td>
+          <td tabindex="-1"><p>0.2</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2022-11-16</p></td>
+          <td tabindex="-1"><p>2026-12-04</p></td>
+          <td tabindex="-1"><p>1.3.0.0</p></td>
+        </tr>
+
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.2.0.1.html">1.2.0.1</a></p></td>
+          <td tabindex="-1"><p>1.2</p></td>
+          <td tabindex="-1"><p>0.1</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2022-10-26</p></td>
+          <td tabindex="-1"><p>2026-12-04</p></td>
+          <td tabindex="-1"><p>1.3.0.0</p></td>
+        </tr>
+
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.2.0.0.html">1.2.0.0</a></p></td>
+          <td tabindex="-1"><p>1.2</p></td>
+          <td tabindex="-1"><p>0.0</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2022-07-21</p></td>
+          <td tabindex="-1"><p>2026-12-04</p></td>
+          <td tabindex="-1"><p>1.3.0.0</p></td>
+        </tr>
+
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.1.1.0.html">1.1.1.0</a></p></td>
+          <td tabindex="-1"><p>1.1</p></td>
+          <td tabindex="-1"><p>1.0</p></td>
+          <td tabindex="-1"><p><em>active</em></p></td>
+          <td tabindex="-1"><p>2022-04-19</p></td>
+          <td tabindex="-1"><p>2026-12-04</p></td>
+          <td tabindex="-1"><p>1.2.1.0</p></td>
+        </tr>
+
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.1.0.0.html">1.1.0.0</a></p></td>
+          <td tabindex="-1"><p>1.1</p></td>
+          <td tabindex="-1"><p>0.0</p></td>
+          <td tabindex="-1"><p><em>deprecated</em></p></td>
+          <td tabindex="-1"><p>2021-11-19</p></td>
+          <td tabindex="-1"><p>2025-03-15</p></td>
+          <td tabindex="-1"><p>1.1.1.0</p></td>
+        </tr>
+
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.0.5.1.html">1.0.5.1</a></p></td>
+          <td tabindex="-1"><p>1.0</p></td>
+          <td tabindex="-1"><p>5.1</p></td>
+          <td tabindex="-1"><p><em>deprecated</em></p></td>
+          <td tabindex="-1"><p>2021-10-01</p></td>
+          <td tabindex="-1"><p>2023-01-30</p></td>
+          <td tabindex="-1"><p>1.1.0.0</p></td>
+        </tr>
+
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.0.5.0.html">1.0.5.0</a></p></td>
+          <td tabindex="-1"><p>1.0</p></td>
+          <td tabindex="-1"><p>5.0</p></td>
+          <td tabindex="-1"><p><em>deprecated</em></p></td>
+          <td tabindex="-1"><p>2021-07-27</p></td>
+          <td tabindex="-1"><p>2023-01-30</p></td>
+          <td tabindex="-1"><p>1.1.0.0</p></td>
+        </tr>
+
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.0.4.2.html">1.0.4.2</a></p></td>
+          <td tabindex="-1"><p>1.0</p></td>
+          <td tabindex="-1"><p>4.2</p></td>
+          <td tabindex="-1"><p><em>deprecated</em></p></td>
+          <td tabindex="-1"><p>2021-06-01</p></td>
+          <td tabindex="-1"><p>2023-01-30</p></td>
+          <td tabindex="-1"><p>1.1.0.0</p></td>
+        </tr>
+
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.0.4.1.html">1.0.4.1</a></p></td>
+          <td tabindex="-1"><p>1.0</p></td>
+          <td tabindex="-1"><p>4.1</p></td>
+          <td tabindex="-1"><p><em>deprecated</em></p></td>
+          <td tabindex="-1"><p>2020-12-08</p></td>
+          <td tabindex="-1"><p>2023-01-30</p></td>
+          <td tabindex="-1"><p>1.1.0.0</p></td>
+        </tr>
+
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.0.4.0.html">1.0.4.0</a></p></td>
+          <td tabindex="-1"><p>1.0</p></td>
+          <td tabindex="-1"><p>4.0</p></td>
+          <td tabindex="-1"><p><em>deprecated</em></p></td>
+          <td tabindex="-1"><p>2020-10-12</p></td>
+          <td tabindex="-1"><p>2023-01-30</p></td>
+          <td tabindex="-1"><p>1.1.0.0</p></td>
+        </tr>
+
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.0.3.0.html">1.0.3.0</a></p></td>
+          <td tabindex="-1"><p>1.0</p></td>
+          <td tabindex="-1"><p>3.0</p></td>
+          <td tabindex="-1"><p><em>deprecated</em></p></td>
+          <td tabindex="-1"><p>2020-08-03</p></td>
+          <td tabindex="-1"><p>2023-01-30</p></td>
+          <td tabindex="-1"><p>1.1.0.0</p></td>
+        </tr>
+
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.0.2.2.html">1.0.2.2</a></p></td>
+          <td tabindex="-1"><p>1.0</p></td>
+          <td tabindex="-1"><p>2.2</p></td>
+          <td tabindex="-1"><p><em>deprecated</em></p></td>
+          <td tabindex="-1"><p>2020-03-09</p></td>
+          <td tabindex="-1"><p>2022-07-29</p></td>
+          <td tabindex="-1"><p>1.0.3.0</p></td>
+        </tr>
+
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.0.2.1.html">1.0.2.1</a></p></td>
+          <td tabindex="-1"><p>1.0</p></td>
+          <td tabindex="-1"><p>2.1</p></td>
+          <td tabindex="-1"><p><em>deprecated</em></p></td>
+          <td tabindex="-1"><p>2019-11-22</p></td>
+          <td tabindex="-1"><p>2022-07-29</p></td>
+          <td tabindex="-1"><p>1.0.3.0</p></td>
+        </tr>
+
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.0.2.0.html">1.0.2.0</a></p></td>
+          <td tabindex="-1"><p>1.0</p></td>
+          <td tabindex="-1"><p>2.0</p></td>
+          <td tabindex="-1"><p><em>deprecated</em></p></td>
+          <td tabindex="-1"><p>2019-11-08</p></td>
+          <td tabindex="-1"><p>2020-05-19</p></td>
+          <td tabindex="-1"><p>1.0.3.0</p></td>
+        </tr>
+
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.0.1.2.html">1.0.1.2</a></p></td>
+          <td tabindex="-1"><p>1.0</p></td>
+          <td tabindex="-1"><p>1.2</p></td>
+          <td tabindex="-1"><p><em>deprecated</em></p></td>
+          <td tabindex="-1"><p>2019-10-15</p></td>
+          <td tabindex="-1"><p> —</p></td>
+          <td tabindex="-1"><p> —</p></td>
+        </tr>
+
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.0.1.1.html">1.0.1.1</a></p></td>
+          <td tabindex="-1"><p>1.0</p></td>
+          <td tabindex="-1"><p>1.1</p></td>
+          <td tabindex="-1"><p><em>deprecated</em></p></td>
+          <td tabindex="-1"><p>2019-08-13</p></td>
+          <td tabindex="-1"><p> —</p></td>
+          <td tabindex="-1"><p> —</p></td>
+        </tr>
+
+        <tr>
+          <td tabindex="-1"><p><a href="./engine-releases-1.0.1.0.html">1.0.1.0.*</a></p></td>
+          <td tabindex="-1"><p>1.0</p></td>
+          <td tabindex="-1"><p>1.0.*</p></td>
+          <td tabindex="-1"><p><em>deprecated</em></p></td>
+          <td tabindex="-1"><p>2019-07-02 and before</p></td>
+          <td tabindex="-1"><p> —</p></td>
+          <td tabindex="-1"><p> —</p></td>
+        </tr>
+      </table></div></div>
+    <h2 id="eol-planning">Major engine version end-of-life planning</h2>
+
+    <p>Neptune engine versions almost always reach their end of life at the end of a
+      calendar quarter. Exceptions occur only when important security or availability issues
+      arise.</p>
+
+    <p>When an engine version reaches its end of life, you will be required to upgrade
+      your Neptune database to a newer version.</p>
+
+    <p>In general, Neptune engine versions continue to be available as follows:</p>
+
+    <div class="itemizedlist">
+       
+       
+    <ul class="itemizedlist"><li class="listitem"><p><b>Minor engine versions:</b> Minor engine
+        versions remain available for at least 6 months following their release.</p></li><li class="listitem"><p><b>Major engine versions:</b> Major engine
+      versions remain available for at least 12 months following their release. </p></li></ul></div>
+
+    <p>At least 3 months before an engine version reaches its end of life, AWS will
+      send an automated email notification to the email address associated with your AWS
+      account and post the same message to your <a href="https://docs.aws.amazon.com/health/latest/ug/aws-health-dashboard-status.html">AWS
+      Health Dashboard</a>. This will give you time to plan and prepare to upgrade.</p>
+
+    <p>When an engine version reaches its end of life, you will no longer be able to
+      create new clusters or instances using that version, nor will autoscaling be able
+      to create instances using that version.</p>
+
+
+
+    <p>An engine version that actually reaches its end of life will automatically be
+      upgraded during a maintenance window. The message sent to you 3 months before the
+      engine version's end of life will contain details about what this automatic update
+      would involve, including the version to which you would be automatically upgraded,
+      the impact on your DB clusters, and actions that we recommend.</p>
+
+    <div class="awsdocs-note awsdocs-important"><div class="awsdocs-note-title"><awsui-icon name="status-warning" variant="error"></awsui-icon><div class="awsdocs-block-title">Important</div></div><div class="awsdocs-note-text"><p>You are responsible for keeping your database engine versions current.
+        AWS urges all customers to upgrade their databases to the latest engine version
+        in order to benefit from the most current security, privacy, and availability
+        safeguards. If you operate your database on an unsupported engine or software
+        past the deprecation date ("Legacy Engine"), you face a greater likelihood of
+        security, privacy, and operational risks, including downtime events.</p><p>Operation of your database on any engine is subject to the Agreement
+        governing your use of the AWS Services. Legacy Engines are not Generally
+        Available. AWS no longer provides support for the Legacy Engine, and AWS
+        may place limits on the access to or use of any Legacy Engine at any time,
+        if AWS determines the Legacy Engine poses a security or liability risk,
+        or a risk of harm, to the Services, AWS, its Affiliates, or any third party.
+        Your decision to continue running Your Content in a Legacy Engine could
+        result in Your Content becoming unavailable, corrupted, or unrecoverable.
+        Databases running on a Legacy Engine are subject to Service Level Agreement
+        (SLA) Exceptions.</p><p>DATABASES AND RELATED SOFTWARE RUNNING ON A LEGACY ENGINE CONTAIN BUGS,
+        ERRORS, DEFECTS, AND/OR HARMFUL COMPONENTS. ACCORDINGLY, AND NOTWITHSTANDING
+        ANYTHING TO THE CONTRARY IN THE AGREEMENT OR THE SERVICE TERMS, AWS IS
+        PROVIDING THE LEGACY ENGINE "AS IS."</p></div></div>
+  <awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./loader-message.html">Loader Errors</div><div id="next" class="next-link" accesskey="n" href="./engine-releases-1.5.0.1.html">Release: 1.5.0.1 (2026-11-12)</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Neptune&amp;topic_url=https://docs.aws.amazon.com/en_us/neptune/latest/userguide/engine-releases.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Neptune&amp;topic_url=https://docs.aws.amazon.com/en_us/neptune/latest/userguide/engine-releases.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

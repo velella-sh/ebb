@@ -11180,10 +11180,25 @@
       "at": "2026-12-09"
     },
     {
+      "url": "https://devcenter.heroku.com/articles/heroku-postgres-version-support",
+      "at": "2026-12-20",
+      "sha256": "65598432395a8b847152a8abfe55a1d8227410e9b3c584be1545ce037657ea6b"
+    },
+    {
       "url": "https://developers.openai.com/api/docs/deprecations.md",
       "at": "2026-12-20",
       "finalUrl": "https://developers.openai.com/api/docs/deprecations.md",
       "sha256": "85f76c83180d03ee0c6d2c281556793947a9a1098d6304d71f96415c6649b1a8"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/activemq-version-management.html",
+      "at": "2026-12-20",
+      "sha256": "aa343bf69c9325ec5334c97c6e6248ce4a064efd91f3beef16d7a8d0fb465c2f"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/rabbitmq-version-support.html",
+      "at": "2026-12-20",
+      "sha256": "aa7315bd0ab7bd7f9d2b4c01166c37ce438f706944ae125c5777d29f47f2bccf"
     },
     {
       "url": "https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes/AuroraMySQL.release-calendars.html",
@@ -11234,10 +11249,20 @@
       "sha256": "3e86b3e4cbef09d015f3ddb517d105b0d96d5ffc2fcedc8d575974f63c4fd1ab"
     },
     {
+      "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/docdb-version-support-dates.html",
+      "at": "2026-12-20",
+      "sha256": "52bf789c8abf89779a01e396c88e4a68af71ebe562602f4e6f9f40ed032ad0a5"
+    },
+    {
       "url": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
       "at": "2026-12-09",
       "finalUrl": "https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html",
       "sha256": "013c9abcb0084ae45b68dbd3593c2a3cc02725ad5832b0569eea95e7c233cf96"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/glue/latest/dg/glue-version-support-policy.html",
+      "at": "2026-12-20",
+      "sha256": "32ac1b86ae70b311835e7864d3bd0c79d050b11576d5a50b6a1f9535a2047c04"
     },
     {
       "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-nodejs.html",
@@ -11256,6 +11281,21 @@
       "at": "2026-12-09",
       "finalUrl": "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html",
       "sha256": "12f91c8365f240840b5fc12fe6dda944ca20fb1d9a084fbcabbfb5e756c4771b"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+      "at": "2026-12-20",
+      "sha256": "cec3fad34da5074b82e2e5c6cdb4a9a0d52ae4d7d63c6fba3bdeee043f38b225"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+      "at": "2026-12-20",
+      "sha256": "a041353d24141595323bc455e8b0bf7f8f085bd0a0af4fe93114cdf9ed3bb019"
+    },
+    {
+      "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
+      "at": "2026-12-20",
+      "sha256": "224073d9d6cdb4f8791b6efd16676b38b8668a59b175e669aa57bd873da578cd"
     },
     {
       "url": "https://docs.aws.amazon.com/securityhub/latest/userguide/controls-change-log.html",
@@ -11292,6 +11332,11 @@
       "at": "2026-12-09",
       "finalUrl": "https://docs.cloud.google.com/kubernetes-engine/docs/release-schedule",
       "sha256": "e23962b4bc64fca3b3311f9ea6146ca8af12fe6268f993cd01dd33131547c5f2"
+    },
+    {
+      "url": "https://docs.cloud.google.com/sql/docs/db-versions",
+      "at": "2026-12-20",
+      "sha256": "9b41fef6476d174f80ff45ffe06f459532b69e0f081ca281e9f3a96017d0525e"
     },
     {
       "url": "https://docs.rockylinux.org/releases/",
@@ -20789,6 +20834,51 @@
       "at": "2026-12-09",
       "finalUrl": "https://raw.githubusercontent.com/velella-sh/ebb/4c4230e06eb54be207d18960778cd8b1712dee1a/importer-evidence/reverify/2026-12-09/fdf897423092e912191e2b0bb0f8fc2ef49025e60a168cdd5232f176ebde98d6.snapshot",
       "sha256": "fdf897423092e912191e2b0bb0f8fc2ef49025e60a168cdd5232f176ebde98d6"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/224073d9d6cdb4f8791b6efd16676b38b8668a59b175e669aa57bd873da578cd.snapshot",
+      "at": "2026-12-20",
+      "sha256": "224073d9d6cdb4f8791b6efd16676b38b8668a59b175e669aa57bd873da578cd"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/32ac1b86ae70b311835e7864d3bd0c79d050b11576d5a50b6a1f9535a2047c04.snapshot",
+      "at": "2026-12-20",
+      "sha256": "32ac1b86ae70b311835e7864d3bd0c79d050b11576d5a50b6a1f9535a2047c04"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/52bf789c8abf89779a01e396c88e4a68af71ebe562602f4e6f9f40ed032ad0a5.snapshot",
+      "at": "2026-12-20",
+      "sha256": "52bf789c8abf89779a01e396c88e4a68af71ebe562602f4e6f9f40ed032ad0a5"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/65598432395a8b847152a8abfe55a1d8227410e9b3c584be1545ce037657ea6b.snapshot",
+      "at": "2026-12-20",
+      "sha256": "65598432395a8b847152a8abfe55a1d8227410e9b3c584be1545ce037657ea6b"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/9b41fef6476d174f80ff45ffe06f459532b69e0f081ca281e9f3a96017d0525e.snapshot",
+      "at": "2026-12-20",
+      "sha256": "9b41fef6476d174f80ff45ffe06f459532b69e0f081ca281e9f3a96017d0525e"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/a041353d24141595323bc455e8b0bf7f8f085bd0a0af4fe93114cdf9ed3bb019.snapshot",
+      "at": "2026-12-20",
+      "sha256": "a041353d24141595323bc455e8b0bf7f8f085bd0a0af4fe93114cdf9ed3bb019"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/aa343bf69c9325ec5334c97c6e6248ce4a064efd91f3beef16d7a8d0fb465c2f.snapshot",
+      "at": "2026-12-20",
+      "sha256": "aa343bf69c9325ec5334c97c6e6248ce4a064efd91f3beef16d7a8d0fb465c2f"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/aa7315bd0ab7bd7f9d2b4c01166c37ce438f706944ae125c5777d29f47f2bccf.snapshot",
+      "at": "2026-12-20",
+      "sha256": "aa7315bd0ab7bd7f9d2b4c01166c37ce438f706944ae125c5777d29f47f2bccf"
+    },
+    {
+      "url": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/cec3fad34da5074b82e2e5c6cdb4a9a0d52ae4d7d63c6fba3bdeee043f38b225.snapshot",
+      "at": "2026-12-20",
+      "sha256": "cec3fad34da5074b82e2e5c6cdb4a9a0d52ae4d7d63c6fba3bdeee043f38b225"
     },
     {
       "url": "https://raw.githubusercontent.com/velella-sh/ebb/592ad5dcdea923f7c2b75449b12a27601079a9f5/importer-evidence/registries-rest/2026-12-09/cc5118368dce9e45451b5c1c7b918bf2482fb0ba8e3d6d070423888735e77068",
