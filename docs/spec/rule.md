@@ -37,6 +37,7 @@ A producer MUST supply every field marked required. Each field MUST have the typ
 | `noSuccessor` | Optional object | Reason and cited source URL for a rule with no structured replacement. | `{"reason":"vendor-names-none","source":"https://example.org/policy"}` |
 | `confidence` | Optional string enum | Strength of the evidence claim, described in [evidence](https://velella.sh/ebb/spec/evidence/#elf-evidence-04). | `likely` |
 | `confidenceNote` | Non-empty string when present, required for tentative claims | Explanation of the confidence level. | `The vendor confirms the line ended but provides no exact day.` |
+| `unmaintainedEvidence` | Optional non-empty array | Source-backed maintenance observations within this rule’s version range. | [Maintenance evidence](/spec/component-data/#maintenance-evidence) |
 | `sources` | Required non-empty array | Evidence supporting the claim. | The source in the complete rule below |
 | `provenance` | Required object | Verification dates, versioned gate reviewer, results and production method. | The provenance object in the complete rule below |
 | `migration` | Optional object | Structured constraints, steps and verification guidance for the affected code or declaration. | The migration example below |

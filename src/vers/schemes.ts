@@ -31,9 +31,24 @@ export const intdotScheme: VersionScheme = {
   },
 };
 
+const lexicographicScheme: VersionScheme = {
+  names: ["lexicographic"],
+  compare(left, right) {
+    const rightCodePoints = right[Symbol.iterator]();
+    for (const character of left) {
+      const next = rightCodePoints.next();
+      if (next.done) return 1;
+      const difference = character.codePointAt(0)! - next.value.codePointAt(0)!;
+      if (difference !== 0) return difference;
+    }
+    return rightCodePoints.next().done ? 0 : -1;
+  },
+};
+
 /** All VERS schemes supported by Ebb, keyed by canonical scheme name. */
 export const SUPPORTED_SCHEMES: Readonly<Record<string, VersionScheme>> = Object.freeze({
   intdot: intdotScheme,
+  lexicographic: lexicographicScheme,
   semver: semverScheme,
   npm: semverScheme,
   cargo: semverScheme,

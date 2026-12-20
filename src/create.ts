@@ -37,6 +37,12 @@ import {
 } from "./registry.js";
 import { confidenceOf } from "./confidence.js";
 import type { Rule, RulesForOptions } from "./rules-for-core.js";
+import {
+  checkUnmaintained,
+  loadedUnmaintained,
+  type UnmaintainedEvidence,
+  type UnmaintainedPackage,
+} from "./data-update/unmaintained.js";
 import { compileRulesVers } from "./vers/compile.js";
 
 /** Preloaded ecosystem data accepted by createEbb. */
@@ -133,6 +139,15 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
   const allRules: RegistryV2Rule[] = [];
   const versionIndex = new Map<string, RegistryV2Rule[]>();
   const fullIndex = new Map<string, RegistryV2Rule[]>();
+  const evidenceIndex = new Map<string, UnmaintainedEvidence[]>();
+
+  function indexEvidence(rows: readonly UnmaintainedPackage[] = []) {
+    for (const { purl, evidence } of rows) {
+      const existing = evidenceIndex.get(purl) ?? [];
+      existing.push(...evidence);
+      evidenceIndex.set(purl, existing);
+    }
+  }
 
   function indexRules(rulesList: readonly RegistryV2Rule[]) {
     const mutableRules = [...rulesList];
@@ -157,6 +172,7 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
       loadedNames.push(input);
       const rules = loadEcosystemSync(input);
       indexRules(rules);
+      indexEvidence(loadedUnmaintained.get(input));
     } else if (Array.isArray(input)) {
       indexRules(input as RegistryV2Rule[]);
       const first = (input as RegistryV2Rule[])[0];
@@ -165,23 +181,32 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
       const dataInput = input as EcosystemDataInput;
       if (dataInput.ecosystem) loadedNames.push(dataInput.ecosystem);
       indexRules(dataInput.rules);
+      indexEvidence(dataInput.data?.unmaintained);
     }
   }
 
   const productCatalog: ProductRecord[] = productsFromRules(allRules);
 
-  function candidatesFor(purlOrName: string): { rules: readonly RegistryV2Rule[]; matchedVia?: "alias" } {
+  function candidatesFor(purlOrName: string): {
+    rules: readonly RegistryV2Rule[];
+    matchedVia?: "alias";
+    evidence?: readonly UnmaintainedEvidence[] | undefined;
+  } {
     if (purlOrName.toLowerCase().startsWith("pkg:")) {
       const identity = purlIdentity(parsePurl(normalizePurl(purlOrName)));
-      if (fullIndex.has(identity)) return { rules: versionIndex.get(identity) ?? [] };
+      const evidence = evidenceIndex.get(identity);
+      if (fullIndex.has(identity)) return { rules: versionIndex.get(identity) ?? [], evidence };
       const alias = registeredRuleAlias(identity);
-      return alias ? { rules: versionIndex.get(alias) ?? [], matchedVia: "alias" } : { rules: [] };
+      return alias
+        ? { rules: versionIndex.get(alias) ?? [], matchedVia: "alias", evidence: evidence ?? evidenceIndex.get(alias) }
+        : { rules: [], evidence };
     }
     const ranked = rankProductsForName(purlOrName, productCatalog);
     if (ranked.length === 0) return { rules: [] };
     const widest = ranked[0] as ProductRecord;
     if (ranked.length === 1 || widest.rules.length > (ranked[1] as ProductRecord).rules.length) {
-      return { rules: versionIndex.get(purlIdentity(widest.purl)) ?? [] };
+      const identity = purlIdentity(widest.purl);
+      return { rules: versionIndex.get(identity) ?? [], evidence: evidenceIndex.get(identity) };
     }
     return { rules: [] };
   }
@@ -200,25 +225,29 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
     const effectiveAsOf = checkReferenceDay(checkOptions) ?? options.asOf;
     if (effectiveAsOf !== undefined) daysUntil(null, effectiveAsOf);
     const cpe = isCpeInput(purlOrName) ? resolveCpe(purlOrName) : undefined;
-    const { rules: candidates, matchedVia } = cpe && !cpe.purl ? { rules: [] } : candidatesFor(cpe?.purl ?? purlOrName);
+    const {
+      rules: candidates,
+      matchedVia,
+      evidence,
+    } = cpe && !cpe.purl ? { rules: [] } : candidatesFor(cpe?.purl ?? purlOrName);
     const alias = cpe?.purl ? "alias" : matchedVia;
     const version = cpe ? (versionInput ?? cpe.version) : versionForCheck(purlOrName, versionInput);
-    if (version === undefined) return checkWithoutVersion(candidates, effectiveAsOf, alias);
+    if (version === undefined) return checkWithoutVersion(candidates, effectiveAsOf, alias, evidence);
     const normalised = resolveVersionForCheck(purlOrName, version);
     const effectiveVersion = normalised === normalizeVersionInput(version) ? version : normalised;
 
+    const matching = candidates.filter((rule) => ruleMatchesVersion(rule, effectiveVersion, normalised));
     const matches = orderMatches(
-      candidates
-        .filter((rule) => ruleMatchesVersion(rule, effectiveVersion, normalised))
-        .map((rule) => {
-          const match = toCheckMatch(rule, normalised, effectiveAsOf);
-          if (alias) match.matchedVia = alias;
-          return match;
-        }),
+      matching.map((rule) => {
+        const match = toCheckMatch(rule, normalised, effectiveAsOf);
+        if (alias) match.matchedVia = alias;
+        return match;
+      }),
     );
 
     return {
       schemaVersion: RESULT_SCHEMA_VERSION,
+      ...checkUnmaintained(evidence, matching, effectiveAsOf),
       status: statusFromMatches(matches),
       matches,
       version,

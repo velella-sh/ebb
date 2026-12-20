@@ -42,6 +42,40 @@ Call `check(purl, version, "2026-12-19")`. The route shows whether the match car
 | `pkg:generic/ubuntu` | `18.04` | `end-of-life` | direct |
 | `pkg:generic/linux/ubuntu` | `18.04` | `ok` | coverage none |
 
+## Hosted AI models
+
+Use the exact model identifier accepted by the serving API. These are hosted selectors under the
+generic PURL type. Pass the same selector as the version, or append it to the PURL after `@`.
+The `lexicographic` VERS scheme compares model identifiers literally.
+
+| Serving API | Canonical PURL |
+| --- | --- |
+| OpenAI API | `pkg:generic/openai-api/gpt-5` |
+| Claude API | `pkg:generic/anthropic-api/claude-sonnet-4-5-20250929` |
+| Gemini API | `pkg:generic/gemini-api/gemini-2.0-flash` |
+| Amazon Bedrock in US East (N. Virginia) | `pkg:generic/aws-bedrock/us-east-1/anthropic.claude-sonnet-4-5-20250929-v1:0` |
+
+```ts
+import { check } from "@velella/ebb";
+
+check("pkg:generic/openai-api/gpt-5", "gpt-5", "2026-12-20");
+```
+
+Snapshots and rolling IDs each have their own lifecycle. When a provider explicitly includes an alias
+in the same notice, Ebb records the alias as an exact selector with the same evidence. For example,
+Anthropic includes `claude-sonnet-4-5` in the notice for `claude-sonnet-4-5-20250929`.
+Direct APIs, gateway APIs, regions and cross-region inference profiles have separate scopes.
+For Bedrock, put the AWS Region in the namespace. The lookup needs a published ID and Region
+combination. For Gemini, use the short model ID from the notice without the `models/` resource prefix.
+
+```sh
+ebb upcoming --ecosystem ai-models --within 90d
+```
+
+Gemini's earliest possible shutdown dates appear as estimated. A rerouted ID can remain usable by
+existing projects after deprecation. The [model source inventory](../metrics/coverage/ai-models.json)
+records the reviewed namespaces and catalog coverage.
+
 ## Reviewed aliases
 
 The [published alias table](https://velella.sh/ebb/api/v1/aliases.json) lists reviewed repository and service identities. Lookup follows either direction when the requested identity has no exact stored rule. `check()` and `checkAll()` mark a match resolved through the table with `matchedVia: "alias"`. `rulesFor()` returns the original stored rules. All three compare the version using the original rule's VERS. An existing exact PURL takes precedence when the active data contains both identities.

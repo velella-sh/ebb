@@ -134,6 +134,10 @@ History also covers products whose maintainers publish releases without a line r
 | `php-1` | `php` | The PHP release-branch JSON (`/releases/branches.php`), the machine-readable form of the [supported versions](https://www.php.net/supported-versions.php) / eol tables: one `end-of-life` rule per branch from 7.0 whose security-support end date has passed. Older lines are noted and skipped. Replacement is the lowest branch still in active support (`state: stable`), not security-only. | none |
 | `php-2` | `php` | [Packagist list](https://packagist.org/apidoc#list-packages) with a floor of 100,000 lifetime downloads. Composer metadata confirms each `deprecated` draft. | Full abandonment list in the weekly scan |
 | `python-release-cycle` | `python` | `peps.python.org/api/release-cycle.json`: the single "Python X.Y and older" runtime rule the Python detector reads. | none |
+| `models-anthropic-api` | `ai-models` | Claude API deprecation history and named model aliases. | [Model inventory](../metrics/coverage/ai-models.json) |
+| `models-aws-bedrock` | `ai-models` | Bedrock EOL notices for named model IDs in published AWS Regions. | [Model inventory](../metrics/coverage/ai-models.json) |
+| `models-gemini-api` | `ai-models` | Gemini API model shutdowns, earliest possible dates and reroutes. | [Model inventory](../metrics/coverage/ai-models.json) |
+| `models-openai-api` | `ai-models` | OpenAI API shutdown and replacement tables for exact model IDs. | [Model inventory](../metrics/coverage/ai-models.json) |
 | `npm-deprecated` | `npm` | `registry.npmjs.org/<name>`: packages whose latest version carries a deprecation notice, with publisher-named replacements when valid. | `tools/importers/selection/npm-top.json` plus `tools/importers/npm-candidates.ts` |
 | `npm-deprecated-versions` | `npm` | `registry.npmjs.org/<name>`: whole major release lines deprecated by npm publishers when `latest` is not deprecated. | `tools/importers/selection/npm-top.json` plus `tools/importers/npm-candidates.ts` |
 | `osv` | `osv` | The OSV query API: for each candidate lifecycle rule, advisory ids whose affected ranges for that package name no fixed version. Drafts land in `registry/osv.json` and ship in the [data bundle](DATA.md); scans attach them to matching findings as `advisoryIds` offline. | `tools/importers/osv-candidates.ts` |
@@ -474,3 +478,19 @@ weekly `go-2` freshness target is 30 days.
 The [manual rule audit](../metrics/vendor-feeds/manual.json) records the baseline, target, transferred rule IDs, and the source and reason for each retained manual rule. A transfer requires the same PURL, version range, event and deadline plus a passing evidence replay. The importer keeps the existing ID and preserves migration, usage and replacement guidance when the vendor publishes an amendment.
 
 The Tuesday workflow captures distro feeds and the RHEL, SLES and Amazon RDS pages. The vendor page importer and the claim gate use the same release rows and deterministic locators. A release must have a unique, precise date to produce a draft. The existing budget, evidence, and canary checks apply to vendor candidates before promotion. `tests/packed-trail.test.ts` exercises the adopted rules in the packaged release check.
+
+### AI model notices
+
+The four `models-*` importers run on demand through the importer kit. Run
+`node dist/tools/importers/run.js models-anthropic-api --record responses.json --out draft.json`
+to capture and draft from the live source. Use `--replay responses.json` to reproduce the draft offline.
+Rule claims and successor identities replay against the immutable provider snapshot. The vendor drift
+scan compares live model rows with the registry and reports added, removed and changed notices for review.
+Earlier recommendations that the same provider now lists as retired or deprecated remain in the
+notice metadata. Active recommendations are exposed in the replacement fields. Date, state, scope
+and successor amendments go through rule review together. Increment
+`calendarSequence` when an existing date moves or is removed.
+
+The initial Bedrock import uses the regional legacy schedule. For newer releases, consult AWS model
+cards for a confirmed date. An EOL floor, a pricing transition, or an upstream model provider's direct
+API shutdown does not set a Bedrock deadline.

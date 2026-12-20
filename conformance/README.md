@@ -21,6 +21,10 @@ The Go and Python adapters load the alias registry from the installed package.
 
 To compare the vectors with the lifecycle shapes used in a checkout, run `npm run build --silent` and then `node dist/tools/conformance/edge-inventory.js` from the repository root.
 
+## Maintenance evidence profile
+
+`vectors/unmaintained.json` uses the standard consumer protocol with the `unmaintained` profile. Each request can supply package-wide `unmaintained` rows and rule-scoped `unmaintainedEvidence`. The expected reply adds `unmaintainedEvidence` only when a visible observation applies. The TypeScript adapter and the pinned Go and Python release readers replay the same vectors.
+
 ## Scale profile
 
 `profiles/scale.json` defines the `scale` profile: a deterministic 100,000-rule dataset and 1,000 sampled vectors. The release asset job uses the same seeded generator as the size projections in `bench/fixtures/synthetic.ts`. Only the profile definition is committed. The archive carries one registry per ecosystem and `profiles/scale/vectors.json`. Each vector gives a `query` and the `expected` status, event, deadline and matched rule ID. Load every registry, answer each query and compare.
@@ -104,3 +108,5 @@ ebb conformance consumer --profiles spec-requirements --vectors conformance/vect
 ```sh
 ebb conformance consumer --vectors conformance/fixtures/frameworks/vectors.json -- node --experimental-strip-types conformance/adapters/ebb-js.ts
 ```
+
+The [AI model vectors](fixtures/ai-models/vectors.json) check literal model IDs, provider and region scope, an explicitly named alias and a published successor. The installed-package test also checks the real shutdown calendar.

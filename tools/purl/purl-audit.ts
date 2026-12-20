@@ -181,7 +181,9 @@ function classify(
 
   let reason =
     "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.";
-  if (ecosystems.includes("ci-images")) {
+  if (ecosystems.includes("ai-models")) {
+    reason = "Exact model selector scoped to the API serving it and to the AWS Region for Bedrock.";
+  } else if (ecosystems.includes("ci-images")) {
     reason =
       "This is a hosted runner image selector. The matching Docker or OCI image artifact and namespace have not been established.";
   } else if (ecosystems.includes("container")) {
@@ -389,6 +391,8 @@ export function remainingIdentities(rows: readonly AuditRow[], publishedAliases:
     let reasonClass: string;
     if (row.class === "proposed-type" || ecosystem === "ci-images") {
       reasonClass = "managed-service";
+    } else if (ecosystem === "ai-models") {
+      reasonClass = "hosted-model-selector";
     } else if (key.startsWith("kubernetes/feature-gate/")) {
       reasonClass = "feature-or-setting";
     } else if (key.startsWith("helm-chart/")) {

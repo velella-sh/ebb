@@ -50,7 +50,7 @@ The **source builds** below default to 512 MiB (536,870,912 bytes) per registry 
 | [Go](https://github.com/velella-sh/ebb-go/pull/4) | `ebb.LoadRegistryWithLimit(r, maxBytes)` or `ebb.LoadBundleWithLimit(r, digest, maxBytes)` |
 | [Python](https://github.com/velella-sh/ebb-python/pull/7) | `load(path, max_bytes=limit)` for a path or URL |
 
-Both source builds loaded the same 100,000 synthetic rules and passed all 1,000 queries in a local development run. The 28 registry files totalled 305,915,381 bytes. The largest single document tested was the 122,787,158-byte npm registry. [Published profile verification](https://github.com/velella-sh/ebb/issues/2239) is a separate release check.
+Both source builds loaded the same 100,000 synthetic rules and passed all 1,000 queries in a local development run. The generated registry files in that run totalled 305,915,381 bytes. The largest single document tested was the 122,787,158-byte npm registry. [Published profile verification](https://github.com/velella-sh/ebb/issues/2239) is a separate release check.
 
 ## Verify signed data
 

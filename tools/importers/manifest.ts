@@ -55,6 +55,7 @@ import { runtimeSupportImporter } from "./runtime-support.js";
 import { imageVariantsImporter } from "./image-variants.js";
 import { distroImporters } from "./distros.js";
 import { distroPackagesImporter, type DistroSelection } from "./distro-packages.js";
+import { modelImporters } from "./ai-models.js";
 import { frameworkImporters } from "./frameworks.js";
 import { vendorPageImporters } from "./vendor-page.js";
 import type { RegisteredImporter } from "./types.js";
@@ -75,6 +76,7 @@ const implementations: readonly RegisteredImporter[] = [
   distroPackagesImporter(distroSelection),
   ...vendorPageImporters,
   ...frameworkImporters,
+  ...modelImporters,
   androidTargetSdkImporter,
   ciImagesImporter,
   cleImporter,
@@ -203,6 +205,7 @@ const policies: Record<string, Policy> = {
     freshnessDays: 60,
   },
   ...Object.fromEntries(frameworkImporters.map(({ id }) => [id, { freshnessDays: 180, schedule: "manual" }] as const)),
+  ...Object.fromEntries(modelImporters.map(({ id }) => [id, { freshnessDays: 30, schedule: "manual" }] as const)),
   "github-actions-runtime": {
     discovery: { type: "github" },
     freshnessDays: 60,

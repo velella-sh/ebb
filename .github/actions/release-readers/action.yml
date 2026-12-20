@@ -35,7 +35,7 @@ runs:
         VERSION: ${{ inputs.version }}
       run: |
         git -C reader-go apply --unidiff-zero "$PWD/docs/spec/reader-patches/go.patch"
-        git -C reader-python apply "$PWD/docs/spec/reader-patches/python.patch"
+        git -C reader-python apply --unidiff-zero "$PWD/docs/spec/reader-patches/python.patch"
         grep -Fx 'go 1.26.0' reader-go/go.mod
         grep -Fx 'requires-python = ">=3.11"' reader-python/pyproject.toml
         work=$(mktemp -d)
@@ -47,9 +47,9 @@ runs:
         (cd "$RUNNER_TEMP/conformance-release" && sha256sum --check "$archive.sha256")
         tar -xzf "$RUNNER_TEMP/conformance-release/$archive"
         bash "$GITHUB_WORKSPACE/tools/ci-pins/install-ebb.sh" "$ASSETS/velella-ebb-$VERSION.tgz"
-        jq -s add conformance/vectors/{matching,events,aliases,dates,predictions,vers-edges,extension-fields}.json > common.json
+        jq -s add conformance/vectors/{matching,events,aliases,dates,predictions,vers-edges,extension-fields,unmaintained}.json > common.json
         jq -s add common.json conformance/vectors/replacements.json > full.json
-        profiles=historical-projection,ebb.prediction.v1,purl-aliases
+        profiles=historical-projection,ebb.prediction.v1,purl-aliases,unmaintained
         schemes=semver,npm,pep440,pypi
         replay() {
           local name=$1 expected=$2 vectors=$3 supported=$4 features=$5
@@ -58,9 +58,9 @@ runs:
             --vectors "$vectors" --report "$name.json" -- "$@"
           jq -e --argjson count "$expected" '.pass == $count and .fail == 0' "$name.json"
         }
-        replay typescript 103 full.json "$schemes,golang,maven,gem" "$profiles,replacements" node --experimental-strip-types conformance/adapters/ebb-js.ts
-        replay go 93 common.json "$schemes,golang" "$profiles" ./go-reader
-        replay python 91 common.json "$schemes" "$profiles" python3 "$GITHUB_WORKSPACE/reader-python/conformance_adapter.py"
+        replay typescript 112 full.json "$schemes,golang,maven,gem" "$profiles,replacements" node --experimental-strip-types conformance/adapters/ebb-js.ts
+        replay go 102 common.json "$schemes,golang" "$profiles" ./go-reader
+        replay python 100 common.json "$schemes" "$profiles" python3 "$GITHUB_WORKSPACE/reader-python/conformance_adapter.py"
         jq -s 'map({pass,fail,skipped}) | {typescript:.[0],patchedGo:.[1],patchedPython:.[2]}' \
           typescript.json go.json python.json > "$RUNNER_TEMP/readers.json"
         if [[ -f conformance/cpe/vectors.json ]]; then

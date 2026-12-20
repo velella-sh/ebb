@@ -166,6 +166,7 @@ Choose the ecosystem whose component the notice affects. A package follows its p
 
 | Owner | Source groups under `registry/shards/<owner>/` |
 |---|---|
+| ai-models | Published model identifiers scoped to the API and, for Bedrock, the AWS Region |
 | dotnet | .NET runtime, NuGet packages, platform APIs and Entity Framework 6 |
 | npm | npm packages, including symbols in those packages. Node.js runtime notices stay in nodejs. |
 | php | PHP runtime and Packagist packages |

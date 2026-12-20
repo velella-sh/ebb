@@ -60,7 +60,7 @@ test("verifyDataBundle enforces minimumEbbVersion using strict SemVer precedence
   }
 });
 
-test("old full bundles can still be pinned without importing newer infrastructure rules", async () => {
+test("old full bundles can still be pinned without importing newer registries", async () => {
   const cache = await mkdtemp(join(tmpdir(), "ebb-old-bundle-"));
   roots.push(cache);
   const bundle = await buildDataBundle({
@@ -69,8 +69,10 @@ test("old full bundles can still be pinned without importing newer infrastructur
     minimumEbbVersion: "0.2.1",
   });
   const infrastructure = "registry/infrastructure.json";
+  const models = "registry/ai-models.json";
   delete bundle.files[infrastructure];
-  bundle.manifest.files = bundle.manifest.files.filter(({ path }) => path !== infrastructure);
+  delete bundle.files[models];
+  bundle.manifest.files = bundle.manifest.files.filter(({ path }) => path !== infrastructure && path !== models);
   bundle.manifest.contentDigest = computeContentDigest(bundle.manifest.files);
   const versionDir = join(cache, "data", bundle.manifest.version);
   await mkdir(versionDir, { recursive: true });
@@ -92,10 +94,22 @@ test("old full bundles can still be pinned without importing newer infrastructur
     rules: [],
   });
 
+  assert.deepEqual(data.readSync(models), {
+    schemaVersion: "ebb.registry.v2",
+    ecosystem: "ai-models",
+    rules: [],
+  });
+
   bundle.manifest.minimumEbbVersion = "0.2.2";
   assert.throws(
     () => verifyDataBundle(Buffer.from(serializeDataBundle(bundle)), "{}", { ebbVersion: "0.2.2", verifySignature }),
     /registry\/infrastructure\.json missing/,
+  );
+
+  bundle.manifest.minimumEbbVersion = "0.2.9";
+  assert.throws(
+    () => verifyDataBundle(Buffer.from(serializeDataBundle(bundle)), "{}", { ebbVersion: "0.2.9", verifySignature }),
+    /registry\/ai-models\.json.*missing/,
   );
 });
 

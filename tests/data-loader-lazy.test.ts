@@ -22,7 +22,7 @@ test("verdict rows load without reading evidence, and resolve individual records
     const { json, index } = packRegistry(registry, compact);
     writeFileSync(indexFile, index);
     let opens = 0;
-    const rows = readPackedIndex(indexFile, () => {
+    const { rules: rows } = readPackedIndex(indexFile, () => {
       opens++;
       return jsonFile;
     })!;

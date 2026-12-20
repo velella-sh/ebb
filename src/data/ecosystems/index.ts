@@ -1,5 +1,6 @@
 // Generated file - do not edit directly. Run npm run build:ecosystems.
 import type { RegistryV2, RegistryV2Rule } from "../../registry.js";
+import { default as ai_models_rules, data as ai_models_data } from "./ai-models.js";
 import { default as android_rules, data as android_data } from "./android.js";
 import { default as ci_images_rules, data as ci_images_data } from "./ci-images.js";
 import { default as container_rules, data as container_data } from "./container.js";
@@ -12,6 +13,7 @@ import { default as dotnet_rules, data as dotnet_data } from "./dotnet.js";
 import { default as elixir_rules, data as elixir_data } from "./elixir.js";
 import { default as github_actions_rules, data as github_actions_data } from "./github-actions.js";
 import { default as go_rules, data as go_data } from "./go.js";
+import { default as helm_charts_rules, data as helm_charts_data } from "./helm-charts.js";
 import { default as infrastructure_rules, data as infrastructure_data } from "./infrastructure.js";
 import { default as java_rules, data as java_data } from "./java.js";
 import { default as kubernetes_rules, data as kubernetes_data } from "./kubernetes.js";
@@ -34,6 +36,7 @@ export interface EcosystemModule {
 }
 
 export const ecosystems: Readonly<Record<string, EcosystemModule>> = {
+  "ai-models": { rules: ai_models_rules, data: ai_models_data },
   android: { rules: android_rules, data: android_data },
   "ci-images": { rules: ci_images_rules, data: ci_images_data },
   container: { rules: container_rules, data: container_data },
@@ -46,6 +49,7 @@ export const ecosystems: Readonly<Record<string, EcosystemModule>> = {
   elixir: { rules: elixir_rules, data: elixir_data },
   "github-actions": { rules: github_actions_rules, data: github_actions_data },
   go: { rules: go_rules, data: go_data },
+  "helm-charts": { rules: helm_charts_rules, data: helm_charts_data },
   infrastructure: { rules: infrastructure_rules, data: infrastructure_data },
   java: { rules: java_rules, data: java_data },
   kubernetes: { rules: kubernetes_rules, data: kubernetes_data },

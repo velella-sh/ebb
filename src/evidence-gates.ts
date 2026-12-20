@@ -1,7 +1,8 @@
 // Gate identities and check names are shared by the reader and the offline producer.
-export const gateVersion = "ebb-gates@30";
+export const gateVersion = "ebb-gates@31";
 export const authorityTool = "ebb-gates-authority@15";
 export const previousGateVersions = [
+  "ebb-gates@30",
   "ebb-gates@29",
   "ebb-gates@28",
   "ebb-gates@27",

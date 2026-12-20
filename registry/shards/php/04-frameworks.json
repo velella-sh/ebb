@@ -11563,5 +11563,22 @@
       },
       "confidence": "confirmed"
     }
+  ],
+  "unmaintained": [
+    {
+      "purl": "pkg:composer/doctrine/cache",
+      "evidence": [
+        {
+          "kind": "registry-abandoned",
+          "confidence": "confirmed",
+          "observedAt": "2026-12-20",
+          "source": {
+            "title": "Packagist abandonment flag",
+            "url": "https://packagist.org/packages/doctrine/cache.json",
+            "accessedAt": "2026-12-20"
+          }
+        }
+      ]
+    }
   ]
 }

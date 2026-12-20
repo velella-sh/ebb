@@ -5,6 +5,7 @@
  * @module
  */
 
+import { data as aiModels } from "./ecosystems/ai-models.js";
 import { data as android } from "./ecosystems/android.js";
 import { data as ciImages } from "./ecosystems/ci-images.js";
 import { data as container } from "./ecosystems/container.js";
@@ -35,6 +36,7 @@ import { data as swift } from "./ecosystems/swift.js";
 import { data as terraform } from "./ecosystems/terraform.js";
 
 export const BUNDLED_DATA: Record<string, unknown> = {
+  "ai-models": aiModels,
   android,
   "ci-images": ciImages,
   container,
