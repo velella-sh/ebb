@@ -138,6 +138,7 @@ templates intentionally repeat headings.
 | identifiers.md | Reached from this map · [/identifiers/](/identifiers/) |
 | image-variants.md | Reached from this map · [/image-variants/](/image-variants/) |
 | IMPORTERS.md | Reached from this map · [/importers/](/importers/) |
+| jvm-coverage.md | Reached from this map · [/jvm-coverage/](/jvm-coverage/) |
 | index.md | Kept in Start · [/](/) |
 | integrations.md | Reached from this map · [/integrations/](/integrations/) |
 | LABELS.md | Reached from this map · [/labels/](/labels/) |

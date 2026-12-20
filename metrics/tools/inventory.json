@@ -1508,6 +1508,7 @@
         "tools/coverage/container-tags.ts",
         "tools/importers/container-tag-history.ts",
         "tools/importers/container-tags-capture.ts",
+        "tools/importers/jvm-images.ts",
         "tools/importers/manifest.ts",
         "tools/rule-checks/machine/successor.ts"
       ],
@@ -2042,6 +2043,28 @@
         "tools/importers/maven-ranked.ts",
         "tools/rule-checks/machine/claim.ts",
         "tools/rule-checks/machine/successor.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/jvm-images.ts",
+      "callers": [
+        "tools/rule-checks/machine/jvm.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/jvm-vendors.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tools/importers/jvm-images.ts",
+        "tools/importers/manifest.ts",
+        "tools/purl/purl-audit.ts",
+        "tools/rule-checks/machine/jvm.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -4068,6 +4091,15 @@
       "oneOff": false
     },
     {
+      "path": "tools/rule-checks/machine/jvm.ts",
+      "callers": [
+        "tools/rule-checks/machine/run.ts"
+      ],
+      "folder": "tools/rule-checks/machine",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/rule-checks/machine/managed.ts",
       "callers": [
         "tests/rule-checks/machine-gates.test.ts",
@@ -4084,6 +4116,7 @@
         "tests/contrib/verify.test.ts",
         "tests/importers/npm-evidence.test.ts",
         "tests/importers/registry-evidence.test.ts",
+        "tests/importers/replay-fixtures.ts",
         "tests/rule-checks/machine-gates.test.ts",
         "tests/vendor-drift/vendor-drift.test.ts",
         "tools/contrib/verify.ts",

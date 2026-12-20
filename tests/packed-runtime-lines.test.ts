@@ -36,8 +36,37 @@ const all = supportedVersions("pkg:npm/example", { asOf, rules });
 const only = supportedVersions("pkg:npm/example", { asOf, rules, ltsOnly: true });
 const none = supportedVersions("pkg:npm/example", { asOf, rules: [plain, legacy], ltsOnly: true });
 const found = await lookupProduct("node", "24.0.0");
+const verdict = (purl, version) => {
+  const result = check(purl, version, { asOf });
+  return [result.status, result.matches[0]?.date ?? null, result.matches[0]?.datePrecision ?? null, result.coverage ?? null];
+};
+const jvm = {
+  temurin: verdict("pkg:generic/eclipse-temurin", "27.0.1"),
+  temurinLts: verdict("pkg:generic/eclipse-temurin", "17.0.20"),
+  temurinEa: verdict("pkg:generic/eclipse-temurin", "28.0.0-ea"),
+  corretto: verdict("pkg:generic/amazon-corretto", "27.0.1"),
+  zulu: verdict("pkg:generic/azul-zulu", "17.0.20"),
+  microsoft: verdict("pkg:generic/microsoft-build-of-openjdk", "17.0.20"),
+  oracle: verdict("pkg:generic/oracle-jdk", "17.0.20"),
+  graalvm: verdict("pkg:generic/oracle-graalvm/java-se", "24.0.2"),
+  graalvmCommunity: verdict("pkg:github/graalvm/graalvm-ce-builds", "24.0.2"),
+  liberica: verdict("pkg:generic/bellsoft-liberica", "17.0.20"),
+  semeru: verdict("pkg:generic/ibm-semeru-runtime", "17.0.20"),
+  redhat: verdict("pkg:generic/redhat-build-of-openjdk", "17.0.20"),
+  kotlin: verdict("pkg:maven/org.jetbrains.kotlin/kotlin-stdlib", "2.4.21"),
+  kotlinPreview: verdict("pkg:maven/org.jetbrains.kotlin/kotlin-stdlib", "2.6.0-Beta1"),
+  gradle: verdict("pkg:github/gradle/gradle", "7.6.6"),
+  gradleNext: verdict("pkg:github/gradle/gradle", "8.0.0-rc.1"),
+  maven: verdict("pkg:maven/org.apache.maven/maven", "3.8.9"),
+  mavenNext: verdict("pkg:maven/org.apache.maven/maven", "3.9.16"),
+  correttoImage: verdict("pkg:docker/library/amazoncorretto", "27-al2023"),
+  temurinImage: verdict("pkg:docker/library/eclipse-temurin", "27-jdk-alpine"),
+  zuluImage: verdict("pkg:docker/library/azul-zulu", "17-jdk-alpine"),
+  wrongImageTag: verdict("pkg:docker/library/amazoncorretto", "27-jdk-almalinux"),
+};
 
 console.log(JSON.stringify({
+  jvm,
   ltsLine: all.lines.find((line) => line.id === "20.x"),
   plainLine: all.lines.find((line) => line.id === "21.x"),
   legacyLine: all.lines.find((line) => line.id === "19.x"),
@@ -83,6 +112,30 @@ describe("packed package exposes runtime release lines", () => {
       assert.match(out.noneReason, /long-term support/);
       assert.equal(out.lookupFinding, true);
       assert.equal(out.legacyStatus, "end-of-life");
+      assert.deepEqual(out.jvm, {
+        temurin: ["scheduled", "2027-03-31", "month", null],
+        temurinLts: ["ok", null, null, null],
+        temurinEa: ["ok", null, null, null],
+        corretto: ["scheduled", "2027-04-30", "month", null],
+        zulu: ["scheduled", "2029-09-30", "month", null],
+        microsoft: ["ok", null, null, "none"],
+        oracle: ["scheduled", "2026-09-30", "month", null],
+        graalvm: ["unsupported", null, null, null],
+        graalvmCommunity: ["ok", null, null, "none"],
+        liberica: ["scheduled", "2030-03-31", "month", null],
+        semeru: ["scheduled", "2029-01-31", null, null],
+        redhat: ["scheduled", "2029-01-31", null, null],
+        kotlin: ["scheduled", "2027-12-03", null, null],
+        kotlinPreview: ["ok", null, null, null],
+        gradle: ["end-of-life", null, null, null],
+        gradleNext: ["ok", null, null, null],
+        maven: ["end-of-life", null, null, null],
+        mavenNext: ["ok", null, null, null],
+        correttoImage: ["scheduled", "2027-04-30", "month", null],
+        temurinImage: ["scheduled", "2027-03-31", "month", null],
+        zuluImage: ["scheduled", "2029-09-30", "month", null],
+        wrongImageTag: ["ok", null, null, null],
+      });
     } finally {
       rmSync(tempRoot, { recursive: true, force: true });
     }
