@@ -31,7 +31,7 @@ Run the importer with the shared importer kit, or replay the recorded responses 
 
 ```sh
 npm run build
-node dist/tools/importers/run.js jvm-vendors --out /tmp/ebb-jvm-drafts.json
+node dist/tools/importers/run.js jvm-vendors --out dist/ebb-jvm-drafts.json
 node --test --test-name-pattern='jvm-vendors' dist/tests/importers/replay.test.js
 node --test dist/tests/packed-runtime-lines.test.js
 ```
