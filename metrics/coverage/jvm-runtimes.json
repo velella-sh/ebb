@@ -1,0 +1,257 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-20",
+  "commit": "d35e38baaf207c9e008276bb11b26850e3abe6fa",
+  "catalog": "https://endoflife.date/api/v1/products/full",
+  "dockerOfficialImagesCommit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
+  "baselineProductCoverage": 0,
+  "candidateProductCoverage": 11,
+  "targetProducts": 12,
+  "addedProductRules": 56,
+  "addedImageRules": 12,
+  "items": [
+    {
+      "product": "Eclipse Temurin",
+      "purl": "pkg:generic/eclipse-temurin",
+      "source": "https://adoptium.net/support/",
+      "catalogProduct": "eclipse-temurin",
+      "catalogPurlExamples": [
+        "pkg:github/adoptium/temurin8-binaries",
+        "pkg:github/adoptium/temurin11-binaries",
+        "pkg:github/adoptium/temurin16-binaries"
+      ],
+      "baselineRules": 0,
+      "importedRules": 9,
+      "dayPrecisionRules": 0,
+      "monthPrecisionRules": 9,
+      "undatedRules": 0,
+      "officialImages": [
+        {
+          "purl": "pkg:docker/library/eclipse-temurin",
+          "definition": "https://github.com/docker-library/official-images/blob/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/eclipse-temurin",
+          "baselineRules": 0,
+          "importedRules": 1
+        }
+      ]
+    },
+    {
+      "product": "Amazon Corretto",
+      "purl": "pkg:generic/amazon-corretto",
+      "source": "https://aws.amazon.com/corretto/faqs/",
+      "catalogProduct": "amazon-corretto",
+      "catalogPurlExamples": [
+        "pkg:docker/library/amazoncorretto",
+        "pkg:github/corretto/corretto-27",
+        "pkg:github/corretto/corretto-26"
+      ],
+      "baselineRules": 0,
+      "importedRules": 7,
+      "dayPrecisionRules": 0,
+      "monthPrecisionRules": 7,
+      "undatedRules": 0,
+      "officialImages": [
+        {
+          "purl": "pkg:docker/library/amazoncorretto",
+          "definition": "https://github.com/docker-library/official-images/blob/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/amazoncorretto",
+          "baselineRules": 0,
+          "importedRules": 5
+        }
+      ]
+    },
+    {
+      "product": "Azul Zulu (Azul Core)",
+      "purl": "pkg:generic/azul-zulu",
+      "source": "https://www.azul.com/products/azul-support-roadmap/",
+      "catalogProduct": "azul-zulu",
+      "catalogPurlExamples": [],
+      "baselineRules": 0,
+      "importedRules": 6,
+      "dayPrecisionRules": 0,
+      "monthPrecisionRules": 6,
+      "undatedRules": 0,
+      "officialImages": [
+        {
+          "purl": "pkg:docker/library/azul-zulu",
+          "definition": "https://github.com/docker-library/official-images/blob/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/azul-zulu",
+          "baselineRules": 0,
+          "importedRules": 6
+        }
+      ]
+    },
+    {
+      "product": "Microsoft Build of OpenJDK",
+      "purl": "pkg:generic/microsoft-build-of-openjdk",
+      "source": "https://learn.microsoft.com/en-us/java/openjdk/support",
+      "catalogProduct": "microsoft-build-of-openjdk",
+      "catalogPurlExamples": [],
+      "baselineRules": 0,
+      "importedRules": 0,
+      "dayPrecisionRules": 0,
+      "monthPrecisionRules": 0,
+      "undatedRules": 0,
+      "coverageLimit": "Microsoft publishes earliest targets that may be extended.",
+      "earliestEndOfSupportMonths": {
+        "11": "2027-09",
+        "17": "2027-09",
+        "21": "2028-09",
+        "25": "2030-09"
+      },
+      "officialImages": []
+    },
+    {
+      "product": "Oracle JDK",
+      "purl": "pkg:generic/oracle-jdk",
+      "source": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+      "catalogProduct": "oracle-jdk",
+      "catalogPurlExamples": [],
+      "baselineRules": 0,
+      "importedRules": 7,
+      "dayPrecisionRules": 0,
+      "monthPrecisionRules": 7,
+      "undatedRules": 0,
+      "officialImages": []
+    },
+    {
+      "product": "Oracle GraalVM in Java SE products",
+      "purl": "pkg:generic/oracle-graalvm/java-se",
+      "source": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+      "catalogProduct": "oracle-graalvm",
+      "catalogPurlExamples": [],
+      "baselineRules": 0,
+      "importedRules": 1,
+      "dayPrecisionRules": 0,
+      "monthPrecisionRules": 0,
+      "undatedRules": 1,
+      "officialImages": []
+    },
+    {
+      "product": "BellSoft Liberica JDK",
+      "purl": "pkg:generic/bellsoft-liberica",
+      "source": "https://bell-sw.com/support/",
+      "catalogProduct": "bellsoft-liberica",
+      "catalogPurlExamples": [
+        "pkg:docker/bellsoft/liberica-openjdk-alpine",
+        "pkg:docker/bellsoft/liberica-openjre-alpine",
+        "pkg:docker/bellsoft/liberica-openjdk-alpine-musl"
+      ],
+      "baselineRules": 0,
+      "importedRules": 9,
+      "dayPrecisionRules": 0,
+      "monthPrecisionRules": 9,
+      "undatedRules": 0,
+      "officialImages": []
+    },
+    {
+      "product": "IBM Semeru Runtimes",
+      "purl": "pkg:generic/ibm-semeru-runtime",
+      "source": "https://www.ibm.com/support/pages/semeru-runtimes-support/",
+      "catalogProduct": "ibm-semeru-runtime",
+      "catalogPurlExamples": [
+        "pkg:github/ibmruntimes/semeru8-binaries",
+        "pkg:github/ibmruntimes/semeru11-binaries",
+        "pkg:github/ibmruntimes/semeru17-binaries"
+      ],
+      "baselineRules": 0,
+      "importedRules": 6,
+      "dayPrecisionRules": 6,
+      "monthPrecisionRules": 0,
+      "undatedRules": 0,
+      "officialImages": [
+        {
+          "purl": "pkg:docker/library/ibm-semeru-runtimes",
+          "definition": "https://github.com/docker-library/official-images/blob/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/ibm-semeru-runtimes",
+          "baselineRules": 0,
+          "importedRules": 0,
+          "sampleTag": "open-17-jdk-noble",
+          "productLine": "17",
+          "limit": "Edition-prefixed tag spelling is retained in the source inventory."
+        }
+      ]
+    },
+    {
+      "product": "Red Hat build of OpenJDK",
+      "purl": "pkg:generic/redhat-build-of-openjdk",
+      "source": "https://access.redhat.com/kb/1299013",
+      "catalogProduct": "redhat-build-of-openjdk",
+      "catalogPurlExamples": [
+        "pkg:rpm/redhat/java-1.6.0-openjdk",
+        "pkg:rpm/redhat/java-1.7.0-openjdk",
+        "pkg:rpm/redhat/java-1.7.0-openjdk-headless"
+      ],
+      "baselineRules": 0,
+      "importedRules": 7,
+      "dayPrecisionRules": 7,
+      "monthPrecisionRules": 0,
+      "undatedRules": 0,
+      "officialImages": []
+    },
+    {
+      "product": "Kotlin JVM standard library",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+      "source": "https://kotlinlang.org/docs/releases.html",
+      "catalogProduct": "kotlin",
+      "catalogPurlExamples": [
+        "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+        "pkg:github/JetBrains/kotlin"
+      ],
+      "baselineRules": 0,
+      "importedRules": 2,
+      "dayPrecisionRules": 2,
+      "monthPrecisionRules": 0,
+      "undatedRules": 0,
+      "officialImages": []
+    },
+    {
+      "product": "Gradle",
+      "purl": "pkg:github/gradle/gradle",
+      "source": "https://gradle.org/releases/",
+      "catalogProduct": "gradle",
+      "catalogPurlExamples": [
+        "pkg:github/gradle/gradle"
+      ],
+      "baselineRules": 0,
+      "importedRules": 1,
+      "dayPrecisionRules": 0,
+      "monthPrecisionRules": 0,
+      "undatedRules": 1,
+      "officialImages": [
+        {
+          "purl": "pkg:docker/library/gradle",
+          "definition": "https://github.com/docker-library/official-images/blob/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/gradle",
+          "baselineRules": 0,
+          "importedRules": 0,
+          "sampleTag": "9.9.3-jdk25",
+          "productLine": "9.9",
+          "limit": "The selected image definition carries a newer tool line."
+        }
+      ]
+    },
+    {
+      "product": "Apache Maven",
+      "purl": "pkg:maven/org.apache.maven/maven",
+      "source": "https://maven.apache.org/docs/history.html",
+      "catalogProduct": "apache-maven",
+      "catalogPurlExamples": [
+        "pkg:deb/debian/maven",
+        "pkg:deb/ubuntu/maven",
+        "pkg:github/apache/maven"
+      ],
+      "baselineRules": 0,
+      "importedRules": 1,
+      "dayPrecisionRules": 0,
+      "monthPrecisionRules": 0,
+      "undatedRules": 1,
+      "officialImages": [
+        {
+          "purl": "pkg:docker/library/maven",
+          "definition": "https://github.com/docker-library/official-images/blob/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/maven",
+          "baselineRules": 0,
+          "importedRules": 0,
+          "sampleTag": "3.10.2-eclipse-temurin-11-alpine",
+          "productLine": "3.10",
+          "limit": "The selected image definition carries a newer tool line."
+        }
+      ]
+    }
+  ]
+}

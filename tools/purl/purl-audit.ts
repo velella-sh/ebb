@@ -1,4 +1,5 @@
 import { shardPath } from "../build/registry-shards.js";
+import { jvmPolicies } from "../importers/jvm-vendors.js";
 import { metricItems } from "../metrics/header.js";
 import { execFileSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -369,6 +370,8 @@ export function migrationMarkdown(entries: ReturnType<typeof migrationRules>): s
     .join("\n\n");
 }
 
+const jvmDistributions = new Set<string>(Object.values(jvmPolicies).map(([, purl]) => purl));
+
 type AuditRow = ReturnType<typeof auditGenericPurls>["rows"][number];
 
 export function remainingIdentities(rows: readonly AuditRow[], publishedAliases: ReadonlySet<string>) {
@@ -385,6 +388,8 @@ export function remainingIdentities(rows: readonly AuditRow[], publishedAliases:
       reasonClass = "helm-chart";
     } else if (key.startsWith("kubernetes/")) {
       reasonClass = "kubernetes-api-kind";
+    } else if (ecosystem === "java" && jvmDistributions.has(row.purl)) {
+      reasonClass = "jvm-runtime-distribution";
     } else if (
       key === "linux" ||
       key === "linux-cip" ||

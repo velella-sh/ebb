@@ -3,7 +3,12 @@
     {
       "kind": "text-near",
       "pattern": "The {line} \\( macos-\\d+ \\) hosted image will now be removed on ([A-Z][a-z]+ \\d{1,2}, \\d{4})",
-      "targets": [{ "ruleId": "ci-images.azure-pipelines.macos-14", "line": "macOS 14 Sonoma" }]
+      "targets": [
+        {
+          "ruleId": "ci-images.azure-pipelines.macos-14",
+          "line": "macOS 14 Sonoma"
+        }
+      ]
     }
   ],
   "https://adoptium.net/support/": [
@@ -14,6 +19,46 @@
       "targets": [
         {
           "ruleId": "java.jdk.scheduled-end-of-support-27",
+          "line": "Java 27"
+        },
+        {
+          "ruleId": "java.jvm.temurin.16",
+          "line": "Java 16"
+        },
+        {
+          "ruleId": "java.jvm.temurin.18",
+          "line": "Java 18"
+        },
+        {
+          "ruleId": "java.jvm.temurin.19",
+          "line": "Java 19"
+        },
+        {
+          "ruleId": "java.jvm.temurin.20",
+          "line": "Java 20"
+        },
+        {
+          "ruleId": "java.jvm.temurin.22",
+          "line": "Java 22"
+        },
+        {
+          "ruleId": "java.jvm.temurin.23",
+          "line": "Java 23"
+        },
+        {
+          "ruleId": "java.jvm.temurin.24",
+          "line": "Java 24"
+        },
+        {
+          "ruleId": "java.jvm.temurin.26",
+          "line": "Java 26"
+        },
+        {
+          "ruleId": "java.jvm.temurin.27",
+          "line": "Java 27"
+        },
+        {
+          "ruleId": "container.jvm.eclipse-temurin.27",
           "line": "Java 27"
         }
       ]

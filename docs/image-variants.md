@@ -39,6 +39,8 @@ The table also records published openSUSE Leap, FreeBSD and Windows Server base 
 
 Caddy and Traefik list a generic Alpine directory with no release line, and their Windows variants fall outside the table's supported families. ClickHouse, Couchbase, CouchDB, MySQL, and ZooKeeper list application version directories. PHP records its release codename in a parent directory above the build profile. Tomcat uses Temurin base-image names with a distribution suffix. Both library files have snapshot hashes, and the importer leaves their tags unresolved. phpMyAdmin lists build profiles, and Redis lists family names without release lines. Tags lacking release-level evidence stay unknown.
 
+The [pinned JVM image definitions](https://github.com/docker-library/official-images/tree/56f2a55d11088aa87768b9ff77a934584f5bcefd/library) resolve `eclipse-temurin` tags with an explicit supported base release. The snapshot records the definitions of `amazoncorretto` and `azul-zulu`, whose relevant directories give no release of a supported base family.
+
 The [weekly importer](/importers/) checks the official library file hashes every Tuesday and opens a pull request with a table draft when they change. The source has a seven-day freshness target.
 
 The static API publishes [image variants](https://velella.sh/ebb/api/v1/image-variants.json) and [release codenames](https://velella.sh/ebb/api/v1/codenames.json). The [API index](https://velella.sh/ebb/api/v1/index.json) lists their SHA-256 hashes. See the [table formats](/formats/image-variants-v1/) for the source and lookup semantics.

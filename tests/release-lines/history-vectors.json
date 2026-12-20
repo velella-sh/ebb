@@ -1,0 +1,36 @@
+[
+  {
+    "name": "Rails source tags and RubyGems",
+    "purl": "pkg:gem/rails",
+    "asOf": "2026-12-20",
+    "versionCommand": "rails --version",
+    "lines": [
+      { "id": "0.5", "first": "0.5.0", "latest": "0.5.7" },
+      { "id": "2.3", "first": "2.3.0", "latest": "2.3.18" },
+      { "id": "8.1", "first": "8.1.0", "latest": "8.1.4.1" }
+    ]
+  },
+  {
+    "name": "Legacy Node.js identity resolves the same publication history",
+    "purl": "pkg:generic/nodejs",
+    "asOf": "2026-12-20",
+    "versionCommand": "node --version",
+    "lines": [{ "id": "0.0", "first": "0.0.1", "latest": "0.0.6" }]
+  },
+  {
+    "name": "Source history without an installed-version command",
+    "purl": "pkg:maven/log4j/log4j",
+    "asOf": "2026-12-20",
+    "lines": [{ "id": "1.0", "first": "1.0.4", "latest": "1.0.4" }]
+  },
+  {
+    "name": "Earlier as-of query predates the publication snapshot",
+    "purl": "pkg:gem/rails",
+    "asOf": "2026-12-16"
+  },
+  {
+    "name": "Legacy lifecycle rules without publication history",
+    "purl": "pkg:npm/request",
+    "asOf": "2026-12-20"
+  }
+]

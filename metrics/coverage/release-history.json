@@ -1,0 +1,871 @@
+{
+  "schemaVersion": "ebb.release-history-coverage.v1",
+  "measuredAt": "2026-12-20",
+  "commit": "d35e38baaf207c9e008276bb11b26850e3abe6fa",
+  "catalog": {
+    "accessedAt": "2026-12-16",
+    "total": 211,
+    "mapped": 42
+  },
+  "items": [
+    {
+      "id": "amazon-cdk",
+      "purls": [
+        "pkg:npm/aws-cdk"
+      ],
+      "first": "0.8.0",
+      "lines": 34,
+      "gap": "The npm archive describes the AWS CDK CLI package. The deprecated placeholder and the version npm marks as accidentally published are excluded.",
+      "byPurl": [
+        {
+          "purl": "pkg:npm/aws-cdk",
+          "ruleLines": 0,
+          "publicationOnly": 34,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "angular",
+      "purls": [
+        "pkg:npm/%40angular/core"
+      ],
+      "first": "2.0.0",
+      "lines": 20,
+      "gap": "AngularJS is a separate product. The Angular npm package begins with major version 2.",
+      "byPurl": [
+        {
+          "purl": "pkg:npm/%40angular/core",
+          "ruleLines": 0,
+          "publicationOnly": 20,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "apache-couchdb",
+      "purls": [
+        "pkg:docker/library/couchdb"
+      ],
+      "first": "0.8.0",
+      "lines": 22,
+      "byPurl": [
+        {
+          "purl": "pkg:docker/library/couchdb",
+          "ruleLines": 1,
+          "publicationOnly": 21,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "bootstrap",
+      "purls": [
+        "pkg:npm/bootstrap"
+      ],
+      "first": "0.0.1",
+      "lines": 6,
+      "gap": "The npm publication history begins after Bootstrap's first source tags.",
+      "byPurl": [
+        {
+          "purl": "pkg:npm/bootstrap",
+          "ruleLines": 0,
+          "publicationOnly": 6,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "bun",
+      "purls": [
+        "pkg:github/oven-sh/bun"
+      ],
+      "first": "0.0.15",
+      "lines": 15,
+      "gap": "The versioned Bun releases exclude repository tags for early development builds.",
+      "byPurl": [
+        {
+          "purl": "pkg:github/oven-sh/bun",
+          "ruleLines": 1,
+          "publicationOnly": 14,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "caddy",
+      "purls": [
+        "pkg:docker/library/caddy"
+      ],
+      "first": "0.5.0",
+      "lines": 9,
+      "byPurl": [
+        {
+          "purl": "pkg:docker/library/caddy",
+          "ruleLines": 0,
+          "publicationOnly": 9,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "clickhouse",
+      "purls": [
+        "pkg:docker/library/clickhouse"
+      ],
+      "first": "1.1.54011",
+      "lines": 107,
+      "gap": "The upstream archive uses other tag forms for testing and unusual builds; only stable and LTS tags are included.",
+      "byPurl": [
+        {
+          "purl": "pkg:docker/library/clickhouse",
+          "ruleLines": 0,
+          "publicationOnly": 107,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "couchbase-server",
+      "purls": [
+        "pkg:docker/library/couchbase"
+      ],
+      "first": "1.6.5",
+      "lines": 24,
+      "gap": "The released manifest tree starts at 1.6.5. Some early platform-specific packages and patches are missing from the surviving archive.",
+      "byPurl": [
+        {
+          "purl": "pkg:docker/library/couchbase",
+          "ruleLines": 20,
+          "publicationOnly": 4,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "deno",
+      "purls": [
+        "pkg:github/denoland/deno"
+      ],
+      "first": "0.0.1",
+      "lines": 100,
+      "byPurl": [
+        {
+          "purl": "pkg:github/denoland/deno",
+          "ruleLines": 4,
+          "publicationOnly": 97,
+          "ruleOnly": [
+            "1.x"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "django",
+      "purls": [
+        "pkg:pypi/django"
+      ],
+      "first": "1.0",
+      "lines": 26,
+      "gap": "Pre-1.0 development tags are outside the final-release archive.",
+      "byPurl": [
+        {
+          "purl": "pkg:pypi/django",
+          "ruleLines": 0,
+          "publicationOnly": 26,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "dotnet",
+      "purls": [
+        "pkg:generic/dotnet",
+        "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-arm",
+        "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-arm64",
+        "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-musl-arm64",
+        "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-musl-x64",
+        "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-x64",
+        "pkg:nuget/Microsoft.NETCore.App.Runtime.osx-x64",
+        "pkg:nuget/Microsoft.NETCore.App.Runtime.win-arm64",
+        "pkg:nuget/Microsoft.NETCore.App.Runtime.win-x64",
+        "pkg:nuget/Microsoft.NETCore.App.Runtime.win-x86"
+      ],
+      "first": "1.0.0",
+      "lines": 14,
+      "gap": "Microsoft's .NET Core/.NET index excludes .NET Framework.",
+      "byPurl": [
+        {
+          "purl": "pkg:generic/dotnet",
+          "ruleLines": 14,
+          "publicationOnly": 0,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-arm",
+          "ruleLines": 0,
+          "publicationOnly": 14,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-arm64",
+          "ruleLines": 0,
+          "publicationOnly": 14,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-musl-arm64",
+          "ruleLines": 0,
+          "publicationOnly": 14,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-musl-x64",
+          "ruleLines": 0,
+          "publicationOnly": 14,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:nuget/Microsoft.NETCore.App.Runtime.linux-x64",
+          "ruleLines": 0,
+          "publicationOnly": 14,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:nuget/Microsoft.NETCore.App.Runtime.osx-x64",
+          "ruleLines": 0,
+          "publicationOnly": 14,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:nuget/Microsoft.NETCore.App.Runtime.win-arm64",
+          "ruleLines": 0,
+          "publicationOnly": 14,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:nuget/Microsoft.NETCore.App.Runtime.win-x64",
+          "ruleLines": 0,
+          "publicationOnly": 14,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:nuget/Microsoft.NETCore.App.Runtime.win-x86",
+          "ruleLines": 0,
+          "publicationOnly": 14,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "drupal",
+      "purls": [
+        "pkg:docker/library/drupal"
+      ],
+      "first": "1.0",
+      "lines": 203,
+      "byPurl": [
+        {
+          "purl": "pkg:docker/library/drupal",
+          "ruleLines": 5,
+          "publicationOnly": 202,
+          "ruleOnly": [
+            "6.x",
+            "7.x",
+            "8.x",
+            "9.x"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "elixir",
+      "purls": [
+        "pkg:github/elixir-lang/elixir"
+      ],
+      "first": "0.5.0",
+      "lines": 32,
+      "byPurl": [
+        {
+          "purl": "pkg:github/elixir-lang/elixir",
+          "ruleLines": 2,
+          "publicationOnly": 30,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "eslint",
+      "purls": [
+        "pkg:npm/eslint"
+      ],
+      "first": "0.0.4",
+      "lines": 35,
+      "byPurl": [
+        {
+          "purl": "pkg:npm/eslint",
+          "ruleLines": 0,
+          "publicationOnly": 35,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "express",
+      "purls": [
+        "pkg:npm/express"
+      ],
+      "first": "0.14.0",
+      "lines": 6,
+      "byPurl": [
+        {
+          "purl": "pkg:npm/express",
+          "ruleLines": 0,
+          "publicationOnly": 6,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "go",
+      "purls": [
+        "pkg:docker/library/golang",
+        "pkg:generic/golang"
+      ],
+      "first": "1",
+      "lines": 28,
+      "byPurl": [
+        {
+          "purl": "pkg:docker/library/golang",
+          "ruleLines": 21,
+          "publicationOnly": 7,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:generic/golang",
+          "ruleLines": 21,
+          "publicationOnly": 7,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "hibernate-orm",
+      "purls": [
+        "pkg:maven/org.hibernate/hibernate-core"
+      ],
+      "first": "3.6.0.Final",
+      "lines": 24,
+      "gap": "The upstream Git archive starts at 3.6. Earlier distributions may exist outside that archive.",
+      "byPurl": [
+        {
+          "purl": "pkg:maven/org.hibernate/hibernate-core",
+          "ruleLines": 0,
+          "publicationOnly": 24,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "jquery",
+      "purls": [
+        "pkg:npm/jquery",
+        "pkg:nuget/jQuery"
+      ],
+      "first": "1.0",
+      "lines": 4,
+      "gap": "Early jQuery versions predate npm; the publisher's tag archive supplements npm.",
+      "byPurl": [
+        {
+          "purl": "pkg:npm/jquery",
+          "ruleLines": 0,
+          "publicationOnly": 4,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:nuget/jQuery",
+          "ruleLines": 0,
+          "publicationOnly": 4,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "kubernetes",
+      "purls": [
+        "pkg:github/kubernetes/kubernetes"
+      ],
+      "first": "0.4.1",
+      "lines": 57,
+      "byPurl": [
+        {
+          "purl": "pkg:github/kubernetes/kubernetes",
+          "ruleLines": 35,
+          "publicationOnly": 22,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "laravel",
+      "purls": [
+        "pkg:composer/laravel/framework"
+      ],
+      "first": "3.0.0",
+      "lines": 23,
+      "gap": "Laravel 1 and 2 precede the surviving version tags reviewed here.",
+      "byPurl": [
+        {
+          "purl": "pkg:composer/laravel/framework",
+          "ruleLines": 2,
+          "publicationOnly": 21,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "log4j",
+      "purls": [
+        "pkg:maven/log4j/log4j"
+      ],
+      "first": "1.0.4",
+      "lines": 3,
+      "gap": "This PURL represents the legacy Log4j 1.x artifact. Log4j 2 uses other identities.",
+      "byPurl": [
+        {
+          "purl": "pkg:maven/log4j/log4j",
+          "ruleLines": 1,
+          "publicationOnly": 3,
+          "ruleOnly": [
+            "1.x"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mariadb",
+      "purls": [
+        "pkg:docker/library/mariadb",
+        "pkg:generic/mariadb"
+      ],
+      "first": "5.1.41",
+      "lines": 32,
+      "byPurl": [
+        {
+          "purl": "pkg:docker/library/mariadb",
+          "ruleLines": 15,
+          "publicationOnly": 17,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:generic/mariadb",
+          "ruleLines": 0,
+          "publicationOnly": 32,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "mongodb",
+      "purls": [
+        "pkg:generic/mongodb"
+      ],
+      "first": "0.0.3",
+      "lines": 56,
+      "gap": "The source tags are the surviving numbered server releases. Preview and release-candidate tags are excluded.",
+      "byPurl": [
+        {
+          "purl": "pkg:generic/mongodb",
+          "ruleLines": 24,
+          "publicationOnly": 32,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "mysql",
+      "purls": [
+        "pkg:docker/library/mysql",
+        "pkg:generic/mysql"
+      ],
+      "first": "3.23.31",
+      "lines": 24,
+      "gap": "Older MySQL series contain prerelease and branch tags alongside release tags. Only the matching server version tags are represented.",
+      "byPurl": [
+        {
+          "purl": "pkg:docker/library/mysql",
+          "ruleLines": 5,
+          "publicationOnly": 19,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:generic/mysql",
+          "ruleLines": 5,
+          "publicationOnly": 19,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "nextjs",
+      "purls": [
+        "pkg:npm/next"
+      ],
+      "first": "1.0.0",
+      "lines": 16,
+      "byPurl": [
+        {
+          "purl": "pkg:npm/next",
+          "ruleLines": 4,
+          "publicationOnly": 12,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "nodejs",
+      "purls": [
+        "pkg:docker/library/node",
+        "pkg:github/nodejs/node"
+      ],
+      "first": "0.0.1",
+      "lines": 36,
+      "gap": "The early Node.js tags supplement the distribution archive; the separate io.js releases are excluded.",
+      "byPurl": [
+        {
+          "purl": "pkg:docker/library/node",
+          "ruleLines": 22,
+          "publicationOnly": 14,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:github/nodejs/node",
+          "ruleLines": 27,
+          "publicationOnly": 10,
+          "ruleOnly": [
+            "27.x"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuxt",
+      "purls": [
+        "pkg:npm/nuxt"
+      ],
+      "first": "0.0.1",
+      "lines": 15,
+      "byPurl": [
+        {
+          "purl": "pkg:npm/nuxt",
+          "ruleLines": 0,
+          "publicationOnly": 15,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "php",
+      "purls": [
+        "pkg:generic/php"
+      ],
+      "first": "4.0.0",
+      "lines": 24,
+      "gap": "The PHP source repository does not supply a uniform stable version inventory for the earliest PHP generations.",
+      "byPurl": [
+        {
+          "purl": "pkg:generic/php",
+          "ruleLines": 11,
+          "publicationOnly": 13,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "phpmyadmin",
+      "purls": [
+        "pkg:docker/library/phpmyadmin"
+      ],
+      "first": "2.2.0",
+      "lines": 27,
+      "gap": "The source archive starts with the surviving 2.x tags.",
+      "byPurl": [
+        {
+          "purl": "pkg:docker/library/phpmyadmin",
+          "ruleLines": 9,
+          "publicationOnly": 18,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "postgresql",
+      "purls": [
+        "pkg:docker/library/postgres",
+        "pkg:generic/postgresql"
+      ],
+      "first": "1.08",
+      "lines": 35,
+      "gap": "The source archive includes early Postgres95 releases and may omit intervening patches.",
+      "byPurl": [
+        {
+          "purl": "pkg:docker/library/postgres",
+          "ruleLines": 30,
+          "publicationOnly": 5,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:generic/postgresql",
+          "ruleLines": 30,
+          "publicationOnly": 5,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "powershell",
+      "purls": [
+        "pkg:github/powershell/powershell"
+      ],
+      "first": "0.1.0",
+      "lines": 17,
+      "gap": "The PowerShell project archive excludes Windows PowerShell 1–5.1.",
+      "byPurl": [
+        {
+          "purl": "pkg:github/powershell/powershell",
+          "ruleLines": 7,
+          "publicationOnly": 11,
+          "ruleOnly": [
+            "6.x"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "protractor",
+      "purls": [
+        "pkg:npm/protractor"
+      ],
+      "first": "0.1.0",
+      "lines": 31,
+      "gap": "The package manifest for 0.0.0 identifies it as BlockingProxy. The release archive excludes that publication.",
+      "byPurl": [
+        {
+          "purl": "pkg:npm/protractor",
+          "ruleLines": 0,
+          "publicationOnly": 31,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "python",
+      "purls": [
+        "pkg:docker/library/python",
+        "pkg:github/python/cpython"
+      ],
+      "first": "0.9.1",
+      "lines": 32,
+      "gap": "Python's surviving early tarballs and migration tags do not establish every intervening patch.",
+      "byPurl": [
+        {
+          "purl": "pkg:docker/library/python",
+          "ruleLines": 14,
+          "publicationOnly": 18,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:github/python/cpython",
+          "ruleLines": 19,
+          "publicationOnly": 14,
+          "ruleOnly": [
+            "3.16"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rails",
+      "purls": [
+        "pkg:gem/rails"
+      ],
+      "first": "0.5.0",
+      "lines": 33,
+      "byPurl": [
+        {
+          "purl": "pkg:gem/rails",
+          "ruleLines": 2,
+          "publicationOnly": 31,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "react-native",
+      "purls": [
+        "pkg:npm/react-native"
+      ],
+      "first": "0.0.0",
+      "lines": 90,
+      "gap": "The npm release list excludes the version the publisher explicitly marks as accidentally published.",
+      "byPurl": [
+        {
+          "purl": "pkg:npm/react-native",
+          "ruleLines": 0,
+          "publicationOnly": 90,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "redis",
+      "purls": [
+        "pkg:docker/library/redis",
+        "pkg:github/redis/redis"
+      ],
+      "first": "1.3.6",
+      "lines": 14,
+      "gap": "The tagged archive does not enumerate every early Redis release.",
+      "byPurl": [
+        {
+          "purl": "pkg:docker/library/redis",
+          "ruleLines": 8,
+          "publicationOnly": 13,
+          "ruleOnly": [
+            "7.2",
+            "7.4",
+            "8.0",
+            "8.2",
+            "8.4",
+            "8.6",
+            "8.8"
+          ]
+        },
+        {
+          "purl": "pkg:github/redis/redis",
+          "ruleLines": 11,
+          "publicationOnly": 11,
+          "ruleOnly": [
+            "7.0",
+            "7.2",
+            "7.4",
+            "8.0",
+            "8.2",
+            "8.4",
+            "8.6",
+            "8.8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ruby",
+      "purls": [
+        "pkg:docker/library/ruby",
+        "pkg:github/ruby/ruby"
+      ],
+      "first": "0.95",
+      "lines": 21,
+      "gap": "Early archives include date-suffixed and development releases. The numeric stable archive does not establish a complete patch history before Ruby 1.2.",
+      "byPurl": [
+        {
+          "purl": "pkg:docker/library/ruby",
+          "ruleLines": 12,
+          "publicationOnly": 9,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:github/ruby/ruby",
+          "ruleLines": 12,
+          "publicationOnly": 9,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "spring-boot",
+      "purls": [
+        "pkg:maven/org.springframework.boot/spring-boot"
+      ],
+      "first": "1.0.0.RELEASE",
+      "lines": 23,
+      "byPurl": [
+        {
+          "purl": "pkg:maven/org.springframework.boot/spring-boot",
+          "ruleLines": 18,
+          "publicationOnly": 8,
+          "ruleOnly": [
+            "1.x",
+            "2.x",
+            "3.x"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terraform",
+      "purls": [
+        "pkg:github/hashicorp/terraform"
+      ],
+      "first": "0.1.0",
+      "lines": 33,
+      "byPurl": [
+        {
+          "purl": "pkg:github/hashicorp/terraform",
+          "ruleLines": 16,
+          "publicationOnly": 17,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "traefik",
+      "purls": [
+        "pkg:docker/library/traefik"
+      ],
+      "first": "1.0.0",
+      "lines": 29,
+      "byPurl": [
+        {
+          "purl": "pkg:docker/library/traefik",
+          "ruleLines": 8,
+          "publicationOnly": 21,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "vue",
+      "purls": [
+        "pkg:npm/vue"
+      ],
+      "first": "0.0.0",
+      "lines": 11,
+      "byPurl": [
+        {
+          "purl": "pkg:npm/vue",
+          "ruleLines": 1,
+          "publicationOnly": 10,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "zookeeper",
+      "purls": [
+        "pkg:docker/library/zookeeper"
+      ],
+      "first": "0.0.1",
+      "lines": 14,
+      "gap": "Pre-Apache tags and Apache release tags are both recorded where they use a numbered version.",
+      "byPurl": [
+        {
+          "purl": "pkg:docker/library/zookeeper",
+          "ruleLines": 3,
+          "publicationOnly": 11,
+          "ruleOnly": []
+        }
+      ]
+    }
+  ]
+}

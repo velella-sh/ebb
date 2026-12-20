@@ -19,6 +19,7 @@ import { endoflifeDateImporter } from "./endoflife.js";
 import { githubActionsRuntimeImporter } from "./github-actions.js";
 import { goModuleDeprecationImporter } from "./go-2.js";
 import { goReleasePolicyImporter } from "./go-1.js";
+import { jvmVendorImporter } from "./jvm-vendors.js";
 import { javaJdkSupportImporter } from "./java-1.js";
 import { readCalendars } from "./managed-calendars.js";
 import { managedImporter } from "./managed-draft.js";
@@ -89,6 +90,7 @@ const implementations: readonly RegisteredImporter[] = [
   goReleasePolicyImporter,
   imageVariantsImporter,
   javaJdkSupportImporter,
+  jvmVendorImporter,
   mavenRelocationImporter,
   kubernetesDeprecationGuideImporter,
   kubernetesReleasesImporter,
@@ -219,6 +221,7 @@ const policies: Record<string, Policy> = {
     freshnessDays: 7,
     candidateSource: "pinned Docker official-images tree",
   },
+  "jvm-vendors": { freshnessDays: 60, schedule: "manual", requestCap: 12 },
   "java-1": {
     freshnessDays: 60,
   },

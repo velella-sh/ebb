@@ -83,7 +83,11 @@ export function observedTags(text: string, name: string): ObservedTag[] {
     const versions = new Set(
       aliases.flatMap((tag) => {
         if (name === "eclipse-temurin") {
-          const version = /^(\d+\.\d+\.\d+)_\d+(?:-|$)/.exec(tag)?.[1];
+          const version = /^(\d+\.\d+\.\d+)(?:\.\d+)?_\d+(?:-|$)/.exec(tag)?.[1];
+          if (version) return [version];
+        }
+        if (name === "azul-zulu") {
+          const version = /^\d+\.\d+(?:\.\d+)?-(\d+\.\d+\.\d+)(?:\.\d+)?-(?:jdk|jre)(?:-|$)/u.exec(tag)?.[1];
           if (version) return [version];
         }
         const parts = stableTag.exec(tag);

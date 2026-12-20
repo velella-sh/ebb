@@ -13,12 +13,12 @@ async function rules() {
   return validateRegistryV2(JSON.parse(await readFile(join(packageRoot, "registry/container.json"), "utf8"))).rules;
 }
 
-test("container registry has fifty-seven image rules, two Dockerfile rules, and ninety-three host OS rules with vendor sources", async () => {
+test("container registry has sixty-nine image rules, two Dockerfile rules, and host OS rules with vendor sources", async () => {
   const all = await rules();
   const images = all.filter((rule) => rule.purl.startsWith("pkg:docker/library/"));
   const dockerfile = all.filter((rule) => rule.purl === "pkg:generic/dockerfile");
   const hosts = all.filter((rule) => rule.purl.startsWith("pkg:generic/") && rule.purl !== "pkg:generic/dockerfile");
-  assert.equal(images.length, 57);
+  assert.equal(images.length, 69);
   assert.equal(dockerfile.length, 2);
   assert.equal(hosts.length, 93);
   assert.equal(all.length, images.length + dockerfile.length + hosts.length);
@@ -111,6 +111,18 @@ test("scheduled image and host lines have low-severity rules for exactly the sou
       ["container.host-ubuntu.eol-24.04", "vers:semver/>=24.4.0|<24.5.0", "low", "2029-05-31"],
       ["container.host-ubuntu.eol-26.04", "vers:semver/>=26.4.0|<26.5.0", "low", "2031-05-31"],
       ["container.host-ubuntu.eol-26.10", "vers:semver/>=26.10.0|<26.11.0", "low", "2027-07-31"],
+      ["container.jvm.amazoncorretto.11", "vers:semver/11-al2023|11-alpine|11-jdk|11", "low", "2032-01-31"],
+      ["container.jvm.amazoncorretto.17", "vers:semver/17-al2023|17-alpine|17-jdk|17", "low", "2029-10-31"],
+      ["container.jvm.amazoncorretto.21", "vers:semver/21-al2023|21-alpine|21-jdk|21", "low", "2030-10-31"],
+      ["container.jvm.amazoncorretto.25", "vers:semver/25-al2023|25-alpine|25-jdk|25", "low", "2032-10-31"],
+      ["container.jvm.amazoncorretto.27", "vers:semver/27-al2023|27-alpine|27-jdk|27", "low", "2027-04-30"],
+      ["container.jvm.azul-zulu.11", "vers:semver/11-jdk-almalinux|11-jdk-alpine", "low", "2032-01-31"],
+      ["container.jvm.azul-zulu.17", "vers:semver/17-jdk-almalinux|17-jdk-alpine", "low", "2029-09-30"],
+      ["container.jvm.azul-zulu.21", "vers:semver/21-jdk-almalinux|21-jdk-alpine", "low", "2031-09-30"],
+      ["container.jvm.azul-zulu.25", "vers:semver/25-jdk-almalinux|25-jdk-alpine", "low", "2033-09-30"],
+      ["container.jvm.azul-zulu.27", "vers:semver/27-jdk-almalinux|27-jdk-alpine", "low", "2027-03-31"],
+      ["container.jvm.azul-zulu.8", "vers:semver/8-jdk-almalinux|8-jdk-alpine", "low", "2030-12-31"],
+      ["container.jvm.eclipse-temurin.27", "vers:semver/27-jdk|27-jdk-alpine|27", "low", "2027-03-31"],
       ["container.host-almalinux.end-of-life-10", "vers:semver/>=10.0.0|<11.0.0", "low", "2035-05-31"],
       ["container.host-almalinux.end-of-life-8", "vers:semver/>=8.0.0|<9.0.0", "low", "2029-05-31"],
       ["container.host-almalinux.end-of-life-9", "vers:semver/>=9.0.0|<10.0.0", "low", "2032-05-31"],

@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velella.sh/ebb/schemas/lifecycle/release-history.schema.json",
+  "title": "Ebb release history v1",
+  "description": "Optional publication history and installed-version commands. This table does not carry lifecycle verdicts.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "products"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "ebb.release-history.v1",
+      "description": "ELF-COMPONENT-01. Identifier of the release history profile."
+    },
+    "products": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/product"
+      },
+      "minItems": 1,
+      "description": "ELF-COMPONENT-01. Reviewed publication archives by upstream product."
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "url",
+        "accessedAt"
+      ],
+      "properties": {
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$",
+          "description": "ELF-COMPONENT-01. HTTPS address of the source evidence."
+        },
+        "accessedAt": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
+          "description": "ELF-COMPONENT-01. UTC calendar day the source was read."
+        }
+      }
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+(?:\\.[0-9]+){0,3}(?:\\.(?:Final|RELEASE))?$"
+    },
+    "versionCommand": {
+      "type": "string",
+      "pattern": "^[^\\r\\n]+$"
+    },
+    "line": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "first"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.(?:x|[0-9]+)$",
+          "description": "ELF-COMPONENT-01. Identifier of the release line."
+        },
+        "first": {
+          "$ref": "#/$defs/version",
+          "description": "ELF-COMPONENT-01. Earliest version of the line in the cited archive."
+        },
+        "latest": {
+          "$ref": "#/$defs/version",
+          "description": "ELF-COMPONENT-01. Highest stable version of the line in the reviewed snapshot."
+        }
+      }
+    },
+    "history": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source",
+        "lines"
+      ],
+      "properties": {
+        "source": {
+          "$ref": "#/$defs/source",
+          "description": "ELF-COMPONENT-01. Primary evidence for the history."
+        },
+        "archives": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/source"
+          },
+          "uniqueItems": true,
+          "description": "ELF-COMPONENT-01. Supplementary publisher and registry archives."
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/line"
+          },
+          "uniqueItems": true,
+          "description": "ELF-COMPONENT-01. Reviewed release lines in version order."
+        },
+        "gap": {
+          "type": "string",
+          "minLength": 1,
+          "description": "ELF-COMPONENT-01. Known limitations of the surviving publication record."
+        }
+      }
+    },
+    "product": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "purls",
+        "history"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "description": "ELF-COMPONENT-01. Product identifier used for the coverage inventory."
+        },
+        "purls": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^pkg:"
+          },
+          "description": "ELF-COMPONENT-01. Versionless package identities for this product."
+        },
+        "history": {
+          "$ref": "#/$defs/history",
+          "description": "ELF-COMPONENT-01. Publication history and evidence for this product."
+        },
+        "versionCommand": {
+          "$ref": "#/$defs/versionCommand",
+          "description": "ELF-COMPONENT-01. Publisher-documented command that reports the installed version."
+        },
+        "versionCommandSource": {
+          "$ref": "#/$defs/source",
+          "description": "ELF-COMPONENT-01. Evidence for the installed-version command."
+        }
+      },
+      "dependentRequired": {
+        "versionCommand": [
+          "versionCommandSource"
+        ],
+        "versionCommandSource": [
+          "versionCommand"
+        ]
+      }
+    }
+  }
+}

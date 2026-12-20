@@ -92,4 +92,6 @@ The Alpine package cohort raised those measurements to 557,185 bytes and 545,135
 
 With the Debian package cohort, the gzip all-rules response and gzipped Worker bundle have limits of 565,500 bytes and 542 KiB, respectively.
 
-The operating-system coverage batch (#2519) raised the gzip all-rules response to about 573,000 bytes and site data to about 23.17 MB. The limits are 579,000 bytes for `ebb.staticApiBudgets.allGzip` and 23,450,000 bytes for `ebb.siteDataBudget`. The Worker bundle measures about 560,000 bytes compressed, with a 552 KiB gzip limit.
+The JVM coverage adds 56 product rules and 12 image rules. The gzipped all-rules response measured 571,847 bytes, and generated site data measured 23,132,738 bytes. The affected limits are 578,000 bytes for the response and 23,400,000 bytes for site data. The gzipped Worker bundle measured 559,150 bytes, so its limit is 548 KiB.
+
+The combined JVM and operating-system coverage measured 578,292 gzip bytes for the all-rules response, 23,486,635 bytes of site data, and 565,399 gzip bytes for the Worker bundle. The limits are 585,000 bytes for the response, 23,700,000 bytes for site data, and 557 KiB for the Worker.

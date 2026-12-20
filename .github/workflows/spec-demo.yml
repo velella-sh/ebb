@@ -8,6 +8,8 @@ on:
       - "src/**"
       - "schemas/lifecycle/**"
       - "conformance/**"
+      - "registry/tables/release-history.json"
+      - "tests/release-lines/**"
   push:
     branches: [main]
     paths:
@@ -16,6 +18,8 @@ on:
       - "src/**"
       - "schemas/lifecycle/**"
       - "conformance/**"
+      - "registry/tables/release-history.json"
+      - "tests/release-lines/**"
 
 permissions:
   contents: read
@@ -65,6 +69,16 @@ jobs:
           tar -xzf "$name" --strip-components=1 package/conformance/vectors/{matching,events,predictions,aliases}.json
           jq -s add conformance/vectors/{matching,events,predictions,aliases}.json > released-vectors.json
       - run: npm run build
+      - name: Read packed release history with Go and Python
+        run: |
+          destination="$RUNNER_TEMP/ebb-release-history"
+          mkdir -p "$destination"
+          archive=$(npm run pack:release --silent -- "$destination")
+          (cd "$destination" && bash "$GITHUB_WORKSPACE/tools/ci-pins/install-ebb.sh" "$destination/$archive")
+          vectors=tests/release-lines/history-vectors.json
+          binary="$destination/node_modules/@velella/ebb/dist/src/bin.js"
+          go run tests/release-lines/history-reader.go "$vectors" "$binary"
+          python tests/release-lines/history-reader.py "$vectors" "$binary"
       - name: Replay the terminal demo commands
         shell: bash
         env:

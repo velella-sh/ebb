@@ -1,7 +1,7 @@
 {
   "schemaVersion": "ebb.metrics.v1",
   "measuredAt": "2026-12-20",
-  "commit": "c33d17fc97ccdff185906923f5bffd6880c7c686",
+  "commit": null,
   "items": [
   {
     "purl": "pkg:generic/almalinux",
@@ -17,6 +17,15 @@
     "rules": 5,
     "reasonClass": "operating-system-distribution",
     "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/amazon-corretto",
+    "rules": 7,
+    "reasonClass": "jvm-runtime-distribution",
+    "reason": "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.",
     "references": [
       "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
     ]
@@ -630,6 +639,15 @@
     ]
   },
   {
+    "purl": "pkg:generic/azul-zulu",
+    "rules": 6,
+    "reasonClass": "jvm-runtime-distribution",
+    "reason": "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/azure-aks",
     "rules": 8,
     "reasonClass": "managed-service",
@@ -760,6 +778,15 @@
     ]
   },
   {
+    "purl": "pkg:generic/bellsoft-liberica",
+    "rules": 9,
+    "reasonClass": "jvm-runtime-distribution",
+    "reason": "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/centos",
     "rules": 1,
     "reasonClass": "operating-system-distribution",
@@ -862,6 +889,15 @@
       "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json",
       "https://github.com/dotnet/runtime",
       "https://github.com/dotnet/runtime/tree/v8.0.0"
+    ]
+  },
+  {
+    "purl": "pkg:generic/eclipse-temurin",
+    "rules": 9,
+    "reasonClass": "jvm-runtime-distribution",
+    "reason": "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
     ]
   },
   {
@@ -2220,6 +2256,15 @@
     "rules": 1,
     "reasonClass": "feature-or-setting",
     "reason": "This row identifies a repository of charts. No individual chart identity or source mapping is represented by this rule.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/ibm-semeru-runtime",
+    "rules": 6,
+    "reasonClass": "jvm-runtime-distribution",
+    "reason": "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.",
     "references": [
       "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
     ]
@@ -4118,6 +4163,24 @@
     ]
   },
   {
+    "purl": "pkg:generic/oracle-graalvm/java-se",
+    "rules": 1,
+    "reasonClass": "jvm-runtime-distribution",
+    "reason": "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/oracle-jdk",
+    "rules": 7,
+    "reasonClass": "jvm-runtime-distribution",
+    "reason": "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/oracle-linux",
     "rules": 8,
     "reasonClass": "operating-system-distribution",
@@ -4146,6 +4209,15 @@
       "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json",
       "https://www.postgresql.org/docs/current/git.html",
       "https://github.com/postgres/postgres/tree/REL_15_0"
+    ]
+  },
+  {
+    "purl": "pkg:generic/redhat-build-of-openjdk",
+    "rules": 7,
+    "reasonClass": "jvm-runtime-distribution",
+    "reason": "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
     ]
   },
   {
