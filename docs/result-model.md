@@ -30,11 +30,11 @@ Stability tags on `CheckResult` and `CheckMatch` match the JSDoc annotations in 
 
 | Field | Type | Stability | Meaning |
 | --- | --- | --- | --- |
+| `unpatchedAfterEol` | object (optional) | `@experimental` | OSV count, observation date, attribution and advisory links for this release line. |
 | `ruleId` | `string` | `@stable` | Id of the matching registry rule. |
 | `matchedVia` | `"alias"` (optional) | `@stable` | A reviewed canonical PURL resolved to the stored rule identity. |
 | `event` | `"deprecated" \| "unsupported" \| "end-of-life" \| "removed" \| "scheduled"` | `@stable` | Lifecycle event on that rule, in `check`'s short form. |
 | `date` | `string \| null` | `@stable` | Deadline from the rule (`YYYY-MM-DD`), or `null` when the rule has no deadline. When `datePrecision` is `"month"`, this is the last day of that month so `daysLeft` stays usable. |
-| `unpatchedAfterEol` | object (optional) | `@experimental` | OSV count, observation date, attribution and advisory links for this release line. |
 | `datePrecision` | `"day" \| "month"` (optional) | `@experimental` | Vendor announcement precision. `"month"` when the rule carries `x-*.endOfLifeMonth`; omit for day-precision or undated rules. |
 | `daysLeft` | `number \| null` | `@experimental` | Whole UTC days from `asOf` until `date`; `null` when past, undated, or `asOf` is omitted. |
 | `replacement` | `string \| null` | `@stable` | Suggested replacement from the rule, or `null` when none. |

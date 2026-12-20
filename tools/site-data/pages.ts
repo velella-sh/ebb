@@ -1,4 +1,4 @@
-import { unpatchedAfterEol } from "../../src/unpatched.js";
+import { unpatchedAfterEol } from "../../src/data-update/unpatched.js";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";

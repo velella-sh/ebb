@@ -1,4 +1,4 @@
-import { unpatchedAfterEol } from "./unpatched.js";
+import { unpatchedAfterEol } from "./data-update/unpatched.js";
 import { fullRule, verdictReaders } from "./packed/verdict-rules.js";
 /**
  * `check(purlOrName, version, asOf?)`: one answer for a component's lifecycle status.

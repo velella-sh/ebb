@@ -3,6 +3,7 @@
  * to the stable v1 {@link Result} model (#119).
  */
 
+import { unpatchedAfterEol } from "./data-update/unpatched.js";
 import { checkCandidates, orderMatches } from "./check.js";
 import { BUNDLED_ECOSYSTEMS } from "./data-bundle.js";
 import { type ActiveData, getActiveDataSync } from "./data-source.js";
@@ -33,7 +34,7 @@ const eventByLifecycle: Record<LifecycleEvent, ResultEvent> = {
   "end-of-extended-support": "scheduled",
 };
 
-interface ActiveRuleMeta extends Pick<ResultMatch, "noSuccessor" | "migration" | "requires"> {
+interface ActiveRuleMeta extends Pick<ResultMatch, "unpatchedAfterEol" | "noSuccessor" | "migration" | "requires"> {
   reviewedAt: string;
   order: number;
   datePrecision?: "day" | "month";
@@ -65,6 +66,8 @@ function activeRuleMeta(): Map<string, ActiveRuleMeta> {
     for (const rule of rules) {
       const month = endOfLifeMonthFromRule(rule as unknown as { [key: string]: unknown });
       const meta: ActiveRuleMeta = { reviewedAt: rule.provenance.reviewedAt, order, confidence: confidenceOf(rule) };
+      const observation = unpatchedAfterEol(rule);
+      if (observation) meta.unpatchedAfterEol = observation;
       if (month !== undefined) meta.datePrecision = "month";
       if (rule.replacements && rule.replacements.length > 0) meta.replacements = rule.replacements;
       if (rule.noSuccessor) meta.noSuccessor = rule.noSuccessor;
@@ -91,6 +94,9 @@ function toResultMatch(finding: LookupFinding, meta: ActiveRuleMeta, asOf: strin
     sources: finding.sources,
     reviewedAt: meta.reviewedAt,
   };
+  if (meta.unpatchedAfterEol && (!asOf || asOf >= meta.unpatchedAfterEol.observedAt)) {
+    match.unpatchedAfterEol = structuredClone(meta.unpatchedAfterEol);
+  }
   if (meta.confidence !== undefined) match.confidence = meta.confidence;
   if (meta.datePrecision !== undefined) match.datePrecision = meta.datePrecision;
   if (meta.replacements !== undefined) match.replacements = meta.replacements;

@@ -1,6 +1,6 @@
-import { osvLines } from "./data/osv-lines.js";
-import type { RegistryV2Rule } from "./registry.js";
-import type { ResultMatch } from "./result.js";
+import { osvLines } from "../data/osv-lines.js";
+import type { RegistryV2Rule } from "../registry.js";
+import type { ResultMatch } from "../result.js";
 
 /** Bind package observations only to the exact reviewed rule and support window. */
 export function unpatchedAfterEol(rule: RegistryV2Rule, asOf?: string): ResultMatch["unpatchedAfterEol"] {
