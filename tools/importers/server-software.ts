@@ -311,8 +311,6 @@ export const serverImageSource = (image: string, commit: string) =>
     `https://raw.githubusercontent.com/docker-library/official-images/${commit}/library/${image}`,
   );
 
-export const serverPolicySources = [...policies.map(({ source }) => source), sqlBuilds];
-
 export function serverRules(
   url: string,
   body: string,
