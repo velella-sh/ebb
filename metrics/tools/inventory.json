@@ -5043,6 +5043,13 @@
       "oneOff": false
     },
     {
+      "path": "tools/site-data/version-picker.ts",
+      "callers": ["tests/version-picker.test.ts", "tools/site-data/pages.ts"],
+      "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/source-heal/archive.ts",
       "callers": [
         "tests/source-heal/archive.test.ts",

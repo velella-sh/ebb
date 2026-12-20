@@ -18,6 +18,7 @@ import { routeAliases } from "./routes.js";
 import type { RuleRecord } from "./rules.js";
 import { deadlineMonths, releaseTimeline } from "./timeline.js";
 import { compileSiteDataSchema } from "./validate.js";
+import { versionPickerPage } from "./version-picker.js";
 
 type SiteRecord = ComponentRecord | ReleaseLineRecord | RuleRecord;
 
@@ -194,6 +195,7 @@ export async function writeSitePages(options: {
 
   const linesBySlug = new Map(releaseLines.map((line) => [line.slug, line]));
   const comparisons: ReturnType<typeof comparisonPages> = [];
+  const pickers: NonNullable<ReturnType<typeof versionPickerPage>>[] = [];
   const products = components.map((component) => {
     const componentRules = component.rules.map((id) => {
       const rule = recordsById.get(id);
@@ -230,6 +232,14 @@ export async function writeSitePages(options: {
       version,
     );
     comparisons.push(...choices);
+    const picker = versionPickerPage(
+      component,
+      component.rules.flatMap((id) => rulesById.get(id) ?? []),
+      version,
+      asOf,
+    );
+    if (picker) pickers.push(picker);
+    const pickerUrl = picker ? `/ebb/versions/${picker.id}/` : undefined;
     const unmaintained = maintenanceClaims(evidenceFor(component.purl), asOf);
     const comparisonUrl = choices.length ? `/ebb/release-comparisons/${component.slug}/` : undefined;
 
@@ -247,12 +257,14 @@ export async function writeSitePages(options: {
       ruleCount: componentRules.length,
       releaseLines: productLines.map((line) => line.id),
       timeline: timelineLines.length > 0 ? releaseTimeline(timelineLines) : undefined,
+      pickerUrl,
       comparisonUrl,
       ...(unmaintained && { unmaintained: true }),
       claims: {
         ...(unmaintained && { unmaintained }),
         deadline: sourcesOf(first),
         ruleCount: componentRules.map(ruleLink),
+        ...(pickerUrl && { pickerUrl: [{ id: component.id, title: "Choose a version", url: pickerUrl }] }),
         comparisonUrl: comparisonUrl ? [{ id: component.id, title: "Compare release lines", url: comparisonUrl }] : [],
         timeline: timelineLines.flatMap((line) => {
           const reference = {
@@ -334,6 +346,7 @@ export async function writeSitePages(options: {
 
   await mkdir(out, { recursive: true });
   await Promise.all([
+    writeFile(join(out, "version-picker.json"), `${JSON.stringify(pickers)}\n`),
     writeFile(join(out, "readiness.json"), `${JSON.stringify(readinessPages(releaseLines, rules, version, asOf))}\n`),
     writeFile(join(out, "products.json"), `${JSON.stringify(uniqueLabels(products), null, 2)}\n`),
     writeFile(join(out, "release-lines.json"), `${JSON.stringify(uniqueLabels(releaseLines), null, 2)}\n`),
