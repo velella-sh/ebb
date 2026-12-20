@@ -348,18 +348,17 @@
           "Deprecation date"
         ],
         "mode": "major",
-        "standard": 3,
-        "extended": 4,
+        "standard": 4,
         "versionPrefix": "PostgreSQL ",
-        "standardBoundary": "extended-start",
         "url": "https://docs.cloud.google.com/sql/docs/db-versions"
       }
     ],
     "baseline": {
-      "readAt": "2026-12-05",
+      "readAt": "2026-12-20",
       "datedRows": 9,
       "existingRules": 2
-    }
+    },
+    "boundary": "deprecated"
   },
   {
     "vendor": "google",
@@ -376,18 +375,17 @@
           "Deprecation date"
         ],
         "mode": "major-minor",
-        "standard": 3,
-        "extended": 4,
+        "standard": 4,
         "versionPrefix": "MySQL ",
-        "standardBoundary": "extended-start",
         "url": "https://docs.cloud.google.com/sql/docs/db-versions"
       }
     ],
     "baseline": {
-      "readAt": "2026-12-05",
+      "readAt": "2026-12-20",
       "datedRows": 3,
       "existingRules": 1
-    }
+    },
+    "boundary": "deprecated"
   },
   {
     "vendor": "google",
@@ -411,7 +409,7 @@
       }
     ],
     "baseline": {
-      "readAt": "2026-12-05",
+      "readAt": "2026-12-20",
       "datedRows": 15,
       "existingRules": 0
     }
@@ -528,5 +526,201 @@
       "datedRows": 2,
       "existingRules": 1
     }
+  },
+  {
+    "vendor": "aws",
+    "product": "Amazon DocumentDB",
+    "registry": "database",
+    "purl": "pkg:generic/aws-documentdb",
+    "scheme": "intdot",
+    "tables": [
+      {
+        "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/docdb-version-support-dates.html",
+        "headers": [
+          "Engine version",
+          "Release date",
+          "End of standard support",
+          "Start of Extended Support (year 1 pricing)",
+          "Start of Extended Support (year 3 pricing)",
+          "End of Extended Support"
+        ],
+        "mode": "major-minor",
+        "standard": 2,
+        "versionPrefix": "Version ",
+        "extended": 5
+      }
+    ],
+    "baseline": {
+      "readAt": "2026-12-20",
+      "datedRows": 1,
+      "existingRules": 0
+    }
+  },
+  {
+    "vendor": "aws",
+    "product": "Amazon MSK",
+    "registry": "database",
+    "purl": "pkg:generic/aws-msk",
+    "scheme": "intdot",
+    "tables": [
+      {
+        "url": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+        "headers": ["Apache Kafka version", "MSK release date", "End of support date"],
+        "mode": "kafka",
+        "standard": 2
+      }
+    ],
+    "baseline": {
+      "readAt": "2026-12-20",
+      "datedRows": 24,
+      "existingRules": 0
+    }
+  },
+  {
+    "vendor": "aws",
+    "product": "Amazon MQ for ActiveMQ",
+    "registry": "database",
+    "purl": "pkg:generic/aws-mq/activemq",
+    "scheme": "intdot",
+    "tables": [
+      {
+        "url": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/activemq-version-management.html",
+        "headers": ["Apache ActiveMQ version", "End of support on Amazon MQ"],
+        "mode": "major-minor",
+        "standard": 1,
+        "versionPrefix": "ActiveMQ "
+      }
+    ],
+    "baseline": {
+      "readAt": "2026-12-20",
+      "datedRows": 4,
+      "existingRules": 0
+    }
+  },
+  {
+    "vendor": "aws",
+    "product": "Amazon MQ for RabbitMQ",
+    "registry": "database",
+    "purl": "pkg:generic/aws-mq/rabbitmq",
+    "scheme": "intdot",
+    "tables": [
+      {
+        "url": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/rabbitmq-version-support.html",
+        "headers": ["RabbitMQ version", "End of support on Amazon MQ"],
+        "mode": "major-minor",
+        "standard": 1
+      }
+    ],
+    "baseline": {
+      "readAt": "2026-12-20",
+      "datedRows": 2,
+      "existingRules": 0
+    }
+  },
+  {
+    "vendor": "aws",
+    "product": "Amazon Neptune",
+    "registry": "database",
+    "purl": "pkg:generic/aws-neptune",
+    "scheme": "intdot",
+    "tables": [
+      {
+        "url": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+        "headers": [
+          "Version",
+          "Product version",
+          "Major version",
+          "Minor version",
+          "Patch version",
+          "Status",
+          "Released",
+          "End of life",
+          "Upgrade to:"
+        ],
+        "mode": "engine-build",
+        "standard": 7
+      },
+      {
+        "url": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+        "headers": ["Version", "Major version", "Minor version", "Status", "Released", "End of life", "Upgrade to:"],
+        "mode": "engine-build",
+        "standard": 5
+      }
+    ],
+    "baseline": {
+      "readAt": "2026-12-20",
+      "datedRows": 37,
+      "existingRules": 0
+    },
+    "boundary": "end-of-life"
+  },
+  {
+    "vendor": "aws",
+    "product": "Amazon OpenSearch Service",
+    "registry": "database",
+    "purl": "pkg:generic/aws-opensearch/opensearch",
+    "scheme": "intdot",
+    "tables": [
+      {
+        "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
+        "headers": [
+          "Software Version",
+          "End of Standard Support",
+          "Original End of Extended Support",
+          "Updated End of Extended Support"
+        ],
+        "mode": "opensearch",
+        "standard": 1,
+        "versionPrefix": "OpenSearch version",
+        "extended": 3
+      }
+    ],
+    "baseline": {
+      "readAt": "2026-12-20",
+      "datedRows": 5,
+      "existingRules": 0
+    }
+  },
+  {
+    "vendor": "aws",
+    "product": "AWS Glue Spark",
+    "registry": "database",
+    "purl": "pkg:generic/aws-glue/spark",
+    "scheme": "intdot",
+    "tables": [
+      {
+        "url": "https://docs.aws.amazon.com/glue/latest/dg/glue-version-support-policy.html",
+        "headers": ["Type", "Glue version", "End of support", "End of life"],
+        "mode": "glue-spark",
+        "standard": 3
+      }
+    ],
+    "baseline": {
+      "readAt": "2026-12-20",
+      "datedRows": 4,
+      "existingRules": 0
+    },
+    "boundary": "end-of-life"
+  },
+  {
+    "vendor": "heroku",
+    "product": "Heroku Postgres",
+    "registry": "database",
+    "purl": "pkg:generic/heroku-postgres",
+    "scheme": "intdot",
+    "tables": [
+      {
+        "url": "https://devcenter.heroku.com/articles/heroku-postgres-version-support",
+        "headers": ["Version", "Status", "End-Of-Life Date"],
+        "mode": "major",
+        "standard": 2
+      }
+    ],
+    "baseline": {
+      "readAt": "2026-12-20",
+      "datedRows": 3,
+      "existingRules": 0
+    },
+    "boundary": "end-of-life"
   }
 ]

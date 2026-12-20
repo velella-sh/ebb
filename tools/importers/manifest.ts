@@ -70,6 +70,7 @@ const implementations: readonly RegisteredImporter[] = [
   ...(["aws", "google", "azure"] as const).flatMap((vendor) =>
     (["kubernetes", "database"] as const).map((registry) => managedImporter(vendor, registry, managedCalendars)),
   ),
+  managedImporter("heroku", "database", managedCalendars),
   ...distroImporters,
   distroPackagesImporter(distroSelection),
   ...vendorPageImporters,
@@ -261,6 +262,7 @@ const policies: Record<string, Policy> = {
   "managed-google-database": {
     freshnessDays: 30,
   },
+  "managed-heroku-database": { freshnessDays: 30 },
   "managed-google-kubernetes": {
     freshnessDays: 30,
   },

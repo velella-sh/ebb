@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>What is Amazon OpenSearch Service? - Amazon OpenSearch Service</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="what-is" /><meta name="default_state" content="what-is" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.md" title="Markdown version" /><meta name="description" content="Index, manage, search, and visualize large collections of data with Amazon OpenSearch Service." /><meta name="deployment_region" content="IAD" /><meta name="product" content="Amazon OpenSearch Service" /><meta name="guide" content="Developer Guide" /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/opensearch-service/latest/developerguide/what-is.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/opensearch-service/latest/developerguide/what-is.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/opensearch-service/latest/developerguide/what-is.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/opensearch-service/latest/developerguide/what-is.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/opensearch-service/latest/developerguide/what-is.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/opensearch-service/latest/developerguide/what-is.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/opensearch-service/latest/developerguide/what-is.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/opensearch-service/latest/developerguide/what-is.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/opensearch-service/latest/developerguide/what-is.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/opensearch-service/latest/developerguide/what-is.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/opensearch-service/latest/developerguide/what-is.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/opensearch-service/latest/developerguide/what-is.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/opensearch-service/latest/developerguide/what-is.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/opensearch-service/latest/developerguide/what-is.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/opensearch-service/latest/developerguide/what-is.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/opensearch-service/latest/developerguide/what-is.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/opensearch-service/latest/developerguide/what-is.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/opensearch-service/latest/developerguide/what-is.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html" hreflang="x-default" /><meta name="feedback-item" content="OpenSearch" /><meta name="this_doc_product" content="Amazon OpenSearch Service" /><meta name="this_doc_guide" content="Developer Guide" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'opensearch-service'}"></script><meta id="panorama-serviceSubSection" value="Developer Guide" /><meta id="panorama-serviceConsolePage" value="What is Amazon OpenSearch Service?" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="what-is.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>What is Amazon OpenSearch Service? - Amazon OpenSearch Service</title><meta name="pdf" content="/pdfs/opensearch-service/latest/developerguide/opensearch-service-dg.pdf#what-is" /><meta name="rss" content="amazon-opensearch-service-release-notes.rss" /><meta name="forums" content="https://repost.aws/tags/TA6VFzFFY6QQa_KlHRKR-WsA" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=OpenSearch&amp;topic_url=https://docs.aws.amazon.com/en_us/opensearch-service/latest/developerguide/what-is.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/opensearch-service/latest/developerguide/what-is.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/opensearch-service/latest/developerguide/what-is.html" /><meta name="keywords" content="Elasticsearch,Amazon Elasticsearch Service,Amazon ES,Kibana,OpenSearch,Amazon OpenSearch Service,Amazon OpenSearch Serverless,OpenSearch Service,OpenSearch Serverless,OpenSearch Ingestion,Open Distro,OpenSearch Dashboards,Vector search,what-is,opensearch" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "Amazon OpenSearch Service",
+        "item" : "https://docs.aws.amazon.com/opensearch-service/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "Developer Guide",
+        "item" : "https://docs.aws.amazon.com/opensearch-service/latest/developerguide"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "What is Amazon OpenSearch Service?",
+        "item" : "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/opensearch-service/latest/developerguide/opensearch-service-dg.pdf#what-is" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/opensearch-service/index.html">Amazon OpenSearch Service</a><a href="what-is.html">Developer Guide</a></div><div id="page-toc-src"><a href="#what-is-features">Features of Amazon OpenSearch Service</a><a href="#whatis-whentouse">When to use</a><a href="#choosing-version">Supported versions of Elasticsearch and OpenSearch</a><a href="#end-of-support">Standard and extended support</a><a href="#calculating-charges">Calculating extended support charges</a><a href="#pricing">Pricing</a><a href="#billing-usage-reports">Understanding billing and usage reports</a><a href="#related-services">Related services</a></div><awsdocs-doc-page-banner></awsdocs-doc-page-banner><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="what-is">What is Amazon OpenSearch Service?</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>Amazon OpenSearch Service is a managed service that makes it easy to deploy, operate, and scale
+        OpenSearch clusters in the AWS Cloud. An OpenSearch Service domain is synonymous with an OpenSearch cluster. Domains are clusters with the settings, instance types, instance counts, and storage resources that you specify. Amazon OpenSearch Service supports OpenSearch and legacy
+        Elasticsearch OSS (up to 7.10, the final open source version of the software). When you
+        create a domain, you have the option of which search engine to use.</p><p><b><em>OpenSearch</em></b> is a
+        fully open-source search and analytics engine for use cases such as log analytics, real-time
+        application monitoring, and clickstream analysis. For more information, see the <a href="https://opensearch.org/docs/" rel="noopener noreferrer" target="_blank"><span>OpenSearch documentation</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p><p><b><em>Amazon OpenSearch Service</em></b> provisions
+        all the resources for your OpenSearch cluster and launches it. It also automatically
+        detects and replaces failed OpenSearch Service nodes, reducing the overhead associated with self-managed
+        infrastructures. You can scale your cluster with a single API call or a few clicks in the
+        console.</p><div class="mediaobject">
+         
+            <img src="/images/opensearch-service/latest/developerguide/images/whatis.png" class="aws-docs-img-whiteBg aws-docs-img-padding" alt="Data sources flow into OpenSearch Service , which outputs to monitoring, SIEM, and search uses." data-alt-text-source="generated" style="max-width:85%" />
+         
+         
+    </div><p>To get started using OpenSearch Service, you create an OpenSearch Service <em>domain</em>,
+        which is equivalent to an OpenSearch <em>cluster</em>. Each EC2 instance in
+        the cluster acts as one OpenSearch Service node.</p><p>You can use the OpenSearch Service console to set up and configure a domain in minutes. If you prefer
+        programmatic access, you can use the <a href="https://docs.aws.amazon.com/cli/latest/userguide/">AWS CLI</a>, the <a href="http://aws.amazon.com/code" rel="noopener noreferrer" target="_blank"><span>AWS SDKs</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>, or <a href="https://registry.terraform.io/providers/hashicorp/aws/latest/docs/resources/opensearch_domain" rel="noopener noreferrer" target="_blank"><span>Terraform</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+        <h2 id="what-is-features">Features of Amazon OpenSearch Service</h2>
+        <p>OpenSearch Service includes the following features:</p>
+        <p><b>Scale</b></p>
+        <div class="itemizedlist">
+             
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>Numerous configurations of CPU, memory, and storage capacity known as
+                        <em>instance types</em>, including cost-effective Graviton
+                    instances</p>
+            </li><li class="listitem">
+                <p>Supports up to 1002 data nodes</p>
+            </li><li class="listitem">
+                <p>Up to 25 PB of attached storage</p>
+            </li><li class="listitem">
+                <p>Cost-effective <a href="./ultrawarm.html">UltraWarm</a> and <a href="./cold-storage.html">cold storage</a> for read-only data</p>
+            </li></ul></div>
+        <p><b>Security</b></p>
+        <div class="itemizedlist">
+             
+             
+             
+             
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>AWS Identity and Access Management (IAM) access control</p>
+            </li><li class="listitem">
+                <p>Easy integration with Amazon VPC and VPC security groups</p>
+            </li><li class="listitem">
+                <p>Encryption of data at rest and node-to-node encryption</p>
+            </li><li class="listitem">
+                <p>Amazon Cognito, HTTP basic, or SAML authentication for OpenSearch Dashboards</p>
+            </li><li class="listitem">
+                <p>Index-level, document-level, and field-level security</p>
+            </li><li class="listitem">
+                <p>Audit logs</p>
+            </li><li class="listitem">
+                <p>Dashboards multi-tenancy</p>
+            </li></ul></div>
+        <p><b>Stability</b></p>
+        <div class="itemizedlist">
+             
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>Numerous geographical locations for your resources, known as
+                        <em>Regions</em> and <em>Availability
+                    Zones</em></p>
+            </li><li class="listitem">
+                <p>Node allocation across two or three Availability Zones in the same AWS
+                    Region, known as <em>Multi-AZ</em></p>
+            </li><li class="listitem">
+                <p>Dedicated master nodes to offload cluster management tasks</p>
+            </li><li class="listitem">
+                <p>Automated snapshots to back up and restore OpenSearch Service domains</p>
+            </li></ul></div>
+        <p><b>Flexibility</b></p>
+        <div class="itemizedlist">
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>SQL support for integration with business intelligence (BI)
+                    applications</p>
+            </li><li class="listitem">
+                <p>Custom packages to improve search results</p>
+            </li></ul></div>
+        <p><b>Integration with popular services</b></p>
+        <div class="itemizedlist">
+             
+             
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>Data visualization using OpenSearch Dashboards</p>
+            </li><li class="listitem">
+                <p>Integration with Amazon CloudWatch for monitoring OpenSearch Service domain metrics and setting
+                    alarms</p>
+            </li><li class="listitem">
+                <p>Integration with AWS CloudTrail for auditing configuration API calls to OpenSearch Service
+                    domains</p>
+            </li><li class="listitem">
+                <p>Integration with Amazon S3, Amazon Kinesis, and Amazon DynamoDB for loading streaming data into
+                    OpenSearch Service</p>
+            </li><li class="listitem">
+                <p>Alerts from Amazon SNS when your data exceeds certain thresholds</p>
+            </li></ul></div>
+     
+        <h2 id="whatis-whentouse">When to use OpenSearch versus Amazon OpenSearch Service</h2>
+        <p>Use the following table to help you decide whether provisioned Amazon OpenSearch Service or
+            self-managed OpenSearch is the correct choice for you.</p>
+        <div class="table-container"><div class="table-contents"><table id="d0e1"><thead>
+                    <tr>
+                        <th>OpenSearch</th>
+                        <th>Amazon OpenSearch Service</th>
+                    </tr>
+                </thead>
+                    <tr>
+                        <td tabindex="-1">
+                            <div class="itemizedlist">
+                                 
+                                 
+                                 
+                                 
+                                 
+                                 
+                                 
+                            <ul class="itemizedlist"><li class="listitem">
+                                    <p>Your organization is willing to, and has people with the
+                                        correct skills to, manually monitor and maintain
+                                        self-provisioned clusters.</p>
+                                </li><li class="listitem">
+                                    <p>You want full, compile-level control of your code.</p>
+                                </li><li class="listitem">
+                                    <p>Your organization prefers, or uniquely uses, open source
+                                        software.</p>
+                                </li><li class="listitem">
+                                    <p>You have a multi-cloud strategy, requiring technologies
+                                        that aren't vendor-specific.</p>
+                                </li><li class="listitem">
+                                    <p>Your team is capable of addressing any critical production
+                                        issues.</p>
+                                </li><li class="listitem">
+                                    <p>You want the flexibility to use, modify, and extend the
+                                        product however you want.</p>
+                                </li><li class="listitem">
+                                    <p>You want immediate access to new features as soon as
+                                        they’re released.</p>
+                                </li></ul></div>
+                        </td>
+                        <td tabindex="-1">
+                            <div class="itemizedlist">
+                                 
+                                 
+                                 
+                                 
+                                 
+                            <ul class="itemizedlist"><li class="listitem">
+                                    <p>You don’t want to manually manage, monitor, and maintain
+                                        your infrastructure.</p>
+                                </li><li class="listitem">
+                                    <p>You want simple ways to manage growing analytics costs by
+                                        layering your data across storage tiers, taking advantage of
+                                        the durability and low cost of Amazon S3.</p>
+                                </li><li class="listitem">
+                                    <p>You want to take advantage of integrations with other
+                                        AWS services such as DynamoDB, Amazon DocumentDB (with MongoDB
+                                        compatibility), IAM, CloudWatch, and CloudFormation.</p>
+                                </li><li class="listitem">
+                                    <p>You want easy access to assistance from Support for
+                                        preventative maintenance and during production
+                                        issues.</p>
+                                </li><li class="listitem">
+                                    <p>You want to take advantage of features such as
+                                        self-healing, proactive maintenance, resiliency, and
+                                        backups.</p>
+                                </li></ul></div>
+                        </td>
+                    </tr>
+                </table></div></div>
+     
+        <h2 id="choosing-version">Supported versions of Elasticsearch and OpenSearch</h2>
+
+        <p>OpenSearch Service supports the following versions of <b>OpenSearch</b>:</p>
+        <div class="itemizedlist">
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>3.9, 3.7, 3.5, 3.3, 3.1, 2.19, 2.17, 2.15, 2.13, 2.11, 2.9, 2.7, 2.5, 2.3, 1.3, 1.2, 1.1, and
+                    1.0</p>
+            </li></ul></div>
+        <p>OpenSearch Service supports the following versions of legacy <b>Elasticsearch</b>:</p>
+        <div class="itemizedlist">
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p>7.10, 7.9, 7.8, 7.7, 7.4, 7.1, 6.8, 6.7, 6.5, 6.4, 6.3, 6.2, 6.0, 5.6, 5.5,
+                    5.3, 5.1, 2.3, and 1.5</p>
+            </li></ul></div>
+        <p>We recommend upgrading to the latest available OpenSearch version to get the best use
+            of OpenSearch Service, in terms of price-performance, feature richness, and security
+            improvements. For information about upgrade paths, breaking changes, and
+            version-specific considerations, see <a href="./version-migration.html">Upgrading Amazon OpenSearch Service domains</a>.</p>
+     
+        <h2 id="end-of-support">Standard and extended support</h2>
+        <p>AWS provides bug fixes and security updates for versions under standard support. For
+            versions in extended support, AWS offers critical security fixes for at least 12
+            months after standard support ends. Extended support charges apply automatically when a
+            domain runs a version that is no longer under standard support. To avoid these charges,
+            upgrade to a supported version. For running version on Extended Support, you will either
+            be charged, equal to your instance costs (storage costs are not affected), or a flat fee
+            per Normalized Instance Hour (NIH), in addition to the standard instance cost. NIH is
+            computed as a factor of the instance size (e.g. medium, large), and number of instance
+            hours. For versions where the originally published extended support date has passed, and
+            there has been an additional extension to the end of support date, extended support fee
+            will be equal to your instance cost (in addition to the instance cost) and storage costs
+            are not affected. See <a href="#calculating-charges">Calculating extended support charges</a> below for details and
+            examples.</p>
+        <p>The following tables show the end of support schedule for OpenSearch and legacy
+            Elasticsearch versions.</p>
+        <p><b>Elasticsearch versions</b></p>
+        <div class="table-container"><div class="table-contents disable-scroll"><table id="d0e2"><thead>
+                    <tr>
+                        <th>Software Version</th>
+                        <th>End of Standard Support</th>
+                        <th>Original End of Extended Support</th>
+                        <th>Updated End of Extended Support</th>
+                    </tr>
+                </thead>
+                    <tr>
+                        <td tabindex="-1">Elasticsearch versions 1.5 and 2.3</td>
+                        <td tabindex="-1">November 7, 2025</td>
+                        <td tabindex="-1">November 7, 2026</td>
+                        <td tabindex="-1">November 7, 2027</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Elasticsearch versions 5.1 to 5.5</td>
+                        <td tabindex="-1">November 7, 2025</td>
+                        <td tabindex="-1">November 7, 2026</td>
+                        <td tabindex="-1">November 7, 2027</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Elasticsearch version 5.6</td>
+                        <td tabindex="-1">November 7, 2025</td>
+                        <td tabindex="-1">November 7, 2028</td>
+                        <td tabindex="-1">No change</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Elasticsearch versions 6.0 to 6.7</td>
+                        <td tabindex="-1">November 7, 2025</td>
+                        <td tabindex="-1">November 7, 2026</td>
+                        <td tabindex="-1">November 7, 2027</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Elasticsearch version 6.8</td>
+                        <td tabindex="-1">November 7, 2027</td>
+                        <td tabindex="-1">Not announced</td>
+                        <td tabindex="-1">November 7, 2030</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Elasticsearch versions 7.1 to 7.8</td>
+                        <td tabindex="-1">November 7, 2025</td>
+                        <td tabindex="-1">November 7, 2026</td>
+                        <td tabindex="-1">November 7, 2027</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Elasticsearch version 7.9</td>
+                        <td tabindex="-1">November 7, 2027</td>
+                        <td tabindex="-1">Not announced</td>
+                        <td tabindex="-1">November 7, 2028</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Elasticsearch version 7.10</td>
+                        <td tabindex="-1">November 7, 2027</td>
+                        <td tabindex="-1">Not announced</td>
+                        <td tabindex="-1">November 7, 2030</td>
+                    </tr>
+                </table></div></div>
+        <p><b>OpenSearch versions</b></p>
+        <div class="table-container"><div class="table-contents disable-scroll"><table id="d0e3"><thead>
+                    <tr>
+                        <th>Software Version</th>
+                        <th>End of Standard Support</th>
+                        <th>Original End of Extended Support</th>
+                        <th>Updated End of Extended Support</th>
+                    </tr>
+                </thead>
+                    <tr>
+                        <td tabindex="-1">OpenSearch versions 1.0 to 1.2</td>
+                        <td tabindex="-1">November 7, 2025</td>
+                        <td tabindex="-1">November 7, 2026</td>
+                        <td tabindex="-1">November 7, 2027</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">OpenSearch version 1.3</td>
+                        <td tabindex="-1">November 7, 2027</td>
+                        <td tabindex="-1">Not announced</td>
+                        <td tabindex="-1">November 7, 2030</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">OpenSearch versions 2.3 to 2.9</td>
+                        <td tabindex="-1">November 7, 2025</td>
+                        <td tabindex="-1">November 7, 2026</td>
+                        <td tabindex="-1">November 7, 2027</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">OpenSearch version 2.11 to 2.17</td>
+                        <td tabindex="-1">November 7, 2027</td>
+                        <td tabindex="-1">Not announced</td>
+                        <td tabindex="-1">November 7, 2028</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">OpenSearch version 2.19</td>
+                        <td tabindex="-1">November 7, 2027</td>
+                        <td tabindex="-1">Not announced</td>
+                        <td tabindex="-1">November 7, 2030</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">OpenSearch version 3.1 and above</td>
+                        <td tabindex="-1">Not announced</td>
+                        <td tabindex="-1">Not announced</td>
+                        <td tabindex="-1">Not applicable</td>
+                    </tr>
+                </table></div></div>
+        <p>For more information about extended support charges, see the <a href="https://aws.amazon.com/opensearch-service/pricing/#Extended_support_costs" rel="noopener noreferrer" target="_blank"><span>pricing page</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>. For
+            general information about extended support, see the <a href="https://aws.amazon.com/opensearch-service/faqs/#awt-content-topics#ams#c111#extended-support-9" rel="noopener noreferrer" target="_blank"><span>Extended Support FAQ</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+     
+        <h2 id="calculating-charges">Calculating extended support charges</h2>
+        <p>For version you are running on Extended Support, you will be charged a <b>flat fee per Normalized Instance Hour (NIH)</b>, in addition to
+            the standard instance cost. NIH is computed as a factor of the instance size (e.g.
+            medium, large), and number of instance hours. For versions where the originally published
+            extended support date has passed, and there has been an additional extension to the end
+            of support date, extended support fee will be equal to your instance cost (in addition to
+            the instance cost) and storage costs are not affected. Please see below for Extended
+            Support pricing.</p>
+        <p><b>Extended Support charges for Elasticsearch versions 1.5, 2.3,
+                5.1–5.5, 6.0–6.7, 7.1–7.8, OpenSearch versions 1.0–1.2, and OpenSearch versions
+                2.3–2.9 (from November 7, 2026):</b> For these versions, the Extended Support
+            charges are equal to your instance pricing for the extension period. Storage costs are
+            not affected. This extended period gives you additional time to plan and complete your
+            upgrades to the latest OpenSearch versions. <b>Example:</b>
+            If you are running an m7g.medium.search instance priced at $0.068/hr (on-demand) in US
+            East (N. Virginia) for 24 hours, your standard instance cost is $1.632/day
+            ($0.068×24). The Extended Support surcharge for the extension period will be equal to
+            your instance cost ($1.632/day), effectively doubling your instance pricing to
+            ~$3.264/day. Storage costs remain unchanged.</p>
+        <p><b>For Elasticsearch version 5.6 (till November 7,
+                2028)</b> you will be charged the standard Extended Support rate of $0.0065
+            per Normalized Instance Hour (NIH) in US East (N. Virginia). See the <a href="https://aws.amazon.com/opensearch-service/pricing/#Extended_support_costs" rel="noopener noreferrer" target="_blank"><span>pricing
+                page</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a> for exact pricing by Region.</p>
+        <p><b>Extended Support charges for Elasticsearch versions 6.8, 7.9, and
+                7.10, OpenSearch version 1.3, and OpenSearch versions 2.11–2.19 (from November
+                2027):</b> For these versions, you will be charged the standard Extended
+            Support rate of $0.0065 per Normalized Instance Hour (NIH) in US East (N. Virginia). See
+            the <a href="https://aws.amazon.com/opensearch-service/pricing/#Extended_support_costs" rel="noopener noreferrer" target="_blank"><span>pricing page</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a> for rates in other Regions. <b>Example:</b> If you are running an m7g.medium.search instance for 24 hours in
+            US East (N. Virginia), priced at $0.068/hr (on-demand), you will pay $1.632/day
+            ($0.068×24) as the standard instance cost. The Extended Support charge is $0.0065 × 24
+            (instance hours) × 2 (normalization factor for medium) = $0.312/day. Total = $1.944/day
+            ($1.632 + $0.312, excluding storage cost).</p>
+        <p>See the <a href="https://aws.amazon.com/opensearch-service/pricing/#Extended_support_costs" rel="noopener noreferrer" target="_blank"><span>pricing page</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a> for exact pricing by Region.</p>
+        <p>The table below shows the normalization factor for various instance sizes in
+            OpenSearch Service.</p>
+        <div class="table-container"><div class="table-contents disable-scroll"><table id="d0e4"><thead>
+                    <tr>
+                        <th>Instance size</th>
+                        <th>Normalization Factor</th>
+                    </tr>
+                </thead>
+                    <tr>
+                        <td tabindex="-1">nano</td>
+                        <td tabindex="-1">0.25</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">micro</td>
+                        <td tabindex="-1">0.5</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">small</td>
+                        <td tabindex="-1">1</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">medium</td>
+                        <td tabindex="-1">2</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">large</td>
+                        <td tabindex="-1">4</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">xlarge</td>
+                        <td tabindex="-1">8</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">2xlarge</td>
+                        <td tabindex="-1">16</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">4xlarge</td>
+                        <td tabindex="-1">32</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">8xlarge</td>
+                        <td tabindex="-1">64</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">9xlarge</td>
+                        <td tabindex="-1">72</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">10xlarge</td>
+                        <td tabindex="-1">80</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">12xlarge</td>
+                        <td tabindex="-1">96</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">16xlarge</td>
+                        <td tabindex="-1">128</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">18xlarge</td>
+                        <td tabindex="-1">144</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">24xlarge</td>
+                        <td tabindex="-1">192</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">32xlarge</td>
+                        <td tabindex="-1">256</td>
+                    </tr>
+                </table></div></div>
+     
+        <h2 id="pricing">Pricing for Amazon OpenSearch Service</h2>
+        <p>For OpenSearch Service, you pay for each hour of use of an EC2 instance and for the cumulative size
+            of any EBS storage volumes attached to your instances. <a href="https://aws.amazon.com/ec2/pricing/" rel="noopener noreferrer" target="_blank"><span>Standard AWS data transfer charges</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a> also apply.</p>
+        <p>However, some notable data transfer exceptions exist. If a domain uses <a href="./managedomains-multiaz.html">multiple Availability Zones</a>, OpenSearch Service does not
+            bill for traffic between the Availability Zones. Significant data transfer occurs within
+            a domain during shard allocation and rebalancing. OpenSearch Service neither meters nor bills for this
+            traffic. Similarly, OpenSearch Service does not bill for data transfer between <a href="./ultrawarm.html">UltraWarm</a>/<a href="./cold-storage.html">cold</a> nodes
+            and Amazon S3.</p>
+        <p>For full pricing details, see <a href="https://aws.amazon.com/elasticsearch-service/pricing/" rel="noopener noreferrer" target="_blank"><span>Amazon OpenSearch Service pricing</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>. For information about
+            charges incurred during configuration changes, see <a href="./managedomains-configuration-changes.html#managedomains-config-charges">Charges for configuration changes</a>.</p>
+     
+        <h2 id="billing-usage-reports">Understanding billing and usage reports</h2>
+        <p>Amazon OpenSearch Service usage appears in your AWS billing reports with specific usage type codes.
+            Understanding these codes helps you analyze costs across deployment types.</p>
+        <p><b>Usage type codes</b></p>
+        <div class="itemizedlist">
+             
+             
+             
+             
+        <ul class="itemizedlist"><li class="listitem">
+                <p><code class="code">ESInstance</code> – Instance hours for managed OpenSearch Service domains.</p>
+            </li><li class="listitem">
+                <p><code class="code">EBS</code> – EBS storage volumes attached to domain instances.</p>
+            </li><li class="listitem">
+                <p><code class="code">ServerlessOCU</code> – OpenSearch Compute Units consumed by OpenSearch Serverless collections.</p>
+            </li><li class="listitem">
+                <p><code class="code">IngestionOCU</code> – OpenSearch Compute Units consumed by OpenSearch Ingestion pipelines.</p>
+            </li></ul></div>
+        <p><b>Region abbreviations in usage type codes</b></p>
+        <p>Usage type codes are prefixed with a region abbreviation. The following table shows
+            common examples:</p>
+        <div class="table-container"><div class="table-contents disable-scroll"><table id="d0e5"><thead>
+                    <tr>
+                        <th>Abbreviation</th>
+                        <th>Region</th>
+                    </tr>
+                </thead>
+                    <tr>
+                        <td tabindex="-1">USE1</td>
+                        <td tabindex="-1">US East (N. Virginia)</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">USE2</td>
+                        <td tabindex="-1">US East (Ohio)</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">USW1</td>
+                        <td tabindex="-1">US West (N. California)</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">USW2</td>
+                        <td tabindex="-1">US West (Oregon)</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">EUW1</td>
+                        <td tabindex="-1">Europe (Ireland)</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">EUC1</td>
+                        <td tabindex="-1">Europe (Frankfurt)</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">APS1</td>
+                        <td tabindex="-1">Asia Pacific (Singapore)</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">APS2</td>
+                        <td tabindex="-1">Asia Pacific (Sydney)</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">APN1</td>
+                        <td tabindex="-1">Asia Pacific (Tokyo)</td>
+                    </tr>
+                </table></div></div>
+        <p>For example, a usage type of <code class="code">USE1-ESInstance:r6g.large.search</code> represents
+            an <code class="code">r6g.large.search</code> instance hour in US East (N. Virginia). For full
+            details on billing, see <a href="https://aws.amazon.com/elasticsearch-service/pricing/" rel="noopener noreferrer" target="_blank"><span>Amazon OpenSearch Service pricing</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+     
+        <h2 id="related-services">Related services</h2>
+        <p>OpenSearch Service commonly is used with the following services:</p>
+        <div class="variablelist">
+             
+             
+             
+             
+             
+        <dl>
+                <dt><span class="term"><a href="https://docs.aws.amazon.com/cloudwatch/">Amazon CloudWatch</a></span></dt>
+                <dd>
+                    <p>OpenSearch Service domains automatically send metrics to CloudWatch so that you can monitor
+                        domain health and performance. For more information, see <a href="./managedomains-cloudwatchmetrics.html">Monitoring OpenSearch cluster metrics with Amazon CloudWatch</a>.</p>
+                    <p>CloudWatch Logs can also go the other direction. You might configure CloudWatch Logs to stream
+                        data to OpenSearch Service for analysis. To learn more, see <a href="./integrations-cloudwatch.html">Loading streaming data from Amazon CloudWatch</a>.</p>
+                </dd>
+             
+                <dt><span class="term"><a href="https://docs.aws.amazon.com/cloudtrail/">AWS CloudTrail</a></span></dt>
+                <dd>
+                    <p>Use AWS CloudTrail to get a history of the OpenSearch Service configuration API calls and
+                        related events for your account. For more information, see <a href="./managedomains-cloudtrailauditing.html">Monitoring Amazon OpenSearch Service API calls with AWS CloudTrail</a>.</p>
+                </dd>
+             
+                <dt><span class="term"><a href="https://docs.aws.amazon.com/kinesis/">Amazon Kinesis</a></span></dt>
+                <dd>
+                    <p>Kinesis is a managed service for real-time processing of streaming data at a
+                        massive scale. For more information, see <a href="./integrations-kinesis.html">Loading streaming data from Amazon Kinesis Data Streams</a> and <a href="./integrations-fh.html">Loading streaming data from Amazon Data Firehose</a>.</p>
+                </dd>
+             
+                <dt><span class="term"><a href="https://docs.aws.amazon.com/s3/">Amazon S3</a></span></dt>
+                <dd>
+                    <p>Amazon Simple Storage Service (Amazon S3) provides storage for the internet. This guide provides
+                        Lambda sample code for integration with Amazon S3. For more information, see <a href="./integrations-s3-lambda.html">Loading streaming data from Amazon S3</a>.</p>
+                </dd>
+             
+                <dt><span class="term"><a href="https://aws.amazon.com/iam/" rel="noopener noreferrer" target="_blank"><span>AWS IAM</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a></span></dt>
+                <dd>
+                    <p>AWS Identity and Access Management (IAM) is a web service that you can use to manage access to
+                        your OpenSearch Service domains. For more information, see <a href="./ac.html">Identity and Access Management in Amazon OpenSearch Service</a>.</p>
+                </dd>
+            </dl></div>
+        <div class="variablelist">
+             
+             
+             
+        <dl>
+                <dt><span class="term"><a href="https://docs.aws.amazon.com/lambda/">AWS Lambda</a></span></dt>
+                <dd>
+                    <p>AWS Lambda is a compute service that lets you run code without provisioning
+                        or managing servers. This guide provides Lambda sample code to stream data
+                        from DynamoDB, Amazon S3, and Kinesis. For more information, see <a href="./integrations.html">Loading streaming data into Amazon OpenSearch Service</a>.</p>
+                </dd>
+             
+                <dt><span class="term"><a href="https://docs.aws.amazon.com/dynamodb/">Amazon DynamoDB</a></span></dt>
+                <dd>
+                    <p>Amazon DynamoDB is a fully managed NoSQL database service that provides fast and
+                        predictable performance with seamless scalability. To learn more about
+                        streaming data to OpenSearch Service, see <a href="./integrations-dynamodb.html">Loading streaming data from Amazon DynamoDB</a>.</p>
+                </dd>
+             
+                <dt><span class="term"><a href="https://docs.aws.amazon.com/quicksight/">AWS Quick</a></span></dt>
+                <dd>
+                    <p>You can visualize data from OpenSearch Service using Quick dashboards. For more
+                        information, see <a href="https://docs.aws.amazon.com/quicksight/latest/user/connecting-to-es.html">Using Amazon OpenSearch Service with
+                            Quick</a> in the <em>Quick User
+                        Guide</em>.</p>
+                </dd>
+            </dl></div>
+        <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>OpenSearch includes certain Apache-licensed Elasticsearch code from
+                Elasticsearch B.V. and other source code. Elasticsearch B.V. is not the source of
+                that other source code. ELASTICSEARCH is a registered trademark of Elasticsearch
+                B.V.</p></div></div>
+    <awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="next" class="next-link" accesskey="n" href="./setting-up.html">Setting up</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=OpenSearch&amp;topic_url=https://docs.aws.amazon.com/en_us/opensearch-service/latest/developerguide/what-is.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=OpenSearch&amp;topic_url=https://docs.aws.amazon.com/en_us/opensearch-service/latest/developerguide/what-is.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>
