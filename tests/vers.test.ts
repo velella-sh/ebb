@@ -49,6 +49,10 @@ test("passes the VERS canonical parse vectors", async (t) => {
         );
         return;
       }
+      if (vector.test_type === "validate") {
+        assert.equal(normalizeVers(input), vector.expected_output);
+        return;
+      }
       const expected = vector.expected_output as { type: string; constraints: [string, string][] };
       const parsed = parseVers(input);
       assert.equal(parsed.scheme, expected.type);

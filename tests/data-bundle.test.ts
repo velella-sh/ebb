@@ -110,6 +110,7 @@ test("the bundle lists every registry and the SHA map, and matches the published
   assert.deepEqual(
     bundle.manifest.files.map((file) => file.path),
     [
+      "registry/ai-models.json",
       "registry/android.json",
       "registry/ci-images.json",
       "registry/container.json",

@@ -267,7 +267,7 @@ const checkEventByLifecycle: Record<LifecycleEvent, CheckEvent> = {
 const statusPrecedence: readonly CheckEvent[] = lifecycleEventPrecedence.map((event) => checkEventByLifecycle[event]);
 
 /** Schemes whose versions keep `+`, `~`, and epochs that {@link normalizeVersionInput} would remove. */
-const RAW_VERSION_SCHEMES: ReadonlySet<string> = new Set(["pypi", "deb", "rpm", "apk"]);
+const RAW_VERSION_SCHEMES: ReadonlySet<string> = new Set(["pypi", "deb", "rpm", "apk", "lexicographic"]);
 
 /** @internal Match with the rule's scheme, retaining significant PEP 440 local labels and distro revisions. */
 export function ruleMatchesVersion(rule: RegistryV2Rule, version: string, normalizedVersion: string): boolean {

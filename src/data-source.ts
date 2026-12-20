@@ -39,6 +39,7 @@ const LATER_REGISTRIES: Readonly<Record<string, { ecosystem: string; since: stri
   [infrastructureRegistryPath]: { ecosystem: "infrastructure", since: "0.2.2" },
   [distroRegistryPath]: { ecosystem: "distro", since: "0.2.4" },
   [helmChartsRegistryPath]: { ecosystem: "helm-charts", since: "0.2.4" },
+  "registry/ai-models.json": { ecosystem: "ai-models", since: "0.2.9" },
 };
 
 // Deno loads JSR modules over HTTPS. Their packaged registries are importable modules, not local files.
