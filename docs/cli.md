@@ -211,7 +211,10 @@ ebb versions node --as-of 2026-11-15
 ebb versions node --as-of 2026-11-15 --lts-only
 ebb versions python --as-of 2026-11-15 --format markdown
 ebb versions pkg:npm/request --as-of 2026-11-15 --json
+ebb versions pkg:gem/rails --json
 ```
+
+When a publisher or registry has a reviewed release archive, the command includes its [publication history](formats/release-history.v1.md). JSON adds `history`, per-line `latest` values where available, and the optional `versionCommand`. Text and Markdown show the archived lines and the installed-version command.
 
 ### `ebb rules <purl>`
 

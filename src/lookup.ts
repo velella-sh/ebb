@@ -7,10 +7,13 @@ import { normalizePurl, parsePurl, purlIdentity } from "./purl.js";
 import { normalizeProductKey, productNameQuery, productsFromRules, rankProductsForName } from "./product-name.js";
 import type { ProductRecord } from "./product-name.js";
 import { required } from "./required.js";
+import { releaseHistoryFor, type ProductReleaseHistory } from "./release-history.js";
 import { deadlineForVersion, isComponentRule, lifecycleEventPrecedence, validateRegistryV2 } from "./registry.js";
 import type { LifecycleEvent, RegistryV2Rule } from "./registry.js";
 import { compileRulesVers, getCompiledVers } from "./vers/compile.js";
 import { versContains } from "./vers.js";
+
+export type { ProductReleaseHistory, ReleaseHistory, ReleaseHistoryLine } from "./release-history.js";
 
 export const LOOKUP_SCHEMA_VERSION = "ebb.lookup.v1" as const;
 
@@ -38,7 +41,7 @@ export interface LookupFinding {
   sources: EvidenceSource[];
 }
 
-export interface LookupResult {
+export interface LookupResult extends ProductReleaseHistory {
   schemaVersion: typeof LOOKUP_SCHEMA_VERSION;
   query: { name: string; version?: string };
   product: { id: string; purl: string; name: string; ecosystems: string[] };
@@ -213,6 +216,7 @@ export async function lookupProduct(name: string, version?: string): Promise<Loo
     ...(dated.length === 0 ? {} : { deadline: dated.sort()[0] }),
     ...(primary?.replacement === undefined ? {} : { replacement: primary.replacement }),
     findings,
+    ...releaseHistoryFor(purlIdentity(product.purl)),
   };
 }
 

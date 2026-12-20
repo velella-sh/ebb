@@ -6,7 +6,7 @@
   "observedAt": "2026-12-05",
   "officialImages": 141,
   "withVendorPolicy": 27,
-  "withRules": 21,
+  "withRules": 24,
   "endedLinesWithDeclaredTags": 0,
   "endedLinesMissingRules": [],
   "policyImagesWithoutRules": [
@@ -15,16 +15,8 @@
       "reason": "AlmaLinux publishes major security end dates and retires a minor at the next minor release; individual image variants need mapping."
     },
     {
-      "image": "amazoncorretto",
-      "reason": "The vendor support window applies to Corretto majors; JDK image tags need a separate exact mapping."
-    },
-    {
       "image": "amazonlinux",
       "reason": "The documented 2023 end dates depend on standard versus maintenance phases and image generation."
-    },
-    {
-      "image": "eclipse-temurin",
-      "reason": "No declared tag met a linked product rule with a verified release-line end date."
     },
     {
       "image": "fedora",

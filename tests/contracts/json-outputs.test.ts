@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { readFileSync } from "node:fs";
 import { describe, it, test } from "node:test";
 import { Ajv2020, type AnySchema } from "ajv/dist/2020.js";
@@ -14,6 +15,14 @@ import { cliGoldens } from "../../tools/testing/refresh-cli-golden.js";
 import { rpc } from "../../tools/contracts/mcp.js";
 
 const ajv = new Ajv2020({ strict: false, validateFormats: false, allErrors: true });
+for (const name of ["result.v1", "rule.v2", "release-metadata.v1", "release-history.v1", "cli-output.v1"]) {
+  ajv.addSchema(JSON.parse(readFileSync(`schemas/${name}.schema.json`, "utf8")));
+}
+
+function schemaUrl(reference: string): string {
+  const [name, pointer] = reference.split("#");
+  return `https://github.com/velella-sh/ebb/schemas/${name}.schema.json${pointer ? `#${pointer}` : ""}`;
+}
 
 function validateJson(schema: AnySchema, value: unknown, label: string): void {
   const validate = ajv.compile(schema);
@@ -21,13 +30,6 @@ function validateJson(schema: AnySchema, value: unknown, label: string): void {
 }
 
 test("every CLI command with JSON output validates against its named schema", () => {
-  for (const name of ["result.v1", "rule.v2", "cli-output.v1"]) {
-    ajv.addSchema(JSON.parse(readFileSync(`schemas/${name}.schema.json`, "utf8")));
-  }
-  const schemaUrl = (reference: string) => {
-    const [name, pointer] = reference.split("#");
-    return `https://github.com/velella-sh/ebb/schemas/${name}.schema.json${pointer ? `#${pointer}` : ""}`;
-  };
   const contracts = new Map(
     Object.entries(commands).flatMap(([name, command]) => (command.json ? [[name, command.json]] : [])),
   );
@@ -46,6 +48,36 @@ test("every CLI command with JSON output validates against its named schema", ()
     seen.add(command);
   });
   assert.deepEqual(seen, new Set(contracts.keys()));
+});
+
+test("both versions schemas accept installed-version metadata and legacy output", () => {
+  const legacy = { $ref: schemaUrl("cli-output.v1#/$defs/versions") };
+  const profile = { $ref: schemaUrl("cli-output.v1#/$defs/versions-with-history") };
+  for (const [asOf, hasHistory] of [
+    ["2026-12-19", false],
+    ["2026-12-20", true],
+  ] as const) {
+    const result = JSON.parse(
+      execFileSync(process.execPath, ["dist/src/bin.js", "versions", "pkg:gem/rails", "--as-of", asOf, "--json"], {
+        encoding: "utf8",
+      }),
+    );
+    assert.equal(Object.hasOwn(result, "history"), hasHistory);
+    validateJson(legacy, result, asOf);
+    validateJson(profile, result, asOf);
+  }
+  const before = {
+    purl: "pkg:gem/rails",
+    asOf: "2026-12-20",
+    lines: [],
+    recommendation: null,
+    reason: "",
+    complete: false,
+    notes: [],
+    versionCommand: 123,
+  };
+  assert.ok(ajv.compile(legacy)(before));
+  assert.equal(ajv.compile(profile)(before), false);
 });
 
 describe("MCP tool structured output and outputSchema validation", () => {

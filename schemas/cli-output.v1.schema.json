@@ -70,6 +70,27 @@
         "predicted": { "type": "array", "items": { "type": "object" } }
       }
     },
+    "versions-with-history": {
+      "description": "Versions output with optional publication metadata.",
+      "allOf": [
+        { "$ref": "#/$defs/versions" },
+        {
+          "type": "object",
+          "properties": {
+            "history": { "$ref": "release-history.v1.schema.json#/$defs/history" },
+            "versionCommand": { "$ref": "release-history.v1.schema.json#/$defs/versionCommand" },
+            "versionCommandSource": { "$ref": "release-history.v1.schema.json#/$defs/source" },
+            "lines": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": { "latest": { "$ref": "release-history.v1.schema.json#/$defs/version" } }
+              }
+            }
+          }
+        }
+      ]
+    },
     "rules": { "type": "array", "items": { "$ref": "rule.v2.schema.json" } },
     "event": {
       "type": "object", "required": ["ruleId", "purl", "ecosystem", "event", "title", "severity", "deadline", "estimated", "replacement", "sources", "reviewedAt"],

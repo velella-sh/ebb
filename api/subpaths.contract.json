@@ -1196,6 +1196,9 @@
     "./registry/tables/predictions.json": {
       "default": true
     },
+    "./registry/tables/release-history.json": {
+      "default": true
+    },
     "./registry/tables/release-metadata.json": {
       "default": true
     },
@@ -1207,6 +1210,9 @@
     },
     "./registry/terraform.json": {
       "default": true
+    },
+    "./release-history": {
+      "releaseHistoryFor": true
     },
     "./release-metadata": {
       "daysBetween": true,
