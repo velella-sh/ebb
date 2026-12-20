@@ -161,6 +161,7 @@ templates intentionally repeat headings.
 | python.md | Reached from this map · [/python/](/python/) |
 | QUICKSTART.md | Kept in Integrate · [/quickstart/](/quickstart/) |
 | readers.md | Kept in Start · [/readers/](/readers/) |
+| readiness.md | Kept in Start · [/readiness/](/readiness/) |
 | release-comparisons.md | Reached from this map · [/release-comparisons/](/release-comparisons/) |
 | renovate.md | Kept in Integrate · [/renovate/](/renovate/) |
 | unmaintained-evidence.md | Reached from this map · [/unmaintained-evidence/](/unmaintained-evidence/) |
