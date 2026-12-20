@@ -11,6 +11,13 @@
     ]
   },
   {
+    "name": "Legacy Node.js identity resolves the same publication history",
+    "purl": "pkg:generic/nodejs",
+    "asOf": "2026-12-20",
+    "versionCommand": "node --version",
+    "lines": [{ "id": "0.0", "first": "0.0.1", "latest": "0.0.6" }]
+  },
+  {
     "name": "Source history without an installed-version command",
     "purl": "pkg:maven/log4j/log4j",
     "asOf": "2026-12-20",

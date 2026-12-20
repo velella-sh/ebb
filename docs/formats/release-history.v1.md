@@ -23,4 +23,4 @@ The `ebb versions --json` output uses the same optional fields. The CLI output s
 
 Build Ebb, then run `node dist/tools/importers/release-history.js --write` to read the reviewed sources. The importer supports `--captures DIR` for replay from saved HTTP bodies and Git tag lists named in its source configuration. Match `--date YYYY-MM-DD` to the capture day. Review changed line boundaries, tag conventions, and archive gaps against the original sources before committing the table and the [coverage inventory](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/release-history.json). Lifecycle rules use the usual rule evidence gates.
 
-The Go and Python conformance readers consume the same installed CLI vectors as the TypeScript tests. The vectors cover a historical and a current Rails line, a product without a version command, an older reference day, and a legacy product.
+The Go and Python conformance readers consume the same installed CLI vectors as the TypeScript tests. The vectors cover historical and current Rails lines, an Ebb alias for Node.js, a product without a version command, an older reference day, and a legacy product.

@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { findPackageFileSync } from "./package-files.js";
+import { registeredRuleAlias } from "./purl-alias.js";
 import type { ReleaseSource } from "./release-metadata.js";
 
 /** A project release line as recorded by its publisher or package registry. */
@@ -43,7 +44,7 @@ export function releaseHistoryFor(purl: string | null, asOf?: string): ProductRe
       ) as { products: ProductHistoryRow[] }
     ).products.flatMap((row) => row.purls.map((identity) => [identity, row] as const)),
   );
-  const row = products.get(purl);
+  const row = products.get(purl) ?? products.get(registeredRuleAlias(purl) ?? "");
   if (!row) return {};
   const { history, versionCommand, versionCommandSource } = row;
   // The import is a snapshot. Older as-of queries cannot safely infer which version was latest.
