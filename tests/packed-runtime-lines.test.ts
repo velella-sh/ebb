@@ -9,6 +9,21 @@ import { packageTarball } from "./package-tarball.js";
 const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
 const repoRoot = resolve(".");
 
+const services = [
+  ["aws-documentdb", "3.6", "2029-03-30"],
+  ["aws-msk", "3.7.2", "2026-09-01"],
+  ["aws-mq/activemq", "5.18.2", "2027-03-15"],
+  ["aws-mq/rabbitmq", "3.13.2", "2027-06-15"],
+  ["aws-neptune", "1.4.6.1", "2027-03-06"],
+  ["aws-opensearch/opensearch", "2.15", "2027-11-07"],
+  ["aws-glue/spark", "2.0", "2026-04-01"],
+  ["heroku-postgres", "15", "2027-02-28"],
+  ["azure-database-postgresql", "15.2.0", "2027-11-11"],
+  ["azure-database-mysql", "8.0.32", "2027-01-31"],
+  ["google-cloud-sql-postgresql", "15.2.0", "2031-02-01"],
+  ["google-cloud-sql-mysql", "8.0.31", "2029-07-01"],
+] as const;
+
 const consumer = `
 import { check, supportedVersions } from "@velella/ebb";
 import { lookupProduct } from "@velella/ebb/lookup";
@@ -67,6 +82,8 @@ const jvm = {
 
 console.log(JSON.stringify({
   jvm,
+  services: ${JSON.stringify(services)}.map(([name,version,date]) =>
+    check("pkg:generic/"+name,version,{asOf}).matches.find(m=>m.date===date)?.ruleId),
   ltsLine: all.lines.find((line) => line.id === "20.x"),
   plainLine: all.lines.find((line) => line.id === "21.x"),
   legacyLine: all.lines.find((line) => line.id === "19.x"),
@@ -101,6 +118,41 @@ describe("packed package exposes runtime release lines", () => {
         execFileSync(process.execPath, ["consumer.mjs"], { cwd: app, encoding: "utf8" }),
       ) as Record<string, any>;
 
+      const upcoming = (format: string) =>
+        execFileSync(
+          process.execPath,
+          [
+            join(app, "node_modules/@velella/ebb", manifest.bin.ebb),
+            "upcoming",
+            "--ecosystem",
+            "database",
+            "--as-of",
+            "2026-01-01",
+            "--within",
+            "2000d",
+            "--format",
+            format,
+          ],
+          { cwd: app, encoding: "utf8", maxBuffer: 4 * 1024 * 1024 },
+        );
+      const { items } = JSON.parse(upcoming("json"));
+      const events = upcoming("ical").replaceAll("\r\n ", "").split("BEGIN:VEVENT");
+      for (const [index, [name, , date]] of services.entries()) {
+        const id = out.services[index];
+        assert.ok(id, name);
+        assert.ok(
+          items.some((item: { ruleId: string; deadline: string }) => item.ruleId === id && item.deadline === date),
+          id,
+        );
+        assert.ok(
+          events.some(
+            (event) =>
+              event.includes("UID:" + id + "@velella.sh") &&
+              event.includes("DTSTART;VALUE=DATE:" + date.replaceAll("-", "")),
+          ),
+          id,
+        );
+      }
       assert.equal(out.ltsLine.lts, true);
       assert.equal(out.ltsLine.releaseDate, "2023-04-18");
       assert.equal(out.plainLine.releaseDate, "2023-10-17");

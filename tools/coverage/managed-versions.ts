@@ -12,7 +12,7 @@ import {
 } from "../importers/managed-calendars.js";
 import { draftManagedRules } from "../importers/managed-draft.js";
 
-const VENDORS = ["aws", "google", "azure"] as const;
+const VENDORS = ["aws", "google", "azure", "heroku"] as const;
 export async function replayManagedVendor(
   vendor: ManagedVendor,
 ): Promise<{ readAt: string; results: CalendarResult[] }> {
@@ -24,6 +24,7 @@ export async function replayManagedVendor(
 }
 
 export function managedCoverage(result: CalendarResult, readAt: string, rules: readonly RegistryV2Rule[]) {
+  const phase = result.calendar.boundary ?? "standard";
   const current = rules.filter((rule) => rule.purl === result.calendar.purl);
   const { rules: proposals } = draftManagedRules([result], new Date(`${readAt}T00:00:00Z`));
   const covered = proposals.filter((proposal) =>
@@ -31,9 +32,10 @@ export function managedCoverage(result: CalendarResult, readAt: string, rules: r
       (rule) =>
         rule.vers === proposal.vers &&
         rule.deadline === proposal.deadline &&
-        (proposal.event === "end-of-extended-support"
-          ? rule.event === proposal.event
-          : rule.event === "end-of-support" || rule.event === "scheduled-end-of-life"),
+        (rule.event === proposal.event ||
+          (!result.calendar.boundary &&
+            proposal.event !== "end-of-extended-support" &&
+            (rule.event === "end-of-support" || rule.event === "scheduled-end-of-life"))),
     ),
   );
   return {
@@ -41,7 +43,10 @@ export function managedCoverage(result: CalendarResult, readAt: string, rules: r
     product: result.calendar.product,
     purl: result.calendar.purl,
     registry: result.calendar.registry,
-    sources: [...new Set(result.calendar.tables.map((table) => table.url))].map((url) => ({ url, readAt })),
+    sources: [...new Set(result.calendar.tables.map((table) => table.url))].map((url) => ({
+      url,
+      readAt: result.calendar.baseline.readAt,
+    })),
     recordedRows: result.rows.length,
     datedRows: result.rows.filter((row) => row.standard || row.extended).length,
     existingRules: current.length,
@@ -53,13 +58,13 @@ export function managedCoverage(result: CalendarResult, readAt: string, rules: r
             rule.vers === row.vers &&
             rule.deadline === (rule.event === "end-of-extended-support" ? row.extended : row.standard),
         )
-        .map((rule) => (rule.event === "end-of-extended-support" ? "extended" : "standard"));
+        .map((rule) => (rule.event === "end-of-extended-support" ? "extended" : phase));
       const uncovered =
-        (row.standard && !coveredPhases.includes("standard")) || (row.extended && !coveredPhases.includes("extended"));
+        (row.standard && !coveredPhases.includes(phase)) || (row.extended && !coveredPhases.includes("extended"));
       return {
         version: row.version,
         source: row.url,
-        ...(row.standardText !== undefined && { standard: row.standardText }),
+        ...(row.standardText !== undefined && { [phase]: row.standardText }),
         ...(row.extendedText !== undefined && { extended: row.extendedText }),
         ...(row.extendedReason && { extendedReason: row.extendedReason }),
         coveredPhases,

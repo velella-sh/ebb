@@ -22,6 +22,8 @@ export function draftManagedRules(results: readonly CalendarResult[], now: Date)
   const afterYear = isoDate(nextYear);
 
   for (const { calendar, rows } of results) {
+    const defaults = rows.filter((row) => row.recommended && row.vers && (!row.standard || row.standard > today));
+    const target = defaults.length === 1 ? defaults[0] : undefined;
     for (const row of rows) {
       const prefix = `${calendar.product} ${row.version}`;
       if (row.reason || !row.vers) {
@@ -33,15 +35,25 @@ export function draftManagedRules(results: readonly CalendarResult[], now: Date)
         const deadline = row[phase];
         if (!deadline || (phase === "extended" && row.extendedReason)) continue;
         const minimum = row.vers.includes("/>=") ? row.vers.split(">=")[1]!.split("|")[0]! : row.vers.split("/")[1]!;
-        const label = phase === "standard" ? "standard support" : "extended support";
+        const label =
+          phase === "extended"
+            ? "extended support"
+            : calendar.boundary === "deprecated"
+              ? "deprecation"
+              : calendar.boundary === "end-of-life"
+                ? "end of life"
+                : "standard support";
+        const boundary = calendar.boundary ? label : "end of " + label;
         const event =
           phase === "extended"
             ? "end-of-extended-support"
-            : deadline > today
-              ? "scheduled-end-of-life"
-              : "end-of-support";
+            : calendar.boundary === "deprecated"
+              ? "deprecated"
+              : deadline > today
+                ? "scheduled-end-of-life"
+                : (calendar.boundary ?? "end-of-support");
         const replacement = phase === "standard" ? nextSupportedLine(rows, row, today, afterYear) : undefined;
-        const id = `${calendar.registry}.managed.${calendar.purl.replace("pkg:generic/", "").replaceAll("/", ".")}.${minimum}.${phase}`;
+        const id = `${calendar.registry}.managed.${calendar.purl.replace("pkg:generic/", "").replaceAll("/", ".")}.${minimum}.${phase === "standard" ? (calendar.boundary ?? phase) : phase}`;
         const source = { title: `${calendar.product} calendar, ${row.version}: ${label}`, url: row.url };
         const earlier = rules.get(id);
         if (earlier) {
@@ -56,13 +68,25 @@ export function draftManagedRules(results: readonly CalendarResult[], now: Date)
           purl: calendar.purl,
           vers: row.vers,
           event,
-          title: `${prefix} reaches the end of ${label}`,
-          summary: `${calendar.product} lists ${deadline} as the ${label} boundary for ${row.version}.`,
+          title: `${prefix} reaches ${calendar.boundary ? boundary : "the " + boundary}`,
+          summary: `${calendar.product} lists ${deadline} as the ${calendar.boundary ? boundary : label + " boundary"} for ${row.version}.`,
           severity: deadline > today || phase === "extended" ? "low" : "high",
           deadline,
           sources: [source],
           confidence: "likely",
           confidenceNote: "The provider calendar supplies the date. Corroboration is pending.",
+          ...(target?.vers &&
+            target.vers !== row.vers && {
+              replacements: [
+                {
+                  purl: calendar.purl,
+                  vers: target.vers,
+                  name: calendar.product + " " + target.version,
+                  kind: "upgrade" as const,
+                  note: "Check the provider's required intermediate upgrades before migrating.",
+                },
+              ],
+            }),
           ...(replacement && { replacement: `Plan an upgrade to ${calendar.product} ${replacement.version}.` }),
         });
       }
