@@ -361,6 +361,7 @@ test("signed site data verifies the pinned bundle, builds deterministic records 
     "rules.json",
     "deadline-months.json",
     "comparisons.json",
+    "version-picker.json",
     "readiness.json",
     "explorer.json",
   ]) {
@@ -414,6 +415,20 @@ test("signed site data verifies the pinned bundle, builds deterministic records 
       assert.ok(html.includes(page.osvSource));
       assert.equal(page.claims.unpatchedCount.length, page.unpatchedCount);
       for (const claim of page.claims.unpatchedCount) assert.ok(html.includes(`href="${claim.url}"`));
+    }
+  }
+
+  const pickers = JSON.parse(await readFile(join(first, "version-picker.json"), "utf8"));
+  assert.ok(pickers.length > 0);
+  for (const page of pickers) {
+    assert.equal(page.asOf, asOf);
+    assert.equal(page.dataVersion, version);
+    assert.equal(products.find(({ slug }: Product) => slug === page.id)?.pickerUrl, `/ebb/versions/${page.id}/`);
+    if (htmlDir) {
+      const html = await readFile(join(htmlDir, "versions", page.id, "index.html"), "utf8");
+      for (const value of [page.reason, asOf, version, ...page.options.map(({ id }: { id: string }) => id)]) {
+        assert.ok(html.includes(value), `${page.id} missing ${value}`);
+      }
     }
   }
 

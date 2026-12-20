@@ -33,6 +33,35 @@ export async function verifyRegistry(rule: Rule, read: Read): Promise<Verdict | 
   const compare = (range: string, successor?: string, event = "deprecated"): Verdict =>
     rule.event === event && rule.vers === range && rule.replacement === successor ? "agree" : "disagree";
   switch (owner) {
+    case "security-md-lines": {
+      // Independent transcription of the reviewed rows, separate from the importer parser.
+      const sample = new Map<string, readonly [string, string, string, string]>([
+        [
+          "https://raw.githubusercontent.com/protobufjs/protobuf.js/798b4c942cca81a7ae0a2694f28ecd2985d386c9/SECURITY.md",
+          ["protobufjs", "< 7", "❌", "vers:npm/<7.0.0"],
+        ],
+        [
+          "https://raw.githubusercontent.com/socketio/socket.io/c239eb5d8945cee40a696a26e4aca00016f9565f/SECURITY.md",
+          ["socket.io", "< 2.4.0", ":x:", "vers:npm/<2.4.0"],
+        ],
+      ] as const);
+      const expected = sample.get(source);
+      if (!expected) return "unverified";
+      const [pkg, label, marker, vers] = expected;
+      const section = (await read(source)).split("## Supported Versions")[1]?.split("\n## ")[0];
+      if (!section) return "unverified";
+      const found = section.split("\n").some(
+        (line) =>
+          line
+            .split("|")
+            .map((cell) => cell.trim())
+            .join("|") ===
+          "|" + label + "|" + marker + "|",
+      );
+      return found && rule.purl === "pkg:npm/" + pkg && !rule.deadline
+        ? compare(vers, undefined, "end-of-support")
+        : "disagree";
+    }
     case "npm-deprecated":
     case "npm-deprecated-versions": {
       const data = JSON.parse(await read("https://registry.yarnpkg.com/" + name.replaceAll("/", "%2f")));

@@ -2931,6 +2931,17 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/security-md.ts",
+      "callers": [
+        "tests/importers/security-md.test.ts",
+        "tools/importers/manifest.ts",
+        "tools/rule-checks/machine/claim.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/selection/actions-top.ts",
       "callers": [
         ".github/workflows/actions-top.yml",
@@ -5061,6 +5072,13 @@
         "tools/site-data/index.ts",
         "tools/site-data/pages.ts"
       ],
+      "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/version-picker.ts",
+      "callers": ["tests/version-picker.test.ts", "tools/site-data/pages.ts"],
       "folder": "tools/site-data",
       "unused": false,
       "oneOff": false

@@ -17,6 +17,10 @@ record:
       label: Signed data version
 ---
 
+:::if{field=pickerUrl}
+:evidence[pickerUrl]
+:::
+
 :::if{field=deadline}
 ## Earliest recorded deadline
 
