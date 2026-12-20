@@ -164,6 +164,7 @@ templates intentionally repeat headings.
 | QUICKSTART.md | Kept in Integrate · [/quickstart/](/quickstart/) |
 | readers.md | Kept in Start · [/readers/](/readers/) |
 | readiness.md | Kept in Start · [/readiness/](/readiness/) |
+| unpatched-after-eol.md | Linked from measured release lines · [/unpatched-after-eol/](/unpatched-after-eol/) |
 | release-comparisons.md | Reached from this map · [/release-comparisons/](/release-comparisons/) |
 | renovate.md | Kept in Integrate · [/renovate/](/renovate/) |
 | unmaintained-evidence.md | Reached from this map · [/unmaintained-evidence/](/unmaintained-evidence/) |

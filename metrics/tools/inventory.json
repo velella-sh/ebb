@@ -2470,6 +2470,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/osv-lines.ts",
+      "callers": [
+        ".github/workflows/schedule.yml",
+        "tests/importers/osv-lines.test.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/osv.ts",
       "callers": [
         "tests/importers/osv.test.ts",

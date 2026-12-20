@@ -1,3 +1,4 @@
+import { unpatchedAfterEol } from "./data-update/unpatched.js";
 import { checkRuntimeSupport, loadedRuntimeSupport, type RuntimeSupport } from "./data-update/runtime-support.js";
 /**
  * `createEbb({ ecosystems })`: factory to create a scoped Ebb instance
@@ -122,6 +123,8 @@ function toCheckMatch(rule: RegistryV2Rule, version: string, asOf: string | unde
     reviewedAt: rule.provenance.reviewedAt,
     confidence: confidenceOf(rule),
   };
+  const observation = unpatchedAfterEol(rule, asOf);
+  if (observation) match.unpatchedAfterEol = observation;
   if (rule.replacements && rule.replacements.length > 0) {
     match.replacements = rule.replacements;
   }
