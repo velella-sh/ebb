@@ -3,24 +3,34 @@
     "schemaVersion": "ebb.image-variants.v1",
     "snapshot": {
       "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
-      "accessedAt": "2026-12-19",
+      "accessedAt": "2026-12-20",
       "files": {
+        "library/almalinux": "16ff63473b8abfa95207d07b116d065feab8ace8631d361514bd7e9e1269810e",
         "library/alpine": "929b54c58dc1ef24f9b2395c77af39cd1e1c83cdc52b3cef3fafd48cb07d5077",
+        "library/amazoncorretto": "e24d9dbf2b537c1396862218cc3141b44302277f7bfb68248123608c76f9209a",
+        "library/azul-zulu": "3c812ba92c611f9f4187d5bbcc67e2a23cf681254dc5134b02140275251e4cee",
         "library/caddy": "3bc1d02726426c8383162e63e8f2b23b908629d18e1623893c459de81bb755ba",
+        "library/cassandra": "28309481ce3cbe850caebac0a90e3117671e1b24429de0cbbf76a5af18221c8d",
         "library/clickhouse": "b894caf725a26713f448b24521653ca295674fadf75590e609eaa3d4357b8313",
         "library/couchbase": "f2673fd0f251ff021fdd3ea28a97264a7bbdb9b6e05656a24ef7a1848b2c4651",
         "library/couchdb": "86ea2b4abad018233eb2e6fc55982e059b8dfae2bef06b32e29e46fcc54ef702",
         "library/debian": "86e3812e4580a5ae4a938e222f01b9f050e97851624d514fd34ed416d8043dc3",
         "library/drupal": "ef9031ee8cdc03241837d79e32c3b6435ed306d321dfb3615c86c1cf0af7cf97",
+        "library/eclipse-temurin": "2f4a0a97ad8b079ab9ccb39eef3565df5542aeb1131e88385a183fe2f3f8c00a",
+        "library/elasticsearch": "0ceb2bc579845fd6cdaa80a42d5bfd2a248d1fb67c3bd8c653d03f96ca480f87",
+        "library/fedora": "550868ba0eff29539a6f490bbc9f3cdf783385ea40f572e1a73d93bfac04c2bc",
         "library/golang": "2a004f04772cea529e749ee7d09f2d9ecc9b3f6b3fa5e95172ff54b78bd85cc5",
         "library/mariadb": "792272c9d992528e7d4e4103d85aef76e3308a7aa2f036a98fcdc3951a1daa4c",
         "library/mysql": "1ebc3ca7139c2d3d0c3c32b9f10687fce774968e523958f7a104d65f9538e2d7",
         "library/node": "027654e5d3c6e8f7f96c0c0e62affa37206ac94b6131791e21f529eea88a3b68",
+        "library/oraclelinux": "74015173a63218bf57dd1d014c7d79d2d8e11327dffaebd4f0a7537638e8ccd4",
         "library/php": "a16fe719caa1c51de877eda96a7507398219a8f8778fa5825051cb09004cb4d0",
         "library/phpmyadmin": "a358b36cb9e60cb9f164ba9336f1d766c2f494a05cc60807ff4e61ef3c54d6c5",
         "library/postgres": "bfbbbaf88be0d5040ad4109bbf3037c0d0ef84177ec5e7a8a96959436e33e554",
         "library/python": "e9cb6edbdd9e10dd9e151b3084f228ef96fba769bec10085d00bea75b47c14ff",
+        "library/rabbitmq": "ca797890685498a3ebba37c64b81b46dcb09aeec03361cb0c6cc4d608bd4e8e7",
         "library/redis": "9800b0cdb7772ca6a1b062b5fad47018c3d266f34d951239cc20c354a872f43b",
+        "library/rockylinux": "dad7124ff4f533ba857538e88742a3de6e5ca818535143701bc83e36ddb1c29c",
         "library/ruby": "9c74c52e123a642d00a8b1005144506d042e1f9e9f8cba5224252f9dcb35aa3b",
         "library/tomcat": "60946cc16fac7d82459ec7bad66918faf502f24556c581db021d2f48e91f3741",
         "library/traefik": "019fb45d46c4c7c969f935208de904a845ff4344c410c8f0b779d80d861b1a6a",
@@ -29,6 +39,454 @@
       }
     },
     "rows": [
+      {
+        "imagePurl": "pkg:docker/library/almalinux",
+        "tag": "10",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "i386",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "almalinux",
+          "version": "10.3",
+          "codename": null,
+          "purl": "pkg:generic/almalinux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/almalinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/almalinux",
+        "tag": "10-minimal",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "i386",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "almalinux",
+          "version": "10.3",
+          "codename": null,
+          "purl": "pkg:generic/almalinux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/almalinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/almalinux",
+        "tag": "10.3",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "i386",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "almalinux",
+          "version": "10.3",
+          "codename": null,
+          "purl": "pkg:generic/almalinux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/almalinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/almalinux",
+        "tag": "10.3-20261116",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "i386",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "almalinux",
+          "version": "10.3",
+          "codename": null,
+          "purl": "pkg:generic/almalinux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/almalinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/almalinux",
+        "tag": "10.3-minimal",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "i386",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "almalinux",
+          "version": "10.3",
+          "codename": null,
+          "purl": "pkg:generic/almalinux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/almalinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/almalinux",
+        "tag": "10.3-minimal-20261116",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "i386",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "almalinux",
+          "version": "10.3",
+          "codename": null,
+          "purl": "pkg:generic/almalinux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/almalinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/almalinux",
+        "tag": "8",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "almalinux",
+          "version": "8.10",
+          "codename": null,
+          "purl": "pkg:generic/almalinux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/almalinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/almalinux",
+        "tag": "8-minimal",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "almalinux",
+          "version": "8.10",
+          "codename": null,
+          "purl": "pkg:generic/almalinux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/almalinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/almalinux",
+        "tag": "8.10",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "almalinux",
+          "version": "8.10",
+          "codename": null,
+          "purl": "pkg:generic/almalinux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/almalinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/almalinux",
+        "tag": "8.10-20261114",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "almalinux",
+          "version": "8.10",
+          "codename": null,
+          "purl": "pkg:generic/almalinux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/almalinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/almalinux",
+        "tag": "8.10-minimal",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "almalinux",
+          "version": "8.10",
+          "codename": null,
+          "purl": "pkg:generic/almalinux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/almalinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/almalinux",
+        "tag": "8.10-minimal-20261114",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "almalinux",
+          "version": "8.10",
+          "codename": null,
+          "purl": "pkg:generic/almalinux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/almalinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/almalinux",
+        "tag": "9",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "almalinux",
+          "version": "9.9",
+          "codename": null,
+          "purl": "pkg:generic/almalinux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/almalinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/almalinux",
+        "tag": "9-minimal",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "almalinux",
+          "version": "9.9",
+          "codename": null,
+          "purl": "pkg:generic/almalinux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/almalinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/almalinux",
+        "tag": "9.9",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "almalinux",
+          "version": "9.9",
+          "codename": null,
+          "purl": "pkg:generic/almalinux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/almalinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/almalinux",
+        "tag": "9.9-20261116",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "almalinux",
+          "version": "9.9",
+          "codename": null,
+          "purl": "pkg:generic/almalinux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/almalinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/almalinux",
+        "tag": "9.9-minimal",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "almalinux",
+          "version": "9.9",
+          "codename": null,
+          "purl": "pkg:generic/almalinux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/almalinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/almalinux",
+        "tag": "9.9-minimal-20261116",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "almalinux",
+          "version": "9.9",
+          "codename": null,
+          "purl": "pkg:generic/almalinux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/almalinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/almalinux",
+        "tag": "latest",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "i386",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "almalinux",
+          "version": "10.3",
+          "codename": null,
+          "purl": "pkg:generic/almalinux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/almalinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/almalinux",
+        "tag": "minimal",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "i386",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "almalinux",
+          "version": "10.3",
+          "codename": null,
+          "purl": "pkg:generic/almalinux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/almalinux"
+        }
+      },
       {
         "imagePurl": "pkg:docker/library/alpine",
         "tag": "3",
@@ -8530,6 +8988,2010 @@
         }
       },
       {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "11-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "11-jdk-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "11-jdk-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "11-jdk-resolute",
+        "sharedTags": [
+          "11",
+          "11-jdk",
+          "11.0.33.1_1-jdk"
+        ],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "11-jre-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "11-jre-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "11-jre-resolute",
+        "sharedTags": [
+          "11-jre",
+          "11.0.33.1_1-jre"
+        ],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "11-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "11-resolute",
+        "sharedTags": [
+          "11",
+          "11-jdk",
+          "11.0.33.1_1-jdk"
+        ],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "11.0.33.1_1-jdk-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "11.0.33.1_1-jdk-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "11.0.33.1_1-jdk-resolute",
+        "sharedTags": [
+          "11",
+          "11-jdk",
+          "11.0.33.1_1-jdk"
+        ],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "11.0.33.1_1-jre-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "11.0.33.1_1-jre-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "11.0.33.1_1-jre-resolute",
+        "sharedTags": [
+          "11-jre",
+          "11.0.33.1_1-jre"
+        ],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "17-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "17-jdk-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "17-jdk-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "riscv64",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "17-jdk-resolute",
+        "sharedTags": [
+          "17",
+          "17-jdk",
+          "17.0.21.1_2-jdk"
+        ],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "17-jre-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "17-jre-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "riscv64",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "17-jre-resolute",
+        "sharedTags": [
+          "17-jre",
+          "17.0.21.1_2-jre"
+        ],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "17-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "riscv64",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "17-resolute",
+        "sharedTags": [
+          "17",
+          "17-jdk",
+          "17.0.21.1_2-jdk"
+        ],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "17.0.21.1_2-jdk-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "17.0.21.1_2-jdk-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "riscv64",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "17.0.21.1_2-jdk-resolute",
+        "sharedTags": [
+          "17",
+          "17-jdk",
+          "17.0.21.1_2-jdk"
+        ],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "17.0.21.1_2-jre-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "17.0.21.1_2-jre-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "riscv64",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "17.0.21.1_2-jre-resolute",
+        "sharedTags": [
+          "17-jre",
+          "17.0.21.1_2-jre"
+        ],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "21-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "21-jdk-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "21-jdk-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "riscv64",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "21-jdk-resolute",
+        "sharedTags": [
+          "21",
+          "21-jdk",
+          "21.0.13.1_2-jdk"
+        ],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "21-jre-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "21-jre-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "riscv64",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "21-jre-resolute",
+        "sharedTags": [
+          "21-jre",
+          "21.0.13.1_2-jre"
+        ],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "21-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "riscv64",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "21-resolute",
+        "sharedTags": [
+          "21",
+          "21-jdk",
+          "21.0.13.1_2-jdk"
+        ],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "21.0.13.1_2-jdk-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "21.0.13.1_2-jdk-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "riscv64",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "21.0.13.1_2-jdk-resolute",
+        "sharedTags": [
+          "21",
+          "21-jdk",
+          "21.0.13.1_2-jdk"
+        ],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "21.0.13.1_2-jre-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "21.0.13.1_2-jre-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "riscv64",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "21.0.13.1_2-jre-resolute",
+        "sharedTags": [
+          "21-jre",
+          "21.0.13.1_2-jre"
+        ],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "25-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "25-jdk-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "25-jdk-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "riscv64",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "25-jdk-resolute",
+        "sharedTags": [
+          "25",
+          "25-jdk",
+          "25.0.5.1_2-jdk",
+          "latest"
+        ],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "25-jre-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "25-jre-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "riscv64",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "25-jre-resolute",
+        "sharedTags": [
+          "25-jre",
+          "25.0.5.1_2-jre"
+        ],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "25-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "riscv64",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "25-resolute",
+        "sharedTags": [
+          "25",
+          "25-jdk",
+          "25.0.5.1_2-jdk",
+          "latest"
+        ],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "25.0.5.1_2-jdk-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "25.0.5.1_2-jdk-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "riscv64",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "25.0.5.1_2-jdk-resolute",
+        "sharedTags": [
+          "25",
+          "25-jdk",
+          "25.0.5.1_2-jdk",
+          "latest"
+        ],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "25.0.5.1_2-jre-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "25.0.5.1_2-jre-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "riscv64",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "25.0.5.1_2-jre-resolute",
+        "sharedTags": [
+          "25-jre",
+          "25.0.5.1_2-jre"
+        ],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "27-jdk-resolute",
+        "sharedTags": [
+          "27",
+          "27-jdk",
+          "27.0.1.1_4-jdk"
+        ],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "27-jre-resolute",
+        "sharedTags": [
+          "27-jre",
+          "27.0.1.1_4-jre"
+        ],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "27-resolute",
+        "sharedTags": [
+          "27",
+          "27-jdk",
+          "27.0.1.1_4-jdk"
+        ],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "27.0.1.1_4-jdk-resolute",
+        "sharedTags": [
+          "27",
+          "27-jdk",
+          "27.0.1.1_4-jdk"
+        ],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "27.0.1.1_4-jre-resolute",
+        "sharedTags": [
+          "27-jre",
+          "27.0.1.1_4-jre"
+        ],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "8-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "8-jdk-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "8-jdk-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "8-jdk-resolute",
+        "sharedTags": [
+          "8",
+          "8-jdk",
+          "8u514-b01-jdk"
+        ],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "8-jre-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "8-jre-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "8-jre-resolute",
+        "sharedTags": [
+          "8-jre",
+          "8u514-b01-jre"
+        ],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "8-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "8-resolute",
+        "sharedTags": [
+          "8",
+          "8-jdk",
+          "8u514-b01-jdk"
+        ],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "8u514-b01-jdk-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "8u514-b01-jdk-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "8u514-b01-jdk-resolute",
+        "sharedTags": [
+          "8",
+          "8-jdk",
+          "8u514-b01-jdk"
+        ],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "8u514-b01-jre-jammy",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "22.04",
+          "codename": "jammy",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "8u514-b01-jre-noble",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "24.04",
+          "codename": "noble",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/eclipse-temurin",
+        "tag": "8u514-b01-jre-resolute",
+        "sharedTags": [
+          "8-jre",
+          "8u514-b01-jre"
+        ],
+        "architectures": [
+          "amd64",
+          "arm32v7",
+          "arm64v8",
+          "ppc64le"
+        ],
+        "baseOs": {
+          "family": "ubuntu",
+          "version": "26.04",
+          "codename": "resolute",
+          "purl": "pkg:generic/ubuntu"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/eclipse-temurin"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/fedora",
+        "tag": "43",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "fedora",
+          "version": "43",
+          "codename": null,
+          "purl": "pkg:generic/fedora"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/fedora"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/fedora",
+        "tag": "44",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "fedora",
+          "version": "44",
+          "codename": null,
+          "purl": "pkg:generic/fedora"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/fedora"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/fedora",
+        "tag": "45",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "fedora",
+          "version": "45",
+          "codename": null,
+          "purl": "pkg:generic/fedora"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/fedora"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/fedora",
+        "tag": "latest",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "fedora",
+          "version": "45",
+          "codename": null,
+          "purl": "pkg:generic/fedora"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/fedora"
+        }
+      },
+      {
         "imagePurl": "pkg:docker/library/golang",
         "tag": "1-alpine",
         "sharedTags": [],
@@ -12975,6 +15437,266 @@
           "repository": "https://github.com/docker-library/official-images",
           "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
           "path": "library/node"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/oraclelinux",
+        "tag": "10",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8"
+        ],
+        "baseOs": {
+          "family": "oracle-linux",
+          "version": "10",
+          "codename": null,
+          "purl": "pkg:generic/oracle-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/oraclelinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/oraclelinux",
+        "tag": "10-slim",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8"
+        ],
+        "baseOs": {
+          "family": "oracle-linux",
+          "version": "10",
+          "codename": null,
+          "purl": "pkg:generic/oracle-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/oraclelinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/oraclelinux",
+        "tag": "7",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8"
+        ],
+        "baseOs": {
+          "family": "oracle-linux",
+          "version": "7",
+          "codename": null,
+          "purl": "pkg:generic/oracle-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/oraclelinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/oraclelinux",
+        "tag": "7-slim",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8"
+        ],
+        "baseOs": {
+          "family": "oracle-linux",
+          "version": "7",
+          "codename": null,
+          "purl": "pkg:generic/oracle-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/oraclelinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/oraclelinux",
+        "tag": "7-slim-fips",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8"
+        ],
+        "baseOs": {
+          "family": "oracle-linux",
+          "version": "7",
+          "codename": null,
+          "purl": "pkg:generic/oracle-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/oraclelinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/oraclelinux",
+        "tag": "7.9",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8"
+        ],
+        "baseOs": {
+          "family": "oracle-linux",
+          "version": "7",
+          "codename": null,
+          "purl": "pkg:generic/oracle-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/oraclelinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/oraclelinux",
+        "tag": "8",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8"
+        ],
+        "baseOs": {
+          "family": "oracle-linux",
+          "version": "8",
+          "codename": null,
+          "purl": "pkg:generic/oracle-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/oraclelinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/oraclelinux",
+        "tag": "8-slim",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8"
+        ],
+        "baseOs": {
+          "family": "oracle-linux",
+          "version": "8",
+          "codename": null,
+          "purl": "pkg:generic/oracle-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/oraclelinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/oraclelinux",
+        "tag": "8-slim-fips",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8"
+        ],
+        "baseOs": {
+          "family": "oracle-linux",
+          "version": "8",
+          "codename": null,
+          "purl": "pkg:generic/oracle-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/oraclelinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/oraclelinux",
+        "tag": "8.10",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8"
+        ],
+        "baseOs": {
+          "family": "oracle-linux",
+          "version": "8",
+          "codename": null,
+          "purl": "pkg:generic/oracle-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/oraclelinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/oraclelinux",
+        "tag": "9",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8"
+        ],
+        "baseOs": {
+          "family": "oracle-linux",
+          "version": "9",
+          "codename": null,
+          "purl": "pkg:generic/oracle-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/oraclelinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/oraclelinux",
+        "tag": "9-slim",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8"
+        ],
+        "baseOs": {
+          "family": "oracle-linux",
+          "version": "9",
+          "codename": null,
+          "purl": "pkg:generic/oracle-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/oraclelinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/oraclelinux",
+        "tag": "9-slim-fips",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8"
+        ],
+        "baseOs": {
+          "family": "oracle-linux",
+          "version": "9",
+          "codename": null,
+          "purl": "pkg:generic/oracle-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/oraclelinux"
         }
       },
       {
@@ -17615,6 +20337,419 @@
         }
       },
       {
+        "imagePurl": "pkg:docker/library/rockylinux",
+        "tag": "10",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "riscv64",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "rocky-linux",
+          "version": "10.3",
+          "codename": null,
+          "purl": "pkg:generic/rocky-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/rockylinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/rockylinux",
+        "tag": "10-minimal",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "riscv64",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "rocky-linux",
+          "version": "10.3",
+          "codename": null,
+          "purl": "pkg:generic/rocky-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/rockylinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/rockylinux",
+        "tag": "10.3",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "riscv64",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "rocky-linux",
+          "version": "10.3",
+          "codename": null,
+          "purl": "pkg:generic/rocky-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/rockylinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/rockylinux",
+        "tag": "10.3-minimal",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "riscv64",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "rocky-linux",
+          "version": "10.3",
+          "codename": null,
+          "purl": "pkg:generic/rocky-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/rockylinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/rockylinux",
+        "tag": "10.3.20261112",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "riscv64",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "rocky-linux",
+          "version": "10.3",
+          "codename": null,
+          "purl": "pkg:generic/rocky-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/rockylinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/rockylinux",
+        "tag": "10.3.20261112-minimal",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "riscv64",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "rocky-linux",
+          "version": "10.3",
+          "codename": null,
+          "purl": "pkg:generic/rocky-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/rockylinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/rockylinux",
+        "tag": "8",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8"
+        ],
+        "baseOs": {
+          "family": "rocky-linux",
+          "version": "8.10",
+          "codename": null,
+          "purl": "pkg:generic/rocky-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/rockylinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/rockylinux",
+        "tag": "8-minimal",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8"
+        ],
+        "baseOs": {
+          "family": "rocky-linux",
+          "version": "8.10",
+          "codename": null,
+          "purl": "pkg:generic/rocky-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/rockylinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/rockylinux",
+        "tag": "8.10",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8"
+        ],
+        "baseOs": {
+          "family": "rocky-linux",
+          "version": "8.10",
+          "codename": null,
+          "purl": "pkg:generic/rocky-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/rockylinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/rockylinux",
+        "tag": "8.10-minimal",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8"
+        ],
+        "baseOs": {
+          "family": "rocky-linux",
+          "version": "8.10",
+          "codename": null,
+          "purl": "pkg:generic/rocky-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/rockylinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/rockylinux",
+        "tag": "8.10.20240528",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8"
+        ],
+        "baseOs": {
+          "family": "rocky-linux",
+          "version": "8.10",
+          "codename": null,
+          "purl": "pkg:generic/rocky-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/rockylinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/rockylinux",
+        "tag": "8.10.20240528-minimal",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8"
+        ],
+        "baseOs": {
+          "family": "rocky-linux",
+          "version": "8.10",
+          "codename": null,
+          "purl": "pkg:generic/rocky-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/rockylinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/rockylinux",
+        "tag": "9",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "rocky-linux",
+          "version": "9.9",
+          "codename": null,
+          "purl": "pkg:generic/rocky-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/rockylinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/rockylinux",
+        "tag": "9-minimal",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "rocky-linux",
+          "version": "9.9",
+          "codename": null,
+          "purl": "pkg:generic/rocky-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/rockylinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/rockylinux",
+        "tag": "9.9",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "rocky-linux",
+          "version": "9.9",
+          "codename": null,
+          "purl": "pkg:generic/rocky-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/rockylinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/rockylinux",
+        "tag": "9.9-minimal",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "rocky-linux",
+          "version": "9.9",
+          "codename": null,
+          "purl": "pkg:generic/rocky-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/rockylinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/rockylinux",
+        "tag": "9.9.20261112",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "rocky-linux",
+          "version": "9.9",
+          "codename": null,
+          "purl": "pkg:generic/rocky-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/rockylinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/rockylinux",
+        "tag": "9.9.20261112-minimal",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "rocky-linux",
+          "version": "9.9",
+          "codename": null,
+          "purl": "pkg:generic/rocky-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/rockylinux"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/library/rockylinux",
+        "tag": "latest",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64v8",
+          "ppc64le",
+          "riscv64",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "rocky-linux",
+          "version": "10.3",
+          "codename": null,
+          "purl": "pkg:generic/rocky-linux"
+        },
+        "source": {
+          "repository": "https://github.com/docker-library/official-images",
+          "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
+          "path": "library/rockylinux"
+        }
+      },
+      {
         "imagePurl": "pkg:docker/library/ruby",
         "tag": "3",
         "sharedTags": [],
@@ -20457,17 +23592,206 @@
           "commit": "b183f1b98ab44c12e4dd74e5840972c15b22b706",
           "path": "library/ubuntu"
         }
+      },
+      {
+        "imagePurl": "pkg:docker/opensuse/leap",
+        "tag": "16.0",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64",
+          "ppc64le",
+          "s390x"
+        ],
+        "baseOs": {
+          "family": "opensuse-leap",
+          "version": "16.0",
+          "codename": null,
+          "purl": "pkg:generic/opensuse-leap"
+        },
+        "source": {
+          "repository": "https://github.com/velella-sh/ebb",
+          "commit": "8171239bd79db6c5e2ed662a9fa73832e1d2db30",
+          "path": "importer-evidence/vendor-feeds/2026-12-20/e8d5d441f7badaa0112a356e222a62d624203890b6b6064ec5013991dabe33ff-0cd62d75ab06c702941dfc9b247b8cfa25eabd938c0fe48019c941496acce964",
+          "url": "https://hub.docker.com/v2/repositories/opensuse/leap/tags/16.0"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/freebsd/freebsd-runtime",
+        "tag": "15.1",
+        "sharedTags": [],
+        "architectures": [
+          "amd64",
+          "arm64"
+        ],
+        "baseOs": {
+          "family": "freebsd",
+          "version": "15.1",
+          "codename": null,
+          "purl": "pkg:generic/freebsd"
+        },
+        "source": {
+          "repository": "https://github.com/velella-sh/ebb",
+          "commit": "8171239bd79db6c5e2ed662a9fa73832e1d2db30",
+          "path": "importer-evidence/vendor-feeds/2026-12-20/25a985833c977c16f56cc8a7d983b88bed1074a303a09c912803eb52d0ea0a0f-31be0ed3d42bf6dee8faeb30ca562ea6af29ba55d3c1340526ec1f3cf19172e4",
+          "url": "https://hub.docker.com/v2/repositories/freebsd/freebsd-runtime/tags/15.1"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/mcr.microsoft.com/windows/servercore",
+        "tag": "ltsc2016",
+        "sharedTags": [],
+        "architectures": [
+          "windows-amd64"
+        ],
+        "baseOs": {
+          "family": "windows-server",
+          "version": "2016",
+          "codename": null,
+          "purl": "pkg:generic/windows-server"
+        },
+        "source": {
+          "repository": "https://github.com/velella-sh/ebb",
+          "commit": "8171239bd79db6c5e2ed662a9fa73832e1d2db30",
+          "path": "importer-evidence/vendor-feeds/2026-12-20/63b32375bbe8e6a61326aebcfc92af9787c3aae7d4d6592c6d02b4097d5b765e-0dafb74916d520498dee9280554d495cbdec6262a3989deec54e5d1396314bbe",
+          "url": "https://mcr.microsoft.com/v2/windows/servercore/tags/list"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/mcr.microsoft.com/windows/servercore",
+        "tag": "ltsc2019",
+        "sharedTags": [],
+        "architectures": [
+          "windows-amd64"
+        ],
+        "baseOs": {
+          "family": "windows-server",
+          "version": "2019",
+          "codename": null,
+          "purl": "pkg:generic/windows-server"
+        },
+        "source": {
+          "repository": "https://github.com/velella-sh/ebb",
+          "commit": "8171239bd79db6c5e2ed662a9fa73832e1d2db30",
+          "path": "importer-evidence/vendor-feeds/2026-12-20/63b32375bbe8e6a61326aebcfc92af9787c3aae7d4d6592c6d02b4097d5b765e-0dafb74916d520498dee9280554d495cbdec6262a3989deec54e5d1396314bbe",
+          "url": "https://mcr.microsoft.com/v2/windows/servercore/tags/list"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/mcr.microsoft.com/windows/servercore",
+        "tag": "ltsc2022",
+        "sharedTags": [],
+        "architectures": [
+          "windows-amd64"
+        ],
+        "baseOs": {
+          "family": "windows-server",
+          "version": "2022",
+          "codename": null,
+          "purl": "pkg:generic/windows-server"
+        },
+        "source": {
+          "repository": "https://github.com/velella-sh/ebb",
+          "commit": "8171239bd79db6c5e2ed662a9fa73832e1d2db30",
+          "path": "importer-evidence/vendor-feeds/2026-12-20/63b32375bbe8e6a61326aebcfc92af9787c3aae7d4d6592c6d02b4097d5b765e-0dafb74916d520498dee9280554d495cbdec6262a3989deec54e5d1396314bbe",
+          "url": "https://mcr.microsoft.com/v2/windows/servercore/tags/list"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/mcr.microsoft.com/windows/servercore",
+        "tag": "ltsc2025",
+        "sharedTags": [],
+        "architectures": [
+          "windows-amd64"
+        ],
+        "baseOs": {
+          "family": "windows-server",
+          "version": "2025",
+          "codename": null,
+          "purl": "pkg:generic/windows-server"
+        },
+        "source": {
+          "repository": "https://github.com/velella-sh/ebb",
+          "commit": "8171239bd79db6c5e2ed662a9fa73832e1d2db30",
+          "path": "importer-evidence/vendor-feeds/2026-12-20/63b32375bbe8e6a61326aebcfc92af9787c3aae7d4d6592c6d02b4097d5b765e-0dafb74916d520498dee9280554d495cbdec6262a3989deec54e5d1396314bbe",
+          "url": "https://mcr.microsoft.com/v2/windows/servercore/tags/list"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/mcr.microsoft.com/windows/nanoserver",
+        "tag": "ltsc2019",
+        "sharedTags": [],
+        "architectures": [
+          "windows-amd64"
+        ],
+        "baseOs": {
+          "family": "windows-server",
+          "version": "2019",
+          "codename": null,
+          "purl": "pkg:generic/windows-server"
+        },
+        "source": {
+          "repository": "https://github.com/velella-sh/ebb",
+          "commit": "8171239bd79db6c5e2ed662a9fa73832e1d2db30",
+          "path": "importer-evidence/vendor-feeds/2026-12-20/74ebdb08313818f8cbeaf3401b192e4970e29b8a289de364b28582300b95e4f3-d8c1e3838cfcfc9e3ad82839e38120d00a559073d0cde44e656ea70ac2879601",
+          "url": "https://mcr.microsoft.com/v2/windows/nanoserver/tags/list"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/mcr.microsoft.com/windows/nanoserver",
+        "tag": "ltsc2022",
+        "sharedTags": [],
+        "architectures": [
+          "windows-amd64"
+        ],
+        "baseOs": {
+          "family": "windows-server",
+          "version": "2022",
+          "codename": null,
+          "purl": "pkg:generic/windows-server"
+        },
+        "source": {
+          "repository": "https://github.com/velella-sh/ebb",
+          "commit": "8171239bd79db6c5e2ed662a9fa73832e1d2db30",
+          "path": "importer-evidence/vendor-feeds/2026-12-20/74ebdb08313818f8cbeaf3401b192e4970e29b8a289de364b28582300b95e4f3-d8c1e3838cfcfc9e3ad82839e38120d00a559073d0cde44e656ea70ac2879601",
+          "url": "https://mcr.microsoft.com/v2/windows/nanoserver/tags/list"
+        }
+      },
+      {
+        "imagePurl": "pkg:docker/mcr.microsoft.com/windows/nanoserver",
+        "tag": "ltsc2025",
+        "sharedTags": [],
+        "architectures": [
+          "windows-amd64"
+        ],
+        "baseOs": {
+          "family": "windows-server",
+          "version": "2025",
+          "codename": null,
+          "purl": "pkg:generic/windows-server"
+        },
+        "source": {
+          "repository": "https://github.com/velella-sh/ebb",
+          "commit": "8171239bd79db6c5e2ed662a9fa73832e1d2db30",
+          "path": "importer-evidence/vendor-feeds/2026-12-20/74ebdb08313818f8cbeaf3401b192e4970e29b8a289de364b28582300b95e4f3-d8c1e3838cfcfc9e3ad82839e38120d00a559073d0cde44e656ea70ac2879601",
+          "url": "https://mcr.microsoft.com/v2/windows/nanoserver/tags/list"
+        }
       }
     ]
   },
   "notes": [
+    "amazoncorretto: no unambiguous supported distribution in library metadata.",
+    "azul-zulu: no unambiguous supported distribution in library metadata.",
     "caddy: no unambiguous supported distribution in library metadata.",
+    "cassandra: no unambiguous supported distribution in library metadata.",
     "clickhouse: no unambiguous supported distribution in library metadata.",
     "couchbase: no unambiguous supported distribution in library metadata.",
     "couchdb: no unambiguous supported distribution in library metadata.",
+    "elasticsearch: no unambiguous supported distribution in library metadata.",
     "mysql: no unambiguous supported distribution in library metadata.",
     "php: no unambiguous supported distribution in library metadata.",
     "phpmyadmin: no unambiguous supported distribution in library metadata.",
+    "rabbitmq: no unambiguous supported distribution in library metadata.",
     "redis: no unambiguous supported distribution in library metadata.",
     "tomcat: no unambiguous supported distribution in library metadata.",
     "traefik: no unambiguous supported distribution in library metadata.",
