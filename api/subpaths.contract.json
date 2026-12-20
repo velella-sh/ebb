@@ -409,6 +409,14 @@
       "renderCountdownJson": true,
       "runCountdown": true
     },
+    "./cpe": {
+      "cpeFields": true,
+      "isCpeInput": true,
+      "resolveCpe": true
+    },
+    "./cpe-alias-data": {
+      "cpeAliases": true
+    },
     "./create": {
       "createEbb": true
     },
@@ -1179,6 +1187,9 @@
     "./registry/tables/codenames.json": {
       "default": true
     },
+    "./registry/tables/cpe-aliases.json": {
+      "default": true
+    },
     "./registry/tables/image-variants.json": {
       "default": true
     },
@@ -1276,6 +1287,7 @@
       "readSbom": true
     },
     "./sbom/model": {
+      "enrichmentRelease": true,
       "evidenceComment": true,
       "evidenceFor": true,
       "isEbbReference": true,

@@ -1,6 +1,7 @@
 import { EbbError } from "../errors.js";
 import { check } from "../check.js";
 import { endOfLifeMonthFromRule, resolveCandidateRules } from "../check-core.js";
+import { resolveCpe } from "../cpe.js";
 import type { EbbInstance } from "../create.js";
 import type { ReplacementItem } from "../domain.js";
 import { PurlError, normalizePurl, parsePurl } from "../purl.js";
@@ -73,8 +74,13 @@ export function evidenceComment(evidence: Evidence, added: string[] = []): strin
   return `${commentPrefix}${evidence.event}${when}${ownership}`;
 }
 
+export interface SbomRelease {
+  canonical: string;
+  release: string;
+}
+
 /** Canonical Package URL and release for a component whose identity is usable, or `undefined`. */
-export function releaseOf(purl: unknown, version: unknown): { canonical: string; release: string } | undefined {
+export function releaseOf(purl: unknown, version: unknown): SbomRelease | undefined {
   if (typeof purl !== "string" || !purl.startsWith("pkg:")) return undefined;
   try {
     const canonical = normalizePurl(purl);
@@ -88,14 +94,29 @@ export function releaseOf(purl: unknown, version: unknown): { canonical: string;
   return undefined;
 }
 
+export function enrichmentRelease(purl: unknown, version: unknown, cpes: readonly unknown[]): SbomRelease | undefined {
+  if (purl !== undefined) return releaseOf(purl, version);
+  const declared = typeof version === "string" && version ? version : undefined;
+  let canonical: string | undefined;
+  let release = declared;
+  for (const cpe of cpes) {
+    if (typeof cpe !== "string") continue;
+    const resolved = resolveCpe(cpe);
+    if (!resolved.purl) continue;
+    if (canonical && canonical !== resolved.purl) return undefined;
+    if (release && resolved.version && release !== resolved.version) return undefined;
+    canonical = resolved.purl;
+    release ??= resolved.version;
+  }
+  return canonical && release ? { canonical, release } : undefined;
+}
+
 export function evidenceFor(
   component: JsonRecord,
-  purl: unknown,
-  version: unknown,
+  identity: SbomRelease | undefined,
   summary: SbomSummary,
   ebb: SbomLifecycle | undefined,
 ): Evidence[] {
-  const identity = releaseOf(purl, version);
   if (identity) {
     const { canonical, release } = identity;
     try {
