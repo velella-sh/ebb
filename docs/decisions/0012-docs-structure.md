@@ -70,6 +70,7 @@ templates intentionally repeat headings.
 
 | Original source | Disposition and destination |
 | --- | --- |
+| _templates/ai-model.md | Kept as a build template. |
 | _templates/data-release.md | Kept as a build template. |
 | _templates/deadline-month.md | Kept as a build template. |
 | _templates/product.md | Kept as a build template. |
@@ -78,6 +79,7 @@ templates intentionally repeat headings.
 | _templates/rule.md | Kept as a build template. |
 | 404.md | Reached from this map · [/404.html](/404.html) |
 | accuracy.md | Kept in Use and verify data · [/accuracy/](/accuracy/) |
+| ai-models.md | Linked from upcoming deadlines · [/ai-models/](/ai-models/) |
 | add-a-product.md | Kept in Standard and contribute · [/add-a-product/](/add-a-product/) |
 | agent-evals.md | Reached from this map · [/agent-evals/](/agent-evals/) |
 | API-STABILITY.md | Reached from this map · [/api-stability/](/api-stability/) |

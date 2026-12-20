@@ -17,7 +17,7 @@ permalink: /upcoming/
 
 # Upcoming lifecycle deadlines
 
-[Evaluate at a fixed date](#evaluate-at-a-fixed-date) · [Browse published deadlines by month](#deadlines-by-month) · [Subscribe in a calendar app](#subscribable-calendar)
+[AI model retirements and provider feeds](/ai-models/) · [Evaluate at a fixed date](#evaluate-at-a-fixed-date) · [Browse published deadlines by month](#deadlines-by-month) · [Subscribe in a calendar app](#subscribable-calendar)
 
 `upcoming(options?)` queries Ebb's active lifecycle data to find upcoming software deprecation and end-of-life deadlines within a configurable time window (defaulting to 90 days).
 

@@ -112,7 +112,7 @@ export async function main(argv: string[]): Promise<void> {
       asOf ?? result.dataVersion.split(".").slice(0, 3).join("-"),
       fallback ? fallback.version : undefined,
     );
-    await writeFile(join(mizzenOut, "ai-models.json"), JSON.stringify(models) + "\n");
+    await writeFile(join(mizzenOut, "ai-models.json"), JSON.stringify(models, null, 2) + "\n");
     const entries = declarationIndex ? await readDeclarationIndex(root, declarationIndex) : [];
     await writeDeclarationDirectory(mizzenOut, entries, result.dataVersion);
   }
