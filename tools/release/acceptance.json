@@ -222,6 +222,11 @@
       "key": "docs-debt",
       "epic": 2445,
       "run": ["node", "dist/tools/docs-examples/check.js", "--tarball", "$TARBALL"]
+    },
+    {
+      "key": "cpe-input-3",
+      "epic": 2517,
+      "run": ["node", "--test", "dist/tests/packed-cpe.test.js"]
     }
   ]
 }

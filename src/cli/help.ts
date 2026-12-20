@@ -3,7 +3,7 @@ export const HELP_TEXT: string = `ebb - The open almanac of software end-of-life
 Usage:
 
 Packages and reports
-  ebb check <purl> [version] [options]       Check lifecycle status of a package
+  ebb check <identifier> [version] [options] Check lifecycle status of a package
   ebb as-of <YYYY-MM-DD> <purl> [version]    Evaluate lifecycle status as of a specific date
   ebb check-all [file...] [options]          Batch check packages (file, stdin, SBOM)
   ebb sbom enrich <file> [--out <file>] [--format cyclonedx|spdx] [--predictions]

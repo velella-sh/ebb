@@ -5,7 +5,7 @@ layout: doc
 permalink: /sbom/
 ---
 
-Ebb matches an SBOM component's Package URL and released version against the
+Ebb matches an SBOM component's Package URL or reviewed CPE and released version against the
 active lifecycle dataset. It keeps the original document's components,
 relationships, fields and order. Each matching rule contributes a reference
 to its Ebb evidence record. Unidentified components are listed in the
@@ -32,6 +32,13 @@ The [Lifecycle Format SBOM profile](spec/mapping.md#sbom-lifecycle-profile) defi
 | CycloneDX 1.3–1.7 JSON | `purl` and `version`, with a versioned PURL as fallback | Official `cdx:lifecycle:milestone` dates, `ebb:lifecycle:` properties, and external references of type `documentation` in 1.3–1.4 and `evidence` in 1.5–1.7. |
 | SPDX 2.3 JSON | `PACKAGE-MANAGER` external reference of type `purl` and `versionInfo` | Package `validUntilDate`, rule references of type `LocationRef-ebb-lifecycle`, and package annotations. |
 | SPDX 3.0 JSON-LD | Compact top-level `software_Package` or a package in a compacted graph, with `software_packageUrl` or a `packageUrl` external identifier and `software_packageVersion` | Package `validUntilTime` and `supportLevel`, rule references, and an `Annotation` node referring to the package. |
+
+When a component has no PURL, enrichment uses its [CPE 2.3 identifier](identifiers.md#cpe-23-input).
+CycloneDX uses `cpe`. SPDX 2.3 uses a `SECURITY` reference of type `cpe23Type`.
+SPDX 3.0 uses an `externalIdentifier` of type `cpe23`. A concrete CPE version
+can supply the release when the SBOM omits it. Unknown or invalid CPEs and
+conflicting resolved identities or releases need a usable PURL to receive
+enrichment. Enrichment preserves the original identifiers.
 
 A standalone compact SPDX 3 package is placed in an `@graph` when enrichment adds annotations. For an SPDX document with an explicit `element` collection, Ebb adds references to the annotations for its packages and their annotator.
 

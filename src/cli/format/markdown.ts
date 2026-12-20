@@ -1,5 +1,6 @@
 import type { CheckResult, CheckMatch } from "../../check.js";
 import type { CheckAllResult, CheckAllItem } from "../../check-all.js";
+import { isCpeInput } from "../../cpe.js";
 import type { Forecast } from "../../forecast.js";
 import type { RegistryV2Rule } from "../../registry.js";
 import type { RecentResult } from "../../recent.js";
@@ -44,7 +45,11 @@ export function formatCheckMarkdown(
   lines.push(`### Ebb Lifecycle Check: \`${purl}@${version}\`\n`);
 
   if (result.status === "ok") {
-    lines.push(`✅ \`${purl}@${version}\` is supported and has no known end-of-life or deprecation findings.\n`);
+    lines.push(
+      result.coverage === "none" && isCpeInput(purl)
+        ? `\`${purl}@${version}\` has no lifecycle data.\n`
+        : `✅ \`${purl}@${version}\` is supported and has no known end-of-life or deprecation findings.\n`,
+    );
     if (options?.dataStatus) {
       const s = options.dataStatus;
       lines.push(
