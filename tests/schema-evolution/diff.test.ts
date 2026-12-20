@@ -113,6 +113,21 @@ test("preserves an earlier property constraint as a union under an unchanged gua
   );
 });
 
+test("an unchanged local constraint remains additive inside anyOf", () => {
+  const published = { type: "string", pattern: "^pkg:docker/library/[a-z]+$" };
+  const alternative = { type: "string", pattern: "^pkg:docker/opensuse/[a-z]+$" };
+  const candidate = { anyOf: [published, alternative], description: "Published image identities" };
+  const validate = new Ajv2020().compile(candidate);
+  assert.ok(validate("pkg:docker/library/node"));
+  assert.ok(validate("pkg:docker/opensuse/leap"));
+  assert.equal(compareCatalogs(catalog(published), catalog(candidate))[0]?.class, "additive");
+
+  const ref = { $ref: "#/$defs/purl" };
+  assert.ok(
+    compareCatalogs(catalog(ref), catalog({ anyOf: [ref, alternative] })).some(({ class: kind }) => kind === "unknown"),
+  );
+});
+
 test("a new file cannot silently reuse a published canonical schema ID", () => {
   const published = { $id: "https://example.invalid/schema", type: "object" };
   const old = catalog(published);

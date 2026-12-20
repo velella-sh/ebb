@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head><meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="copyright" content="1995-2026 The FreeBSD Project">
+  <link rel="canonical" href="https://www.freebsd.org/security/">
+  <link rel="alternate" hreflang="en" href="https://www.freebsd.org/security/">
+  <link rel="alternate" hreflang="ru" href="https://www.freebsd.org/ru/security/">
+  <link rel="alternate" hreflang="zh-tw" href="https://www.freebsd.org/zh-tw/security/">
+  <link rel="alternate" hreflang="x-default" href="https://www.freebsd.org/security/">
+
+  <title>FreeBSD Security Information | The FreeBSD Project</title>
+
+  <meta name="theme-color" content="#790000">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const s = localStorage.getItem('color-scheme');
+      if (s === 'light' || s === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = s;
+      }
+    } catch (e) {}
+  </script>
+
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" href="https://www.freebsd.org/news/feed.xml" title="FreeBSD News Flash">
+  <link rel="alternate" type="application/rss+xml" href="https://www.freebsd.org/security/feed.xml" title="FreeBSD Security Advisories">
+  <link rel="alternate" type="application/rss+xml" href="https://www.freebsd.org/events/feed.xml" title="FreeBSD Upcoming Events">
+  <link rel="search" type="application/opensearchdescription+xml" href="https://www.freebsd.org/opensearch/man.xml" title="FreeBSD Man">
+  <link rel="search" type="application/opensearchdescription+xml" href="https://www.freebsd.org/opensearch/man-freebsd-release-ports.xml" title="FreeBSD Man+P">
+  <link rel="search" type="application/opensearchdescription+xml" href="https://www.freebsd.org/opensearch/ports.xml" title="FreeBSD Ports">
+  <link rel="search" type="application/opensearchdescription+xml" href="https://www.freebsd.org/opensearch/message-id.xml" title="FreeBSD M-ID">
+  <link rel="stylesheet" href="/styles/main.min.min.7c21c285cceb5dcf26b29780087791f0ac0ccf0e25abf7a34a5cd8f51bd07c60.css" integrity="sha256-fCHChczrXc8mspeACHeR8KwMzw4lq/ejSlzY9RvQfGA=">
+  <link rel="stylesheet" href="/css/font-awesome-min.css">
+
+  <meta property="og:title" content="FreeBSD Security Information">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://www.freebsd.org/images/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="FreeBSD Logo">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://www.freebsd.org/security/">
+  <meta property="og:site_name" content="The FreeBSD Project">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","dateModified":"2026-12-14T18:47:47Z","inLanguage":"en","isPartOf":{"@id":"https://www.freebsd.org/#website"},"name":"FreeBSD Security Information","publisher":{"@id":"https://www.freebsd.org/#organization"},"url":"https://www.freebsd.org/security/"}</script>
+  
+  <script defer src="/js/theme-chooser.min.min.8092532efdb609053066fc22b0c17b181c34d26bf70462c8c786714097331134.js" integrity="sha256-gJJTLv22CQUwZvwisMF7GBw00mv3BGLIx4ZxQJczETQ="></script>
+    <script async src="https://plausible.io/js/pa-QLSHWxEIso-L-cKLRNOUO.js" ></script>
+    <script>
+      ((window.plausible =
+        window.plausible ||
+        function () {
+          (plausible.q = plausible.q || []).push(arguments);
+        }),
+        (plausible.init =
+          plausible.init ||
+          function (i) {
+            plausible.o = i || {};
+          }));
+      plausible.init();
+    </script></head>
+
+  <body>
+    <div id="page">
+      <a href="#main-content" class="skip-link">Skip to main content</a>
+      
+<header>
+  <div class="header-container">
+    <div class="logo-menu-bars-container">
+      <a href="/" class="logo">
+        <img src="/images/FreeBSD-monochromatic.svg" width="160" height="50" alt="FreeBSD logo">
+      </a>
+      <label class="menu-bars" for="menu-bars">
+        <span class="menu-bars-icon" aria-hidden="true"></span>
+      </label>
+    </div>
+    <input id="menu-bars" type="checkbox">
+    <nav aria-label="Primary">
+      <ul class="menu">
+        <li class="menu-item">
+          <input id="header-about-title" type="checkbox">
+          <label class="menu-item-description" for="header-about-title">
+            About
+            <i class="fa fa-angle-down fa-lg" aria-hidden="true"></i>
+          </label>
+          <ul class="sub-menu">
+            <li class="title">
+              <a href="/about">About</a>
+            </li>
+            <li>
+              <a href="/projects/newbies">Introduction</a>
+            </li>
+            <li>
+              <a href="/features">Features</a>
+            </li>
+            <li>
+              <a href="/privacy">Privacy Policy</a>
+            </li>
+            <li>
+              <a href="/projects">Projects</a>
+            </li>
+          </ul>
+        </li>
+        <li class="menu-item">
+          <input id="header-download-title" type="checkbox">
+          <label class="menu-item-description" for="header-download-title">
+            Get FreeBSD
+            <i class="fa fa-angle-down fa-lg" aria-hidden="true"></i>
+          </label>
+          <ul class="sub-menu">
+            <li class="title">
+              <a href="/where">Get FreeBSD</a>
+            </li>
+            <li>
+              <a href="/releases">Release Information</a>
+            </li>
+            <li>
+              <a href="/releng">Release Engineering</a>
+            </li>
+            <li>
+              <a href=/ports>Ported Applications</a>
+            </li>
+          </ul>
+        </li>
+        <li class="menu-item">
+          <input id="header-documentation-title" type="checkbox">
+          <label class="menu-item-description" for="header-documentation-title">
+            Documentation
+            <i class="fa fa-angle-down fa-lg" aria-hidden="true"></i>
+          </label>
+          <ul class="sub-menu">
+            <li class="title">
+              <a href="https://docs.FreeBSD.org/en/">Documentation</a>
+            </li>
+            <li>
+              <a href="https://docs.FreeBSD.org/en/books/handbook/">Handbook</a>
+            </li>
+            <li>
+              <a href="https://docs.FreeBSD.org/en/books/faq/">FAQ</a>
+            </li>
+            <li>
+              <a href="https://docs.FreeBSD.org/en/books/porters-handbook/">Porter&#39;s Handbook</a>
+            </li>
+            <li>
+              <a href="https://docs.FreeBSD.org/en/books/fdp-primer">Documentation Project Primer</a>
+            </li>
+            <li>
+              <a href="https://man.FreeBSD.org">Manual pages</a>
+            </li>
+            <li>
+              <a href="https://papers.FreeBSD.org">Presentations and papers</a>
+            </li>
+            <li>
+              <a href="https://docs.FreeBSD.org/en/books">Books</a>
+            </li>
+            <li>
+              <a href="https://docs.FreeBSD.org/en/articles">Articles</a>
+            </li>
+          </ul>
+        </li>
+        <li class="menu-item">
+          <input id="header-community-title" type="checkbox">
+          <label class="menu-item-description" for="header-community-title">
+            Community
+            <i class="fa fa-angle-down fa-lg" aria-hidden="true"></i>
+          </label>
+          <ul class="sub-menu">
+            <li class="title">
+              <a href="/community">Community</a>
+            </li>
+            <li>
+              <a href="/community/mailinglists">Mailing lists</a>
+            </li>
+            <li>
+              <a href="https://forums.FreeBSD.org">Forums</a>
+            </li>
+            <li>
+              <a href="/usergroups">User Groups</a>
+            </li>
+            <li>
+              <a href="/events">Events</a>
+            </li>
+            <li>
+              <a href="https://freebsdfoundation.org/our-work/journal/">FreeBSD Journal</a>
+            </li>
+          </ul>
+        </li>
+        <li class="menu-item">
+          <input id="header-developers-title" type="checkbox">
+          <label class="menu-item-description" for="header-developers-title">
+            Developers
+            <i class="fa fa-angle-down fa-lg" aria-hidden="true"></i>
+          </label>
+          <ul class="sub-menu">
+            <li class="title">
+              <a href="/projects">Developers</a>
+            </li>
+            <li>
+              <a href="https://wiki.FreeBSD.org/IdeasPage">Project Ideas</a>
+            </li>
+            <li>
+              <a href="https://cgit.FreeBSD.org">Git Repository</a>
+            </li>
+            <li>
+              <a href="https://github.com/freebsd">GitHub Mirror</a>
+            </li>
+            <li>
+              <a href="https://reviews.FreeBSD.org">Code Review (Phabricator)</a>
+            </li>
+            <li>
+              <a href="https://wiki.FreeBSD.org">Wiki</a>
+            </li>
+            <li>
+              <a href="https://ci.FreeBSD.org">Continuous Integration Service</a>
+            </li>
+          </ul>
+        </li>
+        <li class="menu-item">
+          <input id="header-support-title" type="checkbox">
+          <label class="menu-item-description" for="header-support-title">
+            Support
+            <i class="fa fa-angle-down fa-lg" aria-hidden="true"></i>
+          </label>
+          <ul class="sub-menu">
+            <li class="title">
+              <a href="/support">Support</a>
+            </li>
+            <li>
+              <a href="/commercial">Vendors</a>
+            </li>
+            <li>
+              <a href="/security">Security Information</a>
+            </li>
+            <li>
+              <a href="https://bugs.FreeBSD.org/search/">Bug Reports</a>
+            </li>
+            <li>
+              <a href="/support">Submitting Bug Reports</a>
+            </li>
+            <li>
+              <a href="/support/webresources">Web Resources</a>
+            </li>
+          </ul>
+        </li>
+      </ul>
+    </nav>
+    <div class="search-donate-container">
+      
+      <form
+        class="search"
+        method="get"
+        id="search-header-form"
+        action="https://duckduckgo.com"
+        name="search-header-form"
+        onsubmit="document.getElementById('words').value+=' site:FreeBSD.org'">
+        <input type="hidden" name="DB" value="en">
+        <input type="hidden" name="ka" value="v">
+        <input type="hidden" name="kt" value="v">
+        <input type="hidden" name="kh" value="1">
+        <input type="hidden" name="kj" value="r2">
+        <input
+          id="words"
+          name="q"
+          type="text"
+          size="20"
+          maxlength="25"
+          onfocus="if( this.value==this.defaultValue ) this.value='';"
+          value=""
+          placeholder="">
+        <button>
+          <i class="fa fa-search" aria-hidden="true"></i>
+        </button>
+      </form>
+      <details class="i18n">
+        <summary class="lang-toggle">
+          <img src="/images/language.png" class="language-image" width="24" height="24" alt="">
+        </summary>
+        <ul class="lang-dropdown">
+          <li>
+            <a href="/" class="current-lang" aria-current="page">English</a>
+          </li>
+          
+            <li>
+              <a href="/ru/security/" lang="ru">Русский</a>
+            </li>
+          
+            <li>
+              <a href="/zh-tw/security/" lang="zh-tw">繁體中文</a>
+            </li>
+          
+        </ul>
+      </details>
+      <div class="donate">
+	<a href="/donations" class="column-element">
+          <span class="heart">❤️</span>
+          Donate
+        </a>
+      </div>
+    </div>
+  </div>
+</header>
+
+      <main id="main-content">
+        
+<div id="content">
+  <div id="sidewrap">
+    <div id="sidenav">
+      
+<nav aria-label="Section">
+
+<ul>
+  <li><a href=/support></a></li>
+  <li>
+    <a href=/commercial></a>
+    <ul>
+      <li><a href=/commercial/software_bycat/>Software</a></li>
+      <li><a href=/commercial/hardware/>Hardware</a></li>
+      <li><a href=/commercial/consult_bycat/>Consulting</a></li>
+      <li><a href=/commercial/isp/>Internet Service Providers</a></li>
+    </ul>
+  </li>
+  <li>
+    <a href=/security>Security Information</a>
+    <ul>
+      <li><a href=/security/advisories/>Advisories</a></li>
+      <li><a href=/security/notices/>Errata Notices</a></li>
+      <li><a href=/security/#sup></a></li>
+      <li><a href=/security/unsupported/>Unsupported Releases</a></li>
+      <li><a href=https://docs.FreeBSD.org/en/books/handbook/security/#security-advisories>How to read FreeBSD Security Advisories</a></li>
+      <li><a href=/security/charter/>Charter for the Security Officer and Team</a></li>
+    </ul>
+  </li>
+  <li>
+    <ul>
+      <li><a href="https://bugs.FreeBSD.org/submit/">Submit a Problem Report</a></li>
+    </ul>
+  </li>
+  <li><a href=/support/webresources/>Web Resources</a></li>
+</ul>
+
+</nav>
+
+    </div>
+  </div>
+  <div id="contentwrap">
+    <h1>FreeBSD Security Information</h1><div class="sect1">
+<h2 id="_introduction">Introduction</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>FreeBSD takes security very seriously and its developers are constantly working on making the operating system as secure as possible. This page will provide information about what to do in the event of a security vulnerability affecting your system</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="_table_of_contents">Table of Contents</h2>
+<div class="sectionbody">
+<div class="ulist">
+<ul>
+<li>
+<p><a href="#reporting">Reporting FreeBSD security incidents</a></p>
+</li>
+<li>
+<p><a href="#recent">Recent FreeBSD security vulnerabilities</a></p>
+</li>
+<li>
+<p><a href="#advisories">Understanding FreeBSD security advisories</a></p>
+</li>
+<li>
+<p><a href="#how">How to update your system</a></p>
+</li>
+<li>
+<p><a href="#sup">Supported FreeBSD releases</a></p>
+</li>
+<li>
+<p><a href="#model">The FreeBSD support model</a></p>
+</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="reporting">Reporting FreeBSD security incidents</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>FreeBSD security issues specific to the base system should be reported via email to the <a href="mailto:secteam@FreeBSD.org">FreeBSD Security Team</a> or, if a higher level of confidentiality is required, via PGP encrypted email to the <a href="mailto:security-officer@FreeBSD.org">Security Officer Team</a> using the <a href="so_public_key.asc">Security Officer PGP key</a>. Additional information can be found at the <a href="reporting/">reporting FreeBSD security incidents</a> page.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="when-reporting">When is a Security Advisory considered?</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>For every issue that gets reported, an internal tracking number is created, unless something is very obviously not a security issue. To determine whether or not a Security Advisory is warranted we use the following scheme:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>Is it a privilege escalation vulnerability?</p>
+</li>
+<li>
+<p>Is it a code injection vulnerability?</p>
+</li>
+<li>
+<p>Is it a memory disclosure or dataleak vulnerability?</p>
+<div class="ulist">
+<ul>
+<li>
+<p>From either the kernel</p>
+</li>
+<li>
+<p>From a privileged process</p>
+</li>
+<li>
+<p>From a process owned by another user?</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Is it a Denial of Service vulnerability?</p>
+<div class="ulist">
+<ul>
+<li>
+<p>Only when remotely exploitable, where remotely means that it comes from a different broadcast domain, so ARP and/or NDP based attacks do not qualify.</p>
+</li>
+</ul>
+</div>
+</li>
+<li>
+<p>Is it an unassisted jailbreak vulnerability?</p>
+</li>
+<li>
+<p>Is it a malfunction that could lead to generating insecure crypto keys, such as a PRNG bug?</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>For items that fall under these categories, a Security Advisory is very likely. Items that are not on this list are looked into individually and it will be determined then whether or not it will receive a Security Advisory or an Errata Notice.</p>
+</div>
+<div class="paragraph">
+<p>Once it had been determined that a Security Advisory is warranted, either the submitter delivers a CVE number if he/she already requested one, or we use one from the FreeBSD pool available.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="recent">Recent FreeBSD security vulnerabilities</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>A full list of all security vulnerabilities affecting the base system can be found <a href="advisories">on this page</a>.</p>
+</div>
+<div class="paragraph">
+<p>A full list of all other errata affecting the base system can be found <a href="notices">on this page</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="advisories">Understanding FreeBSD security advisories</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Advisories affecting the base system are sent to the following mailing lists:</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p><a href="mailto:FreeBSD-security-notifications@FreeBSD.org">FreeBSD-security-notifications@FreeBSD.org</a></p>
+</li>
+<li>
+<p><a href="mailto:FreeBSD-security@FreeBSD.org">FreeBSD-security@FreeBSD.org</a></p>
+</li>
+<li>
+<p><a href="mailto:FreeBSD-announce@FreeBSD.org">FreeBSD-announce@FreeBSD.org</a></p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>The list of released advisories can be found on the <a href="advisories">FreeBSD Security Advisories</a> page.</p>
+</div>
+<div class="paragraph">
+<p>Advisories are always signed using the FreeBSD Security Officer <a href="so_public_key.asc">PGP key</a> and are archived, along with their associated patches, at the <a href="https://security.FreeBSD.org" class="bare">https://security.FreeBSD.org</a> web server in the <a href="https://security.FreeBSD.org/advisories/">advisories</a> and <a href="https://security.FreeBSD.org/patches/">patches</a> subdirectories.</p>
+</div>
+<div class="paragraph">
+<p>The FreeBSD Security Officer provides security advisories for <em>-STABLE Branches</em> and the <em>Security Branches</em>. (Advisories are not issued for the <em>-CURRENT Branch</em>, which is primarily oriented towards FreeBSD developers.)</p>
+</div>
+<div class="ulist">
+<ul>
+<li>
+<p>The -STABLE branch tags have names like <code>stable/14</code>. The corresponding builds have names like <code>FreeBSD 14.4-STABLE</code>.</p>
+</li>
+<li>
+<p>Each FreeBSD Release has an associated Security Branch. The Security Branch tags have names like <code>releng/14.4</code>. The corresponding builds have names like <code>FreeBSD 14.4-RELEASE-p4</code>.</p>
+</li>
+</ul>
+</div>
+<div class="paragraph">
+<p>Issues affecting the FreeBSD Ports Collection are covered separately in <a href="https://vuxml.FreeBSD.org/">the FreeBSD VuXML document</a>.</p>
+</div>
+<div class="paragraph">
+<p>Errata affecting the base system but not classified as security vulnerabilities are covered separately on the <a href="notices">FreeBSD Errata Notices</a> page.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="how">How to update your system</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>For users that have previously installed a binary version of FreeBSD (e.g., 15.0 or 14.4), commands:</p>
+</div>
+<div class="paragraph">
+<p><code># freebsd-update fetch</code></p>
+</div>
+<div class="paragraph">
+<p><code># freebsd-update install</code></p>
+</div>
+<div class="paragraph">
+<p>If that fails, follow the other instructions in the security advisory you care about.</p>
+</div>
+<div class="paragraph">
+<p>Note that the above procedure is only for users who have previously installed a binary distribution. Those who have built from source will need to update their source tree to upgrade.</p>
+</div>
+<div class="paragraph">
+<p>For more details, read <a href="https://docs.freebsd.org/en/books/handbook/cutting-edge/#freebsdupdate-security-patches">how to apply security patches</a>.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="sup">Supported FreeBSD releases</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Each release is supported by the Security Officer for a limited time only.</p>
+</div>
+<div class="paragraph">
+<p>The designation and expected lifetime of all currently supported branches and their respective releases are given below. The <em>Expected EoL (end-of-life)</em> column indicates the earliest date on which support for that branch or release will end. Please note that these dates may be pushed back if circumstances warrant it.</p>
+</div>
+<div class="paragraph">
+<p><a href="unsupported">Older releases</a> are not supported and users are strongly encouraged to upgrade to one of these supported releases:</p>
+</div>
+<table class="tableblock frame-all grid-all stretch tblbasic">
+<colgroup>
+<col style="width: 25%;"/>
+<col style="width: 25%;"/>
+<col style="width: 25%;"/>
+<col style="width: 25%;"/>
+</colgroup>
+<thead>
+<tr>
+<th class="tableblock halign-left valign-top">Branch</th>
+<th class="tableblock halign-left valign-top">Release</th>
+<th class="tableblock halign-left valign-top">Release Date</th>
+<th class="tableblock halign-left valign-top">Expected EoL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">stable/15</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">n/a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">n/a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">December 31, 2029</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">releng/15.2</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">15.2-RELEASE</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">December 15, 2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">September 30, 2027</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">releng/15.1</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">15.1-RELEASE</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">June 16, 2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">March 31, 2027</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">stable/14</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">n/a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">n/a</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">November 30, 2028</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">releng/14.5</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">14.5-RELEASE</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">September 8, 2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">June 30, 2027</p></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">releng/14.4</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">14.4-RELEASE</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">March 10, 2026</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock">December 31, 2026</p></td>
+</tr>
+</tbody>
+</table>
+<div class="paragraph">
+<p>In the run-up to a release, a number of -BETA and -RC releases may be published for testing purposes. These releases are only supported for a few weeks, as resources permit, and will not be listed as supported on this page. Users are strongly discouraged from running these releases on production systems.</p>
+</div>
+</div>
+</div>
+<div class="sect1">
+<h2 id="model">The FreeBSD support model</h2>
+<div class="sectionbody">
+<div class="paragraph">
+<p>Each minor release is only supported for three months after the next minor release within the same major version, or (for the final minor release) until support for the major version’s stable branch ends. From FreeBSD 15 onward, each stable branch is explicitly supported for 4 years from its dot-zero release. Support for the stable branch of FreeBSD 14 ends on November 30, 2028.</p>
+</div>
+<div class="paragraph">
+<p>This model’s rationale is detailed in the official announcements of <a href="https://lists.freebsd.org/archives/freebsd-announce/2024-July/000143.html">the 4-year support period for stable branches</a>, sent in July 2024, and <a href="https://lists.freebsd.org/pipermail/freebsd-announce/2015-February/001624.html">the switch to a branch-based support model</a>, sent in February 2015.</p>
+</div>
+</div>
+</div>
+
+    
+    <hr>
+    <div class="last-modified">
+      <p><strong>Last modified on</strong>: December 14, 2026 by <a href="https://cgit.freebsd.org/doc/commit/?id=48404152c3" target="_blank">Colin Percival</a></p>
+    </div>
+    
+  </div>
+</div>
+
+      </main>
+      
+<footer>
+  <div class="footer-container">
+    <div class="logo-column">
+      <img src="/images/beastie-right.svg" width="160" height="250" loading="lazy" alt="FreeBSD logo">
+      <div class="theme-container">
+        <button type="button" id="theme-switch" class="theme-switch-button">
+          <span class="theme-icon-dark">
+            <span class="visually-hidden">Switch to dark theme</span>
+            <i class="fa fa-moon-o theme-icon" aria-hidden="true"></i>
+          </span>
+          <span class="theme-icon-light">
+            <span class="visually-hidden">Switch to light theme</span>
+            <i class="fa fa-sun-o theme-icon" aria-hidden="true"></i>
+          </span>
+        </button>
+      </div>
+      </div>
+      <div class="about-column">
+        <p class="column-title" id="footer-about-title">About</p>
+        <ul class="column-elements-container">
+          <li>
+            <a href="/about" class="column-element">FreeBSD</a>
+          </li>
+          <li>
+            <a href="https://freebsdfoundation.org/" class="column-element">FreeBSD Foundation</a>
+          </li>
+          <li>
+            <a href="https://freebsdfoundation.org/our-work/journal/" class="column-element">FreeBSD Journal</a>
+          </li>
+          <li>
+            <a href="/where" class="column-element">Get FreeBSD</a>
+          </li>
+          <li>
+            <a href="/security" class="column-element">Security Advisories</a>
+          </li>
+        </ul>
+      </div>
+      <div class="documentation-column">
+        <p class="column-title" id="footer-documentation-title">Documentation</p>
+        <ul class="column-elements-container">
+          <li>
+            <a href="https://docs.freebsd.org" class="column-element">Documentation portal</a>
+          </li>
+          <li>
+            <a href="https://man.FreeBSD.org" target="_blank" class="column-element">Manual pages</a>
+          </li>
+          <li>
+            <a href="https://ports.freebsd.org" target="_blank" class="column-element">Ported Applications</a>
+          </li>
+          <li>
+            <a href="https://papers.FreeBSD.org" target="_blank" class="column-element">Presentations and papers</a>
+          </li>
+          <li>
+            <a href="https://wiki.freebsd.org/" target="_blank" class="column-element">Wiki</a>
+          </li>
+        </ul>
+      </div>
+      <div class="community-column">
+        <p class="column-title" id="footer-community-title">Community</p>
+        <ul class="column-elements-container">
+          <li>
+            <a href="https://docs.FreeBSD.org/en/articles/contributing" class="column-element">Get involved</a>
+          </li>
+          <li>
+            <a href="https://forums.freebsd.org/" target="_blank" class="column-element">Community forum</a>
+          </li>
+          <li>
+            <a href="https://lists.freebsd.org/" target="_blank" class="column-element">Mailing lists</a>
+          </li>
+          <li>
+            <a href="https://wiki.freebsd.org/IRC/Channels" target="_blank" class="column-element">IRC Channels</a>
+          </li>
+          <li>
+            <a href="https://bugs.freebsd.org/bugzilla/" target="_blank" class="column-element">Bug Tracker</a>
+          </li>
+        </ul>
+      </div>
+      <div class="legal-column">
+        <p class="column-title" id="footer-legal-title">Legal</p>
+        <ul class="column-elements-container">
+          <li>
+            <a href="/contact" class="column-element">Contact</a>
+          </li>
+          <li>
+            <a href="/donations" class="column-element">Donations</a>
+          </li>
+          <li>
+            <a href="/copyright" class="column-element">Licensing</a>
+          </li>
+          <li>
+            <a href="/privacy" class="column-element">Privacy Policy</a>
+          </li>
+          <li>
+            <a href="/internal/code-of-conduct" class="column-element">Code of Conduct</a>
+          </li>
+        </ul>
+      </div>
+      <div class="copyright-column">
+        <p>&copy; 1994-2026 The FreeBSD Project. All rights reserved</p>
+        <span>Made with <span class="heart">❤️</span> by the FreeBSD Community</span>
+      </div>
+  </div>
+</footer>
+
+    </div>
+  </body>
+</html>

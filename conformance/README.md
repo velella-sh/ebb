@@ -96,3 +96,11 @@ ebb conformance consumer --profiles spec-requirements --vectors conformance/vect
 ### Publication checks
 
 `vectors/publication.json` contains process examples independent of the consumer protocol. Compare each `input.address` with the canonical specification URL, classify each pair of JSON Schemas (`before` and `after`) under the same wire identifier, or check whether `announcedIn` is in the published package versions and strictly precedes `replacedIn`. A null announcement means no notice. Compare the resulting object with `expected`. These examples supplement the release checks against real tags and their deprecation registers.
+
+## Framework families
+
+`fixtures/frameworks/vectors.json` uses the ordinary consumer protocol and `vector.schema.json`. It includes primary packages and co-versioned members from the framework registry, a known package outside the affected range, and an independent package with no data. Run it from a clean directory with the extracted conformance suite and the installed package:
+
+```sh
+ebb conformance consumer --vectors conformance/fixtures/frameworks/vectors.json -- node --experimental-strip-types conformance/adapters/ebb-js.ts
+```

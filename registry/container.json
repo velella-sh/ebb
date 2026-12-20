@@ -12418,6 +12418,2941 @@
         ]
       },
       "confidence": "confirmed"
+    },
+    {
+      "id": "container.host-almalinux.end-of-active-support-10",
+      "ecosystem": "container",
+      "purl": "pkg:generic/almalinux",
+      "vers": "vers:semver/>=10.0.0|<11.0.0",
+      "event": "end-of-active-support",
+      "title": "AlmaLinux OS 10 end of active support",
+      "summary": "AlmaLinux OS release notes gives 2030-05-31 as the end of active support date for AlmaLinux OS 10.",
+      "severity": "low",
+      "deadline": "2030-05-31",
+      "sources": [
+        {
+          "title": "AlmaLinux OS release notes",
+          "url": "https://wiki.almalinux.org/release-notes/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/0b9fad6323362520a6fd0ecfdfd9ecedff3dc982cf0c1fc6be4a760fa0c1ad30-92adadc18783e9e7fd037c6a1d9ba6923c6249f229aa17da164487977115febd",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://wiki.almalinux.org/release-notes/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-almalinux.end-of-active-support-8",
+      "ecosystem": "container",
+      "purl": "pkg:generic/almalinux",
+      "vers": "vers:semver/>=8.0.0|<9.0.0",
+      "event": "end-of-active-support",
+      "title": "AlmaLinux OS 8 end of active support",
+      "summary": "AlmaLinux OS release notes gives 2024-05-31 as the end of active support date for AlmaLinux OS 8.",
+      "severity": "low",
+      "deadline": "2024-05-31",
+      "sources": [
+        {
+          "title": "AlmaLinux OS release notes",
+          "url": "https://wiki.almalinux.org/release-notes/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/0b9fad6323362520a6fd0ecfdfd9ecedff3dc982cf0c1fc6be4a760fa0c1ad30-92adadc18783e9e7fd037c6a1d9ba6923c6249f229aa17da164487977115febd",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://wiki.almalinux.org/release-notes/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-almalinux.end-of-active-support-9",
+      "ecosystem": "container",
+      "purl": "pkg:generic/almalinux",
+      "vers": "vers:semver/>=9.0.0|<10.0.0",
+      "event": "end-of-active-support",
+      "title": "AlmaLinux OS 9 end of active support",
+      "summary": "AlmaLinux OS release notes gives 2027-05-31 as the end of active support date for AlmaLinux OS 9.",
+      "severity": "low",
+      "deadline": "2027-05-31",
+      "sources": [
+        {
+          "title": "AlmaLinux OS release notes",
+          "url": "https://wiki.almalinux.org/release-notes/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/0b9fad6323362520a6fd0ecfdfd9ecedff3dc982cf0c1fc6be4a760fa0c1ad30-92adadc18783e9e7fd037c6a1d9ba6923c6249f229aa17da164487977115febd",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://wiki.almalinux.org/release-notes/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-almalinux.end-of-life-10",
+      "ecosystem": "container",
+      "purl": "pkg:generic/almalinux",
+      "vers": "vers:semver/>=10.0.0|<11.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "AlmaLinux OS 10 end of security support",
+      "summary": "AlmaLinux OS release notes gives 2035-05-31 as the end of security support date for AlmaLinux OS 10.",
+      "severity": "low",
+      "deadline": "2035-05-31",
+      "sources": [
+        {
+          "title": "AlmaLinux OS release notes",
+          "url": "https://wiki.almalinux.org/release-notes/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/0b9fad6323362520a6fd0ecfdfd9ecedff3dc982cf0c1fc6be4a760fa0c1ad30-92adadc18783e9e7fd037c6a1d9ba6923c6249f229aa17da164487977115febd",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://wiki.almalinux.org/release-notes/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-almalinux.end-of-life-8",
+      "ecosystem": "container",
+      "purl": "pkg:generic/almalinux",
+      "vers": "vers:semver/>=8.0.0|<9.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "AlmaLinux OS 8 end of security support",
+      "summary": "AlmaLinux OS release notes gives 2029-05-31 as the end of security support date for AlmaLinux OS 8.",
+      "severity": "low",
+      "deadline": "2029-05-31",
+      "sources": [
+        {
+          "title": "AlmaLinux OS release notes",
+          "url": "https://wiki.almalinux.org/release-notes/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/0b9fad6323362520a6fd0ecfdfd9ecedff3dc982cf0c1fc6be4a760fa0c1ad30-92adadc18783e9e7fd037c6a1d9ba6923c6249f229aa17da164487977115febd",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://wiki.almalinux.org/release-notes/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-almalinux.end-of-life-9",
+      "ecosystem": "container",
+      "purl": "pkg:generic/almalinux",
+      "vers": "vers:semver/>=9.0.0|<10.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "AlmaLinux OS 9 end of security support",
+      "summary": "AlmaLinux OS release notes gives 2032-05-31 as the end of security support date for AlmaLinux OS 9.",
+      "severity": "low",
+      "deadline": "2032-05-31",
+      "sources": [
+        {
+          "title": "AlmaLinux OS release notes",
+          "url": "https://wiki.almalinux.org/release-notes/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/0b9fad6323362520a6fd0ecfdfd9ecedff3dc982cf0c1fc6be4a760fa0c1ad30-92adadc18783e9e7fd037c6a1d9ba6923c6249f229aa17da164487977115febd",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://wiki.almalinux.org/release-notes/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-fedora.end-of-life-41",
+      "ecosystem": "container",
+      "purl": "pkg:generic/fedora",
+      "vers": "vers:semver/>=41.0.0|<42.0.0",
+      "event": "end-of-life",
+      "title": "Fedora Linux 41 end of life",
+      "summary": "Fedora Bodhi release record gives 2025-12-15 as the end of life date for Fedora Linux 41.",
+      "severity": "high",
+      "deadline": "2025-12-15",
+      "sources": [
+        {
+          "title": "Fedora Bodhi release record",
+          "url": "https://bodhi.fedoraproject.org/releases/F41",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/4f404a5af6170c203096537eba5140d8f4dd8d8890a80a0387047b024469a860-17e92e6a08200fc54a017ad944c9f7e0c12b99217d746f94b868664acf4d13fe",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://bodhi.fedoraproject.org/releases/F41"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-fedora.end-of-life-42",
+      "ecosystem": "container",
+      "purl": "pkg:generic/fedora",
+      "vers": "vers:semver/>=42.0.0|<43.0.0",
+      "event": "end-of-life",
+      "title": "Fedora Linux 42 end of life",
+      "summary": "Fedora Bodhi release record gives 2026-05-27 as the end of life date for Fedora Linux 42.",
+      "severity": "high",
+      "deadline": "2026-05-27",
+      "sources": [
+        {
+          "title": "Fedora Bodhi release record",
+          "url": "https://bodhi.fedoraproject.org/releases/F42",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/ebf99bbda8c458a2cc6ef97b0d6bb77591ca442d69ff91e68d2bf0dd734d5f62-f3dbcb1933b2422384fdc2bbf74590a52cc806a99bcfc3a0ed6b428096465181",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://bodhi.fedoraproject.org/releases/F42"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-fedora.end-of-life-43",
+      "ecosystem": "container",
+      "purl": "pkg:generic/fedora",
+      "vers": "vers:semver/>=43.0.0|<44.0.0",
+      "event": "end-of-life",
+      "title": "Fedora Linux 43 end of life",
+      "summary": "Fedora Bodhi release record gives 2026-12-02 as the end of life date for Fedora Linux 43.",
+      "severity": "high",
+      "deadline": "2026-12-02",
+      "sources": [
+        {
+          "title": "Fedora Bodhi release record",
+          "url": "https://bodhi.fedoraproject.org/releases/F43",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/d4cb11dbd6316e7a4b5bd0f85e815646174717fcdf9ddc527f12d87e8e31b50b-504390e87f32ce26d9b4afdaab8bc46a5590fd5883fcd3581560bd33ca477850",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://bodhi.fedoraproject.org/releases/F43"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-fedora.end-of-life-44",
+      "ecosystem": "container",
+      "purl": "pkg:generic/fedora",
+      "vers": "vers:semver/>=44.0.0|<45.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "Fedora Linux 44 end of life",
+      "summary": "Fedora Bodhi release record gives 2027-06-02 as the end of life date for Fedora Linux 44.",
+      "severity": "low",
+      "deadline": "2027-06-02",
+      "sources": [
+        {
+          "title": "Fedora Bodhi release record",
+          "url": "https://bodhi.fedoraproject.org/releases/F44",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/c247aa3b41736811f3178650226a9c6827feeb9317091bb9b708cdb63dac83c8-4d4ef440e89b44a7bdca0239e1913c7f73a7423a3a8fa59ab3e8fc1cf2833bc3",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://bodhi.fedoraproject.org/releases/F44"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-fedora.end-of-life-45",
+      "ecosystem": "container",
+      "purl": "pkg:generic/fedora",
+      "vers": "vers:semver/>=45.0.0|<46.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "Fedora Linux 45 end of life",
+      "summary": "Fedora Bodhi release record gives 2027-12-08 as the end of life date for Fedora Linux 45.",
+      "severity": "low",
+      "deadline": "2027-12-08",
+      "sources": [
+        {
+          "title": "Fedora Bodhi release record",
+          "url": "https://bodhi.fedoraproject.org/releases/F45",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/1d7d2867d05188a9f50a262565458f4d68627653c8fceff88ac6be5d4de7b6f9-ce7c5b6dedfcdd51de593218f1a2fc94ce99d37b87fcbfdf45aa5128a6a5e391",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://bodhi.fedoraproject.org/releases/F45"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-freebsd.end-of-life-13.0",
+      "ecosystem": "container",
+      "purl": "pkg:generic/freebsd",
+      "vers": "vers:semver/13.0.0-RELEASE|13.0.0",
+      "event": "end-of-life",
+      "title": "FreeBSD RELEASE 13.0 end of life",
+      "summary": "FreeBSD Security Information gives 2022-08-31 as the end of life date for FreeBSD RELEASE 13.0.",
+      "severity": "high",
+      "deadline": "2022-08-31",
+      "sources": [
+        {
+          "title": "FreeBSD Security Information",
+          "url": "https://www.freebsd.org/security/unsupported/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/46ff140e5e6aa30848bfcbaae70c6fe2ce70bb33da6d073529f06baa7a8f53f0-888897be31069b44ad725fbf9ed2b10c94673380bdf55720da9c47c70ad093b2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.freebsd.org/security/unsupported/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-freebsd.end-of-life-13.1",
+      "ecosystem": "container",
+      "purl": "pkg:generic/freebsd",
+      "vers": "vers:semver/13.1.0-RELEASE|13.1.0",
+      "event": "end-of-life",
+      "title": "FreeBSD RELEASE 13.1 end of life",
+      "summary": "FreeBSD Security Information gives 2023-07-31 as the end of life date for FreeBSD RELEASE 13.1.",
+      "severity": "high",
+      "deadline": "2023-07-31",
+      "sources": [
+        {
+          "title": "FreeBSD Security Information",
+          "url": "https://www.freebsd.org/security/unsupported/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/46ff140e5e6aa30848bfcbaae70c6fe2ce70bb33da6d073529f06baa7a8f53f0-888897be31069b44ad725fbf9ed2b10c94673380bdf55720da9c47c70ad093b2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.freebsd.org/security/unsupported/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-freebsd.end-of-life-13.2",
+      "ecosystem": "container",
+      "purl": "pkg:generic/freebsd",
+      "vers": "vers:semver/13.2.0-RELEASE|13.2.0",
+      "event": "end-of-life",
+      "title": "FreeBSD RELEASE 13.2 end of life",
+      "summary": "FreeBSD Security Information gives 2024-06-30 as the end of life date for FreeBSD RELEASE 13.2.",
+      "severity": "high",
+      "deadline": "2024-06-30",
+      "sources": [
+        {
+          "title": "FreeBSD Security Information",
+          "url": "https://www.freebsd.org/security/unsupported/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/46ff140e5e6aa30848bfcbaae70c6fe2ce70bb33da6d073529f06baa7a8f53f0-888897be31069b44ad725fbf9ed2b10c94673380bdf55720da9c47c70ad093b2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.freebsd.org/security/unsupported/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-freebsd.end-of-life-13.3",
+      "ecosystem": "container",
+      "purl": "pkg:generic/freebsd",
+      "vers": "vers:semver/13.3.0-RELEASE|13.3.0",
+      "event": "end-of-life",
+      "title": "FreeBSD RELEASE 13.3 end of life",
+      "summary": "FreeBSD Security Information gives 2024-12-31 as the end of life date for FreeBSD RELEASE 13.3.",
+      "severity": "high",
+      "deadline": "2024-12-31",
+      "sources": [
+        {
+          "title": "FreeBSD Security Information",
+          "url": "https://www.freebsd.org/security/unsupported/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/46ff140e5e6aa30848bfcbaae70c6fe2ce70bb33da6d073529f06baa7a8f53f0-888897be31069b44ad725fbf9ed2b10c94673380bdf55720da9c47c70ad093b2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.freebsd.org/security/unsupported/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-freebsd.end-of-life-13.4",
+      "ecosystem": "container",
+      "purl": "pkg:generic/freebsd",
+      "vers": "vers:semver/13.4.0-RELEASE|13.4.0",
+      "event": "end-of-life",
+      "title": "FreeBSD RELEASE 13.4 end of life",
+      "summary": "FreeBSD Security Information gives 2025-06-30 as the end of life date for FreeBSD RELEASE 13.4.",
+      "severity": "high",
+      "deadline": "2025-06-30",
+      "sources": [
+        {
+          "title": "FreeBSD Security Information",
+          "url": "https://www.freebsd.org/security/unsupported/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/46ff140e5e6aa30848bfcbaae70c6fe2ce70bb33da6d073529f06baa7a8f53f0-888897be31069b44ad725fbf9ed2b10c94673380bdf55720da9c47c70ad093b2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.freebsd.org/security/unsupported/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-freebsd.end-of-life-13.5",
+      "ecosystem": "container",
+      "purl": "pkg:generic/freebsd",
+      "vers": "vers:semver/13.5.0-RELEASE|13.5.0",
+      "event": "end-of-life",
+      "title": "FreeBSD RELEASE 13.5 end of life",
+      "summary": "FreeBSD Security Information gives 2026-04-30 as the end of life date for FreeBSD RELEASE 13.5.",
+      "severity": "high",
+      "deadline": "2026-04-30",
+      "sources": [
+        {
+          "title": "FreeBSD Security Information",
+          "url": "https://www.freebsd.org/security/unsupported/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/46ff140e5e6aa30848bfcbaae70c6fe2ce70bb33da6d073529f06baa7a8f53f0-888897be31069b44ad725fbf9ed2b10c94673380bdf55720da9c47c70ad093b2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.freebsd.org/security/unsupported/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-freebsd.end-of-life-14.0",
+      "ecosystem": "container",
+      "purl": "pkg:generic/freebsd",
+      "vers": "vers:semver/14.0.0-RELEASE|14.0.0",
+      "event": "end-of-life",
+      "title": "FreeBSD RELEASE 14.0 end of life",
+      "summary": "FreeBSD Security Information gives 2024-09-30 as the end of life date for FreeBSD RELEASE 14.0.",
+      "severity": "high",
+      "deadline": "2024-09-30",
+      "sources": [
+        {
+          "title": "FreeBSD Security Information",
+          "url": "https://www.freebsd.org/security/unsupported/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/46ff140e5e6aa30848bfcbaae70c6fe2ce70bb33da6d073529f06baa7a8f53f0-888897be31069b44ad725fbf9ed2b10c94673380bdf55720da9c47c70ad093b2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.freebsd.org/security/unsupported/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-freebsd.end-of-life-14.1",
+      "ecosystem": "container",
+      "purl": "pkg:generic/freebsd",
+      "vers": "vers:semver/14.1.0-RELEASE|14.1.0",
+      "event": "end-of-life",
+      "title": "FreeBSD RELEASE 14.1 end of life",
+      "summary": "FreeBSD Security Information gives 2025-03-31 as the end of life date for FreeBSD RELEASE 14.1.",
+      "severity": "high",
+      "deadline": "2025-03-31",
+      "sources": [
+        {
+          "title": "FreeBSD Security Information",
+          "url": "https://www.freebsd.org/security/unsupported/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/46ff140e5e6aa30848bfcbaae70c6fe2ce70bb33da6d073529f06baa7a8f53f0-888897be31069b44ad725fbf9ed2b10c94673380bdf55720da9c47c70ad093b2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.freebsd.org/security/unsupported/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-freebsd.end-of-life-14.2",
+      "ecosystem": "container",
+      "purl": "pkg:generic/freebsd",
+      "vers": "vers:semver/14.2.0-RELEASE|14.2.0",
+      "event": "end-of-life",
+      "title": "FreeBSD RELEASE 14.2 end of life",
+      "summary": "FreeBSD Security Information gives 2025-09-30 as the end of life date for FreeBSD RELEASE 14.2.",
+      "severity": "high",
+      "deadline": "2025-09-30",
+      "sources": [
+        {
+          "title": "FreeBSD Security Information",
+          "url": "https://www.freebsd.org/security/unsupported/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/46ff140e5e6aa30848bfcbaae70c6fe2ce70bb33da6d073529f06baa7a8f53f0-888897be31069b44ad725fbf9ed2b10c94673380bdf55720da9c47c70ad093b2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.freebsd.org/security/unsupported/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-freebsd.end-of-life-14.3",
+      "ecosystem": "container",
+      "purl": "pkg:generic/freebsd",
+      "vers": "vers:semver/14.3.0-RELEASE|14.3.0",
+      "event": "end-of-life",
+      "title": "FreeBSD RELEASE 14.3 end of life",
+      "summary": "FreeBSD Security Information gives 2026-06-30 as the end of life date for FreeBSD RELEASE 14.3.",
+      "severity": "high",
+      "deadline": "2026-06-30",
+      "sources": [
+        {
+          "title": "FreeBSD Security Information",
+          "url": "https://www.freebsd.org/security/unsupported/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/46ff140e5e6aa30848bfcbaae70c6fe2ce70bb33da6d073529f06baa7a8f53f0-888897be31069b44ad725fbf9ed2b10c94673380bdf55720da9c47c70ad093b2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.freebsd.org/security/unsupported/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-freebsd.end-of-life-14.4",
+      "ecosystem": "container",
+      "purl": "pkg:generic/freebsd",
+      "vers": "vers:semver/14.4.0-RELEASE|14.4.0",
+      "event": "scheduled-end-of-life",
+      "title": "FreeBSD RELEASE 14.4 end of life",
+      "summary": "FreeBSD Security Information gives 2026-12-31 as the end of life date for FreeBSD RELEASE 14.4.",
+      "severity": "low",
+      "deadline": "2026-12-31",
+      "sources": [
+        {
+          "title": "FreeBSD Security Information",
+          "url": "https://www.freebsd.org/security/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/2046f0f175fe548ed24d33e82fa8f127f4f788a5edcfad49f487c1ae5405ab98-c0772079b2a9a55bdc01435ed4fcfa14b63fc2384794ecaf52ad8b67cf33d7d9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.freebsd.org/security/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-freebsd.end-of-life-14.5",
+      "ecosystem": "container",
+      "purl": "pkg:generic/freebsd",
+      "vers": "vers:semver/14.5.0-RELEASE|14.5.0",
+      "event": "scheduled-end-of-life",
+      "title": "FreeBSD RELEASE 14.5 end of life",
+      "summary": "FreeBSD Security Information gives 2027-06-30 as the end of life date for FreeBSD RELEASE 14.5.",
+      "severity": "low",
+      "deadline": "2027-06-30",
+      "sources": [
+        {
+          "title": "FreeBSD Security Information",
+          "url": "https://www.freebsd.org/security/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/2046f0f175fe548ed24d33e82fa8f127f4f788a5edcfad49f487c1ae5405ab98-c0772079b2a9a55bdc01435ed4fcfa14b63fc2384794ecaf52ad8b67cf33d7d9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.freebsd.org/security/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-freebsd.end-of-life-15.0",
+      "ecosystem": "container",
+      "purl": "pkg:generic/freebsd",
+      "vers": "vers:semver/15.0.0-RELEASE|15.0.0",
+      "event": "end-of-life",
+      "title": "FreeBSD RELEASE 15.0 end of life",
+      "summary": "FreeBSD Security Information gives 2026-09-30 as the end of life date for FreeBSD RELEASE 15.0.",
+      "severity": "high",
+      "deadline": "2026-09-30",
+      "sources": [
+        {
+          "title": "FreeBSD Security Information",
+          "url": "https://www.freebsd.org/security/unsupported/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/46ff140e5e6aa30848bfcbaae70c6fe2ce70bb33da6d073529f06baa7a8f53f0-888897be31069b44ad725fbf9ed2b10c94673380bdf55720da9c47c70ad093b2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.freebsd.org/security/unsupported/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-freebsd.end-of-life-15.1",
+      "ecosystem": "container",
+      "purl": "pkg:generic/freebsd",
+      "vers": "vers:semver/15.1.0-RELEASE|15.1.0",
+      "event": "scheduled-end-of-life",
+      "title": "FreeBSD RELEASE 15.1 end of life",
+      "summary": "FreeBSD Security Information gives 2027-03-31 as the end of life date for FreeBSD RELEASE 15.1.",
+      "severity": "low",
+      "deadline": "2027-03-31",
+      "sources": [
+        {
+          "title": "FreeBSD Security Information",
+          "url": "https://www.freebsd.org/security/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/2046f0f175fe548ed24d33e82fa8f127f4f788a5edcfad49f487c1ae5405ab98-c0772079b2a9a55bdc01435ed4fcfa14b63fc2384794ecaf52ad8b67cf33d7d9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.freebsd.org/security/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-freebsd.end-of-life-15.2",
+      "ecosystem": "container",
+      "purl": "pkg:generic/freebsd",
+      "vers": "vers:semver/15.2.0-RELEASE|15.2.0",
+      "event": "scheduled-end-of-life",
+      "title": "FreeBSD RELEASE 15.2 end of life",
+      "summary": "FreeBSD Security Information gives 2027-09-30 as the end of life date for FreeBSD RELEASE 15.2.",
+      "severity": "low",
+      "deadline": "2027-09-30",
+      "sources": [
+        {
+          "title": "FreeBSD Security Information",
+          "url": "https://www.freebsd.org/security/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/2046f0f175fe548ed24d33e82fa8f127f4f788a5edcfad49f487c1ae5405ab98-c0772079b2a9a55bdc01435ed4fcfa14b63fc2384794ecaf52ad8b67cf33d7d9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.freebsd.org/security/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-opensuse-leap.end-of-life-15.6",
+      "ecosystem": "container",
+      "purl": "pkg:generic/opensuse-leap",
+      "vers": "vers:semver/>=15.6.0|<15.7.0",
+      "event": "end-of-life",
+      "title": "openSUSE Leap 15.6 end of life",
+      "summary": "openSUSE Product Schedule: Leap 15.6 EOL gives 2026-04-30 as the end of life date for openSUSE Leap 15.6.",
+      "severity": "high",
+      "deadline": "2026-04-30",
+      "sources": [
+        {
+          "title": "openSUSE Product Schedule: Leap 15.6 EOL",
+          "url": "https://calendar.opensuse.org/teams/product-schedule/events/leap-15-6-eol",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/453d2d6de7b09bd5176278d89005de7812e6b260c96b3f740530dfca04649b9f-ff41f861f1b02a834f19dee13e4535a37a034c4ea29e04f098c62a6ab92b8883",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://calendar.opensuse.org/teams/product-schedule/events/leap-15-6-eol"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-oracle-linux.end-of-active-support-10",
+      "ecosystem": "container",
+      "purl": "pkg:generic/oracle-linux",
+      "vers": "vers:semver/>=10.0.0|<11.0.0",
+      "event": "end-of-active-support",
+      "title": "Oracle Linux 10 end of Premier Support",
+      "summary": "Oracle Lifetime Support Policy gives 2035-06 as the end of Premier Support date for Oracle Linux 10.",
+      "severity": "low",
+      "deadline": "2035-06-30",
+      "endOfLifeMonth": "2035-06",
+      "sources": [
+        {
+          "title": "Oracle Lifetime Support Policy",
+          "url": "https://www.oracle.com/a/ocom/docs/elsp-lifetime-069338.pdf",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/a9d67ceaef41bdc563a5b3daa3b9ed6be4786620a5b85fa4f0398bcb9abf0a2f-3743f0659eccea0d82ab106e54c32b71d1043846f55f55893eec70be46d062db",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.oracle.com/a/ocom/docs/elsp-lifetime-069338.pdf"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-oracle-linux.end-of-active-support-3",
+      "ecosystem": "container",
+      "purl": "pkg:generic/oracle-linux",
+      "vers": "vers:semver/>=3.0.0|<4.0.0",
+      "event": "end-of-active-support",
+      "title": "Oracle Linux 3 end of Premier Support",
+      "summary": "Oracle Lifetime Support Policy gives 2011-10 as the end of Premier Support date for Oracle Linux 3.",
+      "severity": "low",
+      "deadline": "2011-10-31",
+      "endOfLifeMonth": "2011-10",
+      "sources": [
+        {
+          "title": "Oracle Lifetime Support Policy",
+          "url": "https://www.oracle.com/a/ocom/docs/elsp-lifetime-069338.pdf",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/a9d67ceaef41bdc563a5b3daa3b9ed6be4786620a5b85fa4f0398bcb9abf0a2f-3743f0659eccea0d82ab106e54c32b71d1043846f55f55893eec70be46d062db",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.oracle.com/a/ocom/docs/elsp-lifetime-069338.pdf"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-oracle-linux.end-of-active-support-4",
+      "ecosystem": "container",
+      "purl": "pkg:generic/oracle-linux",
+      "vers": "vers:semver/>=4.0.0|<5.0.0",
+      "event": "end-of-active-support",
+      "title": "Oracle Linux 4 end of Premier Support",
+      "summary": "Oracle Lifetime Support Policy gives 2013-02 as the end of Premier Support date for Oracle Linux 4.",
+      "severity": "low",
+      "deadline": "2013-02-28",
+      "endOfLifeMonth": "2013-02",
+      "sources": [
+        {
+          "title": "Oracle Lifetime Support Policy",
+          "url": "https://www.oracle.com/a/ocom/docs/elsp-lifetime-069338.pdf",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/a9d67ceaef41bdc563a5b3daa3b9ed6be4786620a5b85fa4f0398bcb9abf0a2f-3743f0659eccea0d82ab106e54c32b71d1043846f55f55893eec70be46d062db",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.oracle.com/a/ocom/docs/elsp-lifetime-069338.pdf"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-oracle-linux.end-of-active-support-5",
+      "ecosystem": "container",
+      "purl": "pkg:generic/oracle-linux",
+      "vers": "vers:semver/>=5.0.0|<6.0.0",
+      "event": "end-of-active-support",
+      "title": "Oracle Linux 5 end of Premier Support",
+      "summary": "Oracle Lifetime Support Policy gives 2017-06 as the end of Premier Support date for Oracle Linux 5.",
+      "severity": "low",
+      "deadline": "2017-06-30",
+      "endOfLifeMonth": "2017-06",
+      "sources": [
+        {
+          "title": "Oracle Lifetime Support Policy",
+          "url": "https://www.oracle.com/a/ocom/docs/elsp-lifetime-069338.pdf",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/a9d67ceaef41bdc563a5b3daa3b9ed6be4786620a5b85fa4f0398bcb9abf0a2f-3743f0659eccea0d82ab106e54c32b71d1043846f55f55893eec70be46d062db",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.oracle.com/a/ocom/docs/elsp-lifetime-069338.pdf"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-oracle-linux.end-of-active-support-6",
+      "ecosystem": "container",
+      "purl": "pkg:generic/oracle-linux",
+      "vers": "vers:semver/>=6.0.0|<7.0.0",
+      "event": "end-of-active-support",
+      "title": "Oracle Linux 6 end of Premier Support",
+      "summary": "Oracle Lifetime Support Policy gives 2021-03 as the end of Premier Support date for Oracle Linux 6.",
+      "severity": "low",
+      "deadline": "2021-03-31",
+      "endOfLifeMonth": "2021-03",
+      "sources": [
+        {
+          "title": "Oracle Lifetime Support Policy",
+          "url": "https://www.oracle.com/a/ocom/docs/elsp-lifetime-069338.pdf",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/a9d67ceaef41bdc563a5b3daa3b9ed6be4786620a5b85fa4f0398bcb9abf0a2f-3743f0659eccea0d82ab106e54c32b71d1043846f55f55893eec70be46d062db",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.oracle.com/a/ocom/docs/elsp-lifetime-069338.pdf"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-oracle-linux.end-of-active-support-7",
+      "ecosystem": "container",
+      "purl": "pkg:generic/oracle-linux",
+      "vers": "vers:semver/>=7.0.0|<8.0.0",
+      "event": "end-of-active-support",
+      "title": "Oracle Linux 7 end of Premier Support",
+      "summary": "Oracle Lifetime Support Policy gives 2024-12 as the end of Premier Support date for Oracle Linux 7.",
+      "severity": "low",
+      "deadline": "2024-12-31",
+      "endOfLifeMonth": "2024-12",
+      "sources": [
+        {
+          "title": "Oracle Lifetime Support Policy",
+          "url": "https://www.oracle.com/a/ocom/docs/elsp-lifetime-069338.pdf",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/a9d67ceaef41bdc563a5b3daa3b9ed6be4786620a5b85fa4f0398bcb9abf0a2f-3743f0659eccea0d82ab106e54c32b71d1043846f55f55893eec70be46d062db",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.oracle.com/a/ocom/docs/elsp-lifetime-069338.pdf"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-oracle-linux.end-of-active-support-8",
+      "ecosystem": "container",
+      "purl": "pkg:generic/oracle-linux",
+      "vers": "vers:semver/>=8.0.0|<9.0.0",
+      "event": "end-of-active-support",
+      "title": "Oracle Linux 8 end of Premier Support",
+      "summary": "Oracle Lifetime Support Policy gives 2029-07 as the end of Premier Support date for Oracle Linux 8.",
+      "severity": "low",
+      "deadline": "2029-07-31",
+      "endOfLifeMonth": "2029-07",
+      "sources": [
+        {
+          "title": "Oracle Lifetime Support Policy",
+          "url": "https://www.oracle.com/a/ocom/docs/elsp-lifetime-069338.pdf",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/a9d67ceaef41bdc563a5b3daa3b9ed6be4786620a5b85fa4f0398bcb9abf0a2f-3743f0659eccea0d82ab106e54c32b71d1043846f55f55893eec70be46d062db",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.oracle.com/a/ocom/docs/elsp-lifetime-069338.pdf"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-oracle-linux.end-of-active-support-9",
+      "ecosystem": "container",
+      "purl": "pkg:generic/oracle-linux",
+      "vers": "vers:semver/>=9.0.0|<10.0.0",
+      "event": "end-of-active-support",
+      "title": "Oracle Linux 9 end of Premier Support",
+      "summary": "Oracle Lifetime Support Policy gives 2032-06 as the end of Premier Support date for Oracle Linux 9.",
+      "severity": "low",
+      "deadline": "2032-06-30",
+      "endOfLifeMonth": "2032-06",
+      "sources": [
+        {
+          "title": "Oracle Lifetime Support Policy",
+          "url": "https://www.oracle.com/a/ocom/docs/elsp-lifetime-069338.pdf",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/a9d67ceaef41bdc563a5b3daa3b9ed6be4786620a5b85fa4f0398bcb9abf0a2f-3743f0659eccea0d82ab106e54c32b71d1043846f55f55893eec70be46d062db",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.oracle.com/a/ocom/docs/elsp-lifetime-069338.pdf"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-rocky-linux.end-of-active-support-10",
+      "ecosystem": "container",
+      "purl": "pkg:generic/rocky-linux",
+      "vers": "vers:semver/>=10.0.0|<11.0.0",
+      "event": "end-of-active-support",
+      "title": "Rocky Linux 10 end of active support",
+      "summary": "Rocky Linux releases gives 2030-05-31 as the end of active support date for Rocky Linux 10.",
+      "severity": "low",
+      "deadline": "2030-05-31",
+      "sources": [
+        {
+          "title": "Rocky Linux releases",
+          "url": "https://docs.rockylinux.org/releases/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/d2ae9f253e1c3bbe59862ee61f0ef4ad4579bbc36b9e8997d3737a696a7f65f4-98922fc42b3fe5cec2f88a449df784745d2c03be9179407b030574be93f6a20f",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.rockylinux.org/releases/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-rocky-linux.end-of-active-support-8",
+      "ecosystem": "container",
+      "purl": "pkg:generic/rocky-linux",
+      "vers": "vers:semver/>=8.0.0|<9.0.0",
+      "event": "end-of-active-support",
+      "title": "Rocky Linux 8 end of active support",
+      "summary": "Rocky Linux releases gives 2024-05-31 as the end of active support date for Rocky Linux 8.",
+      "severity": "low",
+      "deadline": "2024-05-31",
+      "sources": [
+        {
+          "title": "Rocky Linux releases",
+          "url": "https://docs.rockylinux.org/releases/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/d2ae9f253e1c3bbe59862ee61f0ef4ad4579bbc36b9e8997d3737a696a7f65f4-98922fc42b3fe5cec2f88a449df784745d2c03be9179407b030574be93f6a20f",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.rockylinux.org/releases/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-rocky-linux.end-of-active-support-9",
+      "ecosystem": "container",
+      "purl": "pkg:generic/rocky-linux",
+      "vers": "vers:semver/>=9.0.0|<10.0.0",
+      "event": "end-of-active-support",
+      "title": "Rocky Linux 9 end of active support",
+      "summary": "Rocky Linux releases gives 2027-05-31 as the end of active support date for Rocky Linux 9.",
+      "severity": "low",
+      "deadline": "2027-05-31",
+      "sources": [
+        {
+          "title": "Rocky Linux releases",
+          "url": "https://docs.rockylinux.org/releases/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/d2ae9f253e1c3bbe59862ee61f0ef4ad4579bbc36b9e8997d3737a696a7f65f4-98922fc42b3fe5cec2f88a449df784745d2c03be9179407b030574be93f6a20f",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.rockylinux.org/releases/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-rocky-linux.end-of-life-10",
+      "ecosystem": "container",
+      "purl": "pkg:generic/rocky-linux",
+      "vers": "vers:semver/>=10.0.0|<11.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "Rocky Linux 10 end of life",
+      "summary": "Rocky Linux releases gives 2035-05-31 as the end of life date for Rocky Linux 10.",
+      "severity": "low",
+      "deadline": "2035-05-31",
+      "sources": [
+        {
+          "title": "Rocky Linux releases",
+          "url": "https://docs.rockylinux.org/releases/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/d2ae9f253e1c3bbe59862ee61f0ef4ad4579bbc36b9e8997d3737a696a7f65f4-98922fc42b3fe5cec2f88a449df784745d2c03be9179407b030574be93f6a20f",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.rockylinux.org/releases/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-rocky-linux.end-of-life-8",
+      "ecosystem": "container",
+      "purl": "pkg:generic/rocky-linux",
+      "vers": "vers:semver/>=8.0.0|<9.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "Rocky Linux 8 end of life",
+      "summary": "Rocky Linux releases gives 2029-05-31 as the end of life date for Rocky Linux 8.",
+      "severity": "low",
+      "deadline": "2029-05-31",
+      "sources": [
+        {
+          "title": "Rocky Linux releases",
+          "url": "https://docs.rockylinux.org/releases/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/d2ae9f253e1c3bbe59862ee61f0ef4ad4579bbc36b9e8997d3737a696a7f65f4-98922fc42b3fe5cec2f88a449df784745d2c03be9179407b030574be93f6a20f",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.rockylinux.org/releases/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-rocky-linux.end-of-life-9",
+      "ecosystem": "container",
+      "purl": "pkg:generic/rocky-linux",
+      "vers": "vers:semver/>=9.0.0|<10.0.0",
+      "event": "scheduled-end-of-life",
+      "title": "Rocky Linux 9 end of life",
+      "summary": "Rocky Linux releases gives 2032-05-31 as the end of life date for Rocky Linux 9.",
+      "severity": "low",
+      "deadline": "2032-05-31",
+      "sources": [
+        {
+          "title": "Rocky Linux releases",
+          "url": "https://docs.rockylinux.org/releases/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/d2ae9f253e1c3bbe59862ee61f0ef4ad4579bbc36b9e8997d3737a696a7f65f4-98922fc42b3fe5cec2f88a449df784745d2c03be9179407b030574be93f6a20f",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.rockylinux.org/releases/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-windows-10-enterprise-education.end-of-life-22h2",
+      "ecosystem": "container",
+      "purl": "pkg:generic/windows-10-enterprise-education",
+      "vers": "vers:intdot/>=10.0.19045|<10.0.19046",
+      "event": "end-of-life",
+      "title": "Windows 10 Enterprise and Education 22H2 end of updates",
+      "summary": "Windows 10 Enterprise and Education lifecycle gives 2025-10-14 as the end of updates date for Windows 10 Enterprise and Education 22H2.",
+      "severity": "high",
+      "deadline": "2025-10-14",
+      "sources": [
+        {
+          "title": "Windows 10 Enterprise and Education lifecycle",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-10-enterprise-and-education",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/ed99f217a6be9a6f58ff0306ac877615e37f422cad44d5e5dd65ed1516640b9d-630f89f8347664207fe353a801a2bcf1d866c1f0a27dd79ae0c8a5796aa8dfe8",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Windows 10 release information",
+          "url": "https://learn.microsoft.com/en-us/windows/release-health/release-information",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/0ba8127ea783ba81505f7ad6bfda0475aea6c633c4546400464e7ef21c5dbb01-697978f67f7765cbfe5a387c7682dea58dee2f19615170c79efd32bde3a8d1ba",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-10-enterprise-and-education"
+      }
+    },
+    {
+      "id": "container.host-windows-10-home-pro.end-of-life-22h2",
+      "ecosystem": "container",
+      "purl": "pkg:generic/windows-10-home-pro",
+      "vers": "vers:intdot/>=10.0.19045|<10.0.19046",
+      "event": "end-of-life",
+      "title": "Windows 10 Home and Pro 22H2 end of updates",
+      "summary": "Windows 10 Home and Pro lifecycle gives 2025-10-14 as the end of updates date for Windows 10 Home and Pro 22H2.",
+      "severity": "high",
+      "deadline": "2025-10-14",
+      "sources": [
+        {
+          "title": "Windows 10 Home and Pro lifecycle",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/64ebe903850ec6405cdd0948b2fd0f6c69a52b530d15f5518d7f2e13a86c789b-c56a11c6a7a6888d45f924eea474d16a5717149f3b1f0fac84a2c0465a4a20fc",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Windows 10 release information",
+          "url": "https://learn.microsoft.com/en-us/windows/release-health/release-information",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/0ba8127ea783ba81505f7ad6bfda0475aea6c633c4546400464e7ef21c5dbb01-697978f67f7765cbfe5a387c7682dea58dee2f19615170c79efd32bde3a8d1ba",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro"
+      }
+    },
+    {
+      "id": "container.host-windows-11-enterprise-education.end-of-life-24h2",
+      "ecosystem": "container",
+      "purl": "pkg:generic/windows-11-enterprise-education",
+      "vers": "vers:intdot/>=10.0.26100|<10.0.26101",
+      "event": "scheduled-end-of-life",
+      "title": "Windows 11 Enterprise and Education 24H2 end of updates",
+      "summary": "Windows 11 Enterprise and Education lifecycle gives 2027-10-12 as the end of updates date for Windows 11 Enterprise and Education 24H2.",
+      "severity": "low",
+      "deadline": "2027-10-12",
+      "sources": [
+        {
+          "title": "Windows 11 Enterprise and Education lifecycle",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/bc4e48753f8a549ba8e215718d3cfc0cf81254d2cb067c854d32379bb6203ba3-01244f4e3eaeb7b97a056e72349faf2c86e8c63b2a32cd69a1e2215a26f10fc0",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Windows 11 release information",
+          "url": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/ae9ebda3371d5529b4952ebc590ef7b197c72f32e5ea28c90c4a023e386888ee-e942582c49538e77822e8708cbface1ea4bd6bcfa2647811a65a3c0b31293ed5",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education"
+      }
+    },
+    {
+      "id": "container.host-windows-11-enterprise-education.end-of-life-25h2",
+      "ecosystem": "container",
+      "purl": "pkg:generic/windows-11-enterprise-education",
+      "vers": "vers:intdot/>=10.0.26200|<10.0.26201",
+      "event": "scheduled-end-of-life",
+      "title": "Windows 11 Enterprise and Education 25H2 end of updates",
+      "summary": "Windows 11 Enterprise and Education lifecycle gives 2028-10-10 as the end of updates date for Windows 11 Enterprise and Education 25H2.",
+      "severity": "low",
+      "deadline": "2028-10-10",
+      "sources": [
+        {
+          "title": "Windows 11 Enterprise and Education lifecycle",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/bc4e48753f8a549ba8e215718d3cfc0cf81254d2cb067c854d32379bb6203ba3-01244f4e3eaeb7b97a056e72349faf2c86e8c63b2a32cd69a1e2215a26f10fc0",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Windows 11 release information",
+          "url": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/ae9ebda3371d5529b4952ebc590ef7b197c72f32e5ea28c90c4a023e386888ee-e942582c49538e77822e8708cbface1ea4bd6bcfa2647811a65a3c0b31293ed5",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education"
+      }
+    },
+    {
+      "id": "container.host-windows-11-enterprise-education.end-of-life-26h1",
+      "ecosystem": "container",
+      "purl": "pkg:generic/windows-11-enterprise-education",
+      "vers": "vers:intdot/>=10.0.28000|<10.0.28001",
+      "event": "scheduled-end-of-life",
+      "title": "Windows 11 Enterprise and Education 26H1 end of updates",
+      "summary": "Windows 11 Enterprise and Education lifecycle gives 2029-03-13 as the end of updates date for Windows 11 Enterprise and Education 26H1.",
+      "severity": "low",
+      "deadline": "2029-03-13",
+      "sources": [
+        {
+          "title": "Windows 11 Enterprise and Education lifecycle",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/bc4e48753f8a549ba8e215718d3cfc0cf81254d2cb067c854d32379bb6203ba3-01244f4e3eaeb7b97a056e72349faf2c86e8c63b2a32cd69a1e2215a26f10fc0",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Windows 11 release information",
+          "url": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/ae9ebda3371d5529b4952ebc590ef7b197c72f32e5ea28c90c4a023e386888ee-e942582c49538e77822e8708cbface1ea4bd6bcfa2647811a65a3c0b31293ed5",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education"
+      }
+    },
+    {
+      "id": "container.host-windows-11-enterprise-education.end-of-life-26h2",
+      "ecosystem": "container",
+      "purl": "pkg:generic/windows-11-enterprise-education",
+      "vers": "vers:intdot/>=10.0.26300|<10.0.26301",
+      "event": "scheduled-end-of-life",
+      "title": "Windows 11 Enterprise and Education 26H2 end of updates",
+      "summary": "Windows 11 Enterprise and Education lifecycle gives 2029-10-09 as the end of updates date for Windows 11 Enterprise and Education 26H2.",
+      "severity": "low",
+      "deadline": "2029-10-09",
+      "sources": [
+        {
+          "title": "Windows 11 Enterprise and Education lifecycle",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/bc4e48753f8a549ba8e215718d3cfc0cf81254d2cb067c854d32379bb6203ba3-01244f4e3eaeb7b97a056e72349faf2c86e8c63b2a32cd69a1e2215a26f10fc0",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Windows 11 release information",
+          "url": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/ae9ebda3371d5529b4952ebc590ef7b197c72f32e5ea28c90c4a023e386888ee-e942582c49538e77822e8708cbface1ea4bd6bcfa2647811a65a3c0b31293ed5",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education"
+      }
+    },
+    {
+      "id": "container.host-windows-11-home-pro.end-of-life-24h2",
+      "ecosystem": "container",
+      "purl": "pkg:generic/windows-11-home-pro",
+      "vers": "vers:intdot/>=10.0.26100|<10.0.26101",
+      "event": "end-of-life",
+      "title": "Windows 11 Home and Pro 24H2 end of updates",
+      "summary": "Windows 11 Home and Pro lifecycle gives 2026-10-13 as the end of updates date for Windows 11 Home and Pro 24H2.",
+      "severity": "high",
+      "deadline": "2026-10-13",
+      "sources": [
+        {
+          "title": "Windows 11 Home and Pro lifecycle",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/9fd1bcf0285119c296dd2994eb13c4a8e8385682fe2f3d955851b426443ff894-2f82a1ce5cce3ac16aa47ddbb3df8e364e2d09358aa6252b0af068e271e9331d",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Windows 11 release information",
+          "url": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/ae9ebda3371d5529b4952ebc590ef7b197c72f32e5ea28c90c4a023e386888ee-e942582c49538e77822e8708cbface1ea4bd6bcfa2647811a65a3c0b31293ed5",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro"
+      }
+    },
+    {
+      "id": "container.host-windows-11-home-pro.end-of-life-25h2",
+      "ecosystem": "container",
+      "purl": "pkg:generic/windows-11-home-pro",
+      "vers": "vers:intdot/>=10.0.26200|<10.0.26201",
+      "event": "scheduled-end-of-life",
+      "title": "Windows 11 Home and Pro 25H2 end of updates",
+      "summary": "Windows 11 Home and Pro lifecycle gives 2027-10-12 as the end of updates date for Windows 11 Home and Pro 25H2.",
+      "severity": "low",
+      "deadline": "2027-10-12",
+      "sources": [
+        {
+          "title": "Windows 11 Home and Pro lifecycle",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/9fd1bcf0285119c296dd2994eb13c4a8e8385682fe2f3d955851b426443ff894-2f82a1ce5cce3ac16aa47ddbb3df8e364e2d09358aa6252b0af068e271e9331d",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Windows 11 release information",
+          "url": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/ae9ebda3371d5529b4952ebc590ef7b197c72f32e5ea28c90c4a023e386888ee-e942582c49538e77822e8708cbface1ea4bd6bcfa2647811a65a3c0b31293ed5",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro"
+      }
+    },
+    {
+      "id": "container.host-windows-11-home-pro.end-of-life-26h1",
+      "ecosystem": "container",
+      "purl": "pkg:generic/windows-11-home-pro",
+      "vers": "vers:intdot/>=10.0.28000|<10.0.28001",
+      "event": "scheduled-end-of-life",
+      "title": "Windows 11 Home and Pro 26H1 end of updates",
+      "summary": "Windows 11 Home and Pro lifecycle gives 2028-03-14 as the end of updates date for Windows 11 Home and Pro 26H1.",
+      "severity": "low",
+      "deadline": "2028-03-14",
+      "sources": [
+        {
+          "title": "Windows 11 Home and Pro lifecycle",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/9fd1bcf0285119c296dd2994eb13c4a8e8385682fe2f3d955851b426443ff894-2f82a1ce5cce3ac16aa47ddbb3df8e364e2d09358aa6252b0af068e271e9331d",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Windows 11 release information",
+          "url": "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/ae9ebda3371d5529b4952ebc590ef7b197c72f32e5ea28c90c4a023e386888ee-e942582c49538e77822e8708cbface1ea4bd6bcfa2647811a65a3c0b31293ed5",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro"
+      }
+    },
+    {
+      "id": "container.host-windows-server.end-of-active-support-2016",
+      "ecosystem": "container",
+      "purl": "pkg:generic/windows-server",
+      "vers": "vers:intdot/2016",
+      "event": "end-of-active-support",
+      "title": "Windows Server 2016 end of Mainstream Support",
+      "summary": "Windows Server 2016 lifecycle gives 2022-01-11 as the end of Mainstream Support date for Windows Server 2016.",
+      "severity": "low",
+      "deadline": "2022-01-11",
+      "sources": [
+        {
+          "title": "Windows Server 2016 lifecycle",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/d7244c52f617d5e5d4c7c112fa1abbfa1bcf1ea27da6855a27f9f657e88ce69d-60fe2191128870fe0ec11f399a0e20d5b26bca0c5a95f925c5686c09febb3f71",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-windows-server.end-of-active-support-2019",
+      "ecosystem": "container",
+      "purl": "pkg:generic/windows-server",
+      "vers": "vers:intdot/2019",
+      "event": "end-of-active-support",
+      "title": "Windows Server 2019 end of Mainstream Support",
+      "summary": "Windows Server 2019 lifecycle gives 2024-01-09 as the end of Mainstream Support date for Windows Server 2019.",
+      "severity": "low",
+      "deadline": "2024-01-09",
+      "sources": [
+        {
+          "title": "Windows Server 2019 lifecycle",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2019",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/230d245892a62d95d2988d667fea332a9d443c475bf615edfb7b6df1c4b96041-82ede337083d5ef80bc548bca1d744518b59fb647d80299a0fc46395e76144c1",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2019"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-windows-server.end-of-active-support-2022",
+      "ecosystem": "container",
+      "purl": "pkg:generic/windows-server",
+      "vers": "vers:intdot/2022",
+      "event": "end-of-active-support",
+      "title": "Windows Server 2022 end of Mainstream Support",
+      "summary": "Windows Server 2022 lifecycle gives 2026-10-13 as the end of Mainstream Support date for Windows Server 2022.",
+      "severity": "low",
+      "deadline": "2026-10-13",
+      "sources": [
+        {
+          "title": "Windows Server 2022 lifecycle",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2022",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/fe6a00710af13fb451df55de0b427eafa5c43a35af12a8bd847319d4cc44344a-6920e59c08ebe4758532e166ef867dc9a13017e3a25429e6a5ead882437a0b95",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2022"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-windows-server.end-of-active-support-2025",
+      "ecosystem": "container",
+      "purl": "pkg:generic/windows-server",
+      "vers": "vers:intdot/2025",
+      "event": "end-of-active-support",
+      "title": "Windows Server 2025 end of Mainstream Support",
+      "summary": "Windows Server 2025 lifecycle gives 2029-11-13 as the end of Mainstream Support date for Windows Server 2025.",
+      "severity": "low",
+      "deadline": "2029-11-13",
+      "sources": [
+        {
+          "title": "Windows Server 2025 lifecycle",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2025",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/6116fef30321753d2193edfbfc04f0ee87d74ace92ee900b740489c2c5064d5f-90dfaaef3b6b360a58cbefef5a9a34de77e680c94741bf6a5eb570902d7a9f4e",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2025"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-windows-server.end-of-extended-support-2016",
+      "ecosystem": "container",
+      "purl": "pkg:generic/windows-server",
+      "vers": "vers:intdot/2016",
+      "event": "end-of-extended-support",
+      "title": "Windows Server 2016 end of Extended Support",
+      "summary": "Windows Server 2016 lifecycle gives 2027-01-12 as the end of Extended Support date for Windows Server 2016.",
+      "severity": "low",
+      "deadline": "2027-01-12",
+      "sources": [
+        {
+          "title": "Windows Server 2016 lifecycle",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/d7244c52f617d5e5d4c7c112fa1abbfa1bcf1ea27da6855a27f9f657e88ce69d-60fe2191128870fe0ec11f399a0e20d5b26bca0c5a95f925c5686c09febb3f71",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-windows-server.end-of-extended-support-2019",
+      "ecosystem": "container",
+      "purl": "pkg:generic/windows-server",
+      "vers": "vers:intdot/2019",
+      "event": "end-of-extended-support",
+      "title": "Windows Server 2019 end of Extended Support",
+      "summary": "Windows Server 2019 lifecycle gives 2029-01-09 as the end of Extended Support date for Windows Server 2019.",
+      "severity": "low",
+      "deadline": "2029-01-09",
+      "sources": [
+        {
+          "title": "Windows Server 2019 lifecycle",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2019",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/230d245892a62d95d2988d667fea332a9d443c475bf615edfb7b6df1c4b96041-82ede337083d5ef80bc548bca1d744518b59fb647d80299a0fc46395e76144c1",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2019"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-windows-server.end-of-extended-support-2022",
+      "ecosystem": "container",
+      "purl": "pkg:generic/windows-server",
+      "vers": "vers:intdot/2022",
+      "event": "end-of-extended-support",
+      "title": "Windows Server 2022 end of Extended Support",
+      "summary": "Windows Server 2022 lifecycle gives 2031-10-14 as the end of Extended Support date for Windows Server 2022.",
+      "severity": "low",
+      "deadline": "2031-10-14",
+      "sources": [
+        {
+          "title": "Windows Server 2022 lifecycle",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2022",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/fe6a00710af13fb451df55de0b427eafa5c43a35af12a8bd847319d4cc44344a-6920e59c08ebe4758532e166ef867dc9a13017e3a25429e6a5ead882437a0b95",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2022"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
+    },
+    {
+      "id": "container.host-windows-server.end-of-extended-support-2025",
+      "ecosystem": "container",
+      "purl": "pkg:generic/windows-server",
+      "vers": "vers:intdot/2025",
+      "event": "end-of-extended-support",
+      "title": "Windows Server 2025 end of Extended Support",
+      "summary": "Windows Server 2025 lifecycle gives 2034-11-14 as the end of Extended Support date for Windows Server 2025.",
+      "severity": "low",
+      "deadline": "2034-11-14",
+      "sources": [
+        {
+          "title": "Windows Server 2025 lifecycle",
+          "url": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2025",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/6116fef30321753d2193edfbfc04f0ee87d74ace92ee900b740489c2c5064d5f-90dfaaef3b6b360a58cbefef5a9a34de77e680c94741bf6a5eb570902d7a9f4e",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "imported",
+        "importer": "os-releases",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@27",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@27" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2025"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The cited publisher maintains the official release schedule."
+      }
     }
   ]
 }

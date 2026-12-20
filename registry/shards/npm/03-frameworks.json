@@ -1,0 +1,3462 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "npm",
+  "rules": [
+    {
+      "id": "npm.framework.angularjs.angular-animate.1.8.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/angular-animate",
+      "vers": "vers:npm/>=1.8.0|<1.9.0-0",
+      "event": "end-of-support",
+      "title": "angular-animate 1.8 upstream support ended",
+      "summary": "AngularJS 1.8 upstream support has ended for this package.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "AngularJS supported versions",
+          "url": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/2ac0d5d470af37c3b1cbd6365b3d8e0940740d079ad4e482f9fba71cf30d11b1-8d869e2c33f8585a2fdebcf1a72c0f81a815b254d17278d2ef72569274b8719f",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "AngularJS 1.8.3 distribution build",
+          "url": "https://raw.githubusercontent.com/angular/angular.js/v1.8.3/Gruntfile.js",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/c0ae76f7c2c7fb6bf2c5d0f22f8b9e5311d4b153aa123224cc87401ddaa496bb-56a698799325d7c5f58f78df053e010192b4fdefb2c90ede08206c20f82506e1",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angularjs",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+        "checkedAt": "2026-12-20"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md"
+      },
+      "x-framework-family": {
+        "id": "angularjs",
+        "line": "1.8",
+        "primary": "pkg:npm/angular"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angularjs.angular-aria.1.8.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/angular-aria",
+      "vers": "vers:npm/>=1.8.0|<1.9.0-0",
+      "event": "end-of-support",
+      "title": "angular-aria 1.8 upstream support ended",
+      "summary": "AngularJS 1.8 upstream support has ended for this package.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "AngularJS supported versions",
+          "url": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/2ac0d5d470af37c3b1cbd6365b3d8e0940740d079ad4e482f9fba71cf30d11b1-8d869e2c33f8585a2fdebcf1a72c0f81a815b254d17278d2ef72569274b8719f",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "AngularJS 1.8.3 distribution build",
+          "url": "https://raw.githubusercontent.com/angular/angular.js/v1.8.3/Gruntfile.js",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/c0ae76f7c2c7fb6bf2c5d0f22f8b9e5311d4b153aa123224cc87401ddaa496bb-56a698799325d7c5f58f78df053e010192b4fdefb2c90ede08206c20f82506e1",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angularjs",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+        "checkedAt": "2026-12-20"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md"
+      },
+      "x-framework-family": {
+        "id": "angularjs",
+        "line": "1.8",
+        "primary": "pkg:npm/angular"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angularjs.angular-cookies.1.8.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/angular-cookies",
+      "vers": "vers:npm/>=1.8.0|<1.9.0-0",
+      "event": "end-of-support",
+      "title": "angular-cookies 1.8 upstream support ended",
+      "summary": "AngularJS 1.8 upstream support has ended for this package.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "AngularJS supported versions",
+          "url": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/2ac0d5d470af37c3b1cbd6365b3d8e0940740d079ad4e482f9fba71cf30d11b1-8d869e2c33f8585a2fdebcf1a72c0f81a815b254d17278d2ef72569274b8719f",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "AngularJS 1.8.3 distribution build",
+          "url": "https://raw.githubusercontent.com/angular/angular.js/v1.8.3/Gruntfile.js",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/c0ae76f7c2c7fb6bf2c5d0f22f8b9e5311d4b153aa123224cc87401ddaa496bb-56a698799325d7c5f58f78df053e010192b4fdefb2c90ede08206c20f82506e1",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angularjs",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+        "checkedAt": "2026-12-20"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md"
+      },
+      "x-framework-family": {
+        "id": "angularjs",
+        "line": "1.8",
+        "primary": "pkg:npm/angular"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angularjs.angular-loader.1.8.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/angular-loader",
+      "vers": "vers:npm/>=1.8.0|<1.9.0-0",
+      "event": "end-of-support",
+      "title": "angular-loader 1.8 upstream support ended",
+      "summary": "AngularJS 1.8 upstream support has ended for this package.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "AngularJS supported versions",
+          "url": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/2ac0d5d470af37c3b1cbd6365b3d8e0940740d079ad4e482f9fba71cf30d11b1-8d869e2c33f8585a2fdebcf1a72c0f81a815b254d17278d2ef72569274b8719f",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "AngularJS 1.8.3 distribution build",
+          "url": "https://raw.githubusercontent.com/angular/angular.js/v1.8.3/Gruntfile.js",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/c0ae76f7c2c7fb6bf2c5d0f22f8b9e5311d4b153aa123224cc87401ddaa496bb-56a698799325d7c5f58f78df053e010192b4fdefb2c90ede08206c20f82506e1",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angularjs",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+        "checkedAt": "2026-12-20"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md"
+      },
+      "x-framework-family": {
+        "id": "angularjs",
+        "line": "1.8",
+        "primary": "pkg:npm/angular"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angularjs.angular-message-format.1.8.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/angular-message-format",
+      "vers": "vers:npm/>=1.8.0|<1.9.0-0",
+      "event": "end-of-support",
+      "title": "angular-message-format 1.8 upstream support ended",
+      "summary": "AngularJS 1.8 upstream support has ended for this package.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "AngularJS supported versions",
+          "url": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/2ac0d5d470af37c3b1cbd6365b3d8e0940740d079ad4e482f9fba71cf30d11b1-8d869e2c33f8585a2fdebcf1a72c0f81a815b254d17278d2ef72569274b8719f",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "AngularJS 1.8.3 distribution build",
+          "url": "https://raw.githubusercontent.com/angular/angular.js/v1.8.3/Gruntfile.js",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/c0ae76f7c2c7fb6bf2c5d0f22f8b9e5311d4b153aa123224cc87401ddaa496bb-56a698799325d7c5f58f78df053e010192b4fdefb2c90ede08206c20f82506e1",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angularjs",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+        "checkedAt": "2026-12-20"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md"
+      },
+      "x-framework-family": {
+        "id": "angularjs",
+        "line": "1.8",
+        "primary": "pkg:npm/angular"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angularjs.angular-messages.1.8.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/angular-messages",
+      "vers": "vers:npm/>=1.8.0|<1.9.0-0",
+      "event": "end-of-support",
+      "title": "angular-messages 1.8 upstream support ended",
+      "summary": "AngularJS 1.8 upstream support has ended for this package.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "AngularJS supported versions",
+          "url": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/2ac0d5d470af37c3b1cbd6365b3d8e0940740d079ad4e482f9fba71cf30d11b1-8d869e2c33f8585a2fdebcf1a72c0f81a815b254d17278d2ef72569274b8719f",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "AngularJS 1.8.3 distribution build",
+          "url": "https://raw.githubusercontent.com/angular/angular.js/v1.8.3/Gruntfile.js",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/c0ae76f7c2c7fb6bf2c5d0f22f8b9e5311d4b153aa123224cc87401ddaa496bb-56a698799325d7c5f58f78df053e010192b4fdefb2c90ede08206c20f82506e1",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angularjs",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+        "checkedAt": "2026-12-20"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md"
+      },
+      "x-framework-family": {
+        "id": "angularjs",
+        "line": "1.8",
+        "primary": "pkg:npm/angular"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angularjs.angular-mocks.1.8.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/angular-mocks",
+      "vers": "vers:npm/>=1.8.0|<1.9.0-0",
+      "event": "end-of-support",
+      "title": "angular-mocks 1.8 upstream support ended",
+      "summary": "AngularJS 1.8 upstream support has ended for this package.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "AngularJS supported versions",
+          "url": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/2ac0d5d470af37c3b1cbd6365b3d8e0940740d079ad4e482f9fba71cf30d11b1-8d869e2c33f8585a2fdebcf1a72c0f81a815b254d17278d2ef72569274b8719f",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "AngularJS 1.8.3 distribution build",
+          "url": "https://raw.githubusercontent.com/angular/angular.js/v1.8.3/Gruntfile.js",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/c0ae76f7c2c7fb6bf2c5d0f22f8b9e5311d4b153aa123224cc87401ddaa496bb-56a698799325d7c5f58f78df053e010192b4fdefb2c90ede08206c20f82506e1",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angularjs",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+        "checkedAt": "2026-12-20"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md"
+      },
+      "x-framework-family": {
+        "id": "angularjs",
+        "line": "1.8",
+        "primary": "pkg:npm/angular"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angularjs.angular-resource.1.8.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/angular-resource",
+      "vers": "vers:npm/>=1.8.0|<1.9.0-0",
+      "event": "end-of-support",
+      "title": "angular-resource 1.8 upstream support ended",
+      "summary": "AngularJS 1.8 upstream support has ended for this package.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "AngularJS supported versions",
+          "url": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/2ac0d5d470af37c3b1cbd6365b3d8e0940740d079ad4e482f9fba71cf30d11b1-8d869e2c33f8585a2fdebcf1a72c0f81a815b254d17278d2ef72569274b8719f",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "AngularJS 1.8.3 distribution build",
+          "url": "https://raw.githubusercontent.com/angular/angular.js/v1.8.3/Gruntfile.js",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/c0ae76f7c2c7fb6bf2c5d0f22f8b9e5311d4b153aa123224cc87401ddaa496bb-56a698799325d7c5f58f78df053e010192b4fdefb2c90ede08206c20f82506e1",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angularjs",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+        "checkedAt": "2026-12-20"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md"
+      },
+      "x-framework-family": {
+        "id": "angularjs",
+        "line": "1.8",
+        "primary": "pkg:npm/angular"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angularjs.angular-route.1.8.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/angular-route",
+      "vers": "vers:npm/>=1.8.0|<1.9.0-0",
+      "event": "end-of-support",
+      "title": "angular-route 1.8 upstream support ended",
+      "summary": "AngularJS 1.8 upstream support has ended for this package.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "AngularJS supported versions",
+          "url": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/2ac0d5d470af37c3b1cbd6365b3d8e0940740d079ad4e482f9fba71cf30d11b1-8d869e2c33f8585a2fdebcf1a72c0f81a815b254d17278d2ef72569274b8719f",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "AngularJS 1.8.3 distribution build",
+          "url": "https://raw.githubusercontent.com/angular/angular.js/v1.8.3/Gruntfile.js",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/c0ae76f7c2c7fb6bf2c5d0f22f8b9e5311d4b153aa123224cc87401ddaa496bb-56a698799325d7c5f58f78df053e010192b4fdefb2c90ede08206c20f82506e1",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angularjs",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+        "checkedAt": "2026-12-20"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md"
+      },
+      "x-framework-family": {
+        "id": "angularjs",
+        "line": "1.8",
+        "primary": "pkg:npm/angular"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angularjs.angular-sanitize.1.8.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/angular-sanitize",
+      "vers": "vers:npm/>=1.8.0|<1.9.0-0",
+      "event": "end-of-support",
+      "title": "angular-sanitize 1.8 upstream support ended",
+      "summary": "AngularJS 1.8 upstream support has ended for this package.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "AngularJS supported versions",
+          "url": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/2ac0d5d470af37c3b1cbd6365b3d8e0940740d079ad4e482f9fba71cf30d11b1-8d869e2c33f8585a2fdebcf1a72c0f81a815b254d17278d2ef72569274b8719f",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "AngularJS 1.8.3 distribution build",
+          "url": "https://raw.githubusercontent.com/angular/angular.js/v1.8.3/Gruntfile.js",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/c0ae76f7c2c7fb6bf2c5d0f22f8b9e5311d4b153aa123224cc87401ddaa496bb-56a698799325d7c5f58f78df053e010192b4fdefb2c90ede08206c20f82506e1",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angularjs",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+        "checkedAt": "2026-12-20"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md"
+      },
+      "x-framework-family": {
+        "id": "angularjs",
+        "line": "1.8",
+        "primary": "pkg:npm/angular"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angularjs.angular-touch.1.8.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/angular-touch",
+      "vers": "vers:npm/>=1.8.0|<1.9.0-0",
+      "event": "end-of-support",
+      "title": "angular-touch 1.8 upstream support ended",
+      "summary": "AngularJS 1.8 upstream support has ended for this package.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "AngularJS supported versions",
+          "url": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/2ac0d5d470af37c3b1cbd6365b3d8e0940740d079ad4e482f9fba71cf30d11b1-8d869e2c33f8585a2fdebcf1a72c0f81a815b254d17278d2ef72569274b8719f",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "AngularJS 1.8.3 distribution build",
+          "url": "https://raw.githubusercontent.com/angular/angular.js/v1.8.3/Gruntfile.js",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/c0ae76f7c2c7fb6bf2c5d0f22f8b9e5311d4b153aa123224cc87401ddaa496bb-56a698799325d7c5f58f78df053e010192b4fdefb2c90ede08206c20f82506e1",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angularjs",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+        "checkedAt": "2026-12-20"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md"
+      },
+      "x-framework-family": {
+        "id": "angularjs",
+        "line": "1.8",
+        "primary": "pkg:npm/angular"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angularjs.angular.1.8.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/angular",
+      "vers": "vers:npm/>=1.8.0|<1.9.0-0",
+      "event": "end-of-support",
+      "title": "angular 1.8 upstream support ended",
+      "summary": "AngularJS 1.8 upstream support has ended for this package.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "AngularJS supported versions",
+          "url": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/2ac0d5d470af37c3b1cbd6365b3d8e0940740d079ad4e482f9fba71cf30d11b1-8d869e2c33f8585a2fdebcf1a72c0f81a815b254d17278d2ef72569274b8719f",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "AngularJS 1.8.3 distribution build",
+          "url": "https://raw.githubusercontent.com/angular/angular.js/v1.8.3/Gruntfile.js",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/c0ae76f7c2c7fb6bf2c5d0f22f8b9e5311d4b153aa123224cc87401ddaa496bb-56a698799325d7c5f58f78df053e010192b4fdefb2c90ede08206c20f82506e1",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angularjs",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+        "checkedAt": "2026-12-20"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md"
+      },
+      "x-framework-family": {
+        "id": "angularjs",
+        "line": "1.8",
+        "primary": "pkg:npm/angular"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angular.angular.animations.20.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40angular/animations",
+      "vers": "vers:npm/>=20.0.0-0|<21.0.0-0",
+      "event": "end-of-support",
+      "title": "@angular/animations 20 upstream LTS ended",
+      "summary": "Angular 20 upstream LTS has ended for this package.",
+      "severity": "high",
+      "deadline": "2026-11-28",
+      "sources": [
+        {
+          "title": "Angular v21 historical release schedule",
+          "url": "https://v21.angular.dev/reference/releases",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/5e88749e96ad38afdcb0d4a269c001e83cf7b5f89f0f5e34ef999c893333588a-851d0e0caf518217c22c4f567d6cd90fd9187adaac39b50980035a262c6b74f4",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular current support status",
+          "url": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/d726d3e445f989c1751672a0c0fc9e04f19fdaef818f844012e0a76e99b110b8-81d80413b235720714c6c636626103265194aa79317e8480b514c9372f63b351",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular Core 20.3.0 published npm manifest",
+          "url": "https://unpkg.com/@angular/core@20.3.0/package.json",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/678d8d018f5475af82499052a47168a7e087e9ffa946c6ae84d4134d01ab1569-8b327136d3946cfcaa8af3f1c72e7702f792d4df50c9cb7da90cf19ff385f244",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angular",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://v21.angular.dev/reference/releases"
+      },
+      "x-framework-family": {
+        "id": "angular",
+        "line": "20",
+        "primary": "pkg:npm/%40angular/core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angular.angular.common.20.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40angular/common",
+      "vers": "vers:npm/>=20.0.0-0|<21.0.0-0",
+      "event": "end-of-support",
+      "title": "@angular/common 20 upstream LTS ended",
+      "summary": "Angular 20 upstream LTS has ended for this package.",
+      "severity": "high",
+      "deadline": "2026-11-28",
+      "sources": [
+        {
+          "title": "Angular v21 historical release schedule",
+          "url": "https://v21.angular.dev/reference/releases",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/5e88749e96ad38afdcb0d4a269c001e83cf7b5f89f0f5e34ef999c893333588a-851d0e0caf518217c22c4f567d6cd90fd9187adaac39b50980035a262c6b74f4",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular current support status",
+          "url": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/d726d3e445f989c1751672a0c0fc9e04f19fdaef818f844012e0a76e99b110b8-81d80413b235720714c6c636626103265194aa79317e8480b514c9372f63b351",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular Core 20.3.0 published npm manifest",
+          "url": "https://unpkg.com/@angular/core@20.3.0/package.json",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/678d8d018f5475af82499052a47168a7e087e9ffa946c6ae84d4134d01ab1569-8b327136d3946cfcaa8af3f1c72e7702f792d4df50c9cb7da90cf19ff385f244",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angular",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://v21.angular.dev/reference/releases"
+      },
+      "x-framework-family": {
+        "id": "angular",
+        "line": "20",
+        "primary": "pkg:npm/%40angular/core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angular.angular.compiler-cli.20.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40angular/compiler-cli",
+      "vers": "vers:npm/>=20.0.0-0|<21.0.0-0",
+      "event": "end-of-support",
+      "title": "@angular/compiler-cli 20 upstream LTS ended",
+      "summary": "Angular 20 upstream LTS has ended for this package.",
+      "severity": "high",
+      "deadline": "2026-11-28",
+      "sources": [
+        {
+          "title": "Angular v21 historical release schedule",
+          "url": "https://v21.angular.dev/reference/releases",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/5e88749e96ad38afdcb0d4a269c001e83cf7b5f89f0f5e34ef999c893333588a-851d0e0caf518217c22c4f567d6cd90fd9187adaac39b50980035a262c6b74f4",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular current support status",
+          "url": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/d726d3e445f989c1751672a0c0fc9e04f19fdaef818f844012e0a76e99b110b8-81d80413b235720714c6c636626103265194aa79317e8480b514c9372f63b351",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular Core 20.3.0 published npm manifest",
+          "url": "https://unpkg.com/@angular/core@20.3.0/package.json",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/678d8d018f5475af82499052a47168a7e087e9ffa946c6ae84d4134d01ab1569-8b327136d3946cfcaa8af3f1c72e7702f792d4df50c9cb7da90cf19ff385f244",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angular",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://v21.angular.dev/reference/releases"
+      },
+      "x-framework-family": {
+        "id": "angular",
+        "line": "20",
+        "primary": "pkg:npm/%40angular/core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angular.angular.compiler.20.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40angular/compiler",
+      "vers": "vers:npm/>=20.0.0-0|<21.0.0-0",
+      "event": "end-of-support",
+      "title": "@angular/compiler 20 upstream LTS ended",
+      "summary": "Angular 20 upstream LTS has ended for this package.",
+      "severity": "high",
+      "deadline": "2026-11-28",
+      "sources": [
+        {
+          "title": "Angular v21 historical release schedule",
+          "url": "https://v21.angular.dev/reference/releases",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/5e88749e96ad38afdcb0d4a269c001e83cf7b5f89f0f5e34ef999c893333588a-851d0e0caf518217c22c4f567d6cd90fd9187adaac39b50980035a262c6b74f4",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular current support status",
+          "url": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/d726d3e445f989c1751672a0c0fc9e04f19fdaef818f844012e0a76e99b110b8-81d80413b235720714c6c636626103265194aa79317e8480b514c9372f63b351",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular Core 20.3.0 published npm manifest",
+          "url": "https://unpkg.com/@angular/core@20.3.0/package.json",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/678d8d018f5475af82499052a47168a7e087e9ffa946c6ae84d4134d01ab1569-8b327136d3946cfcaa8af3f1c72e7702f792d4df50c9cb7da90cf19ff385f244",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angular",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://v21.angular.dev/reference/releases"
+      },
+      "x-framework-family": {
+        "id": "angular",
+        "line": "20",
+        "primary": "pkg:npm/%40angular/core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angular.angular.elements.20.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40angular/elements",
+      "vers": "vers:npm/>=20.0.0-0|<21.0.0-0",
+      "event": "end-of-support",
+      "title": "@angular/elements 20 upstream LTS ended",
+      "summary": "Angular 20 upstream LTS has ended for this package.",
+      "severity": "high",
+      "deadline": "2026-11-28",
+      "sources": [
+        {
+          "title": "Angular v21 historical release schedule",
+          "url": "https://v21.angular.dev/reference/releases",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/5e88749e96ad38afdcb0d4a269c001e83cf7b5f89f0f5e34ef999c893333588a-851d0e0caf518217c22c4f567d6cd90fd9187adaac39b50980035a262c6b74f4",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular current support status",
+          "url": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/d726d3e445f989c1751672a0c0fc9e04f19fdaef818f844012e0a76e99b110b8-81d80413b235720714c6c636626103265194aa79317e8480b514c9372f63b351",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular Core 20.3.0 published npm manifest",
+          "url": "https://unpkg.com/@angular/core@20.3.0/package.json",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/678d8d018f5475af82499052a47168a7e087e9ffa946c6ae84d4134d01ab1569-8b327136d3946cfcaa8af3f1c72e7702f792d4df50c9cb7da90cf19ff385f244",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angular",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://v21.angular.dev/reference/releases"
+      },
+      "x-framework-family": {
+        "id": "angular",
+        "line": "20",
+        "primary": "pkg:npm/%40angular/core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angular.angular.forms.20.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40angular/forms",
+      "vers": "vers:npm/>=20.0.0-0|<21.0.0-0",
+      "event": "end-of-support",
+      "title": "@angular/forms 20 upstream LTS ended",
+      "summary": "Angular 20 upstream LTS has ended for this package.",
+      "severity": "high",
+      "deadline": "2026-11-28",
+      "sources": [
+        {
+          "title": "Angular v21 historical release schedule",
+          "url": "https://v21.angular.dev/reference/releases",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/5e88749e96ad38afdcb0d4a269c001e83cf7b5f89f0f5e34ef999c893333588a-851d0e0caf518217c22c4f567d6cd90fd9187adaac39b50980035a262c6b74f4",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular current support status",
+          "url": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/d726d3e445f989c1751672a0c0fc9e04f19fdaef818f844012e0a76e99b110b8-81d80413b235720714c6c636626103265194aa79317e8480b514c9372f63b351",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular Core 20.3.0 published npm manifest",
+          "url": "https://unpkg.com/@angular/core@20.3.0/package.json",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/678d8d018f5475af82499052a47168a7e087e9ffa946c6ae84d4134d01ab1569-8b327136d3946cfcaa8af3f1c72e7702f792d4df50c9cb7da90cf19ff385f244",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angular",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://v21.angular.dev/reference/releases"
+      },
+      "x-framework-family": {
+        "id": "angular",
+        "line": "20",
+        "primary": "pkg:npm/%40angular/core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angular.angular.language-service.20.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40angular/language-service",
+      "vers": "vers:npm/>=20.0.0-0|<21.0.0-0",
+      "event": "end-of-support",
+      "title": "@angular/language-service 20 upstream LTS ended",
+      "summary": "Angular 20 upstream LTS has ended for this package.",
+      "severity": "high",
+      "deadline": "2026-11-28",
+      "sources": [
+        {
+          "title": "Angular v21 historical release schedule",
+          "url": "https://v21.angular.dev/reference/releases",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/5e88749e96ad38afdcb0d4a269c001e83cf7b5f89f0f5e34ef999c893333588a-851d0e0caf518217c22c4f567d6cd90fd9187adaac39b50980035a262c6b74f4",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular current support status",
+          "url": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/d726d3e445f989c1751672a0c0fc9e04f19fdaef818f844012e0a76e99b110b8-81d80413b235720714c6c636626103265194aa79317e8480b514c9372f63b351",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular Core 20.3.0 published npm manifest",
+          "url": "https://unpkg.com/@angular/core@20.3.0/package.json",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/678d8d018f5475af82499052a47168a7e087e9ffa946c6ae84d4134d01ab1569-8b327136d3946cfcaa8af3f1c72e7702f792d4df50c9cb7da90cf19ff385f244",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angular",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://v21.angular.dev/reference/releases"
+      },
+      "x-framework-family": {
+        "id": "angular",
+        "line": "20",
+        "primary": "pkg:npm/%40angular/core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angular.angular.localize.20.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40angular/localize",
+      "vers": "vers:npm/>=20.0.0-0|<21.0.0-0",
+      "event": "end-of-support",
+      "title": "@angular/localize 20 upstream LTS ended",
+      "summary": "Angular 20 upstream LTS has ended for this package.",
+      "severity": "high",
+      "deadline": "2026-11-28",
+      "sources": [
+        {
+          "title": "Angular v21 historical release schedule",
+          "url": "https://v21.angular.dev/reference/releases",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/5e88749e96ad38afdcb0d4a269c001e83cf7b5f89f0f5e34ef999c893333588a-851d0e0caf518217c22c4f567d6cd90fd9187adaac39b50980035a262c6b74f4",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular current support status",
+          "url": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/d726d3e445f989c1751672a0c0fc9e04f19fdaef818f844012e0a76e99b110b8-81d80413b235720714c6c636626103265194aa79317e8480b514c9372f63b351",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular Core 20.3.0 published npm manifest",
+          "url": "https://unpkg.com/@angular/core@20.3.0/package.json",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/678d8d018f5475af82499052a47168a7e087e9ffa946c6ae84d4134d01ab1569-8b327136d3946cfcaa8af3f1c72e7702f792d4df50c9cb7da90cf19ff385f244",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angular",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://v21.angular.dev/reference/releases"
+      },
+      "x-framework-family": {
+        "id": "angular",
+        "line": "20",
+        "primary": "pkg:npm/%40angular/core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angular.angular.platform-browser-dynamic.20.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40angular/platform-browser-dynamic",
+      "vers": "vers:npm/>=20.0.0-0|<21.0.0-0",
+      "event": "end-of-support",
+      "title": "@angular/platform-browser-dynamic 20 upstream LTS ended",
+      "summary": "Angular 20 upstream LTS has ended for this package.",
+      "severity": "high",
+      "deadline": "2026-11-28",
+      "sources": [
+        {
+          "title": "Angular v21 historical release schedule",
+          "url": "https://v21.angular.dev/reference/releases",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/5e88749e96ad38afdcb0d4a269c001e83cf7b5f89f0f5e34ef999c893333588a-851d0e0caf518217c22c4f567d6cd90fd9187adaac39b50980035a262c6b74f4",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular current support status",
+          "url": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/d726d3e445f989c1751672a0c0fc9e04f19fdaef818f844012e0a76e99b110b8-81d80413b235720714c6c636626103265194aa79317e8480b514c9372f63b351",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular Core 20.3.0 published npm manifest",
+          "url": "https://unpkg.com/@angular/core@20.3.0/package.json",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/678d8d018f5475af82499052a47168a7e087e9ffa946c6ae84d4134d01ab1569-8b327136d3946cfcaa8af3f1c72e7702f792d4df50c9cb7da90cf19ff385f244",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angular",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://v21.angular.dev/reference/releases"
+      },
+      "x-framework-family": {
+        "id": "angular",
+        "line": "20",
+        "primary": "pkg:npm/%40angular/core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angular.angular.platform-browser.20.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40angular/platform-browser",
+      "vers": "vers:npm/>=20.0.0-0|<21.0.0-0",
+      "event": "end-of-support",
+      "title": "@angular/platform-browser 20 upstream LTS ended",
+      "summary": "Angular 20 upstream LTS has ended for this package.",
+      "severity": "high",
+      "deadline": "2026-11-28",
+      "sources": [
+        {
+          "title": "Angular v21 historical release schedule",
+          "url": "https://v21.angular.dev/reference/releases",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/5e88749e96ad38afdcb0d4a269c001e83cf7b5f89f0f5e34ef999c893333588a-851d0e0caf518217c22c4f567d6cd90fd9187adaac39b50980035a262c6b74f4",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular current support status",
+          "url": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/d726d3e445f989c1751672a0c0fc9e04f19fdaef818f844012e0a76e99b110b8-81d80413b235720714c6c636626103265194aa79317e8480b514c9372f63b351",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular Core 20.3.0 published npm manifest",
+          "url": "https://unpkg.com/@angular/core@20.3.0/package.json",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/678d8d018f5475af82499052a47168a7e087e9ffa946c6ae84d4134d01ab1569-8b327136d3946cfcaa8af3f1c72e7702f792d4df50c9cb7da90cf19ff385f244",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angular",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://v21.angular.dev/reference/releases"
+      },
+      "x-framework-family": {
+        "id": "angular",
+        "line": "20",
+        "primary": "pkg:npm/%40angular/core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angular.angular.platform-server.20.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40angular/platform-server",
+      "vers": "vers:npm/>=20.0.0-0|<21.0.0-0",
+      "event": "end-of-support",
+      "title": "@angular/platform-server 20 upstream LTS ended",
+      "summary": "Angular 20 upstream LTS has ended for this package.",
+      "severity": "high",
+      "deadline": "2026-11-28",
+      "sources": [
+        {
+          "title": "Angular v21 historical release schedule",
+          "url": "https://v21.angular.dev/reference/releases",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/5e88749e96ad38afdcb0d4a269c001e83cf7b5f89f0f5e34ef999c893333588a-851d0e0caf518217c22c4f567d6cd90fd9187adaac39b50980035a262c6b74f4",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular current support status",
+          "url": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/d726d3e445f989c1751672a0c0fc9e04f19fdaef818f844012e0a76e99b110b8-81d80413b235720714c6c636626103265194aa79317e8480b514c9372f63b351",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular Core 20.3.0 published npm manifest",
+          "url": "https://unpkg.com/@angular/core@20.3.0/package.json",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/678d8d018f5475af82499052a47168a7e087e9ffa946c6ae84d4134d01ab1569-8b327136d3946cfcaa8af3f1c72e7702f792d4df50c9cb7da90cf19ff385f244",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angular",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://v21.angular.dev/reference/releases"
+      },
+      "x-framework-family": {
+        "id": "angular",
+        "line": "20",
+        "primary": "pkg:npm/%40angular/core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angular.angular.router.20.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40angular/router",
+      "vers": "vers:npm/>=20.0.0-0|<21.0.0-0",
+      "event": "end-of-support",
+      "title": "@angular/router 20 upstream LTS ended",
+      "summary": "Angular 20 upstream LTS has ended for this package.",
+      "severity": "high",
+      "deadline": "2026-11-28",
+      "sources": [
+        {
+          "title": "Angular v21 historical release schedule",
+          "url": "https://v21.angular.dev/reference/releases",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/5e88749e96ad38afdcb0d4a269c001e83cf7b5f89f0f5e34ef999c893333588a-851d0e0caf518217c22c4f567d6cd90fd9187adaac39b50980035a262c6b74f4",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular current support status",
+          "url": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/d726d3e445f989c1751672a0c0fc9e04f19fdaef818f844012e0a76e99b110b8-81d80413b235720714c6c636626103265194aa79317e8480b514c9372f63b351",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular Core 20.3.0 published npm manifest",
+          "url": "https://unpkg.com/@angular/core@20.3.0/package.json",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/678d8d018f5475af82499052a47168a7e087e9ffa946c6ae84d4134d01ab1569-8b327136d3946cfcaa8af3f1c72e7702f792d4df50c9cb7da90cf19ff385f244",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angular",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://v21.angular.dev/reference/releases"
+      },
+      "x-framework-family": {
+        "id": "angular",
+        "line": "20",
+        "primary": "pkg:npm/%40angular/core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angular.angular.service-worker.20.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40angular/service-worker",
+      "vers": "vers:npm/>=20.0.0-0|<21.0.0-0",
+      "event": "end-of-support",
+      "title": "@angular/service-worker 20 upstream LTS ended",
+      "summary": "Angular 20 upstream LTS has ended for this package.",
+      "severity": "high",
+      "deadline": "2026-11-28",
+      "sources": [
+        {
+          "title": "Angular v21 historical release schedule",
+          "url": "https://v21.angular.dev/reference/releases",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/5e88749e96ad38afdcb0d4a269c001e83cf7b5f89f0f5e34ef999c893333588a-851d0e0caf518217c22c4f567d6cd90fd9187adaac39b50980035a262c6b74f4",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular current support status",
+          "url": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/d726d3e445f989c1751672a0c0fc9e04f19fdaef818f844012e0a76e99b110b8-81d80413b235720714c6c636626103265194aa79317e8480b514c9372f63b351",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular Core 20.3.0 published npm manifest",
+          "url": "https://unpkg.com/@angular/core@20.3.0/package.json",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/678d8d018f5475af82499052a47168a7e087e9ffa946c6ae84d4134d01ab1569-8b327136d3946cfcaa8af3f1c72e7702f792d4df50c9cb7da90cf19ff385f244",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angular",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://v21.angular.dev/reference/releases"
+      },
+      "x-framework-family": {
+        "id": "angular",
+        "line": "20",
+        "primary": "pkg:npm/%40angular/core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.angular.angular.upgrade.20.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40angular/upgrade",
+      "vers": "vers:npm/>=20.0.0-0|<21.0.0-0",
+      "event": "end-of-support",
+      "title": "@angular/upgrade 20 upstream LTS ended",
+      "summary": "Angular 20 upstream LTS has ended for this package.",
+      "severity": "high",
+      "deadline": "2026-11-28",
+      "sources": [
+        {
+          "title": "Angular v21 historical release schedule",
+          "url": "https://v21.angular.dev/reference/releases",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/5e88749e96ad38afdcb0d4a269c001e83cf7b5f89f0f5e34ef999c893333588a-851d0e0caf518217c22c4f567d6cd90fd9187adaac39b50980035a262c6b74f4",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular current support status",
+          "url": "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/d726d3e445f989c1751672a0c0fc9e04f19fdaef818f844012e0a76e99b110b8-81d80413b235720714c6c636626103265194aa79317e8480b514c9372f63b351",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Angular Core 20.3.0 published npm manifest",
+          "url": "https://unpkg.com/@angular/core@20.3.0/package.json",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/678d8d018f5475af82499052a47168a7e087e9ffa946c6ae84d4134d01ab1569-8b327136d3946cfcaa8af3f1c72e7702f792d4df50c9cb7da90cf19ff385f244",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-angular",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://v21.angular.dev/reference/releases"
+      },
+      "x-framework-family": {
+        "id": "angular",
+        "line": "20",
+        "primary": "pkg:npm/%40angular/core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.electron.electron.30.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=30.0.0|<31.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 30 upstream support ended",
+      "summary": "Electron 30 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-10-14",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "30",
+        "primary": "pkg:npm/electron"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.framework.electron.electron.42.support",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/electron",
+      "vers": "vers:npm/>=42.0.0|<43.0.0-0",
+      "event": "end-of-life",
+      "title": "electron 42 upstream support ended",
+      "summary": "Electron 42 upstream support has ended for this package.",
+      "severity": "high",
+      "deadline": "2026-10-20",
+      "sources": [
+        {
+          "title": "Electron release schedule",
+          "url": "https://releases.electronjs.org/schedule",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/75cc00fe02f601cf1dc56cc5d234b1a92d22cc996aa02c3fd6e1a5ea2d7aee10-fcd22ee20dc59360a51ca72fb920eb962e406495dcf36f9f26d2e93487a69b6a",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-electron",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://releases.electronjs.org/schedule"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The Electron project publishes the end-of-life dates for these npm release lines."
+      },
+      "x-framework-family": {
+        "id": "electron",
+        "line": "42",
+        "primary": "pkg:npm/electron"
+      },
+      "confidence": "confirmed"
+    }
+  ]
+}

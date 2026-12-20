@@ -21,14 +21,18 @@ import {
   ubuntuReleases,
 } from "../../importers/distro-packages.js";
 import { vendorPageDrafts, vendorPageImporters, vendorPages } from "../../importers/vendor-page.js";
+import { frameworkForImporter, frameworkImporters, frameworkRules } from "../../importers/frameworks.js";
+import { osReleaseDrafts, osReleaseUrl } from "../../importers/os-releases.js";
 import type { Capture } from "./claim.js";
 
 export const vendorFeeds = new Set([
   "distro-packages",
-  ...[...distroImporters, ...vendorPageImporters].map(({ id }) => id),
+  ...[...distroImporters, ...vendorPageImporters, ...frameworkImporters].map(({ id }) => id),
 ]);
 const vendorUrls = new Set(
-  [...distroImporters, ...vendorPageImporters].flatMap(({ sources }) => sources.map(({ url }) => url)),
+  [...distroImporters, ...vendorPageImporters, ...frameworkImporters].flatMap(({ sources }) =>
+    sources.map(({ url }) => url),
+  ),
 );
 
 export function vendorArchiveName(url: string, digest: string) {
@@ -38,6 +42,7 @@ export function vendorArchiveName(url: string, digest: string) {
 export function vendorArchiveMatches(source: string, capture: Capture) {
   return (
     (vendorUrls.has(source) ||
+      osReleaseUrl(source) ||
       isUbuntuPackageUrl(source) ||
       /^https:\/\/sources\.debian\.org\/api\/src\/[a-z0-9][a-z0-9+.-]*\/$/u.test(source) ||
       source === distroPackageSources.redhat.url ||
@@ -152,7 +157,40 @@ function redhatPackageClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, 
   }
 }
 
+function frameworkClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  const framework = frameworkForImporter(rule.provenance.importer ?? "");
+  const family = rule["x-framework-family"] as { line?: string; id?: string; primary?: string } | undefined;
+  if (!framework || !family?.line) return;
+  const line = framework.lines.find((candidate) => candidate.line === family.line);
+  if (!line) return;
+  const bodies = new Map(line.evidence.map(({ url }) => [url, citedVendorArchive(rule, url, captures)]));
+  if ([...bodies.values()].some((capture) => !capture)) return;
+  const drafts = frameworkRules(
+    framework,
+    ({ url }) => bodies.get(url)!.body,
+    rule.event === "scheduled-end-of-life" ? rule.deadline! : "9999-12-31",
+    line.line,
+  );
+  const exact = drafts.rules.find((draft) => draft.id === rule.id && sameClaim(rule, draft));
+  const membership = exact?.["x-framework-family"] as typeof family;
+  if (
+    !exact ||
+    membership?.id !== family.id ||
+    membership?.primary !== family.primary ||
+    exact.endOfLifeMonth !== rule.endOfLifeMonth
+  )
+    return;
+  return { authoritative: true, location: line.evidence.map(({ url }) => url).join(" and "), date: !!exact.deadline };
+}
+
 export function vendorFeedClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  if (rule.provenance.importer?.startsWith("framework-")) {
+    try {
+      return frameworkClaim(rule, captures);
+    } catch {
+      return;
+    }
+  }
   if (rule.purl.startsWith("pkg:deb/debian/")) return debianPackageClaim(rule, captures);
   if (rule.purl.startsWith("pkg:apk/alpine/")) return alpinePackageClaim(rule, captures);
   if (rule.purl.startsWith("pkg:deb/ubuntu/")) return ubuntuPackageClaim(rule, captures);
@@ -162,6 +200,14 @@ export function vendorFeedClaim(rule: RegistryV2Rule, captures: ReadonlyMap<stri
     if (!capture || !rule.deadline) continue;
     const day = rule.event === "scheduled-end-of-life" ? rule.deadline : "9999-12-31";
     try {
+      if (osReleaseUrl(url)) {
+        const drafts = osReleaseDrafts(url, capture.body, day, (secondary) => {
+          const citation = rule.sources.find((source) => source.url === secondary);
+          return citation && captures.get(citation.archiveUrl ?? citation.url)?.body;
+        });
+        if (drafts.some((draft) => sameClaim(rule, draft) && draft.endOfLifeMonth === rule.endOfLifeMonth))
+          return { authoritative: true, location: capture.url, date: true };
+      }
       const distro = distroImporters.find(({ sources }) => sources[0]?.url === url);
       const page = vendorPages.find(({ source }) => source.url === url);
       const drafts = distro

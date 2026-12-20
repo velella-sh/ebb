@@ -1,0 +1,880 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-20",
+  "commit": "d35e38baaf207c9e008276bb11b26850e3abe6fa",
+  "baselinePackage": "@velella/ebb@0.2.8",
+  "catalog": {
+    "url": "https://endoflife.date/api/v1/products/full",
+    "generatedAt": "2026-12-20T00:43:22+00:00",
+    "sha256": "1e906293ef303f10299d9190f61c600f09f81051433e06648275463c81700948",
+    "scope": "Nine tracked products. Catalog identifiers and line names define the comparison; all dates come from vendor sources."
+  },
+  "totals": {
+    "catalogLines": 260,
+    "coveredCatalogLinesBefore": 0,
+    "coveredCatalogLinesAfter": 44,
+    "productsWithRulesBefore": 0,
+    "productsWithRulesAfter": 8,
+    "officialImageTagsBefore": 0,
+    "officialImageTagsAfter": 65,
+    "rulesAdded": 58
+  },
+  "items": [
+    {
+      "product": "fedora",
+      "covered": [
+        "41",
+        "42",
+        "43",
+        "44",
+        "45"
+      ],
+      "sources": [
+        "https://bodhi.fedoraproject.org/releases/F41",
+        "https://bodhi.fedoraproject.org/releases/F42",
+        "https://bodhi.fedoraproject.org/releases/F43",
+        "https://bodhi.fedoraproject.org/releases/F44",
+        "https://bodhi.fedoraproject.org/releases/F45"
+      ],
+      "scope": "Fedora Linux numbered releases. Rawhide, CoreOS streams and older releases are outside this batch.",
+      "checks": [
+        {
+          "purl": "pkg:generic/fedora",
+          "version": "43",
+          "status": "end-of-life",
+          "dates": [
+            "2026-12-02"
+          ]
+        },
+        {
+          "purl": "pkg:generic/fedora",
+          "version": "46",
+          "status": "ok",
+          "dates": []
+        }
+      ],
+      "images": [
+        {
+          "purl": "pkg:docker/library/fedora",
+          "tag": "43",
+          "os": "pkg:generic/fedora",
+          "version": "43",
+          "dates": [
+            "2026-12-02"
+          ]
+        }
+      ],
+      "catalogIdentifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/o:fedoraproject:fedora"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:o:fedoraproject:fedora"
+        }
+      ],
+      "catalogLines": [
+        "45",
+        "44",
+        "43",
+        "42",
+        "41",
+        "40",
+        "39",
+        "38",
+        "37",
+        "36",
+        "35",
+        "34",
+        "33",
+        "32",
+        "31",
+        "30",
+        "29",
+        "28",
+        "27",
+        "26",
+        "25",
+        "24",
+        "23",
+        "22",
+        "21",
+        "20",
+        "19",
+        "18",
+        "17",
+        "16",
+        "15",
+        "14",
+        "13",
+        "12",
+        "11",
+        "10",
+        "9",
+        "8",
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+      ],
+      "before": {
+        "coveredLines": 0,
+        "imageTags": 0
+      },
+      "after": {
+        "coveredLines": 5,
+        "imageTags": 4
+      }
+    },
+    {
+      "product": "rocky-linux",
+      "covered": [
+        "8",
+        "9",
+        "10"
+      ],
+      "sources": [
+        "https://docs.rockylinux.org/releases/"
+      ],
+      "scope": "Major active support and EOL. The vendor supports only the latest minor release per major. These major deadlines do not establish whether an older minor is supported.",
+      "checks": [
+        {
+          "purl": "pkg:generic/rocky-linux",
+          "version": "9.9",
+          "status": "scheduled",
+          "dates": [
+            "2027-05-31",
+            "2032-05-31"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "purl": "pkg:docker/library/rockylinux",
+          "tag": "9",
+          "os": "pkg:generic/rocky-linux",
+          "version": "9.9",
+          "dates": [
+            "2027-05-31",
+            "2032-05-31"
+          ]
+        }
+      ],
+      "catalogIdentifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/o:rocky:rocky"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:o:rocky:rocky"
+        }
+      ],
+      "catalogLines": [
+        "10",
+        "9",
+        "8"
+      ],
+      "before": {
+        "coveredLines": 0,
+        "imageTags": 0
+      },
+      "after": {
+        "coveredLines": 3,
+        "imageTags": 19
+      }
+    },
+    {
+      "product": "almalinux",
+      "covered": [
+        "8",
+        "9",
+        "10"
+      ],
+      "sources": [
+        "https://wiki.almalinux.org/release-notes/"
+      ],
+      "scope": "Major active and security support. Minor end dates and the Kitten development stream are outside this batch.",
+      "checks": [
+        {
+          "purl": "pkg:generic/almalinux",
+          "version": "9.9",
+          "status": "scheduled",
+          "dates": [
+            "2027-05-31",
+            "2032-05-31"
+          ]
+        }
+      ],
+      "images": [
+        {
+          "purl": "pkg:docker/library/almalinux",
+          "tag": "9",
+          "os": "pkg:generic/almalinux",
+          "version": "9.9",
+          "dates": [
+            "2027-05-31",
+            "2032-05-31"
+          ]
+        }
+      ],
+      "catalogIdentifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/o:almalinux:almalinux"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:o:almalinux:almalinux"
+        }
+      ],
+      "catalogLines": [
+        "10",
+        "9",
+        "8"
+      ],
+      "before": {
+        "coveredLines": 0,
+        "imageTags": 0
+      },
+      "after": {
+        "coveredLines": 3,
+        "imageTags": 20
+      }
+    },
+    {
+      "product": "oracle-linux",
+      "covered": [
+        "6",
+        "7",
+        "8",
+        "9",
+        "10"
+      ],
+      "sources": [
+        "https://www.oracle.com/a/ocom/docs/elsp-lifetime-069338.pdf"
+      ],
+      "scope": "Premier Support is recorded at month precision using the existing month-end representation. Extended and indefinite Sustaining Support are separate Oracle tiers and are outside the verdict. Oracle publishes Extended Support through July 2029 for 7, July 2032 for 8, June 2035 for 9 and June 2038 for 10.",
+      "pdf": {
+        "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/8171239bd79db6c5e2ed662a9fa73832e1d2db30/importer-evidence/vendor-feeds/2026-12-20/oracle-linux-lifetime-support.pdf",
+        "sha256": "cbdccc1276d1dca08ec7f24c2bb670a162d92c901c258e25bc5e8a5eebf55746",
+        "projection": "Page text extracted with Apple PDFKit PDFPage.string, in document order."
+      },
+      "checks": [
+        {
+          "purl": "pkg:generic/oracle-linux",
+          "version": "9",
+          "status": "scheduled",
+          "dates": [
+            "2032-06-30"
+          ],
+          "precision": "month"
+        }
+      ],
+      "images": [
+        {
+          "purl": "pkg:docker/library/oraclelinux",
+          "tag": "9-slim",
+          "os": "pkg:generic/oracle-linux",
+          "version": "9",
+          "dates": [
+            "2032-06-30"
+          ]
+        }
+      ],
+      "catalogIdentifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/o:oracle:linux"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:o:oracle:linux"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/oraclelinux?repository_url=container-registry.oracle.com/ords/ocr/ba/os"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/oraclelinux?repository_url=ghcr.io/oracle"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/library/oraclelinux"
+        }
+      ],
+      "catalogLines": [
+        "10",
+        "9",
+        "8",
+        "7",
+        "6"
+      ],
+      "before": {
+        "coveredLines": 0,
+        "imageTags": 0
+      },
+      "after": {
+        "coveredLines": 5,
+        "imageTags": 13
+      }
+    },
+    {
+      "product": "opensuse",
+      "covered": [
+        "15.6"
+      ],
+      "sources": [
+        "https://calendar.opensuse.org/teams/product-schedule/events/leap-15-6-eol",
+        "https://en.opensuse.org/Lifetime"
+      ],
+      "scope": "Leap 15.6 has a dated retirement. Leap 16 support guidance gives a maintenance window and an expected release-dependent end. Leap Micro and rolling Tumbleweed do not share this Leap rule.",
+      "checks": [
+        {
+          "purl": "pkg:generic/opensuse-leap",
+          "version": "15.6",
+          "status": "end-of-life",
+          "dates": [
+            "2026-04-30"
+          ]
+        },
+        {
+          "purl": "pkg:generic/opensuse-leap",
+          "version": "16.0",
+          "status": "ok",
+          "dates": []
+        }
+      ],
+      "images": [
+        {
+          "purl": "pkg:docker/opensuse/leap",
+          "tag": "16.0",
+          "os": "pkg:generic/opensuse-leap",
+          "version": "16.0",
+          "dates": []
+        }
+      ],
+      "catalogIdentifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/o:opensuse:opensuse"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/o:opensuse:leap"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:o:opensuse:opensuse"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:o:opensuse:leap"
+        }
+      ],
+      "catalogLines": [
+        "16.1",
+        "16.0",
+        "15.6",
+        "15.5",
+        "15.4",
+        "15.3",
+        "15.2",
+        "15.1",
+        "15.0",
+        "42.3",
+        "42.2",
+        "42.1",
+        "13.2",
+        "13.1",
+        "12.3",
+        "12.2",
+        "12.1",
+        "11.4",
+        "11.3",
+        "11.2",
+        "11.1",
+        "11.0"
+      ],
+      "before": {
+        "coveredLines": 0,
+        "imageTags": 0
+      },
+      "after": {
+        "coveredLines": 1,
+        "imageTags": 1
+      }
+    },
+    {
+      "product": "freebsd",
+      "covered": [
+        "13.0",
+        "13.1",
+        "13.2",
+        "13.3",
+        "13.4",
+        "13.5",
+        "14.0",
+        "14.1",
+        "14.2",
+        "14.3",
+        "14.4",
+        "14.5",
+        "15.0",
+        "15.1",
+        "15.2"
+      ],
+      "sources": [
+        "https://www.freebsd.org/security/",
+        "https://www.freebsd.org/security/unsupported/",
+        "https://docs.freebsd.org/en/books/handbook/containers/"
+      ],
+      "scope": "FreeBSD RELEASE lines from 13 onward. Numeric release lines and the matching -RELEASE labels are covered. -STABLE branches, patch-level labels and pre-releases are outside the verdict.",
+      "checks": [
+        {
+          "purl": "pkg:generic/freebsd",
+          "version": "15.1-RELEASE",
+          "status": "scheduled",
+          "dates": [
+            "2027-03-31"
+          ]
+        },
+        {
+          "purl": "pkg:generic/freebsd",
+          "version": "15.1-STABLE",
+          "status": "ok",
+          "dates": []
+        }
+      ],
+      "images": [
+        {
+          "purl": "pkg:docker/freebsd/freebsd-runtime",
+          "tag": "15.1",
+          "os": "pkg:generic/freebsd",
+          "version": "15.1",
+          "dates": [
+            "2027-03-31"
+          ]
+        }
+      ],
+      "catalogIdentifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/o:freebsd:freebsd"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:o:freebsd:freebsd"
+        }
+      ],
+      "catalogLines": [
+        "15.2",
+        "14.5",
+        "15.1",
+        "14.4",
+        "15.0",
+        "15",
+        "14.3",
+        "13.5",
+        "14.2",
+        "13.4",
+        "14.1",
+        "13.3",
+        "14.0",
+        "14",
+        "13.2",
+        "12.4",
+        "13.1",
+        "12.3",
+        "13.0",
+        "13",
+        "12.2",
+        "11.4",
+        "12.1",
+        "11.3",
+        "12.0",
+        "12",
+        "11.2",
+        "10.4",
+        "11.1",
+        "11.0",
+        "11",
+        "10.3",
+        "10.2",
+        "10.1",
+        "9.3",
+        "10.0",
+        "10",
+        "9.2",
+        "8.4",
+        "9.1",
+        "8.3",
+        "9.0",
+        "9",
+        "7.4",
+        "8.2",
+        "8.1",
+        "7.3",
+        "8.0",
+        "8",
+        "7.2",
+        "7.1",
+        "6.4",
+        "7.0",
+        "7",
+        "6.3",
+        "6.2",
+        "5.5",
+        "6.1",
+        "6.0",
+        "6",
+        "5.4",
+        "4.11",
+        "5.3",
+        "4.10",
+        "5.2",
+        "4.9",
+        "5.1",
+        "4.8",
+        "5.0",
+        "5",
+        "4.7",
+        "4.6",
+        "4.5",
+        "4.4",
+        "4.3",
+        "4.2",
+        "4.1",
+        "3.5",
+        "4.0",
+        "4",
+        "3.4",
+        "3.3",
+        "3.2",
+        "3.1",
+        "3.0",
+        "2.2",
+        "2.1",
+        "2.0",
+        "1.1",
+        "1.0"
+      ],
+      "before": {
+        "coveredLines": 0,
+        "imageTags": 0
+      },
+      "after": {
+        "coveredLines": 15,
+        "imageTags": 1
+      }
+    },
+    {
+      "product": "windows",
+      "covered": [
+        "10-22h2",
+        "11-24h2-e",
+        "11-24h2-w",
+        "11-25h2-e",
+        "11-25h2-w",
+        "11-26h1-e",
+        "11-26h1-w",
+        "11-26h2-e"
+      ],
+      "sources": [
+        "https://learn.microsoft.com/en-us/lifecycle/products/windows-10-home-and-pro",
+        "https://learn.microsoft.com/en-us/lifecycle/products/windows-10-enterprise-and-education",
+        "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-home-and-pro",
+        "https://learn.microsoft.com/en-us/lifecycle/products/windows-11-enterprise-and-education",
+        "https://learn.microsoft.com/en-us/windows/release-health/release-information",
+        "https://learn.microsoft.com/en-us/windows/release-health/windows11-release-information"
+      ],
+      "scope": "Use the edition-specific PURL and full numeric OS build. Microsoft release information maps the build to the feature release. Microsoft Lifecycle dates use the Pacific calendar. The client base-image identity, bare feature names, generic Windows, LTSC, IoT, ESU, SE, and older feature releases are outside the verdict. The Home and Pro 26H2 date is omitted because Microsoft Lifecycle and Windows release information show different Pacific calendar days.",
+      "checks": [
+        {
+          "purl": "pkg:generic/windows-10-home-pro",
+          "version": "10.0.19045.7943",
+          "status": "end-of-life",
+          "dates": [
+            "2025-10-14"
+          ]
+        },
+        {
+          "purl": "pkg:generic/windows-11-home-pro",
+          "version": "10.0.26100.1234",
+          "status": "end-of-life",
+          "dates": [
+            "2026-10-13"
+          ]
+        },
+        {
+          "purl": "pkg:generic/windows-11-enterprise-education",
+          "version": "10.0.26100.1234",
+          "status": "scheduled",
+          "dates": [
+            "2027-10-12"
+          ]
+        },
+        {
+          "purl": "pkg:generic/windows-11-home-pro",
+          "version": "10.0.26101.1",
+          "status": "ok",
+          "dates": []
+        },
+        {
+          "purl": "pkg:generic/windows-11-home-pro",
+          "version": "24H2",
+          "status": "ok",
+          "dates": []
+        },
+        {
+          "purl": "pkg:generic/windows",
+          "version": "10.0.26100.1234",
+          "status": "ok",
+          "dates": []
+        },
+        {
+          "purl": "pkg:generic/windows-11-home-pro",
+          "version": "10.0.26300.10253",
+          "status": "ok",
+          "dates": []
+        }
+      ],
+      "images": [],
+      "catalogIdentifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:o:microsoft:windows"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/o:microsoft:windows"
+        }
+      ],
+      "catalogLines": [
+        "11-26h2-e",
+        "11-26h2-w",
+        "11-26h1-e",
+        "11-26h1-w",
+        "11-25h2-e",
+        "11-25h2-w",
+        "11-24h2-iot-lts",
+        "11-24h2-e-lts",
+        "11-24h2-e",
+        "11-24h2-w",
+        "11-23h2-e",
+        "11-23h2-w",
+        "10-22h2",
+        "11-22h2-e",
+        "11-22h2-w",
+        "10-21h2-iot-lts",
+        "10-21h2-e-lts",
+        "10-21h2-e",
+        "10-21h2-w",
+        "11-21h2-e",
+        "11-21h2-w",
+        "10-21h1",
+        "10-20h2-e",
+        "10-20h2-w",
+        "10-2004",
+        "10-1909-e",
+        "10-1909-w",
+        "10-1903",
+        "10-1809-e-lts",
+        "10-1809-e",
+        "10-1809-w",
+        "10-1803-e",
+        "10-1803-w",
+        "10-1709-e",
+        "10-1709-w",
+        "10-1703-e",
+        "10-1703-w",
+        "10-1607-e-lts",
+        "10-1607-e",
+        "10-1607-w",
+        "10-1511",
+        "10-1507-e-lts",
+        "10-1507",
+        "10-1507-iot",
+        "8.1",
+        "8",
+        "7-sp1",
+        "6-sp2",
+        "5-sp3"
+      ],
+      "before": {
+        "coveredLines": 0,
+        "imageTags": 0
+      },
+      "after": {
+        "coveredLines": 8,
+        "imageTags": 0
+      }
+    },
+    {
+      "product": "windows-server",
+      "covered": [
+        "2016",
+        "2019",
+        "2022",
+        "2025"
+      ],
+      "sources": [
+        "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2016",
+        "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2019",
+        "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2022",
+        "https://learn.microsoft.com/en-us/lifecycle/products/windows-server-2025",
+        "https://learn.microsoft.com/en-us/virtualization/windowscontainers/deploy-containers/base-image-lifecycle"
+      ],
+      "scope": "Product-year versions for LTSC editions covered by each Microsoft Lifecycle page. Mainstream and Extended Support stay distinct. Build numbers, Annual and Semi-Annual Channel releases, ESU, and the separate container servicing calendar are outside the OS verdict.",
+      "checks": [
+        {
+          "purl": "pkg:generic/windows-server",
+          "version": "2019",
+          "status": "scheduled",
+          "dates": [
+            "2024-01-09",
+            "2029-01-09"
+          ],
+          "extendedSupportUntil": "2029-01-09"
+        },
+        {
+          "purl": "pkg:generic/windows-server",
+          "version": "10.0.17763.9625",
+          "status": "ok",
+          "dates": []
+        }
+      ],
+      "images": [
+        {
+          "purl": "pkg:docker/mcr.microsoft.com/windows/servercore",
+          "tag": "ltsc2019",
+          "os": "pkg:generic/windows-server",
+          "version": "2019",
+          "dates": [
+            "2024-01-09",
+            "2029-01-09"
+          ]
+        },
+        {
+          "purl": "pkg:docker/mcr.microsoft.com/windows/nanoserver",
+          "tag": "ltsc2019",
+          "os": "pkg:generic/windows-server",
+          "version": "2019",
+          "dates": [
+            "2024-01-09",
+            "2029-01-09"
+          ]
+        }
+      ],
+      "catalogIdentifiers": [],
+      "catalogLines": [
+        "2025",
+        "23h2-ac",
+        "2022",
+        "20h2-sac",
+        "2004-sac",
+        "1909-sac",
+        "1903-sac",
+        "1809-sac",
+        "2019",
+        "1803-sac",
+        "1709-sac",
+        "2016",
+        "2012-r2",
+        "2012",
+        "2008-r2-sp1",
+        "2008-sp2",
+        "2003-sp2",
+        "2003-sp1",
+        "2003",
+        "2000"
+      ],
+      "before": {
+        "coveredLines": 0,
+        "imageTags": 0
+      },
+      "after": {
+        "coveredLines": 4,
+        "imageTags": 7
+      }
+    },
+    {
+      "product": "macos",
+      "covered": [],
+      "sources": [
+        "https://support.apple.com/en-us/100100",
+        "https://support.apple.com/en-us/109033"
+      ],
+      "scope": "Apple documents release versions, builds and published security updates. The reviewed sources provide no dated OS retirement or edition lifecycle, and no official OCI base image was identified. A last-seen security update supplies no end date.",
+      "checks": [
+        {
+          "purl": "pkg:generic/macos",
+          "version": "26",
+          "status": "ok",
+          "dates": []
+        },
+        {
+          "purl": "pkg:generic/macos",
+          "version": "15",
+          "status": "ok",
+          "dates": []
+        },
+        {
+          "purl": "pkg:generic/macos",
+          "version": "25A354",
+          "status": "ok",
+          "dates": []
+        }
+      ],
+      "images": [],
+      "catalogIdentifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/o:apple:macos"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:o:apple:macos"
+        }
+      ],
+      "catalogLines": [
+        "27",
+        "26",
+        "15",
+        "14",
+        "13",
+        "12",
+        "11",
+        "10.15",
+        "10.14",
+        "10.13",
+        "10.12",
+        "10.11",
+        "10.10",
+        "10.9",
+        "10.8",
+        "10.7",
+        "10.6",
+        "10.5",
+        "10.4",
+        "10.3",
+        "10.2",
+        "10.1",
+        "10.0"
+      ],
+      "before": {
+        "coveredLines": 0,
+        "imageTags": 0
+      },
+      "after": {
+        "coveredLines": 0,
+        "imageTags": 0
+      }
+    }
+  ]
+}

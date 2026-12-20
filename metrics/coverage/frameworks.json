@@ -1,0 +1,1066 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-20",
+  "commit": "d35e38baaf207c9e008276bb11b26850e3abe6fa",
+  "catalog": {
+    "url": "https://endoflife.date/api/v1/products/full",
+    "generatedAt": "2026-12-20T00:43:22+00:00"
+  },
+  "items": [
+    {
+      "id": "angularjs",
+      "primary": "pkg:npm/angular",
+      "catalogProduct": "angularjs",
+      "catalogIds": [
+        "pkg:npm/angular",
+        "pkg:github/angular/angular.js"
+      ],
+      "baselineRuleIds": [],
+      "plan": "The maintainer policy confirms 1.8.x ended as of January 2022 and does not specify a UTC day. The December 31, 2021 LTS announcement was available for reading, but its publisher blocks the repeatable importer request.",
+      "lines": [
+        {
+          "line": "1.8",
+          "sample": "1.8.3",
+          "unaffectedSample": "1.9.0-beta.1",
+          "event": "end-of-support",
+          "deadline": null,
+          "sources": [
+            "https://raw.githubusercontent.com/angular/angular.js/master/SECURITY.md",
+            "https://raw.githubusercontent.com/angular/angular.js/v1.8.3/Gruntfile.js"
+          ],
+          "members": [
+            {
+              "purl": "pkg:npm/angular",
+              "ruleId": "npm.framework.angularjs.angular.1.8.support"
+            },
+            {
+              "purl": "pkg:npm/angular-animate",
+              "ruleId": "npm.framework.angularjs.angular-animate.1.8.support"
+            },
+            {
+              "purl": "pkg:npm/angular-aria",
+              "ruleId": "npm.framework.angularjs.angular-aria.1.8.support"
+            },
+            {
+              "purl": "pkg:npm/angular-cookies",
+              "ruleId": "npm.framework.angularjs.angular-cookies.1.8.support"
+            },
+            {
+              "purl": "pkg:npm/angular-loader",
+              "ruleId": "npm.framework.angularjs.angular-loader.1.8.support"
+            },
+            {
+              "purl": "pkg:npm/angular-message-format",
+              "ruleId": "npm.framework.angularjs.angular-message-format.1.8.support"
+            },
+            {
+              "purl": "pkg:npm/angular-messages",
+              "ruleId": "npm.framework.angularjs.angular-messages.1.8.support"
+            },
+            {
+              "purl": "pkg:npm/angular-mocks",
+              "ruleId": "npm.framework.angularjs.angular-mocks.1.8.support"
+            },
+            {
+              "purl": "pkg:npm/angular-resource",
+              "ruleId": "npm.framework.angularjs.angular-resource.1.8.support"
+            },
+            {
+              "purl": "pkg:npm/angular-route",
+              "ruleId": "npm.framework.angularjs.angular-route.1.8.support"
+            },
+            {
+              "purl": "pkg:npm/angular-sanitize",
+              "ruleId": "npm.framework.angularjs.angular-sanitize.1.8.support"
+            },
+            {
+              "purl": "pkg:npm/angular-touch",
+              "ruleId": "npm.framework.angularjs.angular-touch.1.8.support"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "angular",
+      "primary": "pkg:npm/%40angular/core",
+      "catalogProduct": "angular",
+      "catalogIds": [
+        "pkg:npm/%40angular/core",
+        "pkg:github/angular/angular"
+      ],
+      "baselineRuleIds": [
+        "npm.package.angular.core.v22.scheduled-end-of-life",
+        "npm.package.angular.core.v21.scheduled-end-of-life",
+        "npm.package.angular.core.v20.scheduled-end-of-life",
+        "npm.package.angular.core.v19.end-of-support",
+        "npm.package.angular.core.v18-and-older.end-of-support",
+        "npm.package.angular.platform-browser-dynamic.deprecated"
+      ],
+      "plan": "Use the historical Angular v21 schedule for Angular 20, as the shipped Angular Core rule already does. Read the co-update group from the Angular 20.3.0 npm manifest. The stale @angular/bazel entry has no Angular 20 release. Angular CLI and Material have separate release metadata.",
+      "lines": [
+        {
+          "line": "20",
+          "sample": "20.3.0",
+          "unaffectedSample": "21.0.0",
+          "event": "end-of-support",
+          "deadline": "2026-11-28",
+          "sources": [
+            "https://v21.angular.dev/reference/releases",
+            "https://raw.githubusercontent.com/angular/angular/main/adev/src/content/reference/releases.md",
+            "https://unpkg.com/@angular/core@20.3.0/package.json"
+          ],
+          "members": [
+            {
+              "purl": "pkg:npm/%40angular/animations",
+              "ruleId": "npm.framework.angular.angular.animations.20.support"
+            },
+            {
+              "purl": "pkg:npm/%40angular/common",
+              "ruleId": "npm.framework.angular.angular.common.20.support"
+            },
+            {
+              "purl": "pkg:npm/%40angular/compiler",
+              "ruleId": "npm.framework.angular.angular.compiler.20.support"
+            },
+            {
+              "purl": "pkg:npm/%40angular/compiler-cli",
+              "ruleId": "npm.framework.angular.angular.compiler-cli.20.support"
+            },
+            {
+              "purl": "pkg:npm/%40angular/core",
+              "ruleId": "npm.package.angular.core.v20.scheduled-end-of-life"
+            },
+            {
+              "purl": "pkg:npm/%40angular/elements",
+              "ruleId": "npm.framework.angular.angular.elements.20.support"
+            },
+            {
+              "purl": "pkg:npm/%40angular/forms",
+              "ruleId": "npm.framework.angular.angular.forms.20.support"
+            },
+            {
+              "purl": "pkg:npm/%40angular/language-service",
+              "ruleId": "npm.framework.angular.angular.language-service.20.support"
+            },
+            {
+              "purl": "pkg:npm/%40angular/localize",
+              "ruleId": "npm.framework.angular.angular.localize.20.support"
+            },
+            {
+              "purl": "pkg:npm/%40angular/platform-browser",
+              "ruleId": "npm.framework.angular.angular.platform-browser.20.support"
+            },
+            {
+              "purl": "pkg:npm/%40angular/platform-browser-dynamic",
+              "ruleId": "npm.framework.angular.angular.platform-browser-dynamic.20.support"
+            },
+            {
+              "purl": "pkg:npm/%40angular/platform-server",
+              "ruleId": "npm.framework.angular.angular.platform-server.20.support"
+            },
+            {
+              "purl": "pkg:npm/%40angular/router",
+              "ruleId": "npm.framework.angular.angular.router.20.support"
+            },
+            {
+              "purl": "pkg:npm/%40angular/service-worker",
+              "ruleId": "npm.framework.angular.angular.service-worker.20.support"
+            },
+            {
+              "purl": "pkg:npm/%40angular/upgrade",
+              "ruleId": "npm.framework.angular.angular.upgrade.20.support"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spring-framework",
+      "primary": "pkg:maven/org.springframework/spring-core",
+      "catalogProduct": "spring-framework",
+      "catalogIds": [
+        "pkg:github/spring-projects/spring-framework",
+        "pkg:maven/org.springframework/spring-core",
+        "pkg:maven/org.springframework/spring-aop",
+        "pkg:maven/org.springframework/spring-beans",
+        "pkg:maven/org.springframework/spring-context",
+        "pkg:maven/org.springframework/spring-expression",
+        "pkg:maven/org.springframework/spring-jdbc",
+        "pkg:maven/org.springframework/spring-jms",
+        "pkg:maven/org.springframework/spring-messaging",
+        "pkg:maven/org.springframework/spring-orm",
+        "pkg:maven/org.springframework/spring-oxm",
+        "pkg:maven/org.springframework/spring-tx",
+        "pkg:maven/org.springframework/spring-web",
+        "pkg:maven/org.springframework/spring-webmvc",
+        "pkg:maven/org.springframework/spring-websocket"
+      ],
+      "baselineRuleIds": [],
+      "plan": "Use the 5.3.39 and 6.0.23 Framework BOMs and the maintainer’s OSS support announcement. Commercial coverage and separately versioned Spring projects are outside these claims.",
+      "lines": [
+        {
+          "line": "5.3",
+          "sample": "5.3.39",
+          "unaffectedSample": "5.4.0-M1",
+          "event": "end-of-support",
+          "deadline": "2024-08-31",
+          "sources": [
+            "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+            "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom"
+          ],
+          "members": [
+            {
+              "purl": "pkg:maven/org.springframework/spring-aop",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-aop.5.3.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-aspects",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-aspects.5.3.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-beans",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-beans.5.3.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-context",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-context.5.3.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-context-indexer",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-context-indexer.5.3.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-context-support",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-context-support.5.3.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-core",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-core.5.3.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-expression",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-expression.5.3.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-instrument",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-instrument.5.3.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-jcl",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-jcl.5.3.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-jdbc",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-jdbc.5.3.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-jms",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-jms.5.3.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-messaging",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-messaging.5.3.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-orm",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-orm.5.3.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-oxm",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-oxm.5.3.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-r2dbc",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-r2dbc.5.3.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-test",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-test.5.3.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-tx",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-tx.5.3.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-web",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-web.5.3.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-webflux",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-webflux.5.3.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-webmvc",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-webmvc.5.3.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-websocket",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-websocket.5.3.support"
+            }
+          ]
+        },
+        {
+          "line": "6.0",
+          "sample": "6.0.23",
+          "unaffectedSample": "6.1.0-M1",
+          "event": "end-of-support",
+          "deadline": "2024-08-31",
+          "sources": [
+            "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+            "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/6.0.23/spring-framework-bom-6.0.23.pom"
+          ],
+          "members": [
+            {
+              "purl": "pkg:maven/org.springframework/spring-aop",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-aop.6.0.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-aspects",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-aspects.6.0.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-beans",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-beans.6.0.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-context",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-context.6.0.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-context-indexer",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-context-indexer.6.0.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-context-support",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-context-support.6.0.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-core",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-core.6.0.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-core-test",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-core-test.6.0.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-expression",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-expression.6.0.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-instrument",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-instrument.6.0.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-jcl",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-jcl.6.0.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-jdbc",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-jdbc.6.0.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-jms",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-jms.6.0.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-messaging",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-messaging.6.0.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-orm",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-orm.6.0.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-oxm",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-oxm.6.0.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-r2dbc",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-r2dbc.6.0.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-test",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-test.6.0.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-tx",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-tx.6.0.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-web",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-web.6.0.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-webflux",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-webflux.6.0.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-webmvc",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-webmvc.6.0.support"
+            },
+            {
+              "purl": "pkg:maven/org.springframework/spring-websocket",
+              "ruleId": "java.framework.spring-framework.org.springframework.spring-websocket.6.0.support"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "laravel",
+      "primary": "pkg:composer/laravel/framework",
+      "catalogProduct": "laravel",
+      "catalogIds": [
+        "pkg:composer/laravel/framework",
+        "pkg:docker/bitnami/laravel",
+        "pkg:github/laravel/framework"
+      ],
+      "baselineRuleIds": [
+        "php.package.laravel.framework-10.end-of-support",
+        "php.package.laravel.framework-11.end-of-support",
+        "php.package.laravel.framework-12.end-of-active-support",
+        "php.package.laravel.framework-12.end-of-support",
+        "php.package.laravel.framework-13.end-of-support"
+      ],
+      "plan": "Use the 8.x security support calendar and Composer self.version replacements in v8.83.0. Laravel companion products and the downstream Bitnami image have their own versions.",
+      "lines": [
+        {
+          "line": "8",
+          "sample": "8.83.0",
+          "unaffectedSample": "9.0.0-beta.1",
+          "event": "end-of-support",
+          "deadline": "2023-01-24",
+          "sources": [
+            "https://raw.githubusercontent.com/laravel/docs/8.x/releases.md",
+            "https://raw.githubusercontent.com/laravel/framework/v8.83.0/composer.json"
+          ],
+          "members": [
+            {
+              "purl": "pkg:composer/illuminate/auth",
+              "ruleId": "php.framework.laravel.illuminate.auth.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/broadcasting",
+              "ruleId": "php.framework.laravel.illuminate.broadcasting.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/bus",
+              "ruleId": "php.framework.laravel.illuminate.bus.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/cache",
+              "ruleId": "php.framework.laravel.illuminate.cache.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/collections",
+              "ruleId": "php.framework.laravel.illuminate.collections.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/config",
+              "ruleId": "php.framework.laravel.illuminate.config.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/console",
+              "ruleId": "php.framework.laravel.illuminate.console.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/container",
+              "ruleId": "php.framework.laravel.illuminate.container.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/contracts",
+              "ruleId": "php.framework.laravel.illuminate.contracts.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/cookie",
+              "ruleId": "php.framework.laravel.illuminate.cookie.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/database",
+              "ruleId": "php.framework.laravel.illuminate.database.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/encryption",
+              "ruleId": "php.framework.laravel.illuminate.encryption.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/events",
+              "ruleId": "php.framework.laravel.illuminate.events.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/filesystem",
+              "ruleId": "php.framework.laravel.illuminate.filesystem.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/hashing",
+              "ruleId": "php.framework.laravel.illuminate.hashing.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/http",
+              "ruleId": "php.framework.laravel.illuminate.http.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/log",
+              "ruleId": "php.framework.laravel.illuminate.log.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/macroable",
+              "ruleId": "php.framework.laravel.illuminate.macroable.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/mail",
+              "ruleId": "php.framework.laravel.illuminate.mail.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/notifications",
+              "ruleId": "php.framework.laravel.illuminate.notifications.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/pagination",
+              "ruleId": "php.framework.laravel.illuminate.pagination.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/pipeline",
+              "ruleId": "php.framework.laravel.illuminate.pipeline.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/queue",
+              "ruleId": "php.framework.laravel.illuminate.queue.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/redis",
+              "ruleId": "php.framework.laravel.illuminate.redis.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/routing",
+              "ruleId": "php.framework.laravel.illuminate.routing.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/session",
+              "ruleId": "php.framework.laravel.illuminate.session.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/support",
+              "ruleId": "php.framework.laravel.illuminate.support.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/testing",
+              "ruleId": "php.framework.laravel.illuminate.testing.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/translation",
+              "ruleId": "php.framework.laravel.illuminate.translation.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/validation",
+              "ruleId": "php.framework.laravel.illuminate.validation.8.support"
+            },
+            {
+              "purl": "pkg:composer/illuminate/view",
+              "ruleId": "php.framework.laravel.illuminate.view.8.support"
+            },
+            {
+              "purl": "pkg:composer/laravel/framework",
+              "ruleId": "php.framework.laravel.laravel.framework.8.support"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "rails",
+      "primary": "pkg:gem/rails",
+      "catalogProduct": "rails",
+      "catalogIds": [
+        "pkg:gem/rails",
+        "pkg:github/rails/rails"
+      ],
+      "baselineRuleIds": [
+        "ruby.gem.rails-7.2.end-of-life",
+        "ruby.gem.rails-8.0.scheduled-end-of-life",
+        "ruby.gem.rails-8.0.end-of-active-support",
+        "ruby.gem.rails-8.1.end-of-active-support",
+        "ruby.gem.rails-8.1.scheduled-end-of-life"
+      ],
+      "plan": "Use the before/after maintenance policies for severe security support and the Rails 6.0.0 gemspec’s exact-version dependencies. The policies establish retirement but do not give an exact calendar day.",
+      "lines": [
+        {
+          "line": "6.0",
+          "sample": "6.0.0",
+          "unaffectedSample": "6.1.0.rc1",
+          "event": "end-of-support",
+          "deadline": null,
+          "sources": [
+            "https://raw.githubusercontent.com/rails/rails/83d85b22074f1986077791234f737e0e4faba03b/guides/source/maintenance_policy.md",
+            "https://raw.githubusercontent.com/rails/rails/1b455e2e9d6937d4107e19cb32e2f98aa08886b9/guides/source/maintenance_policy.md",
+            "https://raw.githubusercontent.com/rails/rails/v6.0.0/rails.gemspec"
+          ],
+          "members": [
+            {
+              "purl": "pkg:gem/actioncable",
+              "ruleId": "ruby.framework.rails.actioncable.6.0.support"
+            },
+            {
+              "purl": "pkg:gem/actionmailbox",
+              "ruleId": "ruby.framework.rails.actionmailbox.6.0.support"
+            },
+            {
+              "purl": "pkg:gem/actionmailer",
+              "ruleId": "ruby.framework.rails.actionmailer.6.0.support"
+            },
+            {
+              "purl": "pkg:gem/actionpack",
+              "ruleId": "ruby.framework.rails.actionpack.6.0.support"
+            },
+            {
+              "purl": "pkg:gem/actiontext",
+              "ruleId": "ruby.framework.rails.actiontext.6.0.support"
+            },
+            {
+              "purl": "pkg:gem/actionview",
+              "ruleId": "ruby.framework.rails.actionview.6.0.support"
+            },
+            {
+              "purl": "pkg:gem/activejob",
+              "ruleId": "ruby.framework.rails.activejob.6.0.support"
+            },
+            {
+              "purl": "pkg:gem/activemodel",
+              "ruleId": "ruby.framework.rails.activemodel.6.0.support"
+            },
+            {
+              "purl": "pkg:gem/activerecord",
+              "ruleId": "ruby.framework.rails.activerecord.6.0.support"
+            },
+            {
+              "purl": "pkg:gem/activestorage",
+              "ruleId": "ruby.framework.rails.activestorage.6.0.support"
+            },
+            {
+              "purl": "pkg:gem/activesupport",
+              "ruleId": "ruby.framework.rails.activesupport.6.0.support"
+            },
+            {
+              "purl": "pkg:gem/rails",
+              "ruleId": "ruby.framework.rails.rails.6.0.support"
+            },
+            {
+              "purl": "pkg:gem/railties",
+              "ruleId": "ruby.framework.rails.railties.6.0.support"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "react",
+      "primary": "pkg:npm/react",
+      "catalogProduct": "react",
+      "catalogIds": [
+        "pkg:github/facebook/react",
+        "pkg:npm/react"
+      ],
+      "baselineRuleIds": [],
+      "plan": "React’s policy covers react and react-dom and describes backports for affected majors. It provides no line-specific end-of-support statement.",
+      "gapSource": "https://react.dev/community/versioning-policy",
+      "lines": []
+    },
+    {
+      "id": "symfony",
+      "primary": "pkg:composer/symfony/symfony",
+      "catalogProduct": "symfony",
+      "catalogIds": [
+        "pkg:github/symfony/symfony"
+      ],
+      "baselineRuleIds": [],
+      "plan": "Use the 7.2 release JSON and Composer self.version replacements. Report month precision for July 2025. Symfony contracts and polyfills version independently.",
+      "lines": [
+        {
+          "line": "7.2",
+          "sample": "7.2.9",
+          "unaffectedSample": "7.3.0-beta.1",
+          "event": "end-of-support",
+          "deadline": "2025-07-31",
+          "month": "2025-07",
+          "sources": [
+            "https://symfony.com/releases/7.2.json",
+            "https://raw.githubusercontent.com/symfony/symfony/v7.2.9/composer.json"
+          ],
+          "members": [
+            {
+              "purl": "pkg:composer/symfony/asset",
+              "ruleId": "php.framework.symfony.symfony.asset.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/asset-mapper",
+              "ruleId": "php.framework.symfony.symfony.asset-mapper.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/browser-kit",
+              "ruleId": "php.framework.symfony.symfony.browser-kit.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/cache",
+              "ruleId": "php.framework.symfony.symfony.cache.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/clock",
+              "ruleId": "php.framework.symfony.symfony.clock.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/config",
+              "ruleId": "php.framework.symfony.symfony.config.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/console",
+              "ruleId": "php.framework.symfony.symfony.console.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/css-selector",
+              "ruleId": "php.framework.symfony.symfony.css-selector.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/debug-bundle",
+              "ruleId": "php.framework.symfony.symfony.debug-bundle.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/dependency-injection",
+              "ruleId": "php.framework.symfony.symfony.dependency-injection.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/doctrine-bridge",
+              "ruleId": "php.framework.symfony.symfony.doctrine-bridge.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/dom-crawler",
+              "ruleId": "php.framework.symfony.symfony.dom-crawler.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/dotenv",
+              "ruleId": "php.framework.symfony.symfony.dotenv.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/emoji",
+              "ruleId": "php.framework.symfony.symfony.emoji.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/error-handler",
+              "ruleId": "php.framework.symfony.symfony.error-handler.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/event-dispatcher",
+              "ruleId": "php.framework.symfony.symfony.event-dispatcher.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/expression-language",
+              "ruleId": "php.framework.symfony.symfony.expression-language.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/filesystem",
+              "ruleId": "php.framework.symfony.symfony.filesystem.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/finder",
+              "ruleId": "php.framework.symfony.symfony.finder.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/form",
+              "ruleId": "php.framework.symfony.symfony.form.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/framework-bundle",
+              "ruleId": "php.framework.symfony.symfony.framework-bundle.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/http-client",
+              "ruleId": "php.framework.symfony.symfony.http-client.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/http-foundation",
+              "ruleId": "php.framework.symfony.symfony.http-foundation.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/http-kernel",
+              "ruleId": "php.framework.symfony.symfony.http-kernel.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/intl",
+              "ruleId": "php.framework.symfony.symfony.intl.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/ldap",
+              "ruleId": "php.framework.symfony.symfony.ldap.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/lock",
+              "ruleId": "php.framework.symfony.symfony.lock.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/mailer",
+              "ruleId": "php.framework.symfony.symfony.mailer.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/messenger",
+              "ruleId": "php.framework.symfony.symfony.messenger.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/mime",
+              "ruleId": "php.framework.symfony.symfony.mime.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/monolog-bridge",
+              "ruleId": "php.framework.symfony.symfony.monolog-bridge.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/notifier",
+              "ruleId": "php.framework.symfony.symfony.notifier.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/options-resolver",
+              "ruleId": "php.framework.symfony.symfony.options-resolver.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/password-hasher",
+              "ruleId": "php.framework.symfony.symfony.password-hasher.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/process",
+              "ruleId": "php.framework.symfony.symfony.process.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/property-access",
+              "ruleId": "php.framework.symfony.symfony.property-access.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/property-info",
+              "ruleId": "php.framework.symfony.symfony.property-info.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/rate-limiter",
+              "ruleId": "php.framework.symfony.symfony.rate-limiter.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/remote-event",
+              "ruleId": "php.framework.symfony.symfony.remote-event.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/routing",
+              "ruleId": "php.framework.symfony.symfony.routing.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/scheduler",
+              "ruleId": "php.framework.symfony.symfony.scheduler.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/security-bundle",
+              "ruleId": "php.framework.symfony.symfony.security-bundle.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/security-core",
+              "ruleId": "php.framework.symfony.symfony.security-core.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/security-csrf",
+              "ruleId": "php.framework.symfony.symfony.security-csrf.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/security-http",
+              "ruleId": "php.framework.symfony.symfony.security-http.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/semaphore",
+              "ruleId": "php.framework.symfony.symfony.semaphore.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/serializer",
+              "ruleId": "php.framework.symfony.symfony.serializer.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/stopwatch",
+              "ruleId": "php.framework.symfony.symfony.stopwatch.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/string",
+              "ruleId": "php.framework.symfony.symfony.string.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/symfony",
+              "ruleId": "php.framework.symfony.symfony.symfony.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/translation",
+              "ruleId": "php.framework.symfony.symfony.translation.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/twig-bridge",
+              "ruleId": "php.framework.symfony.symfony.twig-bridge.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/twig-bundle",
+              "ruleId": "php.framework.symfony.symfony.twig-bundle.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/type-info",
+              "ruleId": "php.framework.symfony.symfony.type-info.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/uid",
+              "ruleId": "php.framework.symfony.symfony.uid.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/validator",
+              "ruleId": "php.framework.symfony.symfony.validator.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/var-dumper",
+              "ruleId": "php.framework.symfony.symfony.var-dumper.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/var-exporter",
+              "ruleId": "php.framework.symfony.symfony.var-exporter.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/web-link",
+              "ruleId": "php.framework.symfony.symfony.web-link.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/web-profiler-bundle",
+              "ruleId": "php.framework.symfony.symfony.web-profiler-bundle.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/webhook",
+              "ruleId": "php.framework.symfony.symfony.webhook.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/workflow",
+              "ruleId": "php.framework.symfony.symfony.workflow.7.2.support"
+            },
+            {
+              "purl": "pkg:composer/symfony/yaml",
+              "ruleId": "php.framework.symfony.symfony.yaml.7.2.support"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nestjs",
+      "primary": "pkg:npm/%40nestjs/core",
+      "catalogProduct": "nestjs",
+      "catalogIds": [
+        "pkg:npm/%40nestjs/core",
+        "pkg:github/nestjs/nest"
+      ],
+      "baselineRuleIds": [],
+      "plan": "The official compatibility table identifies @nestjs/core and @nestjs/common and says companions follow their own release lines. It provides no retirement date or unsupported line.",
+      "gapSource": "https://docs.nestjs.com/faq/versions",
+      "lines": []
+    },
+    {
+      "id": "svelte",
+      "primary": "pkg:npm/svelte",
+      "catalogProduct": "svelte",
+      "catalogIds": [
+        "pkg:npm/svelte",
+        "pkg:github/sveltejs/svelte"
+      ],
+      "baselineRuleIds": [],
+      "plan": "The Svelte 5 announcement discusses future Svelte 4 syntax compatibility without committing to a release-line end of support. SvelteKit has its own release line.",
+      "gapSource": "https://svelte.dev/blog/svelte-5-is-alive",
+      "lines": []
+    },
+    {
+      "id": "electron",
+      "primary": "pkg:npm/electron",
+      "catalogProduct": "electron",
+      "catalogIds": [],
+      "baselineRuleIds": [
+        "npm.package.electron.major-0.deprecated"
+      ],
+      "plan": "Use the first-party schedule for Electron 30 and 42. The npm packages used by the installer, Forge and Builder have separate lifecycles.",
+      "lines": [
+        {
+          "line": "30",
+          "sample": "30.0.0",
+          "unaffectedSample": "31.0.0-beta.1",
+          "event": "end-of-life",
+          "deadline": "2024-10-14",
+          "sources": [
+            "https://releases.electronjs.org/schedule"
+          ],
+          "members": [
+            {
+              "purl": "pkg:npm/electron",
+              "ruleId": "npm.framework.electron.electron.30.support"
+            }
+          ]
+        },
+        {
+          "line": "42",
+          "sample": "42.0.0",
+          "unaffectedSample": "43.0.0-beta.1",
+          "event": "end-of-life",
+          "deadline": "2026-10-20",
+          "sources": [
+            "https://releases.electronjs.org/schedule"
+          ],
+          "members": [
+            {
+              "purl": "pkg:npm/electron",
+              "ruleId": "npm.framework.electron.electron.42.support"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quarkus",
+      "primary": "pkg:maven/io.quarkus/quarkus-core",
+      "catalogProduct": null,
+      "catalogIds": [],
+      "baselineRuleIds": [],
+      "plan": "Cover Quarkus Core, ArC and Vert.x from the 3.8.6.1 BOM and the community end-of-life table. Platform-managed independent extensions and commercial support fall outside the community claim.",
+      "lines": [
+        {
+          "line": "3.8",
+          "sample": "3.8.6.1",
+          "unaffectedSample": "3.9.0.CR1",
+          "event": "end-of-support",
+          "deadline": "2025-02-28",
+          "sources": [
+            "https://quarkus.io/eol/",
+            "https://repo.maven.apache.org/maven2/io/quarkus/quarkus-bom/3.8.6.1/quarkus-bom-3.8.6.1.pom"
+          ],
+          "members": [
+            {
+              "purl": "pkg:maven/io.quarkus/quarkus-arc",
+              "ruleId": "java.framework.quarkus.io.quarkus.quarkus-arc.3.8.support"
+            },
+            {
+              "purl": "pkg:maven/io.quarkus/quarkus-core",
+              "ruleId": "java.framework.quarkus.io.quarkus.quarkus-core.3.8.support"
+            },
+            {
+              "purl": "pkg:maven/io.quarkus/quarkus-vertx",
+              "ruleId": "java.framework.quarkus.io.quarkus.quarkus-vertx.3.8.support"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "micronaut",
+      "primary": "pkg:maven/io.micronaut/micronaut-core",
+      "catalogProduct": "micronaut",
+      "catalogIds": [
+        "pkg:github/micronaut-projects/micronaut-core",
+        "pkg:maven/io.micronaut/micronaut-core"
+      ],
+      "baselineRuleIds": [],
+      "plan": "The release feed shows continued framework 3, 4 and 5 releases, and separately versioned Core and platform modules. It supplies no end-of-support boundary for these lines.",
+      "gapSource": "https://micronaut.io/category/release-announcements/",
+      "lines": []
+    }
+  ]
+}
