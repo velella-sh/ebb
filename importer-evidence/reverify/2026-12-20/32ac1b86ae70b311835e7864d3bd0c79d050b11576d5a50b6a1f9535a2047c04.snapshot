@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>AWS Glue version support policy - AWS Glue</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="glue-version-support-policy" /><meta name="default_state" content="glue-version-support-policy" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/glue/latest/dg/glue-version-support-policy.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/glue/latest/dg/glue-version-support-policy.md" title="Markdown version" /><meta name="description" content="Describes the end of life support policies applicable to AWS Glue versions." /><meta name="deployment_region" content="IAD" /><meta name="product" content="AWS Glue" /><meta name="guide" content="User Guide" /><meta name="abstract" content="How to use and program AWS Glue." /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/glue/latest/dg/glue-version-support-policy.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/glue/latest/dg/glue-version-support-policy.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/glue/latest/dg/glue-version-support-policy.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/glue/latest/dg/glue-version-support-policy.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/glue/latest/dg/glue-version-support-policy.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/glue/latest/dg/glue-version-support-policy.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/glue/latest/dg/glue-version-support-policy.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/glue/latest/dg/glue-version-support-policy.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/glue/latest/dg/glue-version-support-policy.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/glue/latest/dg/glue-version-support-policy.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/glue/latest/dg/glue-version-support-policy.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/glue/latest/dg/glue-version-support-policy.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/glue/latest/dg/glue-version-support-policy.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/glue/latest/dg/glue-version-support-policy.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/glue/latest/dg/glue-version-support-policy.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/glue/latest/dg/glue-version-support-policy.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/glue/latest/dg/glue-version-support-policy.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/glue/latest/dg/glue-version-support-policy.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/glue/latest/dg/glue-version-support-policy.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/glue/latest/dg/glue-version-support-policy.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/glue/latest/dg/glue-version-support-policy.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/glue/latest/dg/glue-version-support-policy.html" hreflang="x-default" /><meta name="feedback-item" content="Glue" /><meta name="this_doc_product" content="AWS Glue" /><meta name="this_doc_guide" content="User Guide" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'glue'}"></script><meta id="panorama-serviceSubSection" value="User Guide" /><meta id="panorama-serviceConsolePage" value="AWS Glue version support policy" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="glue-version-support-policy.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>AWS Glue version support policy - AWS Glue</title><meta name="pdf" content="/pdfs/glue/latest/dg/glue-dg.pdf#glue-version-support-policy" /><meta name="rss" content="aws-glue-release-notes.rss" /><meta name="forums" content="https://repost.aws/tags/TABBptUaVOS1mAM7TXuTuxWQ" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Glue&amp;topic_url=https://docs.aws.amazon.com/en_us/glue/latest/dg/glue-version-support-policy.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/glue/latest/dg/glue-version-support-policy.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/glue/latest/dg/glue-version-support-policy.html" /><meta name="keywords" content="AWS Glue,AWS Glue Data Catalog,Data Catalog,AWS Glue jobs system,Jobs system,ETL" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "AWS Glue",
+        "item" : "https://docs.aws.amazon.com/glue/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "User Guide",
+        "item" : "https://docs.aws.amazon.com/glue/latest/dg"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "Working with jobs in AWS Glue",
+        "item" : "https://docs.aws.amazon.com/glue/latest/dg/author-glue-job.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 5,
+        "name" : "AWS Glue versions",
+        "item" : "https://docs.aws.amazon.com/glue/latest/dg/release-notes.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 6,
+        "name" : "AWS Glue version support policy",
+        "item" : "https://docs.aws.amazon.com/glue/latest/dg/release-notes.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/glue/latest/dg/glue-dg.pdf#glue-version-support-policy" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/glue/index.html">AWS Glue</a><a href="what-is-glue.html">User Guide</a></div><div id="page-toc-src"><a href="#glue-version-support-policy-milestones">Support policy</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="glue-version-support-policy">AWS Glue version support policy</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>AWS Glue is a serverless data integration service that makes it easy to discover, prepare, and
+        combine data for analytics, machine learning, and application development. An <em>AWS Glue
+        job</em> contains the business logic that performs the data integration work in AWS Glue.
+        There are three types of jobs in AWS Glue: <em>Spark (batch and streaming)</em>,
+        <em>Ray</em> and <em>Python shell</em>. When you define your job, you specify the
+        AWS Glue version, which configures versions in the underlying Spark, Ray or Python runtime
+        environment. For example: an AWS Glue version 5.0 Spark job supports Spark 3.5.4 and Python 
+        3.11.</p>
+	    <h2 id="glue-version-support-policy-milestones">Support policy</h2>
+    
+	    <p>AWS Glue versions are built around a combination of operating system, programming language, and software libraries that 
+	        are subject to maintenance and security updates. AWS Glue's version support policy is to end support for a version when any 
+	        major component of the version reaches the end of community long-term support (LTS) and security updates are no longer available. 
+	        AWS Glue's version support policy includes the following statuses: 
+	    </p>
+	    <div class="itemizedlist">
+	        <p><b>End of Support (EOS) -</b> When an AWS Glue version reaches EOS:</p>
+	         
+	         
+	         
+	    <ul class="itemizedlist"><li class="listitem">
+	            <p>AWS Glue will no longer apply security patches or other updates to EOS versions.</p>
+	        </li><li class="listitem">
+	            <p>AWS Glue jobs on EOS versions are not eligible for technical support.</p>
+	        </li><li class="listitem">
+	            <p>AWS Glue may not honor SLAs when jobs are run on EOS versions.</p>
+	        </li></ul></div>
+	    <div class="itemizedlist">
+	        <p><b>End of Life (EOL) -</b> When an AWS Glue version reaches EOL:</p>
+	         
+	         
+	         
+	         
+	    <ul class="itemizedlist"><li class="listitem">
+	            <p>You can no longer create new AWS Glue jobs or interactive sessions on EOL versions.</p>
+	        </li><li class="listitem">
+	            <p>You can no longer start job runs on these AWS Glue versions.</p>
+	        </li><li class="listitem">
+	            <p>AWS Glue will stop existing job runs and interactive sessions on EOL versions.</p>
+	        </li><li class="listitem">
+	            <p>EOL versions will be removed from AWS Glue SDKs and APIs.</p>
+	        </li></ul></div>
+	    
+		
+		<p>The following AWS Glue versions have reached end of support and will no longer be available after the end of life date. 
+		    Changes to a version’s support status start at midnight (Pacific time zone) on the specified date.</p>
+		
+        <div class="table-container"><div class="table-contents"><table id="d0e1"><thead>
+                    <tr>
+                        <th><b>Type</b></th>
+                        <th><b>Glue version</b></th>
+                        <th><b>End of support</b></th>
+                        <th><b>End of life</b></th>
+                    </tr>
+                </thead>
+                    <tr>
+                        <td tabindex="-1">Spark</td>
+                        <td tabindex="-1">Glue version 0.9 (Spark 2.2, Scala 2, Python 2)</td>
+                        <td tabindex="-1">6/1/2022</td>
+                        <td tabindex="-1">4/1/2026</td>
+                    </tr>
+					<tr>
+                        <td tabindex="-1">Spark</td>
+					    <td tabindex="-1">Glue version 1.0 (Spark 2.4, Python 2)</td>
+                        <td tabindex="-1">6/1/2022</td>
+					    <td tabindex="-1">4/1/2026</td>
+                    </tr>
+					<tr>
+                        <td tabindex="-1">Spark</td>
+					    <td tabindex="-1">Glue version 1.0 (Spark 2.4, Scala 2, Python 3)</td>
+                        <td tabindex="-1">9/30/2022</td>
+					    <td tabindex="-1">4/1/2026</td>
+                    </tr>
+					<tr>
+                        <td tabindex="-1">Spark</td>
+					    <td tabindex="-1">Glue version 2.0 (Spark 2.4, Python 3)</td>
+                        <td tabindex="-1">1/31/2024</td>
+					    <td tabindex="-1">4/1/2026</td>
+                    </tr>
+                <thead>
+                    <tr>
+                        <th><b>Type</b></th>
+                        <th><b>Python version</b></th>
+                        <th><b>End of support</b></th>
+                        <th><b>End of life</b></th>
+                    </tr>
+                </thead>
+                    <tr>
+                        <td tabindex="-1">Python shell</td>
+                        <td tabindex="-1">Python 2 (AWS Glue Version 1.0)</td>
+                        <td tabindex="-1">6/1/2022</td>
+                        <td tabindex="-1">4/1/2026</td>
+                    </tr>
+                    <tr>
+                        <td tabindex="-1">Python shell</td>
+                        <td tabindex="-1">PythonShell 3.6 (Glue version 1.0)</td>
+                        <td tabindex="-1">3/31/2026</td>
+                        <td tabindex="-1">6/1/2026</td>
+                    </tr>
+                <thead>
+                    <tr>
+                        <th><b>Type</b></th>
+                        <th><b>Notebook version</b></th>
+                        <th><b>End of support</b></th>
+                        <th><b>End of life</b></th>
+                    </tr>
+                </thead>
+                    <tr>
+                        <td tabindex="-1">Development endpoint</td>
+                        <td tabindex="-1">Zeppelin notebook</td>
+                        <td tabindex="-1">9/30/2022</td>
+                        <td tabindex="-1">NA</td>
+                    </tr>
+                </table></div></div>
+	  
+	  <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>
+	          Creating new AWS Glue Python Shell 3.6 jobs will not be allowed once end of support is reached on 
+	          March 31, 2026, but you can continue to update and run existing jobs. However, jobs running on discontinued versions are not eligible for 
+	          technical support. AWS Glue will not apply security patches or other updates to discontinued versions. AWS Glue will also not honor SLAs when 
+	          jobs are run on discontinued versions.
+	      </p></div></div>
+	  
+	  
+	  	<p>AWS strongly recommends that you migrate your jobs to supported versions.</p>
+
+    <p>For information on migrating your Spark jobs to the latest AWS Glue version, see 
+        <a href="./migrating-version-61.html">Migrating AWS Glue for Spark jobs to AWS Glue version 6.1</a>. </p>
+			
+	<p>For migrating your Python shell jobs to the latest AWS Glue version:</p>
+
+  <div class="itemizedlist">
+     
+             
+     
+
+  <ul class="itemizedlist"><li class="listitem"><p>In the console, choose <code class="code">Python 3 (Glue Version 6.0)</code>.</p></li><li class="listitem">
+                <p>In the <a href="https://docs.aws.amazon.com/glue/latest/webapi/API_CreateJob.html">CreateJob</a>/<a href="https://docs.aws.amazon.com/glue/latest/webapi/API_UpdateJob.html">UpdateJob</a> API, set the <code class="code">GlueVersion</code> parameter to <code class="code">6.0</code>, and the
+                    <code class="code">PythonVersion</code> to <code class="code">3</code> under the <code class="code">Command</code> parameter. The <code class="code">GlueVersion</code> configuration does not
+                    affect the behavior of Python shell jobs, so there is no advantage to incrementing <code class="code">GlueVersion</code>.</p>
+            </li><li class="listitem"><p>You need to make your job script compatible with Python 3.</p></li></ul></div>
+	  
+    <awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./release-notes.html">AWS Glue versions</div><div id="next" class="next-link" accesskey="n" href="./migrating-version-61.html">Migrating AWS Glue for Spark jobs to AWS Glue version 6.1</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Glue&amp;topic_url=https://docs.aws.amazon.com/en_us/glue/latest/dg/glue-version-support-policy.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=Glue&amp;topic_url=https://docs.aws.amazon.com/en_us/glue/latest/dg/glue-version-support-policy.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>

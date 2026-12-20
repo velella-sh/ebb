@@ -130,17 +130,26 @@
     {
       "purl": "pkg:generic/google-cloud-sql-postgresql",
       "version": "9.6.0",
-      "rules": ["database.google-cloud-sql-postgresql.extended-support-9.6-to-12"]
+      "rules": [
+        "database.google-cloud-sql-postgresql.extended-support-9.6-to-12",
+        "database.managed.google-cloud-sql-postgresql.9.6.0.deprecated"
+      ]
     },
     {
       "purl": "pkg:generic/google-cloud-sql-postgresql",
       "version": "13.0.0",
-      "rules": ["database.google-cloud-sql-postgresql.extended-support-13"]
+      "rules": [
+        "database.google-cloud-sql-postgresql.extended-support-13",
+        "database.managed.google-cloud-sql-postgresql.13.0.0.deprecated"
+      ]
     },
     {
       "purl": "pkg:generic/google-cloud-sql-mysql",
       "version": "5.6.0",
-      "rules": ["database.google-cloud-sql-mysql.extended-support-5.6-to-5.7"]
+      "rules": [
+        "database.google-cloud-sql-mysql.extended-support-5.6-to-5.7",
+        "database.managed.google-cloud-sql-mysql.5.6.0.deprecated"
+      ]
     },
     {
       "purl": "pkg:generic/google-cloud-sql-mysql",
@@ -480,7 +489,7 @@
     {
       "purl": "pkg:generic/google-cloud-sql-postgresql",
       "version": "15.15.0",
-      "rules": []
+      "rules": ["database.managed.google-cloud-sql-postgresql.15.0.0.deprecated"]
     },
     {
       "purl": "pkg:generic/mariadb",
@@ -1249,6 +1258,518 @@
         "database.managed.aws-rds.postgres.17.extended",
         "database.managed.aws-rds.postgres.17.standard"
       ]
+    },
+    {
+      "purl": "pkg:generic/aws-documentdb",
+      "version": "3.6",
+      "rules": ["database.managed.aws-documentdb.3.6.extended", "database.managed.aws-documentdb.3.6.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-documentdb",
+      "version": "99",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/aws-glue/spark",
+      "version": "0.9",
+      "rules": ["database.managed.aws-glue.spark.0.9.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-glue/spark",
+      "version": "99",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/aws-glue/spark",
+      "version": "1.0",
+      "rules": ["database.managed.aws-glue.spark.1.0.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-glue/spark",
+      "version": "2.0",
+      "rules": ["database.managed.aws-glue.spark.2.0.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-mq/activemq",
+      "version": "5.15",
+      "rules": ["database.managed.aws-mq.activemq.5.15.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-mq/activemq",
+      "version": "99",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/aws-mq/activemq",
+      "version": "5.16",
+      "rules": ["database.managed.aws-mq.activemq.5.16.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-mq/activemq",
+      "version": "5.17",
+      "rules": ["database.managed.aws-mq.activemq.5.17.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-mq/activemq",
+      "version": "5.18",
+      "rules": ["database.managed.aws-mq.activemq.5.18.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-mq/rabbitmq",
+      "version": "3.12",
+      "rules": ["database.managed.aws-mq.rabbitmq.3.12.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-mq/rabbitmq",
+      "version": "99",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/aws-mq/rabbitmq",
+      "version": "3.13",
+      "rules": ["database.managed.aws-mq.rabbitmq.3.13.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "1.1.1",
+      "rules": ["database.managed.aws-msk.1.1.1.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "99",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "2.1.0",
+      "rules": ["database.managed.aws-msk.2.1.0.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "2.2.1",
+      "rules": ["database.managed.aws-msk.2.2.1.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "2.3.1",
+      "rules": ["database.managed.aws-msk.2.3.1.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "2.4.1.1",
+      "rules": ["database.managed.aws-msk.2.4.1.1.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "2.4.1",
+      "rules": ["database.managed.aws-msk.2.4.1.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "2.5.1",
+      "rules": ["database.managed.aws-msk.2.5.1.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "2.6.0",
+      "rules": ["database.managed.aws-msk.2.6.0.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "2.6.1",
+      "rules": ["database.managed.aws-msk.2.6.1.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "2.6.2",
+      "rules": ["database.managed.aws-msk.2.6.2.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "2.6.3",
+      "rules": ["database.managed.aws-msk.2.6.3.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "2.7.0",
+      "rules": ["database.managed.aws-msk.2.7.0.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "2.7.1",
+      "rules": ["database.managed.aws-msk.2.7.1.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "2.7.2",
+      "rules": ["database.managed.aws-msk.2.7.2.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "2.8.0",
+      "rules": ["database.managed.aws-msk.2.8.0.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "2.8.1",
+      "rules": ["database.managed.aws-msk.2.8.1.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "3.1.1",
+      "rules": ["database.managed.aws-msk.3.1.1.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "3.2.0",
+      "rules": ["database.managed.aws-msk.3.2.0.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "3.3.1",
+      "rules": ["database.managed.aws-msk.3.3.1.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "3.3.2",
+      "rules": ["database.managed.aws-msk.3.3.2.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "3.4.0",
+      "rules": ["database.managed.aws-msk.3.4.0.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "3.5.1",
+      "rules": ["database.managed.aws-msk.3.5.1.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "3.6.0",
+      "rules": ["database.managed.aws-msk.3.6.0.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-msk",
+      "version": "3.7",
+      "rules": ["database.managed.aws-msk.3.7.standard"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.0.2.0",
+      "rules": ["database.managed.aws-neptune.1.0.2.0.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "99",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.0.2.1",
+      "rules": ["database.managed.aws-neptune.1.0.2.1.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.0.2.2",
+      "rules": ["database.managed.aws-neptune.1.0.2.2.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.0.3.0",
+      "rules": ["database.managed.aws-neptune.1.0.3.0.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.0.4.0",
+      "rules": ["database.managed.aws-neptune.1.0.4.0.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.0.4.1",
+      "rules": ["database.managed.aws-neptune.1.0.4.1.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.0.4.2",
+      "rules": ["database.managed.aws-neptune.1.0.4.2.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.0.5.0",
+      "rules": ["database.managed.aws-neptune.1.0.5.0.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.0.5.1",
+      "rules": ["database.managed.aws-neptune.1.0.5.1.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.1.0.0",
+      "rules": ["database.managed.aws-neptune.1.1.0.0.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.1.1.0",
+      "rules": ["database.managed.aws-neptune.1.1.1.0.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.2.0.0",
+      "rules": ["database.managed.aws-neptune.1.2.0.0.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.2.0.1",
+      "rules": ["database.managed.aws-neptune.1.2.0.1.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.2.0.2",
+      "rules": ["database.managed.aws-neptune.1.2.0.2.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.2.1.0",
+      "rules": ["database.managed.aws-neptune.1.2.1.0.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.2.1.1",
+      "rules": ["database.managed.aws-neptune.1.2.1.1.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.2.1.2",
+      "rules": ["database.managed.aws-neptune.1.2.1.2.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.3.0.0",
+      "rules": ["database.managed.aws-neptune.1.3.0.0.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.3.1.0",
+      "rules": ["database.managed.aws-neptune.1.3.1.0.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.3.2.0",
+      "rules": ["database.managed.aws-neptune.1.3.2.0.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.3.2.1",
+      "rules": ["database.managed.aws-neptune.1.3.2.1.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.3.3.0",
+      "rules": ["database.managed.aws-neptune.1.3.3.0.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.3.4.0",
+      "rules": ["database.managed.aws-neptune.1.3.4.0.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.4.0.0",
+      "rules": ["database.managed.aws-neptune.1.4.0.0.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.4.1.0",
+      "rules": ["database.managed.aws-neptune.1.4.1.0.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.4.2.0",
+      "rules": ["database.managed.aws-neptune.1.4.2.0.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.4.3.0",
+      "rules": ["database.managed.aws-neptune.1.4.3.0.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.4.4.0",
+      "rules": ["database.managed.aws-neptune.1.4.4.0.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.4.5.0",
+      "rules": ["database.managed.aws-neptune.1.4.5.0.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.4.5.1",
+      "rules": ["database.managed.aws-neptune.1.4.5.1.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.4.6.0",
+      "rules": ["database.managed.aws-neptune.1.4.6.0.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.4.6.1",
+      "rules": ["database.managed.aws-neptune.1.4.6.1.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.4.6.2",
+      "rules": ["database.managed.aws-neptune.1.4.6.2.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.4.6.3",
+      "rules": ["database.managed.aws-neptune.1.4.6.3.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.4.7.0",
+      "rules": ["database.managed.aws-neptune.1.4.7.0.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.4.7.1",
+      "rules": ["database.managed.aws-neptune.1.4.7.1.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-neptune",
+      "version": "1.4.8.0",
+      "rules": ["database.managed.aws-neptune.1.4.8.0.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/aws-opensearch/opensearch",
+      "version": "1.0",
+      "rules": [
+        "database.managed.aws-opensearch.opensearch.1.0.extended",
+        "database.managed.aws-opensearch.opensearch.1.0.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-opensearch/opensearch",
+      "version": "99",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/aws-opensearch/opensearch",
+      "version": "1.3",
+      "rules": [
+        "database.managed.aws-opensearch.opensearch.1.3.extended",
+        "database.managed.aws-opensearch.opensearch.1.3.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-opensearch/opensearch",
+      "version": "2.11",
+      "rules": [
+        "database.managed.aws-opensearch.opensearch.2.11.extended",
+        "database.managed.aws-opensearch.opensearch.2.11.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-opensearch/opensearch",
+      "version": "2.19",
+      "rules": [
+        "database.managed.aws-opensearch.opensearch.2.19.extended",
+        "database.managed.aws-opensearch.opensearch.2.19.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/aws-opensearch/opensearch",
+      "version": "2.3",
+      "rules": [
+        "database.managed.aws-opensearch.opensearch.2.3.extended",
+        "database.managed.aws-opensearch.opensearch.2.3.standard"
+      ]
+    },
+    {
+      "purl": "pkg:generic/google-cloud-sql-mysql",
+      "version": "99.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/google-cloud-sql-mysql",
+      "version": "5.7.0",
+      "rules": [
+        "database.google-cloud-sql-mysql.extended-support-5.6-to-5.7",
+        "database.managed.google-cloud-sql-mysql.5.7.0.deprecated"
+      ]
+    },
+    {
+      "purl": "pkg:generic/google-cloud-sql-mysql",
+      "version": "8.0.0",
+      "rules": ["database.managed.google-cloud-sql-mysql.8.0.0.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/google-cloud-sql-postgresql",
+      "version": "10.0.0",
+      "rules": [
+        "database.google-cloud-sql-postgresql.extended-support-9.6-to-12",
+        "database.managed.google-cloud-sql-postgresql.10.0.0.deprecated"
+      ]
+    },
+    {
+      "purl": "pkg:generic/google-cloud-sql-postgresql",
+      "version": "99.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/google-cloud-sql-postgresql",
+      "version": "11.0.0",
+      "rules": [
+        "database.google-cloud-sql-postgresql.extended-support-9.6-to-12",
+        "database.managed.google-cloud-sql-postgresql.11.0.0.deprecated"
+      ]
+    },
+    {
+      "purl": "pkg:generic/google-cloud-sql-postgresql",
+      "version": "12.0.0",
+      "rules": [
+        "database.google-cloud-sql-postgresql.extended-support-9.6-to-12",
+        "database.managed.google-cloud-sql-postgresql.12.0.0.deprecated"
+      ]
+    },
+    {
+      "purl": "pkg:generic/google-cloud-sql-postgresql",
+      "version": "15.0.0",
+      "rules": ["database.managed.google-cloud-sql-postgresql.15.0.0.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/google-cloud-sql-postgresql",
+      "version": "16.0.0",
+      "rules": ["database.managed.google-cloud-sql-postgresql.16.0.0.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/google-cloud-sql-postgresql",
+      "version": "17.0.0",
+      "rules": ["database.managed.google-cloud-sql-postgresql.17.0.0.deprecated"]
+    },
+    {
+      "purl": "pkg:generic/heroku-postgres",
+      "version": "13",
+      "rules": ["database.managed.heroku-postgres.13.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/heroku-postgres",
+      "version": "99",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/heroku-postgres",
+      "version": "14",
+      "rules": ["database.managed.heroku-postgres.14.end-of-life"]
+    },
+    {
+      "purl": "pkg:generic/heroku-postgres",
+      "version": "15",
+      "rules": ["database.managed.heroku-postgres.15.end-of-life"]
     },
     {
       "purl": "pkg:generic/elasticsearch",

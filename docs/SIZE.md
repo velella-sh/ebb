@@ -98,4 +98,6 @@ The combined JVM and operating-system coverage measured 578,292 gzip bytes for t
 
 The framework family rollout grows the dataset by 184 lifecycle entries. With the JVM and operating-system cohorts, the Worker built from the installed package measures 594,175 gzip bytes against a 600 KiB budget. Site data measures 24,793,396 bytes against a 25,000,000-byte budget. The static API budgets are 210 KiB for the gzipped index, 58 KiB for the gzipped search index, and 603,000 bytes for the gzipped all-rules response. The isolated npm data bundle measures 1,010,652 bytes, with a 1,025,000-byte budget.
 
-Server and database coverage adds 81 product rules and 11 image rules. Generated site data measures 25,368,261 bytes, with a 25,500,000-byte budget. The gzipped all-rules response measures 602,505 bytes.
+The 96 managed service rules bring generated site data to 25,311,433 bytes. The site data limit is 25,600,000 bytes.
+
+Server and database coverage adds 81 product rules and 11 image rules. With managed cloud coverage, generated site data measures 25,886,298 bytes, with a 26,000,000-byte budget. The gzipped all-rules response measures 602,505 bytes.

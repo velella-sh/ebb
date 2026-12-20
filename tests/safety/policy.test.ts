@@ -7,6 +7,9 @@ import type { DraftDiff } from "../../tools/importers/diff.js";
 import { accuracyCounts, accuracyRegression } from "../../tools/safety/accuracy.js";
 import { quarantine } from "../../tools/safety/anomaly.js";
 import { budget, limitFor, policy } from "../../tools/safety/budget.js";
+import { readCalendars } from "../../tools/importers/managed-calendars.js";
+import { managedCalendarEvidence } from "../../tools/rule-checks/machine/managed.js";
+import { readGateEvidence } from "../../tools/rule-checks/machine/recording.js";
 import { compareCanary } from "../../tools/safety/canary.js";
 import { type SafetySummary, renderSafety, verifyPublishedCounts } from "../../tools/safety/summary.js";
 import { nextSwitch, type ImporterSwitch } from "../../tools/safety/switches.js";
@@ -119,6 +122,25 @@ test("a verified scheduled vendor addition needs an explicit verdict case", () =
   assert.equal(compare(rule, []), false);
   assert.equal(compare(rule, [updated]), true);
   assert.equal(compare({ ...rule, provenance: { ...rule.provenance, reviewer: "unreviewed" } }, [updated]), false);
+});
+
+test("a new Cloud SQL deprecation requires a matching future vendor date and preserves earlier findings", async () => {
+  const db = JSON.parse(readFileSync("registry/database.json", "utf8")) as { rules: RegistryV2Rule[] };
+  const rule = db.rules.find((r) => r.id === "database.managed.google-cloud-sql-postgresql.13.0.0.deprecated")!;
+  const previous = db.rules.find((r) => r.id === "database.google-cloud-sql-postgresql.extended-support-13")!;
+  const query = { purl: rule.purl, version: "13.0.0", rules: [previous.id] };
+  const updated = { ...query, rules: [previous.id, rule.id] };
+  const evidence = managedCalendarEvidence(
+    await readCalendars(),
+    new Map((await readGateEvidence(".")).captures.map((c) => [c.url, c])),
+  );
+  const compare = (after: RegistryV2Rule[], recorded = [updated], date = "2026-12-20") =>
+    compareCanary([previous], after, [query], [], date, new Set(), recorded, evidence).passed;
+  assert.ok(compare([previous, rule]));
+  assert.ok(!compare([rule]));
+  assert.ok(!compare([previous, rule], []));
+  assert.ok(!compare([previous, rule], [updated], "2029-02-01"));
+  assert.ok(!compare([previous, { ...rule, deadline: "2029-02-02" }]));
 });
 
 test("the committed weekly summary matches the accuracy page and rejects a different figure", () => {
