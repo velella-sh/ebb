@@ -23,6 +23,8 @@ import {
 } from "../../importers/distro-packages.js";
 import { vendorPageDrafts, vendorPageImporters, vendorPages } from "../../importers/vendor-page.js";
 import { frameworkForImporter, frameworkImporters, frameworkRules } from "../../importers/frameworks.js";
+import { modelDrafts, modelImporters, modelSources, type ModelProvider } from "../../importers/ai-models.js";
+import type { DraftRule } from "../../importers/types.js";
 import { osReleaseDrafts, osReleaseUrl } from "../../importers/os-releases.js";
 import {
   serverImageDefinitions,
@@ -36,11 +38,13 @@ import type { Capture } from "./claim.js";
 
 export const vendorFeeds = new Set([
   "distro-packages",
-  ...[...distroImporters, ...vendorPageImporters, ...frameworkImporters, ...serverImporters].map(({ id }) => id),
+  ...[...distroImporters, ...vendorPageImporters, ...frameworkImporters, ...modelImporters, ...serverImporters].map(
+    ({ id }) => id,
+  ),
 ]);
 const vendorUrls = new Set(
-  [...distroImporters, ...vendorPageImporters, ...frameworkImporters, ...serverImporters].flatMap(({ sources }) =>
-    sources.map(({ url }) => url),
+  [...distroImporters, ...vendorPageImporters, ...frameworkImporters, ...modelImporters, ...serverImporters].flatMap(
+    ({ sources }) => sources.map(({ url }) => url),
   ),
 );
 
@@ -192,6 +196,42 @@ function frameworkClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capt
   return { authoritative: true, location: line.evidence.map(({ url }) => url).join(" and "), date: !!exact.deadline };
 }
 
+const modelRulesByCapture = new WeakMap<Capture, ReadonlyMap<string, DraftRule>>();
+
+function modelClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  const provider = rule.provenance.importer?.slice("models-".length) as ModelProvider | undefined;
+  if (!provider || !Object.hasOwn(modelSources, provider)) return;
+  const capture = citedVendorArchive(rule, modelSources[provider].url, captures);
+  if (!capture) return;
+  let byId = modelRulesByCapture.get(capture);
+  if (!byId) {
+    byId = new Map(modelDrafts(provider, capture.body, capture.at).rules.map((draft) => [draft.id, draft]));
+    modelRulesByCapture.set(capture, byId);
+  }
+  const draft = byId.get(rule.id);
+  if (
+    !draft ||
+    !sameClaim(rule, draft) ||
+    rule.estimated !== draft.estimated ||
+    !isDeepStrictEqual(rule["x-model-notice"], draft["x-model-notice"]) ||
+    !isDeepStrictEqual(rule.noSuccessor, draft.noSuccessor) ||
+    rule.noDeadline?.reason !== draft.noDeadline?.reason ||
+    rule.noDeadline?.source !== draft.noDeadline?.source
+  )
+    return;
+  return { capture, draft };
+}
+
+export function documentedModelSuccessor(
+  rule: RegistryV2Rule,
+  purl: string,
+  range: string | undefined,
+  captures: ReadonlyMap<string, Capture>,
+) {
+  if (range || !rule.provenance.importer?.startsWith("models-")) return false;
+  return modelClaim(rule, captures)?.draft.replacements?.some((candidate) => candidate.purl === purl) ?? false;
+}
+
 function serverClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
   const [source] = rule.sources;
   if (!source) return;
@@ -250,6 +290,11 @@ export function vendorFeedClaim(rule: RegistryV2Rule, captures: ReadonlyMap<stri
     } catch {
       return;
     }
+  }
+  if (rule.provenance.importer?.startsWith("models-")) {
+    const claim = modelClaim(rule, captures);
+    if (claim) return { authoritative: true, location: claim.capture.url, date: !!claim.draft.deadline };
+    return;
   }
   if (rule.provenance.importer?.startsWith("framework-")) {
     try {

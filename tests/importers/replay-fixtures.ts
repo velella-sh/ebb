@@ -22,21 +22,21 @@ const recordings = "tests/importers/recordings";
 const read = (path: string) => readFile(path, "utf8");
 const json = async <T>(path: string) => JSON.parse(await read(path)) as T;
 
-let frameworkEvidence: ReturnType<typeof readGateEvidence> | undefined;
+let vendorEvidence: ReturnType<typeof readGateEvidence> | undefined;
 
-async function replayFramework(importer: import("../../tools/importers/types.js").Importer) {
-  const { captures } = await (frameworkEvidence ??= readGateEvidence(process.cwd()));
+async function replayVendorFeed(importer: import("../../tools/importers/types.js").Importer) {
+  const { captures } = await (vendorEvidence ??= readGateEvidence(process.cwd()));
   const recordedAt = "2026-12-20";
   const responses = importer.sources.map(({ url }) => {
     const capture = captures.find((item) => item.url === url);
-    if (!capture) throw new Error(`The framework source ${url} was not captured.`);
+    if (!capture) throw new Error(`The vendor source ${url} was not captured.`);
     const archived = captures.find(
       (item) =>
         item.url.includes(`/importer-evidence/vendor-feeds/${recordedAt}/`) &&
         item.url.endsWith(`-${item.sha256}`) &&
         item.url.includes(`/${createHash("sha256").update(url).digest("hex")}-`),
     );
-    if (!archived) throw new Error(`The framework source ${url} was not archived.`);
+    if (!archived) throw new Error(`The vendor source ${url} was not archived.`);
     return { url, body: archived.body, sha256: archived.sha256 };
   });
   const context = replayContext({
@@ -51,7 +51,7 @@ async function replayFramework(importer: import("../../tools/importers/types.js"
 /** Replay smaller recorded candidate pins through the same importer factories used by the CLI. */
 export async function replayFixture(registered: RegisteredImporter) {
   const id = registered.id;
-  if (!("format" in registered) && id.startsWith("framework-")) return replayFramework(registered);
+  if (!("format" in registered) && /^(?:framework|models)-/u.test(id)) return replayVendorFeed(registered);
   let importer = registered;
   let path = `${recordings}/${id}.json`;
   switch (id) {

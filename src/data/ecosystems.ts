@@ -5,6 +5,7 @@
  */
 
 export const BUNDLED_ECOSYSTEMS = [
+  "ai-models",
   "android",
   "ci-images",
   "container",

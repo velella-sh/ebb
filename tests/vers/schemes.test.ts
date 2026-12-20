@@ -14,6 +14,7 @@ test("SUPPORTED_SCHEMES lists all built-in schemes and loads directly from src/v
     "gem",
     "golang",
     "intdot",
+    "lexicographic",
     "maven",
     "npm",
     "nuget",

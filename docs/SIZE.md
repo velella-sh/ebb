@@ -100,4 +100,6 @@ The framework family rollout grows the dataset by 184 lifecycle entries. With th
 
 The 96 managed service rules bring generated site data to 25,311,433 bytes. The site data limit is 25,600,000 bytes.
 
-Server and database coverage adds 81 product rules and 11 image rules. With managed cloud coverage, generated site data measures 25,886,298 bytes, with a 26,000,000-byte budget. The freshly generated gzipped all-rules response measures 608,716 bytes, with a 611,000-byte budget.
+The model lifecycle registry adds 745 lifecycle entries, including 493 regional Bedrock entries. With the managed service coverage, generated site data measured 30,603,890 bytes. The gzipped API index, search index and all-rules response measured 252,554, 68,859 and 633,379 bytes. Their limits are 31,500,000 bytes for site data, 256 KiB for the gzipped index, 72 KiB for the gzipped search index and 647,000 bytes for the gzipped all-rules response. The gzipped Worker measured 614,014 bytes against a 610 KiB budget.
+
+With server, database, managed-cloud, and API model coverage, generated site data measures 31,178,755 bytes. The freshly generated gzipped all-rules response measures 644,030 bytes. Both fit the existing 31,500,000-byte site-data budget and 647,000-byte API budget.

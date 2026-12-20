@@ -8,7 +8,7 @@ import { pathToFileURL } from "node:url";
 
 import { exploreLifecycle, type ExplorerData } from "../tools/site-data/explorer.js";
 import { createEbb } from "../src/create.js";
-import { isComponentRule, type RegistryV2Rule } from "../src/registry.js";
+import { isComponentRule, type RegistryV2, type RegistryV2Rule } from "../src/registry.js";
 import { releaseLineFromVers } from "../src/rule-versions.js";
 import { canonicalRuleUrl } from "../src/site-routes.js";
 import { upcoming } from "../src/upcoming.js";
@@ -591,4 +591,76 @@ test("signed site data verifies the pinned bundle, builds deterministic records 
 
   await writeFile(join(from, "components.json"), JSON.stringify({ dataVersion: version, records: [null] }));
   await assert.rejects(writeSitePages({ from, out: second, version, rules }), /Invalid site collection/);
+});
+
+// ELF-COMPONENT-05 and ELF-COMPONENT-07
+test("public rule records show sourced maintenance evidence without adding lifecycle rules", async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), "ebb-maintenance-pages-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const registries: RegistryV2[] = await Promise.all(
+    ["github-actions", "php", "python", "npm"].map(async (ecosystem) =>
+      JSON.parse(await readFile(`registry/${ecosystem}.json`, "utf8")),
+    ),
+  );
+  const ids = new Set(["github-actions.archived.actions-rs.cargo", "php.package.doctrine.cache.abandoned"]);
+  const rules = registries
+    .flatMap((registry) => registry.rules)
+    .filter(({ id, purl }) => ids.has(id) || purl === "pkg:npm/bootstrap");
+  const from = join(dir, "collections");
+  const out = join(dir, "records");
+  const version = "2026.12.20";
+  await generateSiteData({ outDir: from, dataVersion: version, rules, registries });
+  await writeSitePages({ from, out, version, rules, registries });
+  const records = JSON.parse(await readFile(join(out, "rules.json"), "utf8")) as {
+    id: string;
+    slug: string;
+    status: string;
+    purl: string;
+    unmaintained?: true;
+    claims: { unmaintained?: { title: string; url: string }[] };
+  }[];
+  const action = records.find(({ id }) => id === "github-actions.archived.actions-rs.cargo")!;
+  assert.equal(action.unmaintained, true);
+  assert.deepEqual(
+    action.claims.unmaintained?.map(({ url }) => url),
+    ["https://github.com/actions-rs/cargo", "https://api.github.com/repos/actions-rs/cargo/releases"],
+  );
+  assert.match(action.claims.unmaintained![1]!.title, /Publication inactivity \(low confidence, 730-day threshold/);
+  const composer = records.find(({ id }) => id === "php.package.doctrine.cache.abandoned")!;
+  assert.match(composer.claims.unmaintained![0]!.title, /Registry declares the package abandoned/);
+  assert.equal(composer.claims.unmaintained![0]!.url, "https://packagist.org/packages/doctrine/cache.json");
+  assert.equal(composer.status, "deprecated");
+  assert.ok(records.some(({ purl }) => purl === "pkg:npm/bootstrap"));
+  assert.ok(records.filter(({ purl }) => purl === "pkg:npm/bootstrap").every(({ claims }) => !claims.unmaintained));
+  assert.ok(records.every(({ purl }) => purl !== "pkg:pypi/peppercorn"));
+
+  if (siteTools) {
+    await mkdir(join(dir, "_templates"));
+    await writeFile(join(dir, "_templates", "rule.md"), await readFile("docs/_templates/rule.md"));
+    await writeFile(join(dir, "records", "schema.json"), await readFile("docs/_data/site-page.schema.json"));
+    await writeFile(
+      join(dir, "mizzen.yml"),
+      `title: Ebb maintenance evidence
+base: /ebb
+lang: en
+collections:
+  rules:
+    source: records/rules.json
+    template: _templates/rule.md
+    permalink: /rules/{slug}/
+    schema: records/schema.json
+    evidence: claims
+`,
+    );
+    const site = join(dir, "_site");
+    execFileSync(
+      join(siteTools, ".bin", "mizzen"),
+      ["build", dir, "--theme", join(siteTools, "@velella/lateen"), "--out", site],
+      { stdio: "inherit" },
+    );
+    const html = await readFile(join(site, "rules", action.slug, "index.html"), "utf8");
+    assert.match(html, /Maintenance evidence/);
+    assert.match(html, /Publication inactivity/);
+    assert.match(html, /https:\/\/github\.com\/actions-rs\/cargo/);
+  }
 });

@@ -117,5 +117,24 @@
       "confidence": "confirmed",
       "confidenceNote": "NuGet's publisher registration verifies the affected versions. Confidence reflects automated source review."
     }
+  ],
+  "unmaintained": [
+    {
+      "purl": "pkg:nuget/jQuery.UI.Combined",
+      "evidence": [
+        {
+          "kind": "publication-inactive",
+          "confidence": "low",
+          "observedAt": "2026-12-20",
+          "source": {
+            "title": "NuGet registration publication timestamps for listed versions",
+            "url": "https://api.nuget.org/v3/registration5-gz-semver2/jquery.ui.combined/index.json",
+            "accessedAt": "2026-12-20"
+          },
+          "lastPublishedAt": "2024-11-15",
+          "thresholdDays": 730
+        }
+      ]
+    }
   ]
 }

@@ -163,6 +163,7 @@ templates intentionally repeat headings.
 | readers.md | Kept in Start · [/readers/](/readers/) |
 | release-comparisons.md | Reached from this map · [/release-comparisons/](/release-comparisons/) |
 | renovate.md | Kept in Integrate · [/renovate/](/renovate/) |
+| unmaintained-evidence.md | Reached from this map · [/unmaintained-evidence/](/unmaintained-evidence/) |
 | result-model.md | Reached from this map · [/result-model/](/result-model/) |
 | rules-for.md | Kept in Check dependencies · [/rules-for/](/rules-for/) |
 | RULES.md | Kept in Standard and contribute · [/rules/](/rules/) |

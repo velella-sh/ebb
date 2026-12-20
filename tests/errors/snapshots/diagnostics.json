@@ -486,10 +486,10 @@
       }
     },
     "upcoming/data-unavailable": {
-      "text": "Error: The configured data loader does not support synchronous loading for ecosystem \"android\". Call await preload([\"android\"]) or await loadEcosystem(\"android\") before calling check().\nFix: Use the bundled data or run ebb update to populate the local cache.\nDocs: https://velella.sh/ebb/errors/#data-unavailable",
+      "text": "Error: The configured data loader does not support synchronous loading for ecosystem \"ai-models\". Call await preload([\"ai-models\"]) or await loadEcosystem(\"ai-models\") before calling check().\nFix: Use the bundled data or run ebb update to populate the local cache.\nDocs: https://velella.sh/ebb/errors/#data-unavailable",
       "json": {
         "code": "data-unavailable",
-        "message": "The configured data loader does not support synchronous loading for ecosystem \"android\". Call await preload([\"android\"]) or await loadEcosystem(\"android\") before calling check().",
+        "message": "The configured data loader does not support synchronous loading for ecosystem \"ai-models\". Call await preload([\"ai-models\"]) or await loadEcosystem(\"ai-models\") before calling check().",
         "fix": "Use the bundled data or run ebb update to populate the local cache.",
         "docs": "https://velella.sh/ebb/errors/#data-unavailable"
       }

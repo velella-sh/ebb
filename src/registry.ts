@@ -14,6 +14,8 @@ import { isMigrationGuidance, isUsageMatcher, RegistryValidationError, validateR
 import type { Registry, RegistryDefinition } from "./rule-guards.js";
 import { parseVers, validateVersVersions, versionScheme } from "./vers/index.js";
 
+import { publicationAge, type UnmaintainedEvidence, type UnmaintainedPackage } from "./data-update/unmaintained.js";
+
 export const REGISTRY_V2_SCHEMA_VERSION = "ebb.registry.v2" as const;
 
 /** Review window applied when a registry does not declare `freshness.maxReviewAgeDays`. */
@@ -155,6 +157,8 @@ export interface RegistryV2Rule {
   confidenceNote?: string;
   /** Authoritative evidence for the lifecycle claim. */
   sources: EvidenceSource[];
+  /** Optional observations scoped to the rule’s affected versions. */
+  unmaintainedEvidence?: UnmaintainedEvidence[];
   /** Review and observation metadata supporting this rule. */
   provenance: Provenance;
   /** Migration guidance attached to the rule, when available. */
@@ -188,6 +192,8 @@ export interface RegistryV2 {
   ecosystem: string;
   freshness?: { maxReviewAgeDays: number };
   rules: RegistryV2Rule[];
+  /** Package-wide observations, including packages without a lifecycle rule. */
+  unmaintained?: UnmaintainedPackage[];
 }
 
 export interface StaleRule {
@@ -230,6 +236,7 @@ const RULE_FIELDS = new Set([
   "confidence",
   "confidenceNote",
   "sources",
+  "unmaintainedEvidence",
   "provenance",
   "migration",
   "usage",
@@ -445,6 +452,47 @@ function sourceIssues(source: unknown, sourceIndex: number, problem: Problem): v
   }
 }
 
+function unmaintainedIssues(value: unknown, problem: Problem): void {
+  if (!Array.isArray(value) || value.length === 0) {
+    problem("unmaintained evidence must be a nonempty array");
+    return;
+  }
+  for (const item of value) {
+    if (!isRecord(item)) {
+      problem("unmaintained evidence must be an object");
+      continue;
+    }
+    const { kind, confidence, source, observedAt, lastPublishedAt, thresholdDays } = item;
+    const inactivity = kind === "publication-inactive";
+    const keys = ["kind", "confidence", "source", "observedAt"];
+    if (inactivity) keys.push("lastPublishedAt", "thresholdDays");
+    if (Object.keys(item).some((key) => !keys.includes(key))) problem("unknown unmaintained evidence field");
+    if (!inactivity && kind !== "repository-archived" && kind !== "registry-abandoned") {
+      problem("unknown unmaintained evidence kind");
+    }
+    if (confidence !== (inactivity ? "low" : "confirmed")) problem("invalid unmaintained evidence confidence");
+    sourceIssues(source, 0, (message) => problem(`unmaintained evidence: ${message}`));
+    if (
+      !isIsoDate(observedAt) ||
+      !isRecord(source) ||
+      !isIsoDate(source.accessedAt) ||
+      observedAt > source.accessedAt
+    ) {
+      problem("unmaintained evidence needs an observation day no later than source access");
+    }
+    if (
+      inactivity &&
+      (!isIsoDate(observedAt) ||
+        !isIsoDate(lastPublishedAt) ||
+        typeof thresholdDays !== "number" ||
+        !Number.isSafeInteger(thresholdDays) ||
+        thresholdDays < 1 ||
+        publicationAge(lastPublishedAt, observedAt) < thresholdDays)
+    )
+      problem("inactivity must reach its publication threshold on the observation day");
+  }
+}
+
 function sourcesIssues(rule: UnknownRecord, problem: Problem): void {
   if (!Array.isArray(rule.sources) || rule.sources.length === 0) {
     problem("sources must list at least one authoritative source");
@@ -625,6 +673,7 @@ function ruleIssues(rule: unknown, index: number, ecosystem: string | undefined)
   deadlineIssues(rule, problem);
   versIssues(rule, problem, purlIssues(rule, problem));
   sourcesIssues(rule, problem);
+  if (rule.unmaintainedEvidence !== undefined) unmaintainedIssues(rule.unmaintainedEvidence, problem);
   provenanceIssues(rule, problem);
   evidenceAbsenceIssues(rule, problem);
   confidenceIssues(rule, problem);
@@ -664,7 +713,27 @@ export function registryV2Issues(value: unknown): string[] {
     }
   }
   for (const key of Object.keys(value)) {
-    if (!["schemaVersion", "ecosystem", "freshness", "rules"].includes(key)) issues.push(`unknown field "${key}"`);
+    if (!["schemaVersion", "ecosystem", "freshness", "rules", "unmaintained"].includes(key))
+      issues.push(`unknown field "${key}"`);
+  }
+
+  if (value.unmaintained !== undefined) {
+    if (!Array.isArray(value.unmaintained) || value.unmaintained.length === 0) {
+      issues.push("unmaintained must be a nonempty array");
+    } else {
+      const identities = new Set<unknown>();
+      for (const row of value.unmaintained) {
+        if (!isRecord(row) || Object.keys(row).some((key) => key !== "purl" && key !== "evidence")) {
+          issues.push("unmaintained must contain purl and evidence records");
+          continue;
+        }
+        const problem = (message: string) => issues.push(`unmaintained "${String(row.purl)}": ${message}`);
+        purlIssues(row, problem);
+        if (identities.has(row.purl)) problem("purl is duplicated");
+        identities.add(row.purl);
+        unmaintainedIssues(row.evidence, problem);
+      }
+    }
   }
 
   if (!Array.isArray(value.rules)) {
@@ -756,6 +825,7 @@ const V2_ONLY_FIELDS = new Set([
   "vers",
   "event",
   "provenance",
+  "unmaintainedEvidence",
 ]);
 
 /**

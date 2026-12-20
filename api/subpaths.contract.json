@@ -508,6 +508,12 @@
       "updateData": true,
       "writeAtomically": true
     },
+    "./data/ai-models": {
+      "data": true,
+      "default": true,
+      "ecosystem": true,
+      "rules": true
+    },
     "./data/android": {
       "data": true,
       "default": true,
@@ -570,6 +576,12 @@
     },
     "./data/ecosystems": {
       "BUNDLED_ECOSYSTEMS": true
+    },
+    "./data/ecosystems/ai-models": {
+      "data": true,
+      "default": true,
+      "ecosystem": true,
+      "rules": true
     },
     "./data/ecosystems/android": {
       "data": true,
@@ -1093,6 +1105,9 @@
       "staleRules": true,
       "validateRegistryV2": true,
       "withoutSymbolRules": true
+    },
+    "./registry/ai-models.json": {
+      "default": true
     },
     "./registry/aliases.json": {
       "default": true

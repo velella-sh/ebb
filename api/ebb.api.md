@@ -268,6 +268,7 @@ export interface RegistryV2Rule {
     sourceStatus?: string;
     summary: string;
     title: string;
+    unmaintainedEvidence?: UnmaintainedEvidence[];
     url?: string;
     // Warning: (ae-forgotten-export) The symbol "UsageMatcher" needs to be exported by the entry point index.d.ts
     usage?: UsageMatcher[];
@@ -329,6 +330,7 @@ export interface Result {
     // Warning: (ae-forgotten-export) The symbol "RESULT_SCHEMA_VERSION" needs to be exported by the entry point index.d.ts
     schemaVersion: typeof RESULT_SCHEMA_VERSION;
     status: ResultStatus;
+    unmaintainedEvidence?: UnmaintainedEvidence[];
     version: string;
 }
 
@@ -510,6 +512,22 @@ export interface ToICalOptions {
 }
 
 // @public
+export type UnmaintainedEvidence = {
+    observedAt: string;
+    source: EvidenceSource & {
+        accessedAt: string;
+    };
+} & ({
+    kind: "repository-archived" | "registry-abandoned";
+    confidence: "confirmed";
+} | {
+    kind: "publication-inactive";
+    confidence: "low";
+    lastPublishedAt: string;
+    thresholdDays: number;
+});
+
+// @public
 export function upcoming(options?: UpcomingOptions): UpcomingResult;
 
 // @public
@@ -553,6 +571,7 @@ export interface VersionlessCheckResult {
     candidateRuleIds?: string[];
     matches: CheckMatch[];
     status: Exclude<CheckStatus, "ok"> | "version-dependent" | "no-data";
+    unmaintainedEvidence?: UnmaintainedEvidence[];
     version: null;
 }
 
@@ -564,8 +583,8 @@ export interface VersionRecommendation {
 
 // Warnings were encountered during analysis:
 //
-// dist/src/registry.d.ts:39:9 - (ae-forgotten-export) The symbol "provenanceCheckNames" needs to be exported by the entry point index.d.ts
-// dist/src/registry.d.ts:41:9 - (ae-forgotten-export) The symbol "provenanceCheckResults" needs to be exported by the entry point index.d.ts
+// dist/src/registry.d.ts:40:9 - (ae-forgotten-export) The symbol "provenanceCheckNames" needs to be exported by the entry point index.d.ts
+// dist/src/registry.d.ts:42:9 - (ae-forgotten-export) The symbol "provenanceCheckResults" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 

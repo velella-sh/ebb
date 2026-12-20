@@ -20441,5 +20441,51 @@
         "note": "The package maintainer declares this classifier in the release metadata published on PyPI."
       }
     }
+  ],
+  "unmaintained": [
+    {
+      "purl": "pkg:pypi/argparse",
+      "evidence": [
+        {
+          "kind": "registry-abandoned",
+          "confidence": "confirmed",
+          "observedAt": "2026-12-20",
+          "source": {
+            "title": "PyPI Simple API project status and uploads",
+            "url": "https://pypi.org/simple/argparse/",
+            "accessedAt": "2026-12-20"
+          }
+        },
+        {
+          "kind": "publication-inactive",
+          "confidence": "low",
+          "observedAt": "2026-12-20",
+          "source": {
+            "title": "PyPI Simple API project status and uploads",
+            "url": "https://pypi.org/simple/argparse/",
+            "accessedAt": "2026-12-20"
+          },
+          "lastPublishedAt": "2015-09-14",
+          "thresholdDays": 730
+        }
+      ]
+    },
+    {
+      "purl": "pkg:pypi/peppercorn",
+      "evidence": [
+        {
+          "kind": "publication-inactive",
+          "confidence": "low",
+          "observedAt": "2026-12-20",
+          "source": {
+            "title": "PyPI Simple API project status and uploads",
+            "url": "https://pypi.org/simple/peppercorn/",
+            "accessedAt": "2026-12-20"
+          },
+          "lastPublishedAt": "2018-08-24",
+          "thresholdDays": 730
+        }
+      ]
+    }
   ]
 }

@@ -1,14 +1,15 @@
 import { createInterface } from "node:readline";
 import { asOf, check } from "@velella/ebb";
 import type { EolPrediction } from "@velella/ebb/predict";
-import { setDataLoader } from "@velella/ebb/data/load";
+import { purlToEcosystems, setDataLoader } from "@velella/ebb/data/load";
 import { normalizePurl, purlIdentity } from "@velella/ebb/purl";
 import { predictionForVersion } from "@velella/ebb/predict";
-import { lifecycleEventPrecedence, REGISTRY_V2_SCHEMA_VERSION, type RegistryV2Rule } from "@velella/ebb/registry";
+import { lifecycleEventPrecedence, REGISTRY_V2_SCHEMA_VERSION, type RegistryV2, type RegistryV2Rule } from "@velella/ebb/registry";
 import { VersError } from "@velella/ebb/vers";
 
 interface Request {
   rules: RegistryV2Rule[];
+  unmaintained?: RegistryV2["unmaintained"];
   query: { purl: string; version: string; asOf: string; historical?: boolean };
   predictions?: EolPrediction[];
   aliases?: Array<{ canonical: string; purl: string }>;
@@ -25,22 +26,26 @@ interface Response {
   matchedVia?: string;
   replacements?: Array<{ purl: string; kind: string; vers?: string }>;
   prediction?: unknown;
+  unmaintainedEvidence?: NonNullable<RegistryV2["unmaintained"]>[number]["evidence"];
 }
 
-function answer({ rules, query, predictions, aliases, profiles }: Request): Response {
+function answer({ rules, query, predictions, aliases, profiles, unmaintained }: Request): Response {
   const identity = purlIdentity(normalizePurl(query.purl));
   // The pair resolves in both directions: a canonical query reaches a legacy-stored rule and a legacy query reaches
   // a canonical-stored one.
   const legacy = aliases?.find(({ canonical }) => canonical === identity)?.purl;
   const canonicalIdentity = aliases?.find(({ purl }) => purl === identity)?.canonical;
-  const storedIdentity = rules.some(({ purl }) => purl === identity) ? identity : (legacy ?? canonicalIdentity ?? identity);
+  const storedIdentity = [...rules, ...(unmaintained ?? [])].some(({ purl }) => purl === identity) ? identity : (legacy ?? canonicalIdentity ?? identity);
   const wantsReplacements = profiles?.includes("replacements");
   const visible = rules.filter(
     (rule) => rule.purl === storedIdentity && (!query.historical || rule.provenance.observedAt <= query.asOf),
   );
   const readSync = (path: string) => {
     const ecosystem = path.replace(/^registry\//u, "").replace(/\.json$/u, "");
-    return { schemaVersion: REGISTRY_V2_SCHEMA_VERSION, ecosystem, rules: rules.filter((rule) => rule.ecosystem === ecosystem) };
+    const observations = unmaintained?.filter(({ purl }) => purlToEcosystems(purl)[0] === ecosystem);
+    return { schemaVersion: REGISTRY_V2_SCHEMA_VERSION, ecosystem, rules: rules.filter((rule) => rule.ecosystem === ecosystem),
+      ...(observations?.length && { unmaintained: observations }) };
+
   };
   setDataLoader({ readSync, read: async (path: string) => readSync(path) } as Parameters<typeof setDataLoader>[0]);
 
@@ -67,6 +72,7 @@ function answer({ rules, query, predictions, aliases, profiles }: Request): Resp
       deadline: first ? matchesById.get(first.id)?.date ?? null : null,
       matchedRuleIds: matched.map(({ id }) => id),
     };
+    if (result.unmaintainedEvidence) response.unmaintainedEvidence = result.unmaintainedEvidence;
     if (first && storedIdentity !== identity) response.matchedVia = "alias";
     if (wantsReplacements) {
       response.replacements = (matchesById.get(first?.id ?? "")?.replacements ?? []).map(({ purl, kind, vers }) =>

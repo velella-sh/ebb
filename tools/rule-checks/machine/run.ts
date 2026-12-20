@@ -22,7 +22,7 @@ import { readGateEvidence, type GateEvidence } from "./recording.js";
 import { jvmClaim, jvmSuccessor } from "./jvm.js";
 import { managedCalendarEvidence } from "./managed.js";
 import { successorGate } from "./successor.js";
-import { vendorArchiveMatches } from "./vendor-feed.js";
+import { documentedModelSuccessor, vendorArchiveMatches } from "./vendor-feed.js";
 import { documentedVendorPhases, documentedVendorSuccessor, vendorClaim } from "./vendor.js";
 
 type Verdict = { result: GateEntry["result"]; reason?: string; location?: string };
@@ -299,6 +299,7 @@ export async function machineGates(
         captures,
         (target) =>
           (!!target.vers && target.purl === rule.purl && managed.supported(rule, target.vers, today)) ||
+          documentedModelSuccessor(rule, target.purl, target.vers, captures) ||
           documentedVendorSuccessor(rule, target.purl, target.vers, today, captures) ||
           jvmSuccessor(rule, target.purl, target.vers, captures, today),
       ),

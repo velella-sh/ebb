@@ -148,6 +148,187 @@
       "tests": []
     },
     {
+      "id": "ELF-COMPONENT-05",
+      "chapter": "component-data.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "A reader claiming the `unmaintained` profile MUST retain the signal kind, confidence, UTC `observedAt` day and authoritative `source` on each observation.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "archive-observed"
+        },
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "registry-abandonment"
+        },
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "publication-inactivity-only"
+        },
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "active-package"
+        },
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "concurrent-maintenance-observations"
+        },
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "before-maintenance-observation"
+        },
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "rule-scoped-maintenance-evidence"
+        },
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "outside-rule-maintenance-scope"
+        },
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "deduplicated-maintenance-source"
+        }
+      ],
+      "tests": [
+        "tests/importers/unmaintained.test.ts",
+        "tests/packed-check-statuses.test.ts",
+        "tests/site-data-signed.test.ts"
+      ]
+    },
+    {
+      "id": "ELF-COMPONENT-06",
+      "chapter": "component-data.md",
+      "roles": [
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "A producer of `publication-inactive` MUST supply `lastPublishedAt` from publication metadata and a positive integer `thresholdDays`.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "archive-observed"
+        },
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "registry-abandonment"
+        },
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "publication-inactivity-only"
+        },
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "active-package"
+        },
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "concurrent-maintenance-observations"
+        },
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "before-maintenance-observation"
+        },
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "rule-scoped-maintenance-evidence"
+        },
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "outside-rule-maintenance-scope"
+        },
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "deduplicated-maintenance-source"
+        }
+      ],
+      "tests": [
+        "tests/importers/unmaintained.test.ts",
+        "tests/packed-check-statuses.test.ts"
+      ]
+    },
+    {
+      "id": "ELF-COMPONENT-07",
+      "chapter": "component-data.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "A consumer MUST keep maintenance evidence independent of the lifecycle verdict, retain concurrent kinds, and omit observations made after a supplied `asOf` day.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "archive-observed"
+        },
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "registry-abandonment"
+        },
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "publication-inactivity-only"
+        },
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "active-package"
+        },
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "concurrent-maintenance-observations"
+        },
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "before-maintenance-observation"
+        },
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "rule-scoped-maintenance-evidence"
+        },
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "outside-rule-maintenance-scope"
+        },
+        {
+          "file": "conformance/vectors/unmaintained.json",
+          "id": "deduplicated-maintenance-source"
+        }
+      ],
+      "tests": [
+        "tests/packed-check-statuses.test.ts",
+        "tests/site-data-signed.test.ts"
+      ]
+    },
+    {
       "id": "ELF-DECLARATION-01",
       "chapter": "declaration.md",
       "roles": [
@@ -2808,8 +2989,8 @@
     }
   ],
   "totals": {
-    "ids": 52,
-    "keywords": 107,
+    "ids": 55,
+    "keywords": 110,
     "idsWithoutVectors": 0
   }
 }
