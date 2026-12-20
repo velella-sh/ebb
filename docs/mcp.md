@@ -536,3 +536,39 @@ Pre-merge coverage of the same install path uses the packed tarball stdio test (
 ## Benchmark Evaluations
 
 [Agent Evaluations](https://velella.sh/ebb/agent-evals/) documents the simulated MCP scoring fixtures and how to reproduce them.
+
+## Lifecycle events after a declared model cutoff
+
+### `ebb://cutoff/gpt-5.4-mini-2026-03-17`
+
+[JSON](https://velella.sh/ebb/cutoff/gpt-5.4-mini-2026-03-17.json) · [Markdown](https://velella.sh/ebb/cutoff/gpt-5.4-mini-2026-03-17.md)
+
+### `ebb://cutoff/gpt-5.5-2026-04-23`
+
+[JSON](https://velella.sh/ebb/cutoff/gpt-5.5-2026-04-23.json) · [Markdown](https://velella.sh/ebb/cutoff/gpt-5.5-2026-04-23.md)
+
+### `ebb://cutoff/claude-haiku-4-5-20251001`
+
+[JSON](https://velella.sh/ebb/cutoff/claude-haiku-4-5-20251001.json) · [Markdown](https://velella.sh/ebb/cutoff/claude-haiku-4-5-20251001.md)
+
+### `ebb://cutoff/claude-sonnet-4-6`
+
+[JSON](https://velella.sh/ebb/cutoff/claude-sonnet-4-6.json) · [Markdown](https://velella.sh/ebb/cutoff/claude-sonnet-4-6.md)
+
+Read these fixed JSON snapshots with `resources/read`. Each package includes digests
+generated from a signed data release. Compare `dataVersion` before
+comparing with the live site, which can advance ahead of an installed package.
+Local cache updates leave the packaged snapshots unchanged.
+
+Each record cites the vendor's `cutoffSource` and labels the declared training
+cutoff or, where only a knowledge cutoff is given, the knowledge cutoff.
+Models without a sourced cutoff have no files or resource. The dates describe
+a time window and make no claim about what a model knows.
+
+The window starts strictly after the declared day or entire UTC month and ends
+on `asOf`, the inclusive UTC day of the signed data release. Ebb takes reviewed,
+sourced, exact-day deadlines from `recent`, excludes estimates and orders them
+by descending date, descending severity and ascending rule ID. Each event cites
+the rule's first source. Both files fit 16,384 UTF-8 bytes each. They share the
+longest leading sequence that fits both formats. Compare `events.length` with
+`total` or check `truncated` for omissions.

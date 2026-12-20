@@ -524,8 +524,10 @@ jobs:
           git checkout -B "$branch"
           node dist/tools/site-data/index.js --bundle "$BUNDLE" --signature "$BUNDLE.sigstore.json" \
             --data-version "$VERSION" --sha256 "$(sha256sum "$BUNDLE" | cut -d" " -f1)" \
+            --cutoff-module src/mcp/resources/cutoff-data.ts \
             --out "$RUNNER_TEMP/patch-site" --rule-routes-out tools/site-data/public-rule-routes.ts
-          git add tools/site-data/public-rule-routes.ts
+          npm exec --offline -- biome format --write src/mcp/resources/cutoff-data.ts
+          git add tools/site-data/public-rule-routes.ts src/mcp/resources/cutoff-data.ts
           npm version patch --no-git-tag-version
           node dist/tools/release/sync-patch-version.js
           npm run refresh:cli-time-golden

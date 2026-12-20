@@ -97,6 +97,7 @@ export class McpServer {
     this.builtinsPromise = (async () => {
       const [
         { upcomingResource },
+        { cutoffResources },
         { checkTool },
         { checkAllTool },
         { checkInstallTool },
@@ -109,6 +110,7 @@ export class McpServer {
         { upcomingTool },
       ] = await Promise.all([
         import("./resources/upcoming.js"),
+        import("./resources/cutoff.js"),
         import("./tools/check.js"),
         import("./tools/check_all.js"),
         import("./tools/check_install.js"),
@@ -134,6 +136,7 @@ export class McpServer {
       ])
         this.registerTool(withResultContext(tool));
       this.registerResource(upcomingResource);
+      for (const resource of cutoffResources) this.registerResource(resource);
     })();
     await this.builtinsPromise;
   }

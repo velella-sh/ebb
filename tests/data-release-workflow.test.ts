@@ -454,6 +454,8 @@ test("the data release only proposes a software bump from the public npm version
     const result = runStep(cwd, stubs + script, { PUBLIC_VERSION: publicVersion, VERSION: "2026.12.04" });
     assert.equal(result.status, 0, result.stderr);
     if (publicVersion === "0.2.1") {
+      assert.match(result.stdout, /--cutoff-module src\/mcp\/resources\/cutoff-data\.ts/u);
+      assert.match(result.stdout, /git add .*src\/mcp\/resources\/cutoff-data\.ts/u);
       assert.match(result.stdout, /npm version patch --no-git-tag-version/);
       assert.match(result.stdout, /gh pr create --head chore\/data-2026\.12\.04/);
     } else {
