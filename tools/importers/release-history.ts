@@ -10,6 +10,7 @@ import type { ProductReleaseHistory, ReleaseHistoryLine } from "../../src/releas
 import { defaultRuleFiles } from "../../src/rule-lint.js";
 import { isComponentRule, isIsoDate, type RegistryV2Rule, validateRegistryV2 } from "../../src/registry.js";
 import { readProducts, type AliasEntry } from "../purl/purl-aliases-endoflife.js";
+import { liveContext } from "./kit/http.js";
 
 const run = promisify(execFile);
 const stable = /^(\d+(?:\.\d+){0,3})(?:\.(?:Final|RELEASE))?$/u;
@@ -175,6 +176,7 @@ async function main() {
   const componentRules = rules.filter(isComponentRule);
   const { mapped, total } = mapCoveredProducts(catalog, aliases, componentRules);
   const sources = (await json("tools/importers/release-history-sources.json")) as Record<string, ProductSource>;
+  const context = liveContext(new Date(date + "T00:00:00Z"), 45_000);
   const read: ReadSource = async (file, url, git) => {
     if (values.captures) return readFile(join(values.captures, file), "utf8");
     if (git) {
@@ -185,9 +187,7 @@ async function main() {
       return stdout;
     }
     if (!url || new URL(url).protocol !== "https:") throw new Error(`Invalid source URL for ${file}.`);
-    const response = await fetch(url, { signal: AbortSignal.timeout(45_000) });
-    if (!response.ok) throw new Error(`${url}: HTTP ${response.status}`);
-    return response.text();
+    return context.fetchText(url);
   };
   const products = [];
   const inventory = [];

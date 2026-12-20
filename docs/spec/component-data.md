@@ -38,3 +38,7 @@ An image-variant lookup MUST use the exact `imagePurl` and `tag`. An exact diges
 An `ebb.image-variants.v1` document has `schemaVersion`, `rows` and an optional `snapshot` recording the upstream commit, access date and library file hashes. Each row has `imagePurl`, `tag`, `sharedTags`, `architectures`, `baseOs` (`family`, `version`, `codename` and `purl`), and `source` (`repository`, `commit` and `path`). The related `ebb.codenames.v1` table associates a `family` and `codename` with its `version` and source.
 
 The registry row for `pkg:docker/library/node` and tag `22` identifies Debian 12 (`bookworm`) at the recorded Docker Official Images commit. Its `baseOs.purl` and `baseOs.version` can be used to look up relevant lifecycle rules. [Image variants and codenames formats](https://velella.sh/ebb/formats/image-variants-v1/) · [Registry example](https://github.com/velella-sh/ebb/blob/main/registry/tables/image-variants.json)
+
+## Release history
+
+The optional `ebb.release-history.v1` profile records published release lines with their product identities and source evidence. A row can include the highest stable version seen in an archived line and a documented command for querying the installed version. Lifecycle rules supply support events and dates. [Release history format](https://velella.sh/ebb/formats/release-history/)
