@@ -2298,6 +2298,7 @@
     {
       "id": "drupal",
       "purls": [
+        "pkg:composer/drupal/core",
         "pkg:docker/library/drupal"
       ],
       "history": {
@@ -3321,7 +3322,8 @@
             "first": "12.0.0",
             "latest": "12.0.1"
           }
-        ]
+        ],
+        "gap": "Drupal core repository tags include releases that predate both Composer and the Docker image. Availability in a specific distribution is separate."
       }
     },
     {
@@ -8227,6 +8229,2168 @@
           }
         ],
         "gap": "Pre-Apache tags and Apache release tags are both recorded where they use a numbered version."
+      }
+    },
+    {
+      "id": "bazel",
+      "purls": [
+        "pkg:github/bazelbuild/bazel"
+      ],
+      "history": {
+        "source": {
+          "url": "https://github.com/bazelbuild/bazel/tags",
+          "accessedAt": "2026-12-20"
+        },
+        "lines": [
+          {
+            "id": "0.1",
+            "first": "0.1.0",
+            "latest": "0.1.5"
+          },
+          {
+            "id": "0.2",
+            "first": "0.2.0",
+            "latest": "0.2.3"
+          },
+          {
+            "id": "0.3",
+            "first": "0.3.0",
+            "latest": "0.3.2"
+          },
+          {
+            "id": "0.4",
+            "first": "0.4.0",
+            "latest": "0.4.5"
+          },
+          {
+            "id": "0.5",
+            "first": "0.5.0",
+            "latest": "0.5.4"
+          },
+          {
+            "id": "0.6",
+            "first": "0.6.0",
+            "latest": "0.6.1"
+          },
+          {
+            "id": "0.7",
+            "first": "0.7.0",
+            "latest": "0.7.0"
+          },
+          {
+            "id": "0.8",
+            "first": "0.8.0",
+            "latest": "0.8.1"
+          },
+          {
+            "id": "0.9",
+            "first": "0.9.0",
+            "latest": "0.9.0"
+          },
+          {
+            "id": "0.10",
+            "first": "0.10.0",
+            "latest": "0.10.1"
+          },
+          {
+            "id": "0.11",
+            "first": "0.11.0",
+            "latest": "0.11.1"
+          },
+          {
+            "id": "0.12",
+            "first": "0.12.0",
+            "latest": "0.12.0"
+          },
+          {
+            "id": "0.13",
+            "first": "0.13.0",
+            "latest": "0.13.1"
+          },
+          {
+            "id": "0.14",
+            "first": "0.14.0",
+            "latest": "0.14.1"
+          },
+          {
+            "id": "0.15",
+            "first": "0.15.0",
+            "latest": "0.15.2"
+          },
+          {
+            "id": "0.16",
+            "first": "0.16.0",
+            "latest": "0.16.1"
+          },
+          {
+            "id": "0.17",
+            "first": "0.17.1",
+            "latest": "0.17.2"
+          },
+          {
+            "id": "0.18",
+            "first": "0.18.0",
+            "latest": "0.18.1"
+          },
+          {
+            "id": "0.19",
+            "first": "0.19.0",
+            "latest": "0.19.2"
+          },
+          {
+            "id": "0.20",
+            "first": "0.20.0",
+            "latest": "0.20.0"
+          },
+          {
+            "id": "0.21",
+            "first": "0.21.0",
+            "latest": "0.21.0"
+          },
+          {
+            "id": "0.22",
+            "first": "0.22.0",
+            "latest": "0.22.0"
+          },
+          {
+            "id": "0.23",
+            "first": "0.23.0",
+            "latest": "0.23.2"
+          },
+          {
+            "id": "0.24",
+            "first": "0.24.0",
+            "latest": "0.24.1"
+          },
+          {
+            "id": "0.25",
+            "first": "0.25.0",
+            "latest": "0.25.3"
+          },
+          {
+            "id": "0.26",
+            "first": "0.26.0",
+            "latest": "0.26.1"
+          },
+          {
+            "id": "0.27",
+            "first": "0.27.0",
+            "latest": "0.27.2"
+          },
+          {
+            "id": "0.28",
+            "first": "0.28.0",
+            "latest": "0.28.1"
+          },
+          {
+            "id": "0.29",
+            "first": "0.29.0",
+            "latest": "0.29.1"
+          },
+          {
+            "id": "1.0",
+            "first": "1.0.0",
+            "latest": "1.0.1"
+          },
+          {
+            "id": "1.1",
+            "first": "1.1.0",
+            "latest": "1.1.0"
+          },
+          {
+            "id": "1.2",
+            "first": "1.2.0",
+            "latest": "1.2.1"
+          },
+          {
+            "id": "2.0",
+            "first": "2.0.0",
+            "latest": "2.0.1"
+          },
+          {
+            "id": "2.1",
+            "first": "2.1.0",
+            "latest": "2.1.1"
+          },
+          {
+            "id": "2.2",
+            "first": "2.2.0",
+            "latest": "2.2.0"
+          },
+          {
+            "id": "3.0",
+            "first": "3.0.0",
+            "latest": "3.0.0"
+          },
+          {
+            "id": "3.1",
+            "first": "3.1.0",
+            "latest": "3.1.0"
+          },
+          {
+            "id": "3.2",
+            "first": "3.2.0",
+            "latest": "3.2.0"
+          },
+          {
+            "id": "3.3",
+            "first": "3.3.0",
+            "latest": "3.3.1"
+          },
+          {
+            "id": "3.4",
+            "first": "3.4.0",
+            "latest": "3.4.1"
+          },
+          {
+            "id": "3.5",
+            "first": "3.5.0",
+            "latest": "3.5.1"
+          },
+          {
+            "id": "3.6",
+            "first": "3.6.0",
+            "latest": "3.6.0"
+          },
+          {
+            "id": "3.7",
+            "first": "3.7.0",
+            "latest": "3.7.2"
+          },
+          {
+            "id": "4.x",
+            "first": "4.0.0",
+            "latest": "4.2.4"
+          },
+          {
+            "id": "5.x",
+            "first": "5.0.0",
+            "latest": "5.4.1"
+          },
+          {
+            "id": "6.x",
+            "first": "6.0.0",
+            "latest": "6.6.0"
+          },
+          {
+            "id": "7.x",
+            "first": "7.0.0",
+            "latest": "7.7.3"
+          },
+          {
+            "id": "8.x",
+            "first": "8.0.0",
+            "latest": "8.9.0"
+          },
+          {
+            "id": "9.x",
+            "first": "9.0.0",
+            "latest": "9.4.0"
+          }
+        ],
+        "gap": "Release tags include stable Bazel versions. Lifecycle claims cover only the LTS majors in the official support matrix."
+      }
+    },
+    {
+      "id": "ghc",
+      "purls": [
+        "pkg:generic/ghc"
+      ],
+      "history": {
+        "source": {
+          "url": "https://downloads.haskell.org/~ghc/",
+          "accessedAt": "2026-12-20"
+        },
+        "lines": [
+          {
+            "id": "0.29",
+            "first": "0.29",
+            "latest": "0.29"
+          },
+          {
+            "id": "3.2",
+            "first": "3.02",
+            "latest": "3.02"
+          },
+          {
+            "id": "3.3",
+            "first": "3.03",
+            "latest": "3.03"
+          },
+          {
+            "id": "4.2",
+            "first": "4.02",
+            "latest": "4.02"
+          },
+          {
+            "id": "4.4",
+            "first": "4.04",
+            "latest": "4.04"
+          },
+          {
+            "id": "4.6",
+            "first": "4.06",
+            "latest": "4.06"
+          },
+          {
+            "id": "4.8",
+            "first": "4.08",
+            "latest": "4.08.2"
+          },
+          {
+            "id": "5.0",
+            "first": "5.00",
+            "latest": "5.00.2"
+          },
+          {
+            "id": "5.2",
+            "first": "5.02",
+            "latest": "5.02.3"
+          },
+          {
+            "id": "5.3",
+            "first": "5.03.20020204",
+            "latest": "5.03.20021303"
+          },
+          {
+            "id": "5.4",
+            "first": "5.04",
+            "latest": "5.04.3"
+          },
+          {
+            "id": "6.0",
+            "first": "6.0",
+            "latest": "6.0.1"
+          },
+          {
+            "id": "6.2",
+            "first": "6.2",
+            "latest": "6.2.2"
+          },
+          {
+            "id": "6.4",
+            "first": "6.4",
+            "latest": "6.4.3"
+          },
+          {
+            "id": "6.6",
+            "first": "6.6",
+            "latest": "6.6.1"
+          },
+          {
+            "id": "6.8",
+            "first": "6.8.1",
+            "latest": "6.8.3"
+          },
+          {
+            "id": "6.10",
+            "first": "6.10.1",
+            "latest": "6.10.4"
+          },
+          {
+            "id": "6.12",
+            "first": "6.12.1",
+            "latest": "6.12.3"
+          },
+          {
+            "id": "7.0",
+            "first": "7.0.1",
+            "latest": "7.0.4"
+          },
+          {
+            "id": "7.2",
+            "first": "7.2.1",
+            "latest": "7.2.2"
+          },
+          {
+            "id": "7.4",
+            "first": "7.4.1",
+            "latest": "7.4.2"
+          },
+          {
+            "id": "7.6",
+            "first": "7.6.1",
+            "latest": "7.6.3"
+          },
+          {
+            "id": "7.8",
+            "first": "7.8.1",
+            "latest": "7.8.4"
+          },
+          {
+            "id": "7.10",
+            "first": "7.10.1",
+            "latest": "7.10.3"
+          },
+          {
+            "id": "8.0",
+            "first": "8.0.1",
+            "latest": "8.0.2"
+          },
+          {
+            "id": "8.2",
+            "first": "8.2.1",
+            "latest": "8.2.2"
+          },
+          {
+            "id": "8.4",
+            "first": "8.4.1",
+            "latest": "8.4.4"
+          },
+          {
+            "id": "8.6",
+            "first": "8.6.1",
+            "latest": "8.6.5"
+          },
+          {
+            "id": "8.8",
+            "first": "8.8.1",
+            "latest": "8.8.4"
+          },
+          {
+            "id": "8.10",
+            "first": "8.10.1",
+            "latest": "8.10.7"
+          },
+          {
+            "id": "9.0",
+            "first": "9.0.1",
+            "latest": "9.0.2"
+          },
+          {
+            "id": "9.2",
+            "first": "9.2.1",
+            "latest": "9.2.8"
+          },
+          {
+            "id": "9.4",
+            "first": "9.4.1",
+            "latest": "9.4.8"
+          },
+          {
+            "id": "9.6",
+            "first": "9.6.1",
+            "latest": "9.6.7"
+          },
+          {
+            "id": "9.8",
+            "first": "9.8.1",
+            "latest": "9.8.4"
+          },
+          {
+            "id": "9.10",
+            "first": "9.10.1",
+            "latest": "9.10.3"
+          },
+          {
+            "id": "9.12",
+            "first": "9.12.1",
+            "latest": "9.12.20241014"
+          },
+          {
+            "id": "9.14",
+            "first": "9.14.1",
+            "latest": "9.14.2"
+          }
+        ],
+        "gap": "Numbered release directories exclude dated snapshots and prereleases. The GHC LTS announcement gives a minimum support window and illustrative schedules without establishing historical retirement dates."
+      }
+    },
+    {
+      "id": "godot",
+      "purls": [
+        "pkg:github/godotengine/godot"
+      ],
+      "history": {
+        "source": {
+          "url": "https://godotengine.org/download/archive/",
+          "accessedAt": "2026-12-20"
+        },
+        "lines": [
+          {
+            "id": "1.0",
+            "first": "1.0",
+            "latest": "1.0"
+          },
+          {
+            "id": "1.1",
+            "first": "1.1",
+            "latest": "1.1"
+          },
+          {
+            "id": "2.0",
+            "first": "2.0",
+            "latest": "2.0.4.1"
+          },
+          {
+            "id": "2.1",
+            "first": "2.1",
+            "latest": "2.1.6"
+          },
+          {
+            "id": "3.0",
+            "first": "3.0",
+            "latest": "3.0.6"
+          },
+          {
+            "id": "3.1",
+            "first": "3.1",
+            "latest": "3.1.2"
+          },
+          {
+            "id": "3.2",
+            "first": "3.2",
+            "latest": "3.2.3"
+          },
+          {
+            "id": "3.3",
+            "first": "3.3",
+            "latest": "3.3.4"
+          },
+          {
+            "id": "3.4",
+            "first": "3.4",
+            "latest": "3.4.5"
+          },
+          {
+            "id": "3.5",
+            "first": "3.5",
+            "latest": "3.5.3"
+          },
+          {
+            "id": "3.6",
+            "first": "3.6",
+            "latest": "3.6.3"
+          },
+          {
+            "id": "4.0",
+            "first": "4.0",
+            "latest": "4.0.4"
+          },
+          {
+            "id": "4.1",
+            "first": "4.1",
+            "latest": "4.1.4"
+          },
+          {
+            "id": "4.2",
+            "first": "4.2",
+            "latest": "4.2.2"
+          },
+          {
+            "id": "4.3",
+            "first": "4.3",
+            "latest": "4.3"
+          },
+          {
+            "id": "4.4",
+            "first": "4.4",
+            "latest": "4.4.1"
+          },
+          {
+            "id": "4.5",
+            "first": "4.5",
+            "latest": "4.5.2"
+          },
+          {
+            "id": "4.6",
+            "first": "4.6",
+            "latest": "4.6.3"
+          },
+          {
+            "id": "4.7",
+            "first": "4.7",
+            "latest": "4.7.2"
+          },
+          {
+            "id": "4.8",
+            "first": "4.8",
+            "latest": "4.8"
+          }
+        ],
+        "gap": "Only stable releases in the official archive are listed. The release policy identifies unsupported lines without retirement dates."
+      }
+    },
+    {
+      "id": "julia",
+      "purls": [
+        "pkg:github/julialang/julia"
+      ],
+      "history": {
+        "source": {
+          "url": "https://julialang-s3.julialang.org/bin/versions.json",
+          "accessedAt": "2026-12-20"
+        },
+        "lines": [
+          {
+            "id": "0.1",
+            "first": "0.1.2",
+            "latest": "0.1.2"
+          },
+          {
+            "id": "0.2",
+            "first": "0.2.0",
+            "latest": "0.2.1"
+          },
+          {
+            "id": "0.3",
+            "first": "0.3.0",
+            "latest": "0.3.12"
+          },
+          {
+            "id": "0.4",
+            "first": "0.4.0",
+            "latest": "0.4.7"
+          },
+          {
+            "id": "0.5",
+            "first": "0.5.0",
+            "latest": "0.5.2"
+          },
+          {
+            "id": "0.6",
+            "first": "0.6.0",
+            "latest": "0.6.4"
+          },
+          {
+            "id": "0.7",
+            "first": "0.7.0",
+            "latest": "0.7.0"
+          },
+          {
+            "id": "1.0",
+            "first": "1.0.0",
+            "latest": "1.0.5"
+          },
+          {
+            "id": "1.1",
+            "first": "1.1.0",
+            "latest": "1.1.1"
+          },
+          {
+            "id": "1.2",
+            "first": "1.2.0",
+            "latest": "1.2.0"
+          },
+          {
+            "id": "1.3",
+            "first": "1.3.0",
+            "latest": "1.3.1"
+          },
+          {
+            "id": "1.4",
+            "first": "1.4.0",
+            "latest": "1.4.2"
+          },
+          {
+            "id": "1.5",
+            "first": "1.5.0",
+            "latest": "1.5.4"
+          },
+          {
+            "id": "1.6",
+            "first": "1.6.0",
+            "latest": "1.6.7"
+          },
+          {
+            "id": "1.7",
+            "first": "1.7.0",
+            "latest": "1.7.3"
+          },
+          {
+            "id": "1.8",
+            "first": "1.8.0",
+            "latest": "1.8.5"
+          },
+          {
+            "id": "1.9",
+            "first": "1.9.0",
+            "latest": "1.9.4"
+          },
+          {
+            "id": "1.10",
+            "first": "1.10.0",
+            "latest": "1.10.14"
+          },
+          {
+            "id": "1.11",
+            "first": "1.11.0",
+            "latest": "1.11.9"
+          },
+          {
+            "id": "1.12",
+            "first": "1.12.0",
+            "latest": "1.12.7"
+          },
+          {
+            "id": "1.13",
+            "first": "1.13.0",
+            "latest": "1.13.5"
+          }
+        ],
+        "gap": "The binary index contributes stable versions. Lifecycle claims come from separate release team announcements."
+      }
+    },
+    {
+      "id": "lua",
+      "purls": [
+        "pkg:generic/lua"
+      ],
+      "history": {
+        "source": {
+          "url": "https://www.lua.org/ftp/",
+          "accessedAt": "2026-12-20"
+        },
+        "lines": [
+          {
+            "id": "1.0",
+            "first": "1.0",
+            "latest": "1.0"
+          },
+          {
+            "id": "1.1",
+            "first": "1.1",
+            "latest": "1.1"
+          },
+          {
+            "id": "2.1",
+            "first": "2.1",
+            "latest": "2.1"
+          },
+          {
+            "id": "2.2",
+            "first": "2.2",
+            "latest": "2.2"
+          },
+          {
+            "id": "2.4",
+            "first": "2.4",
+            "latest": "2.4"
+          },
+          {
+            "id": "2.5",
+            "first": "2.5",
+            "latest": "2.5"
+          },
+          {
+            "id": "3.0",
+            "first": "3.0",
+            "latest": "3.0"
+          },
+          {
+            "id": "3.1",
+            "first": "3.1",
+            "latest": "3.1"
+          },
+          {
+            "id": "3.2",
+            "first": "3.2",
+            "latest": "3.2.2"
+          },
+          {
+            "id": "4.0",
+            "first": "4.0",
+            "latest": "4.0.1"
+          },
+          {
+            "id": "5.0",
+            "first": "5.0",
+            "latest": "5.0.3"
+          },
+          {
+            "id": "5.1",
+            "first": "5.1",
+            "latest": "5.1.5"
+          },
+          {
+            "id": "5.2",
+            "first": "5.2.0",
+            "latest": "5.2.4"
+          },
+          {
+            "id": "5.3",
+            "first": "5.3.0",
+            "latest": "5.3.6"
+          },
+          {
+            "id": "5.4",
+            "first": "5.4.0",
+            "latest": "5.4.9"
+          },
+          {
+            "id": "5.5",
+            "first": "5.5.0",
+            "latest": "5.5.1"
+          }
+        ],
+        "gap": "Stable source tarballs are listed. The version archive identifies retired lines but does not supply the date maintenance stopped."
+      }
+    },
+    {
+      "id": "magento",
+      "purls": [
+        "pkg:github/magento/magento2"
+      ],
+      "history": {
+        "source": {
+          "url": "https://github.com/magento/magento2/tags",
+          "accessedAt": "2026-12-20"
+        },
+        "lines": [
+          {
+            "id": "2.0",
+            "first": "2.0.0",
+            "latest": "2.0.18"
+          },
+          {
+            "id": "2.1",
+            "first": "2.1.0",
+            "latest": "2.1.18"
+          },
+          {
+            "id": "2.2",
+            "first": "2.2.0",
+            "latest": "2.2.11"
+          },
+          {
+            "id": "2.3",
+            "first": "2.3.0",
+            "latest": "2.3.7"
+          },
+          {
+            "id": "2.4",
+            "first": "2.4.0",
+            "latest": "2.4.9"
+          }
+        ],
+        "gap": "History covers stable Magento Open Source 2 base versions. Adobe Commerce entitlements, security patch suffixes, Magento 1, and Bitnami Helm chart versions have separate scope."
+      }
+    },
+    {
+      "id": "nix",
+      "purls": [
+        "pkg:github/nixos/nix"
+      ],
+      "history": {
+        "source": {
+          "url": "https://github.com/NixOS/nix/tags",
+          "accessedAt": "2026-12-20"
+        },
+        "lines": [
+          {
+            "id": "0.1",
+            "first": "0.1",
+            "latest": "0.1"
+          },
+          {
+            "id": "0.2",
+            "first": "0.2",
+            "latest": "0.2"
+          },
+          {
+            "id": "0.3",
+            "first": "0.3",
+            "latest": "0.3"
+          },
+          {
+            "id": "0.4",
+            "first": "0.4",
+            "latest": "0.4"
+          },
+          {
+            "id": "0.5",
+            "first": "0.5",
+            "latest": "0.5"
+          },
+          {
+            "id": "0.6",
+            "first": "0.6",
+            "latest": "0.6.1"
+          },
+          {
+            "id": "0.7",
+            "first": "0.7",
+            "latest": "0.7"
+          },
+          {
+            "id": "0.8",
+            "first": "0.8",
+            "latest": "0.8.1"
+          },
+          {
+            "id": "0.9",
+            "first": "0.9",
+            "latest": "0.9.2"
+          },
+          {
+            "id": "0.10",
+            "first": "0.10",
+            "latest": "0.10.1"
+          },
+          {
+            "id": "0.11",
+            "first": "0.11",
+            "latest": "0.11"
+          },
+          {
+            "id": "0.12",
+            "first": "0.12",
+            "latest": "0.12"
+          },
+          {
+            "id": "0.13",
+            "first": "0.13",
+            "latest": "0.13"
+          },
+          {
+            "id": "0.14",
+            "first": "0.14",
+            "latest": "0.14"
+          },
+          {
+            "id": "0.15",
+            "first": "0.15",
+            "latest": "0.15"
+          },
+          {
+            "id": "0.16",
+            "first": "0.16",
+            "latest": "0.16"
+          },
+          {
+            "id": "1.0",
+            "first": "1.0",
+            "latest": "1.0"
+          },
+          {
+            "id": "1.1",
+            "first": "1.1",
+            "latest": "1.1"
+          },
+          {
+            "id": "1.2",
+            "first": "1.2",
+            "latest": "1.2"
+          },
+          {
+            "id": "1.3",
+            "first": "1.3",
+            "latest": "1.3"
+          },
+          {
+            "id": "1.4",
+            "first": "1.4",
+            "latest": "1.4"
+          },
+          {
+            "id": "1.5",
+            "first": "1.5",
+            "latest": "1.5.3"
+          },
+          {
+            "id": "1.6",
+            "first": "1.6",
+            "latest": "1.6.1"
+          },
+          {
+            "id": "1.7",
+            "first": "1.7",
+            "latest": "1.7"
+          },
+          {
+            "id": "1.8",
+            "first": "1.8",
+            "latest": "1.8"
+          },
+          {
+            "id": "1.9",
+            "first": "1.9",
+            "latest": "1.9"
+          },
+          {
+            "id": "1.10",
+            "first": "1.10",
+            "latest": "1.10"
+          },
+          {
+            "id": "1.11",
+            "first": "1.11",
+            "latest": "1.11.16"
+          },
+          {
+            "id": "2.0",
+            "first": "2.0",
+            "latest": "2.0.4"
+          },
+          {
+            "id": "2.1",
+            "first": "2.1",
+            "latest": "2.1.3"
+          },
+          {
+            "id": "2.2",
+            "first": "2.2",
+            "latest": "2.2.2"
+          },
+          {
+            "id": "2.3",
+            "first": "2.3",
+            "latest": "2.3.18"
+          },
+          {
+            "id": "2.4",
+            "first": "2.4",
+            "latest": "2.4"
+          },
+          {
+            "id": "2.5",
+            "first": "2.5.0",
+            "latest": "2.5.1"
+          },
+          {
+            "id": "2.6",
+            "first": "2.6.0",
+            "latest": "2.6.1"
+          },
+          {
+            "id": "2.7",
+            "first": "2.7.0",
+            "latest": "2.7.0"
+          },
+          {
+            "id": "2.8",
+            "first": "2.8.0",
+            "latest": "2.8.1"
+          },
+          {
+            "id": "2.9",
+            "first": "2.9.0",
+            "latest": "2.9.2"
+          },
+          {
+            "id": "2.10",
+            "first": "2.10.0",
+            "latest": "2.10.3"
+          },
+          {
+            "id": "2.11",
+            "first": "2.11.0",
+            "latest": "2.11.1"
+          },
+          {
+            "id": "2.12",
+            "first": "2.12.0",
+            "latest": "2.12.1"
+          },
+          {
+            "id": "2.13",
+            "first": "2.13.0",
+            "latest": "2.13.6"
+          },
+          {
+            "id": "2.14",
+            "first": "2.14.0",
+            "latest": "2.14.1"
+          },
+          {
+            "id": "2.15",
+            "first": "2.15.0",
+            "latest": "2.15.3"
+          },
+          {
+            "id": "2.16",
+            "first": "2.16.0",
+            "latest": "2.16.3"
+          },
+          {
+            "id": "2.17",
+            "first": "2.17.0",
+            "latest": "2.17.2"
+          },
+          {
+            "id": "2.18",
+            "first": "2.18.0",
+            "latest": "2.18.9"
+          },
+          {
+            "id": "2.19",
+            "first": "2.19.0",
+            "latest": "2.19.7"
+          },
+          {
+            "id": "2.20",
+            "first": "2.20.0",
+            "latest": "2.20.9"
+          },
+          {
+            "id": "2.21",
+            "first": "2.21.0",
+            "latest": "2.21.5"
+          },
+          {
+            "id": "2.22",
+            "first": "2.22.0",
+            "latest": "2.22.4"
+          },
+          {
+            "id": "2.23",
+            "first": "2.23.0",
+            "latest": "2.23.4"
+          },
+          {
+            "id": "2.24",
+            "first": "2.24.0",
+            "latest": "2.24.15"
+          },
+          {
+            "id": "2.25",
+            "first": "2.25.0",
+            "latest": "2.25.5"
+          },
+          {
+            "id": "2.26",
+            "first": "2.26.0",
+            "latest": "2.26.4"
+          },
+          {
+            "id": "2.27",
+            "first": "2.27.0",
+            "latest": "2.27.1"
+          },
+          {
+            "id": "2.28",
+            "first": "2.28.0",
+            "latest": "2.28.8"
+          },
+          {
+            "id": "2.29",
+            "first": "2.29.0",
+            "latest": "2.29.4"
+          },
+          {
+            "id": "2.30",
+            "first": "2.30.0",
+            "latest": "2.30.6"
+          },
+          {
+            "id": "2.31",
+            "first": "2.31.0",
+            "latest": "2.31.6"
+          },
+          {
+            "id": "2.32",
+            "first": "2.32.0",
+            "latest": "2.32.8"
+          },
+          {
+            "id": "2.33",
+            "first": "2.33.0",
+            "latest": "2.33.6"
+          },
+          {
+            "id": "2.34",
+            "first": "2.34.0",
+            "latest": "2.34.9"
+          },
+          {
+            "id": "2.35",
+            "first": "2.35.0",
+            "latest": "2.35.6"
+          },
+          {
+            "id": "2.36",
+            "first": "2.36.0",
+            "latest": "2.36.1"
+          }
+        ],
+        "gap": "The Nix publisher tags establish releases. NixOS channel end-of-life dates apply to NixOS, and are independent of the standalone Nix package manager."
+      }
+    },
+    {
+      "id": "nixos",
+      "purls": [
+        "pkg:generic/nixos"
+      ],
+      "history": {
+        "source": {
+          "url": "https://github.com/NixOS/nixpkgs/tags",
+          "accessedAt": "2026-12-20"
+        },
+        "lines": [
+          {
+            "id": "15.09",
+            "first": "15.09",
+            "latest": "15.09"
+          },
+          {
+            "id": "16.03",
+            "first": "16.03",
+            "latest": "16.03"
+          },
+          {
+            "id": "16.09",
+            "first": "16.09",
+            "latest": "16.09"
+          },
+          {
+            "id": "17.03",
+            "first": "17.03",
+            "latest": "17.03"
+          },
+          {
+            "id": "17.09",
+            "first": "17.09",
+            "latest": "17.09"
+          },
+          {
+            "id": "18.03",
+            "first": "18.03",
+            "latest": "18.03"
+          },
+          {
+            "id": "18.09",
+            "first": "18.09",
+            "latest": "18.09"
+          },
+          {
+            "id": "19.03",
+            "first": "19.03",
+            "latest": "19.03"
+          },
+          {
+            "id": "19.09",
+            "first": "19.09",
+            "latest": "19.09"
+          },
+          {
+            "id": "20.03",
+            "first": "20.03",
+            "latest": "20.03"
+          },
+          {
+            "id": "20.09",
+            "first": "20.09",
+            "latest": "20.09"
+          },
+          {
+            "id": "21.05",
+            "first": "21.05",
+            "latest": "21.05"
+          },
+          {
+            "id": "21.11",
+            "first": "21.11",
+            "latest": "21.11"
+          },
+          {
+            "id": "22.05",
+            "first": "22.05",
+            "latest": "22.05"
+          },
+          {
+            "id": "22.11",
+            "first": "22.11",
+            "latest": "22.11"
+          },
+          {
+            "id": "23.05",
+            "first": "23.05",
+            "latest": "23.05"
+          },
+          {
+            "id": "23.11",
+            "first": "23.11",
+            "latest": "23.11"
+          },
+          {
+            "id": "24.05",
+            "first": "24.05",
+            "latest": "24.05"
+          },
+          {
+            "id": "24.11",
+            "first": "24.11",
+            "latest": "24.11"
+          },
+          {
+            "id": "25.05",
+            "first": "25.05",
+            "latest": "25.05"
+          },
+          {
+            "id": "25.11",
+            "first": "25.11",
+            "latest": "25.11"
+          },
+          {
+            "id": "26.05",
+            "first": "26.05",
+            "latest": "26.05"
+          },
+          {
+            "id": "26.11",
+            "first": "26.11",
+            "latest": "26.11"
+          }
+        ],
+        "gap": "Stable NixOS channel tags are YY.MM. Channel update build numbers and unstable branches are outside this history."
+      }
+    },
+    {
+      "id": "perl",
+      "purls": [
+        "pkg:generic/perl"
+      ],
+      "history": {
+        "source": {
+          "url": "https://github.com/Perl/perl5/tags",
+          "accessedAt": "2026-12-20"
+        },
+        "lines": [
+          {
+            "id": "5.10",
+            "first": "5.10.0",
+            "latest": "5.10.1"
+          },
+          {
+            "id": "5.12",
+            "first": "5.12.0",
+            "latest": "5.12.5"
+          },
+          {
+            "id": "5.14",
+            "first": "5.14.0",
+            "latest": "5.14.4"
+          },
+          {
+            "id": "5.16",
+            "first": "5.16.0",
+            "latest": "5.16.3"
+          },
+          {
+            "id": "5.18",
+            "first": "5.18.0",
+            "latest": "5.18.4"
+          },
+          {
+            "id": "5.20",
+            "first": "5.20.0",
+            "latest": "5.20.3"
+          },
+          {
+            "id": "5.22",
+            "first": "5.22.0",
+            "latest": "5.22.4"
+          },
+          {
+            "id": "5.24",
+            "first": "5.24.0",
+            "latest": "5.24.4"
+          },
+          {
+            "id": "5.26",
+            "first": "5.26.0",
+            "latest": "5.26.3"
+          },
+          {
+            "id": "5.28",
+            "first": "5.28.0",
+            "latest": "5.28.3"
+          },
+          {
+            "id": "5.30",
+            "first": "5.30.0",
+            "latest": "5.30.3"
+          },
+          {
+            "id": "5.32",
+            "first": "5.32.0",
+            "latest": "5.32.1"
+          },
+          {
+            "id": "5.34",
+            "first": "5.34.0",
+            "latest": "5.34.3"
+          },
+          {
+            "id": "5.36",
+            "first": "5.36.0",
+            "latest": "5.36.3"
+          },
+          {
+            "id": "5.38",
+            "first": "5.38.0",
+            "latest": "5.38.5"
+          },
+          {
+            "id": "5.40",
+            "first": "5.40.0",
+            "latest": "5.40.5"
+          },
+          {
+            "id": "5.42",
+            "first": "5.42.0",
+            "latest": "5.42.3"
+          },
+          {
+            "id": "5.44",
+            "first": "5.44.0",
+            "latest": "5.44.0"
+          }
+        ],
+        "gap": "Scope is the even-minor stable Perl 5 series from 5.6 onward. Odd development minors and legacy pre-5.6 numbering are excluded."
+      }
+    },
+    {
+      "id": "r",
+      "purls": [
+        "pkg:generic/r"
+      ],
+      "history": {
+        "source": {
+          "url": "https://cran.r-project.org/src/base/R-2/",
+          "accessedAt": "2026-12-20"
+        },
+        "archives": [
+          {
+            "url": "https://cran.r-project.org/src/base/R-3/",
+            "accessedAt": "2026-12-20"
+          },
+          {
+            "url": "https://cran.r-project.org/src/base/R-4/",
+            "accessedAt": "2026-12-20"
+          }
+        ],
+        "lines": [
+          {
+            "id": "2.0",
+            "first": "2.0.0",
+            "latest": "2.0.1"
+          },
+          {
+            "id": "2.1",
+            "first": "2.1.0",
+            "latest": "2.1.1"
+          },
+          {
+            "id": "2.2",
+            "first": "2.2.0",
+            "latest": "2.2.1"
+          },
+          {
+            "id": "2.3",
+            "first": "2.3.0",
+            "latest": "2.3.1"
+          },
+          {
+            "id": "2.4",
+            "first": "2.4.0",
+            "latest": "2.4.1"
+          },
+          {
+            "id": "2.5",
+            "first": "2.5.0",
+            "latest": "2.5.1"
+          },
+          {
+            "id": "2.6",
+            "first": "2.6.0",
+            "latest": "2.6.2"
+          },
+          {
+            "id": "2.7",
+            "first": "2.7.0",
+            "latest": "2.7.2"
+          },
+          {
+            "id": "2.8",
+            "first": "2.8.0",
+            "latest": "2.8.1"
+          },
+          {
+            "id": "2.9",
+            "first": "2.9.0",
+            "latest": "2.9.2"
+          },
+          {
+            "id": "2.10",
+            "first": "2.10.0",
+            "latest": "2.10.1"
+          },
+          {
+            "id": "2.11",
+            "first": "2.11.0",
+            "latest": "2.11.1"
+          },
+          {
+            "id": "2.12",
+            "first": "2.12.0",
+            "latest": "2.12.2"
+          },
+          {
+            "id": "2.13",
+            "first": "2.13.0",
+            "latest": "2.13.2"
+          },
+          {
+            "id": "2.14",
+            "first": "2.14.0",
+            "latest": "2.14.2"
+          },
+          {
+            "id": "2.15",
+            "first": "2.15.0",
+            "latest": "2.15.3"
+          },
+          {
+            "id": "3.0",
+            "first": "3.0.0",
+            "latest": "3.0.3"
+          },
+          {
+            "id": "3.1",
+            "first": "3.1.0",
+            "latest": "3.1.3"
+          },
+          {
+            "id": "3.2",
+            "first": "3.2.0",
+            "latest": "3.2.5"
+          },
+          {
+            "id": "3.3",
+            "first": "3.3.0",
+            "latest": "3.3.3"
+          },
+          {
+            "id": "3.4",
+            "first": "3.4.0",
+            "latest": "3.4.4"
+          },
+          {
+            "id": "3.5",
+            "first": "3.5.0",
+            "latest": "3.5.3"
+          },
+          {
+            "id": "3.6",
+            "first": "3.6.0",
+            "latest": "3.6.3"
+          },
+          {
+            "id": "4.0",
+            "first": "4.0.0",
+            "latest": "4.0.5"
+          },
+          {
+            "id": "4.1",
+            "first": "4.1.0",
+            "latest": "4.1.3"
+          },
+          {
+            "id": "4.2",
+            "first": "4.2.0",
+            "latest": "4.2.3"
+          },
+          {
+            "id": "4.3",
+            "first": "4.3.0",
+            "latest": "4.3.3"
+          },
+          {
+            "id": "4.4",
+            "first": "4.4.0",
+            "latest": "4.4.3"
+          },
+          {
+            "id": "4.5",
+            "first": "4.5.0",
+            "latest": "4.5.3"
+          },
+          {
+            "id": "4.6",
+            "first": "4.6.0",
+            "latest": "4.6.2"
+          }
+        ],
+        "gap": "CRAN distinguishes stable tarballs from prerelease snapshots. The source archive does not give defined end-of-support dates per release line."
+      }
+    },
+    {
+      "id": "unity",
+      "purls": [
+        "pkg:chocolatey/unity"
+      ],
+      "history": {
+        "source": {
+          "url": "https://unity.com/releases/editor/archive",
+          "accessedAt": "2026-12-20"
+        },
+        "archives": [
+          {
+            "url": "https://services.api.unity.com/unity/editor/release/v1/releases?version=2021.3&limit=25&offset=0",
+            "accessedAt": "2026-12-20"
+          },
+          {
+            "url": "https://services.api.unity.com/unity/editor/release/v1/releases?version=2022.3&limit=25&offset=0",
+            "accessedAt": "2026-12-20"
+          }
+        ],
+        "lines": [
+          {
+            "id": "2021.3",
+            "first": "2021.3.0",
+            "latest": "2021.3.45"
+          },
+          {
+            "id": "2022.3",
+            "first": "2022.3.0",
+            "latest": "2022.3.62"
+          },
+          {
+            "id": "6000.0",
+            "first": "6000.0.19",
+            "latest": "6000.0.87"
+          },
+          {
+            "id": "6000.1",
+            "first": "6000.1.0",
+            "latest": "6000.1.17"
+          },
+          {
+            "id": "6000.2",
+            "first": "6000.2.0",
+            "latest": "6000.2.15"
+          },
+          {
+            "id": "6000.3",
+            "first": "6000.3.0",
+            "latest": "6000.3.31"
+          },
+          {
+            "id": "6000.4",
+            "first": "6000.4.0",
+            "latest": "6000.4.12"
+          },
+          {
+            "id": "6000.5",
+            "first": "6000.5.0",
+            "latest": "6000.5.11"
+          },
+          {
+            "id": "6000.6",
+            "first": "6000.6.0",
+            "latest": "6000.6.12"
+          },
+          {
+            "id": "6000.7",
+            "first": "6000.7.0",
+            "latest": "6000.7.1"
+          }
+        ],
+        "gap": "The editor archive lists Unity 6 final builds and the Unity release API covers the 2021.3 and 2022.3 LTS lines. History stores the numeric version before the final-build suffix. Standard support coverage and extended enterprise entitlements have separate scope."
+      }
+    },
+    {
+      "id": "unreal-engine",
+      "purls": [
+        "pkg:generic/unreal-engine"
+      ],
+      "history": {
+        "source": {
+          "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-4.27-release-notes?application_version=4.27",
+          "accessedAt": "2026-12-20"
+        },
+        "archives": [
+          {
+            "url": "https://forums.unrealengine.com/t/unreal-engine-5-0-released/512996.json",
+            "accessedAt": "2026-12-20"
+          },
+          {
+            "url": "https://forums.unrealengine.com/t/unreal-engine-5-1-released/691237.json",
+            "accessedAt": "2026-12-20"
+          },
+          {
+            "url": "https://forums.unrealengine.com/t/unreal-engine-5-2-released/1161700.json",
+            "accessedAt": "2026-12-20"
+          },
+          {
+            "url": "https://forums.unrealengine.com/t/unreal-engine-5-3-released/1284817.json",
+            "accessedAt": "2026-12-20"
+          },
+          {
+            "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-4-release-notes?application_version=5.4",
+            "accessedAt": "2026-12-20"
+          },
+          {
+            "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-5-release-notes",
+            "accessedAt": "2026-12-20"
+          },
+          {
+            "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-6-release-notes?application_version=5.6",
+            "accessedAt": "2026-12-20"
+          },
+          {
+            "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7",
+            "accessedAt": "2026-12-20"
+          },
+          {
+            "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8",
+            "accessedAt": "2026-12-20"
+          },
+          {
+            "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes",
+            "accessedAt": "2026-12-20"
+          }
+        ],
+        "lines": [
+          {
+            "id": "4.27",
+            "first": "4.27",
+            "latest": "4.27"
+          },
+          {
+            "id": "5.0",
+            "first": "5.0",
+            "latest": "5.0"
+          },
+          {
+            "id": "5.1",
+            "first": "5.1",
+            "latest": "5.1"
+          },
+          {
+            "id": "5.2",
+            "first": "5.2",
+            "latest": "5.2"
+          },
+          {
+            "id": "5.3",
+            "first": "5.3",
+            "latest": "5.3"
+          },
+          {
+            "id": "5.4",
+            "first": "5.4",
+            "latest": "5.4"
+          },
+          {
+            "id": "5.5",
+            "first": "5.5",
+            "latest": "5.5"
+          },
+          {
+            "id": "5.6",
+            "first": "5.6",
+            "latest": "5.6"
+          },
+          {
+            "id": "5.7",
+            "first": "5.7",
+            "latest": "5.7"
+          },
+          {
+            "id": "5.8",
+            "first": "5.8",
+            "latest": "5.8"
+          },
+          {
+            "id": "5.9",
+            "first": "5.9",
+            "latest": "5.9"
+          }
+        ],
+        "gap": "Epic’s public release notes record these engine lines. They do not supply per-line support dates or a complete list of patch builds."
+      }
+    },
+    {
+      "id": "wordpress",
+      "purls": [
+        "pkg:github/wordpress/wordpress-develop"
+      ],
+      "history": {
+        "source": {
+          "url": "https://wordpress.org/download/releases/",
+          "accessedAt": "2026-12-20"
+        },
+        "lines": [
+          {
+            "id": "1.0",
+            "first": "1.0.2",
+            "latest": "1.0.2"
+          },
+          {
+            "id": "1.2",
+            "first": "1.2.1",
+            "latest": "1.2.2"
+          },
+          {
+            "id": "1.5",
+            "first": "1.5.1",
+            "latest": "1.5.2"
+          },
+          {
+            "id": "2.0",
+            "first": "2.0",
+            "latest": "2.0.11"
+          },
+          {
+            "id": "2.1",
+            "first": "2.1",
+            "latest": "2.1.3"
+          },
+          {
+            "id": "2.2",
+            "first": "2.2",
+            "latest": "2.2.3"
+          },
+          {
+            "id": "2.3",
+            "first": "2.3",
+            "latest": "2.3.3"
+          },
+          {
+            "id": "2.5",
+            "first": "2.5",
+            "latest": "2.5.1"
+          },
+          {
+            "id": "2.6",
+            "first": "2.6",
+            "latest": "2.6.5"
+          },
+          {
+            "id": "2.7",
+            "first": "2.7",
+            "latest": "2.7.1"
+          },
+          {
+            "id": "2.8",
+            "first": "2.8",
+            "latest": "2.8.6"
+          },
+          {
+            "id": "2.9",
+            "first": "2.9",
+            "latest": "2.9.2"
+          },
+          {
+            "id": "3.0",
+            "first": "3.0",
+            "latest": "3.0.6"
+          },
+          {
+            "id": "3.1",
+            "first": "3.1",
+            "latest": "3.1.4"
+          },
+          {
+            "id": "3.2",
+            "first": "3.2",
+            "latest": "3.2.1"
+          },
+          {
+            "id": "3.3",
+            "first": "3.3",
+            "latest": "3.3.3"
+          },
+          {
+            "id": "3.4",
+            "first": "3.4",
+            "latest": "3.4.2"
+          },
+          {
+            "id": "3.5",
+            "first": "3.5",
+            "latest": "3.5.2"
+          },
+          {
+            "id": "3.6",
+            "first": "3.6",
+            "latest": "3.6.1"
+          },
+          {
+            "id": "3.7",
+            "first": "3.7",
+            "latest": "3.7.41"
+          },
+          {
+            "id": "3.8",
+            "first": "3.8",
+            "latest": "3.8.41"
+          },
+          {
+            "id": "3.9",
+            "first": "3.9",
+            "latest": "3.9.40"
+          },
+          {
+            "id": "4.0",
+            "first": "4.0",
+            "latest": "4.0.38"
+          },
+          {
+            "id": "4.1",
+            "first": "4.1",
+            "latest": "4.1.42"
+          },
+          {
+            "id": "4.2",
+            "first": "4.2",
+            "latest": "4.2.39"
+          },
+          {
+            "id": "4.3",
+            "first": "4.3",
+            "latest": "4.3.35"
+          },
+          {
+            "id": "4.4",
+            "first": "4.4",
+            "latest": "4.4.34"
+          },
+          {
+            "id": "4.5",
+            "first": "4.5",
+            "latest": "4.5.33"
+          },
+          {
+            "id": "4.6",
+            "first": "4.6",
+            "latest": "4.6.30"
+          },
+          {
+            "id": "4.7",
+            "first": "4.7",
+            "latest": "4.7.40"
+          },
+          {
+            "id": "4.8",
+            "first": "4.8",
+            "latest": "4.8.35"
+          },
+          {
+            "id": "4.9",
+            "first": "4.9",
+            "latest": "4.9.36"
+          },
+          {
+            "id": "5.0",
+            "first": "5.0",
+            "latest": "5.0.32"
+          },
+          {
+            "id": "5.1",
+            "first": "5.1",
+            "latest": "5.1.29"
+          },
+          {
+            "id": "5.2",
+            "first": "5.2",
+            "latest": "5.2.31"
+          },
+          {
+            "id": "5.3",
+            "first": "5.3",
+            "latest": "5.3.28"
+          },
+          {
+            "id": "5.4",
+            "first": "5.4",
+            "latest": "5.4.26"
+          },
+          {
+            "id": "5.5",
+            "first": "5.5",
+            "latest": "5.5.25"
+          },
+          {
+            "id": "5.6",
+            "first": "5.6",
+            "latest": "5.6.24"
+          },
+          {
+            "id": "5.7",
+            "first": "5.7",
+            "latest": "5.7.22"
+          },
+          {
+            "id": "5.8",
+            "first": "5.8",
+            "latest": "5.8.20"
+          },
+          {
+            "id": "5.9",
+            "first": "5.9",
+            "latest": "5.9.21"
+          },
+          {
+            "id": "6.0",
+            "first": "6.0",
+            "latest": "6.0.19"
+          },
+          {
+            "id": "6.1",
+            "first": "6.1",
+            "latest": "6.1.17"
+          },
+          {
+            "id": "6.2",
+            "first": "6.2",
+            "latest": "6.2.16"
+          },
+          {
+            "id": "6.3",
+            "first": "6.3",
+            "latest": "6.3.15"
+          },
+          {
+            "id": "6.4",
+            "first": "6.4",
+            "latest": "6.4.15"
+          },
+          {
+            "id": "6.5",
+            "first": "6.5",
+            "latest": "6.5.15"
+          },
+          {
+            "id": "6.6",
+            "first": "6.6",
+            "latest": "6.6.12"
+          },
+          {
+            "id": "6.7",
+            "first": "6.7",
+            "latest": "6.7.12"
+          },
+          {
+            "id": "6.8",
+            "first": "6.8",
+            "latest": "6.8.13"
+          },
+          {
+            "id": "6.9",
+            "first": "6.9",
+            "latest": "6.9.12"
+          },
+          {
+            "id": "7.0",
+            "first": "7.0",
+            "latest": "7.0.9"
+          },
+          {
+            "id": "7.1",
+            "first": "7.1",
+            "latest": "7.1.5"
+          },
+          {
+            "id": "7.2",
+            "first": "7.2",
+            "latest": "7.2"
+          }
+        ],
+        "gap": "Only numbered releases published by WordPress.org are recorded. The lifecycle claim covers the explicit end of courtesy backports, which are separate from the official support policy."
+      }
+    },
+    {
+      "id": "zig",
+      "purls": [
+        "pkg:generic/zig"
+      ],
+      "history": {
+        "source": {
+          "url": "https://ziglang.org/download/index.json",
+          "accessedAt": "2026-12-20"
+        },
+        "lines": [
+          {
+            "id": "0.1",
+            "first": "0.1.1",
+            "latest": "0.1.1"
+          },
+          {
+            "id": "0.2",
+            "first": "0.2.0",
+            "latest": "0.2.0"
+          },
+          {
+            "id": "0.3",
+            "first": "0.3.0",
+            "latest": "0.3.0"
+          },
+          {
+            "id": "0.4",
+            "first": "0.4.0",
+            "latest": "0.4.0"
+          },
+          {
+            "id": "0.5",
+            "first": "0.5.0",
+            "latest": "0.5.0"
+          },
+          {
+            "id": "0.6",
+            "first": "0.6.0",
+            "latest": "0.6.0"
+          },
+          {
+            "id": "0.7",
+            "first": "0.7.0",
+            "latest": "0.7.1"
+          },
+          {
+            "id": "0.8",
+            "first": "0.8.0",
+            "latest": "0.8.1"
+          },
+          {
+            "id": "0.9",
+            "first": "0.9.0",
+            "latest": "0.9.1"
+          },
+          {
+            "id": "0.10",
+            "first": "0.10.0",
+            "latest": "0.10.1"
+          },
+          {
+            "id": "0.11",
+            "first": "0.11.0",
+            "latest": "0.11.0"
+          },
+          {
+            "id": "0.12",
+            "first": "0.12.0",
+            "latest": "0.12.1"
+          },
+          {
+            "id": "0.13",
+            "first": "0.13.0",
+            "latest": "0.13.0"
+          },
+          {
+            "id": "0.14",
+            "first": "0.14.0",
+            "latest": "0.14.1"
+          },
+          {
+            "id": "0.15",
+            "first": "0.15.1",
+            "latest": "0.15.2"
+          },
+          {
+            "id": "0.16",
+            "first": "0.16.0",
+            "latest": "0.16.0"
+          },
+          {
+            "id": "0.17",
+            "first": "0.17.0",
+            "latest": "0.17.1"
+          }
+        ],
+        "gap": "The project download index includes release dates and artifacts. Stable publication history supplies no per-version support commitment."
       }
     }
   ]

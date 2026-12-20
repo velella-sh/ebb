@@ -9381,6 +9381,17 @@
     ]
   },
   {
+    "purl": "pkg:generic/lua",
+    "rules": 7,
+    "reasonClass": "rejected-repository-candidate",
+    "reason": "This identity names the Lua interpreter release lines published by Lua.org. LuaRocks packages identify individual Lua modules.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json",
+      "https://www.lua.org/versions.html",
+      "https://www.lua.org/ftp/"
+    ]
+  },
+  {
     "purl": "pkg:generic/mariadb",
     "rules": 4,
     "reasonClass": "rejected-repository-candidate",
@@ -9431,6 +9442,17 @@
       "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json",
       "https://dev.mysql.com/doc/mysql-installation-excerpt/8.0/en/installing-development-tree.html",
       "https://github.com/mysql/mysql-server/tree/mysql-8.0.43"
+    ]
+  },
+  {
+    "purl": "pkg:generic/nixos",
+    "rules": 5,
+    "reasonClass": "rejected-repository-candidate",
+    "reason": "This identity names a stable NixOS distribution channel. Nixpkgs source tags identify the package repository shared by NixOS and other distributions.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json",
+      "https://nixos.org/manual/nixpkgs/stable/#sec-channels",
+      "https://channels.nixos.org/"
     ]
   },
   {
@@ -11053,6 +11075,17 @@
     "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
     "references": [
       "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/perl",
+    "rules": 17,
+    "reasonClass": "rejected-repository-candidate",
+    "reason": "The maintenance policy covers Perl core releases. CPAN module identities and package-manager builds have their own version and maintenance policies.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json",
+      "https://perldoc.perl.org/5.44.0/perlpolicy",
+      "https://www.cpan.org/src/"
     ]
   },
   {

@@ -124,7 +124,7 @@ test("the versioned map covers both rule kinds and dated claims", () => {
     "no-duplicate",
     "successor-valid",
   ];
-  assert.equal(gateVersion, "ebb-gates@31");
+  assert.equal(gateVersion, "ebb-gates@32");
   for (const kind of Object.keys(gateSets) as (keyof typeof gateSets)[]) {
     assert.deepEqual(requiredGates(kind, {}), undated);
     assert.deepEqual(requiredGates(kind, { deadline: at }), [...undated, "date-on-source"]);
@@ -301,6 +301,22 @@ test("Debian package claims require both matching archives and the exact range a
   }
 });
 
+test("developer tool claims bind publisher status, exact range and archive", async () => {
+  const rules = (await loadRegistries("registry")).flatMap(({ registry }) => registry.rules);
+  const { captures } = await readGateEvidence(".");
+  const byUrl = new Map(captures.map((capture) => [capture.url, capture]));
+  const dated = rules.find(({ id }) => id === "infrastructure.unity.end-of-life-2021.3");
+  const undated = rules.find(({ id }) => id === "infrastructure.godot.end-of-life-4.0");
+  if (!dated || !undated) assert.fail("Expected reviewed Unity and Godot rules");
+  assert.equal(vendorFeedClaim(dated, byUrl)?.date, true);
+  assert.equal(vendorFeedClaim({ ...dated, deadline: "2024-10-16" }, byUrl), undefined);
+  const incomplete = new Map(byUrl);
+  incomplete.delete(dated.sources[1]!.archiveUrl!);
+  assert.equal(vendorFeedClaim(dated, incomplete), undefined);
+  assert.equal(vendorFeedClaim(undated, byUrl)?.date, false);
+  assert.equal(vendorFeedClaim({ ...undated, vers: "vers:semver/>=4.6.0|<4.7.0" }, byUrl), undefined);
+});
+
 test("changes to gate logic require a new version and fingerprint", async () => {
   const files = [
     "src/evidence-gates.ts",
@@ -334,6 +350,7 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/importers/ai-models.ts",
     "tools/importers/distros.ts",
     "tools/importers/os-releases.ts",
+    "tools/importers/dev-tools.ts",
     "tools/importers/distro-packages.ts",
     "tools/importers/vendor-lines.ts",
     "tools/importers/vendor-page.ts",
@@ -341,7 +358,8 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/importers/adopt.ts",
   ];
   const digests: Record<string, string> = {
-    "ebb-gates@31": "514e247476faa842bc6dc57c9c1958d429ab274376e68e2590357761a54ec4e3",
+    "ebb-gates@32": "3943d3991545d6c291d32af6bd136183afefc3ac2c6e13586aa66a0d4ddcdd9f",
+    "ebb-gates@31": "0e1d16ff474de027fa657bee65f91a19974b281835ab0ace9a2e80274ca2106e",
     "ebb-gates@30": "7af957eb48445eb97d24f7a0e0e5e833d740dea6c3e13ad975f09170a85e6617",
     "ebb-gates@29": "ea0a5637e8457ac61095462a3734d877b4550acb1b1e3bd9f15232391a774e36",
     "ebb-gates@28": "d9db9fd00b1dd472e22710813a709cc041b400f383bd4e0ea8232348977e9215",

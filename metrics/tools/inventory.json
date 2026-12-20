@@ -1696,6 +1696,13 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/dev-tools.ts",
+      "callers": ["docs/IMPORTERS.md", "tools/rule-checks/machine/vendor-feed.ts"],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/diff.ts",
       "callers": [
         ".github/workflows/importers.yml",
@@ -2686,6 +2693,7 @@
       "path": "tools/importers/registry-text.ts",
       "callers": [
         "tools/importers/actions-archived.ts",
+        "tools/importers/dev-tools.ts",
         "tools/importers/dotnet-2.ts",
         "tools/importers/go-ranked.ts",
         "tools/importers/helm-deprecated.ts",

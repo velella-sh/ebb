@@ -373,7 +373,7 @@ function evaluate(
   let other = 0;
 
   for (const rule of visible) {
-    const bounds = releaseLineFromVers(rule.vers);
+    const bounds = releaseLineFromVers(rule.vers, rule.provenance.importer === "dev-tools");
     if (!bounds || (bounds.id === "*" && (rule.releaseLineDeadlines ?? rule["x-release-line-deadlines"]))) {
       addDatedLines(rule, byLine, asOf);
       residual.push(rule.vers);

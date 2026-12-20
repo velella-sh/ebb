@@ -151,6 +151,416 @@
       "rules": []
     },
     {
+      "purl": "pkg:github/bazelbuild/bazel",
+      "version": "4.2.4",
+      "rules": ["infrastructure.bazel.end-of-life-4"]
+    },
+    {
+      "purl": "pkg:github/bazelbuild/bazel",
+      "version": "5.4.1",
+      "rules": ["infrastructure.bazel.end-of-life-5"]
+    },
+    {
+      "purl": "pkg:github/bazelbuild/bazel",
+      "version": "6.6.0",
+      "rules": ["infrastructure.bazel.end-of-life-6"]
+    },
+    {
+      "purl": "pkg:github/bazelbuild/bazel",
+      "version": "7.7.3",
+      "rules": ["infrastructure.bazel.end-of-life-7"]
+    },
+    {
+      "purl": "pkg:github/bazelbuild/bazel",
+      "version": "8.9.0",
+      "rules": ["infrastructure.bazel.end-of-life-8"]
+    },
+    {
+      "purl": "pkg:github/bazelbuild/bazel",
+      "version": "9.3.3",
+      "rules": ["infrastructure.bazel.end-of-life-9"]
+    },
+    {
+      "purl": "pkg:github/bazelbuild/bazel",
+      "version": "10.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:github/bazelbuild/bazel",
+      "version": "4.0.0",
+      "rules": ["infrastructure.bazel.end-of-life-4"]
+    },
+    {
+      "purl": "pkg:github/bazelbuild/bazel",
+      "version": "5.0.0",
+      "rules": ["infrastructure.bazel.end-of-life-5"]
+    },
+    {
+      "purl": "pkg:github/bazelbuild/bazel",
+      "version": "6.0.0",
+      "rules": ["infrastructure.bazel.end-of-life-6"]
+    },
+    {
+      "purl": "pkg:github/bazelbuild/bazel",
+      "version": "7.0.0",
+      "rules": ["infrastructure.bazel.end-of-life-7"]
+    },
+    {
+      "purl": "pkg:github/bazelbuild/bazel",
+      "version": "8.0.0",
+      "rules": ["infrastructure.bazel.end-of-life-8"]
+    },
+    {
+      "purl": "pkg:github/bazelbuild/bazel",
+      "version": "9.0.0",
+      "rules": ["infrastructure.bazel.end-of-life-9"]
+    },
+    {
+      "purl": "pkg:github/godotengine/godot",
+      "version": "4.0-stable",
+      "rules": ["infrastructure.godot.end-of-life-4.0"]
+    },
+    {
+      "purl": "pkg:github/godotengine/godot",
+      "version": "4.5.2-stable",
+      "rules": ["infrastructure.godot.end-of-life-4.5"]
+    },
+    {
+      "purl": "pkg:github/godotengine/godot",
+      "version": "4.6.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:github/godotengine/godot",
+      "version": "3.6.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:github/godotengine/godot",
+      "version": "1.0.0-stable",
+      "rules": ["infrastructure.godot.end-of-life-1.0"]
+    },
+    {
+      "purl": "pkg:github/godotengine/godot",
+      "version": "1.1.0-stable",
+      "rules": ["infrastructure.godot.end-of-life-1.1"]
+    },
+    {
+      "purl": "pkg:github/godotengine/godot",
+      "version": "2.0.0-stable",
+      "rules": ["infrastructure.godot.end-of-life-2.0"]
+    },
+    {
+      "purl": "pkg:github/godotengine/godot",
+      "version": "2.1.0-stable",
+      "rules": ["infrastructure.godot.end-of-life-2.1"]
+    },
+    {
+      "purl": "pkg:github/godotengine/godot",
+      "version": "3.0.0-stable",
+      "rules": ["infrastructure.godot.end-of-life-3.0"]
+    },
+    {
+      "purl": "pkg:github/godotengine/godot",
+      "version": "3.1.0-stable",
+      "rules": ["infrastructure.godot.end-of-life-3.1"]
+    },
+    {
+      "purl": "pkg:github/godotengine/godot",
+      "version": "3.2.0-stable",
+      "rules": ["infrastructure.godot.end-of-life-3.2"]
+    },
+    {
+      "purl": "pkg:github/godotengine/godot",
+      "version": "3.3.0-stable",
+      "rules": ["infrastructure.godot.end-of-life-3.3"]
+    },
+    {
+      "purl": "pkg:github/godotengine/godot",
+      "version": "3.4.0-stable",
+      "rules": ["infrastructure.godot.end-of-life-3.4"]
+    },
+    {
+      "purl": "pkg:github/godotengine/godot",
+      "version": "3.5.0-stable",
+      "rules": ["infrastructure.godot.end-of-life-3.5"]
+    },
+    {
+      "purl": "pkg:github/godotengine/godot",
+      "version": "4.0.0-stable",
+      "rules": ["infrastructure.godot.end-of-life-4.0"]
+    },
+    {
+      "purl": "pkg:github/godotengine/godot",
+      "version": "4.1.0-stable",
+      "rules": ["infrastructure.godot.end-of-life-4.1"]
+    },
+    {
+      "purl": "pkg:github/godotengine/godot",
+      "version": "4.2.0-stable",
+      "rules": ["infrastructure.godot.end-of-life-4.2"]
+    },
+    {
+      "purl": "pkg:github/godotengine/godot",
+      "version": "4.3.0-stable",
+      "rules": ["infrastructure.godot.end-of-life-4.3"]
+    },
+    {
+      "purl": "pkg:github/godotengine/godot",
+      "version": "4.4.0-stable",
+      "rules": ["infrastructure.godot.end-of-life-4.4"]
+    },
+    {
+      "purl": "pkg:github/godotengine/godot",
+      "version": "4.5.0-stable",
+      "rules": ["infrastructure.godot.end-of-life-4.5"]
+    },
+    {
+      "purl": "pkg:github/julialang/julia",
+      "version": "1.6.7",
+      "rules": ["infrastructure.julia.end-of-life-1.6"]
+    },
+    {
+      "purl": "pkg:github/julialang/julia",
+      "version": "1.10.14",
+      "rules": []
+    },
+    {
+      "purl": "pkg:github/julialang/julia",
+      "version": "1.6.0",
+      "rules": ["infrastructure.julia.end-of-life-1.6"]
+    },
+    {
+      "purl": "pkg:generic/lua",
+      "version": "5.4.9",
+      "rules": ["infrastructure.lua.end-of-life-5.4"]
+    },
+    {
+      "purl": "pkg:generic/lua",
+      "version": "5.5.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/lua",
+      "version": "3.2.0",
+      "rules": ["infrastructure.lua.end-of-life-3.2"]
+    },
+    {
+      "purl": "pkg:generic/lua",
+      "version": "4.0.0",
+      "rules": ["infrastructure.lua.end-of-life-4.0"]
+    },
+    {
+      "purl": "pkg:generic/lua",
+      "version": "5.0.0",
+      "rules": ["infrastructure.lua.end-of-life-5.0"]
+    },
+    {
+      "purl": "pkg:generic/lua",
+      "version": "5.1.0",
+      "rules": ["infrastructure.lua.end-of-life-5.1"]
+    },
+    {
+      "purl": "pkg:generic/lua",
+      "version": "5.2.0",
+      "rules": ["infrastructure.lua.end-of-life-5.2"]
+    },
+    {
+      "purl": "pkg:generic/lua",
+      "version": "5.3.0",
+      "rules": ["infrastructure.lua.end-of-life-5.3"]
+    },
+    {
+      "purl": "pkg:generic/lua",
+      "version": "5.4.0",
+      "rules": ["infrastructure.lua.end-of-life-5.4"]
+    },
+    {
+      "purl": "pkg:generic/nixos",
+      "version": "24.11",
+      "rules": ["infrastructure.nixos.end-of-life-24.11"]
+    },
+    {
+      "purl": "pkg:generic/nixos",
+      "version": "25.05.1",
+      "rules": ["infrastructure.nixos.end-of-life-25.05"]
+    },
+    {
+      "purl": "pkg:generic/nixos",
+      "version": "25.11",
+      "rules": ["infrastructure.nixos.end-of-life-25.11"]
+    },
+    {
+      "purl": "pkg:generic/nixos",
+      "version": "26.05.1",
+      "rules": ["infrastructure.nixos.end-of-life-26.05"]
+    },
+    {
+      "purl": "pkg:generic/nixos",
+      "version": "26.11",
+      "rules": ["infrastructure.nixos.end-of-life-26.11"]
+    },
+    {
+      "purl": "pkg:generic/nixos",
+      "version": "27.05",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/nixos",
+      "version": "25.05",
+      "rules": ["infrastructure.nixos.end-of-life-25.05"]
+    },
+    {
+      "purl": "pkg:generic/nixos",
+      "version": "26.05",
+      "rules": ["infrastructure.nixos.end-of-life-26.05"]
+    },
+    {
+      "purl": "pkg:generic/perl",
+      "version": "5.38.5",
+      "rules": ["infrastructure.perl.end-of-life-5.38"]
+    },
+    {
+      "purl": "pkg:generic/perl",
+      "version": "5.39.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/perl",
+      "version": "5.40.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/perl",
+      "version": "5.44.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/perl",
+      "version": "5.10.0",
+      "rules": ["infrastructure.perl.end-of-life-5.10"]
+    },
+    {
+      "purl": "pkg:generic/perl",
+      "version": "5.12.0",
+      "rules": ["infrastructure.perl.end-of-life-5.12"]
+    },
+    {
+      "purl": "pkg:generic/perl",
+      "version": "5.14.0",
+      "rules": ["infrastructure.perl.end-of-life-5.14"]
+    },
+    {
+      "purl": "pkg:generic/perl",
+      "version": "5.16.0",
+      "rules": ["infrastructure.perl.end-of-life-5.16"]
+    },
+    {
+      "purl": "pkg:generic/perl",
+      "version": "5.18.0",
+      "rules": ["infrastructure.perl.end-of-life-5.18"]
+    },
+    {
+      "purl": "pkg:generic/perl",
+      "version": "5.20.0",
+      "rules": ["infrastructure.perl.end-of-life-5.20"]
+    },
+    {
+      "purl": "pkg:generic/perl",
+      "version": "5.22.0",
+      "rules": ["infrastructure.perl.end-of-life-5.22"]
+    },
+    {
+      "purl": "pkg:generic/perl",
+      "version": "5.24.0",
+      "rules": ["infrastructure.perl.end-of-life-5.24"]
+    },
+    {
+      "purl": "pkg:generic/perl",
+      "version": "5.26.0",
+      "rules": ["infrastructure.perl.end-of-life-5.26"]
+    },
+    {
+      "purl": "pkg:generic/perl",
+      "version": "5.28.0",
+      "rules": ["infrastructure.perl.end-of-life-5.28"]
+    },
+    {
+      "purl": "pkg:generic/perl",
+      "version": "5.30.0",
+      "rules": ["infrastructure.perl.end-of-life-5.30"]
+    },
+    {
+      "purl": "pkg:generic/perl",
+      "version": "5.32.0",
+      "rules": ["infrastructure.perl.end-of-life-5.32"]
+    },
+    {
+      "purl": "pkg:generic/perl",
+      "version": "5.34.0",
+      "rules": ["infrastructure.perl.end-of-life-5.34"]
+    },
+    {
+      "purl": "pkg:generic/perl",
+      "version": "5.36.0",
+      "rules": ["infrastructure.perl.end-of-life-5.36"]
+    },
+    {
+      "purl": "pkg:generic/perl",
+      "version": "5.38.0",
+      "rules": ["infrastructure.perl.end-of-life-5.38"]
+    },
+    {
+      "purl": "pkg:generic/perl",
+      "version": "5.6.0",
+      "rules": ["infrastructure.perl.end-of-life-5.6"]
+    },
+    {
+      "purl": "pkg:generic/perl",
+      "version": "5.8.0",
+      "rules": ["infrastructure.perl.end-of-life-5.8"]
+    },
+    {
+      "purl": "pkg:chocolatey/unity",
+      "version": "2021.3.45f1",
+      "rules": ["infrastructure.unity.end-of-life-2021.3"]
+    },
+    {
+      "purl": "pkg:chocolatey/unity",
+      "version": "2022.3.62f1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:chocolatey/unity",
+      "version": "6000.0.87f1",
+      "rules": ["infrastructure.unity.end-of-life-6000.0"]
+    },
+    {
+      "purl": "pkg:chocolatey/unity",
+      "version": "6000.3.31f1",
+      "rules": ["infrastructure.unity.end-of-life-6000.3"]
+    },
+    {
+      "purl": "pkg:chocolatey/unity",
+      "version": "6000.2.0f1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:chocolatey/unity",
+      "version": "2021.3",
+      "rules": ["infrastructure.unity.end-of-life-2021.3"]
+    },
+    {
+      "purl": "pkg:chocolatey/unity",
+      "version": "6000.0",
+      "rules": ["infrastructure.unity.end-of-life-6000.0"]
+    },
+    {
+      "purl": "pkg:chocolatey/unity",
+      "version": "6000.3",
+      "rules": ["infrastructure.unity.end-of-life-6000.3"]
+    },
+    {
       "purl": "pkg:generic/apache-http-server",
       "version": "2.2.0",
       "rules": ["infrastructure.server.apache-http-server.2.2"]
