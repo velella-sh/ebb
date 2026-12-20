@@ -110,9 +110,11 @@ test("each recorded official source produces one date per configured locator lin
   const { captures } = await readGateEvidence(".");
   const recorded = new Map(captures.map(({ url, body }) => [url, body]));
   const snapshot = async (url: string) => {
-    // The older table fixtures omit retired PHP branches and month-only Cloud Run decommissions.
+    // The older table fixtures omit retired PHP and Temurin branches and month-only Cloud Run decommissions.
     if (
-      (url === "https://www.php.net/eol.php" || url === "https://cloud.google.com/functions/docs/runtime-support") &&
+      (url === "https://www.php.net/eol.php" ||
+        url === "https://adoptium.net/support/" ||
+        url === "https://cloud.google.com/functions/docs/runtime-support") &&
       recorded.has(url)
     )
       return recorded.get(url)!;
