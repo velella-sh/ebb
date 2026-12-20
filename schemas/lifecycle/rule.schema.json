@@ -25,7 +25,8 @@
   },
   "properties": {
     "unmaintainedEvidence": {
-      "$ref": "#/$defs/unmaintainedEvidence"
+      "$ref": "#/$defs/unmaintainedEvidence",
+      "description": "ELF-COMPONENT-05. Observations scoped to versions covered by the rule."
     },
     "id": {
       "type": "string",
@@ -799,14 +800,17 @@
                 "enum": [
                   "repository-archived",
                   "registry-abandoned"
-                ]
+                ],
+                "description": "ELF-COMPONENT-05. Kind of maintenance evidence."
               },
               "confidence": {
-                "const": "confirmed"
+                "const": "confirmed",
+                "description": "ELF-COMPONENT-05. Confidence attached to the signal."
               },
               "observedAt": {
                 "type": "string",
-                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "description": "ELF-COMPONENT-05. UTC day the source was inspected."
               },
               "source": {
                 "type": "object",
@@ -819,29 +823,36 @@
                 "properties": {
                   "title": {
                     "type": "string",
-                    "minLength": 1
+                    "minLength": 1,
+                    "description": "ELF-COMPONENT-05. Source title."
                   },
                   "url": {
                     "type": "string",
-                    "pattern": "^https://\\S+$"
+                    "pattern": "^https://\\S+$",
+                    "description": "ELF-COMPONENT-05. Source url."
                   },
                   "accessedAt": {
                     "type": "string",
-                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "description": "ELF-COMPONENT-05. Source accessedAt."
                   },
                   "archiveUrl": {
                     "type": "string",
-                    "pattern": "^https://\\S+$"
+                    "pattern": "^https://\\S+$",
+                    "description": "ELF-COMPONENT-05. Source archiveUrl."
                   },
                   "archivedAt": {
                     "type": "string",
-                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "description": "ELF-COMPONENT-05. Source archivedAt."
                   },
                   "pointer": {
                     "type": "string",
-                    "pattern": "^/"
+                    "pattern": "^/",
+                    "description": "ELF-COMPONENT-05. Source pointer."
                   }
-                }
+                },
+                "description": "ELF-COMPONENT-05. Authoritative evidence for the signal."
               }
             }
           },
@@ -858,14 +869,17 @@
             ],
             "properties": {
               "kind": {
-                "const": "publication-inactive"
+                "const": "publication-inactive",
+                "description": "ELF-COMPONENT-05. Kind of maintenance evidence."
               },
               "confidence": {
-                "const": "low"
+                "const": "low",
+                "description": "ELF-COMPONENT-05. Confidence attached to the signal."
               },
               "observedAt": {
                 "type": "string",
-                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "description": "ELF-COMPONENT-05. UTC day the source was inspected."
               },
               "source": {
                 "type": "object",
@@ -878,38 +892,47 @@
                 "properties": {
                   "title": {
                     "type": "string",
-                    "minLength": 1
+                    "minLength": 1,
+                    "description": "ELF-COMPONENT-05. Source title."
                   },
                   "url": {
                     "type": "string",
-                    "pattern": "^https://\\S+$"
+                    "pattern": "^https://\\S+$",
+                    "description": "ELF-COMPONENT-05. Source url."
                   },
                   "accessedAt": {
                     "type": "string",
-                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "description": "ELF-COMPONENT-05. Source accessedAt."
                   },
                   "archiveUrl": {
                     "type": "string",
-                    "pattern": "^https://\\S+$"
+                    "pattern": "^https://\\S+$",
+                    "description": "ELF-COMPONENT-05. Source archiveUrl."
                   },
                   "archivedAt": {
                     "type": "string",
-                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                    "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                    "description": "ELF-COMPONENT-05. Source archivedAt."
                   },
                   "pointer": {
                     "type": "string",
-                    "pattern": "^/"
+                    "pattern": "^/",
+                    "description": "ELF-COMPONENT-05. Source pointer."
                   }
-                }
+                },
+                "description": "ELF-COMPONENT-05. Authoritative evidence for the signal."
               },
               "lastPublishedAt": {
                 "type": "string",
-                "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+                "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+                "description": "ELF-COMPONENT-06. UTC day of the latest publication."
               },
               "thresholdDays": {
                 "type": "integer",
                 "minimum": 1,
-                "maximum": 9007199254740991
+                "maximum": 9007199254740991,
+                "description": "ELF-COMPONENT-06. Minimum age in UTC days at observation."
               }
             }
           }

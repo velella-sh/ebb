@@ -2,7 +2,6 @@ import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
-import type { EvidenceSource } from "../../src/domain.js";
 import { purlIdentity } from "../../src/purl.js";
 import { isIsoDate, type RegistryV2, validateRegistryV2 } from "../../src/registry.js";
 import { publicationAge, type UnmaintainedEvidence, type UnmaintainedPackage } from "../../src/data/unmaintained.js";
@@ -56,7 +55,7 @@ export function normalizeObservations(capture: UnmaintainedCapture) {
     seen.add(purl);
     const evidence: UnmaintainedEvidence[] = [];
     for (const check of checks) {
-      const source: EvidenceSource = { title: check.title, url: check.url, accessedAt: observedAt };
+      const source = { title: check.title, url: check.url, accessedAt: observedAt };
       const explicit = (kind: "registry-abandoned" | "repository-archived") =>
         evidence.push({ kind, confidence: "confirmed", observedAt, source });
       const missing = (reason: string) => unavailable.push({ purl, url: check.url, reason });

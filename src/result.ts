@@ -148,7 +148,9 @@ export interface Result {
    * @experimental
    */
   coverage?: "none";
-  /** Observations about maintenance, independent of the lifecycle verdict. */
+  /** Observations about maintenance, independent of the lifecycle verdict.
+   * @experimental
+   */
   unmaintainedEvidence?: UnmaintainedEvidence[];
 }
 

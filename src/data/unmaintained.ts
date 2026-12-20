@@ -4,7 +4,7 @@ import type { RegistryV2Rule } from "../registry.js";
 /** Evidence of maintenance status observed at an identified source. */
 export type UnmaintainedEvidence = {
   observedAt: string;
-  source: EvidenceSource;
+  source: EvidenceSource & { accessedAt: string };
 } & (
   | { kind: "repository-archived" | "registry-abandoned"; confidence: "confirmed" }
   | { kind: "publication-inactive"; confidence: "low"; lastPublishedAt: string; thresholdDays: number }
@@ -40,7 +40,7 @@ export const loadedUnmaintained = new Map<string, readonly UnmaintainedPackage[]
 /** @internal Merge package-wide observations with signals on matching rules. */
 export function checkUnmaintained(
   evidence: readonly UnmaintainedEvidence[] = [],
-  rules: readonly RegistryV2Rule[],
+  rules: readonly Pick<RegistryV2Rule, "unmaintainedEvidence">[],
   asOf?: string,
 ) {
   return visibleUnmaintained([...evidence, ...rules.flatMap((rule) => rule.unmaintainedEvidence ?? [])], asOf);

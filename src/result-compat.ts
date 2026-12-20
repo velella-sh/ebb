@@ -3,10 +3,11 @@
  * to the stable v1 {@link Result} model (#119).
  */
 
-import { orderMatches } from "./check.js";
+import { checkCandidates, orderMatches } from "./check.js";
 import { BUNDLED_ECOSYSTEMS } from "./data-bundle.js";
 import { type ActiveData, getActiveDataSync } from "./data-source.js";
 import type { ReplacementItem } from "./domain.js";
+import { checkUnmaintained, type UnmaintainedEvidence } from "./data/unmaintained.js";
 import { EbbError } from "./errors.js";
 import type { LookupFinding, LookupResult } from "./lookup.js";
 import { genericRuleAlias } from "./purl-alias.js";
@@ -38,6 +39,7 @@ interface ActiveRuleMeta extends Pick<ResultMatch, "noSuccessor" | "migration" |
   datePrecision?: "day" | "month";
   confidence?: RuleConfidence;
   replacements?: ReplacementItem[];
+  unmaintainedEvidence?: UnmaintainedEvidence[];
 }
 
 let ruleMetaById: Map<string, ActiveRuleMeta> | undefined;
@@ -68,6 +70,7 @@ function activeRuleMeta(): Map<string, ActiveRuleMeta> {
       if (rule.noSuccessor) meta.noSuccessor = rule.noSuccessor;
       if (rule.migration) meta.migration = rule.migration;
       if (rule.requires) meta.requires = rule.requires;
+      if (rule.unmaintainedEvidence) meta.unmaintainedEvidence = rule.unmaintainedEvidence;
       map.set(rule.id, meta);
       order += 1;
     }
@@ -169,6 +172,11 @@ export function fromLookupProduct(old: LookupResult, asOf?: string): Result {
 
   return {
     schemaVersion: RESULT_SCHEMA_VERSION,
+    ...checkUnmaintained(
+      checkCandidates(old.product.purl).evidence,
+      entries.map(({ meta }) => meta),
+      asOf,
+    ),
     status,
     matches,
     version,

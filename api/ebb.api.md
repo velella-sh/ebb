@@ -514,7 +514,9 @@ export interface ToICalOptions {
 // @public
 export type UnmaintainedEvidence = {
     observedAt: string;
-    source: EvidenceSource;
+    source: EvidenceSource & {
+        accessedAt: string;
+    };
 } & ({
     kind: "repository-archived" | "registry-abandoned";
     confidence: "confirmed";

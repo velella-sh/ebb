@@ -24,6 +24,7 @@ Stability tags on `CheckResult` and `CheckMatch` match the JSDoc annotations in 
 | `asOf` | `string` (optional) | `@experimental` | The day `daysLeft` is measured from (`YYYY-MM-DD`), when supplied. Omitted for the two-argument call. |
 | `extendedSupportUntil` | `string` (optional) | `@experimental` | Date (`YYYY-MM-DD`) when extended or commercial support ends, when the component has extended support. |
 | `coverage` | `"none"` (optional) | `@experimental` | `"none"` when no rule is known for the component identity at any version, so `"ok"` is missing coverage and not evidence of support. Omitted when the component has rules. |
+| `unmaintainedEvidence` | `UnmaintainedEvidence[]` (optional) | `@experimental` | Source-backed maintenance observations for this package. |
 
 ### `CheckMatch`
 
@@ -232,6 +233,28 @@ Example:
 
 ```json
 "none"
+```
+
+### `unmaintainedEvidence`
+
+- **Stability:** `@experimental`
+- **Meaning:** Source-backed maintenance observations available by the query date, including the confidence and the source for each one.
+
+```json
+[
+  {
+    "kind": "publication-inactive",
+    "confidence": "low",
+    "observedAt": "2026-12-20",
+    "source": {
+      "title": "PyPI Simple API project status and uploads",
+      "url": "https://pypi.org/simple/peppercorn/",
+      "accessedAt": "2026-12-20"
+    },
+    "lastPublishedAt": "2018-08-24",
+    "thresholdDays": 730
+  }
+]
 ```
 
 ## Field reference: `CheckMatch`
