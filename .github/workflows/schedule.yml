@@ -259,3 +259,29 @@ jobs:
       pull-requests: write
     uses: ./.github/workflows/helm-selection.yml
     secrets: inherit
+
+  osv-lines:
+    if: github.event.schedule == '17 5 * * 1' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - name: Refresh and replay Go standard library advisory observations
+        run: |
+          npm run build --silent
+          node dist/tools/importers/osv-lines.js
+          node_modules/.bin/biome format --write src/data/osv-lines.ts
+          npm run build --silent
+          node --test dist/tests/importers/osv-lines.test.js dist/tests/packed-runtime-lines.test.js
+      - name: Propose the weekly observation
+        env:
+          EBB_AUTOMATION_TOKEN: ${{ secrets.EBB_DATA_AUTOMATION_TOKEN }}
+        run: |
+          echo 'Refresh Go standard library advisory counts from OSV.' > "$RUNNER_TEMP/osv-lines.md"
+          bash tools/safety/publish-refresh.sh osv-lines "$RUNNER_TEMP/osv-lines.md"

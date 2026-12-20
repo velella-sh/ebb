@@ -33,6 +33,20 @@ export type ResultEvent = Exclude<ResultStatus, "ok">;
  */
 export interface ResultMatch {
   /**
+   * Post-support OSV advisory IDs with no recorded same-line fix. Absent for unknown coverage.
+   * @experimental
+   */
+  unpatchedAfterEol?: {
+    /** Number of distinct advisory IDs. */
+    count: number;
+    /** UTC day of the package observation. */
+    observedAt: string;
+    /** Attribution for the advisory feed. */
+    source: string;
+    /** Public OSV records for the release line. */
+    advisories: Array<{ id: string; url: string }>;
+  };
+  /**
    * Id of the matching registry rule.
    * @stable
    */

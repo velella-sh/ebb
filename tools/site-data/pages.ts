@@ -1,3 +1,4 @@
+import { unpatchedAfterEol } from "../../src/unpatched.js";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -143,6 +144,10 @@ export async function writeSitePages(options: {
     if (line.ruleId && !rule) throw new Error(`Missing rule ${line.ruleId} from release line ${line.id}.`);
     const rawRule = rulesById.get(line.ruleId);
     const date = displayedDate(line.endDate, rawRule);
+    const osv =
+      rawRule && line.status === "ended" && line.vers === rawRule.vers && line.endDate === rawRule.deadline
+        ? unpatchedAfterEol(rawRule, asOf)
+        : undefined;
     const eligible = component.rules.flatMap((id) => {
       const record = rulesById.get(id);
       return record === undefined ? [] : [record];
@@ -181,7 +186,9 @@ export async function writeSitePages(options: {
       extendedSupport: supportDate(extended),
       replacement: replacement || "No published replacement",
       ruleId: line.ruleId || null,
+      ...(osv && { unpatchedCount: osv.count, osvObservedAt: osv.observedAt, osvSource: osv.source }),
       claims: {
+        ...(osv && { unpatchedCount: osv.advisories.map(({ id, url }) => ({ id, title: id, url })) }),
         deadline: sourcesOf(rule),
         ruleId: rule ? [ruleLink(rule), ...sourcesOf(rule)] : [],
         lifecycleDate: sourcesOf(rule),

@@ -52,6 +52,29 @@
         "date": {
           "oneOf": [{ "$ref": "#/$defs/date" }, { "type": "null" }]
         },
+        "unpatchedAfterEol": {
+          "type": "object",
+          "required": ["count", "observedAt", "source", "advisories"],
+          "additionalProperties": false,
+          "properties": {
+            "count": { "type": "integer", "minimum": 0 },
+            "observedAt": { "$ref": "#/$defs/date" },
+            "source": { "$ref": "#/$defs/nonEmpty" },
+            "advisories": {
+              "type": "array",
+              "uniqueItems": true,
+              "items": {
+                "type": "object",
+                "required": ["id", "url"],
+                "additionalProperties": false,
+                "properties": {
+                  "id": { "$ref": "#/$defs/nonEmpty" },
+                  "url": { "type": "string", "pattern": "^https://osv[.]dev/vulnerability/[a-zA-Z0-9_-]+$" }
+                }
+              }
+            }
+          }
+        },
         "datePrecision": {
           "description": "Vendor announcement precision. month when the rule carries x-*.endOfLifeMonth.",
           "enum": ["day", "month"]

@@ -400,6 +400,23 @@ test("signed site data verifies the pinned bundle, builds deterministic records 
   assert.equal(line.deadline, match.date);
   assert.equal(line.claims.deadline[0].url, match.sources[0].url);
 
+  if (htmlDir) {
+    const listing = await readFile(join(htmlDir, "unpatched-after-eol/index.html"), "utf8");
+    for (const page of sortedReleaseLines) {
+      const link = `href="/ebb/release-lines/${page.slug}/"`;
+      if (page.unpatchedCount === undefined) {
+        assert.ok(!listing.includes(link));
+        continue;
+      }
+      const row = listing.split("</tr>").find((row) => row.includes(link));
+      assert.ok(row?.includes(`>${page.unpatchedCount}</td>`));
+      const html = await readFile(join(htmlDir, "release-lines", page.slug, "index.html"), "utf8");
+      assert.ok(html.includes(page.osvSource));
+      assert.equal(page.claims.unpatchedCount.length, page.unpatchedCount);
+      for (const claim of page.claims.unpatchedCount) assert.ok(html.includes(`href="${claim.url}"`));
+    }
+  }
+
   const readiness = JSON.parse(await readFile(join(first, "readiness.json"), "utf8")) as ReturnType<
     typeof readinessPages
   >;

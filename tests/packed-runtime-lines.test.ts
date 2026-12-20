@@ -4,6 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, it } from "node:test";
+import { osvLines } from "../src/data/osv-lines.js";
 import { packageTarball } from "./package-tarball.js";
 
 const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
@@ -81,6 +82,8 @@ const jvm = {
 };
 
 console.log(JSON.stringify({
+  osv: ${JSON.stringify(osvLines.map((row) => row.vers.split(">=")[1]!.split("|")[0]))}.map(version=>check("pkg:generic/golang",version).matches[0].unpatchedAfterEol),
+  unknown:check("pkg:generic/golang","1.20.1").matches[0].unpatchedAfterEol,
   jvm,
   services: ${JSON.stringify(services)}.map(([name,version,date]) =>
     check("pkg:generic/"+name,version,{asOf}).matches.find(m=>m.date===date)?.ruleId),
@@ -117,6 +120,17 @@ describe("packed package exposes runtime release lines", () => {
       const out = JSON.parse(
         execFileSync(process.execPath, ["consumer.mjs"], { cwd: app, encoding: "utf8" }),
       ) as Record<string, any>;
+
+      assert.deepEqual(
+        out.osv,
+        osvLines.map(({ ids, observedAt }) => ({
+          count: ids.length,
+          observedAt,
+          source: "Go Vulnerability Database via OSV",
+          advisories: ids.map((id) => ({ id, url: "https://osv.dev/vulnerability/" + id })),
+        })),
+      );
+      assert.ok(!("unknown" in out));
 
       const upcoming = (format: string) =>
         execFileSync(

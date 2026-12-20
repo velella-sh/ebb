@@ -38,3 +38,13 @@ record:
 
 :evidence[ruleId]
 :::
+
+:::if{field=osvObservedAt}
+## Advisories after end of support
+
+**:field[unpatchedCount]** advisories published after support ended have no documented fix on this line. Source: :field[osvSource], checked on :field[osvObservedAt].
+
+:evidence[unpatchedCount]
+
+[Compare measured lines and review coverage](/unpatched-after-eol/)
+:::
