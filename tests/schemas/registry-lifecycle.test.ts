@@ -32,6 +32,7 @@ test("every rule document and component table validates against its lifecycle sc
     "ebb.compat.v1": "runtime-support",
     "ebb.image-variants.v1": "image-variants",
     "ebb.codenames.v1": "codenames",
+    "ebb.release-history.v1": "release-history",
     "ebb.release-metadata.v1": "release-metadata",
     "ebb.prediction.v1": "prediction",
   };
@@ -62,6 +63,7 @@ test("all stable schema references compile and the shipped bundle format validat
     "document.schema.json",
     "image-variants.schema.json",
     "prediction.schema.json",
+    "release-history.schema.json",
     "release-metadata.schema.json",
     "rule.schema.json",
     "runtime-support.schema.json",

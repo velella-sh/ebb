@@ -64,9 +64,13 @@
           "type": "object", "required": ["id", "vers", "status", "endDate", "ruleId", "event"],
           "properties": {
             "id": { "type": "string" }, "vers": { "type": "string" }, "status": { "type": "string" },
-            "endDate": { "$ref": "#/$defs/nullableString" }, "ruleId": { "type": "string" }, "event": { "type": "string" }
+            "endDate": { "$ref": "#/$defs/nullableString" }, "ruleId": { "type": "string" }, "event": { "type": "string" },
+            "latest": { "$ref": "release-history.v1.schema.json#/$defs/version" }
           }
         } },
+        "history": { "$ref": "release-history.v1.schema.json#/$defs/history" },
+        "versionCommand": { "$ref": "release-history.v1.schema.json#/$defs/versionCommand" },
+        "versionCommandSource": { "$ref": "release-history.v1.schema.json#/$defs/source" },
         "predicted": { "type": "array", "items": { "type": "object" } }
       }
     },

@@ -21,7 +21,7 @@ function validateJson(schema: AnySchema, value: unknown, label: string): void {
 }
 
 test("every CLI command with JSON output validates against its named schema", () => {
-  for (const name of ["result.v1", "rule.v2", "cli-output.v1"]) {
+  for (const name of ["result.v1", "rule.v2", "release-metadata.v1", "release-history.v1", "cli-output.v1"]) {
     ajv.addSchema(JSON.parse(readFileSync(`schemas/${name}.schema.json`, "utf8")));
   }
   const schemaUrl = (reference: string) => {

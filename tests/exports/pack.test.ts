@@ -75,6 +75,9 @@ test("every exported entry point installs and loads cleanly from a packed tarbal
 
     const verifyScript = join(appDir, "verify.mjs");
     const imageVectors = JSON.parse(await readFile(join(repoRoot, "conformance/vectors/image-variants.json"), "utf8"));
+    const historyVectors = JSON.parse(
+      await readFile(join(repoRoot, "tests/release-lines/history-vectors.json"), "utf8"),
+    );
     const releaseVectors = JSON.parse(await readFile(join(repoRoot, "tests/release-metadata/vectors.json"), "utf8"));
     const infrastructureCases = JSON.parse(await readFile(join(repoRoot, "cases/infrastructure.json"), "utf8")).cases;
     await writeFile(
@@ -90,6 +93,29 @@ globalThis.fetch = offline;
 Socket.prototype.connect = offline;
 const require = createRequire(import.meta.url);
 assert.throws(() => require("@velella/ebb"), /ESM-only/);
+
+const { lookupProduct } = await import("@velella/ebb/lookup");
+for (const vector of ${JSON.stringify(historyVectors)}) {
+  const versions = JSON.parse(execFileSync(process.execPath, [
+    "node_modules/@velella/ebb/dist/src/bin.js", "versions", vector.purl, "--as-of", vector.asOf, "--json",
+  ], { encoding: "utf8" }));
+  assert.equal(versions.versionCommand, vector.versionCommand, vector.name);
+  if (vector.lines) {
+    const lookup = await lookupProduct(vector.purl);
+    assert.deepEqual(lookup.history, versions.history, vector.name);
+    assert.equal(lookup.versionCommand, vector.versionCommand, vector.name);
+    for (const line of vector.lines) {
+      assert.deepEqual(versions.history.lines.find(({ id }) => id === line.id), line, vector.name);
+      const lifecycleLine = versions.lines.find(({ id }) => id === line.id);
+      if (lifecycleLine) assert.equal(lifecycleLine.latest, line.latest);
+    }
+  } else assert.equal(versions.history, undefined, vector.name);
+}
+const versionsText = execFileSync(process.execPath, [
+  "node_modules/@velella/ebb/dist/src/bin.js", "versions", "pkg:gem/rails", "--as-of", "2026-12-20",
+], { encoding: "utf8" });
+assert.ok(versionsText.includes("0.5  0.5.0  0.5.7"));
+assert.ok(versionsText.includes("Installed version: rails --version"));
 
 const root = await import("@velella/ebb");
 assert.deepEqual(Object.keys(root).sort(), [

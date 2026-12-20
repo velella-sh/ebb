@@ -2647,6 +2647,13 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/release-history.ts",
+      "callers": ["docs/formats/release-history.v1.md", "tests/release-lines/history.test.ts"],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/release-metadata.ts",
       "callers": [
         "docs/formats/release-metadata.v1.md",

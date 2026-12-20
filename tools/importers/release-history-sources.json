@@ -1,0 +1,535 @@
+{
+  "amazon-cdk": {
+    "majorFrom": 1,
+    "captures": [
+      {
+        "file": "npm-aws-cdk.raw",
+        "url": "https://registry.npmjs.org/aws-cdk",
+        "kind": "npm"
+      }
+    ],
+    "exclude": ["0.0.0", "3.0.0"],
+    "gap": "The npm archive describes the AWS CDK CLI package. The deprecated placeholder and the version npm marks as accidentally published are excluded."
+  },
+  "angular": {
+    "majorFrom": 2,
+    "captures": [
+      {
+        "file": "npm-_angular_core.raw",
+        "url": "https://registry.npmjs.org/%40angular%2Fcore",
+        "kind": "npm"
+      }
+    ],
+    "gap": "AngularJS is a separate product. The Angular npm package begins with major version 2."
+  },
+  "apache-couchdb": {
+    "captures": [
+      {
+        "file": "apache-couchdb.tags",
+        "git": "apache/couchdb",
+        "pattern": "^v?(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)$"
+      }
+    ]
+  },
+  "bootstrap": {
+    "majorFrom": 1,
+    "captures": [
+      {
+        "file": "npm-bootstrap.raw",
+        "url": "https://registry.npmjs.org/bootstrap",
+        "kind": "npm"
+      },
+      {
+        "file": "bootstrap.tags",
+        "git": "twbs/bootstrap",
+        "pattern": "^v?(\\d+(?:\\.\\d+){1,3})$"
+      }
+    ],
+    "gap": "The npm publication history begins after Bootstrap's first source tags."
+  },
+  "bun": {
+    "captures": [
+      {
+        "file": "bun.tags",
+        "git": "oven-sh/bun",
+        "pattern": "^bun-v(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)$"
+      }
+    ],
+    "gap": "The versioned Bun releases exclude repository tags for early development builds.",
+    "versionCommand": {
+      "command": "bun --version",
+      "url": "https://bun.com/docs/installation"
+    }
+  },
+  "caddy": {
+    "majorFrom": 1,
+    "captures": [
+      {
+        "file": "caddy.tags",
+        "git": "caddyserver/caddy",
+        "pattern": "^v?(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)$"
+      }
+    ],
+    "versionCommand": {
+      "command": "caddy version",
+      "url": "https://caddyserver.com/docs/command-line#caddy-version"
+    }
+  },
+  "clickhouse": {
+    "captures": [
+      {
+        "file": "clickhouse.tags",
+        "git": "ClickHouse/ClickHouse",
+        "pattern": "^v(\\d+(?:\\.\\d+){1,3})-(?:stable|lts)$"
+      }
+    ],
+    "gap": "The upstream archive uses other tag forms for testing and unusual builds; only stable and LTS tags are included."
+  },
+  "couchbase-server": {
+    "captures": [
+      {
+        "file": "couchbase-manifest.raw",
+        "url": "https://api.github.com/repos/couchbase/manifest/git/trees/17fa52292e9ac3ed374c79709ce985e2c5ccad0e?recursive=1",
+        "reference": "https://github.com/couchbase/manifest/tree/17fa52292e9ac3ed374c79709ce985e2c5ccad0e/released/couchbase-server",
+        "kind": "git-tree",
+        "pattern": "^released/couchbase-server/(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)(?:-(?:linux|macosx|windows))?\\.xml$"
+      },
+      {
+        "file": "couchbase-8.0.raw",
+        "url": "https://docs.couchbase.com/server/8.0/release-notes/relnotes.html",
+        "pattern": "</a>Release (8\\.0\\.\\d+)\\b"
+      },
+      {
+        "file": "couchbase-7.6.raw",
+        "url": "https://docs.couchbase.com/server/7.6/release-notes/relnotes.html",
+        "pattern": "</a>Release (7\\.6\\.\\d+)\\b"
+      },
+      {
+        "file": "couchbase-7.2.raw",
+        "url": "https://docs.couchbase.com/server/7.2/release-notes/relnotes.html",
+        "pattern": "</a>Release (7\\.2\\.\\d+)\\b"
+      }
+    ],
+    "gap": "The released manifest tree starts at 1.6.5. Some early platform-specific packages and patches are missing from the surviving archive."
+  },
+  "deno": {
+    "captures": [
+      {
+        "file": "deno.tags",
+        "git": "denoland/deno",
+        "pattern": "^v?(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)$"
+      }
+    ],
+    "versionCommand": {
+      "command": "deno --version",
+      "url": "https://docs.deno.com/runtime/getting_started/installation/"
+    }
+  },
+  "django": {
+    "captures": [
+      {
+        "file": "django.tags",
+        "git": "django/django",
+        "pattern": "^(\\d+(?:\\.\\d+){1,3})$"
+      }
+    ],
+    "gap": "Pre-1.0 development tags are outside the final-release archive.",
+    "versionCommand": {
+      "command": "python -m django --version",
+      "url": "https://docs.djangoproject.com/en/dev/ref/django-admin/#cmdoption-version"
+    }
+  },
+  "dotnet": {
+    "captures": [
+      {
+        "file": "dotnet.raw",
+        "url": "https://builds.dotnet.microsoft.com/dotnet/release-metadata/releases-index.json",
+        "kind": "dotnet"
+      }
+    ],
+    "gap": "Microsoft's .NET Core/.NET index excludes .NET Framework.",
+    "versionCommand": {
+      "command": "dotnet --list-runtimes",
+      "url": "https://learn.microsoft.com/dotnet/core/tools/dotnet"
+    }
+  },
+  "drupal": {
+    "captures": [
+      {
+        "file": "drupal.tags",
+        "git": "drupal/drupal",
+        "pattern": "^(\\d+(?:\\.\\d+){1,3})$"
+      }
+    ]
+  },
+  "elixir": {
+    "captures": [
+      {
+        "file": "elixir.tags",
+        "git": "elixir-lang/elixir",
+        "pattern": "^v?(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)$"
+      }
+    ]
+  },
+  "eslint": {
+    "majorFrom": 1,
+    "captures": [
+      {
+        "file": "npm-eslint.raw",
+        "url": "https://registry.npmjs.org/eslint",
+        "kind": "npm"
+      }
+    ]
+  },
+  "express": {
+    "majorFrom": 1,
+    "captures": [
+      {
+        "file": "npm-express.raw",
+        "url": "https://registry.npmjs.org/express",
+        "kind": "npm"
+      }
+    ]
+  },
+  "go": {
+    "captures": [
+      {
+        "file": "go-history.raw",
+        "url": "https://go.dev/doc/devel/release",
+        "pattern": "id=\"go(1(?:\\.\\d+){0,2})\""
+      }
+    ],
+    "versionCommand": {
+      "command": "go version",
+      "url": "https://go.dev/doc/manage-install"
+    }
+  },
+  "hibernate-orm": {
+    "captures": [
+      {
+        "file": "hibernate-orm.tags",
+        "git": "hibernate/hibernate-orm",
+        "pattern": "^(\\d+\\.\\d+\\.\\d+(?:\\.Final)?)$"
+      }
+    ],
+    "gap": "The upstream Git archive starts at 3.6. Earlier distributions may exist outside that archive."
+  },
+  "jquery": {
+    "majorFrom": 1,
+    "captures": [
+      {
+        "file": "npm-jquery.raw",
+        "url": "https://registry.npmjs.org/jquery",
+        "kind": "npm"
+      },
+      {
+        "file": "jquery.tags",
+        "git": "jquery/jquery",
+        "pattern": "^(\\d+(?:\\.\\d+){1,3})$"
+      }
+    ],
+    "gap": "Early jQuery versions predate npm; the publisher's tag archive supplements npm."
+  },
+  "kubernetes": {
+    "captures": [
+      {
+        "file": "kubernetes.tags",
+        "git": "kubernetes/kubernetes",
+        "pattern": "^v?(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)$"
+      }
+    ]
+  },
+  "laravel": {
+    "majorFrom": 6,
+    "captures": [
+      {
+        "file": "laravel.tags",
+        "git": "laravel/framework",
+        "pattern": "^v?(\\d+(?:\\.\\d+){1,3})$"
+      },
+      {
+        "file": "laravel-early.tags",
+        "git": "laravel/laravel",
+        "pattern": "^v([123]\\.\\d+\\.\\d+)$"
+      }
+    ],
+    "gap": "Laravel 1 and 2 precede the surviving version tags reviewed here.",
+    "versionCommand": {
+      "command": "php artisan --version",
+      "url": "https://laravel.com/framework/docs/5.0/artisan"
+    }
+  },
+  "log4j": {
+    "captures": [
+      {
+        "file": "log4j-archive.raw",
+        "url": "https://archive.apache.org/dist/logging/log4j/",
+        "pattern": "href=\"(1\\.[0-2]\\.\\d+)/\""
+      }
+    ],
+    "gap": "This PURL represents the legacy Log4j 1.x artifact. Log4j 2 uses other identities."
+  },
+  "mariadb": {
+    "captures": [
+      {
+        "file": "mariadb.tags",
+        "git": "MariaDB/server",
+        "pattern": "^mariadb-(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)(?:-ga)?$"
+      }
+    ]
+  },
+  "mongodb": {
+    "captures": [
+      {
+        "file": "mongodb.tags",
+        "git": "mongodb/mongo",
+        "pattern": "^r?(\\d+\\.\\d+\\.\\d+)$"
+      }
+    ],
+    "gap": "The source tags are the surviving numbered server releases. Preview and release-candidate tags are excluded.",
+    "versionCommand": {
+      "command": "mongod --version",
+      "url": "https://www.mongodb.com/docs/manual/administration/install-community-linux/?linux-distro=ubuntu&linux-method=pkg"
+    }
+  },
+  "mysql": {
+    "captures": [
+      {
+        "file": "mysql.tags",
+        "git": "mysql/mysql-server",
+        "pattern": "^mysql-(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)$"
+      }
+    ],
+    "gap": "Older MySQL series contain prerelease and branch tags alongside release tags. Only the matching server version tags are represented."
+  },
+  "nextjs": {
+    "majorFrom": 1,
+    "captures": [
+      {
+        "file": "nextjs.tags",
+        "git": "vercel/next.js",
+        "pattern": "^v?(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)$"
+      }
+    ]
+  },
+  "nodejs": {
+    "majorFrom": 1,
+    "captures": [
+      {
+        "file": "node.raw",
+        "url": "https://nodejs.org/dist/index.json",
+        "kind": "node"
+      },
+      {
+        "file": "node.tags",
+        "git": "nodejs/node",
+        "pattern": "^v(0\\.\\d+\\.\\d+)$"
+      }
+    ],
+    "gap": "The early Node.js tags supplement the distribution archive; the separate io.js releases are excluded.",
+    "versionCommand": {
+      "command": "node --version",
+      "url": "https://nodejs.org/api/cli.html#-v---version"
+    }
+  },
+  "nuxt": {
+    "majorFrom": 1,
+    "captures": [
+      {
+        "file": "npm-nuxt.raw",
+        "url": "https://registry.npmjs.org/nuxt",
+        "kind": "npm"
+      }
+    ]
+  },
+  "php": {
+    "captures": [
+      {
+        "file": "php.tags",
+        "git": "php/php-src",
+        "pattern": "^php-(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)$"
+      }
+    ],
+    "gap": "The PHP source repository does not supply a uniform stable version inventory for the earliest PHP generations.",
+    "versionCommand": {
+      "command": "php --version",
+      "url": "https://www.php.net/commandline.options"
+    }
+  },
+  "phpmyadmin": {
+    "captures": [
+      {
+        "file": "phpmyadmin.tags",
+        "git": "phpmyadmin/phpmyadmin",
+        "pattern": "^(?:RELEASE_)?(\\d+[._]\\d+[._]\\d+(?:[._]\\d+)?)$"
+      }
+    ],
+    "gap": "The source archive starts with the surviving 2.x tags."
+  },
+  "postgresql": {
+    "majorFrom": 10,
+    "captures": [
+      {
+        "file": "postgresql.raw",
+        "url": "https://ftp.postgresql.org/pub/source/",
+        "pattern": "href=\"v(\\d+(?:\\.\\d+){1,3})/\""
+      }
+    ],
+    "gap": "The source archive includes early Postgres95 releases and may omit intervening patches.",
+    "versionCommand": {
+      "command": "postgres --version",
+      "url": "https://www.postgresql.org/docs/17/bug-reporting.html"
+    }
+  },
+  "powershell": {
+    "captures": [
+      {
+        "file": "powershell.tags",
+        "git": "PowerShell/PowerShell",
+        "pattern": "^v?(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)$"
+      }
+    ],
+    "gap": "The PowerShell project archive excludes Windows PowerShell 1\u20135.1."
+  },
+  "protractor": {
+    "majorFrom": 1,
+    "captures": [
+      {
+        "file": "npm-protractor.raw",
+        "url": "https://registry.npmjs.org/protractor",
+        "kind": "npm"
+      }
+    ],
+    "exclude": ["0.0.0"],
+    "gap": "The package manifest for 0.0.0 identifies it as BlockingProxy. The release archive excludes that publication."
+  },
+  "python": {
+    "captures": [
+      {
+        "file": "python.tags",
+        "git": "python/cpython",
+        "pattern": "^v(\\d+(?:\\.\\d+){1,3})$"
+      },
+      {
+        "file": "python-source.raw",
+        "url": "https://www.python.org/ftp/python/src/",
+        "pattern": "href=\"[Pp]ython-?(\\d+(?:\\.\\d+){1,3})\\.tar\\.gz\""
+      }
+    ],
+    "gap": "Python's surviving early tarballs and migration tags do not establish every intervening patch.",
+    "versionCommand": {
+      "command": "python --version",
+      "url": "https://docs.python.org/3/using/cmdline.html#cmdoption-version"
+    }
+  },
+  "rails": {
+    "captures": [
+      {
+        "file": "rails.tags",
+        "git": "rails/rails",
+        "pattern": "^v?(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)$"
+      },
+      {
+        "file": "rails.raw",
+        "url": "https://rubygems.org/api/v1/versions/rails.json",
+        "kind": "rubygems"
+      }
+    ],
+    "versionCommand": {
+      "command": "rails --version",
+      "url": "https://guides.rubyonrails.org/getting_started.html"
+    }
+  },
+  "react-native": {
+    "captures": [
+      {
+        "file": "npm-react-native.raw",
+        "url": "https://registry.npmjs.org/react-native",
+        "kind": "npm"
+      }
+    ],
+    "gap": "The npm release list excludes the version the publisher explicitly marks as accidentally published.",
+    "exclude": ["1000.0.0"]
+  },
+  "redis": {
+    "majorFrom": 7,
+    "captures": [
+      {
+        "file": "redis.tags",
+        "git": "redis/redis",
+        "pattern": "^(?:v)?(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)(?:-stable)?$"
+      }
+    ],
+    "gap": "The tagged archive does not enumerate every early Redis release."
+  },
+  "ruby": {
+    "captures": [
+      {
+        "file": "ruby.raw",
+        "url": "https://www.ruby-lang.org/en/downloads/releases/",
+        "pattern": "<td>Ruby (\\d+(?:\\.\\d+){1,3})</td>"
+      },
+      {
+        "file": "ruby-index.raw",
+        "url": "https://cache.ruby-lang.org/pub/ruby/index.txt",
+        "pattern": "ruby-((?:0\\.95|[1-9]\\.\\d+(?:\\.\\d+){0,2}))\\.tar\\.gz\\b"
+      }
+    ],
+    "gap": "Early archives include date-suffixed and development releases. The numeric stable archive does not establish a complete patch history before Ruby 1.2.",
+    "versionCommand": {
+      "command": "ruby -v",
+      "url": "https://www.ruby-lang.org/en/documentation/installation/"
+    }
+  },
+  "spring-boot": {
+    "captures": [
+      {
+        "file": "spring-boot.tags",
+        "git": "spring-projects/spring-boot",
+        "pattern": "^v(\\d+\\.\\d+\\.\\d+(?:\\.RELEASE)?)$"
+      }
+    ]
+  },
+  "terraform": {
+    "captures": [
+      {
+        "file": "terraform.tags",
+        "git": "hashicorp/terraform",
+        "pattern": "^v?(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)$"
+      }
+    ],
+    "versionCommand": {
+      "command": "terraform version -json",
+      "url": "https://developer.hashicorp.com/terraform/cli/commands/version"
+    }
+  },
+  "traefik": {
+    "captures": [
+      {
+        "file": "traefik.tags",
+        "git": "traefik/traefik",
+        "pattern": "^v?(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)$"
+      }
+    ]
+  },
+  "vue": {
+    "majorFrom": 1,
+    "captures": [
+      {
+        "file": "npm-vue.raw",
+        "url": "https://registry.npmjs.org/vue",
+        "kind": "npm"
+      }
+    ]
+  },
+  "zookeeper": {
+    "captures": [
+      {
+        "file": "zookeeper.tags",
+        "git": "apache/zookeeper",
+        "pattern": "^(?:release-)?(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)$"
+      }
+    ],
+    "gap": "Pre-Apache tags and Apache release tags are both recorded where they use a numbered version."
+  }
+}

@@ -115,6 +115,7 @@
       "types": "./dist/src/predict.d.ts"
     },
     "./registry/*": "./registry/*",
+    "./release-history": null,
     "./sbom": {
       "default": "./dist/src/sbom/index.js",
       "import": "./dist/src/sbom/index.js",
@@ -1183,6 +1184,9 @@
       "default": true
     },
     "./registry/tables/predictions.json": {
+      "default": true
+    },
+    "./registry/tables/release-history.json": {
       "default": true
     },
     "./registry/tables/release-metadata.json": {
