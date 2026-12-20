@@ -9,7 +9,7 @@ The Lifecycle Format has no version numbers. Each entry records a change by its 
 
 ## 2026-12-20 · Maintenance evidence
 
-[ELF-COMPONENT-05 to ELF-COMPONENT-07](/spec/component-data/#maintenance-evidence) add optional archived repository, registry abandonment and publication inactivity observations to registries, rules and results.
+Registry documents, rule objects and check results gain optional maintenance observations for archived repositories, registry abandonment and publication inactivity. [Maintenance evidence requirements](/spec/component-data/#maintenance-evidence)
 
 ## 2026-12-19 · Publication examples and reader behavior
 
