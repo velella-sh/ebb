@@ -108,6 +108,12 @@ collections:
     schema: _data/deadline-month.schema.json
     markdown: [agenda]
     evidence: claims
+  readiness:
+    source: _data/site-records/readiness.json
+    template: _templates/readiness.md
+    permalink: /readiness/{id}/
+    id: id
+    markdown: [table]
   release-comparisons:
     source: _data/site-records/comparisons.json
     template: _templates/release-comparison.md

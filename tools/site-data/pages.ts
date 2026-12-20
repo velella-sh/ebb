@@ -12,6 +12,7 @@ import { comparisonPages, supportRules } from "./comparisons.js";
 import type { ComponentRecord } from "./components.js";
 import type { ExplorerData } from "./explorer.js";
 import type { ReleaseLineRecord } from "./lines.js";
+import { readinessPages } from "./readiness.js";
 import { siteReleaseRecords } from "./releases.js";
 import { routeAliases } from "./routes.js";
 import type { RuleRecord } from "./rules.js";
@@ -333,6 +334,7 @@ export async function writeSitePages(options: {
 
   await mkdir(out, { recursive: true });
   await Promise.all([
+    writeFile(join(out, "readiness.json"), `${JSON.stringify(readinessPages(releaseLines, rules, version, asOf))}\n`),
     writeFile(join(out, "products.json"), `${JSON.stringify(uniqueLabels(products), null, 2)}\n`),
     writeFile(join(out, "release-lines.json"), `${JSON.stringify(uniqueLabels(releaseLines), null, 2)}\n`),
     build({

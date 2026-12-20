@@ -15,6 +15,7 @@ import { upcoming } from "../src/upcoming.js";
 import type { comparisonPages } from "../tools/site-data/comparisons.js";
 import type { ComponentRecord } from "../tools/site-data/components.js";
 import { generateSiteData } from "../tools/site-data/generate.js";
+import type { readinessPages } from "../tools/site-data/readiness.js";
 import { writeSitePages } from "../tools/site-data/pages.js";
 import { type SiteReleaseInput, readSiteRelease } from "../tools/site-data/release.js";
 import { publicRuleRoutesSource, routeAliases } from "../tools/site-data/routes.js";
@@ -360,6 +361,7 @@ test("signed site data verifies the pinned bundle, builds deterministic records 
     "rules.json",
     "deadline-months.json",
     "comparisons.json",
+    "readiness.json",
     "explorer.json",
   ]) {
     assert.deepEqual(await readFile(join(first, name)), await readFile(join(second, name)));
@@ -397,6 +399,24 @@ test("signed site data verifies the pinned bundle, builds deterministic records 
   const match = check(line.purl, "20.11.0").matches.find(({ ruleId }: { ruleId: string }) => ruleId === line.ruleId);
   assert.equal(line.deadline, match.date);
   assert.equal(line.claims.deadline[0].url, match.sources[0].url);
+
+  const readiness = JSON.parse(await readFile(join(first, "readiness.json"), "utf8")) as ReturnType<
+    typeof readinessPages
+  >;
+  assert.ok(readiness.length > 0);
+  if (htmlDir) {
+    const index = await readFile(join(htmlDir, "readiness/index.html"), "utf8");
+    for (const page of readiness) {
+      assert.equal(page.dataVersion, version);
+      assert.ok(index.includes(`href="/ebb/readiness/${page.id}/"`));
+      const html = await readFile(join(htmlDir, "readiness", page.id, "index.html"), "utf8");
+      assert.ok(html.includes(page.summary) && html.includes(page.percentage) && html.includes(version));
+      for (const row of page.rows) {
+        assert.ok(html.includes(row.purl) && html.includes(row.status));
+        if (row.url) assert.ok(html.includes(row.url));
+      }
+    }
+  }
 
   const explorerData = JSON.parse(await readFile(join(first, "explorer.json"), "utf8")) as ExplorerData;
   assert.equal(explorerData.dataVersion, version);
