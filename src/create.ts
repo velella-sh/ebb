@@ -25,6 +25,7 @@ import { daysLeft as daysUntil, RESULT_SCHEMA_VERSION } from "./result.js";
 import { loadEcosystemSync } from "./data/load.js";
 import { productsFromRules, rankProductsForName, type ProductRecord } from "./product-name.js";
 import { registeredRuleAlias } from "./purl-alias.js";
+import { isCpeInput, resolveCpe } from "./cpe.js";
 import { normalizePurl, parsePurl, purlIdentity } from "./purl.js";
 import {
   deadlineForVersion,
@@ -198,9 +199,11 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
   ): CheckResult | VersionlessCheckResult {
     const effectiveAsOf = checkReferenceDay(checkOptions) ?? options.asOf;
     if (effectiveAsOf !== undefined) daysUntil(null, effectiveAsOf);
-    const { rules: candidates, matchedVia } = candidatesFor(purlOrName);
-    const version = versionForCheck(purlOrName, versionInput);
-    if (version === undefined) return checkWithoutVersion(candidates, effectiveAsOf, matchedVia);
+    const cpe = isCpeInput(purlOrName) ? resolveCpe(purlOrName) : undefined;
+    const { rules: candidates, matchedVia } = cpe && !cpe.purl ? { rules: [] } : candidatesFor(cpe?.purl ?? purlOrName);
+    const alias = cpe?.purl ? "alias" : matchedVia;
+    const version = cpe ? (versionInput ?? cpe.version) : versionForCheck(purlOrName, versionInput);
+    if (version === undefined) return checkWithoutVersion(candidates, effectiveAsOf, alias);
     const normalised = resolveVersionForCheck(purlOrName, version);
     const effectiveVersion = normalised === normalizeVersionInput(version) ? version : normalised;
 
@@ -209,7 +212,7 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
         .filter((rule) => ruleMatchesVersion(rule, effectiveVersion, normalised))
         .map((rule) => {
           const match = toCheckMatch(rule, normalised, effectiveAsOf);
-          if (matchedVia) match.matchedVia = matchedVia;
+          if (alias) match.matchedVia = alias;
           return match;
         }),
     );

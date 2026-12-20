@@ -80,6 +80,41 @@ records the reviewed namespaces and catalog coverage.
 
 The [published alias table](https://velella.sh/ebb/api/v1/aliases.json) lists reviewed repository and service identities. Lookup follows either direction when the requested identity has no exact stored rule. `check()` and `checkAll()` mark a match resolved through the table with `matchedVia: "alias"`. `rulesFor()` returns the original stored rules. All three compare the version using the original rule's VERS. An existing exact PURL takes precedence when the active data contains both identities.
 
+## CPE 2.3 input
+
+`check()`, `checkAll()`, `ebb check`, and `ebb sbom enrich` accept reviewed
+[CPE 2.3 formatted strings](https://csrc.nist.gov/pubs/ir/7695/final).
+For example, the following identifier resolves to `pkg:github/nodejs/node`.
+
+<!-- example: exit 1 -->
+```sh
+ebb check 'cpe:2.3:a:nodejs:node.js:18.20.8:*:*:*:lts:*:*:*' --json
+```
+
+Ebb checks all 11 attributes and treats a backslash-escaped colon as part of its field.
+It resolves the part, vendor and product as a case-insensitive exact key.
+The [reviewed CPE registry](https://github.com/velella-sh/ebb/blob/main/registry/tables/cpe-aliases.json)
+records each canonical PURL and its non-deprecated NVD dictionary record. The seven
+attributes after the version must all be ANY (`*`) or NA (`-`), or must match the
+reviewed record's qualifiers as a tuple. Ebb checks the release using the target
+PURL's lifecycle rules, with `matchedVia: "alias"` on matching check results.
+
+A concrete CPE version supplies the release when the caller omits one. Ebb unescapes
+the version and preserves its case. A wildcard or NA version supplies no release.
+The explicit version to `check()` or `ebb check` takes precedence. For `checkAll()`,
+pass the CPE string in `purl` and supply the release in the required `version` field.
+
+Unmapped, ambiguous, malformed, and URI-bound CPEs (such as `cpe:/a:…`) have no
+lifecycle coverage. With a release, JSON checks return `status: "ok"`,
+`coverage: "none"`, and an empty `matches` array. Without a release they return
+`status: "no-data"`. A mapped CPE without a release follows the versionless check
+contract, which can return `version-dependent`.
+
+The [coverage inventory](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/cpe-input.json)
+compares the recorded endoflife.date product catalog with Ebb's existing rule
+identities and explains the gaps. The catalog helps identify coverage candidates.
+Lifecycle findings continue to cite the maintainers and registries in the rules.
+
 ### endoflife.date product mappings
 
 Ebb joins a rule or its reviewed canonical PURL to an endoflife.date product only when that product publishes the same PURL identity. The identity consists of type, namespace and name under the PURL type’s case rules. Versions, qualifiers and subpaths are ignored.

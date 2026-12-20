@@ -1,0 +1,214 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-20",
+  "commit": "d35e38baaf207c9e008276bb11b26850e3abe6fa",
+  "catalog": "tools/coverage/endoflife-products.json",
+  "catalogCheckedAt": "2026-12-16",
+  "catalogProducts": 211,
+  "candidateProducts": 33,
+  "mappedProducts": 19,
+  "items": [
+    {
+      "product": "amazon-cdk",
+      "catalogCpe": "cpe:2.3:a:amazon:aws_cloud_development_kit",
+      "status": "unmapped",
+      "basis": "The product identifier spans the toolkit and construct libraries. The existing npm rule applies to the CLI package."
+    },
+    {
+      "product": "angular",
+      "catalogCpe": "cpe:2.3:a:angular:angular",
+      "status": "mapped",
+      "purl": "pkg:npm/%40angular/core"
+    },
+    {
+      "product": "apache-couchdb",
+      "catalogCpe": "cpe:2.3:a:apache:couchdb",
+      "status": "unmapped",
+      "basis": "The catalog match is a container PURL. The CPE identifies the upstream product without a container distribution."
+    },
+    {
+      "product": "caddy",
+      "catalogCpe": "cpe:2.3:a:caddyserver:caddy",
+      "status": "unmapped",
+      "basis": "The catalog match is a container PURL. The CPE identifies the upstream product without a container distribution."
+    },
+    {
+      "product": "couchbase-server",
+      "catalogCpe": "cpe:2.3:a:couchbase:couchbase_server",
+      "status": "unmapped",
+      "basis": "The catalog match is a container PURL. The CPE identifies the upstream product without a container distribution."
+    },
+    {
+      "product": "deno",
+      "catalogCpe": "cpe:2.3:a:deno:deno",
+      "status": "mapped",
+      "purl": "pkg:github/denoland/deno"
+    },
+    {
+      "product": "django",
+      "catalogCpe": "cpe:2.3:a:djangoproject:django",
+      "status": "mapped",
+      "purl": "pkg:pypi/django"
+    },
+    {
+      "product": "dotnet",
+      "catalogCpe": "cpe:2.3:a:microsoft:.net",
+      "status": "mapped",
+      "purl": "pkg:generic/dotnet",
+      "basis": "The NVD record identifies the .NET runtime; use the upstream runtime identity instead of selecting a platform-specific NuGet artifact."
+    },
+    {
+      "product": "drupal",
+      "catalogCpe": "cpe:2.3:a:drupal:drupal",
+      "status": "unmapped",
+      "basis": "The catalog match is a container PURL. The CPE identifies the upstream product without a container distribution."
+    },
+    {
+      "product": "eslint",
+      "catalogCpe": "cpe:2.3:a:openjsf:eslint",
+      "status": "mapped",
+      "purl": "pkg:npm/eslint"
+    },
+    {
+      "product": "express",
+      "catalogCpe": "cpe:2.3:a:openjsf:express",
+      "status": "mapped",
+      "purl": "pkg:npm/express"
+    },
+    {
+      "product": "go",
+      "catalogCpe": "cpe:2.3:a:golang:go",
+      "status": "mapped",
+      "purl": "pkg:generic/golang",
+      "basis": "Use the stored upstream Go toolchain identity, pkg:generic/golang, rather than a container image."
+    },
+    {
+      "product": "hibernate-orm",
+      "catalogCpe": "cpe:2.3:a:hibernate:hibernate_orm",
+      "status": "unmapped",
+      "basis": "The product identifier spans old and relocated Maven coordinates and omits the Maven release qualifier."
+    },
+    {
+      "product": "jquery",
+      "catalogCpe": "cpe:2.3:a:jquery:jquery",
+      "status": "unmapped",
+      "basis": "The catalog lists both npm and NuGet artifacts for the same identifier."
+    },
+    {
+      "product": "kubernetes",
+      "catalogCpe": "cpe:2.3:a:kubernetes:kubernetes",
+      "status": "mapped",
+      "purl": "pkg:github/kubernetes/kubernetes"
+    },
+    {
+      "product": "laravel",
+      "catalogCpe": "cpe:2.3:a:laravel:laravel",
+      "status": "unmapped",
+      "basis": "The reviewed dictionary record refers to the application skeleton; the existing rule applies to the framework package."
+    },
+    {
+      "product": "log4j",
+      "catalogCpe": "cpe:2.3:a:apache:log4j",
+      "status": "unmapped",
+      "basis": "The same CPE product spans the Log4j 1 and Log4j 2 artifact families."
+    },
+    {
+      "product": "mariadb",
+      "catalogCpe": "cpe:2.3:a:mariadb:mariadb",
+      "status": "mapped",
+      "purl": "pkg:generic/mariadb",
+      "basis": "Use the upstream server identity, with NVD references to MariaDB Server releases."
+    },
+    {
+      "product": "mysql",
+      "catalogCpe": "cpe:2.3:a:oracle:mysql",
+      "status": "mapped",
+      "purl": "pkg:generic/mysql"
+    },
+    {
+      "product": "nodejs",
+      "catalogCpe": "cpe:2.3:a:nodejs:node.js",
+      "status": "mapped",
+      "purl": "pkg:github/nodejs/node",
+      "basis": "Use the upstream Node.js runtime repository, with the LTS software edition shown in the dictionary record."
+    },
+    {
+      "product": "nuxt",
+      "catalogCpe": "cpe:2.3:a:nuxt:framework",
+      "status": "unmapped",
+      "basis": "The reviewed dictionary names use release-candidate update qualifiers, which carry version information."
+    },
+    {
+      "product": "php",
+      "catalogCpe": "cpe:2.3:a:php:php",
+      "status": "mapped",
+      "purl": "pkg:generic/php"
+    },
+    {
+      "product": "phpmyadmin",
+      "catalogCpe": "cpe:2.3:a:phpmyadmin:phpmyadmin",
+      "status": "unmapped",
+      "basis": "The catalog match is a container PURL. The CPE identifies the upstream product without a container distribution."
+    },
+    {
+      "product": "postgresql",
+      "catalogCpe": "cpe:2.3:a:postgresql:postgresql",
+      "status": "mapped",
+      "purl": "pkg:generic/postgresql"
+    },
+    {
+      "product": "powershell",
+      "catalogCpe": "cpe:2.3:a:microsoft:powershell",
+      "status": "mapped",
+      "purl": "pkg:github/powershell/powershell"
+    },
+    {
+      "product": "python",
+      "catalogCpe": "cpe:2.3:a:python:python",
+      "status": "mapped",
+      "purl": "pkg:github/python/cpython"
+    },
+    {
+      "product": "rails",
+      "catalogCpe": "cpe:2.3:a:rubyonrails:rails",
+      "status": "mapped",
+      "purl": "pkg:gem/rails"
+    },
+    {
+      "product": "react-native",
+      "catalogCpe": "cpe:2.3:a:facebook:react-native",
+      "status": "mapped",
+      "purl": "pkg:npm/react-native"
+    },
+    {
+      "product": "redis",
+      "catalogCpe": "cpe:2.3:a:redis:redis",
+      "status": "mapped",
+      "purl": "pkg:github/redis/redis"
+    },
+    {
+      "product": "ruby",
+      "catalogCpe": "cpe:2.3:a:ruby-lang:ruby",
+      "status": "mapped",
+      "purl": "pkg:github/ruby/ruby"
+    },
+    {
+      "product": "terraform",
+      "catalogCpe": "cpe:2.3:a:hashicorp:terraform",
+      "status": "unmapped",
+      "basis": "The reviewed NVD entries for the catalog tuple also name providers rather than Terraform CLI releases."
+    },
+    {
+      "product": "traefik",
+      "catalogCpe": "cpe:2.3:a:traefik:traefik",
+      "status": "unmapped",
+      "basis": "The catalog match is a container PURL. The CPE identifies the upstream product without a container distribution."
+    },
+    {
+      "product": "zookeeper",
+      "catalogCpe": "cpe:2.3:a:apache:zookeeper",
+      "status": "unmapped",
+      "basis": "The catalog match is a container PURL. The CPE identifies the upstream product without a container distribution."
+    }
+  ]
+}

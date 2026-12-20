@@ -5,6 +5,7 @@ import { fullRule, verdictReaders } from "./packed/verdict-rules.js";
  */
 
 import { BUNDLED_ECOSYSTEMS } from "./data/ecosystems.js";
+import { isCpeInput, resolveCpe } from "./cpe.js";
 import { getDataLoader, getDataLoaderVersion, loadEcosystemSync, ruleEcosystems } from "./data/load.js";
 import { productsFromRules, productVersionScopeCount, rankProductsForName } from "./product-name.js";
 import type { ProductRecord } from "./product-name.js";
@@ -207,7 +208,13 @@ export function checkCandidates(purlOrName: string): { rules: readonly RegistryV
   return { ...result, rules: result.rules.map(fullRule) };
 }
 
-function verdictCandidates(purlOrName: string): { rules: readonly RegistryV2Rule[]; matchedVia?: "alias" } {
+function verdictCandidates(
+  purlOrName: string,
+  cpe = isCpeInput(purlOrName) ? resolveCpe(purlOrName) : undefined,
+): { rules: readonly RegistryV2Rule[]; matchedVia?: "alias" } {
+  if (cpe) {
+    return cpe.purl ? { rules: verdictCandidates(cpe.purl).rules, matchedVia: "alias" } : { rules: [] };
+  }
   if (purlOrName.toLowerCase().startsWith("pkg:")) {
     // User-typed PURLs may need recommended remediation (e.g. mixed-case qualifier keys).
     const identity = purlIdentity(parsePurl(normalizePurl(purlOrName)));
@@ -400,7 +407,7 @@ export function checkWithoutVersion(
  * Judges a package at `version` against the active lifecycle rules. Offline; no network.
  * Synchronous: reads active data via {@link getActiveDataSync}, so the first call can block
  * the event loop while the data file is read; later calls use the cached index.
- * `purlOrName` may be a package URL or a product name (`"node"`, `"left-pad"`). Bare names
+ * `purlOrName` may be a package URL, CPE 2.3 identifier or product name. Bare names
  * use the same alias table and ranking as lookup; a tie on rule count throws {@link CheckError}.
  * Uses the same verified download-or-bundled set as lookup once that data is active.
  * Keeps every candidate whose version range contains the normalised version,
@@ -418,8 +425,9 @@ export function check(purlOrName: string, version?: string, asOf?: string): Chec
 export function check(purlOrName: string, versionInput?: string, asOf?: string): CheckResult | VersionlessCheckResult {
   // Validate asOf even when no rule matches, so callers never see an unchecked day.
   if (asOf !== undefined) daysUntil(null, asOf);
-  const { rules: candidates, matchedVia } = verdictCandidates(purlOrName);
-  const version = versionForCheck(purlOrName, versionInput);
+  const cpe = isCpeInput(purlOrName) ? resolveCpe(purlOrName) : undefined;
+  const { rules: candidates, matchedVia } = verdictCandidates(purlOrName, cpe);
+  const version = cpe ? (versionInput ?? cpe.version) : versionForCheck(purlOrName, versionInput);
   if (version === undefined) return checkWithoutVersion(candidates, asOf, matchedVia);
   const normalised = resolveVersionForCheck(purlOrName, version);
   const effectiveVersion = normalised === normalizeVersionInput(version) ? version : normalised;
