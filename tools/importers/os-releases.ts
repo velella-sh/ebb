@@ -2,6 +2,7 @@ import { isIsoDate, type LifecycleEvent } from "../../src/registry.js";
 import { evidenceDates } from "../sources/source-date.js";
 import { pageText } from "../vendor-drift/content.js";
 import { locate, tableLabels } from "../vendor-drift/extract.js";
+import { noSuccessor } from "./registry-text.js";
 import type { DraftRule } from "./types.js";
 
 const bodhi = "https://bodhi.fedoraproject.org/releases/F";
@@ -70,6 +71,10 @@ function rule(
     severity: phaseEvent === calendarEvent && !scheduled ? "high" : "low",
     deadline,
     ...(month && { endOfLifeMonth: month }),
+    ...(sources.length === 1 && {
+      singleSource: { reason: "sole-publisher", note: "The cited publisher maintains the official release schedule." },
+    }),
+    noSuccessor: noSuccessor(sources[0]!.url),
     sources,
   };
 }
