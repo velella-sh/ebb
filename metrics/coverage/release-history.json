@@ -1,7 +1,7 @@
 {
   "schemaVersion": "ebb.release-history-coverage.v1",
   "measuredAt": "2026-12-20",
-  "commit": "04bcf054643d520c91d0c540a76421ec195cfc1a",
+  "commit": "19db820263b36b06882813c12a630e7b2a9768c1",
   "catalog": {
     "accessedAt": "2026-12-16",
     "total": 211,
@@ -30,14 +30,14 @@
       "purls": [
         "pkg:docker/library/amazoncorretto"
       ],
-      "first": "8",
-      "lines": 6,
-      "gap": "The pinned Docker Official Images manifest lists current plain numeric tags. It omits removed tags and treats Java 8 update tags as a separate naming format.",
+      "first": "8.202",
+      "lines": 5,
+      "gap": "The catalog history records Java feature and update versions derived from Corretto tags. Corretto build counters and feature lines outside the cited repositories are outside this snapshot.",
       "byPurl": [
         {
           "purl": "pkg:docker/library/amazoncorretto",
           "ruleLines": 0,
-          "publicationOnly": 6,
+          "publicationOnly": 5,
           "ruleOnly": []
         }
       ]
@@ -99,7 +99,7 @@
       ],
       "first": "2.2.0",
       "lines": 10,
-      "gap": "The Apache Maven tag archive represents the Maven source releases and excludes release candidates.",
+      "gap": "The Apache Maven repository contributes numbered stable Maven tags. Release candidates, milestones, branch archives and plugin releases are excluded.",
       "byPurl": [
         {
           "purl": "pkg:maven/org.apache.maven/maven",
@@ -448,7 +448,7 @@
       ],
       "first": "1.0.1",
       "lines": 16,
-      "gap": "These are stable Kotlin project release tags. IDE-specific builds and previews are excluded.",
+      "gap": "The JetBrains Kotlin repository contributes the numbered compiler release tags. Preview, IDE build and compiler build-suffix tags are excluded.",
       "byPurl": [
         {
           "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",

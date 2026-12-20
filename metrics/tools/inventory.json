@@ -2418,6 +2418,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/os-releases.ts",
+      "callers": [
+        "tools/rule-checks/machine/vendor-feed.ts",
+        "tools/rule-checks/machine/vendor.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/osv-candidates.ts",
       "callers": [
         "docs/IMPORTERS.md",
@@ -2670,6 +2680,7 @@
         "tools/importers/maven-ranked.ts",
         "tools/importers/npm-versions.ts",
         "tools/importers/npm.ts",
+        "tools/importers/os-releases.ts",
         "tools/importers/php-2.ts",
         "tools/importers/rust-2.ts"
       ],
@@ -3796,7 +3807,10 @@
     },
     {
       "path": "tools/release/depth-review.ts",
-      "callers": ["docs/depth-review.md", "tests/release/depth-review.test.ts"],
+      "callers": [
+        "docs/depth-review.md",
+        "tests/release/depth-review.test.ts"
+      ],
       "folder": "tools/release",
       "unused": false,
       "oneOff": false

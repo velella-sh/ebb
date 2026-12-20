@@ -35,7 +35,7 @@ The compatibility format gives an Android Gradle Plugin 8.5 example with a minim
 
 An image-variant lookup MUST use the exact `imagePurl` and `tag`. An exact digest lookup additionally requires an entry in `digests` with that digest and its evidence URL. Unresolved or conflicting tags yield unknown coverage.
 
-An `ebb.image-variants.v1` document has `schemaVersion`, `rows` and an optional `snapshot` recording the upstream commit, access date and library file hashes. Each row has `imagePurl`, `tag`, `sharedTags`, `architectures`, `baseOs` (`family`, `version`, `codename` and `purl`), and `source` (`repository`, `commit` and `path`). The related `ebb.codenames.v1` table associates a `family` and `codename` with its `version` and source.
+An `ebb.image-variants.v1` document has `schemaVersion`, `rows` and an optional `snapshot` recording the upstream commit, access date and library file hashes. Each row has `imagePurl`, `tag`, `sharedTags`, `architectures`, `baseOs` (`family`, `version`, `codename` and `purl`), and `source` (`repository`, `commit` and `path`). For a row verified against a publisher registry, `source.url` identifies the public evidence and the other source fields identify its archived response. The related `ebb.codenames.v1` table associates a `family` and `codename` with its `version` and source.
 
 The registry row for `pkg:docker/library/node` and tag `22` identifies Debian 12 (`bookworm`) at the recorded Docker Official Images commit. Its `baseOs.purl` and `baseOs.version` can be used to look up relevant lifecycle rules. [Image variants and codenames formats](https://velella.sh/ebb/formats/image-variants-v1/) · [Registry example](https://github.com/velella-sh/ebb/blob/main/registry/tables/image-variants.json)
 

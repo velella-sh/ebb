@@ -22,6 +22,7 @@ import {
 } from "../../importers/distro-packages.js";
 import { vendorPageDrafts, vendorPageImporters, vendorPages } from "../../importers/vendor-page.js";
 import { frameworkForImporter, frameworkImporters, frameworkRules } from "../../importers/frameworks.js";
+import { osReleaseDrafts, osReleaseUrl } from "../../importers/os-releases.js";
 import type { Capture } from "./claim.js";
 
 export const vendorFeeds = new Set([
@@ -41,6 +42,7 @@ export function vendorArchiveName(url: string, digest: string) {
 export function vendorArchiveMatches(source: string, capture: Capture) {
   return (
     (vendorUrls.has(source) ||
+      osReleaseUrl(source) ||
       isUbuntuPackageUrl(source) ||
       /^https:\/\/sources\.debian\.org\/api\/src\/[a-z0-9][a-z0-9+.-]*\/$/u.test(source) ||
       source === distroPackageSources.redhat.url ||
@@ -198,6 +200,14 @@ export function vendorFeedClaim(rule: RegistryV2Rule, captures: ReadonlyMap<stri
     if (!capture || !rule.deadline) continue;
     const day = rule.event === "scheduled-end-of-life" ? rule.deadline : "9999-12-31";
     try {
+      if (osReleaseUrl(url)) {
+        const drafts = osReleaseDrafts(url, capture.body, day, (secondary) => {
+          const citation = rule.sources.find((source) => source.url === secondary);
+          return citation && captures.get(citation.archiveUrl ?? citation.url)?.body;
+        });
+        if (drafts.some((draft) => sameClaim(rule, draft) && draft.endOfLifeMonth === rule.endOfLifeMonth))
+          return { authoritative: true, location: capture.url, date: true };
+      }
       const distro = distroImporters.find(({ sources }) => sources[0]?.url === url);
       const page = vendorPages.find(({ source }) => source.url === url);
       const drafts = distro
