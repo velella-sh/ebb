@@ -30,6 +30,7 @@ import {
   serverImageSource,
   serverImporters,
   serverRules,
+  serverSuccessor,
 } from "../../importers/server-software.js";
 import type { Capture } from "./claim.js";
 
@@ -220,6 +221,26 @@ function serverClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture
     );
   });
   if (valid) return { authoritative: true, date: true, location: archive.url };
+}
+
+export function serverVendorSuccessor(
+  rule: RegistryV2Rule,
+  purl: string,
+  vers: string | undefined,
+  captures: ReadonlyMap<string, Capture>,
+) {
+  if (!/^((container|infrastructure|database)\.server\.)/u.test(rule.id)) return false;
+  const [source] = rule.sources;
+  if (!source) return false;
+  const archive = citedVendorArchive(rule, source.url, captures);
+  const live = captures.get(source.url);
+  return (
+    !!archive &&
+    !!live &&
+    [live, archive].every(({ body }) =>
+      serverSuccessor(source.url, body)?.some((target) => target.purl === purl && target.vers === vers),
+    )
+  );
 }
 
 export function vendorFeedClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {

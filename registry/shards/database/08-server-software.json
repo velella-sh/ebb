@@ -28,6 +28,10 @@
         "reason": "sole-publisher",
         "note": "The publisher sets the support policy for this distribution."
       },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.elastic.co/support/eol"
+      },
       "provenance": {
         "observedAt": "2026-12-20",
         "reviewedAt": "2026-12-20",
@@ -133,6 +137,10 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The publisher sets the support policy for this distribution."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.elastic.co/support/eol"
       },
       "provenance": {
         "observedAt": "2026-12-20",
@@ -240,6 +248,10 @@
         "reason": "sole-publisher",
         "note": "The publisher sets the support policy for this distribution."
       },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://opensearch.org/releases/"
+      },
       "provenance": {
         "observedAt": "2026-12-20",
         "reviewedAt": "2026-12-20",
@@ -346,6 +358,14 @@
         "reason": "sole-publisher",
         "note": "The publisher sets the support policy for this distribution."
       },
+      "replacements": [
+        {
+          "purl": "pkg:generic/cassandra",
+          "vers": "vers:intdot/>=4.0",
+          "name": "Apache Cassandra 4.0 or later",
+          "kind": "upgrade"
+        }
+      ],
       "provenance": {
         "observedAt": "2026-12-20",
         "reviewedAt": "2026-12-20",
@@ -452,6 +472,14 @@
         "reason": "sole-publisher",
         "note": "The publisher sets the support policy for this distribution."
       },
+      "replacements": [
+        {
+          "purl": "pkg:generic/cassandra",
+          "vers": "vers:intdot/>=4.0",
+          "name": "Apache Cassandra 4.0 or later",
+          "kind": "upgrade"
+        }
+      ],
       "provenance": {
         "observedAt": "2026-12-20",
         "reviewedAt": "2026-12-20",
@@ -557,6 +585,10 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The publisher sets the support policy for this distribution."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://valkey.io/topics/releases/"
       },
       "provenance": {
         "observedAt": "2026-12-20",
@@ -664,6 +696,10 @@
         "reason": "sole-publisher",
         "note": "The publisher sets the support policy for this distribution."
       },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://valkey.io/topics/releases/"
+      },
       "provenance": {
         "observedAt": "2026-12-20",
         "reviewedAt": "2026-12-20",
@@ -769,6 +805,10 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The publisher sets the support policy for this distribution."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://valkey.io/topics/releases/"
       },
       "provenance": {
         "observedAt": "2026-12-20",
@@ -876,6 +916,10 @@
         "reason": "sole-publisher",
         "note": "The publisher sets the support policy for this distribution."
       },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://valkey.io/topics/releases/"
+      },
       "provenance": {
         "observedAt": "2026-12-20",
         "reviewedAt": "2026-12-20",
@@ -982,6 +1026,10 @@
         "reason": "sole-publisher",
         "note": "The publisher sets the support policy for this distribution."
       },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://valkey.io/topics/releases/"
+      },
       "provenance": {
         "observedAt": "2026-12-20",
         "reviewedAt": "2026-12-20",
@@ -1087,6 +1135,10 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The publisher sets the support policy for this distribution."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://valkey.io/topics/releases/"
       },
       "provenance": {
         "observedAt": "2026-12-20",
@@ -1195,6 +1247,10 @@
         "reason": "sole-publisher",
         "note": "The publisher sets the support policy for this distribution."
       },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.oracle.com/assets/lsp-tech-chart-069290.pdf"
+      },
       "provenance": {
         "observedAt": "2026-12-20",
         "reviewedAt": "2026-12-20",
@@ -1301,6 +1357,10 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The publisher sets the support policy for this distribution."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.oracle.com/assets/lsp-tech-chart-069290.pdf"
       },
       "provenance": {
         "observedAt": "2026-12-20",
@@ -1411,9 +1471,9 @@
           "archivedAt": "2026-12-20"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The publisher sets the support policy for this distribution."
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2014"
       },
       "provenance": {
         "observedAt": "2026-12-20",
@@ -1524,9 +1584,9 @@
           "archivedAt": "2026-12-20"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The publisher sets the support policy for this distribution."
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2016"
       },
       "provenance": {
         "observedAt": "2026-12-20",
@@ -1637,9 +1697,9 @@
           "archivedAt": "2026-12-20"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The publisher sets the support policy for this distribution."
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2017"
       },
       "provenance": {
         "observedAt": "2026-12-20",
@@ -1750,9 +1810,9 @@
           "archivedAt": "2026-12-20"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The publisher sets the support policy for this distribution."
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2019"
       },
       "provenance": {
         "observedAt": "2026-12-20",
@@ -1863,9 +1923,9 @@
           "archivedAt": "2026-12-20"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The publisher sets the support policy for this distribution."
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2022"
       },
       "provenance": {
         "observedAt": "2026-12-20",
@@ -1976,9 +2036,9 @@
           "archivedAt": "2026-12-20"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The publisher sets the support policy for this distribution."
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://learn.microsoft.com/en-us/lifecycle/products/sql-server-2025"
       },
       "provenance": {
         "observedAt": "2026-12-20",

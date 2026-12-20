@@ -15380,9 +15380,9 @@
           "archivedAt": "2026-12-20"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The publisher sets the support policy for this distribution."
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://tomcat.apache.org/tomcat-9.0.x-eos.html"
       },
       "x-container-tags": {
         "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
@@ -15550,9 +15550,9 @@
           "archivedAt": "2026-12-20"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The publisher sets the support policy for this distribution."
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.rabbitmq.com/release-information"
       },
       "x-container-tags": {
         "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
@@ -15677,9 +15677,9 @@
           "archivedAt": "2026-12-20"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The publisher sets the support policy for this distribution."
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.rabbitmq.com/release-information"
       },
       "x-container-tags": {
         "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
@@ -15804,9 +15804,9 @@
           "archivedAt": "2026-12-20"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The publisher sets the support policy for this distribution."
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.rabbitmq.com/release-information"
       },
       "x-container-tags": {
         "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
@@ -15931,9 +15931,9 @@
           "archivedAt": "2026-12-20"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The publisher sets the support policy for this distribution."
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.rabbitmq.com/release-information"
       },
       "x-container-tags": {
         "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
@@ -16058,9 +16058,9 @@
           "archivedAt": "2026-12-20"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The publisher sets the support policy for this distribution."
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.rabbitmq.com/release-information"
       },
       "x-container-tags": {
         "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
@@ -16181,9 +16181,9 @@
           "archivedAt": "2026-12-20"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The publisher sets the support policy for this distribution."
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.rabbitmq.com/release-information"
       },
       "x-container-tags": {
         "commit": "57c55132670f2bd86384dc4481a5593cb5483f4a",
@@ -16308,9 +16308,9 @@
           "archivedAt": "2026-12-20"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The publisher sets the support policy for this distribution."
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.rabbitmq.com/release-information"
       },
       "x-container-tags": {
         "commit": "57c55132670f2bd86384dc4481a5593cb5483f4a",
@@ -16435,10 +16435,14 @@
           "archivedAt": "2026-12-20"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The publisher sets the support policy for this distribution."
-      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/cassandra",
+          "vers": "vers:intdot/>=4.0",
+          "name": "Apache Cassandra 4.0 or later",
+          "kind": "upgrade"
+        }
+      ],
       "x-container-tags": {
         "commit": "fdb271abbc24f294ba7c0261bbce9913f8308e36",
         "productRule": "database.server.cassandra.3.0",
@@ -16556,10 +16560,14 @@
           "archivedAt": "2026-12-20"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The publisher sets the support policy for this distribution."
-      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/cassandra",
+          "vers": "vers:intdot/>=4.0",
+          "name": "Apache Cassandra 4.0 or later",
+          "kind": "upgrade"
+        }
+      ],
       "x-container-tags": {
         "commit": "fdb271abbc24f294ba7c0261bbce9913f8308e36",
         "productRule": "database.server.cassandra.3.11",
@@ -16679,9 +16687,9 @@
           "archivedAt": "2026-12-20"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The publisher sets the support policy for this distribution."
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.elastic.co/support/eol"
       },
       "x-container-tags": {
         "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",

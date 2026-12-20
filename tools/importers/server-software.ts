@@ -311,6 +311,36 @@ export const serverImageSource = (image: string, commit: string) =>
     `https://raw.githubusercontent.com/docker-library/official-images/${commit}/library/${image}`,
   );
 
+export function serverSuccessor(url: string, body: string): DraftRule["replacements"] {
+  const text = pageText(body);
+  if (
+    url === "https://httpd.apache.org/security/vulnerabilities_22.html" &&
+    text.includes("Users are encouraged to migrate to 2.4.28 or later")
+  ) {
+    return [
+      {
+        purl: "pkg:generic/apache-http-server",
+        vers: "vers:semver/>=2.4.28",
+        name: "Apache HTTP Server 2.4.28 or later",
+        kind: "upgrade",
+      },
+    ];
+  }
+  if (
+    url === "https://cassandra.apache.org/_/blog/Apache-Cassandra-5.0-Announcement.html" &&
+    text.includes("Users are encouraged to transition to version 4.0 or later")
+  ) {
+    return [
+      {
+        purl: "pkg:generic/cassandra",
+        vers: "vers:intdot/>=4.0",
+        name: "Apache Cassandra 4.0 or later",
+        kind: "upgrade",
+      },
+    ];
+  }
+}
+
 export function serverRules(
   url: string,
   body: string,
@@ -345,6 +375,7 @@ export function serverRules(
       if (!section.test(versions)) return [];
       sources.push(sqlBuilds);
     }
+    const replacements = serverSuccessor(url, body);
     return [
       {
         ...rule,
@@ -353,10 +384,13 @@ export function serverRules(
         title: `${name}${product === "sql-server" ? "" : ` ${line}`} ${phase}`,
         summary: `${source.title} publishes ${parsed.iso} for the ${phase} of ${name}${product === "sql-server" ? "" : ` ${line}`}.`,
         sources,
-        singleSource: {
-          reason: "sole-publisher" as const,
-          note: "The publisher sets the support policy for this distribution.",
-        },
+        ...(sources.length === 1 && {
+          singleSource: {
+            reason: "sole-publisher" as const,
+            note: "The publisher sets the support policy for this distribution.",
+          },
+        }),
+        ...(replacements ? { replacements } : { noSuccessor: { reason: "vendor-names-none" as const, source: url } }),
       },
     ];
   });
@@ -385,9 +419,10 @@ export function serverImageRules(
       )
       .map(({ tag }) => tag);
     if (!matches.length) return [];
+    const { singleSource: _, ...productRule } = rule;
     return [
       {
-        ...rule,
+        ...productRule,
         id: `container.server.${image}.${line}`,
         ecosystem: "container",
         purl: `pkg:docker/library/${image}`,
