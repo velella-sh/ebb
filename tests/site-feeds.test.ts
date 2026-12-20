@@ -152,3 +152,65 @@ test("signed release feeds and adjacent JSON agree with the published snapshot",
     assert.deepEqual(document.record.evidence, evidence);
   }
 });
+
+test("model calendars and Atom entries match the published directory", { skip: !htmlDir }, async () => {
+  assert.ok(htmlDir);
+  const models: { id: string; key: string; shutdown?: string; summary: string; dataVersion: string }[] = JSON.parse(
+    await readFile("docs/_data/site-records/ai-models.json", "utf8"),
+  );
+  const base = "https://velella.sh/ebb/ai-models/";
+  const sitemap = await readFile(join(htmlDir, "sitemap.xml"), "utf8");
+  assert.ok(sitemap.includes(`<loc>${base}</loc>`));
+  const directory = await readFile(join(htmlDir, "ai-models/index.html"), "utf8");
+  const links = [...directory.matchAll(/href="\/ebb\/ai-models\/([^/"]+)\/"/gu)].map((match) => match[1]);
+  assert.deepEqual(
+    links,
+    models.map((model) => model.id),
+  );
+  const keys = new Set(models.map((model) => model.key));
+  assert.equal(keys.size, 4);
+  for (const key of keys) {
+    const group = models.filter((model) => model.key === key);
+    const xml = join(htmlDir, "feeds", `models-${key}.xml`);
+    const entries: [string, string][] = JSON.parse(
+      execFileSync(
+        "python3",
+        [
+          "-c",
+          `
+import json,sys,xml.etree.ElementTree as ET
+ns = "{http://www.w3.org/2005/Atom}"
+feed = ET.parse(sys.argv[1]).getroot()
+print(json.dumps([(e.find(ns+"link").attrib["href"],e.findtext(ns+"summary")) for e in feed.findall(ns+"entry")]))
+`,
+          xml,
+        ],
+        { encoding: "utf8" },
+      ),
+    );
+    assert.deepEqual(entries.sort(), group.map((m) => [base + m.id + "/", m.summary]).sort());
+    const calendar: string = (await readFile(join(htmlDir, "calendars", "ai-models", key + ".ics"), "utf8")).replaceAll(
+      "\r\n ",
+      "",
+    );
+    const events = calendar
+      .split("BEGIN:VEVENT\r\n")
+      .slice(1)
+      .map((event) => [/^URL:(.+)$/mu.exec(event)?.[1], /^DTSTART;VALUE=DATE:(\d+)$/mu.exec(event)?.[1]]);
+    assert.deepEqual(
+      events.sort(),
+      group
+        .filter((m) => m.shutdown)
+        .map((m) => [base + m.id + "/", m.shutdown?.replaceAll("-", "")])
+        .sort(),
+    );
+    for (const model of group) {
+      assert.equal(model.dataVersion, version);
+      assert.ok(sitemap.includes(`<loc>${base}${model.id}/</loc>`), model.id);
+    }
+    const route = "ai-models/" + group[0]!.id;
+    const html = await readFile(join(htmlDir, route, "index.html"), "utf8");
+    assert.ok(html.includes(`property="og:image" content="https://velella.sh/ebb/assets/social/${route}.png"`));
+    assert.equal((await readFile(join(htmlDir, "assets/social", route + ".png"))).toString("ascii", 1, 4), "PNG");
+  }
+});
