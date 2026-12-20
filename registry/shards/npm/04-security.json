@@ -1,0 +1,196 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "npm",
+  "rules": [
+    {
+      "id": "npm.package.protobufjs.security-before-7.0.0",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/protobufjs",
+      "vers": "vers:npm/<7.0.0",
+      "event": "end-of-support",
+      "title": "protobufjs < 7 no longer receives security support",
+      "summary": "The protobufjs security policy marks < 7 as unsupported.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "protobufjs security policy",
+          "url": "https://raw.githubusercontent.com/protobufjs/protobuf.js/798b4c942cca81a7ae0a2694f28ecd2985d386c9/SECURITY.md",
+          "archiveUrl": "https://raw.githubusercontent.com/protobufjs/protobuf.js/798b4c942cca81a7ae0a2694f28ecd2985d386c9/SECURITY.md",
+          "archivedAt": "2026-12-20",
+          "accessedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@33",
+        "method": "upstream",
+        "importer": "security-md-lines",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@33"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@33"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@33"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@33"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@33"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@33"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@33"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@33"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@33"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@33"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.package.socket.io.security-before-2.4.0",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/socket.io",
+      "vers": "vers:npm/<2.4.0",
+      "event": "end-of-support",
+      "title": "socket.io < 2.4.0 no longer receives security support",
+      "summary": "The socket.io security policy marks < 2.4.0 as unsupported.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "socket.io security policy",
+          "url": "https://raw.githubusercontent.com/socketio/socket.io/c239eb5d8945cee40a696a26e4aca00016f9565f/SECURITY.md",
+          "archiveUrl": "https://raw.githubusercontent.com/socketio/socket.io/c239eb5d8945cee40a696a26e4aca00016f9565f/SECURITY.md",
+          "archivedAt": "2026-12-20",
+          "accessedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@33",
+        "method": "upstream",
+        "importer": "security-md-lines",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@33"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@33"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@33"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@33"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@33"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@33"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@33"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@33"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@33"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@33"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    }
+  ]
+}

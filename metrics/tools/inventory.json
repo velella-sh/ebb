@@ -2909,6 +2909,17 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/security-md.ts",
+      "callers": [
+        "tests/importers/security-md.test.ts",
+        "tools/importers/manifest.ts",
+        "tools/rule-checks/machine/claim.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/selection/actions-top.ts",
       "callers": [
         ".github/workflows/actions-top.yml",

@@ -1,3 +1,4 @@
+import { securityMd } from "./security-md.js";
 import { pathToFileURL } from "node:url";
 import { writeFile } from "node:fs/promises";
 import { readFile } from "node:fs/promises";
@@ -87,6 +88,7 @@ const implementations: readonly RegisteredImporter[] = [
   cmakePolicyImporter,
   dartDiscontinuedImporter,
   declaredImporter(),
+  securityMd,
   postgresqlVersioningImporter,
   databaseVendorLifecycleImporter,
   dotnetReleasesImporter,
@@ -173,6 +175,13 @@ const policies: Record<string, Policy> = {
   },
   "database-2": {
     freshnessDays: 90,
+  },
+  "security-md-lines": {
+    freshnessDays: 30,
+    schedule: "manual",
+    requestCap: 12,
+    candidateSource: "reviewed npm-top release pins",
+    kind: "registry-flag",
   },
   declared: {
     freshnessDays: 7,

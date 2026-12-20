@@ -3307,6 +3307,26 @@
       "purl": "pkg:npm/electron",
       "version": "43.0.0-beta.1",
       "rules": []
+    },
+    {
+      "purl": "pkg:npm/protobufjs",
+      "version": "6.11.4",
+      "rules": ["npm.package.protobufjs.security-before-7.0.0"]
+    },
+    {
+      "purl": "pkg:npm/protobufjs",
+      "version": "7.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/socket.io",
+      "version": "2.3.0",
+      "rules": ["npm.package.socket.io.security-before-2.4.0"]
+    },
+    {
+      "purl": "pkg:npm/socket.io",
+      "version": "2.4.0",
+      "rules": []
     }
   ]
 }

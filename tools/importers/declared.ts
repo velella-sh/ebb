@@ -42,7 +42,7 @@ function pinnedSource(repository: string, commit: string, path: string[]) {
   return `https://raw.githubusercontent.com/${repository}/${commit.toLowerCase()}/${path.map(encodeURIComponent).join("/")}`;
 }
 
-function npmLocation(manifest: JsonObject) {
+export function npmLocation(manifest: JsonObject) {
   const commit = manifest.gitHead;
   if (!fullCommit(commit)) return undefined;
 

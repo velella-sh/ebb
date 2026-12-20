@@ -42,6 +42,16 @@ for (const file of files) {
 }
 assert.deepEqual(seen,new Set(fields));
 
+for (const [pkg, version, status] of [
+  ["protobufjs", "6.11.4", "unsupported"], ["protobufjs", "7.0.0", "ok"],
+  ["socket.io", "2.3.0", "unsupported"], ["socket.io", "2.4.0", "ok"],
+  ["axios", "1.22.0", "ok"], ["nanoid", "3.0.0", "ok"],
+]) {
+  const result = check("pkg:npm/" + pkg, version, "2026-12-20");
+  assert.equal(result.status, status, pkg + " " + version);
+  assert.equal(result.matches.length, status === "unsupported" ? 1 : 0);
+}
+
 const AS_OF = "2026-04-01";
 const shape = ({ status, matches, coverage }) => ({ status, matches: matches.length, coverage: coverage ?? null });
 const bundled = {
