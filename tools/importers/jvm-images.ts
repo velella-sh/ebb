@@ -44,6 +44,7 @@ export function jvmImageDrafts(
         severity: rule.severity,
         deadline: rule.deadline,
         ...(rule.endOfLifeMonth ? { endOfLifeMonth: rule.endOfLifeMonth } : {}),
+        noSuccessor: { reason: "vendor-names-none", source: source.url },
         sources: [source, { title: `Docker Official Images library/${name}`, url: jvmImageSource(name, commit) }],
         "x-container-tags": { commit, productRule: rule.id, observedTags: matches },
       },

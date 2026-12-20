@@ -2,8 +2,9 @@ import { isDeepStrictEqual } from "node:util";
 import type { RegistryV2Rule } from "../../../src/registry.js";
 import { sameClaim } from "../../importers/adopt.js";
 import { jvmImageDrafts, jvmImagePolicies, jvmImageSource, type JvmImage } from "../../importers/jvm-images.js";
-import { jvmPolicies, jvmPolicyDrafts, type JvmPolicy } from "../../importers/jvm-vendors.js";
+import { jvmPolicies, jvmPolicyDrafts, oracleJdkMigration, type JvmPolicy } from "../../importers/jvm-vendors.js";
 import type { DraftRule } from "../../importers/types.js";
+import { pageText } from "../../vendor-drift/content.js";
 import type { Capture } from "./claim.js";
 
 const draftsByCapture = new WeakMap<Capture, Map<string, DraftRule[]>>();
@@ -55,4 +56,29 @@ export function jvmClaim(
   }
   if (!supported(from(live)) || !supported(from(archive))) return;
   return { location: archive.url, date: Boolean(rule.deadline), authoritative: true };
+}
+
+/** Oracle explicitly directs Java SE GraalVM users to a currently supported Oracle JDK. */
+export function jvmSuccessor(
+  rule: RegistryV2Rule,
+  purl: string,
+  vers: string | undefined,
+  captures: ReadonlyMap<string, Capture>,
+  today: string,
+) {
+  if (rule.purl !== jvmPolicies.graalvm[1] || purl !== jvmPolicies.oracle[1] || vers !== undefined) return false;
+  const source = rule.sources.find(({ url }) => url === jvmPolicies.graalvm[2]);
+  const live = source && captures.get(source.url);
+  const archive = source?.archiveUrl && captures.get(source.archiveUrl);
+  return (
+    !!live &&
+    !!archive &&
+    [live, archive].every(
+      (capture) =>
+        pageText(capture.body).includes(oracleJdkMigration) &&
+        drafts("oracle", capture, today).some(
+          ({ event, deadline }) => event === "end-of-active-support" && deadline !== undefined && deadline > today,
+        ),
+    )
+  );
 }

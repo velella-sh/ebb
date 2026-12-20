@@ -11639,6 +11639,10 @@
       "severity": "low",
       "deadline": "2032-01-31",
       "endOfLifeMonth": "2032-01",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://aws.amazon.com/corretto/faqs/"
+      },
       "sources": [
         {
           "title": "Amazon Corretto support policy",
@@ -11668,24 +11672,24 @@
       "provenance": {
         "observedAt": "2026-12-20",
         "reviewedAt": "2026-12-20",
-        "reviewer": "ebb-gates@25",
+        "reviewer": "ebb-gates@26",
         "reviewers": [
           "ebb-importer"
         ],
         "method": "imported",
         "importer": "container-tags",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -11702,6 +11706,10 @@
       "severity": "low",
       "deadline": "2029-10-31",
       "endOfLifeMonth": "2029-10",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://aws.amazon.com/corretto/faqs/"
+      },
       "sources": [
         {
           "title": "Amazon Corretto support policy",
@@ -11731,24 +11739,24 @@
       "provenance": {
         "observedAt": "2026-12-20",
         "reviewedAt": "2026-12-20",
-        "reviewer": "ebb-gates@25",
+        "reviewer": "ebb-gates@26",
         "reviewers": [
           "ebb-importer"
         ],
         "method": "imported",
         "importer": "container-tags",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -11765,6 +11773,10 @@
       "severity": "low",
       "deadline": "2030-10-31",
       "endOfLifeMonth": "2030-10",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://aws.amazon.com/corretto/faqs/"
+      },
       "sources": [
         {
           "title": "Amazon Corretto support policy",
@@ -11794,24 +11806,24 @@
       "provenance": {
         "observedAt": "2026-12-20",
         "reviewedAt": "2026-12-20",
-        "reviewer": "ebb-gates@25",
+        "reviewer": "ebb-gates@26",
         "reviewers": [
           "ebb-importer"
         ],
         "method": "imported",
         "importer": "container-tags",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -11828,6 +11840,10 @@
       "severity": "low",
       "deadline": "2032-10-31",
       "endOfLifeMonth": "2032-10",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://aws.amazon.com/corretto/faqs/"
+      },
       "sources": [
         {
           "title": "Amazon Corretto support policy",
@@ -11857,24 +11873,24 @@
       "provenance": {
         "observedAt": "2026-12-20",
         "reviewedAt": "2026-12-20",
-        "reviewer": "ebb-gates@25",
+        "reviewer": "ebb-gates@26",
         "reviewers": [
           "ebb-importer"
         ],
         "method": "imported",
         "importer": "container-tags",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -11891,6 +11907,10 @@
       "severity": "low",
       "deadline": "2027-04-30",
       "endOfLifeMonth": "2027-04",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://aws.amazon.com/corretto/faqs/"
+      },
       "sources": [
         {
           "title": "Amazon Corretto support policy",
@@ -11920,24 +11940,24 @@
       "provenance": {
         "observedAt": "2026-12-20",
         "reviewedAt": "2026-12-20",
-        "reviewer": "ebb-gates@25",
+        "reviewer": "ebb-gates@26",
         "reviewers": [
           "ebb-importer"
         ],
         "method": "imported",
         "importer": "container-tags",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -11954,6 +11974,10 @@
       "severity": "low",
       "deadline": "2032-01-31",
       "endOfLifeMonth": "2032-01",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.azul.com/products/azul-support-roadmap/"
+      },
       "sources": [
         {
           "title": "Azul Zulu (Azul Core) support policy",
@@ -11981,24 +12005,24 @@
       "provenance": {
         "observedAt": "2026-12-20",
         "reviewedAt": "2026-12-20",
-        "reviewer": "ebb-gates@25",
+        "reviewer": "ebb-gates@26",
         "reviewers": [
           "ebb-importer"
         ],
         "method": "imported",
         "importer": "container-tags",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -12015,6 +12039,10 @@
       "severity": "low",
       "deadline": "2029-09-30",
       "endOfLifeMonth": "2029-09",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.azul.com/products/azul-support-roadmap/"
+      },
       "sources": [
         {
           "title": "Azul Zulu (Azul Core) support policy",
@@ -12042,24 +12070,24 @@
       "provenance": {
         "observedAt": "2026-12-20",
         "reviewedAt": "2026-12-20",
-        "reviewer": "ebb-gates@25",
+        "reviewer": "ebb-gates@26",
         "reviewers": [
           "ebb-importer"
         ],
         "method": "imported",
         "importer": "container-tags",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -12076,6 +12104,10 @@
       "severity": "low",
       "deadline": "2031-09-30",
       "endOfLifeMonth": "2031-09",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.azul.com/products/azul-support-roadmap/"
+      },
       "sources": [
         {
           "title": "Azul Zulu (Azul Core) support policy",
@@ -12103,24 +12135,24 @@
       "provenance": {
         "observedAt": "2026-12-20",
         "reviewedAt": "2026-12-20",
-        "reviewer": "ebb-gates@25",
+        "reviewer": "ebb-gates@26",
         "reviewers": [
           "ebb-importer"
         ],
         "method": "imported",
         "importer": "container-tags",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -12137,6 +12169,10 @@
       "severity": "low",
       "deadline": "2033-09-30",
       "endOfLifeMonth": "2033-09",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.azul.com/products/azul-support-roadmap/"
+      },
       "sources": [
         {
           "title": "Azul Zulu (Azul Core) support policy",
@@ -12164,24 +12200,24 @@
       "provenance": {
         "observedAt": "2026-12-20",
         "reviewedAt": "2026-12-20",
-        "reviewer": "ebb-gates@25",
+        "reviewer": "ebb-gates@26",
         "reviewers": [
           "ebb-importer"
         ],
         "method": "imported",
         "importer": "container-tags",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -12198,6 +12234,10 @@
       "severity": "low",
       "deadline": "2027-03-31",
       "endOfLifeMonth": "2027-03",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.azul.com/products/azul-support-roadmap/"
+      },
       "sources": [
         {
           "title": "Azul Zulu (Azul Core) support policy",
@@ -12225,24 +12265,24 @@
       "provenance": {
         "observedAt": "2026-12-20",
         "reviewedAt": "2026-12-20",
-        "reviewer": "ebb-gates@25",
+        "reviewer": "ebb-gates@26",
         "reviewers": [
           "ebb-importer"
         ],
         "method": "imported",
         "importer": "container-tags",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -12259,6 +12299,10 @@
       "severity": "low",
       "deadline": "2030-12-31",
       "endOfLifeMonth": "2030-12",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.azul.com/products/azul-support-roadmap/"
+      },
       "sources": [
         {
           "title": "Azul Zulu (Azul Core) support policy",
@@ -12286,24 +12330,24 @@
       "provenance": {
         "observedAt": "2026-12-20",
         "reviewedAt": "2026-12-20",
-        "reviewer": "ebb-gates@25",
+        "reviewer": "ebb-gates@26",
         "reviewers": [
           "ebb-importer"
         ],
         "method": "imported",
         "importer": "container-tags",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
         ]
       },
@@ -12320,6 +12364,10 @@
       "severity": "low",
       "deadline": "2027-03-31",
       "endOfLifeMonth": "2027-03",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://adoptium.net/support/"
+      },
       "sources": [
         {
           "title": "Eclipse Temurin support policy",
@@ -12348,24 +12396,24 @@
       "provenance": {
         "observedAt": "2026-12-20",
         "reviewedAt": "2026-12-20",
-        "reviewer": "ebb-gates@25",
+        "reviewer": "ebb-gates@26",
         "reviewers": [
           "ebb-importer"
         ],
         "method": "imported",
         "importer": "container-tags",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
-          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
           { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
         ]
       },

@@ -42,6 +42,18 @@ export const jvmPolicyIds = Object.keys(jvmPolicies) as JvmPolicy[];
 const month = String.raw`[A-Za-z]+ \d{4}`;
 const monthCell = new RegExp(`^(${month})(?: \\(\\d+(?:\\.\\d+)? (?:yrs|mo)\\))?$`, "u");
 const dateCell = /^(?:[A-Za-z]+ \d{1,2}, \d{4}|\d{1,2} [A-Za-z]+ \d{4})$/u;
+export const oracleJdkMigration =
+  "Customers are encouraged to transition to the Oracle JDK for all Java related workloads.";
+
+function sourceMetadata(url: string): Pick<DraftRule, "singleSource" | "noSuccessor"> {
+  return {
+    singleSource: {
+      reason: "sole-publisher",
+      note: "The maintainer publishes the lifecycle of this distribution or tool.",
+    },
+    noSuccessor: { reason: "vendor-names-none", source: url },
+  };
+}
 
 function tableDates(body: string, lineHeader: string, dateHeader: string, linePattern: RegExp) {
   body = body.replace(
@@ -93,11 +105,19 @@ function datedRule(
       ...(date.precision === "month" ? { endOfLifeMonth: date.iso } : {}),
       title: `${name} ${line} ${phase}`,
       summary: `${source.title} gives ${value} for ${phase} on release line ${line}.`,
+      ...sourceMetadata(url),
     },
   ];
 }
 
-function undatedRule(policy: JvmPolicy, line: string, vers: string, event: LifecycleEvent, summary: string): DraftRule {
+function undatedRule(
+  policy: JvmPolicy,
+  line: string,
+  vers: string,
+  event: LifecycleEvent,
+  summary: string,
+  today: string,
+): DraftRule {
   const [name, purl, url] = jvmPolicies[policy];
   return {
     id: `java.jvm.${policy}.${line}`,
@@ -109,6 +129,8 @@ function undatedRule(policy: JvmPolicy, line: string, vers: string, event: Lifec
     title: `${name} ${line.replace("through-", "through ")} ${event.replaceAll("-", " ")}`,
     summary,
     sources: [{ title: `${name} support policy`, url }],
+    ...sourceMetadata(url),
+    noDeadline: { reason: "vendor-gives-no-date", source: url, checkedAt: today },
   };
 }
 
@@ -168,15 +190,20 @@ export function jvmPolicyDrafts(policy: JvmPolicy, body: string, today: string):
           text,
         )?.[1];
       if (!line) return [];
-      return [
-        undatedRule(
-          policy,
-          line,
-          `vers:semver/>=${line}.0.0|<${Number(line) + 1}.0.0-0`,
-          "end-of-support",
-          "Oracle identifies this JDK line as the final GraalVM included in Java SE products. Entitled customers can still obtain previous updates through My Oracle Support.",
-        ),
-      ];
+      const rule = undatedRule(
+        policy,
+        line,
+        `vers:semver/>=${line}.0.0|<${Number(line) + 1}.0.0-0`,
+        "end-of-support",
+        "Oracle identifies this JDK line as the final GraalVM included in Java SE products. Entitled customers can still obtain previous updates through My Oracle Support.",
+        today,
+      );
+      if (text.includes(oracleJdkMigration)) {
+        delete rule.noSuccessor;
+        rule.replacement = "Oracle JDK";
+        rule.replacements = [{ purl: jvmPolicies.oracle[1], name: "Oracle JDK", kind: "successor" }];
+      }
+      return [rule];
     }
     case "liberica": {
       const calendar =
@@ -232,6 +259,7 @@ export function jvmPolicyDrafts(policy: JvmPolicy, body: string, today: string):
               `vers:semver/<${Number(major) + 1}.0.0-0`,
               "end-of-life",
               "Gradle lists this major and earlier releases as end of life for open-source fixes. Subscription coverage has its own policy.",
+              today,
             ),
           ]
         : [];
@@ -249,6 +277,7 @@ export function jvmPolicyDrafts(policy: JvmPolicy, body: string, today: string):
               `vers:maven/<=${cutoff}`,
               "end-of-life",
               "Apache Maven's release history marks this version and earlier versions end of life.",
+              today,
             ),
           ]
         : [];
