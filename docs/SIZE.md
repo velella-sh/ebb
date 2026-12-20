@@ -100,4 +100,4 @@ The framework family rollout grows the dataset by 184 lifecycle entries. With th
 
 The 96 managed service rules bring generated site data to 25,311,433 bytes. The site data limit is 25,600,000 bytes.
 
-Server and database coverage adds 81 product rules and 11 image rules. With managed cloud coverage, generated site data measures 25,886,298 bytes, with a 26,000,000-byte budget. The gzipped all-rules response measures 602,505 bytes.
+Server and database coverage adds 81 product rules and 11 image rules. With managed cloud coverage, generated site data measures 25,886,298 bytes, with a 26,000,000-byte budget. The freshly generated gzipped all-rules response measures 608,716 bytes, with a 611,000-byte budget.
