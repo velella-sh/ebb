@@ -19,6 +19,7 @@ import { authorityTool, gateVersion, requiredGates, type GateEntry } from "../ga
 import { isPinnedDeclaration, registryClaim, ruleKind, type Capture } from "./claim.js";
 import { readGateDrafts } from "./drafts.js";
 import { readGateEvidence, type GateEvidence } from "./recording.js";
+import { jvmClaim } from "./jvm.js";
 import { managedCalendarEvidence } from "./managed.js";
 import { successorGate } from "./successor.js";
 import { vendorArchiveMatches } from "./vendor-feed.js";
@@ -214,7 +215,7 @@ export async function machineGates(
       ? { reason: "Invalid VERS range", location: undefined }
       : kind === "registry-flag"
         ? registryClaim(rule, references, captures)
-        : (managed.claim(rule) ?? vendorClaim(rule, locators, captures));
+        : (managed.claim(rule) ?? jvmClaim(rule, captures) ?? vendorClaim(rule, locators, captures));
     const key = componentRangeKey(rule);
     const complementary = (other: RegistryV2Rule) =>
       managed.complementary(rule, other) || documentedVendorPhases(rule, other, captures);

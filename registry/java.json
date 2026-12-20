@@ -5607,6 +5607,2573 @@
         "reason": "sole-publisher",
         "note": "The maintained POM on Maven Central is the official declaration of these relocation coordinates."
       }
+    },
+    {
+      "id": "java.jvm.corretto.11",
+      "ecosystem": "java",
+      "purl": "pkg:generic/amazon-corretto",
+      "vers": "vers:semver/>=11.0.0|<12.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Amazon Corretto 11 end of life",
+      "summary": "Amazon Corretto support policy gives January 2032 for end of life on release line 11.",
+      "severity": "low",
+      "deadline": "2032-01-31",
+      "sources": [
+        {
+          "title": "Amazon Corretto support policy",
+          "url": "https://aws.amazon.com/corretto/faqs/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261126225529id_/https://aws.amazon.com/corretto/faqs/",
+          "archivedAt": "2026-11-26"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2032-01",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.corretto.17",
+      "ecosystem": "java",
+      "purl": "pkg:generic/amazon-corretto",
+      "vers": "vers:semver/>=17.0.0|<18.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Amazon Corretto 17 end of life",
+      "summary": "Amazon Corretto support policy gives October 2029 for end of life on release line 17.",
+      "severity": "low",
+      "deadline": "2029-10-31",
+      "sources": [
+        {
+          "title": "Amazon Corretto support policy",
+          "url": "https://aws.amazon.com/corretto/faqs/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261126225529id_/https://aws.amazon.com/corretto/faqs/",
+          "archivedAt": "2026-11-26"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2029-10",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.corretto.21",
+      "ecosystem": "java",
+      "purl": "pkg:generic/amazon-corretto",
+      "vers": "vers:semver/>=21.0.0|<22.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Amazon Corretto 21 end of life",
+      "summary": "Amazon Corretto support policy gives October 2030 for end of life on release line 21.",
+      "severity": "low",
+      "deadline": "2030-10-31",
+      "sources": [
+        {
+          "title": "Amazon Corretto support policy",
+          "url": "https://aws.amazon.com/corretto/faqs/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261126225529id_/https://aws.amazon.com/corretto/faqs/",
+          "archivedAt": "2026-11-26"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2030-10",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.corretto.25",
+      "ecosystem": "java",
+      "purl": "pkg:generic/amazon-corretto",
+      "vers": "vers:semver/>=25.0.0|<26.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Amazon Corretto 25 end of life",
+      "summary": "Amazon Corretto support policy gives October 2032 for end of life on release line 25.",
+      "severity": "low",
+      "deadline": "2032-10-31",
+      "sources": [
+        {
+          "title": "Amazon Corretto support policy",
+          "url": "https://aws.amazon.com/corretto/faqs/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261126225529id_/https://aws.amazon.com/corretto/faqs/",
+          "archivedAt": "2026-11-26"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2032-10",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.corretto.26",
+      "ecosystem": "java",
+      "purl": "pkg:generic/amazon-corretto",
+      "vers": "vers:semver/>=26.0.0|<27.0.0-0",
+      "event": "end-of-life",
+      "title": "Amazon Corretto 26 end of life",
+      "summary": "Amazon Corretto support policy gives October 2026 for end of life on release line 26.",
+      "severity": "high",
+      "deadline": "2026-10-31",
+      "sources": [
+        {
+          "title": "Amazon Corretto support policy",
+          "url": "https://aws.amazon.com/corretto/faqs/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261126225529id_/https://aws.amazon.com/corretto/faqs/",
+          "archivedAt": "2026-11-26"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2026-10",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.corretto.27",
+      "ecosystem": "java",
+      "purl": "pkg:generic/amazon-corretto",
+      "vers": "vers:semver/>=27.0.0|<28.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Amazon Corretto 27 end of life",
+      "summary": "Amazon Corretto support policy gives April 2027 for end of life on release line 27.",
+      "severity": "low",
+      "deadline": "2027-04-30",
+      "sources": [
+        {
+          "title": "Amazon Corretto support policy",
+          "url": "https://aws.amazon.com/corretto/faqs/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261126225529id_/https://aws.amazon.com/corretto/faqs/",
+          "archivedAt": "2026-11-26"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2027-04",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.corretto.8",
+      "ecosystem": "java",
+      "purl": "pkg:generic/amazon-corretto",
+      "vers": "vers:semver/>=8.0.0|<9.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Amazon Corretto 8 end of life",
+      "summary": "Amazon Corretto support policy gives December 2030 for end of life on release line 8.",
+      "severity": "low",
+      "deadline": "2030-12-31",
+      "sources": [
+        {
+          "title": "Amazon Corretto support policy",
+          "url": "https://aws.amazon.com/corretto/faqs/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261126225529id_/https://aws.amazon.com/corretto/faqs/",
+          "archivedAt": "2026-11-26"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2030-12",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.graalvm.24",
+      "ecosystem": "java",
+      "purl": "pkg:generic/oracle-graalvm/java-se",
+      "vers": "vers:semver/>=24.0.0|<25.0.0-0",
+      "event": "end-of-support",
+      "title": "Oracle GraalVM in Java SE products 24 end of support",
+      "summary": "Oracle identifies this JDK line as the final GraalVM included in Java SE products. Entitled customers can still obtain previous updates through My Oracle Support.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "Oracle GraalVM in Java SE products support policy",
+          "url": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261218144014id_/https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+          "archivedAt": "2026-12-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+        "checkedAt": "2026-12-20"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.gradle.through-7",
+      "ecosystem": "java",
+      "purl": "pkg:github/gradle/gradle",
+      "vers": "vers:semver/<8.0.0-0",
+      "event": "end-of-life",
+      "title": "Gradle through 7 end of life",
+      "summary": "Gradle lists this major and earlier releases as end of life for open-source fixes. Subscription coverage has its own policy.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "Gradle support policy",
+          "url": "https://gradle.org/releases/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261216205503id_/https://gradle.org/releases/",
+          "archivedAt": "2026-12-16"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://gradle.org/releases/",
+        "checkedAt": "2026-12-20"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.kotlin.2.4",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+      "vers": "vers:maven/>=2.4.0|<2.5.0-alpha",
+      "event": "scheduled-end-of-life",
+      "title": "Kotlin JVM standard library 2.4 end of JVM library security support",
+      "summary": "Kotlin JVM standard library support policy gives December 3, 2027 for end of JVM library security support on release line 2.4.",
+      "severity": "low",
+      "deadline": "2027-12-03",
+      "sources": [
+        {
+          "title": "Kotlin JVM standard library support policy",
+          "url": "https://kotlinlang.org/docs/releases.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261204051919id_/https://kotlinlang.org/docs/releases.html",
+          "archivedAt": "2026-12-04"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.kotlin.2.5",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+      "vers": "vers:maven/>=2.5.0|<2.6.0-alpha",
+      "event": "scheduled-end-of-life",
+      "title": "Kotlin JVM standard library 2.5 end of JVM library security support",
+      "summary": "Kotlin JVM standard library support policy gives June 2, 2028 for end of JVM library security support on release line 2.5.",
+      "severity": "low",
+      "deadline": "2028-06-02",
+      "sources": [
+        {
+          "title": "Kotlin JVM standard library support policy",
+          "url": "https://kotlinlang.org/docs/releases.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261204051919id_/https://kotlinlang.org/docs/releases.html",
+          "archivedAt": "2026-12-04"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.liberica.11",
+      "ecosystem": "java",
+      "purl": "pkg:generic/bellsoft-liberica",
+      "vers": "vers:semver/>=11.0.0|<12.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "BellSoft Liberica JDK 11 end of commercial support",
+      "summary": "BellSoft Liberica JDK support policy gives Mar 2032 for end of commercial support on release line 11.",
+      "severity": "low",
+      "deadline": "2032-03-31",
+      "sources": [
+        {
+          "title": "BellSoft Liberica JDK support policy",
+          "url": "https://bell-sw.com/support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261209045753id_/https://bell-sw.com/support/",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2032-03",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.liberica.17",
+      "ecosystem": "java",
+      "purl": "pkg:generic/bellsoft-liberica",
+      "vers": "vers:semver/>=17.0.0|<18.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "BellSoft Liberica JDK 17 end of commercial support",
+      "summary": "BellSoft Liberica JDK support policy gives Mar 2030 for end of commercial support on release line 17.",
+      "severity": "low",
+      "deadline": "2030-03-31",
+      "sources": [
+        {
+          "title": "BellSoft Liberica JDK support policy",
+          "url": "https://bell-sw.com/support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261209045753id_/https://bell-sw.com/support/",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2030-03",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.liberica.21",
+      "ecosystem": "java",
+      "purl": "pkg:generic/bellsoft-liberica",
+      "vers": "vers:semver/>=21.0.0|<22.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "BellSoft Liberica JDK 21 end of commercial support",
+      "summary": "BellSoft Liberica JDK support policy gives Mar 2032 for end of commercial support on release line 21.",
+      "severity": "low",
+      "deadline": "2032-03-31",
+      "sources": [
+        {
+          "title": "BellSoft Liberica JDK support policy",
+          "url": "https://bell-sw.com/support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261209045753id_/https://bell-sw.com/support/",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2032-03",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.liberica.25",
+      "ecosystem": "java",
+      "purl": "pkg:generic/bellsoft-liberica",
+      "vers": "vers:semver/>=25.0.0|<26.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "BellSoft Liberica JDK 25 end of commercial support",
+      "summary": "BellSoft Liberica JDK support policy gives Mar 2034 for end of commercial support on release line 25.",
+      "severity": "low",
+      "deadline": "2034-03-31",
+      "sources": [
+        {
+          "title": "BellSoft Liberica JDK support policy",
+          "url": "https://bell-sw.com/support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261209045753id_/https://bell-sw.com/support/",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2034-03",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.liberica.26",
+      "ecosystem": "java",
+      "purl": "pkg:generic/bellsoft-liberica",
+      "vers": "vers:semver/>=26.0.0|<27.0.0-0",
+      "event": "end-of-support",
+      "title": "BellSoft Liberica JDK 26 end of commercial support",
+      "summary": "BellSoft Liberica JDK support policy gives Sep 2026 for end of commercial support on release line 26.",
+      "severity": "high",
+      "deadline": "2026-09-30",
+      "sources": [
+        {
+          "title": "BellSoft Liberica JDK support policy",
+          "url": "https://bell-sw.com/support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261209045753id_/https://bell-sw.com/support/",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2026-09",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.liberica.27",
+      "ecosystem": "java",
+      "purl": "pkg:generic/bellsoft-liberica",
+      "vers": "vers:semver/>=27.0.0|<28.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "BellSoft Liberica JDK 27 end of commercial support",
+      "summary": "BellSoft Liberica JDK support policy gives Sep 2027 for end of commercial support on release line 27.",
+      "severity": "low",
+      "deadline": "2027-09-30",
+      "sources": [
+        {
+          "title": "BellSoft Liberica JDK support policy",
+          "url": "https://bell-sw.com/support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261209045753id_/https://bell-sw.com/support/",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2027-09",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.liberica.6",
+      "ecosystem": "java",
+      "purl": "pkg:generic/bellsoft-liberica",
+      "vers": "vers:semver/>=6.0.0|<7.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "BellSoft Liberica JDK 6 end of commercial support",
+      "summary": "BellSoft Liberica JDK support policy gives Mar 2028 for end of commercial support on release line 6.",
+      "severity": "low",
+      "deadline": "2028-03-31",
+      "sources": [
+        {
+          "title": "BellSoft Liberica JDK support policy",
+          "url": "https://bell-sw.com/support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261209045753id_/https://bell-sw.com/support/",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2028-03",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.liberica.7",
+      "ecosystem": "java",
+      "purl": "pkg:generic/bellsoft-liberica",
+      "vers": "vers:semver/>=7.0.0|<8.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "BellSoft Liberica JDK 7 end of commercial support",
+      "summary": "BellSoft Liberica JDK support policy gives Mar 2028 for end of commercial support on release line 7.",
+      "severity": "low",
+      "deadline": "2028-03-31",
+      "sources": [
+        {
+          "title": "BellSoft Liberica JDK support policy",
+          "url": "https://bell-sw.com/support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261209045753id_/https://bell-sw.com/support/",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2028-03",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.liberica.8",
+      "ecosystem": "java",
+      "purl": "pkg:generic/bellsoft-liberica",
+      "vers": "vers:semver/>=8.0.0|<9.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "BellSoft Liberica JDK 8 end of commercial support",
+      "summary": "BellSoft Liberica JDK support policy gives Mar 2031 for end of commercial support on release line 8.",
+      "severity": "low",
+      "deadline": "2031-03-31",
+      "sources": [
+        {
+          "title": "BellSoft Liberica JDK support policy",
+          "url": "https://bell-sw.com/support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261209045753id_/https://bell-sw.com/support/",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2031-03",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.maven.through-3.8.9",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.apache.maven/maven",
+      "vers": "vers:maven/<=3.8.9",
+      "event": "end-of-life",
+      "title": "Apache Maven through 3.8.9 end of life",
+      "summary": "Apache Maven's release history marks this version and earlier versions end of life.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "Apache Maven support policy",
+          "url": "https://maven.apache.org/docs/history.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261125193659id_/https://maven.apache.org/docs/history.html",
+          "archivedAt": "2026-11-25"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://maven.apache.org/docs/history.html",
+        "checkedAt": "2026-12-20"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.oracle.11",
+      "ecosystem": "java",
+      "purl": "pkg:generic/oracle-jdk",
+      "vers": "vers:semver/>=11.0.0|<12.0.0-0",
+      "event": "end-of-active-support",
+      "title": "Oracle JDK 11 end of Premier Support",
+      "summary": "Oracle JDK support policy gives September 2023 for end of Premier Support on release line 11.",
+      "severity": "low",
+      "deadline": "2023-09-30",
+      "sources": [
+        {
+          "title": "Oracle JDK support policy",
+          "url": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261218144014id_/https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+          "archivedAt": "2026-12-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2023-09",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.oracle.17",
+      "ecosystem": "java",
+      "purl": "pkg:generic/oracle-jdk",
+      "vers": "vers:semver/>=17.0.0|<18.0.0-0",
+      "event": "end-of-active-support",
+      "title": "Oracle JDK 17 end of Premier Support",
+      "summary": "Oracle JDK support policy gives September 2026 for end of Premier Support on release line 17.",
+      "severity": "low",
+      "deadline": "2026-09-30",
+      "sources": [
+        {
+          "title": "Oracle JDK support policy",
+          "url": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261218144014id_/https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+          "archivedAt": "2026-12-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2026-09",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.oracle.21",
+      "ecosystem": "java",
+      "purl": "pkg:generic/oracle-jdk",
+      "vers": "vers:semver/>=21.0.0|<22.0.0-0",
+      "event": "end-of-active-support",
+      "title": "Oracle JDK 21 end of Premier Support",
+      "summary": "Oracle JDK support policy gives September 2028 for end of Premier Support on release line 21.",
+      "severity": "low",
+      "deadline": "2028-09-30",
+      "sources": [
+        {
+          "title": "Oracle JDK support policy",
+          "url": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261218144014id_/https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+          "archivedAt": "2026-12-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2028-09",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.oracle.25",
+      "ecosystem": "java",
+      "purl": "pkg:generic/oracle-jdk",
+      "vers": "vers:semver/>=25.0.0|<26.0.0-0",
+      "event": "end-of-active-support",
+      "title": "Oracle JDK 25 end of Premier Support",
+      "summary": "Oracle JDK support policy gives September 2030 for end of Premier Support on release line 25.",
+      "severity": "low",
+      "deadline": "2030-09-30",
+      "sources": [
+        {
+          "title": "Oracle JDK support policy",
+          "url": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261218144014id_/https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+          "archivedAt": "2026-12-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2030-09",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.oracle.26",
+      "ecosystem": "java",
+      "purl": "pkg:generic/oracle-jdk",
+      "vers": "vers:semver/>=26.0.0|<27.0.0-0",
+      "event": "end-of-support",
+      "title": "Oracle JDK 26 end of Premier Support",
+      "summary": "Oracle JDK support policy gives September 2026 for end of Premier Support on release line 26.",
+      "severity": "high",
+      "deadline": "2026-09-30",
+      "sources": [
+        {
+          "title": "Oracle JDK support policy",
+          "url": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261218144014id_/https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+          "archivedAt": "2026-12-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2026-09",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.oracle.27",
+      "ecosystem": "java",
+      "purl": "pkg:generic/oracle-jdk",
+      "vers": "vers:semver/>=27.0.0|<28.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Oracle JDK 27 end of Premier Support",
+      "summary": "Oracle JDK support policy gives March 2027 for end of Premier Support on release line 27.",
+      "severity": "low",
+      "deadline": "2027-03-31",
+      "sources": [
+        {
+          "title": "Oracle JDK support policy",
+          "url": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261218144014id_/https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+          "archivedAt": "2026-12-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2027-03",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.oracle.8",
+      "ecosystem": "java",
+      "purl": "pkg:generic/oracle-jdk",
+      "vers": "vers:semver/>=8.0.0|<9.0.0-0",
+      "event": "end-of-active-support",
+      "title": "Oracle JDK 8 end of Premier Support",
+      "summary": "Oracle JDK support policy gives March 2022 for end of Premier Support on release line 8.",
+      "severity": "low",
+      "deadline": "2022-03-31",
+      "sources": [
+        {
+          "title": "Oracle JDK support policy",
+          "url": "https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261218144014id_/https://www.oracle.com/java/technologies/java-se-support-roadmap.html",
+          "archivedAt": "2026-12-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2022-03",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.redhat.11",
+      "ecosystem": "java",
+      "purl": "pkg:generic/redhat-build-of-openjdk",
+      "vers": "vers:semver/>=11.0.0|<12.0.0-0",
+      "event": "end-of-extended-support",
+      "title": "Red Hat build of OpenJDK 11 end of Extended Life Cycle Support",
+      "summary": "Red Hat build of OpenJDK support policy gives January 31, 2032 for end of Extended Life Cycle Support on release line 11.",
+      "severity": "high",
+      "deadline": "2032-01-31",
+      "sources": [
+        {
+          "title": "Red Hat build of OpenJDK support policy",
+          "url": "https://access.redhat.com/kb/1299013",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261209045827id_/https://access.redhat.com/kb/1299013",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.redhat.17",
+      "ecosystem": "java",
+      "purl": "pkg:generic/redhat-build-of-openjdk",
+      "vers": "vers:semver/>=17.0.0|<18.0.0-0",
+      "event": "end-of-extended-support",
+      "title": "Red Hat build of OpenJDK 17 end of Extended Life Cycle Support",
+      "summary": "Red Hat build of OpenJDK support policy gives January 31, 2029 for end of Extended Life Cycle Support on release line 17.",
+      "severity": "high",
+      "deadline": "2029-01-31",
+      "sources": [
+        {
+          "title": "Red Hat build of OpenJDK support policy",
+          "url": "https://access.redhat.com/kb/1299013",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261209045827id_/https://access.redhat.com/kb/1299013",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.redhat.21",
+      "ecosystem": "java",
+      "purl": "pkg:generic/redhat-build-of-openjdk",
+      "vers": "vers:semver/>=21.0.0|<22.0.0-0",
+      "event": "end-of-extended-support",
+      "title": "Red Hat build of OpenJDK 21 end of Extended Life Cycle Support",
+      "summary": "Red Hat build of OpenJDK support policy gives September 30, 2031 for end of Extended Life Cycle Support on release line 21.",
+      "severity": "high",
+      "deadline": "2031-09-30",
+      "sources": [
+        {
+          "title": "Red Hat build of OpenJDK support policy",
+          "url": "https://access.redhat.com/kb/1299013",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261209045827id_/https://access.redhat.com/kb/1299013",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.redhat.25",
+      "ecosystem": "java",
+      "purl": "pkg:generic/redhat-build-of-openjdk",
+      "vers": "vers:semver/>=25.0.0|<26.0.0-0",
+      "event": "end-of-extended-support",
+      "title": "Red Hat build of OpenJDK 25 end of Extended Life Cycle Support",
+      "summary": "Red Hat build of OpenJDK support policy gives September 30, 2033 for end of Extended Life Cycle Support on release line 25.",
+      "severity": "high",
+      "deadline": "2033-09-30",
+      "sources": [
+        {
+          "title": "Red Hat build of OpenJDK support policy",
+          "url": "https://access.redhat.com/kb/1299013",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261209045827id_/https://access.redhat.com/kb/1299013",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.redhat.6",
+      "ecosystem": "java",
+      "purl": "pkg:generic/redhat-build-of-openjdk",
+      "vers": "vers:semver/>=6.0.0|<7.0.0-0",
+      "event": "end-of-support",
+      "title": "Red Hat build of OpenJDK 6 end of full support",
+      "summary": "Red Hat build of OpenJDK support policy gives December 31, 2016 for end of full support on release line 6.",
+      "severity": "high",
+      "deadline": "2016-12-31",
+      "sources": [
+        {
+          "title": "Red Hat build of OpenJDK support policy",
+          "url": "https://access.redhat.com/kb/1299013",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261209045827id_/https://access.redhat.com/kb/1299013",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.redhat.7",
+      "ecosystem": "java",
+      "purl": "pkg:generic/redhat-build-of-openjdk",
+      "vers": "vers:semver/>=7.0.0|<8.0.0-0",
+      "event": "end-of-support",
+      "title": "Red Hat build of OpenJDK 7 end of full support",
+      "summary": "Red Hat build of OpenJDK support policy gives June 30, 2020 for end of full support on release line 7.",
+      "severity": "high",
+      "deadline": "2020-06-30",
+      "sources": [
+        {
+          "title": "Red Hat build of OpenJDK support policy",
+          "url": "https://access.redhat.com/kb/1299013",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261209045827id_/https://access.redhat.com/kb/1299013",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.redhat.8",
+      "ecosystem": "java",
+      "purl": "pkg:generic/redhat-build-of-openjdk",
+      "vers": "vers:semver/>=8.0.0|<9.0.0-0",
+      "event": "end-of-extended-support",
+      "title": "Red Hat build of OpenJDK 8 end of Extended Life Cycle Support",
+      "summary": "Red Hat build of OpenJDK support policy gives December 31, 2032 for end of Extended Life Cycle Support on release line 8.",
+      "severity": "high",
+      "deadline": "2032-12-31",
+      "sources": [
+        {
+          "title": "Red Hat build of OpenJDK support policy",
+          "url": "https://access.redhat.com/kb/1299013",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261209045827id_/https://access.redhat.com/kb/1299013",
+          "archivedAt": "2026-12-09"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.semeru.11",
+      "ecosystem": "java",
+      "purl": "pkg:generic/ibm-semeru-runtime",
+      "vers": "vers:semver/>=11.0.0|<12.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "IBM Semeru Runtimes 11 end of availability",
+      "summary": "IBM Semeru Runtimes support policy gives 31 Oct 2027 for end of availability on release line 11.",
+      "severity": "low",
+      "deadline": "2027-10-31",
+      "sources": [
+        {
+          "title": "IBM Semeru Runtimes support policy",
+          "url": "https://www.ibm.com/support/pages/semeru-runtimes-support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261208023717id_/https://www.ibm.com/support/pages/semeru-runtimes-support/",
+          "archivedAt": "2026-12-08"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.semeru.17",
+      "ecosystem": "java",
+      "purl": "pkg:generic/ibm-semeru-runtime",
+      "vers": "vers:semver/>=17.0.0|<18.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "IBM Semeru Runtimes 17 end of availability",
+      "summary": "IBM Semeru Runtimes support policy gives 31 Jan 2029 for end of availability on release line 17.",
+      "severity": "low",
+      "deadline": "2029-01-31",
+      "sources": [
+        {
+          "title": "IBM Semeru Runtimes support policy",
+          "url": "https://www.ibm.com/support/pages/semeru-runtimes-support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261208023717id_/https://www.ibm.com/support/pages/semeru-runtimes-support/",
+          "archivedAt": "2026-12-08"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.semeru.21",
+      "ecosystem": "java",
+      "purl": "pkg:generic/ibm-semeru-runtime",
+      "vers": "vers:semver/>=21.0.0|<22.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "IBM Semeru Runtimes 21 end of availability",
+      "summary": "IBM Semeru Runtimes support policy gives 30 Sep 2031 for end of availability on release line 21.",
+      "severity": "low",
+      "deadline": "2031-09-30",
+      "sources": [
+        {
+          "title": "IBM Semeru Runtimes support policy",
+          "url": "https://www.ibm.com/support/pages/semeru-runtimes-support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261208023717id_/https://www.ibm.com/support/pages/semeru-runtimes-support/",
+          "archivedAt": "2026-12-08"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.semeru.25",
+      "ecosystem": "java",
+      "purl": "pkg:generic/ibm-semeru-runtime",
+      "vers": "vers:semver/>=25.0.0|<26.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "IBM Semeru Runtimes 25 end of availability",
+      "summary": "IBM Semeru Runtimes support policy gives 30 Sep 2033 for end of availability on release line 25.",
+      "severity": "low",
+      "deadline": "2033-09-30",
+      "sources": [
+        {
+          "title": "IBM Semeru Runtimes support policy",
+          "url": "https://www.ibm.com/support/pages/semeru-runtimes-support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261208023717id_/https://www.ibm.com/support/pages/semeru-runtimes-support/",
+          "archivedAt": "2026-12-08"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.semeru.27",
+      "ecosystem": "java",
+      "purl": "pkg:generic/ibm-semeru-runtime",
+      "vers": "vers:semver/>=27.0.0|<28.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "IBM Semeru Runtimes 27 end of availability",
+      "summary": "IBM Semeru Runtimes support policy gives 31 Mar 2027 for end of availability on release line 27.",
+      "severity": "low",
+      "deadline": "2027-03-31",
+      "sources": [
+        {
+          "title": "IBM Semeru Runtimes support policy",
+          "url": "https://www.ibm.com/support/pages/semeru-runtimes-support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261208023717id_/https://www.ibm.com/support/pages/semeru-runtimes-support/",
+          "archivedAt": "2026-12-08"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.semeru.8",
+      "ecosystem": "java",
+      "purl": "pkg:generic/ibm-semeru-runtime",
+      "vers": "vers:semver/>=8.0.0|<9.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "IBM Semeru Runtimes 8 end of availability",
+      "summary": "IBM Semeru Runtimes support policy gives 31 Dec 2032 for end of availability on release line 8.",
+      "severity": "low",
+      "deadline": "2032-12-31",
+      "sources": [
+        {
+          "title": "IBM Semeru Runtimes support policy",
+          "url": "https://www.ibm.com/support/pages/semeru-runtimes-support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261208023717id_/https://www.ibm.com/support/pages/semeru-runtimes-support/",
+          "archivedAt": "2026-12-08"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.temurin.16",
+      "ecosystem": "java",
+      "purl": "pkg:generic/eclipse-temurin",
+      "vers": "vers:semver/>=16.0.0|<17.0.0-0",
+      "event": "end-of-support",
+      "title": "Eclipse Temurin 16 end of availability",
+      "summary": "Eclipse Temurin support policy gives Sep 2021 for end of availability on release line 16.",
+      "severity": "high",
+      "deadline": "2021-09-30",
+      "sources": [
+        {
+          "title": "Eclipse Temurin support policy",
+          "url": "https://adoptium.net/support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261218093604id_/https://adoptium.net/support/",
+          "archivedAt": "2026-12-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2021-09",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.temurin.18",
+      "ecosystem": "java",
+      "purl": "pkg:generic/eclipse-temurin",
+      "vers": "vers:semver/>=18.0.0|<19.0.0-0",
+      "event": "end-of-support",
+      "title": "Eclipse Temurin 18 end of availability",
+      "summary": "Eclipse Temurin support policy gives Sep 2022 for end of availability on release line 18.",
+      "severity": "high",
+      "deadline": "2022-09-30",
+      "sources": [
+        {
+          "title": "Eclipse Temurin support policy",
+          "url": "https://adoptium.net/support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261218093604id_/https://adoptium.net/support/",
+          "archivedAt": "2026-12-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2022-09",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.temurin.19",
+      "ecosystem": "java",
+      "purl": "pkg:generic/eclipse-temurin",
+      "vers": "vers:semver/>=19.0.0|<20.0.0-0",
+      "event": "end-of-support",
+      "title": "Eclipse Temurin 19 end of availability",
+      "summary": "Eclipse Temurin support policy gives Mar 2023 for end of availability on release line 19.",
+      "severity": "high",
+      "deadline": "2023-03-31",
+      "sources": [
+        {
+          "title": "Eclipse Temurin support policy",
+          "url": "https://adoptium.net/support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261218093604id_/https://adoptium.net/support/",
+          "archivedAt": "2026-12-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2023-03",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.temurin.20",
+      "ecosystem": "java",
+      "purl": "pkg:generic/eclipse-temurin",
+      "vers": "vers:semver/>=20.0.0|<21.0.0-0",
+      "event": "end-of-support",
+      "title": "Eclipse Temurin 20 end of availability",
+      "summary": "Eclipse Temurin support policy gives Sep 2023 for end of availability on release line 20.",
+      "severity": "high",
+      "deadline": "2023-09-30",
+      "sources": [
+        {
+          "title": "Eclipse Temurin support policy",
+          "url": "https://adoptium.net/support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261218093604id_/https://adoptium.net/support/",
+          "archivedAt": "2026-12-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2023-09",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.temurin.22",
+      "ecosystem": "java",
+      "purl": "pkg:generic/eclipse-temurin",
+      "vers": "vers:semver/>=22.0.0|<23.0.0-0",
+      "event": "end-of-support",
+      "title": "Eclipse Temurin 22 end of availability",
+      "summary": "Eclipse Temurin support policy gives Sep 2024 for end of availability on release line 22.",
+      "severity": "high",
+      "deadline": "2024-09-30",
+      "sources": [
+        {
+          "title": "Eclipse Temurin support policy",
+          "url": "https://adoptium.net/support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261218093604id_/https://adoptium.net/support/",
+          "archivedAt": "2026-12-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2024-09",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.temurin.23",
+      "ecosystem": "java",
+      "purl": "pkg:generic/eclipse-temurin",
+      "vers": "vers:semver/>=23.0.0|<24.0.0-0",
+      "event": "end-of-support",
+      "title": "Eclipse Temurin 23 end of availability",
+      "summary": "Eclipse Temurin support policy gives Mar 2025 for end of availability on release line 23.",
+      "severity": "high",
+      "deadline": "2025-03-31",
+      "sources": [
+        {
+          "title": "Eclipse Temurin support policy",
+          "url": "https://adoptium.net/support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261218093604id_/https://adoptium.net/support/",
+          "archivedAt": "2026-12-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2025-03",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.temurin.24",
+      "ecosystem": "java",
+      "purl": "pkg:generic/eclipse-temurin",
+      "vers": "vers:semver/>=24.0.0|<25.0.0-0",
+      "event": "end-of-support",
+      "title": "Eclipse Temurin 24 end of availability",
+      "summary": "Eclipse Temurin support policy gives Sep 2025 for end of availability on release line 24.",
+      "severity": "high",
+      "deadline": "2025-09-30",
+      "sources": [
+        {
+          "title": "Eclipse Temurin support policy",
+          "url": "https://adoptium.net/support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261218093604id_/https://adoptium.net/support/",
+          "archivedAt": "2026-12-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2025-09",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.temurin.26",
+      "ecosystem": "java",
+      "purl": "pkg:generic/eclipse-temurin",
+      "vers": "vers:semver/>=26.0.0|<27.0.0-0",
+      "event": "end-of-support",
+      "title": "Eclipse Temurin 26 end of availability",
+      "summary": "Eclipse Temurin support policy gives Sep 2026 for end of availability on release line 26.",
+      "severity": "high",
+      "deadline": "2026-09-30",
+      "sources": [
+        {
+          "title": "Eclipse Temurin support policy",
+          "url": "https://adoptium.net/support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261218093604id_/https://adoptium.net/support/",
+          "archivedAt": "2026-12-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2026-09",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.temurin.27",
+      "ecosystem": "java",
+      "purl": "pkg:generic/eclipse-temurin",
+      "vers": "vers:semver/>=27.0.0|<28.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Eclipse Temurin 27 end of availability",
+      "summary": "Eclipse Temurin support policy gives Mar 2027 for end of availability on release line 27.",
+      "severity": "low",
+      "deadline": "2027-03-31",
+      "sources": [
+        {
+          "title": "Eclipse Temurin support policy",
+          "url": "https://adoptium.net/support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261218093604id_/https://adoptium.net/support/",
+          "archivedAt": "2026-12-18"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2027-03",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.zulu.11",
+      "ecosystem": "java",
+      "purl": "pkg:generic/azul-zulu",
+      "vers": "vers:semver/>=11.0.0|<12.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Azul Zulu (Azul Core) 11 end of commercial support",
+      "summary": "Azul Zulu (Azul Core) support policy gives Jan 2032 for end of commercial support on release line 11.",
+      "severity": "low",
+      "deadline": "2032-01-31",
+      "sources": [
+        {
+          "title": "Azul Zulu (Azul Core) support policy",
+          "url": "https://www.azul.com/products/azul-support-roadmap/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261104200734id_/https://www.azul.com/products/azul-support-roadmap/",
+          "archivedAt": "2026-11-04"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2032-01",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.zulu.17",
+      "ecosystem": "java",
+      "purl": "pkg:generic/azul-zulu",
+      "vers": "vers:semver/>=17.0.0|<18.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Azul Zulu (Azul Core) 17 end of commercial support",
+      "summary": "Azul Zulu (Azul Core) support policy gives Sept 2029 for end of commercial support on release line 17.",
+      "severity": "low",
+      "deadline": "2029-09-30",
+      "sources": [
+        {
+          "title": "Azul Zulu (Azul Core) support policy",
+          "url": "https://www.azul.com/products/azul-support-roadmap/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261104200734id_/https://www.azul.com/products/azul-support-roadmap/",
+          "archivedAt": "2026-11-04"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2029-09",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.zulu.21",
+      "ecosystem": "java",
+      "purl": "pkg:generic/azul-zulu",
+      "vers": "vers:semver/>=21.0.0|<22.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Azul Zulu (Azul Core) 21 end of commercial support",
+      "summary": "Azul Zulu (Azul Core) support policy gives Sept 2031 for end of commercial support on release line 21.",
+      "severity": "low",
+      "deadline": "2031-09-30",
+      "sources": [
+        {
+          "title": "Azul Zulu (Azul Core) support policy",
+          "url": "https://www.azul.com/products/azul-support-roadmap/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261104200734id_/https://www.azul.com/products/azul-support-roadmap/",
+          "archivedAt": "2026-11-04"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2031-09",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.zulu.25",
+      "ecosystem": "java",
+      "purl": "pkg:generic/azul-zulu",
+      "vers": "vers:semver/>=25.0.0|<26.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Azul Zulu (Azul Core) 25 end of commercial support",
+      "summary": "Azul Zulu (Azul Core) support policy gives Sept 2033 for end of commercial support on release line 25.",
+      "severity": "low",
+      "deadline": "2033-09-30",
+      "sources": [
+        {
+          "title": "Azul Zulu (Azul Core) support policy",
+          "url": "https://www.azul.com/products/azul-support-roadmap/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261104200734id_/https://www.azul.com/products/azul-support-roadmap/",
+          "archivedAt": "2026-11-04"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2033-09",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.zulu.27",
+      "ecosystem": "java",
+      "purl": "pkg:generic/azul-zulu",
+      "vers": "vers:semver/>=27.0.0|<28.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Azul Zulu (Azul Core) 27 end of commercial support",
+      "summary": "Azul Zulu (Azul Core) support policy gives Mar 2027 for end of commercial support on release line 27.",
+      "severity": "low",
+      "deadline": "2027-03-31",
+      "sources": [
+        {
+          "title": "Azul Zulu (Azul Core) support policy",
+          "url": "https://www.azul.com/products/azul-support-roadmap/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261104200734id_/https://www.azul.com/products/azul-support-roadmap/",
+          "archivedAt": "2026-11-04"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2027-03",
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.jvm.zulu.8",
+      "ecosystem": "java",
+      "purl": "pkg:generic/azul-zulu",
+      "vers": "vers:semver/>=8.0.0|<9.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Azul Zulu (Azul Core) 8 end of commercial support",
+      "summary": "Azul Zulu (Azul Core) support policy gives Dec 2030 for end of commercial support on release line 8.",
+      "severity": "low",
+      "deadline": "2030-12-31",
+      "sources": [
+        {
+          "title": "Azul Zulu (Azul Core) support policy",
+          "url": "https://www.azul.com/products/azul-support-roadmap/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261104200734id_/https://www.azul.com/products/azul-support-roadmap/",
+          "archivedAt": "2026-11-04"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@25",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "jvm-vendors",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@25" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "endOfLifeMonth": "2030-12",
+      "confidence": "confirmed"
     }
   ]
 }

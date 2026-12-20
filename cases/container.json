@@ -839,6 +839,92 @@
       "purl": "pkg:generic/sles",
       "version": "16.1.1",
       "rules": ["container.host-sles.eol-16.1"]
-    }
+    },
+    { "purl": "pkg:docker/library/amazoncorretto", "version": "11", "rules": ["container.jvm.amazoncorretto.11"] },
+    {
+      "purl": "pkg:docker/library/amazoncorretto",
+      "version": "11-al2023",
+      "rules": ["container.jvm.amazoncorretto.11"]
+    },
+    {
+      "purl": "pkg:docker/library/amazoncorretto",
+      "version": "11-alpine",
+      "rules": ["container.jvm.amazoncorretto.11"]
+    },
+    { "purl": "pkg:docker/library/amazoncorretto", "version": "11-jdk", "rules": ["container.jvm.amazoncorretto.11"] },
+    { "purl": "pkg:docker/library/amazoncorretto", "version": "24-jdk", "rules": [] },
+    { "purl": "pkg:docker/library/amazoncorretto", "version": "17", "rules": ["container.jvm.amazoncorretto.17"] },
+    {
+      "purl": "pkg:docker/library/amazoncorretto",
+      "version": "17-al2023",
+      "rules": ["container.jvm.amazoncorretto.17"]
+    },
+    {
+      "purl": "pkg:docker/library/amazoncorretto",
+      "version": "17-alpine",
+      "rules": ["container.jvm.amazoncorretto.17"]
+    },
+    { "purl": "pkg:docker/library/amazoncorretto", "version": "17-jdk", "rules": ["container.jvm.amazoncorretto.17"] },
+    { "purl": "pkg:docker/library/amazoncorretto", "version": "21", "rules": ["container.jvm.amazoncorretto.21"] },
+    {
+      "purl": "pkg:docker/library/amazoncorretto",
+      "version": "21-al2023",
+      "rules": ["container.jvm.amazoncorretto.21"]
+    },
+    {
+      "purl": "pkg:docker/library/amazoncorretto",
+      "version": "21-alpine",
+      "rules": ["container.jvm.amazoncorretto.21"]
+    },
+    { "purl": "pkg:docker/library/amazoncorretto", "version": "21-jdk", "rules": ["container.jvm.amazoncorretto.21"] },
+    { "purl": "pkg:docker/library/amazoncorretto", "version": "25", "rules": ["container.jvm.amazoncorretto.25"] },
+    {
+      "purl": "pkg:docker/library/amazoncorretto",
+      "version": "25-al2023",
+      "rules": ["container.jvm.amazoncorretto.25"]
+    },
+    {
+      "purl": "pkg:docker/library/amazoncorretto",
+      "version": "25-alpine",
+      "rules": ["container.jvm.amazoncorretto.25"]
+    },
+    { "purl": "pkg:docker/library/amazoncorretto", "version": "25-jdk", "rules": ["container.jvm.amazoncorretto.25"] },
+    { "purl": "pkg:docker/library/amazoncorretto", "version": "27", "rules": ["container.jvm.amazoncorretto.27"] },
+    {
+      "purl": "pkg:docker/library/amazoncorretto",
+      "version": "27-al2023",
+      "rules": ["container.jvm.amazoncorretto.27"]
+    },
+    {
+      "purl": "pkg:docker/library/amazoncorretto",
+      "version": "27-alpine",
+      "rules": ["container.jvm.amazoncorretto.27"]
+    },
+    { "purl": "pkg:docker/library/amazoncorretto", "version": "27-jdk", "rules": ["container.jvm.amazoncorretto.27"] },
+    { "purl": "pkg:docker/library/azul-zulu", "version": "11-jdk-almalinux", "rules": ["container.jvm.azul-zulu.11"] },
+    { "purl": "pkg:docker/library/azul-zulu", "version": "11-jdk-alpine", "rules": ["container.jvm.azul-zulu.11"] },
+    { "purl": "pkg:docker/library/azul-zulu", "version": "24-jdk-alpine", "rules": [] },
+    { "purl": "pkg:docker/library/azul-zulu", "version": "17-jdk-almalinux", "rules": ["container.jvm.azul-zulu.17"] },
+    { "purl": "pkg:docker/library/azul-zulu", "version": "17-jdk-alpine", "rules": ["container.jvm.azul-zulu.17"] },
+    { "purl": "pkg:docker/library/azul-zulu", "version": "21-jdk-almalinux", "rules": ["container.jvm.azul-zulu.21"] },
+    { "purl": "pkg:docker/library/azul-zulu", "version": "21-jdk-alpine", "rules": ["container.jvm.azul-zulu.21"] },
+    { "purl": "pkg:docker/library/azul-zulu", "version": "25-jdk-almalinux", "rules": ["container.jvm.azul-zulu.25"] },
+    { "purl": "pkg:docker/library/azul-zulu", "version": "25-jdk-alpine", "rules": ["container.jvm.azul-zulu.25"] },
+    { "purl": "pkg:docker/library/azul-zulu", "version": "27-jdk-almalinux", "rules": ["container.jvm.azul-zulu.27"] },
+    { "purl": "pkg:docker/library/azul-zulu", "version": "27-jdk-alpine", "rules": ["container.jvm.azul-zulu.27"] },
+    { "purl": "pkg:docker/library/azul-zulu", "version": "8-jdk-almalinux", "rules": ["container.jvm.azul-zulu.8"] },
+    { "purl": "pkg:docker/library/azul-zulu", "version": "8-jdk-alpine", "rules": ["container.jvm.azul-zulu.8"] },
+    { "purl": "pkg:docker/library/eclipse-temurin", "version": "27", "rules": ["container.jvm.eclipse-temurin.27"] },
+    {
+      "purl": "pkg:docker/library/eclipse-temurin",
+      "version": "27-jdk",
+      "rules": ["container.jvm.eclipse-temurin.27"]
+    },
+    {
+      "purl": "pkg:docker/library/eclipse-temurin",
+      "version": "27-jdk-alpine",
+      "rules": ["container.jvm.eclipse-temurin.27"]
+    },
+    { "purl": "pkg:docker/library/eclipse-temurin", "version": "25-jdk", "rules": [] }
   ]
 }
