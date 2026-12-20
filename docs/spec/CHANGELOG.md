@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-20 · Maintenance evidence
+
+[ELF-COMPONENT-05 to ELF-COMPONENT-07](/spec/component-data/#maintenance-evidence) add optional archived repository, registry abandonment and publication inactivity observations to registries, rules and results.
+
 ## 2026-12-19 · Publication examples and reader behavior
 
 [ELF-MATCH-05 and ELF-MATCH-06](https://velella.sh/ebb/spec/matching/#elf-match-05) illustrate the existing invalid-date response and direct-match priority. [ELF-VERSION-03](https://velella.sh/ebb/spec/versioning/#elf-version-03) illustrates prior notice. These [editorial clarifications](https://github.com/velella-sh/ebb/issues/2438) preserve the existing requirements, wire documents and expected answers. The [coverage review and reader results](https://velella.sh/ebb/spec/conformance-claims/) record the new publication examples and adapter differences.

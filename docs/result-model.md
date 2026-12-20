@@ -44,6 +44,10 @@ Stability tags on `CheckResult` and `CheckMatch` match the JSDoc annotations in 
 | `reviewedAt` | `string` | `@stable` | Date (`YYYY-MM-DD`) the rule was last checked against its sources. |
 | `confidence` | `"confirmed" \| "likely" \| "tentative"` (optional) | `@stable` | Confidence level of the rule match. |
 
+## Maintenance evidence
+
+A result can contain `unmaintainedEvidence` even when `matches` is empty and `status` is `"ok"`. Entries retain the observation day, confidence and source. `publication-inactive` also includes the last publication day and the threshold in days. When supplied, `asOf` hides later observations. [Signal meanings and source coverage](/unmaintained-evidence/).
+
 ## Shared: `EvidenceSource`
 
 Defined in `src/domain.ts` and used by both `CheckMatch.sources` and `LookupFinding.sources`.

@@ -51,6 +51,32 @@ const bundled = {
   versionless: check("pkg:npm/ebb-spec-unknown-example").status,
 };
 
+// ELF-COMPONENT-05, ELF-COMPONENT-06, ELF-COMPONENT-07
+for (const [purl, version, kinds] of [
+  ["pkg:github/actions-rs/cargo", "1.0.1", ["repository-archived", "publication-inactive"]],
+  ["pkg:composer/doctrine/cache", "2.2.0", ["registry-abandoned"]],
+  ["pkg:pypi/peppercorn", "0.6", ["publication-inactive"]],
+  ["pkg:npm/bootstrap", "5.3.8", []],
+]) {
+  const day = "2026-12-20";
+  const result = check(purl, version, day);
+  assert.deepEqual((result.unmaintainedEvidence ?? []).map(({kind}) => kind), kinds, purl);
+  assert.equal(Object.hasOwn(result, "unmaintainedEvidence"), kinds.length > 0, purl);
+  for (const item of result.unmaintainedEvidence ?? []) {
+    assert.ok(item.source.url.startsWith("https://"), purl);
+    assert.equal(item.observedAt, day, purl);
+  }
+  assert.equal(check(purl, version, "2026-12-19").unmaintainedEvidence, undefined, purl);
+  if (purl === "pkg:pypi/peppercorn") {
+    assert.equal(result.status, "ok");
+    assert.deepEqual(result.matches, []);
+    assert.equal(result.unmaintainedEvidence[0].confidence, "low");
+    assert.equal(result.unmaintainedEvidence[0].thresholdDays, 730);
+    assert.deepEqual(createEbb({ ecosystems: ["python"] }).check(purl, version, day).unmaintainedEvidence,
+      result.unmaintainedEvidence);
+  }
+}
+
 const path = createRequire(import.meta.url).resolve("@velella/ebb/package.json").replace("package.json", "conformance/vectors/requirements.json");
 const vectors = JSON.parse(readFileSync(path, "utf8")).filter(({ id }) => id.startsWith("coverage-"));
 const contract = vectors.map(({ id, rules, query, expected }) => {

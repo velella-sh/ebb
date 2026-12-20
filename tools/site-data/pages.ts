@@ -4,7 +4,9 @@ import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
 
 import type { ReleaseLogEntry } from "../../src/data-release-log.js";
-import { isComponentRule, type RegistryV2Rule } from "../../src/registry.js";
+import { isComponentRule, type RegistryV2, type RegistryV2Rule } from "../../src/registry.js";
+import { registeredRuleAlias } from "../../src/purl-alias.js";
+import { visibleUnmaintained, type UnmaintainedEvidence } from "../../src/unmaintained.js";
 import { releaseLineFromVers } from "../../src/rule-versions.js";
 import { comparisonPages, supportRules } from "./comparisons.js";
 import type { ComponentRecord } from "./components.js";
@@ -30,6 +32,22 @@ function sourcesOf(rule: RuleRecord | undefined): Claim[] {
     title: source.title,
     url: source.url,
   }));
+}
+
+function maintenanceClaims(observations: readonly UnmaintainedEvidence[], asOf: string): Claim[] | undefined {
+  return visibleUnmaintained(observations, asOf).unmaintainedEvidence?.map((item, index) => {
+    const description =
+      item.kind === "publication-inactive"
+        ? `Publication inactivity (low confidence, ${item.thresholdDays}-day threshold, last published ${item.lastPublishedAt})`
+        : item.kind === "repository-archived"
+          ? "Source repository archived"
+          : "Registry declares the package abandoned";
+    return {
+      id: `unmaintained-${index + 1}`,
+      title: `${description}, observed ${item.observedAt} · ${item.source.title}`,
+      url: item.source.url,
+    };
+  });
 }
 
 function ruleLink(rule: RuleRecord): Claim {
@@ -66,10 +84,21 @@ export async function writeSitePages(options: {
   out: string;
   version: string;
   rules: readonly RegistryV2Rule[];
+  registries?: readonly RegistryV2[] | undefined;
   asOf?: string | undefined;
   releaseLog?: readonly ReleaseLogEntry[] | undefined;
 }): Promise<void> {
   const { from, out, version, rules, asOf = version.split(".").slice(0, 3).join("-") } = options;
+  const observations = new Map<string, UnmaintainedEvidence[]>();
+  for (const registry of options.registries ?? []) {
+    for (const { purl, evidence } of registry.unmaintained ?? []) {
+      const items = observations.get(purl) ?? [];
+      items.push(...evidence);
+      observations.set(purl, items);
+    }
+  }
+  const evidenceFor = (purl: string) =>
+    observations.get(purl) ?? observations.get(registeredRuleAlias(purl) ?? "") ?? [];
   const validate = await compileSiteDataSchema();
 
   async function readCollection<T extends SiteRecord>(name: string): Promise<T[]> {
@@ -193,6 +222,7 @@ export async function writeSitePages(options: {
       version,
     );
     comparisons.push(...choices);
+    const unmaintained = maintenanceClaims(evidenceFor(component.purl), asOf);
     const comparisonUrl = choices.length ? `/ebb/release-comparisons/${component.slug}/` : undefined;
 
     return {
@@ -210,7 +240,9 @@ export async function writeSitePages(options: {
       releaseLines: productLines.map((line) => line.id),
       timeline: timelineLines.length > 0 ? releaseTimeline(timelineLines) : undefined,
       comparisonUrl,
+      ...(unmaintained && { hasUnmaintainedEvidence: true }),
       claims: {
+        ...(unmaintained && { unmaintained }),
         deadline: sourcesOf(first),
         ruleCount: componentRules.map(ruleLink),
         comparisonUrl: comparisonUrl ? [{ id: component.id, title: "Compare release lines", url: comparisonUrl }] : [],
@@ -234,6 +266,7 @@ export async function writeSitePages(options: {
     const component = componentsBySlug.get(record.links.component);
     if (!rule || !component) throw new Error(`Missing signed rule or product for ${record.id}.`);
     const { provenance } = rule;
+    const unmaintained = maintenanceClaims([...evidenceFor(rule.purl), ...(rule.unmaintainedEvidence ?? [])], asOf);
     return {
       id: record.id,
       slug: record.slug,
@@ -260,7 +293,8 @@ export async function writeSitePages(options: {
       ),
       requires: rule.requires && Object.entries(rule.requires).map(([runtime, minimum]) => `${runtime} ≥ ${minimum}`),
       apiUrl: record.links.apiUrl,
-      claims: { status: sourcesOf(record) },
+      ...(unmaintained && { hasUnmaintainedEvidence: true }),
+      claims: { status: sourcesOf(record), ...(unmaintained && { unmaintained }) },
     };
   });
 

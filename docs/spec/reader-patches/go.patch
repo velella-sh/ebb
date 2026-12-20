@@ -1,8 +1,152 @@
+diff --git a/check.go b/check.go
+index a731a34..33297a3 100644
+--- a/check.go
++++ b/check.go
+@@ -38,0 +39,16 @@ type Evidence struct {
++// UnmaintainedEvidence records a maintenance observation and its source.
++type UnmaintainedEvidence struct {
++	Kind            string   `json:"kind"`
++	Confidence      string   `json:"confidence"`
++	ObservedAt      string   `json:"observedAt"`
++	Source          Evidence `json:"source"`
++	LastPublishedAt string   `json:"lastPublishedAt,omitempty"`
++	ThresholdDays   int      `json:"thresholdDays,omitempty"`
++}
++
++// UnmaintainedPackage associates observations with a versionless package identity.
++type UnmaintainedPackage struct {
++	PURL     string                 `json:"purl"`
++	Evidence []UnmaintainedEvidence `json:"evidence"`
++}
++
+@@ -41,16 +57,17 @@ type Rule struct {
+-	ID                   string            `json:"id"`
+-	PURL                 string            `json:"purl"`
+-	VERS                 string            `json:"vers"`
+-	Event                string            `json:"event"`
+-	Title                string            `json:"title"`
+-	Summary              string            `json:"summary"`
+-	Severity             string            `json:"severity"`
+-	Deadline             string            `json:"deadline,omitempty"`
+-	Confidence           string            `json:"confidence,omitempty"`
+-	ConfidenceNote       string            `json:"confidenceNote,omitempty"`
+-	Sources              []Evidence        `json:"sources"`
+-	ReleaseLineDeadlines map[string]string `json:"releaseLineDeadlines,omitempty"`
+-	EndOfLifeMonth       string            `json:"endOfLifeMonth,omitempty"`
+-	Estimated            *bool             `json:"estimated,omitempty"`
+-	CalendarSequence     *int32            `json:"calendarSequence,omitempty"`
+-	UsageScope           string            `json:"usageScope,omitempty"`
++	ID                   string                 `json:"id"`
++	PURL                 string                 `json:"purl"`
++	VERS                 string                 `json:"vers"`
++	Event                string                 `json:"event"`
++	Title                string                 `json:"title"`
++	Summary              string                 `json:"summary"`
++	Severity             string                 `json:"severity"`
++	Deadline             string                 `json:"deadline,omitempty"`
++	Confidence           string                 `json:"confidence,omitempty"`
++	ConfidenceNote       string                 `json:"confidenceNote,omitempty"`
++	Sources              []Evidence             `json:"sources"`
++	ReleaseLineDeadlines map[string]string      `json:"releaseLineDeadlines,omitempty"`
++	EndOfLifeMonth       string                 `json:"endOfLifeMonth,omitempty"`
++	Estimated            *bool                  `json:"estimated,omitempty"`
++	CalendarSequence     *int32                 `json:"calendarSequence,omitempty"`
++	UnmaintainedEvidence []UnmaintainedEvidence `json:"unmaintainedEvidence,omitempty"`
++	UsageScope           string                 `json:"usageScope,omitempty"`
+@@ -93,7 +110,8 @@ type Result struct {
+-	PURL            string       `json:"purl"`
+-	Version         string       `json:"version"`
+-	Status          Status       `json:"status"`
+-	Event           string       `json:"event,omitempty"`
+-	Matches         []Rule       `json:"matches"`
+-	Predictions     []Prediction `json:"predictions,omitempty"`
+-	PredictionNotes []string     `json:"predictionNotes,omitempty"`
++	PURL                 string                 `json:"purl"`
++	Version              string                 `json:"version"`
++	Status               Status                 `json:"status"`
++	Event                string                 `json:"event,omitempty"`
++	Matches              []Rule                 `json:"matches"`
++	Predictions          []Prediction           `json:"predictions,omitempty"`
++	PredictionNotes      []string               `json:"predictionNotes,omitempty"`
++	UnmaintainedEvidence []UnmaintainedEvidence `json:"unmaintainedEvidence,omitempty"`
+@@ -104,2 +122,4 @@ type Checker struct {
+-	rules       map[string][]Rule
+-	predictions map[string][]Prediction
++	rules          map[string][]Rule
++	predictions    map[string][]Prediction
++	unmaintained   map[string][]UnmaintainedEvidence
++	observationDay string
+@@ -110,0 +131,11 @@ type Option func(*Checker) error
++// WithObservationDay limits maintenance evidence to the supplied UTC calendar day.
++func WithObservationDay(day string) Option {
++	return func(c *Checker) error {
++		if !calendarDay(day) {
++			return fmt.Errorf("invalid maintenance observation day %q", day)
++		}
++		c.observationDay = day
++		return nil
++	}
++}
++
+@@ -159 +190 @@ func NewChecker(opts ...Option) (*Checker, error) {
+-	c := &Checker{rules: make(map[string][]Rule), predictions: make(map[string][]Prediction)}
++	c := &Checker{rules: make(map[string][]Rule), predictions: make(map[string][]Prediction), unmaintained: make(map[string][]UnmaintainedEvidence)}
+@@ -187,0 +219,18 @@ func (c *Checker) Check(purl, version string) (Result, error) {
++	keys := map[[2]string]int{}
++	addEvidence := func(items []UnmaintainedEvidence) {
++		for _, item := range items {
++			if c.observationDay != "" && item.ObservedAt > c.observationDay {
++				continue
++			}
++			key := [2]string{item.Kind, item.Source.URL}
++			if index, ok := keys[key]; ok {
++				if item.ObservedAt > out.UnmaintainedEvidence[index].ObservedAt {
++					out.UnmaintainedEvidence[index] = item
++				}
++				continue
++			}
++			keys[key] = len(out.UnmaintainedEvidence)
++			out.UnmaintainedEvidence = append(out.UnmaintainedEvidence, item)
++		}
++	}
++	addEvidence(c.unmaintained[identity])
+@@ -197,0 +247,2 @@ func (c *Checker) Check(purl, version string) (Result, error) {
++			addEvidence(rule.UnmaintainedEvidence)
++			rule.UnmaintainedEvidence = slices.Clone(rule.UnmaintainedEvidence)
+@@ -251,0 +303,7 @@ func (c *Checker) addRegistry(registry *Registry) error {
++	for _, row := range registry.Unmaintained {
++		identity, err := PURLIdentity(row.PURL)
++		if err != nil || identity != row.PURL {
++			return fmt.Errorf("invalid maintenance evidence PURL %q", row.PURL)
++		}
++		c.unmaintained[identity] = append(c.unmaintained[identity], row.Evidence...)
++	}
 diff --git a/cmd/ebb-conformance/main.go b/cmd/ebb-conformance/main.go
-index 4aef0a2..f1e11ab 100644
+index 4aef0a2..eb1855b 100644
 --- a/cmd/ebb-conformance/main.go
 +++ b/cmd/ebb-conformance/main.go
-@@ -58,3 +58,4 @@ func evaluate(input vector) (answer, error) {
+@@ -24 +24 @@ var capabilities = struct {
+-	Profiles: []string{"ebb.prediction.v1", "historical-projection", "purl-aliases"},
++	Profiles: []string{"ebb.prediction.v1", "historical-projection", "purl-aliases", "unmaintained"},
+@@ -40 +40,2 @@ type vector struct {
+-	Predictions *[]ebb.Prediction `json:"predictions"`
++	Unmaintained []ebb.UnmaintainedPackage `json:"unmaintained"`
++	Predictions  *[]ebb.Prediction         `json:"predictions"`
+@@ -44,6 +45,7 @@ type answer struct {
+-	Status         string          `json:"status"`
+-	Event          *string         `json:"event"`
+-	Deadline       *string         `json:"deadline"`
+-	MatchedRuleIDs []string        `json:"matchedRuleIds"`
+-	MatchedVia     string          `json:"matchedVia,omitempty"`
+-	Prediction     json.RawMessage `json:"prediction,omitempty"`
++	Status               string                     `json:"status"`
++	Event                *string                    `json:"event"`
++	Deadline             *string                    `json:"deadline"`
++	MatchedRuleIDs       []string                   `json:"matchedRuleIds"`
++	MatchedVia           string                     `json:"matchedVia,omitempty"`
++	Prediction           json.RawMessage            `json:"prediction,omitempty"`
++	UnmaintainedEvidence []ebb.UnmaintainedEvidence `json:"unmaintainedEvidence,omitempty"`
+@@ -58,3 +60,4 @@ func evaluate(input vector) (answer, error) {
 -	if query.Historical {
 -		if _, err := time.Parse(time.DateOnly, query.AsOf); err != nil {
 -			return answer{}, fmt.Errorf("invalid historical query date: %w", err)
@@ -10,12 +154,37 @@ index 4aef0a2..f1e11ab 100644
 +		out := answer{Status: "invalid-date", MatchedRuleIDs: []string{}}
 +		if input.Predictions != nil {
 +			out.Prediction = json.RawMessage("null")
-@@ -61,0 +63 @@ func evaluate(input vector) (answer, error) {
+@@ -61,0 +65 @@ func evaluate(input vector) (answer, error) {
 +		return out, nil
-@@ -100 +102,5 @@ func evaluate(input vector) (answer, error) {
+@@ -98 +102,4 @@ func evaluate(input vector) (answer, error) {
+-	if len(rules[identity]) == 0 {
++	hasEvidence := func(identity string) bool {
++		return slices.ContainsFunc(input.Unmaintained, func(row ebb.UnmaintainedPackage) bool { return row.PURL == identity })
++	}
++	if len(rules[identity]) == 0 && !hasEvidence(identity) {
+@@ -100 +107,5 @@ func evaluate(input vector) (answer, error) {
 -			if alias.Canonical == identity {
-+			if alias.PURL == identity && len(rules[alias.Canonical]) > 0 {
++			if alias.PURL == identity && (len(rules[alias.Canonical]) > 0 || hasEvidence(alias.Canonical)) {
 +				storedIdentity = alias.Canonical
 +				break
 +			}
-+			if alias.Canonical == identity && len(rules[alias.PURL]) > 0 {
++			if alias.Canonical == identity && (len(rules[alias.PURL]) > 0 || hasEvidence(alias.PURL)) {
+@@ -109,0 +121 @@ func evaluate(input vector) (answer, error) {
++		Unmaintained:  input.Unmaintained,
+@@ -111 +123 @@ func evaluate(input vector) (answer, error) {
+-	options := []ebb.Option{ebb.WithRegistry(registry)}
++	options := []ebb.Option{ebb.WithRegistry(registry), ebb.WithObservationDay(query.AsOf)}
+@@ -131,0 +144 @@ func evaluate(input vector) (answer, error) {
++	out.UnmaintainedEvidence = result.UnmaintainedEvidence
+diff --git a/load.go b/load.go
+index ad52198..62956cd 100644
+--- a/load.go
++++ b/load.go
+@@ -32,3 +32,4 @@ type Registry struct {
+-	SchemaVersion string            `json:"schemaVersion"`
+-	Ecosystem     string            `json:"ecosystem"`
+-	Rules         []json.RawMessage `json:"rules"`
++	SchemaVersion string                `json:"schemaVersion"`
++	Ecosystem     string                `json:"ecosystem"`
++	Rules         []json.RawMessage     `json:"rules"`
++	Unmaintained  []UnmaintainedPackage `json:"unmaintained,omitempty"`

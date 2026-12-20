@@ -6,7 +6,13 @@ import { fullRule, verdictReaders } from "./packed/verdict-rules.js";
 
 import { BUNDLED_ECOSYSTEMS } from "./data/ecosystems.js";
 import { isCpeInput, resolveCpe } from "./cpe.js";
-import { getDataLoader, getDataLoaderVersion, loadEcosystemSync, ruleEcosystems } from "./data/load.js";
+import {
+  getDataLoader,
+  getDataLoaderVersion,
+  loadEcosystemSync,
+  loadUnmaintainedSync,
+  ruleEcosystems,
+} from "./data/load.js";
 import { productsFromRules, productVersionScopeCount, rankProductsForName } from "./product-name.js";
 import type { ProductRecord } from "./product-name.js";
 import { registeredRuleAlias } from "./purl-alias.js";
@@ -23,6 +29,7 @@ import {
   type ResultStatus,
 } from "./result.js";
 import { getCompiledVers } from "./vers/compile.js";
+import { visibleUnmaintained, type UnmaintainedEvidence } from "./unmaintained.js";
 import { VersError, versContains } from "./vers.js";
 
 /** Thrown when a product name is unknown or matches more than one package. */
@@ -55,6 +62,8 @@ export interface VersionlessCheckResult {
   matches: CheckMatch[];
   /** Possible rules when a version is required to resolve the verdict. */
   candidateRuleIds?: string[];
+  /** Observations about maintenance, independent of the lifecycle verdict. */
+  unmaintainedEvidence?: UnmaintainedEvidence[];
   /** UTC reference day, when supplied. */
   asOf?: string;
 }
@@ -92,6 +101,7 @@ export function normalizeVersionInput(version: string): string {
 
 let rulesByIdentity: Map<string, RegistryV2Rule[]> | undefined;
 let allRulesByIdentity: Map<string, RegistryV2Rule[]> | undefined;
+const unmaintainedByIdentity = new Map<string, UnmaintainedEvidence[]>();
 const loadedEcosystems = new Set<string>();
 const allIndexedRules: RegistryV2Rule[] = [];
 /** Product catalog for bare-name resolution (same shape lookup builds). */
@@ -126,6 +136,7 @@ function ensureEcosystemsLoaded(ecosystems: Iterable<string>): void {
     rulesByIdentity = new Map();
     allRulesByIdentity = new Map();
     allIndexedRules.length = 0;
+    unmaintainedByIdentity.clear();
     loadedEcosystems.clear();
     productCatalog = undefined;
     indexedVersion = version;
@@ -136,7 +147,13 @@ function ensureEcosystemsLoaded(ecosystems: Iterable<string>): void {
   let addedNew = false;
   for (const ecosystem of ecosystems) {
     if (loadedEcosystems.has(ecosystem)) continue;
-    const rules = verdictReaders.get(getDataLoader())?.(ecosystem) ?? loadEcosystemSync(ecosystem);
+    const packed = verdictReaders.get(getDataLoader())?.(ecosystem);
+    const rules = packed?.rules ?? loadEcosystemSync(ecosystem);
+    for (const row of (packed ? packed.unmaintained : loadUnmaintainedSync(ecosystem)) ?? []) {
+      const current = unmaintainedByIdentity.get(row.purl) ?? [];
+      current.push(...row.evidence);
+      unmaintainedByIdentity.set(row.purl, current);
+    }
     loadedEcosystems.add(ecosystem);
     addedNew = true;
     for (const rule of rules) {
@@ -203,17 +220,23 @@ export function resolveCandidateRules(purlOrName: string): readonly RegistryV2Ru
 }
 
 /** Common lookup for direct and aliased results. @internal */
-export function checkCandidates(purlOrName: string): { rules: readonly RegistryV2Rule[]; matchedVia?: "alias" } {
+export function checkCandidates(purlOrName: string): CheckCandidates {
   const result = verdictCandidates(purlOrName);
   return { ...result, rules: result.rules.map(fullRule) };
+}
+
+interface CheckCandidates {
+  rules: readonly RegistryV2Rule[];
+  matchedVia?: "alias";
+  evidence?: readonly UnmaintainedEvidence[] | undefined;
 }
 
 function verdictCandidates(
   purlOrName: string,
   cpe = isCpeInput(purlOrName) ? resolveCpe(purlOrName) : undefined,
-): { rules: readonly RegistryV2Rule[]; matchedVia?: "alias" } {
+): CheckCandidates {
   if (cpe) {
-    return cpe.purl ? { rules: verdictCandidates(cpe.purl).rules, matchedVia: "alias" } : { rules: [] };
+    return cpe.purl ? { ...verdictCandidates(cpe.purl), matchedVia: "alias" } : { rules: [] };
   }
   if (purlOrName.toLowerCase().startsWith("pkg:")) {
     // User-typed PURLs may need recommended remediation (e.g. mixed-case qualifier keys).
@@ -221,13 +244,18 @@ function verdictCandidates(
     const alias = registeredRuleAlias(identity);
     ensureEcosystemsLoaded(ruleEcosystems(identity, alias));
     const direct = rulesByIdentity?.get(identity);
-    if (direct) return { rules: direct };
+    const evidence = unmaintainedByIdentity.get(identity);
+    if (direct) return { rules: direct, evidence };
     return alias && !allRulesByIdentity?.has(identity)
-      ? { rules: rulesByIdentity?.get(alias) ?? [], matchedVia: "alias" }
-      : { rules: [] };
+      ? {
+          rules: rulesByIdentity?.get(alias) ?? [],
+          matchedVia: "alias",
+          evidence: evidence ?? unmaintainedByIdentity.get(alias),
+        }
+      : { rules: [], evidence };
   }
   const identity = purlIdentity(resolveProductName(purlOrName));
-  return { rules: rulesByIdentity?.get(identity) ?? [] };
+  return { rules: rulesByIdentity?.get(identity) ?? [], evidence: unmaintainedByIdentity.get(identity) };
 }
 
 /** Registry events use longer names; the check result keeps the short forms from the signature. */
@@ -383,24 +411,37 @@ export function checkWithoutVersion(
   candidates: readonly RegistryV2Rule[],
   asOf: string | undefined,
   matchedVia?: "alias",
+  evidence: readonly UnmaintainedEvidence[] = [],
 ): VersionlessCheckResult {
-  const context = { version: null, ...(asOf !== undefined ? { asOf } : {}) };
+  const universal = candidates.filter((rule) => getCompiledVers(rule).all);
+  const context = {
+    version: null,
+    ...(asOf !== undefined ? { asOf } : {}),
+    ...checkUnmaintained(evidence, universal, asOf),
+  };
   const matches = orderMatches(
-    candidates
-      .filter((rule) => getCompiledVers(rule).all)
-      .map((rule) =>
-        toCheckMatch(
-          rule,
-          (rule.releaseLineDeadlines ?? rule["x-release-line-deadlines"]) ? null : (rule.deadline ?? null),
-          asOf,
-          matchedVia,
-        ),
+    universal.map((rule) =>
+      toCheckMatch(
+        rule,
+        (rule.releaseLineDeadlines ?? rule["x-release-line-deadlines"]) ? null : (rule.deadline ?? null),
+        asOf,
+        matchedVia,
       ),
+    ),
   );
   const status = statusFromMatches(matches);
   if (status !== "ok") return { ...context, status, matches };
   if (candidates.length === 0) return { ...context, status: "no-data", matches };
   return { ...context, status: "version-dependent", matches, candidateRuleIds: candidates.map((rule) => rule.id) };
+}
+
+/** @internal Merge package-wide observations with signals on matching rules. */
+export function checkUnmaintained(
+  evidence: readonly UnmaintainedEvidence[] = [],
+  rules: readonly RegistryV2Rule[],
+  asOf?: string,
+) {
+  return visibleUnmaintained([...evidence, ...rules.flatMap((rule) => rule.unmaintainedEvidence ?? [])], asOf);
 }
 
 /**
@@ -426,9 +467,9 @@ export function check(purlOrName: string, versionInput?: string, asOf?: string):
   // Validate asOf even when no rule matches, so callers never see an unchecked day.
   if (asOf !== undefined) daysUntil(null, asOf);
   const cpe = isCpeInput(purlOrName) ? resolveCpe(purlOrName) : undefined;
-  const { rules: candidates, matchedVia } = verdictCandidates(purlOrName, cpe);
+  const { rules: candidates, matchedVia, evidence } = verdictCandidates(purlOrName, cpe);
   const version = cpe ? (versionInput ?? cpe.version) : versionForCheck(purlOrName, versionInput);
-  if (version === undefined) return checkWithoutVersion(candidates, asOf, matchedVia);
+  if (version === undefined) return checkWithoutVersion(candidates, asOf, matchedVia, evidence);
   const normalised = resolveVersionForCheck(purlOrName, version);
   const effectiveVersion = normalised === normalizeVersionInput(version) ? version : normalised;
   const matchingRules = candidates.filter((rule) => ruleMatchesVersion(rule, effectiveVersion, normalised));
@@ -451,6 +492,7 @@ export function check(purlOrName: string, versionInput?: string, asOf?: string):
   }
   return {
     schemaVersion: RESULT_SCHEMA_VERSION,
+    ...checkUnmaintained(evidence, matchingRules, asOf),
     status,
     matches,
     version,

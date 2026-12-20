@@ -40,3 +40,9 @@ The timeline uses **Ongoing** when an endpoint has no published date. Check the 
 ## Lifecycle rules
 
 :evidence[ruleCount]
+
+:::if{field=hasUnmaintainedEvidence}
+## Maintenance evidence
+
+:evidence[unmaintained]
+:::

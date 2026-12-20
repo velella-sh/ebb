@@ -14,11 +14,13 @@ function checkSize(path: string, text: string) {
 export function assemble(name: string, parts: Map<string, string>) {
   let document: RegistryV2 | undefined;
   const ids = new Set<string>();
+  const unmaintained: NonNullable<RegistryV2["unmaintained"]> = [];
   for (const [path, text] of [...parts].sort(([a], [b]) => a.localeCompare(b))) {
     checkSize(path, text);
-    const { rules, ...header } = JSON.parse(text) as RegistryV2;
+    const { rules, unmaintained: evidence, ...header } = JSON.parse(text) as RegistryV2;
     document ??= { ...header, rules: [] };
     const { rules: _, ...expected } = document;
+    unmaintained.push(...(evidence ?? []));
     if (header.ecosystem !== name || header.schemaVersion !== "ebb.registry.v2" || !isDeepStrictEqual(header, expected))
       throw Error("Inconsistent registry header: " + path);
     for (const rule of rules) {
@@ -29,6 +31,7 @@ export function assemble(name: string, parts: Map<string, string>) {
     }
   }
   if (!document) throw Error("Empty shard directory: " + name);
+  if (unmaintained.length) document.unmaintained = unmaintained;
   return JSON.stringify(document, null, 2) + "\n";
 }
 
@@ -63,17 +66,33 @@ export function writeRegistry(path: string, text: string) {
   const dir = join(dirname(path), "shards", name);
   if (existsSync(dir)) {
     const parts = readParts(dir);
-    const { rules, ...header } = JSON.parse(text) as RegistryV2;
+    const { rules, unmaintained, ...header } = JSON.parse(text) as RegistryV2;
     const owners = new Map<string, string>();
     const buckets = new Map<string, RegistryV2["rules"]>();
+    const evidenceOwners = new Map<string, string>();
+    const evidenceBuckets = new Map<string, NonNullable<RegistryV2["unmaintained"]>>();
     for (const [file, raw] of parts) {
       buckets.set(file, []);
-      for (const rule of (JSON.parse(raw) as RegistryV2).rules) owners.set(rule.id, file);
+      const part = JSON.parse(raw) as RegistryV2;
+      for (const rule of part.rules) owners.set(rule.id, file);
+      for (const row of part.unmaintained ?? []) evidenceOwners.set(row.purl, file);
     }
     const last = [...parts.keys()].at(-1)!;
     for (const rule of rules) buckets.get(owners.get(rule.id) ?? last)!.push(rule);
+    for (const row of unmaintained ?? []) {
+      const owner = evidenceOwners.get(row.purl) ?? last;
+      const observations = evidenceBuckets.get(owner) ?? [];
+      observations.push(row);
+      evidenceBuckets.set(owner, observations);
+    }
     const next = new Map<string, string>();
-    for (const [file, group] of buckets) next.set(file, JSON.stringify({ ...header, rules: group }, null, 2) + "\n");
+    for (const [file, group] of buckets) {
+      const evidence = evidenceBuckets.get(file);
+      next.set(
+        file,
+        JSON.stringify({ ...header, rules: group, ...(evidence && { unmaintained: evidence }) }, null, 2) + "\n",
+      );
+    }
     if (!isDeepStrictEqual(JSON.parse(assemble(name, next)), JSON.parse(text)))
       throw Error("Update would reorder " + path);
     for (const [file, raw] of next) if (parts.get(file) !== raw) writeFileSync(file, raw);

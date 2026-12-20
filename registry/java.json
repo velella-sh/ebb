@@ -11555,5 +11555,24 @@
       },
       "confidence": "confirmed"
     }
+  ],
+  "unmaintained": [
+    {
+      "purl": "pkg:maven/log4j/log4j",
+      "evidence": [
+        {
+          "kind": "publication-inactive",
+          "confidence": "low",
+          "observedAt": "2026-12-20",
+          "source": {
+            "title": "Maven Central artifact publication timestamps",
+            "url": "https://search.maven.org/solrsearch/select?q=g%3Alog4j%20AND%20a%3Alog4j&core=gav&rows=100&wt=json",
+            "accessedAt": "2026-12-20"
+          },
+          "lastPublishedAt": "2012-05-26",
+          "thresholdDays": 730
+        }
+      ]
+    }
   ]
 }

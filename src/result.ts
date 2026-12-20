@@ -7,6 +7,7 @@ import type { NoSuccessor } from "./replacement-core.js";
 import type { EvidenceSource, ReplacementItem, MigrationGuidance, ReplacementRequirements } from "./domain.js";
 import { EbbError } from "./errors.js";
 import { isIsoDate } from "./registry.js";
+import type { UnmaintainedEvidence } from "./unmaintained.js";
 import type { RuleConfidence } from "./confidence.js";
 
 /** Schema version for the v1 result model (#110). Never bump without a decision record. */
@@ -147,6 +148,8 @@ export interface Result {
    * @experimental
    */
   coverage?: "none";
+  /** Observations about maintenance, independent of the lifecycle verdict. */
+  unmaintainedEvidence?: UnmaintainedEvidence[];
 }
 
 const MS_PER_DAY = 86_400_000;

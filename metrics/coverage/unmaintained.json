@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "ebb.coverage.unmaintained.v1",
+  "measuredAt": "2026-12-20",
+  "commit": "cb0b2e3960983968f2cb42e85f3d9dc6d876f481",
+  "catalog": {
+    "source": "https://endoflife.date/api/v1/products/full",
+    "products": 490,
+    "sampledProducts": {
+      "bootstrap": [
+        "pkg:npm/bootstrap"
+      ],
+      "jquery-ui": [
+        "pkg:nuget/jQuery.UI.Combined"
+      ],
+      "log4j": [
+        "pkg:maven/log4j/log4j"
+      ]
+    },
+    "productsWithEvidence": {
+      "jquery-ui": [
+        "pkg:nuget/jQuery.UI.Combined"
+      ],
+      "log4j": [
+        "pkg:maven/log4j/log4j"
+      ]
+    }
+  },
+  "observedPackages": 10,
+  "packagesWithEvidence": 8,
+  "signals": {
+    "repository-archived": 3,
+    "registry-abandoned": 2,
+    "publication-inactive": 6
+  },
+  "unavailable": [
+    {
+      "purl": "pkg:composer/doctrine/cache",
+      "url": "https://packagist.org/packages/doctrine/cache.json",
+      "reason": "Version time can describe the upstream commit. No registry publication timestamp was captured."
+    },
+    {
+      "purl": "pkg:golang/github.com/golang/dep",
+      "url": "https://proxy.golang.org/github.com/golang/dep/@latest",
+      "reason": "Go proxy Time is the upstream commit time. A publication inventory was unavailable."
+    }
+  ]
+}

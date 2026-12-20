@@ -74,7 +74,15 @@ export async function main(argv: string[]): Promise<void> {
     process.stderr.write(`✅ Site data validated against schema (${valResult.checkedFiles} files checked).\n`);
   }
   if (mizzenOut && rules && releaseLog) {
-    await writeSitePages({ from: outDir, out: mizzenOut, version: result.dataVersion, rules, asOf, releaseLog });
+    await writeSitePages({
+      from: outDir,
+      out: mizzenOut,
+      version: result.dataVersion,
+      rules,
+      registries,
+      asOf,
+      releaseLog,
+    });
     const entries = declarationIndex ? await readDeclarationIndex(root, declarationIndex) : [];
     await writeDeclarationDirectory(mizzenOut, entries, result.dataVersion);
   }

@@ -2,6 +2,7 @@ import { EbbError } from "../errors.js";
 import { decodeRegistryRule } from "./compact-registry.js";
 import { closeSync, openSync, readFileSync, readSync } from "node:fs";
 import type { RegistryV2Rule } from "../registry.js";
+import type { UnmaintainedPackage } from "../unmaintained.js";
 import { ruleEvidence } from "./verdict-rules.js";
 
 export type VerdictRule = Pick<
@@ -16,12 +17,13 @@ export type VerdictRule = Pick<
   | "usageScope"
   | "releaseLineDeadlines"
   | "endOfLifeMonth"
+  | "unmaintainedEvidence"
 > &
   Pick<RegistryV2Rule, `x-${string}`>;
 export type PackedIndex = readonly [VerdictRule, number, number][];
 
-export function readPackedIndex(indexPath: string, registryPath: () => string): readonly RegistryV2Rule[] | undefined {
-  let index: { rows: PackedIndex; dictionary?: string[] };
+export function readPackedIndex(indexPath: string, registryPath: () => string) {
+  let index: { rows: PackedIndex; dictionary?: string[]; unmaintained?: UnmaintainedPackage[] };
   try {
     index = JSON.parse(readFileSync(indexPath, "utf8")) as typeof index;
   } catch (error) {
@@ -30,7 +32,7 @@ export function readPackedIndex(indexPath: string, registryPath: () => string): 
   }
   let path: string | undefined;
   const { dictionary, rows } = index;
-  return rows.map(([row, offset, length]) => {
+  const rules = rows.map(([row, offset, length]) => {
     // The check index sees only verdict fields. Every public rule access hydrates the original object.
     const rule = row as unknown as RegistryV2Rule;
     let full: RegistryV2Rule | undefined;
@@ -57,4 +59,5 @@ export function readPackedIndex(indexPath: string, registryPath: () => string): 
     });
     return rule;
   });
+  return { rules, ...(index.unmaintained && { unmaintained: index.unmaintained }) };
 }
