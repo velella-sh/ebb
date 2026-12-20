@@ -1356,6 +1356,18 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/ai-models.ts",
+      "callers": [
+        "tests/importers/ai-models.test.ts",
+        "tools/importers/manifest.ts",
+        "tools/rule-checks/machine/vendor-feed.ts",
+        "tools/vendor-drift/scan.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/android-1.ts",
       "callers": [
         "tests/importers/android-1.test.ts",
@@ -5491,6 +5503,7 @@
       "path": "tools/vendor-drift/scan.ts",
       "callers": [
         ".github/workflows/vendor-drift.yml",
+        "tests/importers/ai-models.test.ts",
         "tools/vendor-drift/publish.ts"
       ],
       "folder": "tools/vendor-drift",

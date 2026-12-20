@@ -1,0 +1,2780 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "ai-models",
+  "freshness": {
+    "maxReviewAgeDays": 30
+  },
+  "rules": [
+    {
+      "id": "ai-models.anthropic-api.claude-1.0.shutdown",
+      "ecosystem": "ai-models",
+      "purl": "pkg:generic/anthropic-api/claude-1.0",
+      "vers": "vers:lexicographic/claude-1.0",
+      "event": "end-of-life",
+      "title": "claude-1.0 shutdown",
+      "summary": "The provider lists this model ID as retired.",
+      "severity": "high",
+      "replacement": "claude-haiku-4-5-20251001",
+      "deadline": "2024-11-06",
+      "sources": [
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/4089dc557e9168a73ca8aa05d75fa6f4c0daac76fd965dda91b806d0a42df075-e49c854c8e3b776deff6411de04cc26f3b0f2c3cdf9caffe9b284d86ef963d06",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "upstream",
+        "importer": "models-anthropic-api",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/anthropic-api/claude-haiku-4-5-20251001",
+          "kind": "successor",
+          "name": "claude-haiku-4-5-20251001"
+        }
+      ],
+      "x-model-notice": {
+        "announcedAt": "2024-09-04"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-1.1.shutdown",
+      "ecosystem": "ai-models",
+      "purl": "pkg:generic/anthropic-api/claude-1.1",
+      "vers": "vers:lexicographic/claude-1.1",
+      "event": "end-of-life",
+      "title": "claude-1.1 shutdown",
+      "summary": "The provider lists this model ID as retired.",
+      "severity": "high",
+      "replacement": "claude-haiku-4-5-20251001",
+      "deadline": "2024-11-06",
+      "sources": [
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/4089dc557e9168a73ca8aa05d75fa6f4c0daac76fd965dda91b806d0a42df075-e49c854c8e3b776deff6411de04cc26f3b0f2c3cdf9caffe9b284d86ef963d06",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "upstream",
+        "importer": "models-anthropic-api",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/anthropic-api/claude-haiku-4-5-20251001",
+          "kind": "successor",
+          "name": "claude-haiku-4-5-20251001"
+        }
+      ],
+      "x-model-notice": {
+        "announcedAt": "2024-09-04"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-1.2.shutdown",
+      "ecosystem": "ai-models",
+      "purl": "pkg:generic/anthropic-api/claude-1.2",
+      "vers": "vers:lexicographic/claude-1.2",
+      "event": "end-of-life",
+      "title": "claude-1.2 shutdown",
+      "summary": "The provider lists this model ID as retired.",
+      "severity": "high",
+      "replacement": "claude-haiku-4-5-20251001",
+      "deadline": "2024-11-06",
+      "sources": [
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/4089dc557e9168a73ca8aa05d75fa6f4c0daac76fd965dda91b806d0a42df075-e49c854c8e3b776deff6411de04cc26f3b0f2c3cdf9caffe9b284d86ef963d06",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "upstream",
+        "importer": "models-anthropic-api",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/anthropic-api/claude-haiku-4-5-20251001",
+          "kind": "successor",
+          "name": "claude-haiku-4-5-20251001"
+        }
+      ],
+      "x-model-notice": {
+        "announcedAt": "2024-09-04"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-1.3.shutdown",
+      "ecosystem": "ai-models",
+      "purl": "pkg:generic/anthropic-api/claude-1.3",
+      "vers": "vers:lexicographic/claude-1.3",
+      "event": "end-of-life",
+      "title": "claude-1.3 shutdown",
+      "summary": "The provider lists this model ID as retired.",
+      "severity": "high",
+      "replacement": "claude-haiku-4-5-20251001",
+      "deadline": "2024-11-06",
+      "sources": [
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/4089dc557e9168a73ca8aa05d75fa6f4c0daac76fd965dda91b806d0a42df075-e49c854c8e3b776deff6411de04cc26f3b0f2c3cdf9caffe9b284d86ef963d06",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "upstream",
+        "importer": "models-anthropic-api",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/anthropic-api/claude-haiku-4-5-20251001",
+          "kind": "successor",
+          "name": "claude-haiku-4-5-20251001"
+        }
+      ],
+      "x-model-notice": {
+        "announcedAt": "2024-09-04"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-2.0.shutdown",
+      "ecosystem": "ai-models",
+      "purl": "pkg:generic/anthropic-api/claude-2.0",
+      "vers": "vers:lexicographic/claude-2.0",
+      "event": "end-of-life",
+      "title": "claude-2.0 shutdown",
+      "summary": "The provider lists this model ID as retired.",
+      "severity": "high",
+      "replacement": "claude-opus-4-8",
+      "deadline": "2025-07-21",
+      "sources": [
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/4089dc557e9168a73ca8aa05d75fa6f4c0daac76fd965dda91b806d0a42df075-e49c854c8e3b776deff6411de04cc26f3b0f2c3cdf9caffe9b284d86ef963d06",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "upstream",
+        "importer": "models-anthropic-api",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/anthropic-api/claude-opus-4-8",
+          "kind": "successor",
+          "name": "claude-opus-4-8"
+        }
+      ],
+      "x-model-notice": {
+        "announcedAt": "2025-01-21"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-2.1.shutdown",
+      "ecosystem": "ai-models",
+      "purl": "pkg:generic/anthropic-api/claude-2.1",
+      "vers": "vers:lexicographic/claude-2.1",
+      "event": "end-of-life",
+      "title": "claude-2.1 shutdown",
+      "summary": "The provider lists this model ID as retired.",
+      "severity": "high",
+      "replacement": "claude-opus-4-8",
+      "deadline": "2025-07-21",
+      "sources": [
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/4089dc557e9168a73ca8aa05d75fa6f4c0daac76fd965dda91b806d0a42df075-e49c854c8e3b776deff6411de04cc26f3b0f2c3cdf9caffe9b284d86ef963d06",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "upstream",
+        "importer": "models-anthropic-api",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/anthropic-api/claude-opus-4-8",
+          "kind": "successor",
+          "name": "claude-opus-4-8"
+        }
+      ],
+      "x-model-notice": {
+        "announcedAt": "2025-01-21"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-3-5-haiku-20241022.shutdown",
+      "ecosystem": "ai-models",
+      "purl": "pkg:generic/anthropic-api/claude-3-5-haiku-20241022",
+      "vers": "vers:lexicographic/claude-3-5-haiku-20241022",
+      "event": "end-of-life",
+      "title": "claude-3-5-haiku-20241022 shutdown",
+      "summary": "The provider lists this model ID as retired.",
+      "severity": "high",
+      "replacement": "claude-haiku-4-5-20251001",
+      "deadline": "2026-02-19",
+      "sources": [
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/4089dc557e9168a73ca8aa05d75fa6f4c0daac76fd965dda91b806d0a42df075-e49c854c8e3b776deff6411de04cc26f3b0f2c3cdf9caffe9b284d86ef963d06",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "upstream",
+        "importer": "models-anthropic-api",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/anthropic-api/claude-haiku-4-5-20251001",
+          "kind": "successor",
+          "name": "claude-haiku-4-5-20251001"
+        }
+      ],
+      "x-model-notice": {
+        "announcedAt": "2025-12-19"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-3-5-sonnet-20240620.shutdown",
+      "ecosystem": "ai-models",
+      "purl": "pkg:generic/anthropic-api/claude-3-5-sonnet-20240620",
+      "vers": "vers:lexicographic/claude-3-5-sonnet-20240620",
+      "event": "end-of-life",
+      "title": "claude-3-5-sonnet-20240620 shutdown",
+      "summary": "The provider lists this model ID as retired.",
+      "severity": "high",
+      "replacement": "claude-sonnet-5-5",
+      "deadline": "2025-10-28",
+      "sources": [
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/4089dc557e9168a73ca8aa05d75fa6f4c0daac76fd965dda91b806d0a42df075-e49c854c8e3b776deff6411de04cc26f3b0f2c3cdf9caffe9b284d86ef963d06",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "upstream",
+        "importer": "models-anthropic-api",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/anthropic-api/claude-sonnet-5-5",
+          "kind": "successor",
+          "name": "claude-sonnet-5-5"
+        }
+      ],
+      "x-model-notice": {
+        "announcedAt": "2025-08-13"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-3-5-sonnet-20241022.shutdown",
+      "ecosystem": "ai-models",
+      "purl": "pkg:generic/anthropic-api/claude-3-5-sonnet-20241022",
+      "vers": "vers:lexicographic/claude-3-5-sonnet-20241022",
+      "event": "end-of-life",
+      "title": "claude-3-5-sonnet-20241022 shutdown",
+      "summary": "The provider lists this model ID as retired.",
+      "severity": "high",
+      "replacement": "claude-sonnet-5-5",
+      "deadline": "2025-10-28",
+      "sources": [
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/4089dc557e9168a73ca8aa05d75fa6f4c0daac76fd965dda91b806d0a42df075-e49c854c8e3b776deff6411de04cc26f3b0f2c3cdf9caffe9b284d86ef963d06",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "upstream",
+        "importer": "models-anthropic-api",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/anthropic-api/claude-sonnet-5-5",
+          "kind": "successor",
+          "name": "claude-sonnet-5-5"
+        }
+      ],
+      "x-model-notice": {
+        "announcedAt": "2025-08-13"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-3-7-sonnet-20250219.shutdown",
+      "ecosystem": "ai-models",
+      "purl": "pkg:generic/anthropic-api/claude-3-7-sonnet-20250219",
+      "vers": "vers:lexicographic/claude-3-7-sonnet-20250219",
+      "event": "end-of-life",
+      "title": "claude-3-7-sonnet-20250219 shutdown",
+      "summary": "The provider lists this model ID as retired.",
+      "severity": "high",
+      "replacement": "claude-sonnet-5-5",
+      "deadline": "2026-02-19",
+      "sources": [
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/4089dc557e9168a73ca8aa05d75fa6f4c0daac76fd965dda91b806d0a42df075-e49c854c8e3b776deff6411de04cc26f3b0f2c3cdf9caffe9b284d86ef963d06",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "upstream",
+        "importer": "models-anthropic-api",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/anthropic-api/claude-sonnet-5-5",
+          "kind": "successor",
+          "name": "claude-sonnet-5-5"
+        }
+      ],
+      "x-model-notice": {
+        "announcedAt": "2025-10-28"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-3-haiku-20240307.shutdown",
+      "ecosystem": "ai-models",
+      "purl": "pkg:generic/anthropic-api/claude-3-haiku-20240307",
+      "vers": "vers:lexicographic/claude-3-haiku-20240307",
+      "event": "end-of-life",
+      "title": "claude-3-haiku-20240307 shutdown",
+      "summary": "The provider lists this model ID as retired.",
+      "severity": "high",
+      "replacement": "claude-haiku-4-5-20251001",
+      "deadline": "2026-04-20",
+      "sources": [
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/4089dc557e9168a73ca8aa05d75fa6f4c0daac76fd965dda91b806d0a42df075-e49c854c8e3b776deff6411de04cc26f3b0f2c3cdf9caffe9b284d86ef963d06",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "upstream",
+        "importer": "models-anthropic-api",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/anthropic-api/claude-haiku-4-5-20251001",
+          "kind": "successor",
+          "name": "claude-haiku-4-5-20251001"
+        }
+      ],
+      "x-model-notice": {
+        "announcedAt": "2026-02-19"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-3-opus-20240229.shutdown",
+      "ecosystem": "ai-models",
+      "purl": "pkg:generic/anthropic-api/claude-3-opus-20240229",
+      "vers": "vers:lexicographic/claude-3-opus-20240229",
+      "event": "end-of-life",
+      "title": "claude-3-opus-20240229 shutdown",
+      "summary": "The provider lists this model ID as retired.",
+      "severity": "high",
+      "replacement": "claude-opus-4-8",
+      "deadline": "2026-01-05",
+      "sources": [
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/4089dc557e9168a73ca8aa05d75fa6f4c0daac76fd965dda91b806d0a42df075-e49c854c8e3b776deff6411de04cc26f3b0f2c3cdf9caffe9b284d86ef963d06",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "upstream",
+        "importer": "models-anthropic-api",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/anthropic-api/claude-opus-4-8",
+          "kind": "successor",
+          "name": "claude-opus-4-8"
+        }
+      ],
+      "x-model-notice": {
+        "announcedAt": "2025-06-30"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-3-sonnet-20240229.shutdown",
+      "ecosystem": "ai-models",
+      "purl": "pkg:generic/anthropic-api/claude-3-sonnet-20240229",
+      "vers": "vers:lexicographic/claude-3-sonnet-20240229",
+      "event": "end-of-life",
+      "title": "claude-3-sonnet-20240229 shutdown",
+      "summary": "The provider lists this model ID as retired.",
+      "severity": "high",
+      "replacement": "claude-sonnet-5-5",
+      "deadline": "2025-07-21",
+      "sources": [
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/4089dc557e9168a73ca8aa05d75fa6f4c0daac76fd965dda91b806d0a42df075-e49c854c8e3b776deff6411de04cc26f3b0f2c3cdf9caffe9b284d86ef963d06",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "upstream",
+        "importer": "models-anthropic-api",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/anthropic-api/claude-sonnet-5-5",
+          "kind": "successor",
+          "name": "claude-sonnet-5-5"
+        }
+      ],
+      "x-model-notice": {
+        "announcedAt": "2025-01-21"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-instant-1.0.shutdown",
+      "ecosystem": "ai-models",
+      "purl": "pkg:generic/anthropic-api/claude-instant-1.0",
+      "vers": "vers:lexicographic/claude-instant-1.0",
+      "event": "end-of-life",
+      "title": "claude-instant-1.0 shutdown",
+      "summary": "The provider lists this model ID as retired.",
+      "severity": "high",
+      "replacement": "claude-haiku-4-5-20251001",
+      "deadline": "2024-11-06",
+      "sources": [
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/4089dc557e9168a73ca8aa05d75fa6f4c0daac76fd965dda91b806d0a42df075-e49c854c8e3b776deff6411de04cc26f3b0f2c3cdf9caffe9b284d86ef963d06",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "upstream",
+        "importer": "models-anthropic-api",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/anthropic-api/claude-haiku-4-5-20251001",
+          "kind": "successor",
+          "name": "claude-haiku-4-5-20251001"
+        }
+      ],
+      "x-model-notice": {
+        "announcedAt": "2024-09-04"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-instant-1.1.shutdown",
+      "ecosystem": "ai-models",
+      "purl": "pkg:generic/anthropic-api/claude-instant-1.1",
+      "vers": "vers:lexicographic/claude-instant-1.1",
+      "event": "end-of-life",
+      "title": "claude-instant-1.1 shutdown",
+      "summary": "The provider lists this model ID as retired.",
+      "severity": "high",
+      "replacement": "claude-haiku-4-5-20251001",
+      "deadline": "2024-11-06",
+      "sources": [
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/4089dc557e9168a73ca8aa05d75fa6f4c0daac76fd965dda91b806d0a42df075-e49c854c8e3b776deff6411de04cc26f3b0f2c3cdf9caffe9b284d86ef963d06",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "upstream",
+        "importer": "models-anthropic-api",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/anthropic-api/claude-haiku-4-5-20251001",
+          "kind": "successor",
+          "name": "claude-haiku-4-5-20251001"
+        }
+      ],
+      "x-model-notice": {
+        "announcedAt": "2024-09-04"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-instant-1.2.shutdown",
+      "ecosystem": "ai-models",
+      "purl": "pkg:generic/anthropic-api/claude-instant-1.2",
+      "vers": "vers:lexicographic/claude-instant-1.2",
+      "event": "end-of-life",
+      "title": "claude-instant-1.2 shutdown",
+      "summary": "The provider lists this model ID as retired.",
+      "severity": "high",
+      "replacement": "claude-haiku-4-5-20251001",
+      "deadline": "2024-11-06",
+      "sources": [
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/4089dc557e9168a73ca8aa05d75fa6f4c0daac76fd965dda91b806d0a42df075-e49c854c8e3b776deff6411de04cc26f3b0f2c3cdf9caffe9b284d86ef963d06",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "upstream",
+        "importer": "models-anthropic-api",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/anthropic-api/claude-haiku-4-5-20251001",
+          "kind": "successor",
+          "name": "claude-haiku-4-5-20251001"
+        }
+      ],
+      "x-model-notice": {
+        "announcedAt": "2024-09-04"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-mythos-preview.deprecation",
+      "ecosystem": "ai-models",
+      "purl": "pkg:generic/anthropic-api/claude-mythos-preview",
+      "vers": "vers:lexicographic/claude-mythos-preview",
+      "event": "deprecated",
+      "title": "claude-mythos-preview deprecation",
+      "summary": "The provider lists this model ID as deprecated.",
+      "severity": "low",
+      "sources": [
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/4089dc557e9168a73ca8aa05d75fa6f4c0daac76fd965dda91b806d0a42df075-e49c854c8e3b776deff6411de04cc26f3b0f2c3cdf9caffe9b284d86ef963d06",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "upstream",
+        "importer": "models-anthropic-api",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "x-model-notice": {
+        "announcedAt": "2026-06-09"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-opus-4-1-20250805.shutdown",
+      "ecosystem": "ai-models",
+      "purl": "pkg:generic/anthropic-api/claude-opus-4-1-20250805",
+      "vers": "vers:lexicographic/claude-opus-4-1-20250805",
+      "event": "end-of-life",
+      "title": "claude-opus-4-1-20250805 shutdown",
+      "summary": "The provider lists this model ID as retired.",
+      "severity": "high",
+      "replacement": "claude-opus-4-8",
+      "deadline": "2026-08-05",
+      "sources": [
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/4089dc557e9168a73ca8aa05d75fa6f4c0daac76fd965dda91b806d0a42df075-e49c854c8e3b776deff6411de04cc26f3b0f2c3cdf9caffe9b284d86ef963d06",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "upstream",
+        "importer": "models-anthropic-api",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/anthropic-api/claude-opus-4-8",
+          "kind": "successor",
+          "name": "claude-opus-4-8"
+        }
+      ],
+      "x-model-notice": {
+        "announcedAt": "2026-06-05"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-opus-4-20250514.shutdown",
+      "ecosystem": "ai-models",
+      "purl": "pkg:generic/anthropic-api/claude-opus-4-20250514",
+      "vers": "vers:lexicographic/claude-opus-4-20250514",
+      "event": "end-of-life",
+      "title": "claude-opus-4-20250514 shutdown",
+      "summary": "The provider lists this model ID as retired.",
+      "severity": "high",
+      "replacement": "claude-opus-4-8",
+      "deadline": "2026-06-15",
+      "sources": [
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/4089dc557e9168a73ca8aa05d75fa6f4c0daac76fd965dda91b806d0a42df075-e49c854c8e3b776deff6411de04cc26f3b0f2c3cdf9caffe9b284d86ef963d06",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "upstream",
+        "importer": "models-anthropic-api",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/anthropic-api/claude-opus-4-8",
+          "kind": "successor",
+          "name": "claude-opus-4-8"
+        }
+      ],
+      "x-model-notice": {
+        "announcedAt": "2026-04-14"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-opus-4-5-20251101.shutdown",
+      "ecosystem": "ai-models",
+      "purl": "pkg:generic/anthropic-api/claude-opus-4-5-20251101",
+      "vers": "vers:lexicographic/claude-opus-4-5-20251101",
+      "event": "scheduled-end-of-life",
+      "title": "claude-opus-4-5-20251101 shutdown",
+      "summary": "The provider lists a shutdown date for this model ID.",
+      "severity": "low",
+      "replacement": "claude-opus-5-5",
+      "deadline": "2027-01-22",
+      "sources": [
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/4089dc557e9168a73ca8aa05d75fa6f4c0daac76fd965dda91b806d0a42df075-e49c854c8e3b776deff6411de04cc26f3b0f2c3cdf9caffe9b284d86ef963d06",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "upstream",
+        "importer": "models-anthropic-api",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/anthropic-api/claude-opus-5-5",
+          "kind": "successor",
+          "name": "claude-opus-5-5"
+        }
+      ],
+      "x-model-notice": {
+        "announcedAt": "2026-11-23"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-opus-4-5.shutdown",
+      "ecosystem": "ai-models",
+      "purl": "pkg:generic/anthropic-api/claude-opus-4-5",
+      "vers": "vers:lexicographic/claude-opus-4-5",
+      "event": "scheduled-end-of-life",
+      "title": "claude-opus-4-5 shutdown",
+      "summary": "The provider lists a shutdown date for this model ID.",
+      "severity": "low",
+      "replacement": "claude-opus-5-5",
+      "deadline": "2027-01-22",
+      "sources": [
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/4089dc557e9168a73ca8aa05d75fa6f4c0daac76fd965dda91b806d0a42df075-e49c854c8e3b776deff6411de04cc26f3b0f2c3cdf9caffe9b284d86ef963d06",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "upstream",
+        "importer": "models-anthropic-api",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/anthropic-api/claude-opus-5-5",
+          "kind": "successor",
+          "name": "claude-opus-5-5"
+        }
+      ],
+      "x-model-notice": {
+        "announcedAt": "2026-11-23",
+        "aliasOf": "pkg:generic/anthropic-api/claude-opus-4-5-20251101"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-sonnet-4-20250514.shutdown",
+      "ecosystem": "ai-models",
+      "purl": "pkg:generic/anthropic-api/claude-sonnet-4-20250514",
+      "vers": "vers:lexicographic/claude-sonnet-4-20250514",
+      "event": "end-of-life",
+      "title": "claude-sonnet-4-20250514 shutdown",
+      "summary": "The provider lists this model ID as retired.",
+      "severity": "high",
+      "replacement": "claude-sonnet-5-5",
+      "deadline": "2026-06-15",
+      "sources": [
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/4089dc557e9168a73ca8aa05d75fa6f4c0daac76fd965dda91b806d0a42df075-e49c854c8e3b776deff6411de04cc26f3b0f2c3cdf9caffe9b284d86ef963d06",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "upstream",
+        "importer": "models-anthropic-api",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/anthropic-api/claude-sonnet-5-5",
+          "kind": "successor",
+          "name": "claude-sonnet-5-5"
+        }
+      ],
+      "x-model-notice": {
+        "announcedAt": "2026-04-14"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-sonnet-4-5-20250929.shutdown",
+      "ecosystem": "ai-models",
+      "purl": "pkg:generic/anthropic-api/claude-sonnet-4-5-20250929",
+      "vers": "vers:lexicographic/claude-sonnet-4-5-20250929",
+      "event": "end-of-life",
+      "title": "claude-sonnet-4-5-20250929 shutdown",
+      "summary": "The provider lists this model ID as retired.",
+      "severity": "high",
+      "replacement": "claude-sonnet-5-5",
+      "deadline": "2026-11-30",
+      "sources": [
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/4089dc557e9168a73ca8aa05d75fa6f4c0daac76fd965dda91b806d0a42df075-e49c854c8e3b776deff6411de04cc26f3b0f2c3cdf9caffe9b284d86ef963d06",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "upstream",
+        "importer": "models-anthropic-api",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/anthropic-api/claude-sonnet-5-5",
+          "kind": "successor",
+          "name": "claude-sonnet-5-5"
+        }
+      ],
+      "x-model-notice": {
+        "announcedAt": "2026-09-30"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "ai-models.anthropic-api.claude-sonnet-4-5.shutdown",
+      "ecosystem": "ai-models",
+      "purl": "pkg:generic/anthropic-api/claude-sonnet-4-5",
+      "vers": "vers:lexicographic/claude-sonnet-4-5",
+      "event": "end-of-life",
+      "title": "claude-sonnet-4-5 shutdown",
+      "summary": "The provider lists this model ID as retired.",
+      "severity": "high",
+      "replacement": "claude-sonnet-5-5",
+      "deadline": "2026-11-30",
+      "sources": [
+        {
+          "title": "Claude API model deprecations",
+          "url": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/6d76bfac077bce7b4352a7d229596099539df668/importer-evidence/vendor-feeds/2026-12-20/4089dc557e9168a73ca8aa05d75fa6f4c0daac76fd965dda91b806d0a42df075-e49c854c8e3b776deff6411de04cc26f3b0f2c3cdf9caffe9b284d86ef963d06",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "upstream",
+        "importer": "models-anthropic-api",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@28"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/anthropic-api/claude-sonnet-5-5",
+          "kind": "successor",
+          "name": "claude-sonnet-5-5"
+        }
+      ],
+      "x-model-notice": {
+        "announcedAt": "2026-09-30",
+        "aliasOf": "pkg:generic/anthropic-api/claude-sonnet-4-5-20250929"
+      },
+      "confidence": "confirmed"
+    }
+  ]
+}

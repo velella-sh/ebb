@@ -97,3 +97,5 @@ ebb conformance consumer --profiles spec-requirements --vectors conformance/vect
 ```sh
 ebb conformance consumer --vectors conformance/fixtures/frameworks/vectors.json -- node --experimental-strip-types conformance/adapters/ebb-js.ts
 ```
+
+The [AI model vectors](fixtures/ai-models/vectors.json) check literal model IDs, provider and region scope, an explicitly named alias and a published successor. The installed-package test also checks the real shutdown calendar.

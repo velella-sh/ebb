@@ -1,9 +1,12 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { parseArgs } from "node:util";
+import { isDeepStrictEqual, parseArgs } from "node:util";
 import { fetchObservation, isBotChallenge, loadRegistries } from "../sources/check-sources.js";
 import type { SourceLock } from "../sources/check-sources.js";
 import { compare, type Drift } from "./compare.js";
+import { sameClaim } from "../importers/adopt.js";
+import { modelDrafts, modelSources, type ModelProvider } from "../importers/ai-models.js";
+import type { RegistryV2Rule } from "../../src/registry.js";
 import { contentFingerprint } from "./content.js";
 import { type Locator, type Locators, dateLocators, validateLocators } from "./locator.js";
 import { documentKey } from "./propose.js";
@@ -47,6 +50,73 @@ export async function readPolicies(selectors: readonly Locator[], fixtures?: str
   return policies;
 }
 
+/** Compare complete model rows before an amendment can enter the normal importer review. */
+export function modelNoticeChanges(
+  provider: ModelProvider,
+  content: string,
+  day: string,
+  recorded: readonly RegistryV2Rule[],
+) {
+  const { rules, notes } = modelDrafts(provider, content, day);
+  if (!rules.length) return notes;
+  const previous = new Map(recorded.map((rule) => [rule.id, rule]));
+  const seen = new Set(rules.map(({ id }) => id));
+  const errors = [...notes];
+  for (const draft of rules) {
+    const rule = previous.get(draft.id);
+    if (!rule) {
+      errors.push(`New model notice: ${draft.id}`);
+    } else if (
+      !sameClaim(rule, draft) ||
+      rule.estimated !== draft.estimated ||
+      !isDeepStrictEqual(rule.replacements, draft.replacements) ||
+      !isDeepStrictEqual(rule.noSuccessor, draft.noSuccessor) ||
+      !isDeepStrictEqual(rule["x-model-notice"], draft["x-model-notice"])
+    ) {
+      errors.push(`Changed model notice: ${draft.id}`);
+    }
+  }
+  for (const rule of recorded) {
+    if (!seen.has(rule.id)) errors.push(`Model notice no longer present: ${rule.id}`);
+  }
+  return errors;
+}
+
+async function scanModelNotices(day: string, rules: Iterable<RegistryV2Rule>, fixtures?: string) {
+  const results: ScanResult[] = [];
+  const modelRules = [...rules].filter(({ ecosystem }) => ecosystem === "ai-models");
+  for (const [provider, { url: source }] of Object.entries(modelSources)) {
+    const recorded = modelRules.filter(({ sources }) => sources.some(({ url }) => url === source));
+    if (!recorded.length) continue;
+    let content: string;
+    if (fixtures) {
+      try {
+        content = await readFile(join(fixtures, `${documentKey(source)}.txt`), "utf8");
+      } catch (error) {
+        if ((error as NodeJS.ErrnoException).code === "ENOENT") continue;
+        throw error;
+      }
+    } else {
+      const observation = await readVendor(source);
+      if (!observation.content) {
+        results.push({ source, errors: [observation.error], drift: [], result: "review" });
+        continue;
+      }
+      content = observation.content;
+    }
+    const errors = modelNoticeChanges(provider as ModelProvider, content, day, recorded);
+    // Model changes can alter scope, state and successor together. The date-only writer cannot apply them.
+    results.push({
+      source,
+      hash: contentFingerprint(content),
+      errors,
+      drift: [],
+      result: errors.length ? "review" : "checked",
+    });
+  }
+  return results;
+}
+
 export async function scan(state: ScanState, day: string, fixtures?: string): Promise<ScanResult[]> {
   const registries = await loadRegistries("registry");
   const rules = new Map(registries.flatMap(({ registry }) => registry.rules.map((rule) => [rule.id, rule])));
@@ -88,7 +158,7 @@ export async function scan(state: ScanState, day: string, fixtures?: string): Pr
       result: errors.length || evidence.drift.length ? "review" : "checked",
     });
   }
-  return results;
+  return [...results, ...(await scanModelNotices(day, rules.values(), fixtures))];
 }
 
 if (process.argv[1]?.endsWith("vendor-drift/scan.js")) {
