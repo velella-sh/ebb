@@ -15,6 +15,7 @@ import { upcoming } from "../src/upcoming.js";
 import type { comparisonPages } from "../tools/site-data/comparisons.js";
 import type { ComponentRecord } from "../tools/site-data/components.js";
 import { generateSiteData } from "../tools/site-data/generate.js";
+import { imagePages } from "../tools/site-data/images.js";
 import type { readinessPages } from "../tools/site-data/readiness.js";
 import { writeSitePages } from "../tools/site-data/pages.js";
 import { type SiteReleaseInput, readSiteRelease } from "../tools/site-data/release.js";
@@ -399,6 +400,19 @@ test("signed site data verifies the pinned bundle, builds deterministic records 
   const match = check(line.purl, "20.11.0").matches.find(({ ruleId }: { ruleId: string }) => ruleId === line.ruleId);
   assert.equal(line.deadline, match.date);
   assert.equal(line.claims.deadline[0].url, match.sources[0].url);
+
+  if (htmlDir) {
+    const sitemap = await readFile(`${htmlDir}/sitemap.xml`, "utf8");
+    for (const page of imagePages(rules, version, asOf)) {
+      const path = `images/${page.id}/`;
+      const html = await readFile(`${htmlDir}/${path}index.html`, "utf8");
+      assert.ok(html.includes(page.summary) && html.includes(version));
+      assert.ok(sitemap.includes(`https://velella.sh/ebb/${path}`));
+      assert.ok(html.includes(`assets/social/images/${page.id}.png`));
+      const href = page.successor.match(/\((.+)\)/u)?.[1];
+      if (href) assert.ok(html.includes(`href="${href}"`));
+    }
+  }
 
   const readiness = JSON.parse(await readFile(join(first, "readiness.json"), "utf8")) as ReturnType<
     typeof readinessPages

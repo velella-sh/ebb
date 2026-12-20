@@ -9,6 +9,7 @@ import type { RegistryV2 } from "../../src/registry.js";
 import { readDeclarationIndex } from "../importers/declared-index.js";
 import { writeDeclarationDirectory } from "./declarations.js";
 import { generateSiteData } from "./generate.js";
+import { imagePages } from "./images.js";
 import { modelPages } from "./models.js";
 import { writeSitePages } from "./pages.js";
 import { readSiteRegistries } from "./release.js";
@@ -101,17 +102,15 @@ export async function main(argv: string[]): Promise<void> {
       asOf,
       releaseLog,
     });
+    const day = asOf ?? result.dataVersion.split(".").slice(0, 3).join("-");
+    const images = imagePages(rules, result.dataVersion, day);
+    await writeFile(join(mizzenOut, "images.json"), JSON.stringify(images, null, 2) + "\n");
     // Older signed snapshots predate model coverage. Identify the package data separately.
     const fallback = !registries?.some((registry) => registry.ecosystem === "ai-models") && packageMaintenance;
     const modelRules = fallback
       ? (JSON.parse(await readFile(join(root, "registry/ai-models.json"), "utf8")) as RegistryV2).rules
       : rules;
-    const models = modelPages(
-      modelRules,
-      result.dataVersion,
-      asOf ?? result.dataVersion.split(".").slice(0, 3).join("-"),
-      fallback ? fallback.version : undefined,
-    );
+    const models = modelPages(modelRules, result.dataVersion, day, fallback ? fallback.version : undefined);
     await writeFile(join(mizzenOut, "ai-models.json"), JSON.stringify(models, null, 2) + "\n");
     const entries = declarationIndex ? await readDeclarationIndex(root, declarationIndex) : [];
     await writeDeclarationDirectory(mizzenOut, entries, result.dataVersion);
