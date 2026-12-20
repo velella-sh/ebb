@@ -24,6 +24,9 @@ Stability tags on `CheckResult` and `CheckMatch` match the JSDoc annotations in 
 | `asOf` | `string` (optional) | `@experimental` | The day `daysLeft` is measured from (`YYYY-MM-DD`), when supplied. Omitted for the two-argument call. |
 | `extendedSupportUntil` | `string` (optional) | `@experimental` | Date (`YYYY-MM-DD`) when extended or commercial support ends, when the component has extended support. |
 | `coverage` | `"none"` (optional) | `@experimental` | `"none"` when no rule is known for the component identity at any version, so `"ok"` is missing coverage and not evidence of support. Omitted when the component has rules. |
+| `runtimeSupport` | `RuntimeSupport` (optional) | `@experimental` | Latest release and runtime sources on the observation day. |
+| `runtimeStatus` | `string` (optional) | `@experimental` | Whether a declared runtime line was still supported. |
+| `stranded` | `true` (optional) | `@experimental` | Every admitted runtime line had reached end of life. |
 | `unmaintainedEvidence` | `UnmaintainedEvidence[]` (optional) | `@experimental` | Source-backed maintenance observations for this package. |
 
 ### `CheckMatch`
@@ -233,6 +236,41 @@ Example:
 
 ```json
 "none"
+```
+
+### `runtimeSupport`
+
+This `@experimental` observation describes the latest package release, even when checking an
+older version. The registry source dates the snapshot. When a declaration permits a verdict,
+`history` cites the release inventory and `lines` lists the exact runtime versions and lifecycle
+sources used. [Runtime evidence](/runtime-support/#latest-release-and-end-of-life-runtimes)
+
+```json
+{
+  "purl": "pkg:pypi/nose",
+  "latest": "1.3.7",
+  "runtime": "pkg:github/python/cpython",
+  "source": { "url": "https://pypi.org/pypi/nose/json", "accessedAt": "2026-12-20" }
+}
+```
+
+### `runtimeStatus`
+
+This `@experimental` field is `compatible` for a supported witness, `stranded` for complete
+end-of-life coverage, or `no-data` when the declaration or evidence is insufficient.
+Queries before the observation omit all three runtime fields.
+
+```json
+"no-data"
+```
+
+### `stranded`
+
+This `@experimental` flag appears only for a stranded latest release. It leaves `status` and
+`matches` unchanged.
+
+```json
+true
 ```
 
 ### `unmaintainedEvidence`
