@@ -634,6 +634,23 @@ test("public rule records show sourced maintenance evidence without adding lifec
   assert.ok(records.filter(({ purl }) => purl === "pkg:npm/bootstrap").every(({ claims }) => !claims.unmaintained));
   assert.ok(records.every(({ purl }) => purl !== "pkg:pypi/peppercorn"));
 
+  const supplemental = join(dir, "supplemental");
+  await writeSitePages({
+    from,
+    out: supplemental,
+    version,
+    rules,
+    packageMaintenance: { version: "0.2.9", observations: registries.flatMap((r) => r.unmaintained ?? []) },
+  });
+  const supplemented: typeof records = JSON.parse(await readFile(join(supplemental, "rules.json"), "utf8"));
+  assert.deepEqual(
+    supplemented.map((r) => [r.id, r.status]),
+    records.map((r) => [r.id, r.status]),
+  );
+  const extra = supplemented.find((r) => r.id === action.id)!.claims.unmaintained!;
+  assert.match(extra[0]!.title, /Ebb 0.2.9 package/);
+  assert.equal(extra[1]!.url, action.claims.unmaintained![1]!.url);
+
   if (siteTools) {
     await mkdir(join(dir, "_templates"));
     await writeFile(join(dir, "_templates", "rule.md"), await readFile("docs/_templates/rule.md"));

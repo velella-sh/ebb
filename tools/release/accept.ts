@@ -83,20 +83,50 @@ function main(args: string[]): void {
   const report = JSON.parse(readFileSync(reportFile, "utf8")) as ReadinessReport;
   const { keys } = JSON.parse(readFileSync("tools/release/acceptance.json", "utf8")) as { keys: KeyDefinition[] };
   const results = runKeys(report, keys, { EBB_TEST_TARBALL: tarball }, spawnRunner);
-  if (report.version === "0.2.8" && results.every((r) => r.ok)) {
+  if (report.version === "0.2.9" && results.every((r) => r.ok)) {
+    const coverage = spawnRunner(["node", "dist/tools/release/product-coverage.js", tarball], {});
+    results.push({ key: "product-coverage", ok: coverage.status === 0, detail: coverage.output.trim() });
+    const contracts = spawnRunner(
+      ["node", "--test", "dist/tests/contracts/*.test.js", "dist/tests/mcp/packed.test.js"],
+      { EBB_TEST_TARBALL: tarball },
+    );
+    results.push({
+      key: "contracts-and-mcp",
+      ok: contracts.status === 0,
+      detail: contracts.status === 0 ? "passed" : contracts.output.slice(-600),
+    });
+  }
+  if ((report.version === "0.2.8" || report.version === "0.2.9") && results.every((r) => r.ok)) {
     const api = spawnRunner(["node", "dist/tools/static-api/smoke.js"], {});
     results.push({ key: "static-api", ok: api.status === 0, detail: api.output.trim() });
-    for (const [page, expected] of [
-      ["migrations", ["pkg:npm/inflight@1.0.6", "pkg:npm/uuid@8.3.2"]],
-      [
-        "depth-review",
-        [
-          "metrics/coverage/successors.json",
-          "metrics/precision/false-positive-hunt.md",
-          "metrics/milestones/0.2.8.json",
-        ],
-      ],
-    ] as const) {
+    const pages: [string, string[]][] =
+      report.version === "0.2.9"
+        ? [
+            [
+              "rules/github-actions-archived-actions-rs-cargo",
+              [
+                "Source repository archived",
+                "Publication inactivity (low confidence",
+                "https://api.github.com/repos/actions-rs/cargo/releases",
+              ],
+            ],
+            [
+              "rules/php-package-doctrine-cache-abandoned",
+              ["Registry declares the package abandoned", "https://packagist.org/packages/doctrine/cache.json"],
+            ],
+          ]
+        : [
+            ["migrations", ["pkg:npm/inflight@1.0.6", "pkg:npm/uuid@8.3.2"]],
+            [
+              "depth-review",
+              [
+                "metrics/coverage/successors.json",
+                "metrics/precision/false-positive-hunt.md",
+                "metrics/milestones/0.2.8.json",
+              ],
+            ],
+          ];
+    for (const [page, expected] of pages) {
       const url = "https://velella.sh/ebb/" + page + "/";
       const response = spawnRunner(["curl", "-fsSL", "--retry", "3", url], {});
       const ok = response.status === 0 && expected.every((text) => response.output.includes(text));

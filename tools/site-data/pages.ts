@@ -85,6 +85,7 @@ export async function writeSitePages(options: {
   version: string;
   rules: readonly RegistryV2Rule[];
   registries?: readonly RegistryV2[] | undefined;
+  packageMaintenance?: { version: string; observations: NonNullable<RegistryV2["unmaintained"]> } | undefined;
   asOf?: string | undefined;
   releaseLog?: readonly ReleaseLogEntry[] | undefined;
 }): Promise<void> {
@@ -99,6 +100,12 @@ export async function writeSitePages(options: {
   }
   const evidenceFor = (purl: string) =>
     observations.get(purl) ?? observations.get(registeredRuleAlias(purl) ?? "") ?? [];
+  const fromPackage = new Map(options.packageMaintenance?.observations.map(({ purl, evidence }) => [purl, evidence]));
+  const packageClaims = (purl: string) =>
+    maintenanceClaims(fromPackage.get(purl) ?? [], asOf)?.map((claim) => ({
+      ...claim,
+      title: "Ebb " + options.packageMaintenance!.version + " package · " + claim.title,
+    }));
   const validate = await compileSiteDataSchema();
 
   async function readCollection<T extends SiteRecord>(name: string): Promise<T[]> {
@@ -266,7 +273,9 @@ export async function writeSitePages(options: {
     const component = componentsBySlug.get(record.links.component);
     if (!rule || !component) throw new Error(`Missing signed rule or product for ${record.id}.`);
     const { provenance } = rule;
-    const unmaintained = maintenanceClaims([...evidenceFor(rule.purl), ...(rule.unmaintainedEvidence ?? [])], asOf);
+    const unmaintained =
+      maintenanceClaims([...evidenceFor(rule.purl), ...(rule.unmaintainedEvidence ?? [])], asOf) ??
+      packageClaims(rule.purl);
     return {
       id: record.id,
       slug: record.slug,

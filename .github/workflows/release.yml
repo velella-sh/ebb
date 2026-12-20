@@ -112,9 +112,9 @@ jobs:
           } >> "$GITHUB_OUTPUT"
 
       - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
-        if: github.event_name != 'pull_request' && steps.pack.outputs.version == '0.2.8'
+        if: github.event_name != 'pull_request' && (steps.pack.outputs.version == '0.2.8' || steps.pack.outputs.version == '0.2.9')
       - name: Verify the signed data release before publishing
-        if: github.event_name != 'pull_request' && steps.pack.outputs.version == '0.2.8'
+        if: github.event_name != 'pull_request' && (steps.pack.outputs.version == '0.2.8' || steps.pack.outputs.version == '0.2.9')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -477,6 +477,14 @@ jobs:
           cat > "$notes" <<'EOF'
           See the [canonical PURL migration note](https://velella.sh/ebb/migration-canonical-purls/) for identifier compatibility.
           EOF
+          if [[ "$VERSION" == 0.2.9 ]]; then
+            cat >> "$notes" <<'EOF'
+
+          Ebb 0.2.9 accepts CPE 2.3 identifiers, adds release histories and reports sourced maintenance signals. It expands lifecycle coverage for frameworks, operating systems, JVM distributions, servers, databases, managed services, AI models and developer tools.
+
+          See the [product coverage comparison](https://github.com/velella-sh/ebb/blob/v0.2.9/metrics/coverage/products-0.2.9.json) and [release verification](https://github.com/velella-sh/ebb/issues/2556).
+          EOF
+          fi
           if [[ "$VERSION" == 0.2.8 ]]; then
             cat >> "$notes" <<'EOF'
 

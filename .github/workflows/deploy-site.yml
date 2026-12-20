@@ -108,7 +108,7 @@ jobs:
           node dist/tools/site-data/index.js \
             --bundle "$release_dir/$bundle" --signature "$release_dir/$bundle.sigstore.json" \
             --sha256 "$SITE_DATA_SHA256" --data-version "$SITE_DATA_VERSION" --as-of "$site_as_of" \
-            --out "$RUNNER_TEMP/site-records" --mizzen-out docs/_data/site-records "${args[@]}"
+            --out "$RUNNER_TEMP/site-records" --mizzen-out docs/_data/site-records --package-maintenance "${args[@]}"
           if ! git diff --quiet -- tools/site-data/public-rule-routes.ts; then
             npm run build --silent
           fi
