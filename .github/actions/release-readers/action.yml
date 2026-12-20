@@ -63,8 +63,8 @@ runs:
         replay python 91 common.json "$schemes" "$profiles" python3 "$GITHUB_WORKSPACE/reader-python/conformance_adapter.py"
         jq -s 'map({pass,fail,skipped}) | {typescript:.[0],patchedGo:.[1],patchedPython:.[2]}' \
           typescript.json go.json python.json > "$RUNNER_TEMP/readers.json"
-        if [[ -f conformance/vectors/cpe.json ]]; then
-          vectors=conformance/vectors/cpe.json
+        if [[ -f conformance/profiles/cpe/vectors.json ]]; then
+          vectors=conformance/profiles/cpe/vectors.json
           aliases="$PWD/node_modules/@velella/ebb/registry/tables/cpe-aliases.json"
           go_source="$GITHUB_WORKSPACE/reader-go/cmd/ebb-cpe-conformance"
           mkdir -p "$go_source"

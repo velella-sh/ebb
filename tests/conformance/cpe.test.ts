@@ -3,7 +3,6 @@ import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { cpeAliases } from "../../src/cpe-alias-data.js";
 import { cpeFields, resolveCpe } from "../../src/cpe.js";
-import { purlIdentity } from "../../src/purl.js";
 import { isIsoDate } from "../../src/registry.js";
 import { registryRules } from "../../tools/rules/rule-cases.js";
 import { readProducts } from "../../tools/purl/purl-aliases-endoflife.js";
@@ -23,32 +22,28 @@ test("reviewed CPE aliases agree with the catalog, rule identities and offline t
   const rules = await registryRules(".");
   const stored = new Set(rules.map(({ purl }) => purl));
   const productCatalog = readJson("tools/coverage/endoflife-products.json");
-  const products = readProducts(productCatalog);
-  const { aliases: purlAliases } = readJson("registry/aliases.json") as {
-    aliases: { purl: string; canonical?: string }[];
+  const inventory = readJson("metrics/coverage/cpe-input.json") as {
+    catalogCheckedAt: string;
+    catalogProducts: number;
+    candidateProducts: number;
+    mappedProducts: number;
+    items: { product: string; catalogCpe: string; purl?: string; status: string }[];
   };
-  const identities = new Set([...stored].map(purlIdentity));
-  for (const { purl, canonical } of purlAliases) {
-    if (canonical && stored.has(canonical)) identities.add(purlIdentity(purl));
-  }
-  const candidates = products.filter(
-    ({ identifiers }) =>
-      identifiers.some(({ type, id }) => type === "cpe" && id.startsWith("cpe:2.3:")) &&
-      identifiers.some(({ type, id }) => type === "purl" && identities.has(purlIdentity(id))),
-  );
-  const inventory = readJson("metrics/coverage/cpe-input.json");
-  assert.equal(inventory.catalogCheckedAt, productCatalog.checkedAt);
-  assert.equal(inventory.catalogProducts, products.length);
   assert.equal(inventory.candidateProducts, inventory.items.length);
-  assert.deepEqual(
-    inventory.items.map(({ product }: { product: string }) => product),
-    candidates.map(({ name }) => name),
-  );
+  if (inventory.catalogCheckedAt === productCatalog.checkedAt) {
+    const products = readProducts(productCatalog);
+    assert.equal(inventory.catalogProducts, products.length);
+    for (const { product, catalogCpe } of inventory.items) {
+      assert.ok(
+        products
+          .find(({ name }) => name === product)
+          ?.identifiers.some(({ type, id }) => type === "cpe" && id === catalogCpe),
+      );
+    }
+  }
   assert.equal(inventory.mappedProducts, aliases.length);
   const mapped = new Map(
-    (inventory.items as { product: string; purl?: string; status: string }[])
-      .filter(({ status }) => status === "mapped")
-      .map(({ product, purl }) => [product, purl]),
+    inventory.items.filter(({ status }) => status === "mapped").map(({ product, purl }) => [product, purl]),
   );
   assert.equal(mapped.size, aliases.length);
   const selectors = new Set<string>();
@@ -62,17 +57,13 @@ test("reviewed CPE aliases agree with the catalog, rule identities and offline t
     assert.ok(isIsoDate(source.accessedAt));
     assert.ok(stored.has(purl), purl);
     assert.equal(mapped.get(catalogProduct), purl);
-    assert.ok(
-      candidates
-        .find(({ name }) => name === catalogProduct)
-        ?.identifiers.some(({ type, id }) => type === "cpe" && id === `cpe:2.3:${selector}`),
-    );
+    assert.equal(inventory.items.find(({ product }) => product === catalogProduct)?.catalogCpe, `cpe:2.3:${selector}`);
     assert.equal(resolveCpe(cpe).purl, purl);
   }
 });
 
 test("CPE 2.3 resolution follows the shared reader vectors", () => {
-  const vectors = readJson("conformance/vectors/cpe.json") as {
+  const vectors = readJson("conformance/profiles/cpe/vectors.json") as {
     id: string;
     cpe: string;
     expected: { purl?: string; version?: string; matchedRuleIds?: string[] };

@@ -35,6 +35,8 @@
       "import": "./dist/src/compat.js",
       "types": "./dist/src/compat.d.ts"
     },
+    "./cpe": null,
+    "./cpe-alias-data": null,
     "./create": {
       "default": "./dist/src/create.js",
       "import": "./dist/src/create.js",
@@ -1179,6 +1181,9 @@
     "./registry/tables/codenames.json": {
       "default": true
     },
+    "./registry/tables/cpe-aliases.json": {
+      "default": true
+    },
     "./registry/tables/image-variants.json": {
       "default": true
     },
@@ -1270,6 +1275,7 @@
       "readSbom": true
     },
     "./sbom/model": {
+      "enrichmentRelease": true,
       "evidenceComment": true,
       "evidenceFor": true,
       "isEbbReference": true,

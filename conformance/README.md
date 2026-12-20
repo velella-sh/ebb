@@ -12,7 +12,7 @@ The `matching.json`, `events.json`, `predictions.json`, `aliases.json`, `vers-ed
 
 The source checkout and release archive carry the optional maintainer-declaration profile in `declaration.json` and use the same vector schema. A request carries a `declaration` object with the input form, parsed document and optional repository-root declaration or relative file map. Conversion vectors also supply observation, review and publication evidence. The expected response is absent, invalid with a specification requirement ID, or valid with the rule and CLE projections when requested. Use a declaration-capable adapter with `--vectors conformance/vectors/declaration.json` from the extracted archive.
 
-`vectors/cpe.json` exercises [Ebb's CPE 2.3 input](../docs/identifiers.md#cpe-23-input).
+`profiles/cpe/vectors.json` exercises [Ebb's CPE 2.3 input](../docs/identifiers.md#cpe-23-input).
 Each request supplies a `cpe` and may include `rules`. Responses include the resolved
 `purl` and concrete `version` when available and `matchedRuleIds` when the request
 supplies rules. The release job replays these vectors with the installed TypeScript

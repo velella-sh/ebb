@@ -1,5 +1,5 @@
 import { createInterface } from "node:readline";
-import { resolveCpe } from "@velella/ebb/cpe";
+import { resolveCpe } from "../../src/cpe.js";
 import { createEbb } from "@velella/ebb/create";
 import type { RegistryV2Rule } from "@velella/ebb/registry";
 

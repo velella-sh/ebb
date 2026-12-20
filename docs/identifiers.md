@@ -52,6 +52,7 @@ The [published alias table](https://velella.sh/ebb/api/v1/aliases.json) lists re
 [CPE 2.3 formatted strings](https://csrc.nist.gov/pubs/ir/7695/final).
 For example, the following identifier resolves to `pkg:github/nodejs/node`.
 
+<!-- example: exit 1 -->
 ```sh
 ebb check 'cpe:2.3:a:nodejs:node.js:18.20.8:*:*:*:lts:*:*:*' --json
 ```
