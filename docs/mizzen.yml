@@ -29,12 +29,55 @@ repository:
   branch: main
   dir: docs
 feeds:
+  models-openai-api:
+    collection: ai-models
+    where: { key: openai-api }
+    title: OpenAI model retirements
+    date: updated
+    limit: 10000
+    formats: [atom]
+  models-anthropic-api:
+    collection: ai-models
+    where: { key: anthropic-api }
+    title: Anthropic model retirements
+    date: updated
+    limit: 10000
+    formats: [atom]
+  models-gemini-api:
+    collection: ai-models
+    where: { key: gemini-api }
+    title: Google Gemini model retirements
+    date: updated
+    limit: 10000
+    formats: [atom]
+  models-aws-bedrock:
+    collection: ai-models
+    where: { key: aws-bedrock }
+    title: Amazon Bedrock model retirements
+    date: updated
+    limit: 10000
+    formats: [atom]
   data-releases:
     collection: data-releases
     title: Ebb lifecycle data releases
     date: createdAt
     formats: [rss, atom]
+calendars:
+  ai-models:
+    collection: ai-models
+    groupBy: key
+    events:
+      - name: shutdown
+        field: shutdown
+        title: "{action} · {title}"
 collections:
+  ai-models:
+    source: _data/site-records/ai-models.json
+    template: _templates/ai-model.md
+    permalink: /ai-models/{id}/
+    id: id
+    dates: [shutdown]
+    evidence: claims
   declarations:
     source: _data/site-records/declarations.json
     id: component
