@@ -151,6 +151,12 @@ collections:
     schema: _data/deadline-month.schema.json
     markdown: [agenda]
     evidence: claims
+  images:
+    source: _data/site-records/images.json
+    template: _templates/image.md
+    permalink: /images/{id}/
+    id: id
+    markdown: [successor, evidence]
   version-picker:
     source: _data/site-records/version-picker.json
     template: _templates/version-picker.md

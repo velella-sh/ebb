@@ -71,6 +71,7 @@ templates intentionally repeat headings.
 | Original source | Disposition and destination |
 | --- | --- |
 | _templates/ai-model.md | Kept as a build template. |
+| _templates/image.md | Kept as a build template. |
 | _templates/data-release.md | Kept as a build template. |
 | _templates/deadline-month.md | Kept as a build template. |
 | _templates/product.md | Kept as a build template. |
@@ -139,6 +140,7 @@ templates intentionally repeat headings.
 | go.md | Reached from this map · [/go/](/go/) |
 | identifiers.md | Reached from this map · [/identifiers/](/identifiers/) |
 | image-variants.md | Reached from this map · [/image-variants/](/image-variants/) |
+| images.md | Linked from official image base distributions · [/images/](/images/) |
 | IMPORTERS.md | Reached from this map · [/importers/](/importers/) |
 | server-software-coverage.md | Reached from runtime coverage · [/server-software-coverage/](/server-software-coverage/) |
 | jvm-coverage.md | Reached from this map · [/jvm-coverage/](/jvm-coverage/) |

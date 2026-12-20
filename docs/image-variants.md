@@ -5,6 +5,8 @@ layout: doc
 permalink: /image-variants/
 ---
 
+[Compare Python and Node.js image tags](/images/) by runtime and base OS support.
+
 For `FROM node:22`, the bundled snapshot maps the tag to Debian 12 (Bookworm). The Debian project schedules the end of Bookworm LTS for June 30, 2028. The end date applies to the [architectures covered by Debian LTS](https://www.debian.org/releases/bookworm/).
 
 ```js

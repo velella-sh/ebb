@@ -4879,6 +4879,13 @@
       "oneOff": false
     },
     {
+      "path": "tools/site-data/images.ts",
+      "callers": ["tests/site-data-signed.test.ts", "tests/site-images.test.ts", "tools/site-data/index.ts"],
+      "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/site-data/index.ts",
       "callers": [
         ".github/workflows/ci.yml",
