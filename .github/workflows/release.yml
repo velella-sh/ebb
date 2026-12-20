@@ -10,7 +10,7 @@ on:
       - ".github/workflows/release.yml"
       - ".github/actions/release-readers/**"
       - "conformance/adapters/cpe-*"
-      - "conformance/profiles/cpe/vectors.json"
+      - "conformance/cpe/vectors.json"
       - "registry/tables/cpe-aliases.json"
       - "src/version.ts"
   workflow_dispatch:

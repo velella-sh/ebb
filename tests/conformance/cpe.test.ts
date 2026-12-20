@@ -63,7 +63,7 @@ test("reviewed CPE aliases agree with the catalog, rule identities and offline t
 });
 
 test("CPE 2.3 resolution follows the shared reader vectors", () => {
-  const vectors = readJson("conformance/profiles/cpe/vectors.json") as {
+  const vectors = readJson("conformance/cpe/vectors.json") as {
     id: string;
     cpe: string;
     expected: { purl?: string; version?: string; matchedRuleIds?: string[] };
