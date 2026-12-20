@@ -555,8 +555,8 @@ Pre-merge coverage of the same install path uses the packed tarball stdio test (
 
 [JSON](https://velella.sh/ebb/cutoff/claude-sonnet-4-6.json) · [Markdown](https://velella.sh/ebb/cutoff/claude-sonnet-4-6.md)
 
-Read these fixed JSON snapshots with `resources/read`. Each package carries the
-signed data release used to generate its digests. Compare `dataVersion` before
+Read these fixed JSON snapshots with `resources/read`. Each package includes digests
+generated from a signed data release. Compare `dataVersion` before
 comparing with the live site, which can advance ahead of an installed package.
 Local cache updates leave the packaged snapshots unchanged.
 

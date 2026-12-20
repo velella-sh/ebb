@@ -113,6 +113,7 @@ jobs:
             --sha256 "$SITE_DATA_SHA256" --data-version "$SITE_DATA_VERSION" --as-of "$site_as_of" \
             --cutoff-module src/mcp/resources/cutoff-data.ts \
             --out "$RUNNER_TEMP/site-records" --mizzen-out docs/_data/site-records --package-maintenance "${args[@]}"
+          npm exec --offline -- biome format --write src/mcp/resources/cutoff-data.ts
           if ! git diff --quiet -- tools/site-data/public-rule-routes.ts src/mcp/resources/cutoff-data.ts; then
             npm run build --silent
           fi
@@ -313,7 +314,8 @@ jobs:
         id: cutoffs
         run: |
           cp -R "$RUNNER_TEMP/site-records/cutoff" "$RUNNER_TEMP/site/"
-          echo "sha256=$(LC_ALL=C cat "$RUNNER_TEMP/site/cutoff/"* | sha256sum | cut -d" " -f1)" >> "$GITHUB_OUTPUT"
+          export LC_ALL=C
+          echo "sha256=$(cat "$RUNNER_TEMP/site/cutoff/"* | sha256sum | cut -d" " -f1)" >> "$GITHUB_OUTPUT"
           EBB_CUTOFF_DIR="$RUNNER_TEMP/site/cutoff" node --test dist/tests/mcp/packed.test.js
       - name: Check published declaration directory links
         run: EBB_SITE_BUILT_HTML="$RUNNER_TEMP/site" node --test --test-name-pattern='the built declaration directory' dist/tests/declared-directory.test.js
