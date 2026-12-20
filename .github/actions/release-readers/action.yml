@@ -63,4 +63,21 @@ runs:
         replay python 91 common.json "$schemes" "$profiles" python3 "$GITHUB_WORKSPACE/reader-python/conformance_adapter.py"
         jq -s 'map({pass,fail,skipped}) | {typescript:.[0],patchedGo:.[1],patchedPython:.[2]}' \
           typescript.json go.json python.json > "$RUNNER_TEMP/readers.json"
+        if [[ -f conformance/vectors/cpe.json ]]; then
+          vectors=conformance/vectors/cpe.json
+          aliases="$PWD/node_modules/@velella/ebb/registry/tables/cpe-aliases.json"
+          go_source="$GITHUB_WORKSPACE/reader-go/cmd/ebb-cpe-conformance"
+          mkdir -p "$go_source"
+          cp conformance/adapters/cpe-go.go "$go_source/main.go"
+          go -C "$GITHUB_WORKSPACE/reader-go" build -mod=readonly -o "$work/go-cpe-reader" ./cmd/ebb-cpe-conformance
+          count=$(jq length "$vectors")
+          replay cpe-typescript "$count" "$vectors" "$schemes" "$profiles" \
+            node node_modules/@velella/ebb/dist/conformance/adapters/cpe-js.js
+          replay cpe-go "$count" "$vectors" "$schemes" "$profiles" ./go-cpe-reader "$aliases"
+          replay cpe-python "$count" "$vectors" "$schemes" "$profiles" python3 conformance/adapters/cpe-python.py "$aliases"
+          jq --slurpfile ts cpe-typescript.json --slurpfile go cpe-go.json --slurpfile py cpe-python.json \
+            '. + {cpe: {typescript:$ts[0].pass, go:$go[0].pass, python:$py[0].pass}}' \
+            "$RUNNER_TEMP/readers.json" > "$work/readers.json"
+          mv "$work/readers.json" "$RUNNER_TEMP/readers.json"
+        fi
         cat "$RUNNER_TEMP/readers.json" >> "$GITHUB_STEP_SUMMARY"

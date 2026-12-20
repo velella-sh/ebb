@@ -1,0 +1,22 @@
+// Runtime subset of registry/tables/cpe-aliases.json. Conformance verifies both copies.
+export const cpeAliases: readonly (readonly [string, string])[] = [
+  ["cpe:2.3:a:angular:angular:17.3.12:*:*:*:*:node.js:*:*", "pkg:npm/%40angular/core"],
+  ["cpe:2.3:a:deno:deno:1.46.3:*:*:*:*:*:*:*", "pkg:github/denoland/deno"],
+  ["cpe:2.3:a:djangoproject:django:4.2.16:*:*:*:*:*:*:*", "pkg:pypi/django"],
+  ["cpe:2.3:a:facebook:react-native:0.48.1:*:*:*:*:*:*:*", "pkg:npm/react-native"],
+  ["cpe:2.3:a:golang:go:1.22.12:*:*:*:*:*:*:*", "pkg:generic/golang"],
+  ["cpe:2.3:a:kubernetes:kubernetes:-:*:*:*:*:*:*:*", "pkg:github/kubernetes/kubernetes"],
+  ["cpe:2.3:a:mariadb:mariadb:10.5.27:*:*:*:*:*:*:*", "pkg:generic/mariadb"],
+  ["cpe:2.3:a:microsoft:.net:5.0.6:*:*:*:*:*:*:*", "pkg:generic/dotnet"],
+  ["cpe:2.3:a:microsoft:powershell:7.2.24:*:*:*:*:*:*:*", "pkg:github/powershell/powershell"],
+  ["cpe:2.3:a:nodejs:node.js:18.20.8:*:*:*:lts:*:*:*", "pkg:github/nodejs/node"],
+  ["cpe:2.3:a:openjsf:eslint:8.57.0:*:*:*:*:node.js:*:*", "pkg:npm/eslint"],
+  ["cpe:2.3:a:openjsf:express:4.19.2:*:*:*:*:node.js:*:*", "pkg:npm/express"],
+  ["cpe:2.3:a:oracle:mysql:5.1.51:*:*:*:*:*:*:*", "pkg:generic/mysql"],
+  ["cpe:2.3:a:php:php:8.1.31:*:*:*:*:*:*:*", "pkg:generic/php"],
+  ["cpe:2.3:a:postgresql:postgresql:13.18:*:*:*:*:*:*:*", "pkg:generic/postgresql"],
+  ["cpe:2.3:a:python:python:3.8.20:*:*:*:*:*:*:*", "pkg:github/python/cpython"],
+  ["cpe:2.3:a:redis:redis:6.2.14:*:*:*:*:*:*:*", "pkg:github/redis/redis"],
+  ["cpe:2.3:a:ruby-lang:ruby:3.1.6:*:*:*:*:*:*:*", "pkg:github/ruby/ruby"],
+  ["cpe:2.3:a:rubyonrails:rails:1.2.4:*:*:*:*:*:*:*", "pkg:gem/rails"],
+];

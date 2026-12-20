@@ -8,6 +8,10 @@ on:
   pull_request:
     paths:
       - ".github/workflows/release.yml"
+      - ".github/actions/release-readers/**"
+      - "conformance/adapters/cpe-*"
+      - "conformance/vectors/cpe.json"
+      - "registry/tables/cpe-aliases.json"
       - "src/version.ts"
   workflow_dispatch:
     inputs:
@@ -119,7 +123,7 @@ jobs:
           echo "DATA_TAG=$data_tag" >> "$GITHUB_ENV"
 
       - name: Run the roadmap against the exact release archive
-        if: github.event_name != 'pull_request' && (steps.pack.outputs.version == '0.2.6' || steps.pack.outputs.version == '0.2.7' || steps.pack.outputs.version == '0.2.8')
+        if: github.event_name != 'pull_request' && (steps.pack.outputs.version == '0.2.6' || steps.pack.outputs.version == '0.2.7' || steps.pack.outputs.version == '0.2.8' || steps.pack.outputs.version == '0.2.9')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -170,7 +174,8 @@ jobs:
             dist/tests/package-diet/offline.test.js dist/tests/package-diet/published.test.js \
             dist/tests/packed-trail.test.js dist/tests/packed-runtime-lines.test.js dist/tests/packed-pep440.test.js \
             dist/tests/packed-legacy-bundles.test.js dist/tests/packed-v1-retire.test.js \
-            dist/tests/packed-check-statuses.test.js dist/tests/packed-ci-surfaces.test.js | tee "$results"
+            dist/tests/packed-check-statuses.test.js dist/tests/packed-ci-surfaces.test.js \
+            dist/tests/packed-cpe.test.js | tee "$results"
           grep -Fxq '# skipped 0' "$results"
           (cd "$destination" && sha256sum --check "$tarball.sha256")
           {
@@ -242,13 +247,13 @@ jobs:
           jq -e '.pass > 0 and .fail == 0 and .skipped == 0' "$assets/distribution-results.json"
 
       - name: Replay the conformance archive with all three readers
-        if: (steps.pack.outputs.version == '0.2.7' || steps.pack.outputs.version == '0.2.8')
+        if: (steps.pack.outputs.version == '0.2.7' || steps.pack.outputs.version == '0.2.8' || steps.pack.outputs.version == '0.2.9')
         uses: ./.github/actions/release-readers
         with:
           directory: ${{ runner.temp }}/npm-release
           version: ${{ steps.pack.outputs.version }}
       - name: Preserve candidate acceptance and reader evidence
-        if: github.event_name != 'pull_request' && (steps.pack.outputs.version == '0.2.7' || steps.pack.outputs.version == '0.2.8')
+        if: github.event_name != 'pull_request' && (steps.pack.outputs.version == '0.2.7' || steps.pack.outputs.version == '0.2.8' || steps.pack.outputs.version == '0.2.9')
         run: |
           sha=$(sha256sum "$RUNNER_TEMP/npm-release/velella-ebb-${TAG#v}.tgz" | cut -d' ' -f1)
           jq -n --arg sha "$sha" --arg data "${DATA_TAG:-}" --slurpfile cases "$RUNNER_TEMP/candidate.json" --slurpfile readers "$RUNNER_TEMP/readers.json" \
