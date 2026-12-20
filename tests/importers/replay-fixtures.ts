@@ -13,7 +13,7 @@ import { createRunnerImagesImporter } from "../../tools/importers/runner-images.
 import { runtimeSupportImporter } from "../../tools/importers/runtime-support.js";
 import { terraformSchemaImporter } from "../../tools/importers/terraform-3.js";
 import type { ProviderSnapshot } from "../../tools/importers/terraform-schema.js";
-import { readRecording, replayContext } from "../../tools/importers/recording.js";
+import { readRecording, replayContext, type Recording } from "../../tools/importers/recording.js";
 import { runImporter } from "../../tools/importers/run.js";
 import { readGateEvidence } from "../../tools/rule-checks/machine/recording.js";
 import type { RegisteredImporter } from "../../tools/importers/types.js";
@@ -133,7 +133,10 @@ export async function replayFixture(registered: RegisteredImporter) {
     id === "rustsec"
   )
     path = `${recordings}/kit/${id}.json`;
-  const recording = await readRecording(path);
+  const recording =
+    id === "jvm-vendors" && !("format" in importer)
+      ? await jvmRecording(importer.sources.map(({ url }) => url))
+      : await readRecording(path);
   const context = replayContext(recording);
   const missing: string[] = [];
   const strict = {
@@ -151,4 +154,15 @@ export async function replayFixture(registered: RegisteredImporter) {
   if (missing.length) throw new Error(missing.join("\n"));
   const unused = new Set(context.unused());
   return { drafts, used: recording.responses.filter((response) => !unused.has(response)) };
+}
+
+async function jvmRecording(urls: readonly string[]): Promise<Recording> {
+  const { captures } = await readGateEvidence(".");
+  const responses = urls.map((url) => {
+    const capture = captures.find((item) => item.url === url);
+    if (!capture) throw new Error("Missing JVM policy capture for " + url);
+    const { body, sha256 } = capture;
+    return { url, body, sha256 };
+  });
+  return { schemaVersion: "ebb.importer-recording.v1", importer: "jvm-vendors", recordedAt: "2026-12-20", responses };
 }

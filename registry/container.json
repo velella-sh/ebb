@@ -11627,6 +11627,797 @@
       },
       "confidence": "likely",
       "confidenceNote": "No passing date check, date pointer, or noDeadline entry, no human reviewer on record."
+    },
+    {
+      "id": "container.jvm.amazoncorretto.11",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/amazoncorretto",
+      "vers": "vers:semver/11-al2023|11-alpine|11-jdk|11",
+      "event": "scheduled-end-of-life",
+      "title": "amazoncorretto official image: Amazon Corretto 11 end of life",
+      "summary": "Amazon Corretto support policy gives January 2032 for end of life on release line 11. The Docker Official Images definition links these tags to that JDK release line.",
+      "severity": "low",
+      "deadline": "2032-01-31",
+      "endOfLifeMonth": "2032-01",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://aws.amazon.com/corretto/faqs/"
+      },
+      "sources": [
+        {
+          "title": "Amazon Corretto support policy",
+          "url": "https://aws.amazon.com/corretto/faqs/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261126225529id_/https://aws.amazon.com/corretto/faqs/",
+          "archivedAt": "2026-11-26"
+        },
+        {
+          "title": "Docker Official Images library/amazoncorretto",
+          "url": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/amazoncorretto",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/amazoncorretto",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "x-container-tags": {
+        "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
+        "productRule": "java.jvm.corretto.11",
+        "observedTags": [
+          "11",
+          "11-al2023",
+          "11-alpine",
+          "11-jdk"
+        ]
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@26",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "container-tags",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "container.jvm.amazoncorretto.17",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/amazoncorretto",
+      "vers": "vers:semver/17-al2023|17-alpine|17-jdk|17",
+      "event": "scheduled-end-of-life",
+      "title": "amazoncorretto official image: Amazon Corretto 17 end of life",
+      "summary": "Amazon Corretto support policy gives October 2029 for end of life on release line 17. The Docker Official Images definition links these tags to that JDK release line.",
+      "severity": "low",
+      "deadline": "2029-10-31",
+      "endOfLifeMonth": "2029-10",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://aws.amazon.com/corretto/faqs/"
+      },
+      "sources": [
+        {
+          "title": "Amazon Corretto support policy",
+          "url": "https://aws.amazon.com/corretto/faqs/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261126225529id_/https://aws.amazon.com/corretto/faqs/",
+          "archivedAt": "2026-11-26"
+        },
+        {
+          "title": "Docker Official Images library/amazoncorretto",
+          "url": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/amazoncorretto",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/amazoncorretto",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "x-container-tags": {
+        "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
+        "productRule": "java.jvm.corretto.17",
+        "observedTags": [
+          "17",
+          "17-al2023",
+          "17-alpine",
+          "17-jdk"
+        ]
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@26",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "container-tags",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "container.jvm.amazoncorretto.21",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/amazoncorretto",
+      "vers": "vers:semver/21-al2023|21-alpine|21-jdk|21",
+      "event": "scheduled-end-of-life",
+      "title": "amazoncorretto official image: Amazon Corretto 21 end of life",
+      "summary": "Amazon Corretto support policy gives October 2030 for end of life on release line 21. The Docker Official Images definition links these tags to that JDK release line.",
+      "severity": "low",
+      "deadline": "2030-10-31",
+      "endOfLifeMonth": "2030-10",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://aws.amazon.com/corretto/faqs/"
+      },
+      "sources": [
+        {
+          "title": "Amazon Corretto support policy",
+          "url": "https://aws.amazon.com/corretto/faqs/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261126225529id_/https://aws.amazon.com/corretto/faqs/",
+          "archivedAt": "2026-11-26"
+        },
+        {
+          "title": "Docker Official Images library/amazoncorretto",
+          "url": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/amazoncorretto",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/amazoncorretto",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "x-container-tags": {
+        "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
+        "productRule": "java.jvm.corretto.21",
+        "observedTags": [
+          "21",
+          "21-al2023",
+          "21-alpine",
+          "21-jdk"
+        ]
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@26",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "container-tags",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "container.jvm.amazoncorretto.25",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/amazoncorretto",
+      "vers": "vers:semver/25-al2023|25-alpine|25-jdk|25",
+      "event": "scheduled-end-of-life",
+      "title": "amazoncorretto official image: Amazon Corretto 25 end of life",
+      "summary": "Amazon Corretto support policy gives October 2032 for end of life on release line 25. The Docker Official Images definition links these tags to that JDK release line.",
+      "severity": "low",
+      "deadline": "2032-10-31",
+      "endOfLifeMonth": "2032-10",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://aws.amazon.com/corretto/faqs/"
+      },
+      "sources": [
+        {
+          "title": "Amazon Corretto support policy",
+          "url": "https://aws.amazon.com/corretto/faqs/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261126225529id_/https://aws.amazon.com/corretto/faqs/",
+          "archivedAt": "2026-11-26"
+        },
+        {
+          "title": "Docker Official Images library/amazoncorretto",
+          "url": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/amazoncorretto",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/amazoncorretto",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "x-container-tags": {
+        "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
+        "productRule": "java.jvm.corretto.25",
+        "observedTags": [
+          "25",
+          "25-al2023",
+          "25-alpine",
+          "25-jdk"
+        ]
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@26",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "container-tags",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "container.jvm.amazoncorretto.27",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/amazoncorretto",
+      "vers": "vers:semver/27-al2023|27-alpine|27-jdk|27",
+      "event": "scheduled-end-of-life",
+      "title": "amazoncorretto official image: Amazon Corretto 27 end of life",
+      "summary": "Amazon Corretto support policy gives April 2027 for end of life on release line 27. The Docker Official Images definition links these tags to that JDK release line.",
+      "severity": "low",
+      "deadline": "2027-04-30",
+      "endOfLifeMonth": "2027-04",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://aws.amazon.com/corretto/faqs/"
+      },
+      "sources": [
+        {
+          "title": "Amazon Corretto support policy",
+          "url": "https://aws.amazon.com/corretto/faqs/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261126225529id_/https://aws.amazon.com/corretto/faqs/",
+          "archivedAt": "2026-11-26"
+        },
+        {
+          "title": "Docker Official Images library/amazoncorretto",
+          "url": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/amazoncorretto",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/amazoncorretto",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "x-container-tags": {
+        "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
+        "productRule": "java.jvm.corretto.27",
+        "observedTags": [
+          "27",
+          "27-al2023",
+          "27-alpine",
+          "27-jdk"
+        ]
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@26",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "container-tags",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "container.jvm.azul-zulu.11",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/azul-zulu",
+      "vers": "vers:semver/11-jdk-almalinux|11-jdk-alpine",
+      "event": "scheduled-end-of-life",
+      "title": "azul-zulu official image: Azul Zulu (Azul Core) 11 end of commercial support",
+      "summary": "Azul Zulu (Azul Core) support policy gives Jan 2032 for end of commercial support on release line 11. The Docker Official Images definition links these tags to that JDK release line.",
+      "severity": "low",
+      "deadline": "2032-01-31",
+      "endOfLifeMonth": "2032-01",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.azul.com/products/azul-support-roadmap/"
+      },
+      "sources": [
+        {
+          "title": "Azul Zulu (Azul Core) support policy",
+          "url": "https://www.azul.com/products/azul-support-roadmap/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261104200734id_/https://www.azul.com/products/azul-support-roadmap/",
+          "archivedAt": "2026-11-04"
+        },
+        {
+          "title": "Docker Official Images library/azul-zulu",
+          "url": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/azul-zulu",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/azul-zulu",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "x-container-tags": {
+        "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
+        "productRule": "java.jvm.zulu.11",
+        "observedTags": [
+          "11-jdk-almalinux",
+          "11-jdk-alpine"
+        ]
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@26",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "container-tags",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "container.jvm.azul-zulu.17",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/azul-zulu",
+      "vers": "vers:semver/17-jdk-almalinux|17-jdk-alpine",
+      "event": "scheduled-end-of-life",
+      "title": "azul-zulu official image: Azul Zulu (Azul Core) 17 end of commercial support",
+      "summary": "Azul Zulu (Azul Core) support policy gives Sept 2029 for end of commercial support on release line 17. The Docker Official Images definition links these tags to that JDK release line.",
+      "severity": "low",
+      "deadline": "2029-09-30",
+      "endOfLifeMonth": "2029-09",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.azul.com/products/azul-support-roadmap/"
+      },
+      "sources": [
+        {
+          "title": "Azul Zulu (Azul Core) support policy",
+          "url": "https://www.azul.com/products/azul-support-roadmap/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261104200734id_/https://www.azul.com/products/azul-support-roadmap/",
+          "archivedAt": "2026-11-04"
+        },
+        {
+          "title": "Docker Official Images library/azul-zulu",
+          "url": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/azul-zulu",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/azul-zulu",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "x-container-tags": {
+        "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
+        "productRule": "java.jvm.zulu.17",
+        "observedTags": [
+          "17-jdk-almalinux",
+          "17-jdk-alpine"
+        ]
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@26",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "container-tags",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "container.jvm.azul-zulu.21",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/azul-zulu",
+      "vers": "vers:semver/21-jdk-almalinux|21-jdk-alpine",
+      "event": "scheduled-end-of-life",
+      "title": "azul-zulu official image: Azul Zulu (Azul Core) 21 end of commercial support",
+      "summary": "Azul Zulu (Azul Core) support policy gives Sept 2031 for end of commercial support on release line 21. The Docker Official Images definition links these tags to that JDK release line.",
+      "severity": "low",
+      "deadline": "2031-09-30",
+      "endOfLifeMonth": "2031-09",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.azul.com/products/azul-support-roadmap/"
+      },
+      "sources": [
+        {
+          "title": "Azul Zulu (Azul Core) support policy",
+          "url": "https://www.azul.com/products/azul-support-roadmap/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261104200734id_/https://www.azul.com/products/azul-support-roadmap/",
+          "archivedAt": "2026-11-04"
+        },
+        {
+          "title": "Docker Official Images library/azul-zulu",
+          "url": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/azul-zulu",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/azul-zulu",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "x-container-tags": {
+        "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
+        "productRule": "java.jvm.zulu.21",
+        "observedTags": [
+          "21-jdk-almalinux",
+          "21-jdk-alpine"
+        ]
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@26",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "container-tags",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "container.jvm.azul-zulu.25",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/azul-zulu",
+      "vers": "vers:semver/25-jdk-almalinux|25-jdk-alpine",
+      "event": "scheduled-end-of-life",
+      "title": "azul-zulu official image: Azul Zulu (Azul Core) 25 end of commercial support",
+      "summary": "Azul Zulu (Azul Core) support policy gives Sept 2033 for end of commercial support on release line 25. The Docker Official Images definition links these tags to that JDK release line.",
+      "severity": "low",
+      "deadline": "2033-09-30",
+      "endOfLifeMonth": "2033-09",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.azul.com/products/azul-support-roadmap/"
+      },
+      "sources": [
+        {
+          "title": "Azul Zulu (Azul Core) support policy",
+          "url": "https://www.azul.com/products/azul-support-roadmap/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261104200734id_/https://www.azul.com/products/azul-support-roadmap/",
+          "archivedAt": "2026-11-04"
+        },
+        {
+          "title": "Docker Official Images library/azul-zulu",
+          "url": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/azul-zulu",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/azul-zulu",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "x-container-tags": {
+        "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
+        "productRule": "java.jvm.zulu.25",
+        "observedTags": [
+          "25-jdk-almalinux",
+          "25-jdk-alpine"
+        ]
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@26",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "container-tags",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "container.jvm.azul-zulu.27",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/azul-zulu",
+      "vers": "vers:semver/27-jdk-almalinux|27-jdk-alpine",
+      "event": "scheduled-end-of-life",
+      "title": "azul-zulu official image: Azul Zulu (Azul Core) 27 end of commercial support",
+      "summary": "Azul Zulu (Azul Core) support policy gives Mar 2027 for end of commercial support on release line 27. The Docker Official Images definition links these tags to that JDK release line.",
+      "severity": "low",
+      "deadline": "2027-03-31",
+      "endOfLifeMonth": "2027-03",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.azul.com/products/azul-support-roadmap/"
+      },
+      "sources": [
+        {
+          "title": "Azul Zulu (Azul Core) support policy",
+          "url": "https://www.azul.com/products/azul-support-roadmap/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261104200734id_/https://www.azul.com/products/azul-support-roadmap/",
+          "archivedAt": "2026-11-04"
+        },
+        {
+          "title": "Docker Official Images library/azul-zulu",
+          "url": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/azul-zulu",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/azul-zulu",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "x-container-tags": {
+        "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
+        "productRule": "java.jvm.zulu.27",
+        "observedTags": [
+          "27-jdk-almalinux",
+          "27-jdk-alpine"
+        ]
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@26",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "container-tags",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "container.jvm.azul-zulu.8",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/azul-zulu",
+      "vers": "vers:semver/8-jdk-almalinux|8-jdk-alpine",
+      "event": "scheduled-end-of-life",
+      "title": "azul-zulu official image: Azul Zulu (Azul Core) 8 end of commercial support",
+      "summary": "Azul Zulu (Azul Core) support policy gives Dec 2030 for end of commercial support on release line 8. The Docker Official Images definition links these tags to that JDK release line.",
+      "severity": "low",
+      "deadline": "2030-12-31",
+      "endOfLifeMonth": "2030-12",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.azul.com/products/azul-support-roadmap/"
+      },
+      "sources": [
+        {
+          "title": "Azul Zulu (Azul Core) support policy",
+          "url": "https://www.azul.com/products/azul-support-roadmap/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261104200734id_/https://www.azul.com/products/azul-support-roadmap/",
+          "archivedAt": "2026-11-04"
+        },
+        {
+          "title": "Docker Official Images library/azul-zulu",
+          "url": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/azul-zulu",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/azul-zulu",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "x-container-tags": {
+        "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
+        "productRule": "java.jvm.zulu.8",
+        "observedTags": [
+          "8-jdk-almalinux",
+          "8-jdk-alpine"
+        ]
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@26",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "container-tags",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "container.jvm.eclipse-temurin.27",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/eclipse-temurin",
+      "vers": "vers:semver/27-jdk|27-jdk-alpine|27",
+      "event": "scheduled-end-of-life",
+      "title": "eclipse-temurin official image: Eclipse Temurin 27 end of availability",
+      "summary": "Eclipse Temurin support policy gives Mar 2027 for end of availability on release line 27. The Docker Official Images definition links these tags to that JDK release line.",
+      "severity": "low",
+      "deadline": "2027-03-31",
+      "endOfLifeMonth": "2027-03",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://adoptium.net/support/"
+      },
+      "sources": [
+        {
+          "title": "Eclipse Temurin support policy",
+          "url": "https://adoptium.net/support/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://web.archive.org/web/20261218093604id_/https://adoptium.net/support/",
+          "archivedAt": "2026-12-18"
+        },
+        {
+          "title": "Docker Official Images library/eclipse-temurin",
+          "url": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/eclipse-temurin",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/eclipse-temurin",
+          "archivedAt": "2026-12-05"
+        }
+      ],
+      "x-container-tags": {
+        "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
+        "productRule": "java.jvm.temurin.27",
+        "observedTags": [
+          "27",
+          "27-jdk",
+          "27-jdk-alpine"
+        ]
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@26",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "container-tags",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@26" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
     }
   ]
 }
