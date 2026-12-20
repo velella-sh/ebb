@@ -86,6 +86,23 @@ node dist/tools/importers/kit/after-kit.js "$RUN_ID" "$ARTIFACTS"
 Commit `metrics/importers/after-kit.json` and cite the scheduled run in the release check. Only compare like-for-like
 measurements with the same verified selection pin.
 
+## Security support declared in SECURITY.md
+
+Run `node dist/tools/importers/run.js security-md-lines --replay tests/importers/recordings/security-md-lines.json` after building. This manual importer reads a reviewed subset of the npm top-package selection. The recording contains the npm release manifests, GitHub repository metadata and policy bytes. Refresh a pin only after reading the surrounding policy and checking that it covers the named package. Use `--record` in place of `--replay` to capture a new observation.
+
+| Package and release | Official repository | Supported Versions table | Decision |
+|---|---|---|---|
+| axios 1.22.0 | axios/axios | Version, emoji codes | Both lines supported |
+| nanoid 6.0.2 | ai/nanoid | Version, emoji codes | Quarantine all six rows. The prose mentions 3.x and a seasonal plan while the table splits 3.x by minor version. |
+| protobufjs 8.8.1 | protobufjs/protobuf.js | Release line, Unicode | Below 7 unsupported. Fixes target the latest patch on 7.x and 8.x. |
+| socket.io 4.8.4 | socketio/socket.io | Version, emoji codes | Below 2.4.0 unsupported. The later vulnerability history is outside the table. |
+
+The npm package name, version, root repository and full gitHead must match the selection. GitHub must confirm the repository name and exclude forks and mirrors. Each raw URL fixes a 40-character commit. Its SHA-256 must match the reviewed file. The immutable URL doubles as the archive reference. The gates replay the saved bytes and bind the row pointer, package, range and event. As with lifecycle declarations, provenance uses `upstream` and identifies the importer.
+
+Only one level-two Supported Versions section qualifies. The two columns must be Version or Release line, then Supported. Accept `N.x`, `N.x.x`, `N.M.x` and strict upper bounds such as `< 7` or `< 2.4.0`. A check mark (✅ or `:white_check_mark:`) records support in the notes. A cross (❌ or `:x:`) creates an undated security end-of-support draft. An unknown marker, malformed row or overlapping range quarantines the whole table in the notes. A missing row conveys nothing.
+
+The independent audit transcribes both negative rows. On 2026-12-20 both matched (2/2, 100%, initial floor 90%). This covers just two claims. The installed package reports `unsupported` for protobufjs 6.11.4 and socket.io 2.3.0. At 7.0.0 and 2.4.0 respectively it returns `ok`. The axios and quarantined nanoid examples also return `ok`, which means no matching warning and gives no support guarantee.
+
 ## Developer tool coverage
 
 The [developer tool coverage report](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/dev-tools.json) records reviewed identities, primary sources, lifecycle verdicts and publication-history exceptions. The catalog measures coverage and helps identify projects. Lifecycle claims replay against archived maintainer responses through `tools/importers/dev-tools.ts` and the normal machine evidence gates.
@@ -138,6 +155,7 @@ History also covers products whose maintainers publish releases without a line r
 | `models-aws-bedrock` | `ai-models` | Bedrock EOL notices for named model IDs in published AWS Regions. | [Model inventory](../metrics/coverage/ai-models.json) |
 | `models-gemini-api` | `ai-models` | Gemini API model shutdowns, earliest possible dates and reroutes. | [Model inventory](../metrics/coverage/ai-models.json) |
 | `models-openai-api` | `ai-models` | OpenAI API shutdown and replacement tables for exact model IDs. | [Model inventory](../metrics/coverage/ai-models.json) |
+| `security-md-lines` | `npm` | Explicit security support tables pinned to npm release commits. | Reviewed npm top packages in `tools/importers/security-md.ts` |
 | `npm-deprecated` | `npm` | `registry.npmjs.org/<name>`: packages whose latest version carries a deprecation notice, with publisher-named replacements when valid. | `tools/importers/selection/npm-top.json` plus `tools/importers/npm-candidates.ts` |
 | `npm-deprecated-versions` | `npm` | `registry.npmjs.org/<name>`: whole major release lines deprecated by npm publishers when `latest` is not deprecated. | `tools/importers/selection/npm-top.json` plus `tools/importers/npm-candidates.ts` |
 | `osv` | `osv` | The OSV query API: for each candidate lifecycle rule, advisory ids whose affected ranges for that package name no fixed version. Drafts land in `registry/osv.json` and ship in the [data bundle](DATA.md); scans attach them to matching findings as `advisoryIds` offline. | `tools/importers/osv-candidates.ts` |

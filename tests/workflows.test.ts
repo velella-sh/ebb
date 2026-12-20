@@ -334,9 +334,10 @@ test("scheduled importer observations are read-only and promotion requires main 
   );
 });
 
-test("Pages deploys from the main push only after confirming its merged pull request", async () => {
+test("Daily and push Pages builds both require a confirmed main merge", async () => {
   const { on, jobs } = parse(await readFile(".github/workflows/deploy-site.yml", "utf8"));
-  assert.deepEqual(Object.keys(on), ["push"]);
+  assert.deepEqual(Object.keys(on).sort(), ["push", "schedule"]);
+  assert.deepEqual(on.schedule, [{ cron: "17 3 * * *" }]);
   assert.deepEqual(on.push.branches, ["main"]);
   assert.ok(on.push.paths.includes("docs/**"));
   assert.equal(jobs.build.needs, "merged");

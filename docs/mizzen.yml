@@ -157,6 +157,12 @@ collections:
     permalink: /images/{id}/
     id: id
     markdown: [successor, evidence]
+  version-picker:
+    source: _data/site-records/version-picker.json
+    template: _templates/version-picker.md
+    permalink: /versions/{id}/
+    id: id
+    markdown: [table]
   readiness:
     source: _data/site-records/readiness.json
     template: _templates/readiness.md

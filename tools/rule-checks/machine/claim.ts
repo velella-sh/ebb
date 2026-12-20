@@ -1,3 +1,4 @@
+import { policies, policyDocument } from "../../importers/security-md.js";
 import { purlIdentity, parsePurl } from "../../../src/purl.js";
 import type { RegistryV2Rule } from "../../../src/registry.js";
 import { parseVers, validateVersVersions, versContains, versionScheme } from "../../../src/vers.js";
@@ -26,6 +27,7 @@ const pinnedDeclaration =
 export const isPinnedDeclaration = (url: string) => pinnedDeclaration.test(url);
 
 function provider(url: string) {
+  if (policies.some((pin) => pin.url === url)) return "security-md";
   if (isPinnedDeclaration(url)) return "declaration";
   try {
     const source = new URL(url);
@@ -55,6 +57,7 @@ export function ruleKind(rule: RegistryV2Rule, references: readonly ClaimReferen
 
 // Text formats get a narrowly scoped JSON projection. The SHA-256 always covers the original bytes.
 export function claimDocument(url: string, body: string): unknown {
+  if (provider(url) === "security-md") return policyDocument(url, body);
   if (provider(url) === "golang")
     return { module: moduleInfo(body), retractions: goRetractionsVers(parseGoRetractions(body)) };
   if (provider(url) === "maven") return { project: { distributionManagement: { relocation: relocationOf(body) } } };
@@ -93,6 +96,24 @@ function readFlag(rule: RegistryV2Rule, url: string, pointer: string, document: 
   const { type, namespace, name } = parsePurl(rule.purl);
   const pkg = namespace ? `${namespace}/${name}` : name;
   const registry = provider(url);
+  if (registry === "security-md") {
+    const pin = policies.find((p) => p.url === url);
+    const row = json(document, pointer) as { vers?: string; supported?: boolean } | undefined;
+    if (
+      /^\/rows\/\d+$/.test(pointer) &&
+      pin &&
+      rule.purl === "pkg:npm/" + pin.name &&
+      rule.provenance.method === "upstream" &&
+      rule.provenance.importer === "security-md-lines" &&
+      rule.event === "end-of-support" &&
+      !rule.deadline &&
+      row?.supported === false &&
+      row.vers === rule.vers &&
+      rule.sources.some((s) => s.url === url && s.archiveUrl === url)
+    )
+      return "exact-range";
+    return;
+  }
   if (registry === "declaration") return readDeclaration(rule, document, pointer);
   if (registry !== type) return;
   const value = json(document, pointer);
@@ -324,6 +345,10 @@ export function recordedClaimPointers(url: string, body: string): string[] {
   } catch {
     return [];
   }
+  if (registry === "security-md")
+    return (document as ReturnType<typeof policyDocument>).rows.flatMap((row, i) =>
+      row.supported ? [] : [`/rows/${i}`],
+    );
   if (registry === "declaration") {
     const lines = (document as { lines?: unknown })?.lines;
     if (!Array.isArray(lines)) return [];

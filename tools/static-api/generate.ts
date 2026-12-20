@@ -190,6 +190,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
 
   const allRules: RegistryV2Rule[] = [];
   const sourceRules = new Map<string, RegistryV2Rule>();
+  const runtimeSupportByEcosystem = new Map<string, RegistryV2["runtimeSupport"]>();
   const unmaintainedByEcosystem = new Map<string, RegistryV2["unmaintained"]>();
   const rulesByEcosystem = new Map<string, RegistryV2Rule[]>();
   const rulesByComponent = new Map<
@@ -210,6 +211,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
       rulesByEcosystem.set(eco, []);
     }
     const ecoRules = rulesByEcosystem.get(eco)!;
+    if (reg.runtimeSupport) runtimeSupportByEcosystem.set(eco, reg.runtimeSupport);
     if (reg.unmaintained) unmaintainedByEcosystem.set(eco, reg.unmaintained);
 
     for (const rule of reg.rules) {
@@ -552,6 +554,7 @@ export async function generateStaticApi(options: GenerateStaticApiOptions): Prom
       componentsCount: ecoComponents.size,
       provenance: provenanceSummary,
       rules: ecoRules,
+      ...(runtimeSupportByEcosystem.has(ecoName) && { runtimeSupport: runtimeSupportByEcosystem.get(ecoName) }),
       ...(unmaintainedByEcosystem.has(ecoName) && { unmaintained: unmaintainedByEcosystem.get(ecoName) }),
     };
 

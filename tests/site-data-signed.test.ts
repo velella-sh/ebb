@@ -362,6 +362,7 @@ test("signed site data verifies the pinned bundle, builds deterministic records 
     "rules.json",
     "deadline-months.json",
     "comparisons.json",
+    "version-picker.json",
     "readiness.json",
     "explorer.json",
   ]) {
@@ -411,6 +412,20 @@ test("signed site data verifies the pinned bundle, builds deterministic records 
       assert.ok(html.includes(`assets/social/images/${page.id}.png`));
       const href = page.successor.match(/\((.+)\)/u)?.[1];
       if (href) assert.ok(html.includes(`href="${href}"`));
+    }
+  }
+
+  const pickers = JSON.parse(await readFile(join(first, "version-picker.json"), "utf8"));
+  assert.ok(pickers.length > 0);
+  for (const page of pickers) {
+    assert.equal(page.asOf, asOf);
+    assert.equal(page.dataVersion, version);
+    assert.equal(products.find(({ slug }: Product) => slug === page.id)?.pickerUrl, `/ebb/versions/${page.id}/`);
+    if (htmlDir) {
+      const html = await readFile(join(htmlDir, "versions", page.id, "index.html"), "utf8");
+      for (const value of [page.reason, asOf, version, ...page.options.map(({ id }: { id: string }) => id)]) {
+        assert.ok(html.includes(value), `${page.id} missing ${value}`);
+      }
     }
   }
 
@@ -637,9 +652,13 @@ test("public rule records show sourced maintenance evidence without adding lifec
     ),
   );
   const ids = new Set(["github-actions.archived.actions-rs.cargo", "php.package.doctrine.cache.abandoned"]);
+  const vectors: {
+    purl: string;
+    expected: { runtimeSupport: import("../src/index.js").RuntimeSupport; runtimeStatus: string; stranded?: true };
+  }[] = JSON.parse(await readFile("tests/stranded/vectors.json", "utf8"));
   const rules = registries
     .flatMap((registry) => registry.rules)
-    .filter(({ id, purl }) => ids.has(id) || purl === "pkg:npm/bootstrap");
+    .filter(({ id, purl }) => ids.has(id) || purl === "pkg:npm/bootstrap" || vectors.some((v) => v.purl === purl));
   const from = join(dir, "collections");
   const out = join(dir, "records");
   const version = "2026.12.20";
@@ -651,8 +670,22 @@ test("public rule records show sourced maintenance evidence without adding lifec
     status: string;
     purl: string;
     unmaintained?: true;
-    claims: { unmaintained?: { title: string; url: string }[] };
+    runtimeSupport?: unknown;
+    runtimeStatus?: string;
+    stranded?: true;
+    claims: { runtimeStatus?: { title: string; url: string }[]; unmaintained?: { title: string; url: string }[] };
   }[];
+  for (const { purl, expected } of vectors) {
+    const page = records.find((r) => r.purl === purl)!;
+    assert.deepEqual(page.runtimeSupport, expected.runtimeSupport, purl);
+    assert.equal(page.runtimeStatus, expected.runtimeStatus);
+    assert.equal(page.stranded, expected.stranded);
+    const { source, history, lines } = expected.runtimeSupport;
+    assert.deepEqual(
+      page.claims.runtimeStatus?.map((c) => c.url),
+      [source.url, ...(history ? [history.url] : []), ...(lines ?? []).map((l) => l.source.url)],
+    );
+  }
   const action = records.find(({ id }) => id === "github-actions.archived.actions-rs.cargo")!;
   assert.equal(action.unmaintained, true);
   assert.deepEqual(
@@ -711,6 +744,14 @@ collections:
     );
     const html = await readFile(join(site, "rules", action.slug, "index.html"), "utf8");
     assert.match(html, /Maintenance evidence/);
+    for (const { purl, expected } of vectors) {
+      const page = records.find((r) => r.purl === purl)!;
+      const rendered = await readFile(join(site, "rules", page.slug, "index.html"), "utf8");
+      assert.ok(
+        rendered.includes(expected.runtimeStatus) && rendered.includes(expected.runtimeSupport.source.url),
+        purl,
+      );
+    }
     assert.match(html, /Publication inactivity/);
     assert.match(html, /https:\/\/github\.com\/actions-rs\/cargo/);
   }

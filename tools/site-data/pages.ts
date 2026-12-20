@@ -1,3 +1,4 @@
+import { checkRuntimeSupport, type RuntimeSupport } from "../../src/data-update/runtime-support.js";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -18,6 +19,7 @@ import { routeAliases } from "./routes.js";
 import type { RuleRecord } from "./rules.js";
 import { deadlineMonths, releaseTimeline } from "./timeline.js";
 import { compileSiteDataSchema } from "./validate.js";
+import { versionPickerPage } from "./version-picker.js";
 
 type SiteRecord = ComponentRecord | ReleaseLineRecord | RuleRecord;
 
@@ -33,6 +35,37 @@ function sourcesOf(rule: RuleRecord | undefined): Claim[] {
     title: source.title,
     url: source.url,
   }));
+}
+
+function runtimeClaims(row: RuntimeSupport | undefined, day: string) {
+  const result = checkRuntimeSupport(row, day);
+  if (!result.runtimeSupport) return {};
+  const { latest, runtime, source, constraint, lines, history } = result.runtimeSupport;
+  const claims: Claim[] = [
+    {
+      id: "registry",
+      title:
+        latest +
+        " · " +
+        runtime +
+        " · " +
+        (constraint ?? "undeclared") +
+        " · " +
+        result.runtimeStatus +
+        " (" +
+        source.accessedAt +
+        ")",
+      url: source.url,
+    },
+  ];
+  if (history) claims.push({ id: "history", title: "Runtime releases (" + history.accessedAt + ")", url: history.url });
+  for (const line of lines ?? [])
+    claims.push({
+      id: line.ruleId,
+      title: line.version + " · " + line.vers + " · end of life " + line.deadline,
+      url: line.source.url,
+    });
+  return { result, claims };
 }
 
 function maintenanceClaims(observations: readonly UnmaintainedEvidence[], asOf: string): Claim[] | undefined {
@@ -86,13 +119,17 @@ export async function writeSitePages(options: {
   version: string;
   rules: readonly RegistryV2Rule[];
   registries?: readonly RegistryV2[] | undefined;
-  packageMaintenance?: { version: string; observations: NonNullable<RegistryV2["unmaintained"]> } | undefined;
+  packageMaintenance?:
+    | { version: string; runtimeSupport?: RuntimeSupport[]; observations: NonNullable<RegistryV2["unmaintained"]> }
+    | undefined;
   asOf?: string | undefined;
   releaseLog?: readonly ReleaseLogEntry[] | undefined;
 }): Promise<void> {
   const { from, out, version, rules, asOf = version.split(".").slice(0, 3).join("-") } = options;
   const observations = new Map<string, UnmaintainedEvidence[]>();
+  const runtimes = new Map(options.packageMaintenance?.runtimeSupport?.map((row) => [row.purl, row]));
   for (const registry of options.registries ?? []) {
+    for (const row of registry.runtimeSupport ?? []) runtimes.set(row.purl, row);
     for (const { purl, evidence } of registry.unmaintained ?? []) {
       const items = observations.get(purl) ?? [];
       items.push(...evidence);
@@ -194,6 +231,7 @@ export async function writeSitePages(options: {
 
   const linesBySlug = new Map(releaseLines.map((line) => [line.slug, line]));
   const comparisons: ReturnType<typeof comparisonPages> = [];
+  const pickers: NonNullable<ReturnType<typeof versionPickerPage>>[] = [];
   const products = components.map((component) => {
     const componentRules = component.rules.map((id) => {
       const rule = recordsById.get(id);
@@ -230,6 +268,14 @@ export async function writeSitePages(options: {
       version,
     );
     comparisons.push(...choices);
+    const picker = versionPickerPage(
+      component,
+      component.rules.flatMap((id) => rulesById.get(id) ?? []),
+      version,
+      asOf,
+    );
+    if (picker) pickers.push(picker);
+    const pickerUrl = picker ? `/ebb/versions/${picker.id}/` : undefined;
     const unmaintained = maintenanceClaims(evidenceFor(component.purl), asOf);
     const comparisonUrl = choices.length ? `/ebb/release-comparisons/${component.slug}/` : undefined;
 
@@ -247,12 +293,14 @@ export async function writeSitePages(options: {
       ruleCount: componentRules.length,
       releaseLines: productLines.map((line) => line.id),
       timeline: timelineLines.length > 0 ? releaseTimeline(timelineLines) : undefined,
+      pickerUrl,
       comparisonUrl,
       ...(unmaintained && { unmaintained: true }),
       claims: {
         ...(unmaintained && { unmaintained }),
         deadline: sourcesOf(first),
         ruleCount: componentRules.map(ruleLink),
+        ...(pickerUrl && { pickerUrl: [{ id: component.id, title: "Choose a version", url: pickerUrl }] }),
         comparisonUrl: comparisonUrl ? [{ id: component.id, title: "Compare release lines", url: comparisonUrl }] : [],
         timeline: timelineLines.flatMap((line) => {
           const reference = {
@@ -273,6 +321,7 @@ export async function writeSitePages(options: {
     const rule = rulesById.get(record.id);
     const component = componentsBySlug.get(record.links.component);
     if (!rule || !component) throw new Error(`Missing signed rule or product for ${record.id}.`);
+    const support = runtimeClaims(rule.runtimeSupport ?? runtimes.get(rule.purl), asOf);
     const { provenance } = rule;
     const unmaintained =
       maintenanceClaims([...evidenceFor(rule.purl), ...(rule.unmaintainedEvidence ?? [])], asOf) ??
@@ -304,7 +353,12 @@ export async function writeSitePages(options: {
       requires: rule.requires && Object.entries(rule.requires).map(([runtime, minimum]) => `${runtime} ≥ ${minimum}`),
       apiUrl: record.links.apiUrl,
       ...(unmaintained && { unmaintained: true }),
-      claims: { status: sourcesOf(record), ...(unmaintained && { unmaintained }) },
+      ...support.result,
+      claims: {
+        status: sourcesOf(record),
+        ...(support.claims && { runtimeStatus: support.claims }),
+        ...(unmaintained && { unmaintained }),
+      },
     };
   });
 
@@ -334,6 +388,7 @@ export async function writeSitePages(options: {
 
   await mkdir(out, { recursive: true });
   await Promise.all([
+    writeFile(join(out, "version-picker.json"), `${JSON.stringify(pickers)}\n`),
     writeFile(join(out, "readiness.json"), `${JSON.stringify(readinessPages(releaseLines, rules, version, asOf))}\n`),
     writeFile(join(out, "products.json"), `${JSON.stringify(uniqueLabels(products), null, 2)}\n`),
     writeFile(join(out, "release-lines.json"), `${JSON.stringify(uniqueLabels(releaseLines), null, 2)}\n`),

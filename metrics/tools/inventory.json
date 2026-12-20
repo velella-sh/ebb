@@ -1420,6 +1420,7 @@
         "tools/importers/helm-deprecated.ts",
         "tools/importers/image-variants.ts",
         "tools/importers/kubernetes-gates.ts",
+        "tools/importers/latest-runtime.ts",
         "tools/importers/managed-draft.ts",
         "tools/importers/nodejs.ts",
         "tools/importers/php-1.ts",
@@ -1487,6 +1488,7 @@
       "path": "tools/importers/compat-ranges.ts",
       "callers": [
         "tests/compat/importer.test.ts",
+        "tools/importers/latest-runtime.ts",
         "tools/importers/runtime-support.ts"
       ],
       "folder": "tools/importers",
@@ -2211,6 +2213,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/latest-runtime.ts",
+      "callers": [
+        "docs/runtime-support.md",
+        "tests/compat/importer.test.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/managed-calendars.ts",
       "callers": [
         "tests/importers/managed-versions.test.ts",
@@ -2909,6 +2921,17 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/security-md.ts",
+      "callers": [
+        "tests/importers/security-md.test.ts",
+        "tools/importers/manifest.ts",
+        "tools/rule-checks/machine/claim.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/selection/actions-top.ts",
       "callers": [
         ".github/workflows/actions-top.yml",
@@ -3248,6 +3271,7 @@
         "tools/importers/kubernetes-1.ts",
         "tools/importers/kubernetes-2.ts",
         "tools/importers/kubernetes-gates.ts",
+        "tools/importers/latest-runtime.ts",
         "tools/importers/managed-calendars.ts",
         "tools/importers/managed-draft.ts",
         "tools/importers/managed.ts",
@@ -5045,6 +5069,13 @@
         "tools/site-data/index.ts",
         "tools/site-data/pages.ts"
       ],
+      "folder": "tools/site-data",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/site-data/version-picker.ts",
+      "callers": ["tests/version-picker.test.ts", "tools/site-data/pages.ts"],
       "folder": "tools/site-data",
       "unused": false,
       "oneOff": false

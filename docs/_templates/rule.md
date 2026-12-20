@@ -66,6 +66,12 @@ record:
 
 :evidence[status]
 
+:::if{field=runtimeStatus}
+## Latest release runtime support
+
+:evidence[runtimeStatus]
+:::
+
 :::if{field=unmaintained}
 ## Maintenance evidence
 

@@ -57,14 +57,20 @@ export function commitGate(release: Pick<PinnedDeclarationRelease, "commit" | "r
 }
 
 /** Reject a fork or a mirror. Only the repository the package names can speak for the project. */
-export async function repositoryGate(context: ImporterContext, repository: string): Promise<GateResult> {
-  const metadata = await fetchJson<{ fork?: unknown; mirror_url?: unknown } | null>(
+export async function repositoryGate(
+  context: ImporterContext,
+  repository: string,
+  requireExactName = false,
+): Promise<GateResult> {
+  const metadata = await fetchJson<{ fork?: unknown; mirror_url?: unknown; full_name?: unknown } | null>(
     context,
     `https://api.github.com/repos/${repository}`,
     { redirect: "same-origin" },
   );
   if (metadata === null || typeof metadata !== "object")
     return fail("repository", `GitHub did not describe ${repository}`);
+  if (requireExactName && metadata.full_name !== repository)
+    return fail("repository", "GitHub repository name mismatch");
   if (metadata.fork !== false) return fail("repository", `${repository} is a fork`);
   if (metadata.mirror_url !== undefined && metadata.mirror_url !== null) {
     return fail("repository", `${repository} is a mirror`);

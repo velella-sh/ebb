@@ -1,3 +1,4 @@
+import { loadedRuntimeSupport } from "../data-update/runtime-support.js";
 import { EbbError } from "../errors.js";
 /**
  * Lazy data loading and preloading for Ebb ecosystems.
@@ -219,6 +220,7 @@ export function loadEcosystem(ecosystem: string): Promise<readonly RegistryV2Rul
       compileRulesVers(validated.rules);
       loadedRulesByEcosystem.set(ecosystem, validated.rules);
       loadedUnmaintained.set(ecosystem, validated.unmaintained ?? []);
+      loadedRuntimeSupport.set(ecosystem, validated.runtimeSupport ?? []);
       return validated.rules;
     } finally {
       inFlightLoads.delete(ecosystem);
@@ -253,6 +255,7 @@ export function loadEcosystemSync(ecosystem: string): readonly RegistryV2Rule[] 
   compileRulesVers(validated.rules);
   loadedRulesByEcosystem.set(ecosystem, validated.rules);
   loadedUnmaintained.set(ecosystem, validated.unmaintained ?? []);
+  loadedRuntimeSupport.set(ecosystem, validated.runtimeSupport ?? []);
   return validated.rules;
 }
 

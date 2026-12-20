@@ -80,6 +80,12 @@ runs:
             "$RUNNER_TEMP/readers.json" > "$work/readers.json"
           mv "$work/readers.json" "$RUNNER_TEMP/readers.json"
         fi
+        if [[ -f node_modules/@velella/ebb/dist/src/data-update/runtime-support.js ]]; then
+          readers="$GITHUB_WORKSPACE/tests/stranded"
+          binary="$PWD/node_modules/@velella/ebb/dist/src/bin.js"
+          go run "$readers/reader.go" "$readers/vectors.json" "$binary"
+          python3 "$readers/reader.py" "$readers/vectors.json" "$binary"
+        fi
         if [[ "$VERSION" == 0.2.9 ]]; then
           vectors="$GITHUB_WORKSPACE/tests/release-lines/history-vectors.json"
           binary="$PWD/node_modules/@velella/ebb/dist/src/bin.js"

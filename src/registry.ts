@@ -1,3 +1,4 @@
+import type { RuntimeSupport } from "./data-update/runtime-support.js";
 import type {
   EvidenceSource,
   MigrationGuidance,
@@ -12,7 +13,7 @@ import type { RuleConfidence } from "./confidence.js";
 import { parsePurl, purlIdentity } from "./purl.js";
 import { isMigrationGuidance, isUsageMatcher, RegistryValidationError, validateRegistry } from "./rule-guards.js";
 import type { Registry, RegistryDefinition } from "./rule-guards.js";
-import { parseVers, validateVersVersions, versionScheme } from "./vers/index.js";
+import { parseVers, versContains, validateVersVersions, versionScheme } from "./vers/index.js";
 
 import { publicationAge, type UnmaintainedEvidence, type UnmaintainedPackage } from "./data-update/unmaintained.js";
 
@@ -159,6 +160,8 @@ export interface RegistryV2Rule {
   sources: EvidenceSource[];
   /** Optional observations scoped to the rule’s affected versions. */
   unmaintainedEvidence?: UnmaintainedEvidence[];
+  /** Latest package release and its declared runtime compatibility. */
+  runtimeSupport?: RuntimeSupport;
   /** Review and observation metadata supporting this rule. */
   provenance: Provenance;
   /** Migration guidance attached to the rule, when available. */
@@ -194,6 +197,8 @@ export interface RegistryV2 {
   rules: RegistryV2Rule[];
   /** Package-wide observations, including packages without a lifecycle rule. */
   unmaintained?: UnmaintainedPackage[];
+  /** Latest package release and its declared runtime compatibility. */
+  runtimeSupport?: RuntimeSupport[];
 }
 
 export interface StaleRule {
@@ -237,6 +242,7 @@ const RULE_FIELDS = new Set([
   "confidenceNote",
   "sources",
   "unmaintainedEvidence",
+  "runtimeSupport",
   "provenance",
   "migration",
   "usage",
@@ -448,6 +454,49 @@ function sourceIssues(source: unknown, sourceIndex: number, problem: Problem): v
   if (isRecord(source) && source.pointer !== undefined) {
     if (!isNonEmptyString(source.pointer) || !source.pointer.startsWith("/")) {
       problem(`sources[${sourceIndex}].pointer must be a JSON pointer starting with "/"`);
+    }
+  }
+}
+
+function runtimeIssues(row: unknown, purl: unknown, problem: Problem) {
+  if (
+    !isRecord(row) ||
+    row.purl !== purl ||
+    !isNonEmptyString(row.latest) ||
+    !isNonEmptyString(row.runtime) ||
+    Object.keys(row).some(
+      (key) => !["purl", "runtime", "latest", "constraint", "history", "source", "lines"].includes(key),
+    )
+  )
+    return problem("invalid runtime observation");
+  const source = (s: unknown) =>
+    isRecord(s) &&
+    Object.keys(s).every((k) => k === "url" || k === "accessedAt") &&
+    isIsoDate(s.accessedAt) &&
+    typeof s.url === "string" &&
+    /^https:\/\/\S+$/.test(s.url);
+  if (!source(row.source)) problem("invalid registry source");
+  if (row.constraint !== undefined && !isNonEmptyString(row.constraint)) problem("invalid constraint");
+  if (row.lines === undefined && row.history === undefined) return;
+  if (!row.constraint || !source(row.history) || !Array.isArray(row.lines) || !row.lines.length)
+    return problem("runtime evidence needs constraint, history and lines");
+  for (const line of row.lines) {
+    if (
+      !isRecord(line) ||
+      !isNonEmptyString(line.version) ||
+      !isNonEmptyString(line.ruleId) ||
+      !isIsoDate(line.deadline) ||
+      !source(line.source) ||
+      !isNonEmptyString(line.vers) ||
+      Object.keys(line).some((k) => !["version", "ruleId", "deadline", "source", "vers"].includes(k))
+    ) {
+      problem("invalid runtime line");
+      continue;
+    }
+    try {
+      if (!versContains(parseVers(line.vers), line.version)) problem("runtime version outside line");
+    } catch {
+      problem("invalid runtime range");
     }
   }
 }
@@ -674,6 +723,7 @@ function ruleIssues(rule: unknown, index: number, ecosystem: string | undefined)
   versIssues(rule, problem, purlIssues(rule, problem));
   sourcesIssues(rule, problem);
   if (rule.unmaintainedEvidence !== undefined) unmaintainedIssues(rule.unmaintainedEvidence, problem);
+  if (rule.runtimeSupport !== undefined) runtimeIssues(rule.runtimeSupport, rule.purl, problem);
   provenanceIssues(rule, problem);
   evidenceAbsenceIssues(rule, problem);
   confidenceIssues(rule, problem);
@@ -713,10 +763,28 @@ export function registryV2Issues(value: unknown): string[] {
     }
   }
   for (const key of Object.keys(value)) {
-    if (!["schemaVersion", "ecosystem", "freshness", "rules", "unmaintained"].includes(key))
+    if (!["schemaVersion", "ecosystem", "freshness", "rules", "unmaintained", "runtimeSupport"].includes(key))
       issues.push(`unknown field "${key}"`);
   }
 
+  if (value.runtimeSupport !== undefined) {
+    if (!Array.isArray(value.runtimeSupport) || !value.runtimeSupport.length)
+      issues.push("runtimeSupport must be a nonempty array");
+    else {
+      const seen = new Set();
+      for (const row of value.runtimeSupport) {
+        const problem = (message: string) => issues.push("runtimeSupport: " + message);
+        if (!isRecord(row)) {
+          problem("invalid record");
+          continue;
+        }
+        purlIssues(row, problem);
+        if (seen.has(row.purl)) problem("duplicate package");
+        seen.add(row.purl);
+        runtimeIssues(row, row.purl, problem);
+      }
+    }
+  }
   if (value.unmaintained !== undefined) {
     if (!Array.isArray(value.unmaintained) || value.unmaintained.length === 0) {
       issues.push("unmaintained must be a nonempty array");
@@ -826,6 +894,7 @@ const V2_ONLY_FIELDS = new Set([
   "event",
   "provenance",
   "unmaintainedEvidence",
+  "runtimeSupport",
 ]);
 
 /**

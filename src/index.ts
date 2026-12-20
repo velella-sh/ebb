@@ -1,3 +1,4 @@
+export type { RuntimeSupport } from "./data-update/runtime-support.js";
 /**
  * Public root entry point for `@velella/ebb`.
  */
