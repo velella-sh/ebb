@@ -8,10 +8,7 @@
         "kind": "npm"
       }
     ],
-    "exclude": [
-      "0.0.0",
-      "3.0.0"
-    ],
+    "exclude": ["0.0.0", "3.0.0"],
     "gap": "The npm archive describes the AWS CDK CLI package. The deprecated placeholder and the version npm marks as accidentally published are excluded."
   },
   "amazon-corretto": {
@@ -95,9 +92,7 @@
     ],
     "gap": "Release tags include stable Bazel versions. Lifecycle claims cover only the LTS majors in the official support matrix.",
     "majorFrom": 4,
-    "purls": [
-      "pkg:github/bazelbuild/bazel"
-    ]
+    "purls": ["pkg:github/bazelbuild/bazel"]
   },
   "bootstrap": {
     "majorFrom": 1,
@@ -230,9 +225,7 @@
       }
     ],
     "gap": "Drupal core repository tags include releases that predate both Composer and the Docker image. Availability in a specific distribution is separate.",
-    "purls": [
-      "pkg:composer/drupal/core"
-    ]
+    "purls": ["pkg:composer/drupal/core"]
   },
   "elixir": {
     "captures": [
@@ -272,9 +265,7 @@
       }
     ],
     "gap": "Numbered release directories exclude dated snapshots and prereleases. The GHC LTS announcement gives a minimum support window and illustrative schedules without establishing historical retirement dates.",
-    "purls": [
-      "pkg:generic/ghc"
-    ]
+    "purls": ["pkg:generic/ghc"]
   },
   "go": {
     "captures": [
@@ -298,9 +289,7 @@
       }
     ],
     "gap": "Only stable releases in the official archive are listed. The release policy identifies unsupported lines without retirement dates.",
-    "purls": [
-      "pkg:github/godotengine/godot"
-    ]
+    "purls": ["pkg:github/godotengine/godot"]
   },
   "hibernate-orm": {
     "captures": [
@@ -337,9 +326,7 @@
       }
     ],
     "gap": "The binary index contributes stable versions. Lifecycle claims come from separate release team announcements.",
-    "purls": [
-      "pkg:github/julialang/julia"
-    ]
+    "purls": ["pkg:github/julialang/julia"]
   },
   "kotlin": {
     "captures": [
@@ -399,9 +386,7 @@
       }
     ],
     "gap": "Stable source tarballs are listed. The version archive identifies retired lines but does not supply the date maintenance stopped.",
-    "purls": [
-      "pkg:generic/lua"
-    ]
+    "purls": ["pkg:generic/lua"]
   },
   "magento": {
     "captures": [
@@ -412,9 +397,7 @@
       }
     ],
     "gap": "History covers stable Magento Open Source 2 base versions. Adobe Commerce entitlements, security patch suffixes, Magento 1, and Bitnami Helm chart versions have separate scope.",
-    "purls": [
-      "pkg:github/magento/magento2"
-    ]
+    "purls": ["pkg:github/magento/magento2"]
   },
   "mariadb": {
     "captures": [
@@ -468,9 +451,7 @@
       }
     ],
     "gap": "The Nix publisher tags establish releases. NixOS channel end-of-life dates apply to NixOS, and are independent of the standalone Nix package manager.",
-    "purls": [
-      "pkg:github/nixos/nix"
-    ]
+    "purls": ["pkg:github/nixos/nix"]
   },
   "nixos": {
     "captures": [
@@ -481,9 +462,7 @@
       }
     ],
     "gap": "Stable NixOS channel tags are YY.MM. Channel update build numbers and unstable branches are outside this history.",
-    "purls": [
-      "pkg:generic/nixos"
-    ],
+    "purls": ["pkg:generic/nixos"],
     "channelFormat": "year-month"
   },
   "nodejs": {
@@ -526,9 +505,7 @@
     ],
     "gap": "Scope is the even-minor stable Perl 5 series from 5.6 onward. Odd development minors and legacy pre-5.6 numbering are excluded.",
     "include": "^5\\.(?:[68]|[1-9]\\d*[02468])\\.\\d+$",
-    "purls": [
-      "pkg:generic/perl"
-    ]
+    "purls": ["pkg:generic/perl"]
   },
   "php": {
     "captures": [
@@ -588,9 +565,7 @@
         "kind": "npm"
       }
     ],
-    "exclude": [
-      "0.0.0"
-    ],
+    "exclude": ["0.0.0"],
     "gap": "The package manifest for 0.0.0 identifies it as BlockingProxy. The release archive excludes that publication."
   },
   "python": {
@@ -636,9 +611,7 @@
       }
     ],
     "gap": "CRAN distinguishes stable tarballs from prerelease snapshots. The source archive does not give defined end-of-support dates per release line.",
-    "purls": [
-      "pkg:generic/r"
-    ]
+    "purls": ["pkg:generic/r"]
   },
   "rails": {
     "captures": [
@@ -667,9 +640,7 @@
       }
     ],
     "gap": "The npm release list excludes the version the publisher explicitly marks as accidentally published.",
-    "exclude": [
-      "1000.0.0"
-    ]
+    "exclude": ["1000.0.0"]
   },
   "redis": {
     "majorFrom": 7,
@@ -761,9 +732,7 @@
       }
     ],
     "gap": "The editor archive lists Unity 6 final builds and the Unity release API covers the 2021.3 and 2022.3 LTS lines. History stores the numeric version before the final-build suffix. Standard support coverage and extended enterprise entitlements have separate scope.",
-    "purls": [
-      "pkg:chocolatey/unity"
-    ]
+    "purls": ["pkg:chocolatey/unity"]
   },
   "unreal-engine": {
     "captures": [
@@ -824,9 +793,7 @@
       }
     ],
     "gap": "Epic\u2019s public release notes record these engine lines. They do not supply per-line support dates or a complete list of patch builds.",
-    "purls": [
-      "pkg:generic/unreal-engine"
-    ]
+    "purls": ["pkg:generic/unreal-engine"]
   },
   "vue": {
     "majorFrom": 1,
@@ -847,9 +814,7 @@
       }
     ],
     "gap": "Only numbered releases published by WordPress.org are recorded. The lifecycle claim covers the explicit end of courtesy backports, which are separate from the official support policy.",
-    "purls": [
-      "pkg:github/wordpress/wordpress-develop"
-    ]
+    "purls": ["pkg:github/wordpress/wordpress-develop"]
   },
   "zig": {
     "captures": [
@@ -860,9 +825,7 @@
       }
     ],
     "gap": "The project download index includes release dates and artifacts. Stable publication history supplies no per-version support commitment.",
-    "purls": [
-      "pkg:generic/zig"
-    ]
+    "purls": ["pkg:generic/zig"]
   },
   "zookeeper": {
     "captures": [

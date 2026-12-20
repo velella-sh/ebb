@@ -162,9 +162,10 @@
         "catalogId": null,
         "identifiers": []
       },
-      "note": "Public Epic release notes establish 4.27 and reviewed Unreal Engine 5 lines. The public materials reviewed do not establish end-of-support dates per line or the full patch history.",
+      "note": "Public Epic release notes and release team announcements establish Unreal Engine 4.27 and lines 5.0 through 5.9. The public materials reviewed do not establish line retirement dates or the full patch history.",
       "policySources": [
-        "https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes"
+        "https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes",
+        "https://forums.unrealengine.com/t/unreal-engine-5-0-released/512996"
       ],
       "history": {
         "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-4.27-release-notes?application_version=4.27",
@@ -174,6 +175,10 @@
       "checks": [
         {
           "version": "5.9.0",
+          "status": "ok"
+        },
+        {
+          "version": "5.0.0",
           "status": "ok"
         }
       ]
