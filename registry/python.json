@@ -17914,15 +17914,15 @@
         {
           "title": "azure-mgmt latest release metadata",
           "url": "https://pypi.org/pypi/azure-mgmt/json",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-20",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/abc42d6cd07beaf21a6f0e05b3df80b1f6b74c784985912b6bb82ee61f026612.snapshot",
           "archivedAt": "2026-12-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@32",
         "reviewers": [
           "codex-agent"
         ],
@@ -17930,17 +17930,72 @@
         "importer": "pypi-inactive",
         "importerVersion": "1",
         "checks": [
-          { "check": "schema", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@6" },
-          { "check": "rule-cases", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@6" },
-          { "check": "source-reachable", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@6" },
-          { "check": "archive-verified", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@6" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@6" },
-          { "check": "purl-canonical", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@6" },
-          { "check": "range-sane", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@6" },
-          { "check": "no-conflict", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@6" },
-          { "check": "no-duplicate", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@6" },
-          { "check": "successor-valid", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates@6" },
-          { "check": "claim-on-source", "result": "pass", "at": "2026-12-09", "tool": "ebb-gates-authority@6" }
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@32"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
         ]
       },
       "confidence": "confirmed",
