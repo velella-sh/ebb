@@ -1,3 +1,4 @@
+import { checkRuntimeSupport } from "./data-update/runtime-support.js";
 import { checkUnmaintained } from "./data-update/unmaintained.js";
 /**
  * `asOf(date)`: scoped client to evaluate lifecycle rules as of a past or future calendar date.
@@ -116,11 +117,13 @@ export function asOf(date: string, options?: AsOfOptions): AsOfClient {
       rules: candidates,
       matchedVia,
       evidence,
+      runtime,
     } = customRules !== undefined
       ? {
           rules: filterCandidatesFromRules(purlOrName, customRules).filter((rule) => !isSourceUsageRule(rule)),
           matchedVia: undefined,
           evidence: undefined,
+          runtime: undefined,
         }
       : checkCandidates(purlOrName);
 
@@ -173,6 +176,7 @@ export function asOf(date: string, options?: AsOfOptions): AsOfClient {
     return {
       schemaVersion: RESULT_SCHEMA_VERSION,
       ...checkUnmaintained(evidence, matching, date),
+      ...checkRuntimeSupport(runtime ?? candidates.find((r) => r.runtimeSupport)?.runtimeSupport, date),
       status,
       matches: ordered,
       version,

@@ -1,3 +1,6 @@
+import { readFileSync } from "node:fs";
+import type { RegistryV2 } from "../../src/registry.js";
+import { latestRuntimeSupport } from "../../tools/importers/latest-runtime.js";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { versContains } from "../../src/vers.js";
@@ -79,4 +82,59 @@ test("Node engine bounds distinguish partial versions from exact releases", () =
     ["18.0.0", "18.0.0"],
   ] as const)
     assert.equal(nodeEnginesVers(range), "vers:semver/" + expected, range);
+});
+
+test("latest release observations require complete, reviewed lifecycle coverage", async () => {
+  const php: RegistryV2 = JSON.parse(readFileSync("registry/php.json", "utf8"));
+  const now = new Date("2026-12-20");
+  const read = (raw: string, rules = php.rules) =>
+    latestRuntimeSupport(
+      {
+        now,
+        fetchText: async () =>
+          JSON.stringify({
+            package: {
+              versions: {
+                prior: { version: "1.3.0", require: { php: "^8.2" } },
+                dev: { version: "2.0.0-beta" },
+                current: { version: "1.4.0", require: { php: raw } },
+              },
+            },
+          }),
+      },
+      "pkg:composer/doctrine/doctrine-cache-bundle",
+      rules,
+    );
+  assert.deepEqual(await read("^7.1"), php.runtimeSupport?.[0]);
+  assert.equal(
+    (
+      await read(
+        "^7.1",
+        php.rules.filter((r) => r.id !== "php.runtime.eol-7.3"),
+      )
+    ).lines,
+    undefined,
+  );
+  assert.equal((await read("^7.1 || ^8.2")).lines?.[0]?.version, "8.2.37");
+  assert.equal((await read("unsupported")).lines, undefined);
+  const pypi = await latestRuntimeSupport(
+    {
+      now,
+      fetchText: async () =>
+        JSON.stringify({
+          info: { version: "1.0", requires_python: "<3.10" },
+          urls: [{ requires_python: "<3.10" }, {}],
+        }),
+    },
+    "pkg:pypi/example",
+    [],
+  );
+  assert.equal(pypi.constraint, undefined);
+  const node: RegistryV2 = JSON.parse(readFileSync("registry/nodejs.json", "utf8"));
+  const npm = await latestRuntimeSupport(
+    { now, fetchText: async () => JSON.stringify({ version: "1.0.0", engines: { node: "^20" } }) },
+    "pkg:npm/example",
+    node.rules,
+  );
+  assert.equal(npm.lines?.[0]?.ruleId, "nodejs.runtime.eol-20");
 });

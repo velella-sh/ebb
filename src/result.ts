@@ -1,3 +1,4 @@
+import type { RuntimeSupport } from "./data-update/runtime-support.js";
 /**
  * Stable result-model types shared by `check` and later schema work (#110).
  * Fields may grow; status values are never renamed.
@@ -152,6 +153,12 @@ export interface Result {
    * @experimental
    */
   unmaintainedEvidence?: UnmaintainedEvidence[];
+  /** Latest package release, independent of the version checked. */
+  runtimeSupport?: RuntimeSupport;
+  /** Runtime compatibility on the observation date. */
+  runtimeStatus?: "no-data" | "compatible" | "stranded";
+  /** Present only when every admitted runtime line has ended. */
+  stranded?: true;
 }
 
 const MS_PER_DAY = 86_400_000;
