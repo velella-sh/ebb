@@ -1351,6 +1351,81 @@
       "purl": "pkg:generic/freebsd",
       "version": "15.1-STABLE",
       "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/tomcat",
+      "version": "9.0.124",
+      "rules": ["container.server.tomcat.9.0"]
+    },
+    {
+      "purl": "pkg:docker/library/tomcat",
+      "version": "0.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/rabbitmq",
+      "version": "4.4.1",
+      "rules": ["container.server.rabbitmq.4.4"]
+    },
+    {
+      "purl": "pkg:docker/library/rabbitmq",
+      "version": "0.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/rabbitmq",
+      "version": "4.3.8",
+      "rules": ["container.server.rabbitmq.4.3"]
+    },
+    {
+      "purl": "pkg:docker/library/rabbitmq",
+      "version": "4.2.9",
+      "rules": ["container.server.rabbitmq.4.2"]
+    },
+    {
+      "purl": "pkg:docker/library/rabbitmq",
+      "version": "4.1.8",
+      "rules": ["container.server.rabbitmq.4.1"]
+    },
+    {
+      "purl": "pkg:docker/library/rabbitmq",
+      "version": "4.0.9",
+      "rules": ["container.server.rabbitmq.4.0"]
+    },
+    {
+      "purl": "pkg:docker/library/rabbitmq",
+      "version": "3.13.7",
+      "rules": ["container.server.rabbitmq.3.13"]
+    },
+    {
+      "purl": "pkg:docker/library/rabbitmq",
+      "version": "3.12.14",
+      "rules": ["container.server.rabbitmq.3.12"]
+    },
+    {
+      "purl": "pkg:docker/library/cassandra",
+      "version": "3.0.30",
+      "rules": ["container.server.cassandra.3.0"]
+    },
+    {
+      "purl": "pkg:docker/library/cassandra",
+      "version": "0.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:docker/library/cassandra",
+      "version": "3.11.17",
+      "rules": ["container.server.cassandra.3.11"]
+    },
+    {
+      "purl": "pkg:docker/library/elasticsearch",
+      "version": "8.19.26",
+      "rules": ["container.server.elasticsearch.8"]
+    },
+    {
+      "purl": "pkg:docker/library/elasticsearch",
+      "version": "0.1.0",
+      "rules": []
     }
   ]
 }

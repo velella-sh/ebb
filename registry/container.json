@@ -15353,6 +15353,1425 @@
         "reason": "sole-publisher",
         "note": "The cited publisher maintains the official release schedule."
       }
+    },
+    {
+      "id": "container.server.tomcat.9.0",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/tomcat",
+      "vers": "vers:semver/9.0.124-jdk11|9.0.124-jdk11-temurin|9.0.124-jdk11-temurin-jammy|9.0.124-jdk11-temurin-noble|9.0.124-jdk11-temurin-resolute|9.0.124-jdk17|9.0.124-jdk17-temurin|9.0.124-jdk17-temurin-jammy|9.0.124-jdk17-temurin-noble|9.0.124-jdk17-temurin-resolute|9.0.124-jdk21|9.0.124-jdk21-temurin|9.0.124-jdk21-temurin-jammy|9.0.124-jdk21-temurin-noble|9.0.124-jdk21-temurin-resolute|9.0.124-jdk25|9.0.124-jdk25-temurin|9.0.124-jdk25-temurin-jammy|9.0.124-jdk25-temurin-noble|9.0.124-jdk25-temurin-resolute|9.0.124-jdk8|9.0.124-jdk8-temurin|9.0.124-jdk8-temurin-jammy|9.0.124-jdk8-temurin-noble|9.0.124-jdk8-temurin-resolute|9.0.124-jre11|9.0.124-jre11-temurin|9.0.124-jre11-temurin-jammy|9.0.124-jre11-temurin-noble|9.0.124-jre11-temurin-resolute|9.0.124-jre17|9.0.124-jre17-temurin|9.0.124-jre17-temurin-jammy|9.0.124-jre17-temurin-noble|9.0.124-jre17-temurin-resolute|9.0.124-jre21|9.0.124-jre21-temurin|9.0.124-jre21-temurin-jammy|9.0.124-jre21-temurin-noble|9.0.124-jre21-temurin-resolute|9.0.124-jre25|9.0.124-jre25-temurin|9.0.124-jre25-temurin-jammy|9.0.124-jre25-temurin-noble|9.0.124-jre25-temurin-resolute|9.0.124-jre8|9.0.124-jre8-temurin|9.0.124-jre8-temurin-jammy|9.0.124-jre8-temurin-noble|9.0.124-jre8-temurin-resolute|9.0.124",
+      "event": "scheduled-end-of-life",
+      "deadline": "2027-03-31",
+      "title": "tomcat official image: Apache Tomcat 9.0 end of support",
+      "summary": "Apache Tomcat 9.0.x support announcement publishes 2027-03-31 for the end of support of Apache Tomcat 9.0. The Docker Official Images definition ties these tags to that release line.",
+      "severity": "low",
+      "sources": [
+        {
+          "title": "Apache Tomcat 9.0.x support announcement",
+          "url": "https://tomcat.apache.org/tomcat-9.0.x-eos.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/8296d15efd570286df6a216e4acfb6b93800ae313090c53d7e42042be196ad4b-c0cf1bd15e7cf42231cc8c92124bff5b720d5137c6df32836c1b327f54d556b8",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Docker Official Images library/tomcat",
+          "url": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/tomcat",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/tomcat",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "x-container-tags": {
+        "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
+        "productRule": "java.server.tomcat.9.0",
+        "observedTags": [
+          "9.0.124",
+          "9.0.124-jdk11",
+          "9.0.124-jdk11-temurin",
+          "9.0.124-jdk11-temurin-jammy",
+          "9.0.124-jdk11-temurin-noble",
+          "9.0.124-jdk11-temurin-resolute",
+          "9.0.124-jdk17",
+          "9.0.124-jdk17-temurin",
+          "9.0.124-jdk17-temurin-jammy",
+          "9.0.124-jdk17-temurin-noble",
+          "9.0.124-jdk17-temurin-resolute",
+          "9.0.124-jdk21",
+          "9.0.124-jdk21-temurin",
+          "9.0.124-jdk21-temurin-jammy",
+          "9.0.124-jdk21-temurin-noble",
+          "9.0.124-jdk21-temurin-resolute",
+          "9.0.124-jdk25",
+          "9.0.124-jdk25-temurin",
+          "9.0.124-jdk25-temurin-jammy",
+          "9.0.124-jdk25-temurin-noble",
+          "9.0.124-jdk25-temurin-resolute",
+          "9.0.124-jdk8",
+          "9.0.124-jdk8-temurin",
+          "9.0.124-jdk8-temurin-jammy",
+          "9.0.124-jdk8-temurin-noble",
+          "9.0.124-jdk8-temurin-resolute",
+          "9.0.124-jre11",
+          "9.0.124-jre11-temurin",
+          "9.0.124-jre11-temurin-jammy",
+          "9.0.124-jre11-temurin-noble",
+          "9.0.124-jre11-temurin-resolute",
+          "9.0.124-jre17",
+          "9.0.124-jre17-temurin",
+          "9.0.124-jre17-temurin-jammy",
+          "9.0.124-jre17-temurin-noble",
+          "9.0.124-jre17-temurin-resolute",
+          "9.0.124-jre21",
+          "9.0.124-jre21-temurin",
+          "9.0.124-jre21-temurin-jammy",
+          "9.0.124-jre21-temurin-noble",
+          "9.0.124-jre21-temurin-resolute",
+          "9.0.124-jre25",
+          "9.0.124-jre25-temurin",
+          "9.0.124-jre25-temurin-jammy",
+          "9.0.124-jre25-temurin-noble",
+          "9.0.124-jre25-temurin-resolute",
+          "9.0.124-jre8",
+          "9.0.124-jre8-temurin",
+          "9.0.124-jre8-temurin-jammy",
+          "9.0.124-jre8-temurin-noble",
+          "9.0.124-jre8-temurin-resolute"
+        ]
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@29",
+        "method": "imported",
+        "importer": "server-software-container",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "container.server.rabbitmq.4.4",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/rabbitmq",
+      "vers": "vers:semver/4.4-alpine|4.4-management|4.4-management-alpine|4.4|4.4.1-alpine|4.4.1-management|4.4.1-management-alpine|4.4.1",
+      "event": "scheduled-end-of-life",
+      "deadline": "2027-07-31",
+      "title": "rabbitmq official image: RabbitMQ 4.4 end of community support",
+      "summary": "RabbitMQ Release Information publishes 2027-07-31 for the end of community support of RabbitMQ 4.4. The Docker Official Images definition ties these tags to that release line.",
+      "severity": "low",
+      "sources": [
+        {
+          "title": "RabbitMQ Release Information",
+          "url": "https://www.rabbitmq.com/release-information",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/e1e4f2cb93aa5a1582a455153e62980da4140bac531c1c045b675b8b11a34864-3abfe1244f6eeced06dcf417022b0f1a718658d96bf531ae5a2d5a07ba45b35a",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Docker Official Images library/rabbitmq",
+          "url": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/rabbitmq",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/rabbitmq",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "x-container-tags": {
+        "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
+        "productRule": "infrastructure.server.rabbitmq.4.4",
+        "observedTags": [
+          "4.4",
+          "4.4-alpine",
+          "4.4-management",
+          "4.4-management-alpine",
+          "4.4.1",
+          "4.4.1-alpine",
+          "4.4.1-management",
+          "4.4.1-management-alpine"
+        ]
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@29",
+        "method": "imported",
+        "importer": "server-software-container",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "container.server.rabbitmq.4.3",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/rabbitmq",
+      "vers": "vers:semver/4.3-alpine|4.3-management|4.3-management-alpine|4.3|4.3.8-alpine|4.3.8-management|4.3.8-management-alpine|4.3.8",
+      "event": "scheduled-end-of-life",
+      "deadline": "2027-01-31",
+      "title": "rabbitmq official image: RabbitMQ 4.3 end of community support",
+      "summary": "RabbitMQ Release Information publishes 2027-01-31 for the end of community support of RabbitMQ 4.3. The Docker Official Images definition ties these tags to that release line.",
+      "severity": "low",
+      "sources": [
+        {
+          "title": "RabbitMQ Release Information",
+          "url": "https://www.rabbitmq.com/release-information",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/e1e4f2cb93aa5a1582a455153e62980da4140bac531c1c045b675b8b11a34864-3abfe1244f6eeced06dcf417022b0f1a718658d96bf531ae5a2d5a07ba45b35a",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Docker Official Images library/rabbitmq",
+          "url": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/rabbitmq",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/rabbitmq",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "x-container-tags": {
+        "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
+        "productRule": "infrastructure.server.rabbitmq.4.3",
+        "observedTags": [
+          "4.3",
+          "4.3-alpine",
+          "4.3-management",
+          "4.3-management-alpine",
+          "4.3.8",
+          "4.3.8-alpine",
+          "4.3.8-management",
+          "4.3.8-management-alpine"
+        ]
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@29",
+        "method": "imported",
+        "importer": "server-software-container",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "container.server.rabbitmq.4.2",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/rabbitmq",
+      "vers": "vers:semver/4.2-alpine|4.2-management|4.2-management-alpine|4.2|4.2.9-alpine|4.2.9-management|4.2.9-management-alpine|4.2.9",
+      "event": "end-of-support",
+      "deadline": "2026-07-31",
+      "title": "rabbitmq official image: RabbitMQ 4.2 end of community support",
+      "summary": "RabbitMQ Release Information publishes 2026-07-31 for the end of community support of RabbitMQ 4.2. The Docker Official Images definition ties these tags to that release line.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "RabbitMQ Release Information",
+          "url": "https://www.rabbitmq.com/release-information",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/e1e4f2cb93aa5a1582a455153e62980da4140bac531c1c045b675b8b11a34864-3abfe1244f6eeced06dcf417022b0f1a718658d96bf531ae5a2d5a07ba45b35a",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Docker Official Images library/rabbitmq",
+          "url": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/rabbitmq",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/rabbitmq",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "x-container-tags": {
+        "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
+        "productRule": "infrastructure.server.rabbitmq.4.2",
+        "observedTags": [
+          "4.2",
+          "4.2-alpine",
+          "4.2-management",
+          "4.2-management-alpine",
+          "4.2.9",
+          "4.2.9-alpine",
+          "4.2.9-management",
+          "4.2.9-management-alpine"
+        ]
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@29",
+        "method": "imported",
+        "importer": "server-software-container",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "container.server.rabbitmq.4.1",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/rabbitmq",
+      "vers": "vers:semver/4.1-alpine|4.1-management|4.1-management-alpine|4.1|4.1.8-alpine|4.1.8-management|4.1.8-management-alpine|4.1.8",
+      "event": "end-of-support",
+      "deadline": "2026-01-31",
+      "title": "rabbitmq official image: RabbitMQ 4.1 end of community support",
+      "summary": "RabbitMQ Release Information publishes 2026-01-31 for the end of community support of RabbitMQ 4.1. The Docker Official Images definition ties these tags to that release line.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "RabbitMQ Release Information",
+          "url": "https://www.rabbitmq.com/release-information",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/e1e4f2cb93aa5a1582a455153e62980da4140bac531c1c045b675b8b11a34864-3abfe1244f6eeced06dcf417022b0f1a718658d96bf531ae5a2d5a07ba45b35a",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Docker Official Images library/rabbitmq",
+          "url": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/rabbitmq",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/rabbitmq",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "x-container-tags": {
+        "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
+        "productRule": "infrastructure.server.rabbitmq.4.1",
+        "observedTags": [
+          "4.1",
+          "4.1-alpine",
+          "4.1-management",
+          "4.1-management-alpine",
+          "4.1.8",
+          "4.1.8-alpine",
+          "4.1.8-management",
+          "4.1.8-management-alpine"
+        ]
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@29",
+        "method": "imported",
+        "importer": "server-software-container",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "container.server.rabbitmq.4.0",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/rabbitmq",
+      "vers": "vers:semver/4.0.9-alpine|4.0.9-management|4.0.9-management-alpine|4.0.9",
+      "event": "end-of-support",
+      "deadline": "2025-04-30",
+      "title": "rabbitmq official image: RabbitMQ 4.0 end of community support",
+      "summary": "RabbitMQ Release Information publishes 2025-04-30 for the end of community support of RabbitMQ 4.0. The Docker Official Images definition ties these tags to that release line.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "RabbitMQ Release Information",
+          "url": "https://www.rabbitmq.com/release-information",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/e1e4f2cb93aa5a1582a455153e62980da4140bac531c1c045b675b8b11a34864-3abfe1244f6eeced06dcf417022b0f1a718658d96bf531ae5a2d5a07ba45b35a",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Docker Official Images library/rabbitmq",
+          "url": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/rabbitmq",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/rabbitmq",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "x-container-tags": {
+        "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
+        "productRule": "infrastructure.server.rabbitmq.4.0",
+        "observedTags": [
+          "4.0.9",
+          "4.0.9-alpine",
+          "4.0.9-management",
+          "4.0.9-management-alpine"
+        ]
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@29",
+        "method": "imported",
+        "importer": "server-software-container",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "container.server.rabbitmq.3.13",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/rabbitmq",
+      "vers": "vers:semver/3.13-alpine|3.13-management|3.13-management-alpine|3.13|3.13.7-alpine|3.13.7-management|3.13.7-management-alpine|3.13.7",
+      "event": "end-of-support",
+      "deadline": "2024-09-30",
+      "title": "rabbitmq official image: RabbitMQ 3.13 end of community support",
+      "summary": "RabbitMQ Release Information publishes 2024-09-30 for the end of community support of RabbitMQ 3.13. The Docker Official Images definition ties these tags to that release line.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "RabbitMQ Release Information",
+          "url": "https://www.rabbitmq.com/release-information",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/e1e4f2cb93aa5a1582a455153e62980da4140bac531c1c045b675b8b11a34864-3abfe1244f6eeced06dcf417022b0f1a718658d96bf531ae5a2d5a07ba45b35a",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Docker Official Images library/rabbitmq",
+          "url": "https://raw.githubusercontent.com/docker-library/official-images/57c55132670f2bd86384dc4481a5593cb5483f4a/library/rabbitmq",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/57c55132670f2bd86384dc4481a5593cb5483f4a/library/rabbitmq",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "x-container-tags": {
+        "commit": "57c55132670f2bd86384dc4481a5593cb5483f4a",
+        "productRule": "infrastructure.server.rabbitmq.3.13",
+        "observedTags": [
+          "3.13",
+          "3.13-alpine",
+          "3.13-management",
+          "3.13-management-alpine",
+          "3.13.7",
+          "3.13.7-alpine",
+          "3.13.7-management",
+          "3.13.7-management-alpine"
+        ]
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@29",
+        "method": "imported",
+        "importer": "server-software-container",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "container.server.rabbitmq.3.12",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/rabbitmq",
+      "vers": "vers:semver/3.12-alpine|3.12-management|3.12-management-alpine|3.12|3.12.14-alpine|3.12.14-management|3.12.14-management-alpine|3.12.14",
+      "event": "end-of-support",
+      "deadline": "2024-02-29",
+      "title": "rabbitmq official image: RabbitMQ 3.12 end of community support",
+      "summary": "RabbitMQ Release Information publishes 2024-02-29 for the end of community support of RabbitMQ 3.12. The Docker Official Images definition ties these tags to that release line.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "RabbitMQ Release Information",
+          "url": "https://www.rabbitmq.com/release-information",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/e1e4f2cb93aa5a1582a455153e62980da4140bac531c1c045b675b8b11a34864-3abfe1244f6eeced06dcf417022b0f1a718658d96bf531ae5a2d5a07ba45b35a",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Docker Official Images library/rabbitmq",
+          "url": "https://raw.githubusercontent.com/docker-library/official-images/57c55132670f2bd86384dc4481a5593cb5483f4a/library/rabbitmq",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/57c55132670f2bd86384dc4481a5593cb5483f4a/library/rabbitmq",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "x-container-tags": {
+        "commit": "57c55132670f2bd86384dc4481a5593cb5483f4a",
+        "productRule": "infrastructure.server.rabbitmq.3.12",
+        "observedTags": [
+          "3.12",
+          "3.12-alpine",
+          "3.12-management",
+          "3.12-management-alpine",
+          "3.12.14",
+          "3.12.14-alpine",
+          "3.12.14-management",
+          "3.12.14-management-alpine"
+        ]
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@29",
+        "method": "imported",
+        "importer": "server-software-container",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "container.server.cassandra.3.0",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/cassandra",
+      "vers": "vers:semver/3.0.30-jammy|3.0.30",
+      "event": "end-of-life",
+      "deadline": "2024-09-05",
+      "title": "cassandra official image: Apache Cassandra 3.0 end of life",
+      "summary": "Apache Cassandra 5.0 release and 3.x end of life publishes 2024-09-05 for the end of life of Apache Cassandra 3.0. The Docker Official Images definition ties these tags to that release line.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "Apache Cassandra 5.0 release and 3.x end of life",
+          "url": "https://cassandra.apache.org/_/blog/Apache-Cassandra-5.0-Announcement.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/ef1299488b1ab70039a1223791b67e098993d77b148ccaebe5da271feffc434b-f411c39fee926566827462d84534f8d82419e672efa8a7b90bfdb8335b581a9d",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Docker Official Images library/cassandra",
+          "url": "https://raw.githubusercontent.com/docker-library/official-images/fdb271abbc24f294ba7c0261bbce9913f8308e36/library/cassandra",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/fdb271abbc24f294ba7c0261bbce9913f8308e36/library/cassandra",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "x-container-tags": {
+        "commit": "fdb271abbc24f294ba7c0261bbce9913f8308e36",
+        "productRule": "database.server.cassandra.3.0",
+        "observedTags": [
+          "3.0.30",
+          "3.0.30-jammy"
+        ]
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@29",
+        "method": "imported",
+        "importer": "server-software-container",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "container.server.cassandra.3.11",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/cassandra",
+      "vers": "vers:semver/3.11-jammy|3.11|3.11.17-jammy|3.11.17",
+      "event": "end-of-life",
+      "deadline": "2024-09-05",
+      "title": "cassandra official image: Apache Cassandra 3.11 end of life",
+      "summary": "Apache Cassandra 5.0 release and 3.x end of life publishes 2024-09-05 for the end of life of Apache Cassandra 3.11. The Docker Official Images definition ties these tags to that release line.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "Apache Cassandra 5.0 release and 3.x end of life",
+          "url": "https://cassandra.apache.org/_/blog/Apache-Cassandra-5.0-Announcement.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/ef1299488b1ab70039a1223791b67e098993d77b148ccaebe5da271feffc434b-f411c39fee926566827462d84534f8d82419e672efa8a7b90bfdb8335b581a9d",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Docker Official Images library/cassandra",
+          "url": "https://raw.githubusercontent.com/docker-library/official-images/fdb271abbc24f294ba7c0261bbce9913f8308e36/library/cassandra",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/fdb271abbc24f294ba7c0261bbce9913f8308e36/library/cassandra",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "x-container-tags": {
+        "commit": "fdb271abbc24f294ba7c0261bbce9913f8308e36",
+        "productRule": "database.server.cassandra.3.11",
+        "observedTags": [
+          "3.11",
+          "3.11-jammy",
+          "3.11.17",
+          "3.11.17-jammy"
+        ]
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@29",
+        "method": "imported",
+        "importer": "server-software-container",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "container.server.elasticsearch.8",
+      "ecosystem": "container",
+      "purl": "pkg:docker/library/elasticsearch",
+      "vers": "vers:semver/8.19.26",
+      "event": "scheduled-end-of-life",
+      "deadline": "2027-07-15",
+      "title": "elasticsearch official image: Elasticsearch 8 end of the Elastic Support Term",
+      "summary": "Elastic Product and Version End of Life Policy publishes 2027-07-15 for the end of the Elastic Support Term of Elasticsearch 8. The Docker Official Images definition ties these tags to that release line.",
+      "severity": "low",
+      "sources": [
+        {
+          "title": "Elastic Product and Version End of Life Policy",
+          "url": "https://www.elastic.co/support/eol",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ca7a178f288377bcf31ec3805ee7e7a43473ed1c/importer-evidence/vendor-feeds/2026-12-20/3e4948a7a08dba7827690691bb723b45b3ed5bd626853e6b674003dce188bd34-68afdd7bdecfb9165d7b1d8a11098a31e4d04345f4ce5bbbc21bbfaa2a92c811",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Docker Official Images library/elasticsearch",
+          "url": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/elasticsearch",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/docker-library/official-images/4487920cec492d70ce10bf7e1a5cf8a6fd463014/library/elasticsearch",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher sets the support policy for this distribution."
+      },
+      "x-container-tags": {
+        "commit": "4487920cec492d70ce10bf7e1a5cf8a6fd463014",
+        "productRule": "database.server.elasticsearch.8",
+        "observedTags": [
+          "8.19.26"
+        ]
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@29",
+        "method": "imported",
+        "importer": "server-software-container",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
     }
   ]
 }

@@ -149,6 +149,376 @@
       "purl": "pkg:generic/curl",
       "version": "8.12.1",
       "rules": []
+    },
+    {
+      "purl": "pkg:generic/apache-http-server",
+      "version": "2.2.0",
+      "rules": ["infrastructure.server.apache-http-server.2.2"]
+    },
+    {
+      "purl": "pkg:generic/apache-http-server",
+      "version": "0.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/apache-http-server",
+      "version": "2.3.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/rabbitmq",
+      "version": "4.4.0",
+      "rules": ["infrastructure.server.rabbitmq.4.4"]
+    },
+    {
+      "purl": "pkg:generic/rabbitmq",
+      "version": "0.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/rabbitmq",
+      "version": "4.5.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/rabbitmq",
+      "version": "4.3.0",
+      "rules": ["infrastructure.server.rabbitmq.4.3"]
+    },
+    {
+      "purl": "pkg:generic/rabbitmq",
+      "version": "4.2.0",
+      "rules": ["infrastructure.server.rabbitmq.4.2"]
+    },
+    {
+      "purl": "pkg:generic/rabbitmq",
+      "version": "4.1.0",
+      "rules": ["infrastructure.server.rabbitmq.4.1"]
+    },
+    {
+      "purl": "pkg:generic/rabbitmq",
+      "version": "4.0.0",
+      "rules": ["infrastructure.server.rabbitmq.4.0"]
+    },
+    {
+      "purl": "pkg:generic/rabbitmq",
+      "version": "3.13.0",
+      "rules": ["infrastructure.server.rabbitmq.3.13"]
+    },
+    {
+      "purl": "pkg:generic/rabbitmq",
+      "version": "3.14.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/rabbitmq",
+      "version": "3.12.0",
+      "rules": ["infrastructure.server.rabbitmq.3.12"]
+    },
+    {
+      "purl": "pkg:generic/keycloak",
+      "version": "26.8.0",
+      "rules": ["infrastructure.server.keycloak.26.8"]
+    },
+    {
+      "purl": "pkg:generic/keycloak",
+      "version": "0.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/keycloak",
+      "version": "26.9.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/hashicorp-vault-enterprise",
+      "version": "1.19.0",
+      "rules": ["infrastructure.server.hashicorp-vault-enterprise.1.19"]
+    },
+    {
+      "purl": "pkg:generic/hashicorp-vault-enterprise",
+      "version": "0.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/hashicorp-vault-enterprise",
+      "version": "1.20.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/hashicorp-vault-enterprise",
+      "version": "1.21.0",
+      "rules": ["infrastructure.server.hashicorp-vault-enterprise.1.21"]
+    },
+    {
+      "purl": "pkg:generic/hashicorp-vault-enterprise",
+      "version": "1.22.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/hashicorp-vault-enterprise",
+      "version": "1.16.0",
+      "rules": ["infrastructure.server.hashicorp-vault-enterprise.1.16"]
+    },
+    {
+      "purl": "pkg:generic/hashicorp-vault-enterprise",
+      "version": "1.17.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/istio",
+      "version": "1.30.0",
+      "rules": ["infrastructure.server.istio.1.30"]
+    },
+    {
+      "purl": "pkg:generic/istio",
+      "version": "0.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/istio",
+      "version": "1.31.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/istio",
+      "version": "1.29.0",
+      "rules": ["infrastructure.server.istio.1.29"]
+    },
+    {
+      "purl": "pkg:generic/istio",
+      "version": "1.28.0",
+      "rules": ["infrastructure.server.istio.1.28"]
+    },
+    {
+      "purl": "pkg:generic/istio",
+      "version": "1.27.0",
+      "rules": ["infrastructure.server.istio.1.27"]
+    },
+    {
+      "purl": "pkg:generic/istio",
+      "version": "1.26.0",
+      "rules": ["infrastructure.server.istio.1.26"]
+    },
+    {
+      "purl": "pkg:generic/istio",
+      "version": "1.25.0",
+      "rules": ["infrastructure.server.istio.1.25"]
+    },
+    {
+      "purl": "pkg:generic/istio",
+      "version": "1.24.0",
+      "rules": ["infrastructure.server.istio.1.24"]
+    },
+    {
+      "purl": "pkg:generic/istio",
+      "version": "1.23.0",
+      "rules": ["infrastructure.server.istio.1.23"]
+    },
+    {
+      "purl": "pkg:generic/istio",
+      "version": "1.22.0",
+      "rules": ["infrastructure.server.istio.1.22"]
+    },
+    {
+      "purl": "pkg:generic/istio",
+      "version": "1.21.0",
+      "rules": ["infrastructure.server.istio.1.21"]
+    },
+    {
+      "purl": "pkg:generic/istio",
+      "version": "1.20.0",
+      "rules": ["infrastructure.server.istio.1.20"]
+    },
+    {
+      "purl": "pkg:generic/istio",
+      "version": "1.19.0",
+      "rules": ["infrastructure.server.istio.1.19"]
+    },
+    {
+      "purl": "pkg:generic/istio",
+      "version": "1.18.0",
+      "rules": ["infrastructure.server.istio.1.18"]
+    },
+    {
+      "purl": "pkg:generic/istio",
+      "version": "1.17.0",
+      "rules": ["infrastructure.server.istio.1.17"]
+    },
+    {
+      "purl": "pkg:generic/istio",
+      "version": "1.16.0",
+      "rules": ["infrastructure.server.istio.1.16"]
+    },
+    {
+      "purl": "pkg:generic/istio",
+      "version": "1.15.0",
+      "rules": ["infrastructure.server.istio.1.15"]
+    },
+    {
+      "purl": "pkg:generic/istio",
+      "version": "1.14.0",
+      "rules": ["infrastructure.server.istio.1.14"]
+    },
+    {
+      "purl": "pkg:generic/istio",
+      "version": "1.13.0",
+      "rules": ["infrastructure.server.istio.1.13"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.12.0",
+      "rules": ["infrastructure.server.envoy.1.12"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "0.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.13.0",
+      "rules": ["infrastructure.server.envoy.1.13"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.14.0",
+      "rules": ["infrastructure.server.envoy.1.14"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.15.0",
+      "rules": ["infrastructure.server.envoy.1.15"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.16.0",
+      "rules": ["infrastructure.server.envoy.1.16"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.17.0",
+      "rules": ["infrastructure.server.envoy.1.17"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.18.0",
+      "rules": ["infrastructure.server.envoy.1.18"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.19.0",
+      "rules": ["infrastructure.server.envoy.1.19"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.20.0",
+      "rules": ["infrastructure.server.envoy.1.20"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.21.0",
+      "rules": ["infrastructure.server.envoy.1.21"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.22.0",
+      "rules": ["infrastructure.server.envoy.1.22"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.23.0",
+      "rules": ["infrastructure.server.envoy.1.23"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.24.0",
+      "rules": ["infrastructure.server.envoy.1.24"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.25.0",
+      "rules": ["infrastructure.server.envoy.1.25"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.26.0",
+      "rules": ["infrastructure.server.envoy.1.26"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.27.0",
+      "rules": ["infrastructure.server.envoy.1.27"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.28.0",
+      "rules": ["infrastructure.server.envoy.1.28"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.29.0",
+      "rules": ["infrastructure.server.envoy.1.29"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.30.0",
+      "rules": ["infrastructure.server.envoy.1.30"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.31.0",
+      "rules": ["infrastructure.server.envoy.1.31"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.32.0",
+      "rules": ["infrastructure.server.envoy.1.32"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.33.0",
+      "rules": ["infrastructure.server.envoy.1.33"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.34.0",
+      "rules": ["infrastructure.server.envoy.1.34"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.35.0",
+      "rules": ["infrastructure.server.envoy.1.35"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.36.0",
+      "rules": ["infrastructure.server.envoy.1.36"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.37.0",
+      "rules": ["infrastructure.server.envoy.1.37"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.38.0",
+      "rules": ["infrastructure.server.envoy.1.38"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.39.0",
+      "rules": ["infrastructure.server.envoy.1.39"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.40.0",
+      "rules": ["infrastructure.server.envoy.1.40"]
+    },
+    {
+      "purl": "pkg:generic/envoy",
+      "version": "1.41.0",
+      "rules": []
     }
   ]
 }

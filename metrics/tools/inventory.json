@@ -2994,6 +2994,13 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/server-software.ts",
+      "callers": ["tools/importers/manifest.ts", "tools/rule-checks/machine/vendor-feed.ts"],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/serverless-1.ts",
       "callers": [
         "tests/importers/serverless-1-edges.test.ts",

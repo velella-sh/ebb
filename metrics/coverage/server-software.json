@@ -1,0 +1,2161 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-20",
+  "commit": "836bf4b835a671119ae788df3b2a9a63b481308e",
+  "catalog": {
+    "url": "https://endoflife.date/api/v1/products/full",
+    "generatedAt": "2026-12-20T07:38:31+00:00",
+    "sha256": "3e82ea84ef42c271f954e0e954ade9035c2888d87f887ff845b30ee108418411"
+  },
+  "ranking": "Ranked within each cohort by observed cumulative Docker Hub pulls, followed by Artifact Hub subscriptions. Missing pull counts rank after measured counts. Pulls include CI and repeated downloads; chart subscriptions are voluntary. Neither signal describes deployed installations.",
+  "lineCounting": "A catalog line counts when the rule covers that whole release line. Product and image identities are counted independently. A product can be covered even when its catalog aggregates narrower rules into a coarser line.",
+  "helmStarsSnapshot": "2026-12-07",
+  "totals": {
+    "server": {
+      "targetedProducts": 11,
+      "catalogLines": 297,
+      "productCoverageBefore": 0,
+      "productCoverageAfter": 7,
+      "coveredCatalogLinesBefore": 0,
+      "coveredCatalogLinesAfter": 62,
+      "imageCoverageBefore": 1,
+      "imageCoverageAfter": 2,
+      "addedRules": 62,
+      "addedImageRules": 8,
+      "verifiedImageTags": 103,
+      "exclusions": 4
+    },
+    "database": {
+      "targetedProducts": 6,
+      "catalogLines": 75,
+      "productCoverageBefore": 0,
+      "productCoverageAfter": 6,
+      "coveredCatalogLinesBefore": 0,
+      "coveredCatalogLinesAfter": 21,
+      "imageCoverageBefore": 0,
+      "imageCoverageAfter": 2,
+      "addedRules": 19,
+      "addedImageRules": 3,
+      "verifiedImageTags": 7,
+      "exclusions": 0
+    }
+  },
+  "items": [
+    {
+      "group": "database",
+      "product": "Elasticsearch",
+      "catalogId": "elasticsearch",
+      "purl": "pkg:generic/elasticsearch",
+      "catalogIdentifiers": [
+        {
+          "type": "repology",
+          "id": "elasticsearch"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/elasticsearch"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/elasticsearch"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/amzn/elasticsearch"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/elasticsearch"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/centos/elasticsearch"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/elastic/elasticsearch"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.elasticsearch/elasticsearch"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:elastic:elasticsearch"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:elastic:elasticsearch"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:elasticsearch:elasticsearch"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:elasticsearch:elasticsearch"
+        }
+      ],
+      "dockerHub": {
+        "url": "https://hub.docker.com/v2/repositories/library/elasticsearch/",
+        "pulls": 996998788
+      },
+      "helmChart": {
+        "url": "https://artifacthub.io/api/v1/packages/helm/elastic/elasticsearch",
+        "subscriptions": 56,
+        "productionOrganizations": 3,
+        "starsInRepositorySnapshot": 194
+      },
+      "policy": "https://www.elastic.co/support/eol",
+      "scope": "Elastic Support Term for 7.17.x and 8.x; a support term can outlast maintenance. The catalog's coarse 7.x line is not counted as fully covered.",
+      "catalogLines": [
+        "9.6",
+        "9.5",
+        "9.4",
+        "9.3",
+        "9.2",
+        "9.1",
+        "8.19",
+        "8.18",
+        "9.0",
+        "8.17",
+        "8.16",
+        "7",
+        "6"
+      ],
+      "coveredCatalogLinesBefore": [],
+      "coveredCatalogLinesAfter": [
+        "8.19",
+        "8.18",
+        "8.17",
+        "8.16"
+      ],
+      "baselineRuleIds": [],
+      "baselineImageRuleIds": [],
+      "addedRules": 2,
+      "addedImageRules": 1,
+      "verifiedImageTags": 1,
+      "checks": [
+        {
+          "ruleId": "database.server.elasticsearch.8",
+          "purl": "pkg:generic/elasticsearch",
+          "version": "8",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2027-07-15"
+        },
+        {
+          "ruleId": "database.server.elasticsearch.7.17",
+          "purl": "pkg:generic/elasticsearch",
+          "version": "7.17",
+          "event": "end-of-support",
+          "status": "unsupported",
+          "deadline": "2026-01-15"
+        },
+        {
+          "ruleId": "container.server.elasticsearch.8",
+          "purl": "pkg:docker/library/elasticsearch",
+          "version": "8.19.26",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2027-07-15"
+        }
+      ]
+    },
+    {
+      "group": "database",
+      "product": "Valkey",
+      "catalogId": "valkey",
+      "purl": "pkg:generic/valkey",
+      "catalogIdentifiers": [
+        {
+          "type": "repology",
+          "id": "valkey"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/valkey-io/valkey"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/valkey/valkey"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:lfprojects:valkey"
+        }
+      ],
+      "dockerHub": {
+        "url": "https://hub.docker.com/v2/repositories/valkey/valkey/",
+        "pulls": 494789081
+      },
+      "helmChart": {
+        "url": "https://artifacthub.io/api/v1/packages/helm/valkey/valkey",
+        "subscriptions": 4,
+        "productionOrganizations": 0,
+        "starsInRepositorySnapshot": 28
+      },
+      "policy": "https://valkey.io/topics/releases/",
+      "scope": "The security support column is the endpoint; regular maintenance may end earlier. No historical Docker Official Images definition was used for Valkey.",
+      "catalogLines": [
+        "9.2",
+        "9.1",
+        "9.0",
+        "8.1",
+        "8.0",
+        "7.2"
+      ],
+      "coveredCatalogLinesBefore": [],
+      "coveredCatalogLinesAfter": [
+        "9.2",
+        "9.1",
+        "9.0",
+        "8.1",
+        "8.0",
+        "7.2"
+      ],
+      "baselineRuleIds": [],
+      "baselineImageRuleIds": [],
+      "addedRules": 6,
+      "addedImageRules": 0,
+      "verifiedImageTags": 0,
+      "checks": [
+        {
+          "ruleId": "database.server.valkey.9.2",
+          "purl": "pkg:generic/valkey",
+          "version": "9.2",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2031-11-19"
+        },
+        {
+          "ruleId": "database.server.valkey.9.1",
+          "purl": "pkg:generic/valkey",
+          "version": "9.1",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2031-05-19"
+        },
+        {
+          "ruleId": "database.server.valkey.9.0",
+          "purl": "pkg:generic/valkey",
+          "version": "9.0",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2028-10-21"
+        },
+        {
+          "ruleId": "database.server.valkey.8.1",
+          "purl": "pkg:generic/valkey",
+          "version": "8.1",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2030-03-31"
+        },
+        {
+          "ruleId": "database.server.valkey.8.0",
+          "purl": "pkg:generic/valkey",
+          "version": "8.0",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2027-09-15"
+        },
+        {
+          "ruleId": "database.server.valkey.7.2",
+          "purl": "pkg:generic/valkey",
+          "version": "7.2",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2029-04-16"
+        }
+      ]
+    },
+    {
+      "group": "database",
+      "product": "Apache Cassandra",
+      "catalogId": "apache-cassandra",
+      "purl": "pkg:generic/cassandra",
+      "catalogIdentifiers": [
+        {
+          "type": "repology",
+          "id": "cassandra"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:apache:cassandra"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:cassandra"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/cassandra"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.apache.cassandra/apache-cassandra"
+        }
+      ],
+      "dockerHub": {
+        "url": "https://hub.docker.com/v2/repositories/library/cassandra/",
+        "pulls": 280182867
+      },
+      "helmChart": {
+        "url": "https://artifacthub.io/api/v1/packages/helm/bitnami/cassandra",
+        "subscriptions": 7,
+        "productionOrganizations": 0,
+        "starsInRepositorySnapshot": 26
+      },
+      "policy": "https://cassandra.apache.org/_/blog/Apache-Cassandra-5.0-Announcement.html",
+      "scope": "The 5.0 GA announcement sets the 3.0 and 3.11 cutoff. Maintained lines whose end depends on future GA are omitted.",
+      "catalogLines": [
+        "5.0",
+        "4.1",
+        "4.0",
+        "3.11",
+        "3.0"
+      ],
+      "coveredCatalogLinesBefore": [],
+      "coveredCatalogLinesAfter": [
+        "3.11",
+        "3.0"
+      ],
+      "baselineRuleIds": [],
+      "baselineImageRuleIds": [],
+      "addedRules": 2,
+      "addedImageRules": 2,
+      "verifiedImageTags": 6,
+      "checks": [
+        {
+          "ruleId": "database.server.cassandra.3.0",
+          "purl": "pkg:generic/cassandra",
+          "version": "3.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2024-09-05"
+        },
+        {
+          "ruleId": "database.server.cassandra.3.11",
+          "purl": "pkg:generic/cassandra",
+          "version": "3.11",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2024-09-05"
+        },
+        {
+          "ruleId": "container.server.cassandra.3.0",
+          "purl": "pkg:docker/library/cassandra",
+          "version": "3.0.30",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2024-09-05"
+        },
+        {
+          "ruleId": "container.server.cassandra.3.11",
+          "purl": "pkg:docker/library/cassandra",
+          "version": "3.11.17",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2024-09-05"
+        }
+      ]
+    },
+    {
+      "group": "database",
+      "product": "OpenSearch",
+      "catalogId": "opensearch",
+      "purl": "pkg:generic/opensearch",
+      "catalogIdentifiers": [
+        {
+          "type": "repology",
+          "id": "opensearch"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/opensearchproject/opensearch"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/opensearch-project/opensearch"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:amazon:opensearch"
+        }
+      ],
+      "dockerHub": {
+        "url": "https://hub.docker.com/v2/repositories/opensearchproject/opensearch/",
+        "pulls": 243054569
+      },
+      "helmChart": {
+        "url": "https://artifacthub.io/api/v1/packages/helm/opensearch-project-helm-charts/opensearch",
+        "subscriptions": 23,
+        "productionOrganizations": 0,
+        "starsInRepositorySnapshot": 45
+      },
+      "policy": "https://opensearch.org/releases/",
+      "scope": "Public upstream maintenance. The 2.x deadline is a future release milestone without a confirmed calendar date. Amazon OpenSearch Service is a different product.",
+      "catalogLines": [
+        "3",
+        "2",
+        "1"
+      ],
+      "coveredCatalogLinesBefore": [],
+      "coveredCatalogLinesAfter": [
+        "1"
+      ],
+      "baselineRuleIds": [],
+      "baselineImageRuleIds": [],
+      "addedRules": 1,
+      "addedImageRules": 0,
+      "verifiedImageTags": 0,
+      "checks": [
+        {
+          "ruleId": "database.server.opensearch.1",
+          "purl": "pkg:generic/opensearch",
+          "version": "1",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2025-05-06"
+        }
+      ]
+    },
+    {
+      "group": "database",
+      "product": "Microsoft SQL Server",
+      "catalogId": "mssqlserver",
+      "purl": "pkg:generic/sql-server",
+      "catalogIdentifiers": [
+        {
+          "type": "cpe",
+          "id": "cpe:/a:microsoft:sql_server"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:microsoft:sql_server"
+        }
+      ],
+      "dockerHub": null,
+      "helmChart": {
+        "url": "https://artifacthub.io/api/v1/packages/helm/mssql/mssql",
+        "subscriptions": 3,
+        "productionOrganizations": 1,
+        "starsInRepositorySnapshot": 8
+      },
+      "policy": "https://learn.microsoft.com/lifecycle/products/?preserve-view=true&products=sql-server",
+      "scope": "Product-level Extended Support only. Older service packs, product-specific ESU contracts, and platform-specific container tags have separate lifecycles. Microsoft Container Registry does not expose comparable Docker Hub pull totals.",
+      "catalogLines": [
+        "17.0",
+        "16.0",
+        "13.0-sp3-acp",
+        "13.0-sp3",
+        "15.0",
+        "12.0-sp3",
+        "13.0-sp2",
+        "11.0-sp4",
+        "14.0",
+        "13.0-sp1",
+        "12.0-sp2",
+        "13.0",
+        "11.0-sp3",
+        "12.0-sp1",
+        "10.50-sp3",
+        "10.0-sp4",
+        "11.0-sp2",
+        "12.0",
+        "11.0-sp1",
+        "10.50-sp2",
+        "11.0",
+        "10.00-sp3",
+        "10.50-sp1",
+        "9.0-sp4",
+        "10.00-sp2",
+        "10.50-r2",
+        "10.00-sp1",
+        "9.00-sp3",
+        "10.00",
+        "9.00-sp2",
+        "9.0-sp1",
+        "9.0",
+        "8.0-sp4",
+        "7.0-sp4",
+        "6.50-sp5a",
+        "6.0-sp3"
+      ],
+      "coveredCatalogLinesBefore": [],
+      "coveredCatalogLinesAfter": [
+        "17.0",
+        "16.0",
+        "15.0",
+        "14.0",
+        "13.0",
+        "12.0"
+      ],
+      "baselineRuleIds": [],
+      "baselineImageRuleIds": [],
+      "addedRules": 6,
+      "addedImageRules": 0,
+      "verifiedImageTags": 0,
+      "checks": [
+        {
+          "ruleId": "database.server.sql-server.12.0",
+          "purl": "pkg:generic/sql-server",
+          "version": "12.0",
+          "event": "end-of-support",
+          "status": "unsupported",
+          "deadline": "2024-07-09"
+        },
+        {
+          "ruleId": "database.server.sql-server.13.0",
+          "purl": "pkg:generic/sql-server",
+          "version": "13.0",
+          "event": "end-of-support",
+          "status": "unsupported",
+          "deadline": "2026-07-14"
+        },
+        {
+          "ruleId": "database.server.sql-server.14.0",
+          "purl": "pkg:generic/sql-server",
+          "version": "14.0",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2027-10-12"
+        },
+        {
+          "ruleId": "database.server.sql-server.15.0",
+          "purl": "pkg:generic/sql-server",
+          "version": "15.0",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2030-01-08"
+        },
+        {
+          "ruleId": "database.server.sql-server.16.0",
+          "purl": "pkg:generic/sql-server",
+          "version": "16.0",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2033-01-11"
+        },
+        {
+          "ruleId": "database.server.sql-server.17.0",
+          "purl": "pkg:generic/sql-server",
+          "version": "17.0",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2036-01-06"
+        }
+      ]
+    },
+    {
+      "group": "database",
+      "product": "Oracle Database",
+      "catalogId": "oracle-database",
+      "purl": "pkg:generic/oracle-database",
+      "catalogIdentifiers": [],
+      "dockerHub": null,
+      "helmChart": null,
+      "policy": "https://www.oracle.com/assets/lsp-tech-chart-069290.pdf",
+      "scope": "Oracle publishes month-precision Premier Support for 18c and 21c, which retain Sustaining Support. Some other release, platform and error-correction details require My Oracle Support or have edition-specific terms.",
+      "catalogLines": [
+        "23",
+        "21",
+        "19",
+        "18",
+        "12.2",
+        "12.1",
+        "11.2",
+        "11.1",
+        "10.2",
+        "10.1",
+        "9.2",
+        "9.0"
+      ],
+      "coveredCatalogLinesBefore": [],
+      "coveredCatalogLinesAfter": [
+        "21",
+        "18"
+      ],
+      "baselineRuleIds": [],
+      "baselineImageRuleIds": [],
+      "addedRules": 2,
+      "addedImageRules": 0,
+      "verifiedImageTags": 0,
+      "checks": [
+        {
+          "ruleId": "database.server.oracle-database.18",
+          "purl": "pkg:generic/oracle-database",
+          "version": "18",
+          "event": "end-of-active-support",
+          "status": "scheduled",
+          "deadline": "2021-06-30",
+          "precision": "month"
+        },
+        {
+          "ruleId": "database.server.oracle-database.21",
+          "purl": "pkg:generic/oracle-database",
+          "version": "21",
+          "event": "end-of-active-support",
+          "status": "scheduled",
+          "deadline": "2027-07-31",
+          "precision": "month"
+        }
+      ]
+    },
+    {
+      "group": "server",
+      "product": "nginx",
+      "catalogId": "nginx",
+      "purl": "pkg:generic/nginx",
+      "catalogIdentifiers": [
+        {
+          "type": "repology",
+          "id": "nginx"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:generic/nginx"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/debian/nginx"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:deb/ubuntu/nginx"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/amzn/nginx"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/nginx"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/centos/nginx"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:apk/alpine/nginx"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/opensuse/nginx"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/nginx/nginx"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:f5:nginx"
+        }
+      ],
+      "dockerHub": {
+        "url": "https://hub.docker.com/v2/repositories/library/nginx/",
+        "pulls": 13747891476
+      },
+      "helmChart": {
+        "url": "https://artifacthub.io/api/v1/packages/helm/bitnami/nginx",
+        "subscriptions": 31,
+        "productionOrganizations": 2,
+        "starsInRepositorySnapshot": 107
+      },
+      "policy": "https://nginx.org/en/download.html",
+      "exclusion": "The open-source download page distinguishes current and legacy lines, without publishing authoritative support-end days for the legacy lines. NGINX Plus has a separate F5 support policy.",
+      "catalogLines": [
+        "1.31",
+        "1.30",
+        "1.29",
+        "1.28",
+        "1.27",
+        "1.26",
+        "1.25",
+        "1.24",
+        "1.23",
+        "1.22",
+        "1.21",
+        "1.20",
+        "1.19",
+        "1.18",
+        "1.17",
+        "1.16",
+        "1.15",
+        "1.14",
+        "1.13",
+        "1.12",
+        "1.11",
+        "1.10",
+        "1.9",
+        "1.8",
+        "1.7",
+        "1.6",
+        "1.5",
+        "1.4",
+        "1.3",
+        "1.2",
+        "1.1",
+        "1.0"
+      ],
+      "coveredCatalogLinesBefore": [],
+      "coveredCatalogLinesAfter": [],
+      "baselineRuleIds": [],
+      "baselineImageRuleIds": [],
+      "addedRules": 0,
+      "addedImageRules": 0,
+      "verifiedImageTags": 0,
+      "checks": []
+    },
+    {
+      "group": "server",
+      "product": "Istio",
+      "catalogId": "istio",
+      "purl": "pkg:generic/istio",
+      "catalogIdentifiers": [
+        {
+          "type": "repology",
+          "id": "istio"
+        },
+        {
+          "type": "repology",
+          "id": "istioctl"
+        },
+        {
+          "type": "repology",
+          "id": "go:istio-pkg"
+        },
+        {
+          "type": "repology",
+          "id": "go:istio-api"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:brew/istioctl"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/istio/base"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/istio/pilot"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/istio/distroless"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/istio/install-cni"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/istio/app"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/istio/proxyv2"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/istio/operator"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/istio/istio"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:istio:istio"
+        }
+      ],
+      "dockerHub": {
+        "url": "https://hub.docker.com/v2/repositories/istio/proxyv2/",
+        "pulls": 12643714772
+      },
+      "helmChart": {
+        "url": "https://artifacthub.io/api/v1/packages/helm/istio-official/istiod",
+        "subscriptions": 62,
+        "productionOrganizations": 0,
+        "starsInRepositorySnapshot": 143
+      },
+      "policy": "https://istio.io/latest/docs/releases/supported-releases/",
+      "scope": "Only rows explicitly marked unsupported and with an exact date. Expected dates and component images are excluded.",
+      "catalogLines": [
+        "1.32",
+        "1.31",
+        "1.30",
+        "1.29",
+        "1.28",
+        "1.27",
+        "1.26",
+        "1.25",
+        "1.24",
+        "1.23",
+        "1.22",
+        "1.21",
+        "1.20",
+        "1.19",
+        "1.18",
+        "1.17",
+        "1.16",
+        "1.15",
+        "1.14",
+        "1.13",
+        "1.12",
+        "1.11",
+        "1.10",
+        "1.9",
+        "1.8",
+        "1.7"
+      ],
+      "coveredCatalogLinesBefore": [],
+      "coveredCatalogLinesAfter": [
+        "1.30",
+        "1.29",
+        "1.28",
+        "1.27",
+        "1.26",
+        "1.25",
+        "1.24",
+        "1.23",
+        "1.22",
+        "1.21",
+        "1.20",
+        "1.19",
+        "1.18",
+        "1.17",
+        "1.16",
+        "1.15",
+        "1.14",
+        "1.13"
+      ],
+      "baselineRuleIds": [],
+      "baselineImageRuleIds": [],
+      "addedRules": 18,
+      "addedImageRules": 0,
+      "verifiedImageTags": 0,
+      "checks": [
+        {
+          "ruleId": "infrastructure.server.istio.1.30",
+          "purl": "pkg:generic/istio",
+          "version": "1.30.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2026-12-17"
+        },
+        {
+          "ruleId": "infrastructure.server.istio.1.29",
+          "purl": "pkg:generic/istio",
+          "version": "1.29.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2026-10-15"
+        },
+        {
+          "ruleId": "infrastructure.server.istio.1.28",
+          "purl": "pkg:generic/istio",
+          "version": "1.28.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2026-07-01"
+        },
+        {
+          "ruleId": "infrastructure.server.istio.1.27",
+          "purl": "pkg:generic/istio",
+          "version": "1.27.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2026-04-07"
+        },
+        {
+          "ruleId": "infrastructure.server.istio.1.26",
+          "purl": "pkg:generic/istio",
+          "version": "1.26.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2025-12-22"
+        },
+        {
+          "ruleId": "infrastructure.server.istio.1.25",
+          "purl": "pkg:generic/istio",
+          "version": "1.25.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2025-09-30"
+        },
+        {
+          "ruleId": "infrastructure.server.istio.1.24",
+          "purl": "pkg:generic/istio",
+          "version": "1.24.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2025-06-24"
+        },
+        {
+          "ruleId": "infrastructure.server.istio.1.23",
+          "purl": "pkg:generic/istio",
+          "version": "1.23.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2025-04-16"
+        },
+        {
+          "ruleId": "infrastructure.server.istio.1.22",
+          "purl": "pkg:generic/istio",
+          "version": "1.22.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2025-01-22"
+        },
+        {
+          "ruleId": "infrastructure.server.istio.1.21",
+          "purl": "pkg:generic/istio",
+          "version": "1.21.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2024-09-27"
+        },
+        {
+          "ruleId": "infrastructure.server.istio.1.20",
+          "purl": "pkg:generic/istio",
+          "version": "1.20.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2024-06-25"
+        },
+        {
+          "ruleId": "infrastructure.server.istio.1.19",
+          "purl": "pkg:generic/istio",
+          "version": "1.19.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2024-04-24"
+        },
+        {
+          "ruleId": "infrastructure.server.istio.1.18",
+          "purl": "pkg:generic/istio",
+          "version": "1.18.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2024-01-04"
+        },
+        {
+          "ruleId": "infrastructure.server.istio.1.17",
+          "purl": "pkg:generic/istio",
+          "version": "1.17.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2023-10-27"
+        },
+        {
+          "ruleId": "infrastructure.server.istio.1.16",
+          "purl": "pkg:generic/istio",
+          "version": "1.16.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2023-07-25"
+        },
+        {
+          "ruleId": "infrastructure.server.istio.1.15",
+          "purl": "pkg:generic/istio",
+          "version": "1.15.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2023-04-04"
+        },
+        {
+          "ruleId": "infrastructure.server.istio.1.14",
+          "purl": "pkg:generic/istio",
+          "version": "1.14.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2022-12-27"
+        },
+        {
+          "ruleId": "infrastructure.server.istio.1.13",
+          "purl": "pkg:generic/istio",
+          "version": "1.13.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2022-10-12"
+        }
+      ]
+    },
+    {
+      "group": "server",
+      "product": "Envoy",
+      "catalogId": "envoy",
+      "purl": "pkg:generic/envoy",
+      "catalogIdentifiers": [
+        {
+          "type": "repology",
+          "id": "envoy-proxy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/envoyproxy/envoy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/envoyproxy/envoy-alpine"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/envoyproxy/envoy-alpine-debug"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/envoyproxy/envoy-distroless"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/bitnami/envoy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/rapidfort/envoy-official"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:docker/hashicorp/envoy-fips"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/envoyproxy/envoy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:golang/github.com/envoyproxy/envoy"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/envoy?repository_url=cgr.dev/chainguard"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:oci/envoy-fips?repository_url=cgr.dev/chainguard"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:envoyproxy:envoy"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:envoyproxy:envoy"
+        }
+      ],
+      "dockerHub": {
+        "url": "https://hub.docker.com/v2/repositories/envoyproxy/envoy/",
+        "pulls": 5833161053
+      },
+      "helmChart": null,
+      "policy": "https://raw.githubusercontent.com/envoyproxy/envoy/main/RELEASES.md",
+      "scope": "Envoy Proxy release lines with a published actual release and end date. Envoy Gateway has a distinct schedule.",
+      "catalogLines": [
+        "1.40",
+        "1.39",
+        "1.38",
+        "1.37",
+        "1.36",
+        "1.35",
+        "1.34",
+        "1.33",
+        "1.32",
+        "1.31",
+        "1.30",
+        "1.29",
+        "1.28",
+        "1.27",
+        "1.26",
+        "1.25",
+        "1.24",
+        "1.23",
+        "1.22",
+        "1.21",
+        "1.20",
+        "1.19",
+        "1.18",
+        "1.17",
+        "1.16",
+        "1.15",
+        "1.14",
+        "1.13",
+        "1.12",
+        "1.11",
+        "1.10",
+        "1.9",
+        "1.8",
+        "1.7",
+        "1.6",
+        "1.5",
+        "1.4",
+        "1.3",
+        "1.2",
+        "1.1",
+        "1.0"
+      ],
+      "coveredCatalogLinesBefore": [],
+      "coveredCatalogLinesAfter": [
+        "1.40",
+        "1.39",
+        "1.38",
+        "1.37",
+        "1.36",
+        "1.35",
+        "1.34",
+        "1.33",
+        "1.32",
+        "1.31",
+        "1.30",
+        "1.29",
+        "1.28",
+        "1.27",
+        "1.26",
+        "1.25",
+        "1.24",
+        "1.23",
+        "1.22",
+        "1.21",
+        "1.20",
+        "1.19",
+        "1.18",
+        "1.17",
+        "1.16",
+        "1.15",
+        "1.14",
+        "1.13",
+        "1.12"
+      ],
+      "baselineRuleIds": [],
+      "baselineImageRuleIds": [],
+      "addedRules": 29,
+      "addedImageRules": 0,
+      "verifiedImageTags": 0,
+      "checks": [
+        {
+          "ruleId": "infrastructure.server.envoy.1.12",
+          "purl": "pkg:generic/envoy",
+          "version": "1.12.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2020-10-31"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.13",
+          "purl": "pkg:generic/envoy",
+          "version": "1.13.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2021-01-20"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.14",
+          "purl": "pkg:generic/envoy",
+          "version": "1.14.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2021-04-08"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.15",
+          "purl": "pkg:generic/envoy",
+          "version": "1.15.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2021-07-07"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.16",
+          "purl": "pkg:generic/envoy",
+          "version": "1.16.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2021-10-08"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.17",
+          "purl": "pkg:generic/envoy",
+          "version": "1.17.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2022-01-11"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.18",
+          "purl": "pkg:generic/envoy",
+          "version": "1.18.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2022-04-15"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.19",
+          "purl": "pkg:generic/envoy",
+          "version": "1.19.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2022-07-13"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.20",
+          "purl": "pkg:generic/envoy",
+          "version": "1.20.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2022-10-05"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.21",
+          "purl": "pkg:generic/envoy",
+          "version": "1.21.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2023-01-12"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.22",
+          "purl": "pkg:generic/envoy",
+          "version": "1.22.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2023-04-15"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.23",
+          "purl": "pkg:generic/envoy",
+          "version": "1.23.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2023-07-15"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.24",
+          "purl": "pkg:generic/envoy",
+          "version": "1.24.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2023-10-19"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.25",
+          "purl": "pkg:generic/envoy",
+          "version": "1.25.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2024-01-18"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.26",
+          "purl": "pkg:generic/envoy",
+          "version": "1.26.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2024-04-18"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.27",
+          "purl": "pkg:generic/envoy",
+          "version": "1.27.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2024-07-27"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.28",
+          "purl": "pkg:generic/envoy",
+          "version": "1.28.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2024-10-19"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.29",
+          "purl": "pkg:generic/envoy",
+          "version": "1.29.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2025-01-16"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.30",
+          "purl": "pkg:generic/envoy",
+          "version": "1.30.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2025-04-16"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.31",
+          "purl": "pkg:generic/envoy",
+          "version": "1.31.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2025-07-19"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.32",
+          "purl": "pkg:generic/envoy",
+          "version": "1.32.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2025-10-15"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.33",
+          "purl": "pkg:generic/envoy",
+          "version": "1.33.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2026-01-14"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.34",
+          "purl": "pkg:generic/envoy",
+          "version": "1.34.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2026-04-15"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.35",
+          "purl": "pkg:generic/envoy",
+          "version": "1.35.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2026-07-23"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.36",
+          "purl": "pkg:generic/envoy",
+          "version": "1.36.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2026-10-14"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.37",
+          "purl": "pkg:generic/envoy",
+          "version": "1.37.0",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2027-01-13"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.38",
+          "purl": "pkg:generic/envoy",
+          "version": "1.38.0",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2027-04-23"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.39",
+          "purl": "pkg:generic/envoy",
+          "version": "1.39.0",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2027-07-14"
+        },
+        {
+          "ruleId": "infrastructure.server.envoy.1.40",
+          "purl": "pkg:generic/envoy",
+          "version": "1.40.0",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2027-10-13"
+        }
+      ]
+    },
+    {
+      "group": "server",
+      "product": "Jenkins",
+      "catalogId": "jenkins",
+      "purl": "pkg:generic/jenkins",
+      "catalogIdentifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/jenkinsci/jenkins"
+        },
+        {
+          "type": "repology",
+          "id": "jenkins"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:jenkins:jenkins"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:jenkins:jenkins"
+        }
+      ],
+      "dockerHub": {
+        "url": "https://hub.docker.com/v2/repositories/jenkins/jenkins/",
+        "pulls": 5017644359
+      },
+      "helmChart": {
+        "url": "https://artifacthub.io/api/v1/packages/helm/jenkinsci/jenkins",
+        "subscriptions": 71,
+        "productionOrganizations": 5,
+        "starsInRepositorySnapshot": 255
+      },
+      "policy": "https://www.jenkins.io/download/lts/",
+      "exclusion": "The LTS and weekly release histories publish release dates. The update-center support window applies to plugin update availability, and an explicit Jenkins server end-of-support date for a target line was not verified.",
+      "catalogLines": [
+        "2",
+        "2.580",
+        "2.568",
+        "2.555",
+        "2.541",
+        "2.528",
+        "2.516",
+        "2.504",
+        "2.492",
+        "2.479",
+        "2.462",
+        "2.452",
+        "2.440",
+        "2.426",
+        "2.414",
+        "2.401",
+        "2.387",
+        "2.375",
+        "2.361",
+        "2.346"
+      ],
+      "coveredCatalogLinesBefore": [],
+      "coveredCatalogLinesAfter": [],
+      "baselineRuleIds": [],
+      "baselineImageRuleIds": [],
+      "addedRules": 0,
+      "addedImageRules": 0,
+      "verifiedImageTags": 0,
+      "checks": []
+    },
+    {
+      "group": "server",
+      "product": "Apache HTTP Server",
+      "catalogId": "apache-http-server",
+      "purl": "pkg:generic/apache-http-server",
+      "catalogIdentifiers": [
+        {
+          "type": "repology",
+          "id": "apache"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:apache:http_server"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:http_server"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/httpd"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/fedora/httpd"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:rpm/redhat/httpd"
+        }
+      ],
+      "dockerHub": {
+        "url": "https://hub.docker.com/v2/repositories/library/httpd/",
+        "pulls": 4771338396
+      },
+      "helmChart": null,
+      "policy": "https://httpd.apache.org/security/vulnerabilities_22.html",
+      "scope": "Apache dates the end of 2.2 to December 2017. Older lines and image tags are outside this batch.",
+      "catalogLines": [
+        "2.4",
+        "2.2",
+        "2.0",
+        "1.3"
+      ],
+      "coveredCatalogLinesBefore": [],
+      "coveredCatalogLinesAfter": [
+        "2.2"
+      ],
+      "baselineRuleIds": [],
+      "baselineImageRuleIds": [],
+      "addedRules": 1,
+      "addedImageRules": 0,
+      "verifiedImageTags": 0,
+      "checks": [
+        {
+          "ruleId": "infrastructure.server.apache-http-server.2.2",
+          "purl": "pkg:generic/apache-http-server",
+          "version": "2.2.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2017-12-31",
+          "precision": "month"
+        }
+      ]
+    },
+    {
+      "group": "server",
+      "product": "RabbitMQ",
+      "catalogId": "rabbitmq",
+      "purl": "pkg:generic/rabbitmq",
+      "catalogIdentifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/rabbitmq/rabbitmq-server"
+        },
+        {
+          "type": "repology",
+          "id": "rabbitmq-server"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:pivotal_software:rabbitmq"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:pivotal_software:rabbitmq"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:vmware:rabbitmq"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:vmware:rabbitmq"
+        }
+      ],
+      "dockerHub": {
+        "url": "https://hub.docker.com/v2/repositories/library/rabbitmq/",
+        "pulls": 3956604340
+      },
+      "helmChart": {
+        "url": "https://artifacthub.io/api/v1/packages/helm/bitnami/rabbitmq",
+        "subscriptions": 86,
+        "productionOrganizations": 5,
+        "starsInRepositorySnapshot": 217
+      },
+      "policy": "https://www.rabbitmq.com/release-information",
+      "scope": "Community support only. Public commercial dates are indicative and definitive entitlements are maintained in Broadcom's support portal for licensed customers.",
+      "catalogLines": [
+        "4.4",
+        "4.3",
+        "4.2",
+        "4.1",
+        "4.0",
+        "3.13",
+        "3.12",
+        "3.11",
+        "3.10",
+        "3.9",
+        "3.8",
+        "3.7",
+        "3.6",
+        "3.5",
+        "3.4",
+        "3.3",
+        "3.2",
+        "3.1",
+        "3.0"
+      ],
+      "coveredCatalogLinesBefore": [],
+      "coveredCatalogLinesAfter": [
+        "4.4",
+        "4.3",
+        "4.2",
+        "4.1",
+        "4.0",
+        "3.13",
+        "3.12"
+      ],
+      "baselineRuleIds": [],
+      "baselineImageRuleIds": [],
+      "addedRules": 7,
+      "addedImageRules": 7,
+      "verifiedImageTags": 52,
+      "checks": [
+        {
+          "ruleId": "infrastructure.server.rabbitmq.4.4",
+          "purl": "pkg:generic/rabbitmq",
+          "version": "4.4.0",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2027-07-31"
+        },
+        {
+          "ruleId": "infrastructure.server.rabbitmq.4.3",
+          "purl": "pkg:generic/rabbitmq",
+          "version": "4.3.0",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2027-01-31"
+        },
+        {
+          "ruleId": "infrastructure.server.rabbitmq.4.2",
+          "purl": "pkg:generic/rabbitmq",
+          "version": "4.2.0",
+          "event": "end-of-support",
+          "status": "unsupported",
+          "deadline": "2026-07-31"
+        },
+        {
+          "ruleId": "infrastructure.server.rabbitmq.4.1",
+          "purl": "pkg:generic/rabbitmq",
+          "version": "4.1.0",
+          "event": "end-of-support",
+          "status": "unsupported",
+          "deadline": "2026-01-31"
+        },
+        {
+          "ruleId": "infrastructure.server.rabbitmq.4.0",
+          "purl": "pkg:generic/rabbitmq",
+          "version": "4.0.0",
+          "event": "end-of-support",
+          "status": "unsupported",
+          "deadline": "2025-04-30"
+        },
+        {
+          "ruleId": "infrastructure.server.rabbitmq.3.13",
+          "purl": "pkg:generic/rabbitmq",
+          "version": "3.13.0",
+          "event": "end-of-support",
+          "status": "unsupported",
+          "deadline": "2024-09-30"
+        },
+        {
+          "ruleId": "infrastructure.server.rabbitmq.3.12",
+          "purl": "pkg:generic/rabbitmq",
+          "version": "3.12.0",
+          "event": "end-of-support",
+          "status": "unsupported",
+          "deadline": "2024-02-29"
+        },
+        {
+          "ruleId": "container.server.rabbitmq.4.4",
+          "purl": "pkg:docker/library/rabbitmq",
+          "version": "4.4.1",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2027-07-31"
+        },
+        {
+          "ruleId": "container.server.rabbitmq.4.3",
+          "purl": "pkg:docker/library/rabbitmq",
+          "version": "4.3.8",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2027-01-31"
+        },
+        {
+          "ruleId": "container.server.rabbitmq.4.2",
+          "purl": "pkg:docker/library/rabbitmq",
+          "version": "4.2.9",
+          "event": "end-of-support",
+          "status": "unsupported",
+          "deadline": "2026-07-31"
+        },
+        {
+          "ruleId": "container.server.rabbitmq.4.1",
+          "purl": "pkg:docker/library/rabbitmq",
+          "version": "4.1.8",
+          "event": "end-of-support",
+          "status": "unsupported",
+          "deadline": "2026-01-31"
+        },
+        {
+          "ruleId": "container.server.rabbitmq.4.0",
+          "purl": "pkg:docker/library/rabbitmq",
+          "version": "4.0.9",
+          "event": "end-of-support",
+          "status": "unsupported",
+          "deadline": "2025-04-30"
+        },
+        {
+          "ruleId": "container.server.rabbitmq.3.13",
+          "purl": "pkg:docker/library/rabbitmq",
+          "version": "3.13.7",
+          "event": "end-of-support",
+          "status": "unsupported",
+          "deadline": "2024-09-30"
+        },
+        {
+          "ruleId": "container.server.rabbitmq.3.12",
+          "purl": "pkg:docker/library/rabbitmq",
+          "version": "3.12.14",
+          "event": "end-of-support",
+          "status": "unsupported",
+          "deadline": "2024-02-29"
+        }
+      ]
+    },
+    {
+      "group": "server",
+      "product": "Apache Tomcat",
+      "catalogId": "tomcat",
+      "purl": "pkg:maven/org.apache.tomcat/tomcat",
+      "catalogIdentifiers": [
+        {
+          "type": "repology",
+          "id": "tomcat"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.apache.tomcat/tomcat"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/tomcat"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:tomcat"
+        }
+      ],
+      "dockerHub": {
+        "url": "https://hub.docker.com/v2/repositories/library/tomcat/",
+        "pulls": 837663403
+      },
+      "helmChart": {
+        "url": "https://artifacthub.io/api/v1/packages/helm/bitnami/tomcat",
+        "subscriptions": 0,
+        "productionOrganizations": 0,
+        "starsInRepositorySnapshot": 18
+      },
+      "policy": "https://tomcat.apache.org/whichversion.html",
+      "scope": "The catalog's Tomcat distribution Maven coordinate is used. The baseline already has official image rules for 8.5 and 10.0.",
+      "catalogLines": [
+        "11.0",
+        "10.1",
+        "10.0",
+        "9.0",
+        "8.5",
+        "8.0",
+        "7",
+        "6",
+        "5",
+        "4"
+      ],
+      "coveredCatalogLinesBefore": [],
+      "coveredCatalogLinesAfter": [
+        "10.0",
+        "9.0",
+        "8.5"
+      ],
+      "baselineRuleIds": [],
+      "baselineImageRuleIds": [
+        "container.tomcat.tags-10.0",
+        "container.tomcat.tags-8.5"
+      ],
+      "addedRules": 3,
+      "addedImageRules": 1,
+      "verifiedImageTags": 51,
+      "checks": [
+        {
+          "ruleId": "java.server.tomcat.8.5",
+          "purl": "pkg:maven/org.apache.tomcat/tomcat",
+          "version": "8.5.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2024-03-31"
+        },
+        {
+          "ruleId": "java.server.tomcat.9.0",
+          "purl": "pkg:maven/org.apache.tomcat/tomcat",
+          "version": "9.0.0",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2027-03-31"
+        },
+        {
+          "ruleId": "java.server.tomcat.10.0",
+          "purl": "pkg:maven/org.apache.tomcat/tomcat",
+          "version": "10.0.0",
+          "event": "end-of-life",
+          "status": "end-of-life",
+          "deadline": "2022-10-31"
+        },
+        {
+          "ruleId": "container.server.tomcat.9.0",
+          "purl": "pkg:docker/library/tomcat",
+          "version": "9.0.124",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2027-03-31"
+        }
+      ]
+    },
+    {
+      "group": "server",
+      "product": "GitLab",
+      "catalogId": "gitlab",
+      "purl": "pkg:generic/gitlab",
+      "catalogIdentifiers": [
+        {
+          "type": "repology",
+          "id": "gitlab"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:gitlab:gitlab"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:gitlab:gitlab"
+        }
+      ],
+      "dockerHub": {
+        "url": "https://hub.docker.com/v2/repositories/gitlab/gitlab-ce/",
+        "pulls": 394697910
+      },
+      "helmChart": {
+        "url": "https://artifacthub.io/api/v1/packages/helm/gitlab/gitlab",
+        "subscriptions": 131,
+        "productionOrganizations": 8,
+        "starsInRepositorySnapshot": 283
+      },
+      "policy": "https://docs.gitlab.com/policy/maintenance/",
+      "exclusion": "The public policy describes rolling backports with exceptions and a distinct upgrade support window. It provides no exact dated support-end announcement for the scoped self-managed lines.",
+      "catalogLines": [
+        "19.7",
+        "19.6",
+        "19.5",
+        "19.4",
+        "19.3",
+        "19.2",
+        "19.1",
+        "19.0",
+        "18.11",
+        "18.10",
+        "18.9",
+        "18.8",
+        "18.7",
+        "18.6",
+        "18.5",
+        "18.4",
+        "18.3",
+        "18.2",
+        "18.1",
+        "18.0",
+        "17.11",
+        "17.10",
+        "17.9",
+        "17.8",
+        "17.7",
+        "17.6",
+        "17.5",
+        "17.4",
+        "17.3",
+        "17.2",
+        "17.1",
+        "17.0",
+        "16.11",
+        "16.10",
+        "16.9",
+        "16.8",
+        "16.7",
+        "16.6",
+        "16.5",
+        "16.4",
+        "16.3",
+        "16.2",
+        "16.1",
+        "16.0",
+        "15.11",
+        "15.10",
+        "15.9",
+        "15.8",
+        "15.7",
+        "15.6",
+        "15.5",
+        "15.4",
+        "15.3",
+        "15.2",
+        "15.1",
+        "15.0",
+        "14.10",
+        "14.9",
+        "14.8",
+        "14.7",
+        "14.6",
+        "14.5",
+        "14.4",
+        "14.3",
+        "14.2",
+        "14.1",
+        "14.0",
+        "13.12",
+        "13.11",
+        "13.10"
+      ],
+      "coveredCatalogLinesBefore": [],
+      "coveredCatalogLinesAfter": [],
+      "baselineRuleIds": [],
+      "baselineImageRuleIds": [],
+      "addedRules": 0,
+      "addedImageRules": 0,
+      "verifiedImageTags": 0,
+      "checks": []
+    },
+    {
+      "group": "server",
+      "product": "Hashicorp Vault",
+      "catalogId": "hashicorp-vault",
+      "purl": "pkg:generic/hashicorp-vault-enterprise",
+      "catalogIdentifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/hashicorp/vault"
+        },
+        {
+          "type": "repology",
+          "id": "vault"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:hashicorp:vault"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:hashicorp:vault"
+        }
+      ],
+      "dockerHub": {
+        "url": "https://hub.docker.com/v2/repositories/hashicorp/vault/",
+        "pulls": 323206383
+      },
+      "helmChart": {
+        "url": "https://artifacthub.io/api/v1/packages/helm/hashicorp/vault",
+        "subscriptions": 115,
+        "productionOrganizations": 6,
+        "starsInRepositorySnapshot": 299
+      },
+      "policy": "https://developer.hashicorp.com/vault/docs/enterprise/support",
+      "scope": "Use a distinct Vault Enterprise identity. The published LTS entries specify maintenance for Enterprise only. Other entitlements can require the applicable license, IBM support addendum, or support portal.",
+      "catalogLines": [
+        "2.2",
+        "2.1",
+        "2.0",
+        "1.21",
+        "1.20",
+        "1.19",
+        "1.18",
+        "1.17",
+        "1.16",
+        "1.15",
+        "1.14",
+        "1.13",
+        "1.12",
+        "1.11",
+        "1.10",
+        "1.9"
+      ],
+      "coveredCatalogLinesBefore": [],
+      "coveredCatalogLinesAfter": [
+        "1.21",
+        "1.19",
+        "1.16"
+      ],
+      "baselineRuleIds": [],
+      "baselineImageRuleIds": [],
+      "addedRules": 3,
+      "addedImageRules": 0,
+      "verifiedImageTags": 0,
+      "checks": [
+        {
+          "ruleId": "infrastructure.server.hashicorp-vault-enterprise.1.19",
+          "purl": "pkg:generic/hashicorp-vault-enterprise",
+          "version": "1.19.0",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2027-04-30"
+        },
+        {
+          "ruleId": "infrastructure.server.hashicorp-vault-enterprise.1.21",
+          "purl": "pkg:generic/hashicorp-vault-enterprise",
+          "version": "1.21.0",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2027-04-30"
+        },
+        {
+          "ruleId": "infrastructure.server.hashicorp-vault-enterprise.1.16",
+          "purl": "pkg:generic/hashicorp-vault-enterprise",
+          "version": "1.16.0",
+          "event": "end-of-support",
+          "status": "unsupported",
+          "deadline": "2026-04-30",
+          "precision": "month"
+        }
+      ]
+    },
+    {
+      "group": "server",
+      "product": "Apache Kafka",
+      "catalogId": "apache-kafka",
+      "purl": "pkg:generic/kafka",
+      "catalogIdentifiers": [
+        {
+          "type": "repology",
+          "id": "kafka"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:apache:kafka"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:kafka"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/kafka"
+        }
+      ],
+      "dockerHub": {
+        "url": "https://hub.docker.com/v2/repositories/apache/kafka/",
+        "pulls": 68516950
+      },
+      "helmChart": {
+        "url": "https://artifacthub.io/api/v1/packages/helm/bitnami/kafka",
+        "subscriptions": 50,
+        "productionOrganizations": 4,
+        "starsInRepositorySnapshot": 204
+      },
+      "policy": "https://kafka.apache.org/downloads/",
+      "exclusion": "Apache separates maintained and archived releases. Its rolling three-line bugfix policy is best effort, and Kafka 3.9.2 shipped after 4.2.0. An exact retirement date derived from the successor launch would misstate that policy. Vendor distributions have separate terms.",
+      "catalogLines": [
+        "4.4",
+        "4.3",
+        "4.2",
+        "4.1",
+        "4.0",
+        "3.9",
+        "3.8",
+        "3.7",
+        "3.6",
+        "3.5",
+        "3.4",
+        "3.3",
+        "3.2",
+        "3.1",
+        "3.0",
+        "2.8",
+        "2.7",
+        "2.6",
+        "2.5",
+        "2.4",
+        "2.3",
+        "2.2",
+        "2.1",
+        "2.0",
+        "1.1",
+        "1.0",
+        "0.11",
+        "0.10",
+        "0.9",
+        "0.8",
+        "0.7"
+      ],
+      "coveredCatalogLinesBefore": [],
+      "coveredCatalogLinesAfter": [],
+      "baselineRuleIds": [],
+      "baselineImageRuleIds": [],
+      "addedRules": 0,
+      "addedImageRules": 0,
+      "verifiedImageTags": 0,
+      "checks": []
+    },
+    {
+      "group": "server",
+      "product": "Keycloak",
+      "catalogId": "keycloak",
+      "purl": "pkg:generic/keycloak",
+      "catalogIdentifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/keycloak/keycloak"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:maven/org.keycloak/keycloak-core"
+        },
+        {
+          "type": "repology",
+          "id": "keycloak"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:redhat:keycloak"
+        }
+      ],
+      "dockerHub": {
+        "url": "https://hub.docker.com/v2/repositories/keycloak/keycloak/",
+        "pulls": 21440478
+      },
+      "helmChart": {
+        "url": "https://artifacthub.io/api/v1/packages/helm/bitnami/keycloak",
+        "subscriptions": 112,
+        "productionOrganizations": 4,
+        "starsInRepositorySnapshot": 275
+      },
+      "policy": "https://www.keycloak.org/2026/12/keycloak-27-breaking-changes",
+      "scope": "Upstream Keycloak 26.8; Red Hat build support is a separate product. The Docker Hub namespace serves only as a usage proxy and the upstream download page names Quay as its image registry.",
+      "catalogLines": [
+        "26.8",
+        "26.7",
+        "26.6",
+        "26.5",
+        "26.4",
+        "26.3",
+        "26.2",
+        "26.1",
+        "26.0",
+        "25.0",
+        "24.0",
+        "23.0",
+        "22.0",
+        "21.1",
+        "21.0",
+        "20.0",
+        "19.0",
+        "18.0",
+        "17.0",
+        "16.1",
+        "16.0",
+        "15.1",
+        "15.0",
+        "14.0",
+        "13.0",
+        "12.0",
+        "11.0",
+        "10.0"
+      ],
+      "coveredCatalogLinesBefore": [],
+      "coveredCatalogLinesAfter": [
+        "26.8"
+      ],
+      "baselineRuleIds": [],
+      "baselineImageRuleIds": [],
+      "addedRules": 1,
+      "addedImageRules": 0,
+      "verifiedImageTags": 0,
+      "checks": [
+        {
+          "ruleId": "infrastructure.server.keycloak.26.8",
+          "purl": "pkg:generic/keycloak",
+          "version": "26.8.0",
+          "event": "scheduled-end-of-life",
+          "status": "scheduled",
+          "deadline": "2027-09-30"
+        }
+      ]
+    }
+  ]
+}

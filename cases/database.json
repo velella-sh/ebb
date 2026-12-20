@@ -1249,6 +1249,211 @@
         "database.managed.aws-rds.postgres.17.extended",
         "database.managed.aws-rds.postgres.17.standard"
       ]
+    },
+    {
+      "purl": "pkg:generic/elasticsearch",
+      "version": "8",
+      "rules": ["database.server.elasticsearch.8"]
+    },
+    {
+      "purl": "pkg:generic/elasticsearch",
+      "version": "0.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/elasticsearch",
+      "version": "9",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/elasticsearch",
+      "version": "7.17",
+      "rules": ["database.server.elasticsearch.7.17"]
+    },
+    {
+      "purl": "pkg:generic/elasticsearch",
+      "version": "7.18",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/opensearch",
+      "version": "1",
+      "rules": ["database.server.opensearch.1"]
+    },
+    {
+      "purl": "pkg:generic/opensearch",
+      "version": "0.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/opensearch",
+      "version": "2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/cassandra",
+      "version": "3.0",
+      "rules": ["database.server.cassandra.3.0"]
+    },
+    {
+      "purl": "pkg:generic/cassandra",
+      "version": "0.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/cassandra",
+      "version": "3.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/cassandra",
+      "version": "3.11",
+      "rules": ["database.server.cassandra.3.11"]
+    },
+    {
+      "purl": "pkg:generic/cassandra",
+      "version": "3.12",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/valkey",
+      "version": "9.2",
+      "rules": ["database.server.valkey.9.2"]
+    },
+    {
+      "purl": "pkg:generic/valkey",
+      "version": "0.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/valkey",
+      "version": "9.3",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/valkey",
+      "version": "9.1",
+      "rules": ["database.server.valkey.9.1"]
+    },
+    {
+      "purl": "pkg:generic/valkey",
+      "version": "9.0",
+      "rules": ["database.server.valkey.9.0"]
+    },
+    {
+      "purl": "pkg:generic/valkey",
+      "version": "8.1",
+      "rules": ["database.server.valkey.8.1"]
+    },
+    {
+      "purl": "pkg:generic/valkey",
+      "version": "8.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/valkey",
+      "version": "8.0",
+      "rules": ["database.server.valkey.8.0"]
+    },
+    {
+      "purl": "pkg:generic/valkey",
+      "version": "7.2",
+      "rules": ["database.server.valkey.7.2"]
+    },
+    {
+      "purl": "pkg:generic/valkey",
+      "version": "7.3",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/oracle-database",
+      "version": "18",
+      "rules": ["database.server.oracle-database.18"]
+    },
+    {
+      "purl": "pkg:generic/oracle-database",
+      "version": "0.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/oracle-database",
+      "version": "19",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/oracle-database",
+      "version": "21",
+      "rules": ["database.server.oracle-database.21"]
+    },
+    {
+      "purl": "pkg:generic/oracle-database",
+      "version": "22",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/sql-server",
+      "version": "12.0",
+      "rules": ["database.server.sql-server.12.0"]
+    },
+    {
+      "purl": "pkg:generic/sql-server",
+      "version": "0.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/sql-server",
+      "version": "12.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/sql-server",
+      "version": "13.0",
+      "rules": ["database.server.sql-server.13.0"]
+    },
+    {
+      "purl": "pkg:generic/sql-server",
+      "version": "13.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/sql-server",
+      "version": "14.0",
+      "rules": ["database.server.sql-server.14.0"]
+    },
+    {
+      "purl": "pkg:generic/sql-server",
+      "version": "14.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/sql-server",
+      "version": "15.0",
+      "rules": ["database.server.sql-server.15.0"]
+    },
+    {
+      "purl": "pkg:generic/sql-server",
+      "version": "15.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/sql-server",
+      "version": "16.0",
+      "rules": ["database.server.sql-server.16.0"]
+    },
+    {
+      "purl": "pkg:generic/sql-server",
+      "version": "16.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/sql-server",
+      "version": "17.0",
+      "rules": ["database.server.sql-server.17.0"]
+    },
+    {
+      "purl": "pkg:generic/sql-server",
+      "version": "17.1",
+      "rules": []
     }
   ]
 }
