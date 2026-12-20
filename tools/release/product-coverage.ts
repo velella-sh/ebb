@@ -57,7 +57,7 @@ export function measure(catalog: Catalog, rules: Set<string>, histories: Set<str
   };
 }
 
-export function archiveCoverage(catalog: Catalog, archive: string) {
+function archiveCoverage(catalog: Catalog, archive: string) {
   const temp = mkdtempSync(join(tmpdir(), "ebb-coverage-"));
   try {
     execFileSync("tar", ["-xzf", archive, "-C", temp, "package/registry", "package/package.json"]);
