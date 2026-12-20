@@ -1353,8 +1353,8 @@ test("cache-4: two concurrent updates run and end with a valid cache", async () 
   const fetchHandler = (url: string | URL | Request) => {
     const urlStr = typeof url === "string" ? url : url instanceof URL ? url.toString() : url.url;
     if (urlStr === `${baseUrl}/releases.json`) return new Response(JSON.stringify(releases));
-    if (urlStr.includes("/bundle-") && urlStr.endsWith(".json")) return new Response(serialized);
     if (urlStr.endsWith(".sigstore.json")) return new Response("{}");
+    if (urlStr.includes("/bundle-") && urlStr.endsWith(".json")) return new Response(serialized);
     throw new Error(`Unexpected url ${urlStr}`);
   };
 
@@ -1409,8 +1409,8 @@ test("cache-4: treats a lock older than 10 minutes as stale and cleans it up", a
   const fetchHandler = (url: string | URL | Request) => {
     const urlStr = typeof url === "string" ? url : url instanceof URL ? url.toString() : url.url;
     if (urlStr === `${baseUrl}/releases.json`) return new Response(JSON.stringify(releases));
-    if (urlStr.includes("/bundle-") && urlStr.endsWith(".json")) return new Response(serialized);
     if (urlStr.endsWith(".sigstore.json")) return new Response("{}");
+    if (urlStr.includes("/bundle-") && urlStr.endsWith(".json")) return new Response(serialized);
     throw new Error(`Unexpected url ${urlStr}`);
   };
 
@@ -1467,8 +1467,8 @@ test("cache-7: handles read-only cache directory with error code cache-read-only
     const fetchHandler = (url: string | URL | Request) => {
       const urlStr = typeof url === "string" ? url : url instanceof URL ? url.toString() : url.url;
       if (urlStr === `${baseUrl}/releases.json`) return new Response(JSON.stringify(releases));
-      if (urlStr.includes("/bundle-") && urlStr.endsWith(".json")) return new Response(serialized);
       if (urlStr.endsWith(".sigstore.json")) return new Response("{}");
+      if (urlStr.includes("/bundle-") && urlStr.endsWith(".json")) return new Response(serialized);
       throw new Error(`Unexpected url ${urlStr}`);
     };
 

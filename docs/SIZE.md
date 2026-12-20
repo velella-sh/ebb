@@ -91,3 +91,5 @@ The RHEL package cohort adds exact RPM build lists, source references, and revie
 The Alpine package cohort raised those measurements to 557,185 bytes and 545,135 bytes. The corresponding limits are 560,500 bytes and 536 KiB.
 
 With the Debian package cohort, the gzip all-rules response and gzipped Worker bundle have limits of 565,500 bytes and 542 KiB, respectively.
+
+The framework family rollout adds 184 rules. On the December 20 snapshot, the gzipped Worker built from the installed package is 583,378 bytes, so its project budget is 580 KiB. The site data totals 24,121,210 bytes against a 24,300,000-byte budget. The static API permits 200 KiB for the gzipped index and 585,000 bytes for the gzipped all-rules response to accommodate both current and dated snapshots. The isolated npm data bundle measured 1,010,652 bytes, with a 1,025,000-byte budget.

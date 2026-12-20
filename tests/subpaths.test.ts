@@ -110,7 +110,7 @@ test("esbuild tree-shaking bundles only the requested ecosystem data module", as
   assert.ok(!bundledCode.includes("elixir.otp.eol"), "bundle should tree-shake away elixir rules");
 
   // The measured 911 KB includes the npm machine-gate trail.
-  assert.ok(bytes < npmBundleBudget, `expected npm bundle < 950 KB, got ${bytes}`);
+  assert.ok(bytes < npmBundleBudget, `expected npm bundle below ${npmBundleBudget} bytes, got ${bytes}`);
 });
 
 test("measures bundle size per ecosystem", async () => {

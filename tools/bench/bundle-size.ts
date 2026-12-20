@@ -3,8 +3,8 @@ import { build } from "esbuild";
 
 // https://developers.cloudflare.com/workers/platform/limits/#worker-size
 export const workerRawLimit = 64 * 1024 * 1024;
-export const workerGzipBudget = 546 * 1024;
-export const npmBundleBudget = 950_000;
+export const workerGzipBudget = 580 * 1024;
+export const npmBundleBudget = 1_025_000;
 
 export async function workerBundleSize(entry = "./dist/src/browser.js", resolveDir = process.cwd()) {
   const bundle = await build({

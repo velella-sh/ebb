@@ -325,6 +325,7 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/importers/kubernetes-gates.ts",
     "tools/vendor-drift/extract.ts",
     "tools/rule-checks/machine/vendor-feed.ts",
+    "tools/importers/frameworks.ts",
     "tools/importers/distros.ts",
     "tools/importers/distro-packages.ts",
     "tools/importers/vendor-lines.ts",
@@ -333,6 +334,7 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/importers/adopt.ts",
   ];
   const digests: Record<string, string> = {
+    "ebb-gates@26": "d219ffe4b7cf38e7112ef2f7aba576035629fb3522b5c1003249af90f6244699",
     "ebb-gates@25": "127c7b9060d5c6cee01813cf49a060cb357f05660291cb7eb9c6a304b021c178",
     "ebb-gates@24": "5d9cc15aa56887a689aacca6693e34a4fa83b43fdc4e8666df897eba21bbd3ac",
     "ebb-gates@23": "891c3ba0c8263d3b0bb059e77be5aaac861e184bc4df46e2d465288d59979897",
