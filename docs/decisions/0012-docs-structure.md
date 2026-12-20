@@ -217,6 +217,7 @@ templates intentionally repeat headings.
 | decisions/0012-docs-structure.md | Kept in Standard and contribute · [/decisions/0012-docs-structure/](/decisions/0012-docs-structure/) |
 | decisions/runtime-baseline-0.2.7.md | Reached from this map · [/decisions/runtime-baseline-0.2.7/](/decisions/runtime-baseline-0.2.7/) |
 | decisions/thin-registries.md | Reached from this map · [/decisions/thin-registries/](/decisions/thin-registries/) |
+| formats/release-history.v1.md | Reached from this map · [/formats/release-history/](/formats/release-history/) |
 | formats/release-metadata.v1.md | Reached from this map · [/formats/release-metadata/](/formats/release-metadata/) |
 | helm-charts.md | Kept in Standard and contribute · [/helm-charts/](/helm-charts/) |
 | pep440.md | Kept in Check dependencies · [/pep440/](/pep440/) |

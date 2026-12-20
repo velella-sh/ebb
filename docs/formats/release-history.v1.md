@@ -17,7 +17,7 @@ console.log(rails.history?.lines.find((line) => line.id === "2.3")?.latest);
 console.log(rails.versionCommand);
 ```
 
-The `ebb versions --json` output uses the same optional fields. The existing `lines` array continues to report lifecycle rules and carries `latest` when a history line has the same ID. The separate `history.lines` array includes releases with no lifecycle rule. A release entry alone supplies no support date. The CLI omits snapshot metadata from an `--as-of` query before the sources were read. Version commands are text for the caller to use.
+The `ebb versions --json` output uses the same optional fields. The CLI output schema provides a `versions-with-history` definition that validates them. The existing `lines` array continues to report lifecycle rules and carries `latest` when a history line has the same ID. The separate `history.lines` array includes releases with no lifecycle rule. A release entry alone supplies no support date. The CLI omits snapshot metadata from an `--as-of` query before the sources were read. Version commands are text for the caller to use.
 
 ## Refreshing the inventory
 

@@ -115,7 +115,6 @@
       "types": "./dist/src/predict.d.ts"
     },
     "./registry/*": "./registry/*",
-    "./release-history": null,
     "./sbom": {
       "default": "./dist/src/sbom/index.js",
       "import": "./dist/src/sbom/index.js",
@@ -1200,6 +1199,9 @@
     },
     "./registry/terraform.json": {
       "default": true
+    },
+    "./release-history": {
+      "releaseHistoryFor": true
     },
     "./release-metadata": {
       "daysBetween": true,
