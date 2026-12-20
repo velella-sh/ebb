@@ -51,9 +51,10 @@ test("stable versions sort numerically and keep distinct major and minor lines",
 
 test("release line IDs preserve calendar channels and recognize stable-tagged Godot ranges", () => {
   assert.equal(buildHistoryLines(["25.05"], undefined, "year-month")[0]?.id, "25.05");
-  assert.equal(releaseLineFromVers("vers:intdot/>=25.05|<25.6")?.id, "25.05");
-  assert.equal(releaseLineFromVers("vers:semver/>=4.0.0-stable|<4.1.0-0")?.id, "4.0");
-  assert.equal(releaseLineFromVers("vers:semver/>=4.0.0-rc.1|<4.1.0-0"), undefined);
+  assert.equal(releaseLineFromVers("vers:intdot/>=25.05|<25.6", true)?.id, "25.05");
+  assert.equal(releaseLineFromVers("vers:semver/>=4.0.0-stable|<4.1.0-0", true)?.id, "4.0");
+  assert.equal(releaseLineFromVers("vers:semver/>=4.0.0-rc.1|<4.1.0-0", true), undefined);
+  assert.equal(releaseLineFromVers("vers:semver/>=10.11.0|<10.12.0-0"), undefined);
 });
 
 test("lookup adds publication metadata without adding a lifecycle finding", async () => {
