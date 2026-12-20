@@ -7872,6 +7872,51 @@
       }
     },
     {
+      "id": "tomcat",
+      "purls": [
+        "pkg:maven/org.apache.tomcat/tomcat"
+      ],
+      "history": {
+        "source": {
+          "url": "https://github.com/apache/tomcat/tags",
+          "accessedAt": "2026-12-20"
+        },
+        "lines": [
+          {
+            "id": "7.0",
+            "first": "7.0.0",
+            "latest": "7.0.109"
+          },
+          {
+            "id": "8.5",
+            "first": "8.5.0",
+            "latest": "8.5.100"
+          },
+          {
+            "id": "9.0",
+            "first": "9.0.0",
+            "latest": "9.0.125"
+          },
+          {
+            "id": "10.0",
+            "first": "10.0.0",
+            "latest": "10.0.27"
+          },
+          {
+            "id": "10.1",
+            "first": "10.1.0",
+            "latest": "10.1.63"
+          },
+          {
+            "id": "11.0",
+            "first": "11.0.0",
+            "latest": "11.0.30"
+          }
+        ],
+        "gap": "The Apache Tomcat repository provides numbered releases for the distribution. Milestones, release candidates and historical releases absent from the repository remain outside this inventory."
+      }
+    },
+    {
       "id": "traefik",
       "purls": [
         "pkg:docker/library/traefik"

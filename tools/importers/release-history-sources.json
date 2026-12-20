@@ -574,6 +574,16 @@
       "url": "https://developer.hashicorp.com/terraform/cli/commands/version"
     }
   },
+  "tomcat": {
+    "captures": [
+      {
+        "file": "tomcat.tags",
+        "git": "apache/tomcat",
+        "pattern": "^(\\d+\\.\\d+\\.\\d+)$"
+      }
+    ],
+    "gap": "The Apache Tomcat repository provides numbered releases for the distribution. Milestones, release candidates and historical releases absent from the repository remain outside this inventory."
+  },
   "traefik": {
     "captures": [
       {

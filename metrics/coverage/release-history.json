@@ -1,11 +1,11 @@
 {
   "schemaVersion": "ebb.release-history-coverage.v1",
   "measuredAt": "2026-12-20",
-  "commit": "19db820263b36b06882813c12a630e7b2a9768c1",
+  "commit": "6ea4212cc91b816024a0930f5ad59e8beb17ccbd",
   "catalog": {
     "accessedAt": "2026-12-16",
     "total": 211,
-    "mapped": 47
+    "mapped": 48
   },
   "items": [
     {
@@ -990,6 +990,23 @@
           "purl": "pkg:github/hashicorp/terraform",
           "ruleLines": 16,
           "publicationOnly": 17,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "tomcat",
+      "purls": [
+        "pkg:maven/org.apache.tomcat/tomcat"
+      ],
+      "first": "7.0.0",
+      "lines": 6,
+      "gap": "The Apache Tomcat repository provides numbered releases for the distribution. Milestones, release candidates and historical releases absent from the repository remain outside this inventory.",
+      "byPurl": [
+        {
+          "purl": "pkg:maven/org.apache.tomcat/tomcat",
+          "ruleLines": 3,
+          "publicationOnly": 3,
           "ruleOnly": []
         }
       ]

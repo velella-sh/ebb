@@ -59,6 +59,15 @@
     ]
   },
   {
+    "purl": "pkg:generic/apache-http-server",
+    "rules": 1,
+    "reasonClass": "server-product",
+    "reason": "The maintainer's support policy applies to the server distribution. Source repositories, client libraries and container artifacts have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/aws-aurora/mysql",
     "rules": 3,
     "reasonClass": "managed-service",
@@ -787,6 +796,15 @@
     ]
   },
   {
+    "purl": "pkg:generic/cassandra",
+    "rules": 2,
+    "reasonClass": "server-product",
+    "reason": "The maintainer's support policy applies to the server distribution. Source repositories, client libraries and container artifacts have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/centos",
     "rules": 1,
     "reasonClass": "operating-system-distribution",
@@ -896,6 +914,24 @@
     "rules": 9,
     "reasonClass": "jvm-runtime-distribution",
     "reason": "The inventory identifies an upstream product scope; a matching package or repository identity has not been established.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/elasticsearch",
+    "rules": 2,
+    "reasonClass": "server-product",
+    "reason": "The maintainer's support policy applies to the server distribution. Source repositories, client libraries and container artifacts have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/envoy",
+    "rules": 29,
+    "reasonClass": "server-product",
+    "reason": "The maintainer's support policy applies to the server distribution. Source repositories, client libraries and container artifacts have separate identities.",
     "references": [
       "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
     ]
@@ -1838,6 +1874,15 @@
     ]
   },
   {
+    "purl": "pkg:generic/hashicorp-vault-enterprise",
+    "rules": 3,
+    "reasonClass": "server-product",
+    "reason": "The maintainer's support policy applies to the server distribution. Source repositories, client libraries and container artifacts have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/hashicorp/terraform-provider-aws/data-source/aws_s3_bucket_object",
     "rules": 1,
     "reasonClass": "feature-or-setting",
@@ -2288,6 +2333,15 @@
     ]
   },
   {
+    "purl": "pkg:generic/istio",
+    "rules": 18,
+    "reasonClass": "server-product",
+    "reason": "The maintainer's support policy applies to the server distribution. Source repositories, client libraries and container artifacts have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/java",
     "rules": 7,
     "reasonClass": "rejected-repository-candidate",
@@ -2296,6 +2350,15 @@
       "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json",
       "https://openjdk.org/projects/jdk/",
       "https://github.com/openjdk/jdk/tree/jdk-26-ga"
+    ]
+  },
+  {
+    "purl": "pkg:generic/keycloak",
+    "rules": 1,
+    "reasonClass": "server-product",
+    "reason": "The maintainer's support policy applies to the server distribution. Source repositories, client libraries and container artifacts have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
     ]
   },
   {
@@ -4154,10 +4217,28 @@
     ]
   },
   {
+    "purl": "pkg:generic/opensearch",
+    "rules": 1,
+    "reasonClass": "server-product",
+    "reason": "The maintainer's support policy applies to the server distribution. Source repositories, client libraries and container artifacts have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/opensuse-leap",
     "rules": 1,
     "reasonClass": "operating-system-distribution",
     "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/oracle-database",
+    "rules": 2,
+    "reasonClass": "server-product",
+    "reason": "The maintainer's support policy applies to the server distribution. Source repositories, client libraries and container artifacts have separate identities.",
     "references": [
       "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
     ]
@@ -4212,6 +4293,15 @@
     ]
   },
   {
+    "purl": "pkg:generic/rabbitmq",
+    "rules": 7,
+    "reasonClass": "server-product",
+    "reason": "The maintainer's support policy applies to the server distribution. Source repositories, client libraries and container artifacts have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/redhat-build-of-openjdk",
     "rules": 7,
     "reasonClass": "jvm-runtime-distribution",
@@ -4259,10 +4349,28 @@
     ]
   },
   {
+    "purl": "pkg:generic/sql-server",
+    "rules": 6,
+    "reasonClass": "server-product",
+    "reason": "The maintainer's support policy applies to the server distribution. Source repositories, client libraries and container artifacts have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/ubuntu",
     "rules": 7,
     "reasonClass": "operating-system-distribution",
     "reason": "The scope is a base distribution or build-file feature. Published Docker/OCI images and distribution packages have separate identities.",
+    "references": [
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
+    "purl": "pkg:generic/valkey",
+    "rules": 6,
+    "reasonClass": "server-product",
+    "reason": "The maintainer's support policy applies to the server distribution. Source repositories, client libraries and container artifacts have separate identities.",
     "references": [
       "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
     ]
@@ -4321,5 +4429,5 @@
       "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
     ]
   }
-  ]
+]
 }

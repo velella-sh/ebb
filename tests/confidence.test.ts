@@ -19,6 +19,8 @@ test("confidence uses a complete gate run and its recorded source authority", ()
   assert.equal(confidenceOf(rule("pass")), "confirmed");
   const previous = checks.map((entry) => ({ ...entry, tool: "ebb-gates@23" }));
   assert.equal(confidenceOf(rule("pass", previous)), "confirmed");
+  const frameworkRun = checks.map((entry) => ({ ...entry, tool: "ebb-gates@28" }));
+  assert.equal(confidenceOf(rule("pass", frameworkRun)), "confirmed");
   assert.equal(confidenceOf(rule("skipped")), "likely");
   assert.equal(confidenceOf(rule("fail")), "tentative");
   assert.equal(confidenceOf(rule("pass", checks.slice(1))), "tentative");
