@@ -149,6 +149,7 @@ test("workflow jobs declare permissions within the inventory's reviewed limits",
           issues: id === "verify" ? "write" : "read",
         };
       if (file === "schedule.yml" && id === "release-check") allowed = { contents: "read", actions: "read" };
+      if (file === "schedule.yml" && id === "osv-lines") allowed = { contents: "read" };
       if (file === "precision.yml" && id === "audit")
         allowed = { contents: "read", checks: "read", "pull-requests": "read" };
       if (file === "mutation.yml" && id === "mutation") allowed = { contents: "read" };

@@ -33,6 +33,7 @@ Stability tags on `CheckResult` and `CheckMatch` match the JSDoc annotations in 
 
 | Field | Type | Stability | Meaning |
 | --- | --- | --- | --- |
+| `unpatchedAfterEol` | object (optional) | `@experimental` | OSV count, observation date, attribution and advisory links for this release line. |
 | `ruleId` | `string` | `@stable` | Id of the matching registry rule. |
 | `matchedVia` | `"alias"` (optional) | `@stable` | A reviewed canonical PURL resolved to the stored rule identity. |
 | `event` | `"deprecated" \| "unsupported" \| "end-of-life" \| "removed" \| "scheduled"` | `@stable` | Lifecycle event on that rule, in `check`'s short form. |
@@ -342,6 +343,23 @@ Example:
 ```json
 "2027-04-30"
 ```
+
+### `unpatchedAfterEol`
+
+This optional `@experimental` object reports [advisories after end of support](/unpatched-after-eol/). Ebb matches the package observation to the rule ID, PURL, event, version range and deadline. The observation ships separately from the signed lifecycle data and does not affect the verdict. An earlier `asOf` or unknown coverage omits the field.
+
+A measured zero has an empty list, as in this illustrative response.
+
+```json
+{
+  "count": 0,
+  "observedAt": "2026-12-20",
+  "source": "Go Vulnerability Database via OSV",
+  "advisories": []
+}
+```
+
+Each entry in `advisories` contains the OSV `id` and its primary `url`.
 
 ### `datePrecision`
 

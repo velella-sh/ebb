@@ -1,3 +1,4 @@
+import { unpatchedAfterEol } from "./data-update/unpatched.js";
 import { checkRuntimeSupport, loadedRuntimeSupport, type RuntimeSupport } from "./data-update/runtime-support.js";
 import { fullRule, verdictReaders } from "./packed/verdict-rules.js";
 /**
@@ -382,6 +383,8 @@ function toCheckMatch(
     reviewedAt: rule.provenance.reviewedAt,
     confidence: confidenceOf(rule),
   };
+  const observation = unpatchedAfterEol(rule, asOf);
+  if (observation) match.unpatchedAfterEol = observation;
   if (endOfLifeMonth !== undefined) {
     match.datePrecision = "month";
   }

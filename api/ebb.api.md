@@ -357,6 +357,15 @@ export interface ResultMatch {
     reviewedAt: string;
     ruleId: string;
     sources: EvidenceSource[];
+    unpatchedAfterEol?: {
+        count: number;
+        observedAt: string;
+        source: string;
+        advisories: Array<{
+            id: string;
+            url: string;
+        }>;
+    };
 }
 
 // Warning: (ae-forgotten-export) The symbol "resultStatuses" needs to be exported by the entry point index.d.ts
