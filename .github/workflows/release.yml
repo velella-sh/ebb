@@ -306,7 +306,9 @@ jobs:
           tarball="velella-ebb-$VERSION.tgz"
           cd npm-release
           files=("$tarball" "$tarball.sha256" "size-and-scale-$VERSION.json")
-          if [[ "$VERSION" == 0.2.[78] ]]; then files+=("candidate-$TAG.json"); fi
+          if [[ "$VERSION" == 0.2.[789] || -f "candidate-$TAG.json" ]]; then
+            files+=("candidate-$TAG.json")
+          fi
           for file in "${files[@]}"; do
             gh attestation verify "$file" --bundle "$BUNDLE" \
               --repo "$GITHUB_REPOSITORY" --signer-workflow "$GITHUB_REPOSITORY/.github/workflows/release.yml" \

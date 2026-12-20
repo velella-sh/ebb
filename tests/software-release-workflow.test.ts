@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
@@ -36,6 +36,31 @@ test("the software release keeps GitHub, npm and the v0 tag on the same release 
   assert.equal(github.with.prerelease, "${{ needs.prepare.outputs.prerelease == 'true' }}");
   const alias = jobs.release.steps.find((step: { name?: string }) => step.name === "Update major tag (v0)");
   assert.equal(alias.if, "needs.prepare.outputs.prerelease == 'false'");
+});
+
+test("the release verifies every staged candidate report before publishing its signature", async () => {
+  const { jobs } = parse(await readFile(".github/workflows/release.yml", "utf8"));
+  const verify = jobs.attest.steps.find((step: { name?: string }) => step.name === "Verify the originating workflow");
+  const directory = await mkdtemp(join(tmpdir(), "ebb-candidate-"));
+  try {
+    await mkdir(join(directory, "npm-release"));
+    for (const version of ["0.2.9", "0.2.10"]) {
+      const report = `candidate-v${version}.json`;
+      await writeFile(join(directory, "npm-release", report), "{}");
+      const files = execFileSync(
+        "bash",
+        ["-e", "-c", verify.run.split("for file in")[0] + 'printf "%s\\n" "${files[@]}"'],
+        {
+          cwd: directory,
+          encoding: "utf8",
+          env: { ...process.env, VERSION: version, TAG: "v" + version },
+        },
+      );
+      assert.ok(files.split("\n").includes(report), `Missing provenance for ${report}`);
+    }
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
 });
 
 test("JSR uses the same assembled registries and modules as npm, including during recovery", async () => {
