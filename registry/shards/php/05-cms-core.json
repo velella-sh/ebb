@@ -1,0 +1,448 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "php",
+  "freshness": {
+    "maxReviewAgeDays": 90
+  },
+  "rules": [
+    {
+      "id": "php.drupal.end-of-life-8",
+      "ecosystem": "php",
+      "purl": "pkg:composer/drupal/core",
+      "vers": "vers:composer/>=8.0.0|<9.0.0-0",
+      "event": "end-of-life",
+      "title": "Drupal core 8 end of life",
+      "summary": "The Drupal core release schedule marks major 8 end-of-life on 2021-11-17.",
+      "severity": "high",
+      "deadline": "2021-11-17",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.drupal.org/about/core/policies/core-release-cycles/schedule"
+      },
+      "sources": [
+        {
+          "title": "Drupal core release schedule",
+          "url": "https://www.drupal.org/about/core/policies/core-release-cycles/schedule",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/7f0d51c54066d6c5b8520e62eadaa8aa6e5aa74f88d5a263d341c3a9c19ad165-89e2047450da6ac669e1b4ac53676cea9100bf68b10ac28ccb55fcb452740f21",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@29",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "php.drupal.end-of-life-9",
+      "ecosystem": "php",
+      "purl": "pkg:composer/drupal/core",
+      "vers": "vers:composer/>=9.0.0|<10.0.0-0",
+      "event": "end-of-life",
+      "title": "Drupal core 9 end of life",
+      "summary": "The Drupal core release schedule marks major 9 end-of-life on 2023-11-01.",
+      "severity": "high",
+      "deadline": "2023-11-01",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.drupal.org/about/core/policies/core-release-cycles/schedule"
+      },
+      "sources": [
+        {
+          "title": "Drupal core release schedule",
+          "url": "https://www.drupal.org/about/core/policies/core-release-cycles/schedule",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/7f0d51c54066d6c5b8520e62eadaa8aa6e5aa74f88d5a263d341c3a9c19ad165-89e2047450da6ac669e1b4ac53676cea9100bf68b10ac28ccb55fcb452740f21",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@29",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "php.magento.end-of-life-2.3",
+      "ecosystem": "php",
+      "purl": "pkg:github/magento/magento2",
+      "vers": "vers:semver/>=2.3.0|<2.4.0-0",
+      "event": "end-of-support",
+      "title": "Magento Open Source 2.3 end of support",
+      "summary": "The maintainer's documentation notice confirms that the 2.3 release line reached end of support and supplies no date.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/magento/devdocs/master/README.md",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/magento/devdocs/master/README.md"
+      },
+      "sources": [
+        {
+          "title": "Adobe Commerce and Magento Open Source 2.3 documentation notice",
+          "url": "https://raw.githubusercontent.com/magento/devdocs/master/README.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/22b251310ff7bd138405ac02b5c248454c529801428a9e7fdd17ab95c343cf69-2ecbbc590deb0f7abe42cd8f71fb51da7a200b73ed1daa1127a0e415f19d0aae",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@29",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "php.wordpress.end-of-life-4.1-4.6",
+      "ecosystem": "php",
+      "purl": "pkg:github/wordpress/wordpress-develop",
+      "vers": "vers:semver/>=4.1.0|<4.7.0-0",
+      "event": "end-of-life",
+      "title": "WordPress core 4.1–4.6 end of life",
+      "summary": "The WordPress Security Team ended courtesy security updates for the 4.1 through 4.6 release lines in July 2025.",
+      "severity": "high",
+      "deadline": "2025-07-31",
+      "endOfLifeMonth": "2025-07",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://make.wordpress.org/security/2025/06/18/security-updates-will-cease-for-wordpress-versions-4-1-through-4-6/"
+      },
+      "sources": [
+        {
+          "title": "WordPress 4.1 through 4.6 security update notice",
+          "url": "https://make.wordpress.org/security/2025/06/18/security-updates-will-cease-for-wordpress-versions-4-1-through-4-6/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/f707f8f5e3678587948a440ef4b147750d287921c1621c6e5eeff80899a791e7-b1f30b12a29be3eed21ef7a635e5f465530e9cc97836a44b0fa84ccd1f1535f9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@29",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@29"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    }
+  ]
+}

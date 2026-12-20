@@ -1,0 +1,726 @@
+{
+  "schemaVersion": "ebb.dev-tools-coverage.v1",
+  "measuredAt": "2026-12-20",
+  "commit": "cb0b2e3960983968f2cb42e85f3d9dc6d876f481",
+  "catalog": {
+    "source": "https://endoflife.date/api/v1/products/full",
+    "accessedAt": "2026-12-20",
+    "total": 490,
+    "mappedTargets": 12
+  },
+  "baseline": {
+    "commit": "cb0b2e3960983968f2cb42e85f3d9dc6d876f481",
+    "checks": [
+      {
+        "purl": "pkg:docker/library/drupal",
+        "version": "9.5.11",
+        "status": "end-of-life",
+        "date": "2023-11-01"
+      },
+      {
+        "purl": "pkg:docker/library/drupal",
+        "version": "10.6.0",
+        "status": "ok"
+      },
+      {
+        "purl": "pkg:composer/drupal/core",
+        "version": "9.5.11",
+        "status": "ok",
+        "coverage": "none"
+      },
+      {
+        "purl": "pkg:generic/helm-chart/bitnami/magento",
+        "version": "28.0.0",
+        "status": "deprecated",
+        "date": null
+      },
+      {
+        "purl": "pkg:github/magento/magento2",
+        "version": "2.3.7",
+        "status": "ok",
+        "coverage": "none"
+      }
+    ]
+  },
+  "items": [
+    {
+      "id": "unity",
+      "product": "Unity Editor",
+      "purl": "pkg:chocolatey/unity",
+      "disposition": "lifecycle",
+      "identity": {
+        "catalogId": "unity",
+        "identifiers": [
+          {
+            "type": "purl",
+            "id": "pkg:chocolatey/unity"
+          }
+        ]
+      },
+      "note": "Standard Unity LTS dates apply to Unity Editor. The 2021.3 rule uses the public Unity 6 launch date. Unity 6.0 and 6.3 preserve month precision. Unity 2022.3 and other editor streams have publication history here.",
+      "policySources": [
+        "https://unity.com/blog/unity-2021-long-term-support-extended",
+        "https://unity.com/releases/unity-6/support",
+        "https://docs.unity3d.com/2022.3/Documentation/Manual/WhatsNew2022LTS.html"
+      ],
+      "history": {
+        "source": "https://unity.com/releases/editor/archive",
+        "line": "2021.3",
+        "latest": "2021.3.45"
+      },
+      "checks": [
+        {
+          "version": "2021.3.45f1",
+          "status": "end-of-life",
+          "ruleId": "infrastructure.unity.end-of-life-2021.3",
+          "date": "2024-10-17"
+        },
+        {
+          "version": "6000.0.87f1",
+          "status": "end-of-life",
+          "ruleId": "infrastructure.unity.end-of-life-6000.0",
+          "date": "2026-10-31",
+          "precision": "month"
+        },
+        {
+          "version": "6000.3.31f1",
+          "status": "scheduled",
+          "ruleId": "infrastructure.unity.end-of-life-6000.3",
+          "date": "2027-12-31",
+          "precision": "month"
+        },
+        {
+          "version": "2022.3.62f1",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "godot",
+      "product": "Godot",
+      "purl": "pkg:github/godotengine/godot",
+      "disposition": "lifecycle",
+      "identity": {
+        "catalogId": "godot",
+        "identifiers": [
+          {
+            "type": "purl",
+            "id": "pkg:github/godotengine/godot"
+          },
+          {
+            "type": "cpe",
+            "id": "cpe:/a:godotengine:godot"
+          },
+          {
+            "type": "cpe",
+            "id": "cpe:2.3:a:godotengine:godot"
+          },
+          {
+            "type": "cpe",
+            "id": "cpe:/a:godotengine:godot_engine"
+          },
+          {
+            "type": "cpe",
+            "id": "cpe:2.3:a:godotengine:godot_engine"
+          }
+        ]
+      },
+      "note": "Godot's policy labels individual lines unsupported. The policy gives release months but does not date their retirement.",
+      "policySources": [
+        "https://docs.godotengine.org/en/stable/about/release_policy.html"
+      ],
+      "history": {
+        "source": "https://godotengine.org/download/archive/",
+        "line": "4.0",
+        "latest": "4.0.4"
+      },
+      "checks": [
+        {
+          "version": "4.0-stable",
+          "status": "end-of-life",
+          "ruleId": "infrastructure.godot.end-of-life-4.0",
+          "date": null
+        },
+        {
+          "version": "3.5.3-stable",
+          "status": "end-of-life",
+          "ruleId": "infrastructure.godot.end-of-life-3.5",
+          "date": null
+        },
+        {
+          "version": "4.6.0-stable",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "unreal-engine",
+      "product": "Unreal Engine",
+      "purl": "pkg:generic/unreal-engine",
+      "disposition": "release-history-only",
+      "identity": {
+        "catalogId": null,
+        "identifiers": []
+      },
+      "note": "Public Epic release notes establish 4.27 and reviewed Unreal Engine 5 lines. The public materials reviewed do not establish end-of-support dates per line or the full patch history.",
+      "policySources": [
+        "https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes"
+      ],
+      "history": {
+        "source": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-4.27-release-notes?application_version=4.27",
+        "line": "5.9",
+        "latest": "5.9"
+      },
+      "checks": [
+        {
+          "version": "5.9.0",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "ghc",
+      "product": "Glasgow Haskell Compiler",
+      "purl": "pkg:generic/ghc",
+      "disposition": "release-history-only",
+      "identity": {
+        "catalogId": "ghc",
+        "identifiers": []
+      },
+      "note": "GHC describes a minimum term for designated LTS branches. Its examples are planning illustrations. The checked download archive establishes versions without past retirement dates or a fixed date for GHC 9.14.",
+      "policySources": [
+        "https://www.haskell.org/ghc/blog/20250702-ghc-release-schedules.html",
+        "https://downloads.haskell.org/~ghc/"
+      ],
+      "history": {
+        "source": "https://downloads.haskell.org/~ghc/",
+        "line": "9.14",
+        "latest": "9.14.2"
+      },
+      "checks": [
+        {
+          "version": "9.14.1",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "r",
+      "product": "R",
+      "purl": "pkg:generic/r",
+      "disposition": "release-history-only",
+      "identity": {
+        "catalogId": null,
+        "identifiers": []
+      },
+      "note": "CRAN distinguishes stable and development releases. Its base-source archive does not establish a per-line retirement policy.",
+      "policySources": [
+        "https://cran.r-project.org/sources.html"
+      ],
+      "history": {
+        "source": "https://cran.r-project.org/src/base/R-2/",
+        "line": "4.6",
+        "latest": "4.6.2"
+      },
+      "checks": [
+        {
+          "version": "4.6.2",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "julia",
+      "product": "Julia",
+      "purl": "pkg:github/julialang/julia",
+      "disposition": "lifecycle",
+      "identity": {
+        "catalogId": "julia",
+        "identifiers": [
+          {
+            "type": "purl",
+            "id": "pkg:github/julialang/julia"
+          },
+          {
+            "type": "cpe",
+            "id": "cpe:2.3:a:julialang:julia"
+          }
+        ]
+      },
+      "note": "The Julia release manager explicitly declared Julia 1.6 unmaintained in the 1.11 announcement. The separate support page describes the current LTS and stable tracks.",
+      "policySources": [
+        "https://discourse.julialang.org/t/julia-v1-11-0-has-been-released-and-v1-10-is-now-lts/121064.json",
+        "https://julialang.org/downloads/support/"
+      ],
+      "history": {
+        "source": "https://julialang-s3.julialang.org/bin/versions.json",
+        "line": "1.6",
+        "latest": "1.6.7"
+      },
+      "checks": [
+        {
+          "version": "1.6.7",
+          "status": "end-of-life",
+          "ruleId": "infrastructure.julia.end-of-life-1.6",
+          "date": "2024-10-08"
+        },
+        {
+          "version": "1.10.14",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "lua",
+      "product": "Lua",
+      "purl": "pkg:generic/lua",
+      "disposition": "lifecycle",
+      "identity": {
+        "catalogId": "lua",
+        "identifiers": [
+          {
+            "type": "cpe",
+            "id": "cpe:/a:lua:lua"
+          },
+          {
+            "type": "cpe",
+            "id": "cpe:2.3:a:lua:lua"
+          }
+        ]
+      },
+      "note": "Lua closes named lines to further releases. Last-patch dates are publication history.",
+      "policySources": [
+        "https://www.lua.org/versions.html"
+      ],
+      "history": {
+        "source": "https://www.lua.org/ftp/",
+        "line": "5.4",
+        "latest": "5.4.9"
+      },
+      "checks": [
+        {
+          "version": "5.4.9",
+          "status": "end-of-life",
+          "ruleId": "infrastructure.lua.end-of-life-5.4",
+          "date": null
+        },
+        {
+          "version": "5.5.1",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "zig",
+      "product": "Zig",
+      "purl": "pkg:generic/zig",
+      "disposition": "release-history-only",
+      "identity": {
+        "catalogId": null,
+        "identifiers": []
+      },
+      "note": "Zig's structured download index establishes stable release versions. It does not assert a line support commitment.",
+      "policySources": [
+        "https://ziglang.org/download/"
+      ],
+      "history": {
+        "source": "https://ziglang.org/download/index.json",
+        "line": "0.15",
+        "latest": "0.15.2"
+      },
+      "checks": [
+        {
+          "version": "0.15.2",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "perl",
+      "product": "Perl",
+      "purl": "pkg:generic/perl",
+      "disposition": "lifecycle",
+      "identity": {
+        "catalogId": "perl",
+        "identifiers": [
+          {
+            "type": "purl",
+            "id": "pkg:apk/alpine/perl"
+          },
+          {
+            "type": "purl",
+            "id": "pkg:deb/debian/perl"
+          },
+          {
+            "type": "purl",
+            "id": "pkg:deb/debian/perl-base"
+          },
+          {
+            "type": "purl",
+            "id": "pkg:generic/perl"
+          },
+          {
+            "type": "purl",
+            "id": "pkg:github/perl/perl5"
+          },
+          {
+            "type": "cpe",
+            "id": "cpe:2.3:a:perl:perl"
+          },
+          {
+            "type": "cpe",
+            "id": "cpe:/a:perl:perl"
+          }
+        ]
+      },
+      "note": "The tagged Perl core policy marks stable lines older than 5.40 end-of-life. The 5.40 security-only line and odd development minors are outside that claim.",
+      "policySources": [
+        "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod"
+      ],
+      "history": {
+        "source": "https://github.com/Perl/perl5/tags",
+        "line": "5.38",
+        "latest": "5.38.5"
+      },
+      "checks": [
+        {
+          "version": "5.38.5",
+          "status": "end-of-life",
+          "ruleId": "infrastructure.perl.end-of-life-5.38",
+          "date": null
+        },
+        {
+          "version": "5.39.0",
+          "status": "ok"
+        },
+        {
+          "version": "5.40.0",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "wordpress",
+      "product": "WordPress core",
+      "purl": "pkg:github/wordpress/wordpress-develop",
+      "disposition": "lifecycle",
+      "identity": {
+        "catalogId": "wordpress",
+        "identifiers": [
+          {
+            "type": "purl",
+            "id": "pkg:docker/library/wordpress"
+          },
+          {
+            "type": "purl",
+            "id": "pkg:docker/bitnami/wordpress"
+          },
+          {
+            "type": "purl",
+            "id": "pkg:docker/bitnami/wordpress-nginx"
+          },
+          {
+            "type": "purl",
+            "id": "pkg:github/wordpress/wordpress-develop"
+          },
+          {
+            "type": "cpe",
+            "id": "cpe:2.3:a:wordpress:wordpress"
+          },
+          {
+            "type": "cpe",
+            "id": "cpe:/a:wordpress:wordpress"
+          }
+        ]
+      },
+      "note": "The Security Team stopped courtesy security backports for 4.1 through 4.6 in July 2025. WordPress distinguishes this from its latest-version official support policy.",
+      "policySources": [
+        "https://make.wordpress.org/security/2025/06/18/security-updates-will-cease-for-wordpress-versions-4-1-through-4-6/",
+        "https://wordpress.org/about/security/"
+      ],
+      "history": {
+        "source": "https://wordpress.org/download/releases/",
+        "line": "4.6",
+        "latest": "4.6.30"
+      },
+      "checks": [
+        {
+          "version": "4.6.30",
+          "status": "end-of-life",
+          "ruleId": "php.wordpress.end-of-life-4.1-4.6",
+          "date": "2025-07-31",
+          "precision": "month"
+        },
+        {
+          "version": "4.7.0",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "nixos",
+      "product": "NixOS stable channels",
+      "purl": "pkg:generic/nixos",
+      "disposition": "lifecycle",
+      "identity": {
+        "catalogId": "nixos",
+        "identifiers": [
+          {
+            "type": "cpe",
+            "id": "cpe:/o:nixos:nixos"
+          },
+          {
+            "type": "cpe",
+            "id": "cpe:2.3:o:nixos:nixos"
+          }
+        ]
+      },
+      "note": "NixOS release managers give dates for specific stable channels. NixOS YY.MM channel lifecycles apply independently of Nix.",
+      "policySources": [
+        "https://nixos.org/blog/announcements/2025/nixos-2511/",
+        "https://nixos.org/blog/announcements/2026/nixos-2611/"
+      ],
+      "history": {
+        "source": "https://github.com/NixOS/nixpkgs/tags",
+        "line": "25.05",
+        "latest": "25.05"
+      },
+      "checks": [
+        {
+          "version": "25.05.1",
+          "status": "end-of-life",
+          "ruleId": "infrastructure.nixos.end-of-life-25.05",
+          "date": "2025-12-31"
+        },
+        {
+          "version": "26.05.1",
+          "status": "scheduled",
+          "ruleId": "infrastructure.nixos.end-of-life-26.05",
+          "date": "2026-12-31"
+        },
+        {
+          "version": "27.05",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "nix",
+      "product": "Nix package manager",
+      "purl": "pkg:github/nixos/nix",
+      "disposition": "release-history-only",
+      "identity": {
+        "catalogId": "nix",
+        "identifiers": [
+          {
+            "type": "purl",
+            "id": "pkg:docker/nixos/nix"
+          },
+          {
+            "type": "purl",
+            "id": "pkg:github/NixOS/nix"
+          },
+          {
+            "type": "cpe",
+            "id": "cpe:2.3:a:nixos:nix"
+          }
+        ]
+      },
+      "note": "The package manager publishes versioned releases and manuals. No standalone end-of-support date was established from the reviewed sources.",
+      "policySources": [
+        "https://nix.dev/manual/nix",
+        "https://github.com/NixOS/nix/tags"
+      ],
+      "history": {
+        "source": "https://github.com/NixOS/nix/tags",
+        "line": "2.18",
+        "latest": "2.18.9"
+      },
+      "checks": [
+        {
+          "version": "2.18.0",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "bazel",
+      "product": "Bazel LTS",
+      "purl": "pkg:github/bazelbuild/bazel",
+      "disposition": "lifecycle",
+      "identity": {
+        "catalogId": "bazel",
+        "identifiers": [
+          {
+            "type": "purl",
+            "id": "pkg:github/bazelbuild/bazel"
+          },
+          {
+            "type": "purl",
+            "id": "pkg:oci/bazel?repository_url=cgr.dev/chainguard"
+          },
+          {
+            "type": "cpe",
+            "id": "cpe:/a:google:bazel"
+          },
+          {
+            "type": "cpe",
+            "id": "cpe:2.3:a:google:bazel"
+          }
+        ]
+      },
+      "note": "The upstream LTS matrix gives end-of-support months for 4 through 9. Rolling and release-candidate versions of the next major are outside the preceding line's claim.",
+      "policySources": [
+        "https://bazel.build/release"
+      ],
+      "history": {
+        "source": "https://github.com/bazelbuild/bazel/tags",
+        "line": "6.x",
+        "latest": "6.6.0"
+      },
+      "checks": [
+        {
+          "version": "6.6.0",
+          "status": "end-of-life",
+          "ruleId": "infrastructure.bazel.end-of-life-6",
+          "date": "2025-12-31",
+          "precision": "month"
+        },
+        {
+          "version": "7.7.3",
+          "status": "scheduled",
+          "ruleId": "infrastructure.bazel.end-of-life-7",
+          "date": "2026-12-31",
+          "precision": "month"
+        },
+        {
+          "version": "10.0.0-rc1",
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "id": "drupal",
+      "product": "Drupal core and Docker Official Image",
+      "purl": "pkg:composer/drupal/core",
+      "disposition": "lifecycle",
+      "identity": {
+        "catalogId": "drupal",
+        "identifiers": [
+          {
+            "type": "purl",
+            "id": "pkg:composer/drupal/core"
+          },
+          {
+            "type": "purl",
+            "id": "pkg:docker/bitnami/drupal"
+          },
+          {
+            "type": "purl",
+            "id": "pkg:docker/library/drupal"
+          },
+          {
+            "type": "purl",
+            "id": "pkg:github/drupal/core"
+          },
+          {
+            "type": "cpe",
+            "id": "cpe:2.3:a:drupal:drupal"
+          },
+          {
+            "type": "cpe",
+            "id": "cpe:/a:drupal:drupal"
+          }
+        ]
+      },
+      "note": "The core schedule dates Drupal 8 and 9 end-of-life. The baseline Docker image verdict ends Drupal 9 on the same day and has no finding for 10.6.",
+      "policySources": [
+        "https://www.drupal.org/about/core/policies/core-release-cycles/schedule",
+        "https://www.drupal.org/about/announcements/blog/drupal-9-is-end-of-life",
+        "https://github.com/docker-library/official-images/blob/master/library/drupal"
+      ],
+      "history": {
+        "source": "https://github.com/drupal/drupal/tags",
+        "line": "9.5",
+        "latest": "9.5.11"
+      },
+      "checks": [
+        {
+          "version": "9.5.11",
+          "status": "end-of-life",
+          "ruleId": "php.drupal.end-of-life-9",
+          "date": "2023-11-01"
+        },
+        {
+          "version": "10.6.0",
+          "status": "ok"
+        },
+        {
+          "version": "9.5.11",
+          "status": "end-of-life",
+          "ruleId": "container.drupal.eol-10.5-and-older",
+          "date": "2023-11-01",
+          "purl": "pkg:docker/library/drupal"
+        },
+        {
+          "version": "10.6.0",
+          "status": "ok",
+          "purl": "pkg:docker/library/drupal"
+        }
+      ]
+    },
+    {
+      "id": "magento",
+      "product": "Magento Open Source and Bitnami Helm chart",
+      "purl": "pkg:github/magento/magento2",
+      "disposition": "lifecycle",
+      "identity": {
+        "catalogId": "magento",
+        "identifiers": [
+          {
+            "type": "purl",
+            "id": "pkg:github/magento/magento2"
+          },
+          {
+            "type": "cpe",
+            "id": "cpe:/a:magento:magento"
+          },
+          {
+            "type": "cpe",
+            "id": "cpe:2.3:a:magento:magento"
+          }
+        ]
+      },
+      "note": "The maintainer confirms end of support for Magento Open Source 2.3. The Adobe Commerce subscription lifecycle is separate. The baseline Bitnami chart verdict is the packaging publisher's deprecation.",
+      "policySources": [
+        "https://raw.githubusercontent.com/magento/devdocs/master/README.md",
+        "https://experienceleague.adobe.com/en/docs/commerce-operations/release/planning/lifecycle-policy",
+        "https://artifacthub.io/packages/helm/bitnami/magento"
+      ],
+      "history": {
+        "source": "https://github.com/magento/magento2/tags",
+        "line": "2.3",
+        "latest": "2.3.7"
+      },
+      "checks": [
+        {
+          "version": "2.3.7-p4",
+          "status": "unsupported",
+          "ruleId": "php.magento.end-of-life-2.3",
+          "date": null
+        },
+        {
+          "version": "2.4.4",
+          "status": "ok"
+        },
+        {
+          "version": "28.0.0",
+          "status": "deprecated",
+          "ruleId": "kubernetes.helm-chart.bitnami.magento.deprecated",
+          "date": null,
+          "purl": "pkg:generic/helm-chart/bitnami/magento"
+        }
+      ]
+    }
+  ]
+}

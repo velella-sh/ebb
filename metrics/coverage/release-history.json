@@ -1,11 +1,11 @@
 {
   "schemaVersion": "ebb.release-history-coverage.v1",
   "measuredAt": "2026-12-20",
-  "commit": "19db820263b36b06882813c12a630e7b2a9768c1",
+  "commit": "f5233da93e8f0b390fdc066778317f55852d9ef4",
   "catalog": {
     "accessedAt": "2026-12-16",
     "total": 211,
-    "mapped": 47
+    "mapped": 52
   },
   "items": [
     {
@@ -311,11 +311,22 @@
     {
       "id": "drupal",
       "purls": [
+        "pkg:composer/drupal/core",
         "pkg:docker/library/drupal"
       ],
       "first": "1.0",
       "lines": 203,
+      "gap": "Drupal core repository tags include releases that predate both Composer and the Docker image. Availability in a specific distribution is separate.",
       "byPurl": [
+        {
+          "purl": "pkg:composer/drupal/core",
+          "ruleLines": 2,
+          "publicationOnly": 203,
+          "ruleOnly": [
+            "8.x",
+            "9.x"
+          ]
+        },
         {
           "purl": "pkg:docker/library/drupal",
           "ruleLines": 5,
@@ -697,7 +708,7 @@
       ],
       "first": "0.1.0",
       "lines": 17,
-      "gap": "The PowerShell project archive excludes Windows PowerShell 1–5.1.",
+      "gap": "The PowerShell project archive excludes Windows PowerShell 1\u20135.1.",
       "byPurl": [
         {
           "purl": "pkg:github/powershell/powershell",
@@ -1039,6 +1050,247 @@
           "purl": "pkg:docker/library/zookeeper",
           "ruleLines": 3,
           "publicationOnly": 11,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "bazel",
+      "purls": [
+        "pkg:github/bazelbuild/bazel"
+      ],
+      "first": "0.1.0",
+      "lines": 49,
+      "gap": "Release tags include stable Bazel versions. Lifecycle claims cover only the LTS majors in the official support matrix.",
+      "byPurl": [
+        {
+          "purl": "pkg:github/bazelbuild/bazel",
+          "ruleLines": 6,
+          "publicationOnly": 43,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "ghc",
+      "purls": [
+        "pkg:generic/ghc"
+      ],
+      "first": "0.29",
+      "lines": 38,
+      "gap": "Numbered release directories exclude dated snapshots and prereleases. The GHC LTS announcement gives a minimum support window and illustrative schedules without establishing historical retirement dates.",
+      "byPurl": [
+        {
+          "purl": "pkg:generic/ghc",
+          "ruleLines": 0,
+          "publicationOnly": 38,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "godot",
+      "purls": [
+        "pkg:github/godotengine/godot"
+      ],
+      "first": "1.0",
+      "lines": 20,
+      "gap": "Only stable releases in the official archive are listed. The release policy identifies unsupported lines without retirement dates.",
+      "byPurl": [
+        {
+          "purl": "pkg:github/godotengine/godot",
+          "ruleLines": 16,
+          "publicationOnly": 4,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "julia",
+      "purls": [
+        "pkg:github/julialang/julia"
+      ],
+      "first": "0.1.2",
+      "lines": 21,
+      "gap": "The binary index contributes stable versions. Lifecycle claims come from separate release team announcements.",
+      "byPurl": [
+        {
+          "purl": "pkg:github/julialang/julia",
+          "ruleLines": 1,
+          "publicationOnly": 20,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "lua",
+      "purls": [
+        "pkg:generic/lua"
+      ],
+      "first": "1.0",
+      "lines": 16,
+      "gap": "Stable source tarballs are listed. The version archive identifies retired lines but does not supply the date maintenance stopped.",
+      "byPurl": [
+        {
+          "purl": "pkg:generic/lua",
+          "ruleLines": 7,
+          "publicationOnly": 9,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "magento",
+      "purls": [
+        "pkg:github/magento/magento2"
+      ],
+      "first": "2.0.0",
+      "lines": 5,
+      "gap": "History covers stable Magento Open Source 2 base versions. Adobe Commerce entitlements, security patch suffixes, Magento 1, and Bitnami Helm chart versions have separate scope.",
+      "byPurl": [
+        {
+          "purl": "pkg:github/magento/magento2",
+          "ruleLines": 1,
+          "publicationOnly": 4,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "nix",
+      "purls": [
+        "pkg:github/nixos/nix"
+      ],
+      "first": "0.1",
+      "lines": 65,
+      "gap": "The Nix publisher tags establish releases. NixOS channel end-of-life dates apply to NixOS, and are independent of the standalone Nix package manager.",
+      "byPurl": [
+        {
+          "purl": "pkg:github/nixos/nix",
+          "ruleLines": 0,
+          "publicationOnly": 65,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "nixos",
+      "purls": [
+        "pkg:generic/nixos"
+      ],
+      "first": "15.09",
+      "lines": 23,
+      "gap": "Stable NixOS channel tags are YY.MM. Channel update build numbers and unstable branches are outside this history.",
+      "byPurl": [
+        {
+          "purl": "pkg:generic/nixos",
+          "ruleLines": 5,
+          "publicationOnly": 18,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "perl",
+      "purls": [
+        "pkg:generic/perl"
+      ],
+      "first": "5.10.0",
+      "lines": 18,
+      "gap": "Scope is the even-minor stable Perl 5 series from 5.6 onward. Odd development minors and legacy pre-5.6 numbering are excluded.",
+      "byPurl": [
+        {
+          "purl": "pkg:generic/perl",
+          "ruleLines": 17,
+          "publicationOnly": 3,
+          "ruleOnly": [
+            "5.6",
+            "5.8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "r",
+      "purls": [
+        "pkg:generic/r"
+      ],
+      "first": "2.0.0",
+      "lines": 30,
+      "gap": "CRAN distinguishes stable tarballs from prerelease snapshots. The source archive does not give defined end-of-support dates per release line.",
+      "byPurl": [
+        {
+          "purl": "pkg:generic/r",
+          "ruleLines": 0,
+          "publicationOnly": 30,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "unity",
+      "purls": [
+        "pkg:chocolatey/unity"
+      ],
+      "first": "2021.3.0",
+      "lines": 10,
+      "gap": "The editor archive lists Unity 6 final builds and the Unity release API covers the 2021.3 and 2022.3 LTS lines. History stores the numeric version before the final-build suffix. Standard support coverage and extended enterprise entitlements have separate scope.",
+      "byPurl": [
+        {
+          "purl": "pkg:chocolatey/unity",
+          "ruleLines": 3,
+          "publicationOnly": 7,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "unreal-engine",
+      "purls": [
+        "pkg:generic/unreal-engine"
+      ],
+      "first": "4.27",
+      "lines": 7,
+      "gap": "Epic\u2019s public release notes record these engine lines. They do not supply per-line support dates or a complete list of patch builds.",
+      "byPurl": [
+        {
+          "purl": "pkg:generic/unreal-engine",
+          "ruleLines": 0,
+          "publicationOnly": 7,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "wordpress",
+      "purls": [
+        "pkg:github/wordpress/wordpress-develop"
+      ],
+      "first": "1.0.2",
+      "lines": 55,
+      "gap": "Only numbered releases published by WordPress.org are recorded. The lifecycle claim covers the explicit end of courtesy backports, which are separate from the official support policy.",
+      "byPurl": [
+        {
+          "purl": "pkg:github/wordpress/wordpress-develop",
+          "ruleLines": 0,
+          "publicationOnly": 55,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "zig",
+      "purls": [
+        "pkg:generic/zig"
+      ],
+      "first": "0.1.1",
+      "lines": 17,
+      "gap": "The project download index includes release dates and artifacts. Stable publication history supplies no per-version support commitment.",
+      "byPurl": [
+        {
+          "purl": "pkg:generic/zig",
+          "ruleLines": 0,
+          "publicationOnly": 17,
           "ruleOnly": []
         }
       ]

@@ -2347,6 +2347,76 @@
       "purl": "pkg:composer/symfony/yaml",
       "version": "7.3.0-beta.1",
       "rules": []
+    },
+    {
+      "purl": "pkg:composer/drupal/core",
+      "version": "8.9.20",
+      "rules": ["php.drupal.end-of-life-8"]
+    },
+    {
+      "purl": "pkg:composer/drupal/core",
+      "version": "9.5.11",
+      "rules": ["php.drupal.end-of-life-9"]
+    },
+    {
+      "purl": "pkg:composer/drupal/core",
+      "version": "10.6.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/drupal/core",
+      "version": "8.0.0",
+      "rules": ["php.drupal.end-of-life-8"]
+    },
+    {
+      "purl": "pkg:composer/drupal/core",
+      "version": "9.0.0",
+      "rules": ["php.drupal.end-of-life-9"]
+    },
+    {
+      "purl": "pkg:github/magento/magento2",
+      "version": "2.3.7",
+      "rules": ["php.magento.end-of-life-2.3"]
+    },
+    {
+      "purl": "pkg:github/magento/magento2",
+      "version": "2.3.7-p4",
+      "rules": ["php.magento.end-of-life-2.3"]
+    },
+    {
+      "purl": "pkg:github/magento/magento2",
+      "version": "2.4.4",
+      "rules": []
+    },
+    {
+      "purl": "pkg:github/magento/magento2",
+      "version": "2.3.0",
+      "rules": ["php.magento.end-of-life-2.3"]
+    },
+    {
+      "purl": "pkg:github/wordpress/wordpress-develop",
+      "version": "4.1.42",
+      "rules": ["php.wordpress.end-of-life-4.1-4.6"]
+    },
+    {
+      "purl": "pkg:github/wordpress/wordpress-develop",
+      "version": "4.6.30",
+      "rules": ["php.wordpress.end-of-life-4.1-4.6"]
+    },
+    {
+      "purl": "pkg:github/wordpress/wordpress-develop",
+      "version": "4.7.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:github/wordpress/wordpress-develop",
+      "version": "7.2",
+      "rules": []
+    },
+    {
+      "purl": "pkg:github/wordpress/wordpress-develop",
+      "version": "4.1.0",
+      "rules": ["php.wordpress.end-of-life-4.1-4.6"]
     }
   ]
 }

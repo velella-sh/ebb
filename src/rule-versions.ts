@@ -49,8 +49,13 @@ export function releaseLineFromVers(vers: string): ReleaseLineBounds | undefined
   const scheme = versionScheme(parsed.scheme);
   if (scheme.compare(first.version, second.version) >= 0) return undefined;
 
-  const lower = numericParts(first.version);
-  const upper = numericParts(second.version);
+  // A stable-tag lower bound (Godot) and a minimum-prerelease upper bound
+  // still delimit the same numeric line when the scheme uses SemVer ordering.
+  const semver = parsed.scheme === "semver" || parsed.scheme === "composer";
+  const lowerVersion = semver && second.version.endsWith("-0") ? first.version.replace(/-stable$/, "") : first.version;
+  const upperVersion = semver ? second.version.replace(/-0$/, "") : second.version;
+  const lower = numericParts(lowerVersion);
+  const upper = numericParts(upperVersion);
   if (!lower || !upper) return undefined;
 
   const width = Math.max(lower.length, upper.length);
@@ -71,7 +76,7 @@ export function releaseLineFromVers(vers: string): ReleaseLineBounds | undefined
 
   if (index === 0) return { id: `${lowerParts[0]}.x`, lower: first.version, scheme: parsed.scheme };
   return {
-    id: lowerParts.slice(0, index + 1).join("."),
+    id: (parsed.scheme === "intdot" ? first.version.split(".") : lowerParts).slice(0, index + 1).join("."),
     lower: first.version,
     scheme: parsed.scheme,
   };
