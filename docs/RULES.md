@@ -66,7 +66,7 @@ A case says what the rule must judge: this purl, at this version, is matched by 
 ]
 ```
 
-`rules` lists every version rule that must match, and no other may. Symbol rules (a `usage` entry of kind `symbol`) are left out, because they judge a call in source code rather than a version.
+`rules` lists every version rule that must match, and no other may. Package cases exclude symbol rules. An explicit [browser extension symbol PURL](/identifiers/#browser-extensions) identifies the observed API, so its cases use the manifest version.
 
 ### 4. Run the checks
 

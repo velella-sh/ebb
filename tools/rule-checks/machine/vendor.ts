@@ -1,3 +1,4 @@
+import { extensionClaim } from "../../importers/browser-extensions.js";
 import { monthEnd } from "../../importers/managed-calendars.js";
 import { parsePurl } from "../../../src/purl.js";
 import { isIsoDate, type LifecycleEvent, type RegistryV2Rule } from "../../../src/registry.js";
@@ -422,6 +423,8 @@ export function documentedVendorSuccessor(
   today: string,
   captures: ReadonlyMap<string, Capture>,
 ) {
+  if (extensionClaim(rule, captures))
+    return rule.replacements?.some((target) => target.purl === purl && target.vers === range) ?? false;
   if (rule.event === "removed" && purl.startsWith("pkg:generic/kubernetes/") && range) {
     const guide = citedCapture(rule, KUBERNETES_DEPRECATION_GUIDE_URL, captures);
     const match = guide && kubernetesApiRemoval(rule, guide);
@@ -586,6 +589,7 @@ export function vendorClaim(
   captures: ReadonlyMap<string, Capture>,
 ): VendorClaim {
   const typed =
+    extensionClaim(rule, captures) ??
     kubernetesApiClaim(rule, captures) ??
     kubernetesFeatureGateClaim(rule, captures) ??
     angularSupportClaim(rule, captures) ??

@@ -187,7 +187,19 @@ export function isSourceUsageRule(rule: RegistryV2Rule): boolean {
 
 /** @internal Whether this rule can contribute to a component's own lifecycle verdict. */
 export function isComponentRule(rule: RegistryV2Rule): boolean {
-  return !isSourceUsageRule(rule) && (rule.usage === undefined || rule.usage.some(({ kind }) => kind !== "symbol"));
+  if (isSourceUsageRule(rule)) return false;
+  if (rule.usage === undefined || rule.usage.some(({ kind }) => kind !== "symbol")) return true;
+  return isBrowserSymbolRule(rule);
+}
+
+/** @internal A browser symbol PURL identifies an API usage directly. */
+export function isBrowserSymbolRule(rule: RegistryV2Rule): boolean {
+  const symbol = /^pkg:generic\/browser-extension\/(?:chrome|edge|firefox)\/symbol\/([^/]+)$/u.exec(rule.purl)?.[1];
+  return (
+    !!symbol &&
+    !!rule.usage?.length &&
+    rule.usage.every((matcher) => matcher.kind === "symbol" && !matcher.module && matcher.symbol === symbol)
+  );
 }
 
 export interface RegistryV2 {

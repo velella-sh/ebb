@@ -1,0 +1,631 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "infrastructure",
+  "rules": [
+    {
+      "id": "browser-extension.chrome.manifest-v2",
+      "purl": "pkg:generic/browser-extension/chrome/manifest",
+      "vers": "vers:intdot/2",
+      "replacement": "Manifest V3",
+      "replacements": [
+        {
+          "purl": "pkg:generic/browser-extension/chrome/manifest",
+          "name": "Manifest V3",
+          "kind": "upgrade",
+          "vers": "vers:intdot/3"
+        }
+      ],
+      "event": "removed",
+      "deadline": "2025-08-05",
+      "title": "Chrome 139 removed Manifest V2 support",
+      "summary": "Chrome 139 and later cannot run Manifest V2 extensions, including enterprise installations. The date marks the Chrome 139 stable release.",
+      "ecosystem": "infrastructure",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "Chrome Manifest V2 support timeline",
+          "url": "https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/711450c9490d83d1d87a9f6a494aaacb0abf1e21/importer-evidence/vendor-feeds/2026-12-20/585df77c2c5bc9796fc38795f5f94c732777c91e16a38502b1e74995e0e63e76-1504fca4ed3967103f36cdb9c4a3e5425ab08ee008002f12cf5c94598b8811d8",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Chrome 139 stable release notes",
+          "url": "https://developer.chrome.com/release-notes/139.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/711450c9490d83d1d87a9f6a494aaacb0abf1e21/importer-evidence/vendor-feeds/2026-12-20/6529a4cdc244e86f19506952181353daa2f63fcb7345715b5a56bf0913ddb0b5-8002b515f543299eb95600e22299ea53072ad40b9e28074e7405f80ed830a6b1",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The browser vendor publishes this extension policy."
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "method": "imported",
+        "importer": "browser-extensions",
+        "reviewer": "ebb-gates@34",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "browser-extension.edge-consumer.manifest-v2",
+      "purl": "pkg:generic/browser-extension/edge-consumer/manifest",
+      "vers": "vers:intdot/2",
+      "replacement": "Manifest V3",
+      "replacements": [
+        {
+          "purl": "pkg:generic/browser-extension/edge-consumer/manifest",
+          "name": "Manifest V3",
+          "kind": "upgrade",
+          "vers": "vers:intdot/3"
+        }
+      ],
+      "event": "end-of-support",
+      "endOfLifeMonth": "2026-11",
+      "title": "Microsoft Edge ended consumer support for Manifest V2",
+      "summary": "Microsoft lists November 2026 for the end of consumer support in Edge. Enterprise deployments follow a separate timeline.",
+      "ecosystem": "infrastructure",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "Microsoft Edge timeline for migrating to Manifest V3",
+          "url": "https://raw.githubusercontent.com/MicrosoftDocs/edge-developer/4f89c2e31cbbc2dc0c0ea0e6efc4b77fbc331eef/microsoft-edge/extensions/developer-guide/manifest-v3.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/MicrosoftDocs/edge-developer/4f89c2e31cbbc2dc0c0ea0e6efc4b77fbc331eef/microsoft-edge/extensions/developer-guide/manifest-v3.md",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The browser vendor publishes this extension policy."
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "method": "imported",
+        "importer": "browser-extensions",
+        "reviewer": "ebb-gates@34",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "browser-extension.chrome.browseraction",
+      "purl": "pkg:generic/browser-extension/chrome/symbol/chrome.browserAction",
+      "replacement": "chrome.action",
+      "replacements": [
+        {
+          "purl": "pkg:generic/browser-extension/chrome/symbol/chrome.action",
+          "name": "chrome.action",
+          "kind": "successor"
+        }
+      ],
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "javascript",
+          "symbol": "chrome.browserAction",
+          "shape": "reference",
+          "replacement": "chrome.action"
+        },
+        {
+          "kind": "symbol",
+          "language": "typescript",
+          "symbol": "chrome.browserAction",
+          "shape": "reference",
+          "replacement": "chrome.action"
+        }
+      ],
+      "vers": "vers:intdot/3",
+      "event": "removed",
+      "title": "Chrome Manifest V3 drops chrome.browserAction",
+      "summary": "Chrome restricts chrome.browserAction to Manifest V2. Manifest V3 uses the unified chrome.action API.",
+      "ecosystem": "infrastructure",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "Chrome browserAction availability",
+          "url": "https://developer.chrome.com/docs/extensions/mv2/reference/browserAction.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/711450c9490d83d1d87a9f6a494aaacb0abf1e21/importer-evidence/vendor-feeds/2026-12-20/0147a9384103e8cfb312496f1bf5e125f76aeccb058ec6bb8583c7a46ea1be40-723f70002352e18fb8379b9233e67230f28a7f19ca37d40340fa1566524bb73d",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Chrome migration to the action API",
+          "url": "https://developer.chrome.com/docs/extensions/develop/migrate/api-calls.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/711450c9490d83d1d87a9f6a494aaacb0abf1e21/importer-evidence/vendor-feeds/2026-12-20/f1eebcddadb6ad2e565a7b6817ab5cd969b16a04dd6be564035a5f2c5c6f17ce-3bda56c64239d247b253dbe5a8e342db9f28f61b817319e641a7a2771d7cce0c",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The browser vendor publishes this extension policy."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://developer.chrome.com/docs/extensions/mv2/reference/browserAction.md",
+        "checkedAt": "2026-12-20"
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "method": "imported",
+        "importer": "browser-extensions",
+        "reviewer": "ebb-gates@34",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "browser-extension.edge.browseraction",
+      "purl": "pkg:generic/browser-extension/edge/symbol/chrome.browserAction",
+      "replacement": "chrome.action",
+      "replacements": [
+        {
+          "purl": "pkg:generic/browser-extension/edge/symbol/chrome.action",
+          "name": "chrome.action",
+          "kind": "successor"
+        }
+      ],
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "javascript",
+          "symbol": "chrome.browserAction",
+          "shape": "reference",
+          "replacement": "chrome.action"
+        },
+        {
+          "kind": "symbol",
+          "language": "typescript",
+          "symbol": "chrome.browserAction",
+          "shape": "reference",
+          "replacement": "chrome.action"
+        }
+      ],
+      "vers": "vers:intdot/3",
+      "event": "removed",
+      "title": "Microsoft Edge Manifest V3 drops chrome.browserAction",
+      "summary": "Microsoft Edge restricts chrome.browserAction to Manifest V2. Manifest V3 uses the unified chrome.action API.",
+      "ecosystem": "infrastructure",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "Microsoft Edge supported extension APIs",
+          "url": "https://raw.githubusercontent.com/MicrosoftDocs/edge-developer/4f89c2e31cbbc2dc0c0ea0e6efc4b77fbc331eef/microsoft-edge/extensions/developer-guide/api-support.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/MicrosoftDocs/edge-developer/4f89c2e31cbbc2dc0c0ea0e6efc4b77fbc331eef/microsoft-edge/extensions/developer-guide/api-support.md",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Chrome migration to the action API",
+          "url": "https://developer.chrome.com/docs/extensions/develop/migrate/api-calls.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/711450c9490d83d1d87a9f6a494aaacb0abf1e21/importer-evidence/vendor-feeds/2026-12-20/f1eebcddadb6ad2e565a7b6817ab5cd969b16a04dd6be564035a5f2c5c6f17ce-3bda56c64239d247b253dbe5a8e342db9f28f61b817319e641a7a2771d7cce0c",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/MicrosoftDocs/edge-developer/4f89c2e31cbbc2dc0c0ea0e6efc4b77fbc331eef/microsoft-edge/extensions/developer-guide/api-support.md",
+        "checkedAt": "2026-12-20"
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "method": "imported",
+        "importer": "browser-extensions",
+        "reviewer": "ebb-gates@34",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "browser-extension.firefox.extension-geturl",
+      "purl": "pkg:generic/browser-extension/firefox/symbol/browser.extension.getURL",
+      "replacement": "browser.runtime.getURL",
+      "replacements": [
+        {
+          "purl": "pkg:generic/browser-extension/firefox/symbol/browser.runtime.getURL",
+          "name": "browser.runtime.getURL",
+          "kind": "successor"
+        }
+      ],
+      "usage": [
+        {
+          "kind": "symbol",
+          "language": "javascript",
+          "symbol": "browser.extension.getURL",
+          "shape": "call",
+          "replacement": "browser.runtime.getURL"
+        },
+        {
+          "kind": "symbol",
+          "language": "typescript",
+          "symbol": "browser.extension.getURL",
+          "shape": "call",
+          "replacement": "browser.runtime.getURL"
+        }
+      ],
+      "vers": "vers:intdot/2|3",
+      "event": "deprecated",
+      "title": "Firefox extension.getURL is deprecated",
+      "summary": "Mozilla marks browser.extension.getURL as deprecated and directs extensions to browser.runtime.getURL.",
+      "ecosystem": "infrastructure",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "Mozilla extension.getURL deprecation",
+          "url": "https://raw.githubusercontent.com/mdn/content/1423d75af3a0c074689bcc2fc39b48650f7ae7c4/files/en-us/mozilla/add-ons/webextensions/api/extension/geturl/index.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/mdn/content/1423d75af3a0c074689bcc2fc39b48650f7ae7c4/files/en-us/mozilla/add-ons/webextensions/api/extension/geturl/index.md",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The browser vendor publishes this extension policy."
+      },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/mdn/content/1423d75af3a0c074689bcc2fc39b48650f7ae7c4/files/en-us/mozilla/add-ons/webextensions/api/extension/geturl/index.md",
+        "checkedAt": "2026-12-20"
+      },
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "method": "imported",
+        "importer": "browser-extensions",
+        "reviewer": "ebb-gates@34",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    }
+  ]
+}
