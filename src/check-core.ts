@@ -23,7 +23,7 @@ import {
   type ResultStatus,
 } from "./result.js";
 import { getCompiledVers } from "./vers/compile.js";
-import { checkUnmaintained, loadedUnmaintained, type UnmaintainedEvidence } from "./data/unmaintained.js";
+import { checkUnmaintained, loadedUnmaintained, type UnmaintainedEvidence } from "./data-update/unmaintained.js";
 import { VersError, versContains } from "./vers.js";
 
 /** Thrown when a product name is unknown or matches more than one package. */

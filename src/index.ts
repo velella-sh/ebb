@@ -18,7 +18,7 @@ import { setNodeLoaderProvider } from "./data/load.js";
 // Connect active data resolver to the data loader subsystem in Node
 setNodeLoaderProvider(getActiveDataSync);
 
-export type { UnmaintainedEvidence } from "./data/unmaintained.js";
+export type { UnmaintainedEvidence } from "./data-update/unmaintained.js";
 export type { CheckEvent, CheckMatch, CheckOptions, CheckResult, CheckStatus, VersionlessCheckResult };
 
 export {

@@ -1,7 +1,7 @@
 import type { RegistryV2Rule } from "../registry.js";
 import type { DataLoader } from "../data/loader.js";
 
-import type { UnmaintainedPackage } from "../data/unmaintained.js";
+import type { UnmaintainedPackage } from "../data-update/unmaintained.js";
 
 type VerdictReader = (ecosystem: string) =>
   | {

@@ -4,7 +4,11 @@ import { pathToFileURL } from "node:url";
 import { parseArgs } from "node:util";
 import { purlIdentity } from "../../src/purl.js";
 import { isIsoDate, type RegistryV2, validateRegistryV2 } from "../../src/registry.js";
-import { publicationAge, type UnmaintainedEvidence, type UnmaintainedPackage } from "../../src/data/unmaintained.js";
+import {
+  publicationAge,
+  type UnmaintainedEvidence,
+  type UnmaintainedPackage,
+} from "../../src/data-update/unmaintained.js";
 import { writeRegistry } from "../build/registry-shards.js";
 import type { AliasEntry } from "../purl/purl-aliases-endoflife.js";
 import { abandonmentOf } from "./packagist-list.js";

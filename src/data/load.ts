@@ -10,7 +10,7 @@ import { BUNDLED_ECOSYSTEMS } from "./ecosystems.js";
 import type { DataLoader } from "./loader.js";
 import { validateRegistryV2 } from "./../registry.js";
 import type { RegistryV2Rule } from "./../registry.js";
-import { loadedUnmaintained } from "./unmaintained.js";
+import { loadedUnmaintained } from "../data-update/unmaintained.js";
 import { parsePurl } from "./../purl.js";
 import { compileRulesVers } from "./../vers/compile.js";
 

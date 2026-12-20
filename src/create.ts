@@ -42,7 +42,7 @@ import {
   loadedUnmaintained,
   type UnmaintainedEvidence,
   type UnmaintainedPackage,
-} from "./data/unmaintained.js";
+} from "./data-update/unmaintained.js";
 import { compileRulesVers } from "./vers/compile.js";
 
 /** Preloaded ecosystem data accepted by createEbb. */

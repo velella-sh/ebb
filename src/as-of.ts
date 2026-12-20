@@ -1,4 +1,4 @@
-import { checkUnmaintained } from "./data/unmaintained.js";
+import { checkUnmaintained } from "./data-update/unmaintained.js";
 /**
  * `asOf(date)`: scoped client to evaluate lifecycle rules as of a past or future calendar date.
  * Replays rules observed on or before `date`, and judges scheduled events relative to `date`.

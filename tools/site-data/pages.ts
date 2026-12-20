@@ -6,7 +6,7 @@ import { build } from "esbuild";
 import type { ReleaseLogEntry } from "../../src/data-release-log.js";
 import { isComponentRule, type RegistryV2, type RegistryV2Rule } from "../../src/registry.js";
 import { registeredRuleAlias } from "../../src/purl-alias.js";
-import { visibleUnmaintained, type UnmaintainedEvidence } from "../../src/data/unmaintained.js";
+import { visibleUnmaintained, type UnmaintainedEvidence } from "../../src/data-update/unmaintained.js";
 import { releaseLineFromVers } from "../../src/rule-versions.js";
 import { comparisonPages, supportRules } from "./comparisons.js";
 import type { ComponentRecord } from "./components.js";

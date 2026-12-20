@@ -2,7 +2,7 @@ import { EbbError } from "../errors.js";
 import { decodeRegistryRule } from "./compact-registry.js";
 import { closeSync, openSync, readFileSync, readSync } from "node:fs";
 import type { RegistryV2Rule } from "../registry.js";
-import type { UnmaintainedPackage } from "../data/unmaintained.js";
+import type { UnmaintainedPackage } from "../data-update/unmaintained.js";
 import { ruleEvidence } from "./verdict-rules.js";
 
 export type VerdictRule = Pick<

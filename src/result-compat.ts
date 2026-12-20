@@ -7,7 +7,7 @@ import { checkCandidates, orderMatches } from "./check.js";
 import { BUNDLED_ECOSYSTEMS } from "./data-bundle.js";
 import { type ActiveData, getActiveDataSync } from "./data-source.js";
 import type { ReplacementItem } from "./domain.js";
-import { checkUnmaintained, type UnmaintainedEvidence } from "./data/unmaintained.js";
+import { checkUnmaintained, type UnmaintainedEvidence } from "./data-update/unmaintained.js";
 import { EbbError } from "./errors.js";
 import type { LookupFinding, LookupResult } from "./lookup.js";
 import { genericRuleAlias } from "./purl-alias.js";
