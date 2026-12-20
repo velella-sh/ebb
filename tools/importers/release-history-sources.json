@@ -53,6 +53,16 @@
     ],
     "gap": "AngularJS is a separate product. The Angular npm package begins with major version 2."
   },
+  "angularjs": {
+    "captures": [
+      {
+        "file": "angularjs.tags",
+        "git": "angular/angular.js",
+        "pattern": "^v?(\\d+(?:\\.\\d+){1,3})$"
+      }
+    ],
+    "gap": "Official AngularJS release tags include versions that predate the official npm distribution under angular."
+  },
   "apache-couchdb": {
     "captures": [
       {
@@ -540,6 +550,16 @@
         "pattern": "^v(\\d+\\.\\d+\\.\\d+(?:\\.RELEASE)?)$"
       }
     ]
+  },
+  "spring-framework": {
+    "captures": [
+      {
+        "file": "spring-framework.tags",
+        "git": "spring-projects/spring-framework",
+        "pattern": "^v(\\d+(?:\\.\\d+){1,3}(?:\\.RELEASE)?)$"
+      }
+    ],
+    "gap": "The Spring Framework repository tags describe releases of the framework and its co-versioned modules. Previews and milestones are excluded."
   },
   "terraform": {
     "captures": [

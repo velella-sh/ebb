@@ -1397,6 +1397,956 @@
       "purl": "pkg:composer/2amigos/yii2-editable-widget",
       "version": "1.1.1",
       "rules": ["php.package.2amigos.yii2-editable-widget.abandoned"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/auth",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.auth.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/auth",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/broadcasting",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.broadcasting.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/broadcasting",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/bus",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.bus.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/bus",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/cache",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.cache.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/cache",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/collections",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.collections.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/collections",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/config",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.config.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/config",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/console",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.console.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/console",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/container",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.container.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/container",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/contracts",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.contracts.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/contracts",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/cookie",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.cookie.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/cookie",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/database",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.database.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/database",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/encryption",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.encryption.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/encryption",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/events",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.events.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/events",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/filesystem",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.filesystem.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/filesystem",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/hashing",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.hashing.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/hashing",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/http",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.http.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/http",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/log",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.log.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/log",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/macroable",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.macroable.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/macroable",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/mail",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.mail.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/mail",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/notifications",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.notifications.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/notifications",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/pagination",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.pagination.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/pagination",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/pipeline",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.pipeline.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/pipeline",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/queue",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.queue.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/queue",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/redis",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.redis.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/redis",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/routing",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.routing.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/routing",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/session",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.session.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/session",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/support",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.support.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/support",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/testing",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.testing.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/testing",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/translation",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.translation.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/translation",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/validation",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.validation.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/validation",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/illuminate/view",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.illuminate.view.8.support"]
+    },
+    {
+      "purl": "pkg:composer/illuminate/view",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/laravel/framework",
+      "version": "8.83.0",
+      "rules": ["php.framework.laravel.laravel.framework.8.support"]
+    },
+    {
+      "purl": "pkg:composer/laravel/framework",
+      "version": "9.0.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/asset-mapper",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.asset-mapper.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/asset-mapper",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/asset",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.asset.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/asset",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/browser-kit",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.browser-kit.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/browser-kit",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/cache",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.cache.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/cache",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/clock",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.clock.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/clock",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/config",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.config.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/config",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/console",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.console.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/console",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/css-selector",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.css-selector.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/css-selector",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/debug-bundle",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.debug-bundle.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/debug-bundle",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/dependency-injection",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.dependency-injection.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/dependency-injection",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/doctrine-bridge",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.doctrine-bridge.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/doctrine-bridge",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/dom-crawler",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.dom-crawler.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/dom-crawler",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/dotenv",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.dotenv.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/dotenv",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/emoji",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.emoji.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/emoji",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/error-handler",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.error-handler.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/error-handler",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/event-dispatcher",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.event-dispatcher.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/event-dispatcher",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/expression-language",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.expression-language.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/expression-language",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/filesystem",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.filesystem.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/filesystem",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/finder",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.finder.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/finder",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/form",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.form.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/form",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/framework-bundle",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.framework-bundle.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/framework-bundle",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/http-client",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.http-client.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/http-client",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/http-foundation",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.http-foundation.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/http-foundation",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/http-kernel",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.http-kernel.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/http-kernel",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/intl",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.intl.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/intl",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/ldap",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.ldap.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/ldap",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/lock",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.lock.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/lock",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/mailer",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.mailer.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/mailer",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/messenger",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.messenger.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/messenger",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/mime",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.mime.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/mime",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/monolog-bridge",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.monolog-bridge.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/monolog-bridge",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/notifier",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.notifier.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/notifier",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/options-resolver",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.options-resolver.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/options-resolver",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/password-hasher",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.password-hasher.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/password-hasher",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/process",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.process.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/process",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/property-access",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.property-access.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/property-access",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/property-info",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.property-info.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/property-info",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/rate-limiter",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.rate-limiter.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/rate-limiter",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/remote-event",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.remote-event.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/remote-event",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/routing",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.routing.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/routing",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/scheduler",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.scheduler.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/scheduler",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/security-bundle",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.security-bundle.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/security-bundle",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/security-core",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.security-core.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/security-core",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/security-csrf",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.security-csrf.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/security-csrf",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/security-http",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.security-http.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/security-http",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/semaphore",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.semaphore.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/semaphore",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/serializer",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.serializer.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/serializer",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/stopwatch",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.stopwatch.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/stopwatch",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/string",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.string.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/string",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.symfony.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/symfony",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/translation",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.translation.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/translation",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/twig-bridge",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.twig-bridge.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/twig-bridge",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/twig-bundle",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.twig-bundle.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/twig-bundle",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/type-info",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.type-info.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/type-info",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/uid",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.uid.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/uid",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/validator",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.validator.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/validator",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/var-dumper",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.var-dumper.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/var-dumper",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/var-exporter",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.var-exporter.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/var-exporter",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/web-link",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.web-link.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/web-link",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/web-profiler-bundle",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.web-profiler-bundle.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/web-profiler-bundle",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/webhook",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.webhook.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/webhook",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/workflow",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.workflow.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/workflow",
+      "version": "7.3.0-beta.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:composer/symfony/yaml",
+      "version": "7.2.9",
+      "rules": ["php.framework.symfony.symfony.yaml.7.2.support"]
+    },
+    {
+      "purl": "pkg:composer/symfony/yaml",
+      "version": "7.3.0-beta.1",
+      "rules": []
     }
   ]
 }

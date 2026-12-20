@@ -388,6 +388,486 @@
     { "purl": "pkg:generic/azul-zulu", "version": "21.0.1", "rules": ["java.jvm.zulu.21"] },
     { "purl": "pkg:generic/azul-zulu", "version": "25.0.1", "rules": ["java.jvm.zulu.25"] },
     { "purl": "pkg:generic/azul-zulu", "version": "27.0.1", "rules": ["java.jvm.zulu.27"] },
-    { "purl": "pkg:generic/azul-zulu", "version": "8.0.1", "rules": ["java.jvm.zulu.8"] }
+    { "purl": "pkg:generic/azul-zulu", "version": "8.0.1", "rules": ["java.jvm.zulu.8"] },
+    {
+      "purl": "pkg:maven/org.springframework/spring-aop",
+      "version": "5.3.39",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-aop.5.3.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-aop",
+      "version": "5.4.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-aop",
+      "version": "6.0.23",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-aop.6.0.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-aop",
+      "version": "6.1.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-aspects",
+      "version": "5.3.39",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-aspects.5.3.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-aspects",
+      "version": "5.4.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-aspects",
+      "version": "6.0.23",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-aspects.6.0.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-aspects",
+      "version": "6.1.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-beans",
+      "version": "5.3.39",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-beans.5.3.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-beans",
+      "version": "5.4.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-beans",
+      "version": "6.0.23",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-beans.6.0.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-beans",
+      "version": "6.1.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-context-indexer",
+      "version": "5.3.39",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-context-indexer.5.3.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-context-indexer",
+      "version": "5.4.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-context-indexer",
+      "version": "6.0.23",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-context-indexer.6.0.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-context-indexer",
+      "version": "6.1.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-context-support",
+      "version": "5.3.39",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-context-support.5.3.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-context-support",
+      "version": "5.4.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-context-support",
+      "version": "6.0.23",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-context-support.6.0.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-context-support",
+      "version": "6.1.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-context",
+      "version": "5.3.39",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-context.5.3.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-context",
+      "version": "5.4.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-context",
+      "version": "6.0.23",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-context.6.0.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-context",
+      "version": "6.1.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-core-test",
+      "version": "6.0.23",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-core-test.6.0.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-core-test",
+      "version": "6.1.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-core",
+      "version": "5.3.39",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-core.5.3.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-core",
+      "version": "5.4.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-core",
+      "version": "6.0.23",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-core.6.0.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-core",
+      "version": "6.1.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-expression",
+      "version": "5.3.39",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-expression.5.3.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-expression",
+      "version": "5.4.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-expression",
+      "version": "6.0.23",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-expression.6.0.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-expression",
+      "version": "6.1.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-instrument",
+      "version": "5.3.39",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-instrument.5.3.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-instrument",
+      "version": "5.4.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-instrument",
+      "version": "6.0.23",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-instrument.6.0.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-instrument",
+      "version": "6.1.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-jcl",
+      "version": "5.3.39",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-jcl.5.3.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-jcl",
+      "version": "5.4.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-jcl",
+      "version": "6.0.23",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-jcl.6.0.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-jcl",
+      "version": "6.1.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-jdbc",
+      "version": "5.3.39",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-jdbc.5.3.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-jdbc",
+      "version": "5.4.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-jdbc",
+      "version": "6.0.23",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-jdbc.6.0.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-jdbc",
+      "version": "6.1.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-jms",
+      "version": "5.3.39",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-jms.5.3.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-jms",
+      "version": "5.4.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-jms",
+      "version": "6.0.23",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-jms.6.0.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-jms",
+      "version": "6.1.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-messaging",
+      "version": "5.3.39",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-messaging.5.3.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-messaging",
+      "version": "5.4.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-messaging",
+      "version": "6.0.23",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-messaging.6.0.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-messaging",
+      "version": "6.1.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-orm",
+      "version": "5.3.39",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-orm.5.3.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-orm",
+      "version": "5.4.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-orm",
+      "version": "6.0.23",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-orm.6.0.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-orm",
+      "version": "6.1.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-oxm",
+      "version": "5.3.39",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-oxm.5.3.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-oxm",
+      "version": "5.4.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-oxm",
+      "version": "6.0.23",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-oxm.6.0.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-oxm",
+      "version": "6.1.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-r2dbc",
+      "version": "5.3.39",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-r2dbc.5.3.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-r2dbc",
+      "version": "5.4.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-r2dbc",
+      "version": "6.0.23",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-r2dbc.6.0.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-r2dbc",
+      "version": "6.1.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-test",
+      "version": "5.3.39",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-test.5.3.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-test",
+      "version": "5.4.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-test",
+      "version": "6.0.23",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-test.6.0.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-test",
+      "version": "6.1.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-tx",
+      "version": "5.3.39",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-tx.5.3.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-tx",
+      "version": "5.4.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-tx",
+      "version": "6.0.23",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-tx.6.0.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-tx",
+      "version": "6.1.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-web",
+      "version": "5.3.39",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-web.5.3.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-web",
+      "version": "5.4.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-web",
+      "version": "6.0.23",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-web.6.0.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-web",
+      "version": "6.1.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-webflux",
+      "version": "5.3.39",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-webflux.5.3.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-webflux",
+      "version": "5.4.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-webflux",
+      "version": "6.0.23",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-webflux.6.0.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-webflux",
+      "version": "6.1.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-webmvc",
+      "version": "5.3.39",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-webmvc.5.3.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-webmvc",
+      "version": "5.4.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-webmvc",
+      "version": "6.0.23",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-webmvc.6.0.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-webmvc",
+      "version": "6.1.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-websocket",
+      "version": "5.3.39",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-websocket.5.3.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-websocket",
+      "version": "5.4.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-websocket",
+      "version": "6.0.23",
+      "rules": ["java.framework.spring-framework.org.springframework.spring-websocket.6.0.support"]
+    },
+    {
+      "purl": "pkg:maven/org.springframework/spring-websocket",
+      "version": "6.1.0-M1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-arc",
+      "version": "3.8.6.1",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-arc.3.8.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-arc",
+      "version": "3.9.0.CR1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.8.6.1",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-core.3.8.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "version": "3.9.0.CR1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-vertx",
+      "version": "3.8.6.1",
+      "rules": ["java.framework.quarkus.io.quarkus.quarkus-vertx.3.8.support"]
+    },
+    {
+      "purl": "pkg:maven/io.quarkus/quarkus-vertx",
+      "version": "3.9.0.CR1",
+      "rules": []
+    }
   ]
 }

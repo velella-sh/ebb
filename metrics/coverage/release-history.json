@@ -1,11 +1,11 @@
 {
   "schemaVersion": "ebb.release-history-coverage.v1",
   "measuredAt": "2026-12-20",
-  "commit": "1f39028da927596a867914cc849c26f4ce66b2f0",
+  "commit": "19db820263b36b06882813c12a630e7b2a9768c1",
   "catalog": {
     "accessedAt": "2026-12-16",
     "total": 211,
-    "mapped": 45
+    "mapped": 47
   },
   "items": [
     {
@@ -55,6 +55,23 @@
           "purl": "pkg:npm/%40angular/core",
           "ruleLines": 0,
           "publicationOnly": 20,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "angularjs",
+      "purls": [
+        "pkg:npm/angular"
+      ],
+      "first": "0.9.0",
+      "lines": 11,
+      "gap": "Official AngularJS release tags include versions that predate the official npm distribution under angular.",
+      "byPurl": [
+        {
+          "purl": "pkg:npm/angular",
+          "ruleLines": 0,
+          "publicationOnly": 11,
           "ruleOnly": []
         }
       ]
@@ -850,6 +867,114 @@
             "2.x",
             "3.x"
           ]
+        }
+      ]
+    },
+    {
+      "id": "spring-framework",
+      "purls": [
+        "pkg:maven/org.springframework/spring-aop",
+        "pkg:maven/org.springframework/spring-beans",
+        "pkg:maven/org.springframework/spring-context",
+        "pkg:maven/org.springframework/spring-core",
+        "pkg:maven/org.springframework/spring-expression",
+        "pkg:maven/org.springframework/spring-jdbc",
+        "pkg:maven/org.springframework/spring-jms",
+        "pkg:maven/org.springframework/spring-messaging",
+        "pkg:maven/org.springframework/spring-orm",
+        "pkg:maven/org.springframework/spring-oxm",
+        "pkg:maven/org.springframework/spring-tx",
+        "pkg:maven/org.springframework/spring-web",
+        "pkg:maven/org.springframework/spring-webmvc",
+        "pkg:maven/org.springframework/spring-websocket"
+      ],
+      "first": "3.0.0.RELEASE",
+      "lines": 16,
+      "gap": "The Spring Framework repository tags describe releases of the framework and its co-versioned modules. Previews and milestones are excluded.",
+      "byPurl": [
+        {
+          "purl": "pkg:maven/org.springframework/spring-aop",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-beans",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-context",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-core",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-expression",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-jdbc",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-jms",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-messaging",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-orm",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-oxm",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-tx",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-web",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-webmvc",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
+        },
+        {
+          "purl": "pkg:maven/org.springframework/spring-websocket",
+          "ruleLines": 0,
+          "publicationOnly": 16,
+          "ruleOnly": []
         }
       ]
     },

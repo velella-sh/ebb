@@ -8626,6 +8626,2934 @@
         "note": "The maintainer publishes the lifecycle of this distribution or tool."
       },
       "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-aop.5.3.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-aop",
+      "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-aop 5.3 open-source support ended",
+      "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 5.3.39 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "5.3",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-aop.6.0.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-aop",
+      "vers": "vers:maven/>=6.0.0|<6.1.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-aop 6.0 open-source support ended",
+      "summary": "Spring Framework 6.0 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 6.0.23 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/6.0.23/spring-framework-bom-6.0.23.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/588d030e88f727fb0b93e465ebf5375b7f9d855e76bd7620a7236832eec7a78f-f30261b5f07303d4d27a0fe6e9b7645b888abc55508390d1a14931e3145da4e2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "6.0",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-aspects.5.3.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-aspects",
+      "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-aspects 5.3 open-source support ended",
+      "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 5.3.39 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "5.3",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-aspects.6.0.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-aspects",
+      "vers": "vers:maven/>=6.0.0|<6.1.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-aspects 6.0 open-source support ended",
+      "summary": "Spring Framework 6.0 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 6.0.23 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/6.0.23/spring-framework-bom-6.0.23.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/588d030e88f727fb0b93e465ebf5375b7f9d855e76bd7620a7236832eec7a78f-f30261b5f07303d4d27a0fe6e9b7645b888abc55508390d1a14931e3145da4e2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "6.0",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-beans.5.3.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-beans",
+      "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-beans 5.3 open-source support ended",
+      "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 5.3.39 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "5.3",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-beans.6.0.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-beans",
+      "vers": "vers:maven/>=6.0.0|<6.1.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-beans 6.0 open-source support ended",
+      "summary": "Spring Framework 6.0 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 6.0.23 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/6.0.23/spring-framework-bom-6.0.23.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/588d030e88f727fb0b93e465ebf5375b7f9d855e76bd7620a7236832eec7a78f-f30261b5f07303d4d27a0fe6e9b7645b888abc55508390d1a14931e3145da4e2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "6.0",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-context-indexer.5.3.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-context-indexer",
+      "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-context-indexer 5.3 open-source support ended",
+      "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 5.3.39 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "5.3",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-context-indexer.6.0.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-context-indexer",
+      "vers": "vers:maven/>=6.0.0|<6.1.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-context-indexer 6.0 open-source support ended",
+      "summary": "Spring Framework 6.0 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 6.0.23 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/6.0.23/spring-framework-bom-6.0.23.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/588d030e88f727fb0b93e465ebf5375b7f9d855e76bd7620a7236832eec7a78f-f30261b5f07303d4d27a0fe6e9b7645b888abc55508390d1a14931e3145da4e2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "6.0",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-context-support.5.3.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-context-support",
+      "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-context-support 5.3 open-source support ended",
+      "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 5.3.39 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "5.3",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-context-support.6.0.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-context-support",
+      "vers": "vers:maven/>=6.0.0|<6.1.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-context-support 6.0 open-source support ended",
+      "summary": "Spring Framework 6.0 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 6.0.23 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/6.0.23/spring-framework-bom-6.0.23.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/588d030e88f727fb0b93e465ebf5375b7f9d855e76bd7620a7236832eec7a78f-f30261b5f07303d4d27a0fe6e9b7645b888abc55508390d1a14931e3145da4e2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "6.0",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-context.5.3.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-context",
+      "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-context 5.3 open-source support ended",
+      "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 5.3.39 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "5.3",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-context.6.0.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-context",
+      "vers": "vers:maven/>=6.0.0|<6.1.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-context 6.0 open-source support ended",
+      "summary": "Spring Framework 6.0 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 6.0.23 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/6.0.23/spring-framework-bom-6.0.23.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/588d030e88f727fb0b93e465ebf5375b7f9d855e76bd7620a7236832eec7a78f-f30261b5f07303d4d27a0fe6e9b7645b888abc55508390d1a14931e3145da4e2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "6.0",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-core-test.6.0.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-core-test",
+      "vers": "vers:maven/>=6.0.0|<6.1.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-core-test 6.0 open-source support ended",
+      "summary": "Spring Framework 6.0 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 6.0.23 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/6.0.23/spring-framework-bom-6.0.23.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/588d030e88f727fb0b93e465ebf5375b7f9d855e76bd7620a7236832eec7a78f-f30261b5f07303d4d27a0fe6e9b7645b888abc55508390d1a14931e3145da4e2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "6.0",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-core.5.3.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-core",
+      "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-core 5.3 open-source support ended",
+      "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 5.3.39 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "5.3",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-core.6.0.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-core",
+      "vers": "vers:maven/>=6.0.0|<6.1.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-core 6.0 open-source support ended",
+      "summary": "Spring Framework 6.0 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 6.0.23 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/6.0.23/spring-framework-bom-6.0.23.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/588d030e88f727fb0b93e465ebf5375b7f9d855e76bd7620a7236832eec7a78f-f30261b5f07303d4d27a0fe6e9b7645b888abc55508390d1a14931e3145da4e2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "6.0",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-expression.5.3.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-expression",
+      "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-expression 5.3 open-source support ended",
+      "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 5.3.39 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "5.3",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-expression.6.0.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-expression",
+      "vers": "vers:maven/>=6.0.0|<6.1.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-expression 6.0 open-source support ended",
+      "summary": "Spring Framework 6.0 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 6.0.23 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/6.0.23/spring-framework-bom-6.0.23.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/588d030e88f727fb0b93e465ebf5375b7f9d855e76bd7620a7236832eec7a78f-f30261b5f07303d4d27a0fe6e9b7645b888abc55508390d1a14931e3145da4e2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "6.0",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-instrument.5.3.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-instrument",
+      "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-instrument 5.3 open-source support ended",
+      "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 5.3.39 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "5.3",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-instrument.6.0.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-instrument",
+      "vers": "vers:maven/>=6.0.0|<6.1.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-instrument 6.0 open-source support ended",
+      "summary": "Spring Framework 6.0 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 6.0.23 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/6.0.23/spring-framework-bom-6.0.23.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/588d030e88f727fb0b93e465ebf5375b7f9d855e76bd7620a7236832eec7a78f-f30261b5f07303d4d27a0fe6e9b7645b888abc55508390d1a14931e3145da4e2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "6.0",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-jcl.5.3.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-jcl",
+      "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-jcl 5.3 open-source support ended",
+      "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 5.3.39 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "5.3",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-jcl.6.0.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-jcl",
+      "vers": "vers:maven/>=6.0.0|<6.1.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-jcl 6.0 open-source support ended",
+      "summary": "Spring Framework 6.0 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 6.0.23 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/6.0.23/spring-framework-bom-6.0.23.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/588d030e88f727fb0b93e465ebf5375b7f9d855e76bd7620a7236832eec7a78f-f30261b5f07303d4d27a0fe6e9b7645b888abc55508390d1a14931e3145da4e2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "6.0",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-jdbc.5.3.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-jdbc",
+      "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-jdbc 5.3 open-source support ended",
+      "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 5.3.39 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "5.3",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-jdbc.6.0.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-jdbc",
+      "vers": "vers:maven/>=6.0.0|<6.1.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-jdbc 6.0 open-source support ended",
+      "summary": "Spring Framework 6.0 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 6.0.23 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/6.0.23/spring-framework-bom-6.0.23.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/588d030e88f727fb0b93e465ebf5375b7f9d855e76bd7620a7236832eec7a78f-f30261b5f07303d4d27a0fe6e9b7645b888abc55508390d1a14931e3145da4e2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "6.0",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-jms.5.3.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-jms",
+      "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-jms 5.3 open-source support ended",
+      "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 5.3.39 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "5.3",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-jms.6.0.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-jms",
+      "vers": "vers:maven/>=6.0.0|<6.1.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-jms 6.0 open-source support ended",
+      "summary": "Spring Framework 6.0 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 6.0.23 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/6.0.23/spring-framework-bom-6.0.23.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/588d030e88f727fb0b93e465ebf5375b7f9d855e76bd7620a7236832eec7a78f-f30261b5f07303d4d27a0fe6e9b7645b888abc55508390d1a14931e3145da4e2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "6.0",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-messaging.5.3.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-messaging",
+      "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-messaging 5.3 open-source support ended",
+      "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 5.3.39 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "5.3",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-messaging.6.0.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-messaging",
+      "vers": "vers:maven/>=6.0.0|<6.1.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-messaging 6.0 open-source support ended",
+      "summary": "Spring Framework 6.0 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 6.0.23 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/6.0.23/spring-framework-bom-6.0.23.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/588d030e88f727fb0b93e465ebf5375b7f9d855e76bd7620a7236832eec7a78f-f30261b5f07303d4d27a0fe6e9b7645b888abc55508390d1a14931e3145da4e2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "6.0",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-orm.5.3.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-orm",
+      "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-orm 5.3 open-source support ended",
+      "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 5.3.39 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "5.3",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-orm.6.0.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-orm",
+      "vers": "vers:maven/>=6.0.0|<6.1.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-orm 6.0 open-source support ended",
+      "summary": "Spring Framework 6.0 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 6.0.23 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/6.0.23/spring-framework-bom-6.0.23.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/588d030e88f727fb0b93e465ebf5375b7f9d855e76bd7620a7236832eec7a78f-f30261b5f07303d4d27a0fe6e9b7645b888abc55508390d1a14931e3145da4e2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "6.0",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-oxm.5.3.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-oxm",
+      "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-oxm 5.3 open-source support ended",
+      "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 5.3.39 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "5.3",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-oxm.6.0.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-oxm",
+      "vers": "vers:maven/>=6.0.0|<6.1.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-oxm 6.0 open-source support ended",
+      "summary": "Spring Framework 6.0 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 6.0.23 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/6.0.23/spring-framework-bom-6.0.23.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/588d030e88f727fb0b93e465ebf5375b7f9d855e76bd7620a7236832eec7a78f-f30261b5f07303d4d27a0fe6e9b7645b888abc55508390d1a14931e3145da4e2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "6.0",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-r2dbc.5.3.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-r2dbc",
+      "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-r2dbc 5.3 open-source support ended",
+      "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 5.3.39 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "5.3",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-r2dbc.6.0.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-r2dbc",
+      "vers": "vers:maven/>=6.0.0|<6.1.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-r2dbc 6.0 open-source support ended",
+      "summary": "Spring Framework 6.0 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 6.0.23 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/6.0.23/spring-framework-bom-6.0.23.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/588d030e88f727fb0b93e465ebf5375b7f9d855e76bd7620a7236832eec7a78f-f30261b5f07303d4d27a0fe6e9b7645b888abc55508390d1a14931e3145da4e2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "6.0",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-test.5.3.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-test",
+      "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-test 5.3 open-source support ended",
+      "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 5.3.39 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "5.3",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-test.6.0.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-test",
+      "vers": "vers:maven/>=6.0.0|<6.1.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-test 6.0 open-source support ended",
+      "summary": "Spring Framework 6.0 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 6.0.23 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/6.0.23/spring-framework-bom-6.0.23.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/588d030e88f727fb0b93e465ebf5375b7f9d855e76bd7620a7236832eec7a78f-f30261b5f07303d4d27a0fe6e9b7645b888abc55508390d1a14931e3145da4e2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "6.0",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-tx.5.3.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-tx",
+      "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-tx 5.3 open-source support ended",
+      "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 5.3.39 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "5.3",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-tx.6.0.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-tx",
+      "vers": "vers:maven/>=6.0.0|<6.1.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-tx 6.0 open-source support ended",
+      "summary": "Spring Framework 6.0 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 6.0.23 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/6.0.23/spring-framework-bom-6.0.23.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/588d030e88f727fb0b93e465ebf5375b7f9d855e76bd7620a7236832eec7a78f-f30261b5f07303d4d27a0fe6e9b7645b888abc55508390d1a14931e3145da4e2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "6.0",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-web.5.3.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-web",
+      "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-web 5.3 open-source support ended",
+      "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 5.3.39 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "5.3",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-web.6.0.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-web",
+      "vers": "vers:maven/>=6.0.0|<6.1.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-web 6.0 open-source support ended",
+      "summary": "Spring Framework 6.0 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 6.0.23 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/6.0.23/spring-framework-bom-6.0.23.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/588d030e88f727fb0b93e465ebf5375b7f9d855e76bd7620a7236832eec7a78f-f30261b5f07303d4d27a0fe6e9b7645b888abc55508390d1a14931e3145da4e2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "6.0",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-webflux.5.3.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-webflux",
+      "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-webflux 5.3 open-source support ended",
+      "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 5.3.39 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "5.3",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-webflux.6.0.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-webflux",
+      "vers": "vers:maven/>=6.0.0|<6.1.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-webflux 6.0 open-source support ended",
+      "summary": "Spring Framework 6.0 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 6.0.23 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/6.0.23/spring-framework-bom-6.0.23.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/588d030e88f727fb0b93e465ebf5375b7f9d855e76bd7620a7236832eec7a78f-f30261b5f07303d4d27a0fe6e9b7645b888abc55508390d1a14931e3145da4e2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "6.0",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-webmvc.5.3.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-webmvc",
+      "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-webmvc 5.3 open-source support ended",
+      "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 5.3.39 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "5.3",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-webmvc.6.0.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-webmvc",
+      "vers": "vers:maven/>=6.0.0|<6.1.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-webmvc 6.0 open-source support ended",
+      "summary": "Spring Framework 6.0 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 6.0.23 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/6.0.23/spring-framework-bom-6.0.23.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/588d030e88f727fb0b93e465ebf5375b7f9d855e76bd7620a7236832eec7a78f-f30261b5f07303d4d27a0fe6e9b7645b888abc55508390d1a14931e3145da4e2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "6.0",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-websocket.5.3.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-websocket",
+      "vers": "vers:maven/>=5.3.0|<5.4.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-websocket 5.3 open-source support ended",
+      "summary": "Spring Framework 5.3 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 5.3.39 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/5.3.39/spring-framework-bom-5.3.39.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/1623452db77c36d2ac85e114610210c88e2bbe181748c40f65c0bff3649a9ae7-f6d481093e75767cba1ac7e1db38f8f692cbe3e38744693371a75aeb21c6148b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "5.3",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.spring-framework.org.springframework.spring-websocket.6.0.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/org.springframework/spring-websocket",
+      "vers": "vers:maven/>=6.0.0|<6.1.0-alpha",
+      "event": "end-of-support",
+      "title": "org.springframework/spring-websocket 6.0 open-source support ended",
+      "summary": "Spring Framework 6.0 open-source support has ended for this package.",
+      "severity": "high",
+      "deadline": "2024-08-31",
+      "sources": [
+        {
+          "title": "Spring Framework 5.3 and 6.0 open-source support announcement",
+          "url": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/f10188146e5bab5dde86089a5ab769ae2910098b2e548ad45cc02001384d36d3-98d250fdc9489bcaacdff67ca3a1e0d03ecf5627c8e203b421c5d807d73bcb9b",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Spring Framework 6.0.23 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/org/springframework/spring-framework-bom/6.0.23/spring-framework-bom-6.0.23.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/588d030e88f727fb0b93e465ebf5375b7f9d855e76bd7620a7236832eec7a78f-f30261b5f07303d4d27a0fe6e9b7645b888abc55508390d1a14931e3145da4e2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-spring-framework",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://spring.io/blog/2024/03/01/support-timeline-announcement-for-spring-framework-6-0-x-and-5-3-x/"
+      },
+      "x-framework-family": {
+        "id": "spring-framework",
+        "line": "6.0",
+        "primary": "pkg:maven/org.springframework/spring-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.quarkus.io.quarkus.quarkus-arc.3.8.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/io.quarkus/quarkus-arc",
+      "vers": "vers:maven/>=3.8.0|<3.9.0-alpha",
+      "event": "end-of-support",
+      "title": "io.quarkus/quarkus-arc 3.8 community maintenance ended",
+      "summary": "Quarkus 3.8 community maintenance has ended for this package.",
+      "severity": "high",
+      "deadline": "2025-02-28",
+      "sources": [
+        {
+          "title": "Quarkus community end-of-life releases",
+          "url": "https://quarkus.io/eol/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/80d8781a77df46fcd677e08af87cc97f165a12aed7bf75c7eff8f1d471d7e1f8-70343bd06121f25b49756e977bf1a89e5e6f15b19cfec6366cdae04860a3aee7",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Quarkus 3.8.6.1 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/io/quarkus/quarkus-bom/3.8.6.1/quarkus-bom-3.8.6.1.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/c7054d855dd35a4ca12558469787e1bfdbff5167c8c27945bf415ea272a36f1c-97557dad106934ba50f7fd411bc04426a4f9b2c9311b1eed7c688831be64770b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-quarkus",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://quarkus.io/eol/"
+      },
+      "x-framework-family": {
+        "id": "quarkus",
+        "line": "3.8",
+        "primary": "pkg:maven/io.quarkus/quarkus-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.quarkus.io.quarkus.quarkus-core.3.8.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/io.quarkus/quarkus-core",
+      "vers": "vers:maven/>=3.8.0|<3.9.0-alpha",
+      "event": "end-of-support",
+      "title": "io.quarkus/quarkus-core 3.8 community maintenance ended",
+      "summary": "Quarkus 3.8 community maintenance has ended for this package.",
+      "severity": "high",
+      "deadline": "2025-02-28",
+      "sources": [
+        {
+          "title": "Quarkus community end-of-life releases",
+          "url": "https://quarkus.io/eol/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/80d8781a77df46fcd677e08af87cc97f165a12aed7bf75c7eff8f1d471d7e1f8-70343bd06121f25b49756e977bf1a89e5e6f15b19cfec6366cdae04860a3aee7",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Quarkus 3.8.6.1 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/io/quarkus/quarkus-bom/3.8.6.1/quarkus-bom-3.8.6.1.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/c7054d855dd35a4ca12558469787e1bfdbff5167c8c27945bf415ea272a36f1c-97557dad106934ba50f7fd411bc04426a4f9b2c9311b1eed7c688831be64770b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-quarkus",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://quarkus.io/eol/"
+      },
+      "x-framework-family": {
+        "id": "quarkus",
+        "line": "3.8",
+        "primary": "pkg:maven/io.quarkus/quarkus-core"
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.framework.quarkus.io.quarkus.quarkus-vertx.3.8.support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/io.quarkus/quarkus-vertx",
+      "vers": "vers:maven/>=3.8.0|<3.9.0-alpha",
+      "event": "end-of-support",
+      "title": "io.quarkus/quarkus-vertx 3.8 community maintenance ended",
+      "summary": "Quarkus 3.8 community maintenance has ended for this package.",
+      "severity": "high",
+      "deadline": "2025-02-28",
+      "sources": [
+        {
+          "title": "Quarkus community end-of-life releases",
+          "url": "https://quarkus.io/eol/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/80d8781a77df46fcd677e08af87cc97f165a12aed7bf75c7eff8f1d471d7e1f8-70343bd06121f25b49756e977bf1a89e5e6f15b19cfec6366cdae04860a3aee7",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Quarkus 3.8.6.1 published BOM",
+          "url": "https://repo.maven.apache.org/maven2/io/quarkus/quarkus-bom/3.8.6.1/quarkus-bom-3.8.6.1.pom",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e710c10cf907efa72e318ca87cf564bb4d1ab76a/importer-evidence/vendor-feeds/2026-12-20/c7054d855dd35a4ca12558469787e1bfdbff5167c8c27945bf415ea272a36f1c-97557dad106934ba50f7fd411bc04426a4f9b2c9311b1eed7c688831be64770b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@28",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "framework-quarkus",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@28" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://quarkus.io/eol/"
+      },
+      "x-framework-family": {
+        "id": "quarkus",
+        "line": "3.8",
+        "primary": "pkg:maven/io.quarkus/quarkus-core"
+      },
+      "confidence": "confirmed"
     }
   ]
 }
