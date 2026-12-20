@@ -276,7 +276,7 @@ jobs:
         run: |
           npm run build --silent
           node dist/tools/importers/osv-lines.js
-          node_modules/.bin/biome format --write src/data/osv-lines.ts
+          node_modules/.bin/biome format --write src/data-update/osv-lines.ts
           npm run build --silent
           node --test dist/tests/importers/osv-lines.test.js dist/tests/packed-runtime-lines.test.js
       - name: Propose the weekly observation

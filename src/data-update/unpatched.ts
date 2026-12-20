@@ -1,4 +1,4 @@
-import { osvLines } from "../data/osv-lines.js";
+import { osvLines } from "./osv-lines.js";
 import type { RegistryV2Rule } from "../registry.js";
 import type { ResultMatch } from "../result.js";
 

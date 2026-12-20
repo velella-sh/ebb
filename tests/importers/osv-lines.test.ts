@@ -4,7 +4,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { check } from "../../src/check.js";
-import { osvLines } from "../../src/data/osv-lines.js";
+import { osvLines } from "../../src/data-update/osv-lines.js";
 import type { RegistryV2 } from "../../src/registry.js";
 import { lineSnapshot, readStdlib } from "../../tools/importers/osv-lines.js";
 import { generateSiteData } from "../../tools/site-data/generate.js";

@@ -4,7 +4,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "nod
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { describe, it } from "node:test";
-import { osvLines } from "../src/data/osv-lines.js";
+import { osvLines } from "../src/data-update/osv-lines.js";
 import { packageTarball } from "./package-tarball.js";
 
 const npmCmd = process.platform === "win32" ? "npm.cmd" : "npm";
