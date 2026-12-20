@@ -12,11 +12,15 @@ import { writeSitePages } from "../../tools/site-data/pages.js";
 
 const { rules }: RegistryV2 = JSON.parse(await readFile("registry/go.json", "utf8"));
 const recording: Awaited<ReturnType<typeof readStdlib>> = JSON.parse(
-  await readFile("tests/importers/recordings/osv-lines.json", "utf8"),
+  await readFile("tests/fixtures/osv-lines.json", "utf8"),
 );
 
 test("recorded OSV lines agree with the reader and public release line claims", async (t) => {
-  const expected = lineSnapshot(rules, recording);
+  const replay = await readStdlib({
+    now: new Date(recording.observedAt),
+    fetchText: async () => JSON.stringify({ vulns: recording.advisories }),
+  });
+  const expected = lineSnapshot(rules, replay);
   assert.deepEqual(osvLines, expected);
   const from = await mkdtemp(join(tmpdir(), "osv-lines-"));
   t.after(() => rm(from, { recursive: true, force: true }));

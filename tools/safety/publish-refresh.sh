@@ -21,7 +21,7 @@ gh api "repos/$GH_REPO/rules/branches/main" | jq -e '
 
 # Only the evidence, its associated cases, release notes, and reviewed data may be published.
 if [[ "$category" == contrib-* ]]; then git add -- metrics/vendor-feeds/manual.json; fi
-if [[ "$category" == osv-lines ]]; then git add -- src/data-update/osv-lines.ts tests/importers/recordings/osv-lines.json; fi
+if [[ "$category" == osv-lines ]]; then git add -- src/data-update/osv-lines.ts tests/fixtures/osv-lines.json; fi
 if [[ "$category" == precision ]]; then git add -- docs/accuracy.md metrics/precision metrics/contrib; fi
 git add -- registry cases DATA-CHANGELOG.md tools/rule-checks tools/vendor-drift/locators.json
 if [ -d metrics/refresh ]; then git add -- metrics/refresh; fi
