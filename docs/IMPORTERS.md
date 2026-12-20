@@ -123,11 +123,12 @@ History also covers products whose maintainers publish releases without a line r
 | `kubernetes-gates` | `kubernetes` | The official website front matter and release announcements establish the gate's exact removal minor and release day. Requires `--gate-website` and a local checkout. | none |
 | `helm-deprecated` | `helm-charts` | Publisher index flags from independently checked locations for the committed Artifact Hub selection. Finds chart-wide flags and explicitly deprecated historical versions. | none |
 | `kubernetes-2` | `kubernetes` | The Kubernetes release history: one `end-of-life` rule per minor release among the five newest whose published end-of-life date has passed. These rules describe Kubernetes itself (`pkg:generic/kubernetes`), not an API version, and no detector reads them yet. Not scheduled in the weekly workflow until one does; run it by hand. | none |
-| `managed-aws-database` | `database` | Amazon RDS and Aurora major and minor support calendars. | `tools/importers/managed/calendars.json` |
+| `managed-aws-database` | `database` | RDS, Aurora, DocumentDB, MSK, MQ, Neptune, OpenSearch Service and Glue Spark calendars. | `tools/importers/managed/calendars.json` |
 | `managed-aws-kubernetes` | `kubernetes` | Amazon EKS standard and extended support calendar. | `tools/importers/managed/calendars.json` |
 | `managed-azure-database` | `database` | Azure Database standard and extended support tables. | `tools/importers/managed/calendars.json` |
 | `managed-azure-kubernetes` | `kubernetes` | AKS release and long-term support calendars. | `tools/importers/managed/calendars.json` |
 | `managed-google-database` | `database` | Cloud SQL version policies and support calendars. | `tools/importers/managed/calendars.json` |
+| `managed-heroku-database` | `database` | Heroku Postgres end-of-life dates. | `tools/importers/managed/calendars.json` |
 | `managed-google-kubernetes` | `kubernetes` | GKE standard and extended release schedule. | `tools/importers/managed/calendars.json` |
 | `nodejs-schedule` | `nodejs` | The Node.js Release Working Group's `schedule.json`: one `end-of-life` rule per release line from v18 whose end date has passed. | none |
 | `php-1` | `php` | The PHP release-branch JSON (`/releases/branches.php`), the machine-readable form of the [supported versions](https://www.php.net/supported-versions.php) / eol tables: one `end-of-life` rule per branch from 7.0 whose security-support end date has passed. Older lines are noted and skipped. Replacement is the lowest branch still in active support (`state: stable`), not security-only. | none |
@@ -354,7 +355,7 @@ The weekly run uses the observed tag assignments and linked product rules. Only 
 ## Managed Kubernetes and database calendars
 
 The [calendar inventory](https://github.com/velella-sh/ebb/blob/main/tools/importers/managed/calendars.json)
-maps 15 AWS, Google Cloud, and Azure products to one PURL and one target registry per product.
+maps 23 AWS, Google Cloud, Azure and Heroku products to one PURL and one target registry per product.
 The baseline counts record the first capture and its registry snapshot. The recordings preserve the vendor table cells and retrieval day. The coverage report uses
 only those recordings and checked-in registries.
 
@@ -366,13 +367,11 @@ node dist/tools/coverage/managed-versions.js
 
 Pass `--live` after the registry to read the official tables instead of the recordings. The draft
 runner also accepts `managed-aws-database`, `managed-aws-kubernetes`, `managed-azure-database`,
-`managed-azure-kubernetes`, `managed-google-database` and `managed-google-kubernetes`. Each has a
-30-day freshness target. The weekly matrix only prepares draft pull requests on the default branch
-when `EBB_MANAGED_CALENDARS` is enabled. Keep the opt-in disabled until the existing IDs, source archives
-and lifecycle evidence are reconciled. A parser error fails the draft job, then opens or updates an issue for the affected calendar.
+`managed-azure-kubernetes`, `managed-google-database` and `managed-google-kubernetes`, plus `managed-heroku-database`. Each has a
+30-day freshness target. The weekly matrix runs managed drafts on the default branch. A parser error fails the draft job. When `EBB_MANAGED_CALENDARS` is enabled the failure job also opens or updates an issue for the affected calendar.
 
 The [coverage report](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/managed-versions.json)
-records 273 rows, 185 with at least one exact day. It compares exact phase, range and date and
+records 373 rows, 265 with at least one exact day. It compares exact phase, range and date and
 explains each uncovered calendar row. The [archived sample](https://github.com/velella-sh/ebb/blob/main/tests/fixtures/importer-reviews/managed-versions-archive-sample.json)
 records four pending phases for EKS 1.31, GKE 1.30, RDS PostgreSQL 13 and Azure PostgreSQL 12. It
 keeps the original source row text for maintainers. The current EKS and GKE recordings omit EKS
@@ -392,6 +391,32 @@ and Aurora's paid-support eligibility remain explicit in the report.
 
 AKS 1.29 shows the standard and LTS endpoints at month precision. Retain the verified historical
 registry evidence for those lines.
+
+### Managed service identities
+
+The 2026-12-20 [product catalog](https://endoflife.date/api/v1/products/) check found ten matching
+product names. Two Azure products already had rules. Eight more now have dated rules. Each identity
+below takes the `pkg:generic/` prefix. The linked vendor tables supply the evidence for weekly
+drafts and the source recheck. The per-calendar capture day in the inventory distinguishes newer
+tables from the original December 5 recordings.
+
+| Catalog product | Service identity | Scope and evidence |
+| --- | --- | --- |
+| amazon-documentdb | aws-documentdb | [Engine versions](https://docs.aws.amazon.com/documentdb/latest/devguide/docdb-version-support-dates.html) have separate standard and extended support dates. |
+| amazon-msk | aws-msk | [Kafka builds](https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html) match exactly unless AWS specifies a whole x line. The tiered suffix needs a separate identity. |
+| amazon-mq-activemq | aws-mq/activemq | [ActiveMQ](https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/activemq-version-management.html) broker minor lines. |
+| amazon-mq-rabbitmq | aws-mq/rabbitmq | [RabbitMQ](https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/rabbitmq-version-support.html) broker minor lines. |
+| amazon-neptune | aws-neptune | [Engine releases](https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html) use four numeric components. Adjacent patches can have different end dates. |
+| amazon-opensearch | aws-opensearch/opensearch | [OpenSearch Service](https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html) lists explicit minor ranges and revised extended dates. Exclude the separate Elasticsearch table. |
+| amazon-glue | aws-glue/spark | [Spark jobs](https://docs.aws.amazon.com/glue/latest/dg/glue-version-support-policy.html) share an end-of-life date per line. Support end dates can depend on the language. Python shell and notebooks have separate schedules. |
+| heroku-postgres | heroku-postgres | [Major versions](https://devcenter.heroku.com/articles/heroku-postgres-version-support) with exact end-of-life dates. Quarter estimates stay undated. |
+| azure-database-for-mysql | azure-database-mysql | [Flexible Server](https://learn.microsoft.com/en-us/azure/mysql/concepts-version-policy) standard and extended support. |
+| azure-database-for-postgresql | azure-database-postgresql | [Standard](https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-version-policy) and [extended](https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support) dates exclude preview regions. |
+
+The catalog lists Cloud SQL Auth Proxy separately. [Cloud SQL](https://docs.cloud.google.com/sql/docs/db-versions)
+keeps its existing `google-cloud-sql-postgresql`, `google-cloud-sql-mysql` and `google-cloud-sql-sql-server`
+identities. PostgreSQL and MySQL drafts use the deprecation column. Paid support starts earlier.
+The SQL Server rows require edition-specific identities.
 
 ## Ranked npm deprecations
 

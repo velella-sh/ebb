@@ -24,7 +24,7 @@ for (const vendor of ["aws", "google", "azure"] as const) {
   test(`${vendor}: recorded official schedules preserve distinct support phases and evidence`, async () => {
     const { readAt, results } = await replayManagedVendor(vendor);
     assert.equal(readAt, "2026-12-05");
-    assert.equal(results.length, { aws: 8, google: 4, azure: 3 }[vendor]);
+    assert.equal(results.length, { aws: 15, google: 4, azure: 3 }[vendor]);
     for (const { calendar, rows } of results) {
       assert.equal(rows.filter((row) => row.standard || row.extended).length, calendar.baseline.datedRows);
     }
@@ -107,12 +107,12 @@ test("Cloud SQL calendar rows can omit their closing tags", async () => {
 
 test("calendar inventory has one canonical PURL and one target registry per product", async () => {
   const calendars = await readCalendars();
-  assert.equal(calendars.length, 15);
-  assert.equal(new Set(calendars.map((calendar) => calendar.purl)).size, 15);
+  assert.equal(calendars.length, 23);
+  assert.equal(new Set(calendars.map((calendar) => calendar.purl)).size, 23);
   for (const calendar of calendars) {
     assert.equal(parsePurl(calendar.purl).type, "generic");
     assert.ok(calendar.registry === "kubernetes" || calendar.registry === "database");
-    assert.equal(calendar.baseline.readAt, "2026-12-05");
+    assert.ok(["2026-12-05", "2026-12-20"].includes(calendar.baseline.readAt));
     assert.ok(Number.isInteger(calendar.baseline.existingRules) && calendar.baseline.existingRules >= 0);
     assert.ok(calendar.tables.length > 0 && calendar.tables.every(({ url }) => new URL(url).protocol === "https:"));
   }
@@ -228,4 +228,22 @@ test("verified archived sample stays pending and preserves the exact event dates
       [],
     );
   }
+});
+
+test("managed calendars preserve engine scope, exact builds and undated lines", async () => {
+  const { results } = await replayManagedVendor("heroku");
+  const drafts = draftManagedRules(results, new Date("2026-12-20"));
+  assert.deepEqual(
+    drafts.rules.map((rule) => rule.deadline),
+    ["2024-10-29", "2025-11-28", "2027-02-28"],
+  );
+  for (const [product, version] of [
+    ["aws-neptune", "1.4.6.4"],
+    ["aws-msk", "2.8.2"],
+    ["aws-mq/rabbitmq", "5.18"],
+    ["aws-opensearch/opensearch", "2.10"],
+    ["aws-glue/spark", "3.0"],
+    ["heroku-postgres", "16"],
+  ] as const)
+    assert.deepEqual(check("pkg:generic/" + product, version, "2026-12-20").matches, [], product);
 });

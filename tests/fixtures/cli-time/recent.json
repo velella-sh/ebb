@@ -2,7 +2,7 @@
   "asOf": "2026-04-01",
   "within": "90d",
   "since": "2026-01-01",
-  "count": 29,
+  "count": 33,
   "items": [
     {
       "ruleId": "container.alpine.eol-3.20-and-older",
@@ -83,6 +83,72 @@
         }
       ],
       "reviewedAt": "2026-12-05"
+    },
+    {
+      "ruleId": "database.managed.aws-glue.spark.0.9.end-of-life",
+      "purl": "pkg:generic/aws-glue/spark",
+      "ecosystem": "database",
+      "event": "end-of-life",
+      "title": "AWS Glue Spark 0.9 reaches end of life",
+      "severity": "high",
+      "deadline": "2026-04-01",
+      "daysAgo": 0,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "AWS Glue Spark calendar, 0.9: end of life",
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/glue-version-support-policy.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/32ac1b86ae70b311835e7864d3bd0c79d050b11576d5a50b6a1f9535a2047c04.snapshot",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "ruleId": "database.managed.aws-glue.spark.1.0.end-of-life",
+      "purl": "pkg:generic/aws-glue/spark",
+      "ecosystem": "database",
+      "event": "end-of-life",
+      "title": "AWS Glue Spark 1.0 reaches end of life",
+      "severity": "high",
+      "deadline": "2026-04-01",
+      "daysAgo": 0,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "AWS Glue Spark calendar, 1.0: end of life",
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/glue-version-support-policy.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/32ac1b86ae70b311835e7864d3bd0c79d050b11576d5a50b6a1f9535a2047c04.snapshot",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-20"
+    },
+    {
+      "ruleId": "database.managed.aws-glue.spark.2.0.end-of-life",
+      "purl": "pkg:generic/aws-glue/spark",
+      "ecosystem": "database",
+      "event": "end-of-life",
+      "title": "AWS Glue Spark 2.0 reaches end of life",
+      "severity": "high",
+      "deadline": "2026-04-01",
+      "daysAgo": 0,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "AWS Glue Spark calendar, 2.0: end of life",
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/glue-version-support-policy.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/32ac1b86ae70b311835e7864d3bd0c79d050b11576d5a50b6a1f9535a2047c04.snapshot",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-20"
     },
     {
       "ruleId": "ruby.runtime.eol-3.2",
@@ -248,6 +314,28 @@
         }
       ],
       "reviewedAt": "2026-12-06"
+    },
+    {
+      "ruleId": "database.managed.aws-documentdb.3.6.standard",
+      "purl": "pkg:generic/aws-documentdb",
+      "ecosystem": "database",
+      "event": "end-of-support",
+      "title": "Amazon DocumentDB 3.6 reaches the end of standard support",
+      "severity": "high",
+      "deadline": "2026-03-30",
+      "daysAgo": 2,
+      "estimated": false,
+      "replacement": null,
+      "sources": [
+        {
+          "title": "Amazon DocumentDB calendar, 3.6: standard support",
+          "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/docdb-version-support-dates.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/52bf789c8abf89779a01e396c88e4a68af71ebe562602f4e6f9f40ed032ad0a5.snapshot",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "reviewedAt": "2026-12-20"
     },
     {
       "ruleId": "kubernetes.amazon-eks.1-32",

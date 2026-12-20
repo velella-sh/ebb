@@ -106,6 +106,7 @@ jobs:
           {"importer":"managed-azure-kubernetes","ecosystem":"kubernetes"},
           {"importer":"managed-google-database","ecosystem":"database"},
           {"importer":"managed-google-kubernetes","ecosystem":"kubernetes"},
+          {"importer":"managed-heroku-database","ecosystem":"database"},
           {"importer":"distro-alpine","ecosystem":"container"},
           {"importer":"distro-debian","ecosystem":"container"},
           {"importer":"distro-ubuntu","ecosystem":"container"},
@@ -373,7 +374,7 @@ jobs:
           shopt -s nullglob
           for record in managed-failures/*/managed-import-failed.txt; do
             importer="$(cat "$record")"
-            if [[ ! "$importer" =~ ^managed-(aws|azure|google)-(database|kubernetes)$ ]]; then
+            if [[ ! "$importer" =~ ^managed-((aws|azure|google)-(database|kubernetes)|heroku-database)$ ]]; then
               echo "::error::Invalid managed importer failure artifact"
               exit 1
             fi
@@ -412,7 +413,7 @@ jobs:
           "endoflife-date", "actions-archived", "github-actions-runtime", "runner-images", "go-1",
           "go-2", "java-1", "java-2", "kubernetes-1", "kubernetes-gates",
           "helm-deprecated", "managed-aws-database", "managed-aws-kubernetes", "managed-azure-database", "managed-azure-kubernetes",
-          "managed-google-database", "managed-google-kubernetes", "nodejs-schedule", "npm-deprecated", "npm-deprecated-versions", "osv",
+          "managed-google-database", "managed-google-kubernetes", "managed-heroku-database", "nodejs-schedule", "npm-deprecated", "npm-deprecated-versions", "osv",
           "php-1", "php-2", "pypi-inactive", "pypi-status", "python-release-cycle",
           "ruby-1", "rust-1", "rust-2", "rustsec", "serverless-1", "serverless-2", "shell-1",
           "swift-1", "terraform-1",

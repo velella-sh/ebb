@@ -33,7 +33,13 @@ export function managedCalendarEvidence(calendars: readonly Calendar[], captures
   }
 
   const claim = (rule: RegistryV2Rule) => {
-    const phase = phaseOf(rule);
+    const calendar = known.get(rule.purl);
+    const phase = calendar?.boundary
+      ? rule.event === calendar.boundary ||
+        (calendar.boundary === "end-of-life" && rule.event === "scheduled-end-of-life")
+        ? "standard"
+        : undefined
+      : phaseOf(rule);
     if (!phase || !rule.deadline) return;
     const matches = rowsFor(rule, true).filter(
       (row) => row.vers === rule.vers && row[phase] && !row.reason && (phase !== "extended" || !row.extendedReason),
@@ -50,6 +56,24 @@ export function managedCalendarEvidence(calendars: readonly Calendar[], captures
     claim,
     complementary(left: RegistryV2Rule, right: RegistryV2Rule) {
       if (!known.has(left.purl) || left.purl !== right.purl || left.vers !== right.vers) return false;
+      // Cloud SQL publishes the start of paid support and deprecation in the same row.
+      if (known.get(left.purl)?.boundary === "deprecated") {
+        const [deprecation, support] = left.event === "deprecated" ? [left, right] : [right, left];
+        return (
+          (support.event === "end-of-support" || support.event === "end-of-active-support") &&
+          !!support.deadline &&
+          !!deprecation.deadline &&
+          support.deadline < deprecation.deadline &&
+          claim(deprecation)?.date === true &&
+          rowsFor(deprecation, true).some(
+            (row) =>
+              !row.reason &&
+              row.vers === support.vers &&
+              row.extendedStart === support.deadline &&
+              row.standard === deprecation.deadline,
+          )
+        );
+      }
       const end =
         phaseOf(left) === "standard" && phaseOf(right) === "extended"
           ? left
@@ -67,6 +91,14 @@ export function managedCalendarEvidence(calendars: readonly Calendar[], captures
     },
     supported(rule: RegistryV2Rule, versionRange: string, today: string) {
       const rows = rowsFor(rule, false).filter(({ vers }) => vers === versionRange);
+      if (
+        rows.length === 1 &&
+        rows[0]?.recommended &&
+        versionRange !== rule.vers &&
+        (!rows[0].standard || rows[0].standard > today) &&
+        (!rows[0].start || rows[0].start <= today)
+      )
+        return true;
       return rows.some((row) => {
         if (!row.start || row.start > today) return false;
         if (

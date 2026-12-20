@@ -5,18 +5,27 @@ import { decodeEntities, stripHtml } from "./html.js";
 import { readRecording, replayContext } from "./recording.js";
 import { ImporterError, type ImporterContext } from "./types.js";
 
-export type ManagedVendor = "aws" | "google" | "azure";
+export type ManagedVendor = "aws" | "google" | "azure" | "heroku";
 export type ManagedRegistry = "kubernetes" | "database";
 
 interface ScheduleTable {
   url: string;
   headers: string[];
-  mode: "major" | "major-minor" | "exact" | "vendor-build" | "qualification" | "compatibility";
+  mode:
+    | "major"
+    | "major-minor"
+    | "exact"
+    | "vendor-build"
+    | "qualification"
+    | "compatibility"
+    | "kafka"
+    | "engine-build"
+    | "opensearch"
+    | "glue-spark";
   start?: number;
   standard?: number;
   extended?: number;
   qualifiedExtended?: true;
-  standardBoundary?: "extended-start";
   versionPrefix?: string;
   columns?: number;
   headerRows?: number;
@@ -27,6 +36,7 @@ export interface Calendar {
   product: string;
   registry: ManagedRegistry;
   purl: string;
+  boundary?: "end-of-life" | "deprecated";
   scheme?: "intdot";
   tables: ScheduleTable[];
   baseline: { readAt: string; datedRows: number; existingRules: number };
@@ -39,6 +49,8 @@ export interface ScheduleRow {
   vers?: string;
   start?: string;
   standardText?: string;
+  recommended?: true;
+  extendedStart?: string | undefined;
   extendedText?: string;
   standard?: string;
   extended?: string;
@@ -157,7 +169,27 @@ function parseRow(
 ): ScheduleRow | undefined {
   const first = cells[0] ?? "";
   if (table.versionPrefix && !first.startsWith(table.versionPrefix)) return undefined;
-  const version = versionIn(first, table.mode);
+  let version = versionIn(first, table.mode);
+  let mode = table.mode;
+  let interval: string | undefined;
+  if (mode === "engine-build") {
+    if (!/^\d+\.\d+\.\d+\.\d+$/u.test(first)) return;
+    version = first;
+    mode = "exact";
+  } else if (mode === "kafka") {
+    const family = /^(\d+\.\d+)\.x(?: \(Recommended\))?$/u.exec(first);
+    if (!family && !/^\d+\.\d+\.\d+(?:\.\d+)?$/u.test(first)) return;
+    version = family?.[1] ?? first;
+    mode = family ? "major-minor" : "exact";
+  } else if (mode === "glue-spark") {
+    if (first !== "Spark") return;
+    version = /^Glue version (\d+\.\d+) \(Spark /u.exec(cells[1] ?? "")?.[1];
+  } else if (mode === "opensearch") {
+    const span = /^OpenSearch versions? (\d+)\.(\d+)(?: to \1\.(\d+))?$/u.exec(first);
+    if (!span || Number(span[3] ?? span[2]) < Number(span[2])) return;
+    version = first.replace(/^OpenSearch versions? /u, "");
+    interval = "vers:intdot/>=" + span[1] + "." + span[2] + "|<" + span[1] + "." + (Number(span[3] ?? span[2]) + 1);
+  }
   if (!version) return undefined;
   if (cells.length !== (table.columns ?? table.headers.length))
     throw new ImporterError(`${calendar.product} ${version}: unexpected column count at ${table.url}`);
@@ -165,10 +197,17 @@ function parseRow(
   const start = table.start === undefined ? undefined : parseDay(cells[table.start]);
   const standardText = table.standard === undefined ? undefined : cells[table.standard];
   const extendedText = table.extended === undefined ? undefined : cells[table.extended];
-  const standard = parseDay(standardText);
+  const us = table.mode === "glue-spark" && /^(\d{1,2})\/(\d{1,2})\/(\d{4})$/u.exec(standardText ?? "");
+  const standard = parseDay(us ? [us[3], us[1]!.padStart(2, "0"), us[2]!.padStart(2, "0")].join("-") : standardText);
   const extended = parseDay(extendedText);
-  const vers = range(calendar, table.mode, version);
-  const reason = first.includes("(preview")
+  // Only the provider's current default, recommended line or terminal active engine build.
+  const recommended =
+    (calendar.boundary === "deprecated" && first.endsWith(" (default)")) ||
+    (calendar.vendor === "heroku" && cells[1] === "Available (Default)") ||
+    (table.mode === "engine-build" && cells[5] === "active" && cells[7] === "TBD" && cells[8] === "N/A") ||
+    ((table.mode === "kafka" || calendar.purl.startsWith("pkg:generic/aws-mq/")) && / \(recommended\)$/iu.test(first));
+  const vers = interval ?? range(calendar, mode, version);
+  const reason = /\(\s*preview/iu.test(first)
     ? "Regional or preview row requires its own scope."
     : table.mode === "qualification"
       ? "Published dates have upgrade, edition, licensing or tier qualifications."
@@ -182,6 +221,8 @@ function parseRow(
   return {
     version: table.mode === "qualification" ? first : version,
     url: table.url,
+    ...(calendar.boundary === "deprecated" && { extendedStart: parseDay(cells[3]) }),
+    ...(recommended && { recommended: true }),
     text: cells.join(" | "),
     ...(vers !== undefined && { vers }),
     ...(start !== undefined && { start }),
@@ -190,10 +231,6 @@ function parseRow(
     ...(standard !== undefined && { standard }),
     ...(extended !== undefined && { extended }),
     ...(reason !== undefined && { reason }),
-    ...(table.standardBoundary === "extended-start" && {
-      reason:
-        "The source records extended support start and deprecation boundaries. Confirm their distinct event mapping before drafting.",
-    }),
     ...(table.qualifiedExtended && {
       extendedReason: "Paid tier covers only the vendor's listed eligible minor versions.",
     }),

@@ -1741,6 +1741,875 @@
       ]
     },
     {
+      "vendor": "aws",
+      "product": "Amazon DocumentDB",
+      "purl": "pkg:generic/aws-documentdb",
+      "registry": "database",
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/documentdb/latest/devguide/docdb-version-support-dates.html",
+          "readAt": "2026-12-20"
+        }
+      ],
+      "recordedRows": 4,
+      "datedRows": 1,
+      "existingRules": 2,
+      "exactDatedRules": 2,
+      "rows": [
+        {
+          "version": "3.6",
+          "source": "https://docs.aws.amazon.com/documentdb/latest/devguide/docdb-version-support-dates.html",
+          "standard": "30 March 2026",
+          "extended": "30 March 2029",
+          "coveredPhases": [
+            "standard",
+            "extended"
+          ]
+        },
+        {
+          "version": "4.0",
+          "source": "https://docs.aws.amazon.com/documentdb/latest/devguide/docdb-version-support-dates.html",
+          "standard": "N/A",
+          "extended": "N/A",
+          "coveredPhases": [],
+          "reason": "Vendor publishes no exact calendar day."
+        },
+        {
+          "version": "5.0",
+          "source": "https://docs.aws.amazon.com/documentdb/latest/devguide/docdb-version-support-dates.html",
+          "standard": "N/A",
+          "extended": "N/A",
+          "coveredPhases": [],
+          "reason": "Vendor publishes no exact calendar day."
+        },
+        {
+          "version": "8.0",
+          "source": "https://docs.aws.amazon.com/documentdb/latest/devguide/docdb-version-support-dates.html",
+          "standard": "N/A",
+          "extended": "N/A",
+          "coveredPhases": [],
+          "reason": "Vendor publishes no exact calendar day."
+        }
+      ]
+    },
+    {
+      "vendor": "aws",
+      "product": "Amazon MSK",
+      "purl": "pkg:generic/aws-msk",
+      "registry": "database",
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "readAt": "2026-12-20"
+        }
+      ],
+      "recordedRows": 29,
+      "datedRows": 24,
+      "existingRules": 24,
+      "exactDatedRules": 24,
+      "rows": [
+        {
+          "version": "1.1.1",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "2024-06-05",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "2.1.0",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "2024-06-05",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "2.2.1",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "2024-06-08",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "2.3.1",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "2024-06-08",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "2.4.1",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "2024-06-08",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "2.4.1.1",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "2024-06-08",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "2.5.1",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "2024-06-08",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "2.6.0",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "2024-09-11",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "2.6.1",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "2024-09-11",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "2.6.2",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "2024-09-11",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "2.6.3",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "2024-09-11",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "2.7.0",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "2024-09-11",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "2.7.1",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "2024-09-11",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "2.7.2",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "2024-09-11",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "2.8.0",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "2024-09-11",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "2.8.1",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "2024-09-11",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "3.1.1",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "2024-09-11",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "3.2.0",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "2024-09-11",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "3.3.1",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "2024-09-11",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "3.3.2",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "2024-09-11",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "3.4.0",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "2025-08-04",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "3.5.1",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "2025-10-23",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "3.6.0",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "2026-06-01",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "3.7",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "2026-09-01",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "3.8",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "--",
+          "coveredPhases": [],
+          "reason": "Vendor publishes no exact calendar day."
+        },
+        {
+          "version": "3.9",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "--",
+          "coveredPhases": [],
+          "reason": "Vendor publishes no exact calendar day."
+        },
+        {
+          "version": "4.0",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "--",
+          "coveredPhases": [],
+          "reason": "Vendor publishes no exact calendar day."
+        },
+        {
+          "version": "4.1",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "--",
+          "coveredPhases": [],
+          "reason": "Vendor publishes no exact calendar day."
+        },
+        {
+          "version": "4.2",
+          "source": "https://docs.aws.amazon.com/msk/latest/developerguide/supported-kafka-versions.html",
+          "standard": "--",
+          "coveredPhases": [],
+          "reason": "Vendor publishes no exact calendar day."
+        }
+      ]
+    },
+    {
+      "vendor": "aws",
+      "product": "Amazon MQ for ActiveMQ",
+      "purl": "pkg:generic/aws-mq/activemq",
+      "registry": "database",
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/activemq-version-management.html",
+          "readAt": "2026-12-20"
+        }
+      ],
+      "recordedRows": 5,
+      "datedRows": 4,
+      "existingRules": 4,
+      "exactDatedRules": 4,
+      "rows": [
+        {
+          "version": "5.19",
+          "source": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/activemq-version-management.html",
+          "standard": "",
+          "coveredPhases": [],
+          "reason": "Vendor publishes no exact calendar day."
+        },
+        {
+          "version": "5.18",
+          "source": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/activemq-version-management.html",
+          "standard": "March 15, 2027",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "5.17",
+          "source": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/activemq-version-management.html",
+          "standard": "June 16, 2025",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "5.16",
+          "source": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/activemq-version-management.html",
+          "standard": "November 15, 2024",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "5.15",
+          "source": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/activemq-version-management.html",
+          "standard": "September 16, 2024",
+          "coveredPhases": [
+            "standard"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "aws",
+      "product": "Amazon MQ for RabbitMQ",
+      "purl": "pkg:generic/aws-mq/rabbitmq",
+      "registry": "database",
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/rabbitmq-version-support.html",
+          "readAt": "2026-12-20"
+        }
+      ],
+      "recordedRows": 4,
+      "datedRows": 2,
+      "existingRules": 2,
+      "exactDatedRules": 2,
+      "rows": [
+        {
+          "version": "4.3",
+          "source": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/rabbitmq-version-support.html",
+          "standard": "",
+          "coveredPhases": [],
+          "reason": "Vendor publishes no exact calendar day."
+        },
+        {
+          "version": "4.2",
+          "source": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/rabbitmq-version-support.html",
+          "standard": "",
+          "coveredPhases": [],
+          "reason": "Vendor publishes no exact calendar day."
+        },
+        {
+          "version": "3.13",
+          "source": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/rabbitmq-version-support.html",
+          "standard": "June 15, 2027",
+          "coveredPhases": [
+            "standard"
+          ]
+        },
+        {
+          "version": "3.12",
+          "source": "https://docs.aws.amazon.com/amazon-mq/latest/developer-guide/rabbitmq-version-support.html",
+          "standard": "March 17, 2025",
+          "coveredPhases": [
+            "standard"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "aws",
+      "product": "Amazon Neptune",
+      "purl": "pkg:generic/aws-neptune",
+      "registry": "database",
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "readAt": "2026-12-20"
+        }
+      ],
+      "recordedRows": 42,
+      "datedRows": 37,
+      "existingRules": 37,
+      "exactDatedRules": 37,
+      "rows": [
+        {
+          "version": "1.5.0.1",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "TBD",
+          "coveredPhases": [],
+          "reason": "Vendor publishes no exact calendar day."
+        },
+        {
+          "version": "1.5.0.0",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "TBD",
+          "coveredPhases": [],
+          "reason": "Vendor publishes no exact calendar day."
+        },
+        {
+          "version": "1.4.8.1",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "TBD",
+          "coveredPhases": [],
+          "reason": "Vendor publishes no exact calendar day."
+        },
+        {
+          "version": "1.4.8.0",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2027-10-27",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.4.7.1",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2027-06-03",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.4.7.0",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2027-06-03",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.4.6.3",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2027-06-03",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.4.6.2",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2027-06-03",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.4.6.1",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2027-03-06",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.4.6.0",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2027-03-06",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.4.5.1",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2027-03-06",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.4.5.0",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2027-03-06",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.4.4.0",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2027-03-06",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.4.3.0",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2027-03-06",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.4.2.0",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2027-03-06",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.4.1.0",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2027-03-06",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.4.0.0",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2027-03-06",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.3.4.0",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2027-03-06",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.3.3.0",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2027-03-06",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.3.2.1",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2027-03-06",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.3.2.0",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2027-03-06",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.3.1.0",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2027-03-06",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.3.0.0",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2027-03-06",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.2.1.2",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2026-12-04",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.2.1.1",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2026-12-04",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.2.1.0",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2026-12-04",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.2.0.2",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2026-12-04",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.2.0.1",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2026-12-04",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.2.0.0",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2026-12-04",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.1.1.0",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2026-12-04",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.1.0.0",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2025-03-15",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.0.5.1",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2023-01-30",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.0.5.0",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2023-01-30",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.0.4.2",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2023-01-30",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.0.4.1",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2023-01-30",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.0.4.0",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2023-01-30",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.0.3.0",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2023-01-30",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.0.2.2",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2022-07-29",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.0.2.1",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2022-07-29",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.0.2.0",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "2020-05-19",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.0.1.2",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "—",
+          "coveredPhases": [],
+          "reason": "Vendor publishes no exact calendar day."
+        },
+        {
+          "version": "1.0.1.1",
+          "source": "https://docs.aws.amazon.com/neptune/latest/userguide/engine-releases.html",
+          "end-of-life": "—",
+          "coveredPhases": [],
+          "reason": "Vendor publishes no exact calendar day."
+        }
+      ]
+    },
+    {
+      "vendor": "aws",
+      "product": "Amazon OpenSearch Service",
+      "purl": "pkg:generic/aws-opensearch/opensearch",
+      "registry": "database",
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
+          "readAt": "2026-12-20"
+        }
+      ],
+      "recordedRows": 5,
+      "datedRows": 5,
+      "existingRules": 10,
+      "exactDatedRules": 10,
+      "rows": [
+        {
+          "version": "1.0 to 1.2",
+          "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
+          "standard": "November 7, 2025",
+          "extended": "November 7, 2027",
+          "coveredPhases": [
+            "standard",
+            "extended"
+          ]
+        },
+        {
+          "version": "1.3",
+          "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
+          "standard": "November 7, 2027",
+          "extended": "November 7, 2030",
+          "coveredPhases": [
+            "standard",
+            "extended"
+          ]
+        },
+        {
+          "version": "2.3 to 2.9",
+          "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
+          "standard": "November 7, 2025",
+          "extended": "November 7, 2027",
+          "coveredPhases": [
+            "standard",
+            "extended"
+          ]
+        },
+        {
+          "version": "2.11 to 2.17",
+          "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
+          "standard": "November 7, 2027",
+          "extended": "November 7, 2028",
+          "coveredPhases": [
+            "standard",
+            "extended"
+          ]
+        },
+        {
+          "version": "2.19",
+          "source": "https://docs.aws.amazon.com/opensearch-service/latest/developerguide/what-is.html",
+          "standard": "November 7, 2027",
+          "extended": "November 7, 2030",
+          "coveredPhases": [
+            "standard",
+            "extended"
+          ]
+        }
+      ]
+    },
+    {
+      "vendor": "aws",
+      "product": "AWS Glue Spark",
+      "purl": "pkg:generic/aws-glue/spark",
+      "registry": "database",
+      "sources": [
+        {
+          "url": "https://docs.aws.amazon.com/glue/latest/dg/glue-version-support-policy.html",
+          "readAt": "2026-12-20"
+        }
+      ],
+      "recordedRows": 4,
+      "datedRows": 4,
+      "existingRules": 3,
+      "exactDatedRules": 3,
+      "rows": [
+        {
+          "version": "0.9",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/glue-version-support-policy.html",
+          "end-of-life": "4/1/2026",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.0",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/glue-version-support-policy.html",
+          "end-of-life": "4/1/2026",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "1.0",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/glue-version-support-policy.html",
+          "end-of-life": "4/1/2026",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "2.0",
+          "source": "https://docs.aws.amazon.com/glue/latest/dg/glue-version-support-policy.html",
+          "end-of-life": "4/1/2026",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        }
+      ]
+    },
+    {
       "vendor": "google",
       "product": "Google Kubernetes Engine",
       "purl": "pkg:generic/google-gke",
@@ -1836,93 +2705,99 @@
       "sources": [
         {
           "url": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "readAt": "2026-12-05"
+          "readAt": "2026-12-20"
         }
       ],
-      "recordedRows": 10,
+      "recordedRows": 11,
       "datedRows": 9,
-      "existingRules": 4,
-      "exactDatedRules": 0,
+      "existingRules": 12,
+      "exactDatedRules": 9,
       "rows": [
+        {
+          "version": "19",
+          "source": "https://docs.cloud.google.com/sql/docs/db-versions",
+          "deprecated": "-",
+          "coveredPhases": [],
+          "reason": "Regional or preview row requires its own scope."
+        },
         {
           "version": "18",
           "source": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "standard": "-",
-          "extended": "-",
+          "deprecated": "-",
           "coveredPhases": [],
-          "reason": "The source records extended support start and deprecation boundaries. Confirm their distinct event mapping before drafting."
+          "reason": "Vendor publishes no exact calendar day."
         },
         {
           "version": "17",
           "source": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "standard": "February 1, 2030",
-          "extended": "February 1, 2033",
-          "coveredPhases": [],
-          "reason": "The source records extended support start and deprecation boundaries. Confirm their distinct event mapping before drafting."
+          "deprecated": "February 1, 2033",
+          "coveredPhases": [
+            "deprecated"
+          ]
         },
         {
           "version": "16",
           "source": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "standard": "February 1, 2029",
-          "extended": "February 1, 2032",
-          "coveredPhases": [],
-          "reason": "The source records extended support start and deprecation boundaries. Confirm their distinct event mapping before drafting."
+          "deprecated": "February 1, 2032",
+          "coveredPhases": [
+            "deprecated"
+          ]
         },
         {
           "version": "15",
           "source": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "standard": "February 1, 2028",
-          "extended": "February 1, 2031",
-          "coveredPhases": [],
-          "reason": "The source records extended support start and deprecation boundaries. Confirm their distinct event mapping before drafting."
+          "deprecated": "February 1, 2031",
+          "coveredPhases": [
+            "deprecated"
+          ]
         },
         {
           "version": "14",
           "source": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "standard": "February 1, 2027",
-          "extended": "February 1, 2030",
-          "coveredPhases": [],
-          "reason": "The source records extended support start and deprecation boundaries. Confirm their distinct event mapping before drafting."
+          "deprecated": "February 1, 2030",
+          "coveredPhases": [
+            "deprecated"
+          ]
         },
         {
           "version": "13",
           "source": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "standard": "February 1, 2026",
-          "extended": "February 1, 2029",
-          "coveredPhases": [],
-          "reason": "The source records extended support start and deprecation boundaries. Confirm their distinct event mapping before drafting."
+          "deprecated": "February 1, 2029",
+          "coveredPhases": [
+            "deprecated"
+          ]
         },
         {
           "version": "12",
           "source": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "standard": "February 1, 2025*",
-          "extended": "February 1, 2028",
-          "coveredPhases": [],
-          "reason": "The source records extended support start and deprecation boundaries. Confirm their distinct event mapping before drafting."
+          "deprecated": "February 1, 2028",
+          "coveredPhases": [
+            "deprecated"
+          ]
         },
         {
           "version": "11",
           "source": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "standard": "February 1, 2025*",
-          "extended": "February 1, 2028",
-          "coveredPhases": [],
-          "reason": "The source records extended support start and deprecation boundaries. Confirm their distinct event mapping before drafting."
+          "deprecated": "February 1, 2028",
+          "coveredPhases": [
+            "deprecated"
+          ]
         },
         {
           "version": "10",
           "source": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "standard": "February 1, 2025*",
-          "extended": "February 1, 2028",
-          "coveredPhases": [],
-          "reason": "The source records extended support start and deprecation boundaries. Confirm their distinct event mapping before drafting."
+          "deprecated": "February 1, 2028",
+          "coveredPhases": [
+            "deprecated"
+          ]
         },
         {
           "version": "9.6",
           "source": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "standard": "February 1, 2025*",
-          "extended": "February 1, 2028",
-          "coveredPhases": [],
-          "reason": "The source records extended support start and deprecation boundaries. Confirm their distinct event mapping before drafting."
+          "deprecated": "February 1, 2028",
+          "coveredPhases": [
+            "deprecated"
+          ]
         }
       ]
     },
@@ -1934,53 +2809,51 @@
       "sources": [
         {
           "url": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "readAt": "2026-12-05"
+          "readAt": "2026-12-20"
         }
       ],
       "recordedRows": 5,
       "datedRows": 3,
-      "existingRules": 1,
-      "exactDatedRules": 0,
+      "existingRules": 4,
+      "exactDatedRules": 3,
       "rows": [
         {
           "version": "9.7",
           "source": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "standard": "Not applicable",
-          "extended": "Not applicable",
+          "deprecated": "Not applicable",
           "coveredPhases": [],
-          "reason": "The source records extended support start and deprecation boundaries. Confirm their distinct event mapping before drafting."
+          "reason": "Vendor publishes no exact calendar day."
         },
         {
           "version": "8.4",
           "source": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "standard": "Not applicable",
-          "extended": "Not applicable",
+          "deprecated": "Not applicable",
           "coveredPhases": [],
-          "reason": "The source records extended support start and deprecation boundaries. Confirm their distinct event mapping before drafting."
+          "reason": "Vendor publishes no exact calendar day."
         },
         {
           "version": "8.0",
           "source": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "standard": "January 1, 2027",
-          "extended": "July 1, 2029",
-          "coveredPhases": [],
-          "reason": "The source records extended support start and deprecation boundaries. Confirm their distinct event mapping before drafting."
+          "deprecated": "July 1, 2029",
+          "coveredPhases": [
+            "deprecated"
+          ]
         },
         {
           "version": "5.7",
           "source": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "standard": "February 1, 2025*",
-          "extended": "February 1, 2028",
-          "coveredPhases": [],
-          "reason": "The source records extended support start and deprecation boundaries. Confirm their distinct event mapping before drafting."
+          "deprecated": "February 1, 2028",
+          "coveredPhases": [
+            "deprecated"
+          ]
         },
         {
           "version": "5.6",
           "source": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "standard": "February 1, 2025*",
-          "extended": "February 1, 2028",
-          "coveredPhases": [],
-          "reason": "The source records extended support start and deprecation boundaries. Confirm their distinct event mapping before drafting."
+          "deprecated": "February 1, 2028",
+          "coveredPhases": [
+            "deprecated"
+          ]
         }
       ]
     },
@@ -1992,7 +2865,7 @@
       "sources": [
         {
           "url": "https://docs.cloud.google.com/sql/docs/db-versions",
-          "readAt": "2026-12-05"
+          "readAt": "2026-12-20"
         }
       ],
       "recordedRows": 15,
@@ -2439,6 +3312,69 @@
             "standard",
             "extended"
           ]
+        }
+      ]
+    },
+    {
+      "vendor": "heroku",
+      "product": "Heroku Postgres",
+      "purl": "pkg:generic/heroku-postgres",
+      "registry": "database",
+      "sources": [
+        {
+          "url": "https://devcenter.heroku.com/articles/heroku-postgres-version-support",
+          "readAt": "2026-12-20"
+        }
+      ],
+      "recordedRows": 6,
+      "datedRows": 3,
+      "existingRules": 3,
+      "exactDatedRules": 3,
+      "rows": [
+        {
+          "version": "13",
+          "source": "https://devcenter.heroku.com/articles/heroku-postgres-version-support",
+          "end-of-life": "October 29, 2024",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "14",
+          "source": "https://devcenter.heroku.com/articles/heroku-postgres-version-support",
+          "end-of-life": "November 28, 2025",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "15",
+          "source": "https://devcenter.heroku.com/articles/heroku-postgres-version-support",
+          "end-of-life": "February 28, 2027",
+          "coveredPhases": [
+            "end-of-life"
+          ]
+        },
+        {
+          "version": "16",
+          "source": "https://devcenter.heroku.com/articles/heroku-postgres-version-support",
+          "end-of-life": "Q3 2027",
+          "coveredPhases": [],
+          "reason": "Vendor publishes no exact calendar day."
+        },
+        {
+          "version": "17",
+          "source": "https://devcenter.heroku.com/articles/heroku-postgres-version-support",
+          "end-of-life": "Q3 2028",
+          "coveredPhases": [],
+          "reason": "Vendor publishes no exact calendar day."
+        },
+        {
+          "version": "18",
+          "source": "https://devcenter.heroku.com/articles/heroku-postgres-version-support",
+          "end-of-life": "Q3 2029",
+          "coveredPhases": [],
+          "reason": "Vendor publishes no exact calendar day."
         }
       ]
     }
