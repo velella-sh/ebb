@@ -4,6 +4,8 @@ import { readFile, writeFile } from "node:fs/promises";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 
+import { BUNDLED_ECOSYSTEMS } from "../../src/data/ecosystems.js";
+import type { RegistryV2 } from "../../src/registry.js";
 import { readDeclarationIndex } from "../importers/declared-index.js";
 import { writeDeclarationDirectory } from "./declarations.js";
 import { generateSiteData } from "./generate.js";
@@ -74,7 +76,22 @@ export async function main(argv: string[]): Promise<void> {
     process.stderr.write(`✅ Site data validated against schema (${valResult.checkedFiles} files checked).\n`);
   }
   if (mizzenOut && rules && releaseLog) {
+    // Package observations have their own provenance and do not change the signed rule set.
+    const packageMaintenance = argv.includes("--package-maintenance")
+      ? {
+          version: JSON.parse(await readFile(join(root, "package.json"), "utf8")).version,
+          observations: (
+            await Promise.all(
+              BUNDLED_ECOSYSTEMS.map(async (name) => {
+                const registry: RegistryV2 = JSON.parse(await readFile(join(root, "registry", name + ".json"), "utf8"));
+                return registry.unmaintained ?? [];
+              }),
+            )
+          ).flat(),
+        }
+      : undefined;
     await writeSitePages({
+      packageMaintenance,
       from: outDir,
       out: mizzenOut,
       version: result.dataVersion,

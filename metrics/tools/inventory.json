@@ -3875,6 +3875,17 @@
       "oneOff": false
     },
     {
+      "path": "tools/release/product-coverage.ts",
+      "callers": [
+        "tests/release/record.test.ts",
+        "tools/release/accept.ts",
+        "tools/release/record.ts"
+      ],
+      "folder": "tools/release",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/release/ready.ts",
       "callers": [
         ".github/workflows/release.yml",

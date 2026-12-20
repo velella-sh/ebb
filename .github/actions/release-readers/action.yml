@@ -80,4 +80,13 @@ runs:
             "$RUNNER_TEMP/readers.json" > "$work/readers.json"
           mv "$work/readers.json" "$RUNNER_TEMP/readers.json"
         fi
+        if [[ "$VERSION" == 0.2.9 ]]; then
+          vectors="$GITHUB_WORKSPACE/tests/release-lines/history-vectors.json"
+          binary="$PWD/node_modules/@velella/ebb/dist/src/bin.js"
+          go run "$GITHUB_WORKSPACE/tests/release-lines/history-reader.go" "$vectors" "$binary"
+          python3 "$GITHUB_WORKSPACE/tests/release-lines/history-reader.py" "$vectors" "$binary"
+          jq --argjson count "$(jq length "$vectors")" '. + {history: {go:$count, python:$count}}' \
+            "$RUNNER_TEMP/readers.json" > "$work/readers.json"
+          mv "$work/readers.json" "$RUNNER_TEMP/readers.json"
+        fi
         cat "$RUNNER_TEMP/readers.json" >> "$GITHUB_STEP_SUMMARY"

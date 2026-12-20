@@ -170,3 +170,27 @@ describe("MCP tool structured output and outputSchema validation", () => {
     }
   });
 });
+
+test("CPE resolution and lookup history retain their public input and field types", async () => {
+  type Source = { readonly url: string; readonly accessedAt: string };
+  type History = {
+    readonly history?: {
+      readonly source: Source;
+      readonly archives?: readonly Source[];
+      readonly lines: readonly { readonly id: string; readonly first: string; readonly latest?: string }[];
+      readonly gap?: string;
+    };
+    readonly versionCommand?: string;
+    readonly versionCommandSource?: Source;
+  };
+  const { resolveCpe } = await import("../../src/cpe.js");
+  const { lookupProduct } = await import("../../src/lookup.js");
+  const resolve: (input: string) => { purl?: string; version?: string } = resolveCpe;
+  const lookup: (name: string, version?: string) => Promise<History> = lookupProduct;
+  const identity = resolve("cpe:2.3:a:nodejs:node.js:18.20.8:*:*:*:lts:*:*:*");
+  assert.deepEqual(identity, { purl: "pkg:github/nodejs/node", version: "18.20.8" });
+  const { history, versionCommand, versionCommandSource } = await lookup(identity.purl!, identity.version);
+  assert.ok(history?.lines.some(({ latest }) => latest));
+  assert.equal(versionCommand, "node --version");
+  assert.ok(versionCommandSource?.url);
+});

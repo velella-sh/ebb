@@ -9,6 +9,7 @@ import { join } from "node:path";
 import { mkdtempSync, rmSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { readFile, writeFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
+import { coveragePath } from "./product-coverage.js";
 import { growthSnapshot } from "./growth-snapshot.js";
 
 export interface ReleaseEvidence {
@@ -32,7 +33,7 @@ export function withEntry(entries: unknown[], snapshot: object, evidence: Releas
   const entry = {
     ...snapshot,
     release: {
-      ...(evidence.version === "0.2.7" || evidence.version === "0.2.8" ? evidence : {}),
+      ...(evidence.version === "0.2.7" || evidence.version === "0.2.8" || evidence.version === "0.2.9" ? evidence : {}),
       version: evidence.version,
       commit: evidence.commit,
       dataVersion: evidence.dataVersion,
@@ -112,7 +113,7 @@ async function main(args: string[]): Promise<void> {
     ],
     recordedAt: new Date().toISOString(),
   };
-  if (version === "0.2.6" || version === "0.2.7" || version === "0.2.8") {
+  if (version === "0.2.6" || version === "0.2.7" || version === "0.2.8" || version === "0.2.9") {
     const directory = process.env.EBB_VERIFICATION_DIR;
     const dangerousWorkflow = score?.checks.find((c) => c.name === "Dangerous-Workflow")?.score;
     if (!score || score.score < 7 || dangerousWorkflow !== 10) throw Error("Missing passing post-release Scorecard");
@@ -123,7 +124,7 @@ async function main(args: string[]): Promise<void> {
     const ci = JSON.parse(verification.acceptance.find((r: { key: string }) => r.key === "tests-tidy-6").detail);
     if (!verification.ok || !readiness.ready || readiness.version !== version || ci.mainCI.commit !== commit)
       throw Error("Release verification does not match tag");
-    if (version === "0.2.7" || version === "0.2.8") {
+    if (version === "0.2.7" || version === "0.2.8" || version === "0.2.9") {
       const candidate = load("candidate");
       const readers = load("readers");
       for (const report of [candidate, { ...verification, readers }]) {
@@ -136,12 +137,32 @@ async function main(args: string[]): Promise<void> {
           )
             throw Error("Missing acceptance result for " + row.key);
         }
+        if (version === "0.2.9") {
+          for (const key of [
+            "contracts-and-mcp",
+            "product-coverage",
+            "static-api",
+            "rules/github-actions-archived-actions-rs-cargo",
+            "rules/php-package-doctrine-cache-abandoned",
+          ]) {
+            if (!report.acceptance.some((r: { key: string; ok: boolean }) => r.key === key && r.ok))
+              throw Error("Missing acceptance result for " + key);
+          }
+          for (const [field, path, names] of [
+            ["cpe", "conformance/cpe/vectors.json", ["typescript", "go", "python"]],
+            ["history", "tests/release-lines/history-vectors.json", ["go", "python"]],
+          ] as const) {
+            const count = JSON.parse(readFileSync(path, "utf8")).length;
+            if (!count || names.some((name) => report.readers[field]?.[name] !== count))
+              throw Error("Incomplete reader results for " + field);
+          }
+        }
         for (const name of ["typescript", "patchedGo", "patchedPython"]) {
           const reader = report.readers[name];
           if (!(reader.pass > 0) || reader.fail !== 0) throw Error("Missing passing reader " + name);
         }
       }
-      if (version === "0.2.8") {
+      if (version === "0.2.8" || version === "0.2.9") {
         if (candidate.tarballSha256 !== evidence.tarballSha256)
           throw Error("Candidate archive differs from the release");
         if (candidate.dataTag !== "data-v" + dataVersion || !ci.site)
@@ -149,16 +170,49 @@ async function main(args: string[]): Promise<void> {
         evidence.ciLinks.push(ci.site);
         const reports = await audits();
         if (!reports[0]?.baseline) throw Error("Missing 0.2.7 precision comparison");
-        const deadlines = JSON.parse(readFileSync("metrics/deadlines/precision.json", "utf8"));
-        const review = JSON.parse(readFileSync("metrics/milestones/0.2.8.json", "utf8"));
+
         Object.assign(evidence, {
           precisionByImporter: comparison(reports),
           precisionDate: reports.at(-1)!.date,
-          deadlines: { baseline: deadlines.baseline.totals, candidate: deadlines.candidate.totals },
-          canary: review.canary,
-          decision: `${server}/${repository}/blob/${commit}/DECISIONS.md#depth-first-roadmap-review`,
-          review: "https://velella.sh/ebb/depth-review/",
         });
+        if (version === "0.2.9") {
+          const bytes = readFileSync(coveragePath);
+          const { catalog, baseline, candidate: after, baselineSha256 } = JSON.parse(bytes.toString());
+          Object.assign(evidence, {
+            productCoverage: {
+              url: server + "/" + repository + "/blob/" + commit + "/" + coveragePath,
+              sha256: createHash("sha256").update(bytes).digest("hex"),
+              catalog: {
+                url: catalog.url,
+                generatedAt: catalog.generatedAt,
+                sha256: catalog.sha256,
+                products: catalog.products,
+              },
+              baselineSha256,
+              baseline: {
+                version: baseline.version,
+                lifecycle: baseline.lifecycle,
+                historyOnly: baseline.historyOnly,
+                byCategory: baseline.byCategory,
+              },
+              candidate: {
+                version: after.version,
+                lifecycle: after.lifecycle,
+                historyOnly: after.historyOnly,
+                byCategory: after.byCategory,
+              },
+            },
+          });
+        } else {
+          const deadlines = JSON.parse(readFileSync("metrics/deadlines/precision.json", "utf8"));
+          const review = JSON.parse(readFileSync("metrics/milestones/0.2.8.json", "utf8"));
+          Object.assign(evidence, {
+            deadlines: { baseline: deadlines.baseline.totals, candidate: deadlines.candidate.totals },
+            canary: review.canary,
+            decision: `${server}/${repository}/blob/${commit}/DECISIONS.md#depth-first-roadmap-review`,
+            review: "https://velella.sh/ebb/depth-review/",
+          });
+        }
       } else {
         const audit = JSON.parse(readFileSync("metrics/precision/2026-12-19.json", "utf8"));
         const precisionByImporter = audit.groups.map(

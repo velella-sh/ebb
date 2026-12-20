@@ -144,7 +144,35 @@ test("0.2.6 permits only the three approved deferrals and the open verification 
   assert.equal(evaluate({ ...depth, publicEvidence: [] }).ready, false);
   assert.equal(evaluate({ ...depth, mainChecks: ready.mainChecks }).ready, false);
   assert.equal(evaluate({ ...depth, milestone: { ...depth.milestone, onlyReleaseCheck: false } }).ready, false);
-  const next = { ...input, version: "0.2.9", milestone: { state: "closed", openIssues: 0 } };
+  const coverageKeys = JSON.parse(readFileSync("tools/release/acceptance.json", "utf8")).keys.filter(
+    (k: { epic: number }) => k.epic >= 2516 && k.epic <= 2525,
+  );
+  assert.equal(coverageKeys.length, 10);
+  const coverage = {
+    ...input,
+    version: "0.2.9",
+    keys: [...keys, ...coverageKeys],
+    closedEpics: [...input.closedEpics, ...coverageKeys.map((k: { epic: number }) => k.epic)],
+    publicEvidence: [],
+  };
+  const candidate = evaluate(coverage);
+  assert.equal(candidate.ready, true);
+  assert.match(renderReport(candidate), /#2556/);
+  for (const issue of [2312, 2453, 2454]) assert.match(renderReport(candidate), new RegExp("0.2.10.*#" + issue));
+  for (const key of coverageKeys) {
+    assert.equal(
+      evaluate({ ...coverage, closedEpics: coverage.closedEpics.filter((id) => id !== key.epic) }).ready,
+      false,
+    );
+    assert.equal(
+      evaluate({ ...coverage, keys: coverage.keys.filter((k: { epic: number }) => k !== key) }).ready,
+      false,
+    );
+  }
+  assert.equal(evaluate({ ...coverage, mainChecks: ready.mainChecks }).ready, false);
+  assert.equal(evaluate({ ...coverage, apiCheckPassed: false }).ready, false);
+  assert.equal(evaluate({ ...coverage, milestone: { ...coverage.milestone, onlyReleaseCheck: false } }).ready, false);
+  const next = { ...input, version: "0.2.10", milestone: { state: "closed", openIssues: 0 } };
   assert.equal(evaluate(next).ready, true);
   for (const proof of next.publicEvidence.slice(0, 3)) {
     assert.equal(evaluate({ ...next, publicEvidence: next.publicEvidence.filter((c) => c !== proof) }).ready, false);
@@ -351,4 +379,43 @@ esac`,
     "canary",
   ])
     assert.deepEqual(entry[key], report[key]);
+
+  write("git", '#!/bin/sh\n[ "$2" = "refs/tags/v0.2.9^{commit}" ] && echo abc');
+  write("metrics/scorecard/after-0.2.9.json", read("metrics/scorecard/after-0.2.6.json"));
+  write("verified/v0.2.9.json", read("verified/v0.2.8.json"));
+  write("verified/readiness.md.json", read("verified/readiness.md.json").replace("0.2.8", "0.2.9"));
+  const files = [
+    "conformance/cpe/vectors.json",
+    "tests/release-lines/history-vectors.json",
+    "metrics/coverage/products-0.2.9.json",
+  ];
+  for (const path of files) write(path, readFileSync(path, "utf8"));
+  const count = JSON.parse(read(files[0]!)).length;
+  const history = JSON.parse(read(files[1]!)).length;
+  const allReaders = {
+    ...readers,
+    cpe: { typescript: count, go: count, python: count },
+    history: { go: history, python: history },
+  };
+  const cases = [
+    ...acceptance,
+    ...[
+      "product-coverage",
+      "contracts-and-mcp",
+      "static-api",
+      "rules/github-actions-archived-actions-rs-cargo",
+      "rules/php-package-doctrine-cache-abandoned",
+    ].map((key) => ({ key, ok: true })),
+  ];
+  const recordCoverage = () => run("release/record", "0.2.9", "candidate.tgz", "2026.12.14", "report-9", "v0.2.9");
+  json("verified/candidate.json", { ...candidate, readers: allReaders, acceptance: cases });
+  assert.match(recordCoverage().stderr, /Missing acceptance/);
+  json("verified/verification.json", { ok: true, acceptance: cases });
+  assert.match(recordCoverage().stderr, /Incomplete reader/);
+  json("verified/readers.json", allReaders);
+  const result = recordCoverage();
+  assert.equal(result.status, 0, result.stderr);
+  const coverage = JSON.parse(read("report-9")).productCoverage;
+  assert.equal(coverage.catalog.products, 490);
+  assert.deepEqual(coverage, JSON.parse(read("metrics/growth/releases.json")).items.at(-1).release.productCoverage);
 });
