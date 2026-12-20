@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+    <html xmlns="http://www.w3.org/1999/xhtml" lang="en-US"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /><title>Amazon DocumentDB engine version support dates - Amazon DocumentDB</title><meta name="viewport" content="width=device-width,initial-scale=1" /><meta name="assets_root" content="/assets" /><meta name="target_state" content="docdb-version-support-dates" /><meta name="default_state" content="docdb-version-support-dates" /><link rel="icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="shortcut icon" type="image/ico" href="/assets/images/favicon.ico" /><link rel="canonical" href="https://docs.aws.amazon.com/documentdb/latest/devguide/docdb-version-support-dates.html" /><link rel="alternate" type="text/markdown" href="https://docs.aws.amazon.com/documentdb/latest/devguide/docdb-version-support-dates.md" title="Markdown version" /><meta name="description" content="Release dates, end of standard support dates, and Extended Support dates for Amazon DocumentDB engine versions." /><meta name="deployment_region" content="IAD" /><meta name="product" content="Amazon DocumentDB" /><meta name="guide" content="Developer Guide" /><meta name="abstract" content="Provides a conceptual overview of Amazon DocumentDB and provides instructions on using the various features with both the console and the command line interface." /><meta name="guide-locale" content="en_us" /><meta name="tocs" content="toc-contents.json" /><link rel="canonical" href="https://docs.aws.amazon.com/documentdb/latest/devguide/docdb-version-support-dates.html" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/documentdb/latest/devguide/docdb-version-support-dates.html" hreflang="id-id" /><link rel="alternate" href="https://docs.aws.amazon.com/id_id/documentdb/latest/devguide/docdb-version-support-dates.html" hreflang="id" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/documentdb/latest/devguide/docdb-version-support-dates.html" hreflang="de-de" /><link rel="alternate" href="https://docs.aws.amazon.com/de_de/documentdb/latest/devguide/docdb-version-support-dates.html" hreflang="de" /><link rel="alternate" href="https://docs.aws.amazon.com/documentdb/latest/devguide/docdb-version-support-dates.html" hreflang="en-us" /><link rel="alternate" href="https://docs.aws.amazon.com/documentdb/latest/devguide/docdb-version-support-dates.html" hreflang="en" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/documentdb/latest/devguide/docdb-version-support-dates.html" hreflang="es-es" /><link rel="alternate" href="https://docs.aws.amazon.com/es_es/documentdb/latest/devguide/docdb-version-support-dates.html" hreflang="es" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/documentdb/latest/devguide/docdb-version-support-dates.html" hreflang="fr-fr" /><link rel="alternate" href="https://docs.aws.amazon.com/fr_fr/documentdb/latest/devguide/docdb-version-support-dates.html" hreflang="fr" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/documentdb/latest/devguide/docdb-version-support-dates.html" hreflang="it-it" /><link rel="alternate" href="https://docs.aws.amazon.com/it_it/documentdb/latest/devguide/docdb-version-support-dates.html" hreflang="it" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/documentdb/latest/devguide/docdb-version-support-dates.html" hreflang="ja-jp" /><link rel="alternate" href="https://docs.aws.amazon.com/ja_jp/documentdb/latest/devguide/docdb-version-support-dates.html" hreflang="ja" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/documentdb/latest/devguide/docdb-version-support-dates.html" hreflang="ko-kr" /><link rel="alternate" href="https://docs.aws.amazon.com/ko_kr/documentdb/latest/devguide/docdb-version-support-dates.html" hreflang="ko" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/documentdb/latest/devguide/docdb-version-support-dates.html" hreflang="pt-br" /><link rel="alternate" href="https://docs.aws.amazon.com/pt_br/documentdb/latest/devguide/docdb-version-support-dates.html" hreflang="pt" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_cn/documentdb/latest/devguide/docdb-version-support-dates.html" hreflang="zh-cn" /><link rel="alternate" href="https://docs.aws.amazon.com/zh_tw/documentdb/latest/devguide/docdb-version-support-dates.html" hreflang="zh-tw" /><link rel="alternate" href="https://docs.aws.amazon.com/documentdb/latest/devguide/docdb-version-support-dates.html" hreflang="x-default" /><meta name="feedback-item" content="DocumentDB" /><meta name="this_doc_product" content="Amazon DocumentDB" /><meta name="this_doc_guide" content="Developer Guide" /><head xmlns="http://www.w3.org/1999/xhtml"> <script defer="" src="/assets/r/awsdocs-doc-page.2.0.0.js"></script><link href="/assets/r/awsdocs-doc-page.2.0.0.css" rel="stylesheet"/></head>
+<script defer="" id="awsc-panorama-bundle" type="text/javascript" src="https://prod.pa.cdn.uis.awsstatic.com/panorama-nav-init.js" data-config="{'appEntity':'aws-documentation','region':'us-east-1','service':'documentdb'}"></script><meta id="panorama-serviceSubSection" value="Developer Guide" /><meta id="panorama-serviceConsolePage" value="Amazon DocumentDB engine version support dates" /><meta name="uiVersion" content="2024.10" /></head><body class="awsdocs awsui"><div class="awsdocs-container"><p><a href="docdb-version-support-dates.md">View a markdown version of this page</a></p><awsdocs-header></awsdocs-header><awsui-app-layout id="app-layout" class="awsui-util-no-gutters" ng-controller="ContentController as $ctrl" header-selector="awsdocs-header" navigation-hide="false" navigation-width="$ctrl.navWidth" navigation-open="$ctrl.navOpen" navigation-change="$ctrl.onNavChange($event)" tools-hide="$ctrl.hideTools" tools-width="$ctrl.toolsWidth" tools-open="$ctrl.toolsOpen" tools-change="$ctrl.onToolsChange($event)"><div id="guide-toc" dom-region="navigation"><awsdocs-toc></awsdocs-toc></div><div id="main-column" dom-region="content" tabindex="-1"><awsdocs-view class="awsdocs-view"><div id="awsdocs-content"><head><title>Amazon DocumentDB engine version support dates - Amazon DocumentDB</title><meta name="pdf" content="/pdfs/documentdb/latest/devguide/devguide.pdf#docdb-version-support-dates" /><meta name="rss" content="developerguide.rss" /><meta name="forums" content="https://repost.aws/tags/TAeCCo4G99RSWdEcbwRH2bdQ" /><meta name="feedback" content="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=DocumentDB&amp;topic_url=https://docs.aws.amazon.com/en_us/documentdb/latest/devguide/docdb-version-support-dates.html" /><meta name="feedback-yes" content="feedbackyes.html?topic_url=https://docs.aws.amazon.com/en_us/documentdb/latest/devguide/docdb-version-support-dates.html" /><meta name="feedback-no" content="feedbackno.html?topic_url=https://docs.aws.amazon.com/en_us/documentdb/latest/devguide/docdb-version-support-dates.html" /><meta name="keywords" content="Amazon DocumentDB,DocumentDB,Amazon DocumentDB instance,DocumentDB instance,Amazon DocumentDB cluster,DocumentDB cluster,Migration,Database Migration,Cloud Migration,AWS,Data Transfer,MongoDB,Data Replication,Migration Tools" /><script type="application/ld+json">
+{
+    "@context" : "https://schema.org",
+    "@type" : "BreadcrumbList",
+    "itemListElement" : [
+      {
+        "@type" : "ListItem",
+        "position" : 1,
+        "name" : "AWS",
+        "item" : "https://aws.amazon.com"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 2,
+        "name" : "Amazon DocumentDB",
+        "item" : "https://docs.aws.amazon.com/documentdb/index.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 3,
+        "name" : "Developer Guide",
+        "item" : "https://docs.aws.amazon.com/documentdb/latest/devguide"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 4,
+        "name" : "Migrating and upgrading Amazon DocumentDB",
+        "item" : "https://docs.aws.amazon.com/documentdb/latest/devguide/docdb-migration.html"
+      },
+      {
+        "@type" : "ListItem",
+        "position" : 5,
+        "name" : "Amazon DocumentDB engine version support dates",
+        "item" : "https://docs.aws.amazon.com/documentdb/latest/devguide/docdb-migration.html"
+      }
+    ]
+}
+</script></head><body><div id="main"><div style="display: none"><a href="/pdfs/documentdb/latest/devguide/devguide.pdf#docdb-version-support-dates" target="_blank" rel="noopener noreferrer" title="Open PDF"></a></div><div id="breadcrumbs" class="breadcrumb"><a href="/index.html">Documentation</a><a href="/documentdb/index.html">Amazon DocumentDB</a><a href="what-is.html">Developer Guide</a></div><div id="page-toc-src"><a href="#docdb-major-version-release-calendar">Release calendar for Amazon DocumentDB major versions</a><a href="#docdb-minor-version-release-calendar">Release calendar for Amazon DocumentDB minor versions</a></div><div id="main-content" class="awsui-util-container"><div id="main-col-body"><awsdocs-language-banner data-service="$ctrl.pageService"></awsdocs-language-banner><h1 class="topictitle" id="docdb-version-support-dates">Amazon DocumentDB engine version support dates</h1><div class="awsdocs-page-header-container"><awsdocs-page-header></awsdocs-page-header><awsdocs-filter-selector id="awsdocs-filter-selector"></awsdocs-filter-selector></div><p>You can use the following dates to plan your testing and upgrade cycles.</p>
+  <h2 id="docdb-major-version-release-calendar">Release calendar for Amazon DocumentDB major versions</h2>
+
+  <p>Amazon DocumentDB currently supports the following major versions. To upgrade your engine version, see
+   <a href="./docdb-mvu.html">Upgrading a major engine version</a> or <a href="./docdb-migration.versions.html">Upgrading using AWS DMS</a>.</p>
+
+  <div class="table-container"><div class="table-contents"><table id="d0e1"><thead>
+     <tr>
+      <th>Engine version</th>
+      <th>Release date</th>
+      <th>End of standard support</th>
+      <th>Start of Extended Support (year 1 pricing)</th>
+      <th>Start of Extended Support (year 3 pricing)</th>
+      <th>End of Extended Support</th>
+     </tr>
+    </thead>
+     <tr>
+      <td tabindex="-1"><p>Version 3.6</p></td>
+      <td align="left" style="text-align: left;" tabindex="-1"><p>9 January 2019</p></td>
+      <td align="left" style="text-align: left;" tabindex="-1"><p>30 March 2026</p></td>
+      <td align="left" style="text-align: left;" tabindex="-1"><p>31 March 2026</p></td>
+      <td align="left" style="text-align: left;" tabindex="-1"><p>31 March 2028</p></td>
+      <td align="left" style="text-align: left;" tabindex="-1"><p>30 March 2029</p></td>
+     </tr>
+     <tr>
+      <td tabindex="-1"><p>Version 4.0</p></td>
+      <td align="left" style="text-align: left;" tabindex="-1"><p>9 November 2020</p></td>
+      <td align="left" style="text-align: left;" tabindex="-1"><p>N/A</p></td>
+      <td align="left" style="text-align: left;" tabindex="-1"><p>N/A</p></td>
+      <td align="left" style="text-align: left;" tabindex="-1"><p>N/A</p></td>
+      <td align="left" style="text-align: left;" tabindex="-1"><p>N/A</p></td>
+     </tr>
+     <tr>
+      <td tabindex="-1"><p>Version 5.0</p></td>
+      <td align="left" style="text-align: left;" tabindex="-1"><p>1 March 2023</p></td>
+      <td align="left" style="text-align: left;" tabindex="-1"><p>N/A</p></td>
+      <td align="left" style="text-align: left;" tabindex="-1"><p>N/A</p></td>
+      <td align="left" style="text-align: left;" tabindex="-1"><p>N/A</p></td>
+      <td align="left" style="text-align: left;" tabindex="-1"><p>N/A</p></td>
+     </tr>
+     <tr>
+      <td tabindex="-1"><p>Version 8.0</p></td>
+      <td align="left" style="text-align: left;" tabindex="-1"><p>14 November 2025</p></td>
+      <td align="left" style="text-align: left;" tabindex="-1"><p>N/A</p></td>
+      <td align="left" style="text-align: left;" tabindex="-1"><p>N/A</p></td>
+      <td align="left" style="text-align: left;" tabindex="-1"><p>N/A</p></td>
+      <td align="left" style="text-align: left;" tabindex="-1"><p>N/A</p></td>
+     </tr>
+    </table></div></div>
+
+  <p>Amazon DocumentDB supports multiple engine versions under standard support. You can continue running a version past its end of standard support date for an Extended Support fee. For more information, see <a href="./extended-support.html">Amazon DocumentDB Extended Support</a> and <a href="https://aws.amazon.com/documentdb/pricing/" rel="noopener noreferrer" target="_blank"><span>Amazon DocumentDB pricing</span><awsui-icon class="awsdocs-link-icon" name="external"></awsui-icon></a>.</p>
+  
+  <h2 id="docdb-minor-version-release-calendar">Release calendar for Amazon DocumentDB minor versions</h2>
+
+  <p>Amazon DocumentDB currently supports the following minor versions. The release schedule will vary depending on additional features or fixes. Minor versions can reach end of standard support before corresponding major versions do. To upgrade your engine version, see <a href="./docdb-minor-version-upgrade.html">Upgrading a minor engine version</a>.</p>
+
+  <div class="awsdocs-note"><div class="awsdocs-note-title"><awsui-icon name="status-info" variant="link"></awsui-icon><div class="awsdocs-block-title">Note</div></div><div class="awsdocs-note-text"><p>Minor versions are available starting on major version 5.0.</p></div></div>
+
+  <div class="table-container"><div class="table-contents"><table id="d0e2"><thead>
+     <tr>
+      <th>Engine version</th>
+      <th>Release date</th>
+     </tr>
+    </thead>
+     <tr>
+      <td tabindex="-1"><p>Version 5.0.0 (LTS)</p></td>
+      <td align="left" style="text-align: left;" tabindex="-1"><p>16 February 2026</p></td>
+     </tr>
+     <tr>
+      <td tabindex="-1"><p>Version 5.0.1</p></td>
+      <td align="left" style="text-align: left;" tabindex="-1"><p>8 June 2026</p></td>
+     </tr>
+    </table></div></div>
+
+  <p>Amazon DocumentDB designates certain versions as Long-Term Support (LTS) releases. For more information, see <a href="./docdb-lts-release.html">Using a long-term support (LTS) release</a>.</p>
+ <awsdocs-copyright class="copyright-print"></awsdocs-copyright><awsdocs-thumb-feedback right-edge="{{$ctrl.thumbFeedbackRightEdge}}"></awsdocs-thumb-feedback></div><noscript><div><div><div><div id="js_error_message"><p><img src="https://d1ge0kk1l5kms0.cloudfront.net/images/G/01/webservices/console/warning.png" alt="Warning" /> <strong>Javascript is disabled or is unavailable in your browser.</strong></p><p>To use the Amazon Web Services Documentation, Javascript must be enabled. Please refer to your browser's Help pages for instructions.</p></div></div></div></div></noscript><div id="main-col-footer" class="awsui-util-font-size-0"><div id="doc-conventions"><a target="_top" href="/general/latest/gr/docconventions.html">Document Conventions</a></div><div class="prev-next"><div id="previous" class="prev-link" accesskey="p" href="./migration-from-couchbase.html">Migration from Couchbase Server</div><div id="next" class="next-link" accesskey="n" href="./docdb-mvu.html">Upgrading a major engine version</div></div></div><awsdocs-page-utilities></awsdocs-page-utilities></div><div id="quick-feedback-yes" style="display: none;"><div class="title">Did this page help you? - Yes</div><div class="content"><p>Thanks for letting us know we're doing a good job!</p><p>If you've got a moment, please tell us what we did right so we can do more of it.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=DocumentDB&amp;topic_url=https://docs.aws.amazon.com/en_us/documentdb/latest/devguide/docdb-version-support-dates.html"></awsui-button></p></div></div><div id="quick-feedback-no" style="display: none;"><div class="title">Did this page help you? - No</div><div class="content"><p>Thanks for letting us know this page needs work. We're sorry we let you down.</p><p>If you've got a moment, please tell us how we can make the documentation better.</p><p><awsui-button id="fblink" rel="noopener noreferrer" target="_blank" text="Feedback" click="linkClick($event)" href="https://docs.aws.amazon.com/forms/aws-doc-feedback?hidden_service_name=DocumentDB&amp;topic_url=https://docs.aws.amazon.com/en_us/documentdb/latest/devguide/docdb-version-support-dates.html"></awsui-button></p></div></div></div></body></div></awsdocs-view><div class="page-loading-indicator" id="page-loading-indicator"><awsui-spinner size="large"></awsui-spinner></div></div><div id="tools-panel" dom-region="tools"><awsdocs-tools-panel id="awsdocs-tools-panel"></awsdocs-tools-panel></div></awsui-app-layout><awsdocs-cookie-banner class="doc-cookie-banner"></awsdocs-cookie-banner></div></body></html>
