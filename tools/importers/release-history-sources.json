@@ -82,6 +82,18 @@
     ],
     "gap": "The Apache Maven repository contributes numbered stable Maven tags. Release candidates, milestones, branch archives and plugin releases are excluded."
   },
+  "bazel": {
+    "captures": [
+      {
+        "file": "bazel.tags",
+        "git": "bazelbuild/bazel",
+        "pattern": "^v?(\\d+(?:\\.\\d+){1,3})$"
+      }
+    ],
+    "gap": "Release tags include stable Bazel versions. Lifecycle claims cover only the LTS majors in the official support matrix.",
+    "majorFrom": 4,
+    "purls": ["pkg:github/bazelbuild/bazel"]
+  },
   "bootstrap": {
     "majorFrom": 1,
     "captures": [
@@ -211,7 +223,9 @@
         "git": "drupal/drupal",
         "pattern": "^(\\d+(?:\\.\\d+){1,3})$"
       }
-    ]
+    ],
+    "gap": "Drupal core repository tags include releases that predate both Composer and the Docker image. Availability in a specific distribution is separate.",
+    "purls": ["pkg:composer/drupal/core"]
   },
   "elixir": {
     "captures": [
@@ -242,6 +256,17 @@
       }
     ]
   },
+  "ghc": {
+    "captures": [
+      {
+        "file": "ghc",
+        "url": "https://downloads.haskell.org/~ghc/",
+        "pattern": "href=\"(\\d+(?:\\.\\d+){1,2})/\""
+      }
+    ],
+    "gap": "Numbered release directories exclude dated snapshots and prereleases. The GHC LTS announcement gives a minimum support window and illustrative schedules without establishing historical retirement dates.",
+    "purls": ["pkg:generic/ghc"]
+  },
   "go": {
     "captures": [
       {
@@ -254,6 +279,17 @@
       "command": "go version",
       "url": "https://go.dev/doc/manage-install"
     }
+  },
+  "godot": {
+    "captures": [
+      {
+        "file": "godotarchive",
+        "url": "https://godotengine.org/download/archive/",
+        "pattern": "/download/archive/(\\d+(?:\\.\\d+){1,3})-stable\\b"
+      }
+    ],
+    "gap": "Only stable releases in the official archive are listed. The release policy identifies unsupported lines without retirement dates.",
+    "purls": ["pkg:github/godotengine/godot"]
   },
   "hibernate-orm": {
     "captures": [
@@ -280,6 +316,17 @@
       }
     ],
     "gap": "Early jQuery versions predate npm; the publisher's tag archive supplements npm."
+  },
+  "julia": {
+    "captures": [
+      {
+        "file": "julia",
+        "url": "https://julialang-s3.julialang.org/bin/versions.json",
+        "kind": "julia"
+      }
+    ],
+    "gap": "The binary index contributes stable versions. Lifecycle claims come from separate release team announcements.",
+    "purls": ["pkg:github/julialang/julia"]
   },
   "kotlin": {
     "captures": [
@@ -330,6 +377,28 @@
     ],
     "gap": "This PURL represents the legacy Log4j 1.x artifact. Log4j 2 uses other identities."
   },
+  "lua": {
+    "captures": [
+      {
+        "file": "lua",
+        "url": "https://www.lua.org/ftp/",
+        "pattern": "lua-(\\d+(?:\\.\\d+){1,2})\\.tar\\.gz"
+      }
+    ],
+    "gap": "Stable source tarballs are listed. The version archive identifies retired lines but does not supply the date maintenance stopped.",
+    "purls": ["pkg:generic/lua"]
+  },
+  "magento": {
+    "captures": [
+      {
+        "file": "magento.tags",
+        "git": "magento/magento2",
+        "pattern": "^(2\\.\\d+\\.\\d+)$"
+      }
+    ],
+    "gap": "History covers stable Magento Open Source 2 base versions. Adobe Commerce entitlements, security patch suffixes, Magento 1, and Bitnami Helm chart versions have separate scope.",
+    "purls": ["pkg:github/magento/magento2"]
+  },
   "mariadb": {
     "captures": [
       {
@@ -373,6 +442,29 @@
       }
     ]
   },
+  "nix": {
+    "captures": [
+      {
+        "file": "nix.tags",
+        "git": "NixOS/nix",
+        "pattern": "^v?(\\d+(?:\\.\\d+){1,3})$"
+      }
+    ],
+    "gap": "The Nix publisher tags establish releases. NixOS channel end-of-life dates apply to NixOS, and are independent of the standalone Nix package manager.",
+    "purls": ["pkg:github/nixos/nix"]
+  },
+  "nixos": {
+    "captures": [
+      {
+        "file": "nixos.tags",
+        "git": "NixOS/nixpkgs",
+        "pattern": "^(\\d{2}\\.\\d{2})$"
+      }
+    ],
+    "gap": "Stable NixOS channel tags are YY.MM. Channel update build numbers and unstable branches are outside this history.",
+    "purls": ["pkg:generic/nixos"],
+    "channelFormat": "year-month"
+  },
   "nodejs": {
     "majorFrom": 1,
     "captures": [
@@ -402,6 +494,18 @@
         "kind": "npm"
       }
     ]
+  },
+  "perl": {
+    "captures": [
+      {
+        "file": "perl.tags",
+        "git": "Perl/perl5",
+        "pattern": "^v?(5\\.(?:6|8|\\d*[02468])\\.\\d+)$"
+      }
+    ],
+    "gap": "Scope is the even-minor stable Perl 5 series from 5.6 onward. Odd development minors and legacy pre-5.6 numbering are excluded.",
+    "include": "^5\\.(?:[68]|[1-9]\\d*[02468])\\.\\d+$",
+    "purls": ["pkg:generic/perl"]
   },
   "php": {
     "captures": [
@@ -450,7 +554,7 @@
         "pattern": "^v?(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)$"
       }
     ],
-    "gap": "The PowerShell project archive excludes Windows PowerShell 1–5.1."
+    "gap": "The PowerShell project archive excludes Windows PowerShell 1\u20135.1."
   },
   "protractor": {
     "majorFrom": 1,
@@ -482,6 +586,32 @@
       "command": "python --version",
       "url": "https://docs.python.org/3/using/cmdline.html#cmdoption-version"
     }
+  },
+  "r": {
+    "captures": [
+      {
+        "file": "r1",
+        "url": "https://cran.r-project.org/src/base/R-1/",
+        "pattern": "R-(\\d+\\.\\d+\\.\\d+)\\.tar\\.gz"
+      },
+      {
+        "file": "r2",
+        "url": "https://cran.r-project.org/src/base/R-2/",
+        "pattern": "R-(\\d+\\.\\d+\\.\\d+)\\.tar\\.gz"
+      },
+      {
+        "file": "r3",
+        "url": "https://cran.r-project.org/src/base/R-3/",
+        "pattern": "R-(\\d+\\.\\d+\\.\\d+)\\.tar\\.gz"
+      },
+      {
+        "file": "r4",
+        "url": "https://cran.r-project.org/src/base/R-4/",
+        "pattern": "R-(\\d+\\.\\d+\\.\\d+)\\.tar\\.gz"
+      }
+    ],
+    "gap": "CRAN distinguishes stable tarballs from prerelease snapshots. The source archive does not give defined end-of-support dates per release line.",
+    "purls": ["pkg:generic/r"]
   },
   "rails": {
     "captures": [
@@ -583,6 +713,88 @@
       }
     ]
   },
+  "unity": {
+    "captures": [
+      {
+        "file": "unityarchive",
+        "url": "https://unity.com/releases/editor/archive",
+        "pattern": "\\b(6000\\.\\d+\\.\\d+)f\\d+\\b"
+      },
+      {
+        "file": "unity-2021.3",
+        "url": "https://services.api.unity.com/unity/editor/release/v1/releases?version=2021.3&limit=25&offset=0",
+        "kind": "unity"
+      },
+      {
+        "file": "unity-2022.3",
+        "url": "https://services.api.unity.com/unity/editor/release/v1/releases?version=2022.3&limit=25&offset=0",
+        "kind": "unity"
+      }
+    ],
+    "gap": "The editor archive lists Unity 6 final builds and the Unity release API covers the 2021.3 and 2022.3 LTS lines. History stores the numeric version before the final-build suffix. Standard support coverage and extended enterprise entitlements have separate scope.",
+    "purls": ["pkg:chocolatey/unity"]
+  },
+  "unreal-engine": {
+    "captures": [
+      {
+        "file": "epic-html-4.27",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-4.27-release-notes?application_version=4.27",
+        "pattern": "<title>Unreal Engine (\\d+\\.\\d+) Release Notes\\b"
+      },
+      {
+        "file": "epic-forum-5.0",
+        "url": "https://forums.unrealengine.com/t/unreal-engine-5-0-released/512996.json",
+        "pattern": "\"title\"\\s*:\\s*\"Unreal Engine (5\\.\\d+) Released"
+      },
+      {
+        "file": "epic-forum-5.1",
+        "url": "https://forums.unrealengine.com/t/unreal-engine-5-1-released/691237.json",
+        "pattern": "\"title\"\\s*:\\s*\"Unreal Engine (5\\.\\d+) Released"
+      },
+      {
+        "file": "epic-forum-5.2",
+        "url": "https://forums.unrealengine.com/t/unreal-engine-5-2-released/1161700.json",
+        "pattern": "\"title\"\\s*:\\s*\"Unreal Engine (5\\.\\d+) Released"
+      },
+      {
+        "file": "epic-forum-5.3",
+        "url": "https://forums.unrealengine.com/t/unreal-engine-5-3-released/1284817.json",
+        "pattern": "\"title\"\\s*:\\s*\"Unreal Engine (5\\.\\d+) Released"
+      },
+      {
+        "file": "epic-html-5.4",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-4-release-notes?application_version=5.4",
+        "pattern": "<title>Unreal Engine (\\d+\\.\\d+) Release Notes\\b"
+      },
+      {
+        "file": "unreal-5",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-5-release-notes",
+        "pattern": "<title>Unreal Engine (\\d+\\.\\d+) Release Notes\\b"
+      },
+      {
+        "file": "epic-html-5.6",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-6-release-notes?application_version=5.6",
+        "pattern": "<title>Unreal Engine (\\d+\\.\\d+) Release Notes\\b"
+      },
+      {
+        "file": "epic-html-5.7",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-7-release-notes?application_version=5.7",
+        "pattern": "<title>Unreal Engine (\\d+\\.\\d+) Release Notes\\b"
+      },
+      {
+        "file": "epic-html-5.8",
+        "url": "https://dev.epicgames.com/documentation/en-us/unreal-engine/unreal-engine-5-8-release-notes?application_version=5.8",
+        "pattern": "<title>Unreal Engine (\\d+\\.\\d+) Release Notes\\b"
+      },
+      {
+        "file": "unreal-9",
+        "url": "https://dev.epicgames.com/documentation/unreal-engine/unreal-engine-5-9-release-notes",
+        "pattern": "<title>Unreal Engine (\\d+\\.\\d+) Release Notes\\b"
+      }
+    ],
+    "gap": "Epic\u2019s public release notes record these engine lines. They do not supply per-line support dates or a complete list of patch builds.",
+    "purls": ["pkg:generic/unreal-engine"]
+  },
   "vue": {
     "majorFrom": 1,
     "captures": [
@@ -592,6 +804,28 @@
         "kind": "npm"
       }
     ]
+  },
+  "wordpress": {
+    "captures": [
+      {
+        "file": "wordpress",
+        "url": "https://wordpress.org/download/releases/",
+        "pattern": "wordpress-(\\d+\\.\\d+(?:\\.\\d+)?)\\.zip"
+      }
+    ],
+    "gap": "Only numbered releases published by WordPress.org are recorded. The lifecycle claim covers the explicit end of courtesy backports, which are separate from the official support policy.",
+    "purls": ["pkg:github/wordpress/wordpress-develop"]
+  },
+  "zig": {
+    "captures": [
+      {
+        "file": "zig",
+        "url": "https://ziglang.org/download/index.json",
+        "kind": "zig"
+      }
+    ],
+    "gap": "The project download index includes release dates and artifacts. Stable publication history supplies no per-version support commitment.",
+    "purls": ["pkg:generic/zig"]
   },
   "zookeeper": {
     "captures": [

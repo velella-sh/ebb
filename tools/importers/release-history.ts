@@ -19,12 +19,15 @@ type Capture = {
   file: string;
   pattern?: string;
   reference?: string;
-  kind?: "npm" | "dotnet" | "node" | "rubygems" | "git-tree";
+  kind?: "npm" | "dotnet" | "node" | "rubygems" | "git-tree" | "julia" | "zig" | "unity";
 } & ({ url: string; git?: never } | { git: string; url?: never });
 
 interface ProductSource {
   captures: Capture[];
   majorFrom?: number;
+  channelFormat?: "year-month";
+  purls?: readonly string[];
+  include?: string;
   exclude?: readonly string[];
   gap?: string;
   versionCommand?: { command: string; url: string };
@@ -55,6 +58,7 @@ export function mapCoveredProducts(
   catalog: unknown,
   aliases: readonly AliasEntry[],
   rules: readonly Pick<RegistryV2Rule, "purl">[],
+  sources: Readonly<Record<string, ProductSource>> = {},
 ) {
   const identities = new Set(rules.map(({ purl }) => purlIdentity(purl)));
   const mapped = new Map<string, string[]>();
@@ -72,10 +76,20 @@ export function mapCoveredProducts(
       .sort();
     if (covered.length > 0) mapped.set(name, covered);
   }
-  return { mapped, total: products.length };
+  // Explicitly reviewed package identities also allow publication history for products with no rules.
+  // The source configuration records vendor identities when the catalog has no matching PURL.
+  for (const [id, { purls }] of Object.entries(sources)) {
+    if (!purls?.length) continue;
+    mapped.set(id, [...new Set([...purls.map(purlIdentity), ...(mapped.get(id) ?? [])])].sort());
+  }
+  return { mapped: new Map([...mapped].sort(([a], [b]) => a.localeCompare(b))), total: products.length };
 }
 
-export function buildHistoryLines(versions: readonly string[], majorFrom?: number): ReleaseHistoryLine[] {
+export function buildHistoryLines(
+  versions: readonly string[],
+  majorFrom?: number,
+  channelFormat?: ProductSource["channelFormat"],
+): ReleaseHistoryLine[] {
   const lines = new Map<string, { first: string; latest: string }>();
   const ordered = [...new Set(versions)]
     .flatMap((version) => {
@@ -95,7 +109,8 @@ export function buildHistoryLines(versions: readonly string[], majorFrom?: numbe
     version,
     parts: [major = 0, minor = 0],
   } of ordered) {
-    const id = majorFrom !== undefined && major >= majorFrom ? `${major}.x` : `${major}.${minor}`;
+    const minorLabel = channelFormat === "year-month" ? String(minor).padStart(2, "0") : String(minor);
+    const id = majorFrom !== undefined && major >= majorFrom ? `${major}.x` : `${major}.${minorLabel}`;
     const present = lines.get(id);
     if (present) present.latest = version;
     else lines.set(id, { first: version, latest: version });
@@ -122,6 +137,34 @@ async function capturedVersions(capture: Capture, asOf: string, read: ReadSource
     return releases
       .filter((release) => release.platform === "ruby" && knownBy(release.created_at))
       .map(({ number }) => number);
+  }
+  if (capture.kind === "unity") {
+    type Page = { total: number; limit: number; offset: number; results: { version: string; releaseDate: string }[] };
+    const first = JSON.parse(raw) as Page;
+    if (!Number.isInteger(first.limit) || first.limit <= 0 || first.offset !== 0 || !capture.url) {
+      throw new Error(`Invalid Unity archive pagination for ${capture.file}.`);
+    }
+    const pages = [first];
+    const url = new URL(capture.url);
+    for (let offset = first.limit; offset < first.total; offset += first.limit) {
+      url.searchParams.set("offset", String(offset));
+      const page = JSON.parse(await read(`${capture.file}-${offset}`, url.href)) as Page;
+      if (page.offset !== offset || page.total !== first.total || !page.results.length) {
+        throw new Error(`Unity archive changed during collection for ${capture.file}.`);
+      }
+      pages.push(page);
+    }
+    return pages.flatMap(({ results }) =>
+      results.flatMap(({ version, releaseDate }) =>
+        knownBy(releaseDate) ? (/^([0-9]+\.[0-9]+\.[0-9]+)f[0-9]+$/u.exec(version)?.[1] ?? []) : [],
+      ),
+    );
+  }
+  if (capture.kind === "julia" || capture.kind === "zig") {
+    const releases = JSON.parse(raw) as Record<string, { stable?: boolean; date?: string }>;
+    return Object.entries(releases).flatMap(([version, release]) =>
+      (capture.kind === "julia" ? release.stable === true : knownBy(release.date)) ? [version] : [],
+    );
   }
   if (capture.kind === "dotnet") {
     const index = JSON.parse(raw) as { "releases-index": { "channel-version": string; "releases.json": string }[] };
@@ -159,6 +202,7 @@ async function main() {
   const { values } = parseArgs({
     options: {
       captures: { type: "string" },
+      product: { type: "string", multiple: true },
       date: { type: "string", default: new Date().toISOString().slice(0, 10) },
       write: { type: "boolean" },
     },
@@ -174,8 +218,12 @@ async function main() {
     )
   ).flat();
   const componentRules = rules.filter(isComponentRule);
-  const { mapped, total } = mapCoveredProducts(catalog, aliases, componentRules);
   const sources = (await json("tools/importers/release-history-sources.json")) as Record<string, ProductSource>;
+  const { mapped, total } = mapCoveredProducts(catalog, aliases, componentRules, sources);
+  const selected = new Set(values.product ?? mapped.keys());
+  for (const id of selected) {
+    if (!mapped.has(id)) throw new Error(`Unknown publication history product ${id}.`);
+  }
   const context = liveContext(new Date(date + "T00:00:00Z"), 45_000);
   const read: ReadSource = async (file, url, git) => {
     if (values.captures) return readFile(join(values.captures, file), "utf8");
@@ -192,6 +240,7 @@ async function main() {
   const products = [];
   const inventory = [];
   for (const [id, purls] of mapped) {
+    if (!selected.has(id)) continue;
     const config = sources[id];
     if (!config) throw new Error(`Review a publication archive for newly mapped product ${id}.`);
     const captured = await Promise.all(
@@ -203,10 +252,11 @@ async function main() {
     const verified = captured.filter(({ versions }) => versions.some((version) => stable.test(version)));
     const [primary, ...archives] = verified;
     if (!primary) throw new Error(`No stable releases found for ${id}.`);
+    const include = config.include && new RegExp(config.include, "u");
     const versions = verified
       .flatMap(({ versions }) => versions)
-      .filter((version) => !config.exclude?.includes(version));
-    const lines = buildHistoryLines(versions, config.majorFrom);
+      .filter((version) => (!include || include.test(version)) && !config.exclude?.includes(version));
+    const lines = buildHistoryLines(versions, config.majorFrom, config.channelFormat);
     if (lines.length === 0) throw new Error(`No reviewed release lines found for ${id}.`);
     const product: ProductReleaseHistory = {
       history: {
@@ -243,15 +293,31 @@ async function main() {
       }),
     });
   }
+  let published = products;
+  let reported = inventory;
+  if (values.product) {
+    const current = (await json("registry/tables/release-history.json")) as { products: typeof products };
+    const coverage = (await json("metrics/coverage/release-history.json")) as { items: typeof inventory };
+    const replace = <T extends { id: string }>(existing: T[], updates: T[]) => [
+      ...new Map(existing.concat(updates).map((row) => [row.id, row] as const)).values(),
+    ];
+    published = replace(current.products, products);
+    reported = replace(coverage.items, inventory);
+  }
   const baseline = (await run("git", ["rev-parse", "HEAD"])).stdout.trim();
   const report = {
     schemaVersion: "ebb.release-history-coverage.v1",
     measuredAt: date,
     commit: baseline,
-    catalog: { accessedAt: catalog.checkedAt, total, mapped: products.length },
-    items: inventory,
+    catalog: {
+      accessedAt: catalog.checkedAt,
+      total,
+      mapped: published.filter(({ id }) => catalog.result.some((product: { name: string }) => product.name === id))
+        .length,
+    },
+    items: reported,
   };
-  const output = { schemaVersion: "ebb.release-history.v1", products };
+  const output = { schemaVersion: "ebb.release-history.v1", products: published };
   const serialize = (value: unknown) => `${JSON.stringify(value, null, 2)}\n`;
   if (values.write) {
     await writeFile("registry/tables/release-history.json", serialize(output));

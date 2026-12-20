@@ -37,7 +37,7 @@ function numericParts(version: string): number[] | undefined {
  * `*` is one line covering every version. Anything else (an open range, a list of versions, a span of
  * several lines) is not a single release line.
  */
-export function releaseLineFromVers(vers: string): ReleaseLineBounds | undefined {
+export function releaseLineFromVers(vers: string, publisherReleaseBounds = false): ReleaseLineBounds | undefined {
   const parsed = parseVers(vers);
   if (parsed.all) return { id: "*", lower: "*", scheme: parsed.scheme };
   if (parsed.constraints.length !== 2) return undefined;
@@ -49,8 +49,14 @@ export function releaseLineFromVers(vers: string): ReleaseLineBounds | undefined
   const scheme = versionScheme(parsed.scheme);
   if (scheme.compare(first.version, second.version) >= 0) return undefined;
 
-  const lower = numericParts(first.version);
-  const upper = numericParts(second.version);
+  // The developer tool importer uses minimum-prerelease upper bounds to exclude
+  // previews of the next line and stable-tag lower bounds for Godot.
+  const publisherSemver = publisherReleaseBounds && (parsed.scheme === "semver" || parsed.scheme === "composer");
+  const lowerVersion =
+    publisherSemver && second.version.endsWith("-0") ? first.version.replace(/-stable$/, "") : first.version;
+  const upperVersion = publisherSemver ? second.version.replace(/-0$/, "") : second.version;
+  const lower = numericParts(lowerVersion);
+  const upper = numericParts(upperVersion);
   if (!lower || !upper) return undefined;
 
   const width = Math.max(lower.length, upper.length);
@@ -71,7 +77,9 @@ export function releaseLineFromVers(vers: string): ReleaseLineBounds | undefined
 
   if (index === 0) return { id: `${lowerParts[0]}.x`, lower: first.version, scheme: parsed.scheme };
   return {
-    id: lowerParts.slice(0, index + 1).join("."),
+    id: (publisherReleaseBounds && parsed.scheme === "intdot" ? first.version.split(".") : lowerParts)
+      .slice(0, index + 1)
+      .join("."),
     lower: first.version,
     scheme: parsed.scheme,
   };

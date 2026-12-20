@@ -26,6 +26,7 @@ import { frameworkForImporter, frameworkImporters, frameworkRules } from "../../
 import { modelDrafts, modelImporters, modelSources, type ModelProvider } from "../../importers/ai-models.js";
 import type { DraftRule } from "../../importers/types.js";
 import { osReleaseDrafts, osReleaseUrl } from "../../importers/os-releases.js";
+import { devToolDrafts, isDevToolSource } from "../../importers/dev-tools.js";
 import type { Capture } from "./claim.js";
 
 export const vendorFeeds = new Set([
@@ -46,6 +47,7 @@ export function vendorArchiveMatches(source: string, capture: Capture) {
   return (
     (vendorUrls.has(source) ||
       osReleaseUrl(source) ||
+      isDevToolSource(source) ||
       isUbuntuPackageUrl(source) ||
       /^https:\/\/sources\.debian\.org\/api\/src\/[a-z0-9][a-z0-9+.-]*\/$/u.test(source) ||
       source === distroPackageSources.redhat.url ||
@@ -223,6 +225,27 @@ export function documentedModelSuccessor(
 }
 
 export function vendorFeedClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  if (rule.provenance.importer === "dev-tools") {
+    try {
+      const archived = (url: string) => citedVendorArchive(rule, url, captures);
+      for (const { url } of rule.sources) {
+        const capture = archived(url);
+        if (!capture) continue;
+        const day = rule.event === "scheduled-end-of-life" ? "0001-01-01" : capture.at;
+        const matching = devToolDrafts(url, capture.body, day, (other) => archived(other)?.body).find(
+          (draft) =>
+            draft.id === rule.id &&
+            sameClaim(rule, draft) &&
+            draft.endOfLifeMonth === rule.endOfLifeMonth &&
+            draft.noDeadline?.source === rule.noDeadline?.source,
+        );
+        if (matching) return { authoritative: true, location: capture.url, date: !!matching.deadline };
+      }
+    } catch {
+      // Missing or malformed publisher evidence cannot establish a claim.
+    }
+    return;
+  }
   if (rule.provenance.importer?.startsWith("models-")) {
     const claim = modelClaim(rule, captures);
     if (claim) return { authoritative: true, location: claim.capture.url, date: !!claim.draft.deadline };

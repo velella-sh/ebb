@@ -1,0 +1,5993 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "infrastructure",
+  "rules": [
+    {
+      "id": "infrastructure.bazel.end-of-life-4",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:github/bazelbuild/bazel",
+      "vers": "vers:semver/>=4.0.0|<5.0.0-0",
+      "event": "end-of-life",
+      "title": "Bazel LTS 4 end of life",
+      "summary": "The Bazel support matrix lists Jan 2024 as the end of support for LTS major 4.",
+      "severity": "high",
+      "deadline": "2024-01-31",
+      "endOfLifeMonth": "2024-01",
+      "lts": true,
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://bazel.build/release"
+      },
+      "sources": [
+        {
+          "title": "Bazel release model and support matrix",
+          "url": "https://bazel.build/release",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/28fad9bb9c69a37517599fa3001b900b01e7eba4fc845a98c5b2b9b2b443ea80-6943ab93c4337ae177fcc42bbda1fd8e5cfba51429f30af9f2ed5248a174d63e",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.bazel.end-of-life-5",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:github/bazelbuild/bazel",
+      "vers": "vers:semver/>=5.0.0|<6.0.0-0",
+      "event": "end-of-life",
+      "title": "Bazel LTS 5 end of life",
+      "summary": "The Bazel support matrix lists Jan 2025 as the end of support for LTS major 5.",
+      "severity": "high",
+      "deadline": "2025-01-31",
+      "endOfLifeMonth": "2025-01",
+      "lts": true,
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://bazel.build/release"
+      },
+      "sources": [
+        {
+          "title": "Bazel release model and support matrix",
+          "url": "https://bazel.build/release",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/28fad9bb9c69a37517599fa3001b900b01e7eba4fc845a98c5b2b9b2b443ea80-6943ab93c4337ae177fcc42bbda1fd8e5cfba51429f30af9f2ed5248a174d63e",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.bazel.end-of-life-6",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:github/bazelbuild/bazel",
+      "vers": "vers:semver/>=6.0.0|<7.0.0-0",
+      "event": "end-of-life",
+      "title": "Bazel LTS 6 end of life",
+      "summary": "The Bazel support matrix lists Dec 2025 as the end of support for LTS major 6.",
+      "severity": "high",
+      "deadline": "2025-12-31",
+      "endOfLifeMonth": "2025-12",
+      "lts": true,
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://bazel.build/release"
+      },
+      "sources": [
+        {
+          "title": "Bazel release model and support matrix",
+          "url": "https://bazel.build/release",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/28fad9bb9c69a37517599fa3001b900b01e7eba4fc845a98c5b2b9b2b443ea80-6943ab93c4337ae177fcc42bbda1fd8e5cfba51429f30af9f2ed5248a174d63e",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.bazel.end-of-life-7",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:github/bazelbuild/bazel",
+      "vers": "vers:semver/>=7.0.0|<8.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Bazel LTS 7 end of life",
+      "summary": "The Bazel support matrix lists Dec 2026 as the end of support for LTS major 7.",
+      "severity": "low",
+      "deadline": "2026-12-31",
+      "endOfLifeMonth": "2026-12",
+      "lts": true,
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://bazel.build/release"
+      },
+      "sources": [
+        {
+          "title": "Bazel release model and support matrix",
+          "url": "https://bazel.build/release",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/28fad9bb9c69a37517599fa3001b900b01e7eba4fc845a98c5b2b9b2b443ea80-6943ab93c4337ae177fcc42bbda1fd8e5cfba51429f30af9f2ed5248a174d63e",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.bazel.end-of-life-8",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:github/bazelbuild/bazel",
+      "vers": "vers:semver/>=8.0.0|<9.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Bazel LTS 8 end of life",
+      "summary": "The Bazel support matrix lists Dec 2027 as the end of support for LTS major 8.",
+      "severity": "low",
+      "deadline": "2027-12-31",
+      "endOfLifeMonth": "2027-12",
+      "lts": true,
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://bazel.build/release"
+      },
+      "sources": [
+        {
+          "title": "Bazel release model and support matrix",
+          "url": "https://bazel.build/release",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/28fad9bb9c69a37517599fa3001b900b01e7eba4fc845a98c5b2b9b2b443ea80-6943ab93c4337ae177fcc42bbda1fd8e5cfba51429f30af9f2ed5248a174d63e",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.bazel.end-of-life-9",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:github/bazelbuild/bazel",
+      "vers": "vers:semver/>=9.0.0|<10.0.0-0",
+      "event": "scheduled-end-of-life",
+      "title": "Bazel LTS 9 end of life",
+      "summary": "The Bazel support matrix lists Dec 2028 as the end of support for LTS major 9.",
+      "severity": "low",
+      "deadline": "2028-12-31",
+      "endOfLifeMonth": "2028-12",
+      "lts": true,
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://bazel.build/release"
+      },
+      "sources": [
+        {
+          "title": "Bazel release model and support matrix",
+          "url": "https://bazel.build/release",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/28fad9bb9c69a37517599fa3001b900b01e7eba4fc845a98c5b2b9b2b443ea80-6943ab93c4337ae177fcc42bbda1fd8e5cfba51429f30af9f2ed5248a174d63e",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.godot.end-of-life-1.0",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:github/godotengine/godot",
+      "vers": "vers:semver/>=1.0.0-stable|<1.1.0-0",
+      "event": "end-of-life",
+      "title": "Godot 1.0 end of life",
+      "summary": "Godot's release policy lists 1.0 as no longer supported without giving a retirement date.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html"
+      },
+      "sources": [
+        {
+          "title": "Godot release policy",
+          "url": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/39c8c9b1ee53a87608c0e9b69f7c52ae21cbb02e5ab4713a81404b927b7718fb-d00894a522ba7fa5e4354799089331a1f11eb4ab234b58caa6ffcbbeee57f6e9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.godot.end-of-life-1.1",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:github/godotengine/godot",
+      "vers": "vers:semver/>=1.1.0-stable|<1.2.0-0",
+      "event": "end-of-life",
+      "title": "Godot 1.1 end of life",
+      "summary": "Godot's release policy lists 1.1 as no longer supported without giving a retirement date.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html"
+      },
+      "sources": [
+        {
+          "title": "Godot release policy",
+          "url": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/39c8c9b1ee53a87608c0e9b69f7c52ae21cbb02e5ab4713a81404b927b7718fb-d00894a522ba7fa5e4354799089331a1f11eb4ab234b58caa6ffcbbeee57f6e9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.godot.end-of-life-2.0",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:github/godotengine/godot",
+      "vers": "vers:semver/>=2.0.0-stable|<2.1.0-0",
+      "event": "end-of-life",
+      "title": "Godot 2.0 end of life",
+      "summary": "Godot's release policy lists 2.0 as no longer supported without giving a retirement date.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html"
+      },
+      "sources": [
+        {
+          "title": "Godot release policy",
+          "url": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/39c8c9b1ee53a87608c0e9b69f7c52ae21cbb02e5ab4713a81404b927b7718fb-d00894a522ba7fa5e4354799089331a1f11eb4ab234b58caa6ffcbbeee57f6e9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.godot.end-of-life-2.1",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:github/godotengine/godot",
+      "vers": "vers:semver/>=2.1.0-stable|<2.2.0-0",
+      "event": "end-of-life",
+      "title": "Godot 2.1 end of life",
+      "summary": "Godot's release policy lists 2.1 as no longer supported without giving a retirement date.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html"
+      },
+      "sources": [
+        {
+          "title": "Godot release policy",
+          "url": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/39c8c9b1ee53a87608c0e9b69f7c52ae21cbb02e5ab4713a81404b927b7718fb-d00894a522ba7fa5e4354799089331a1f11eb4ab234b58caa6ffcbbeee57f6e9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.godot.end-of-life-3.0",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:github/godotengine/godot",
+      "vers": "vers:semver/>=3.0.0-stable|<3.1.0-0",
+      "event": "end-of-life",
+      "title": "Godot 3.0 end of life",
+      "summary": "Godot's release policy lists 3.0 as no longer supported without giving a retirement date.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html"
+      },
+      "sources": [
+        {
+          "title": "Godot release policy",
+          "url": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/39c8c9b1ee53a87608c0e9b69f7c52ae21cbb02e5ab4713a81404b927b7718fb-d00894a522ba7fa5e4354799089331a1f11eb4ab234b58caa6ffcbbeee57f6e9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.godot.end-of-life-3.1",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:github/godotengine/godot",
+      "vers": "vers:semver/>=3.1.0-stable|<3.2.0-0",
+      "event": "end-of-life",
+      "title": "Godot 3.1 end of life",
+      "summary": "Godot's release policy lists 3.1 as no longer supported without giving a retirement date.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html"
+      },
+      "sources": [
+        {
+          "title": "Godot release policy",
+          "url": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/39c8c9b1ee53a87608c0e9b69f7c52ae21cbb02e5ab4713a81404b927b7718fb-d00894a522ba7fa5e4354799089331a1f11eb4ab234b58caa6ffcbbeee57f6e9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.godot.end-of-life-3.2",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:github/godotengine/godot",
+      "vers": "vers:semver/>=3.2.0-stable|<3.3.0-0",
+      "event": "end-of-life",
+      "title": "Godot 3.2 end of life",
+      "summary": "Godot's release policy lists 3.2 as no longer supported without giving a retirement date.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html"
+      },
+      "sources": [
+        {
+          "title": "Godot release policy",
+          "url": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/39c8c9b1ee53a87608c0e9b69f7c52ae21cbb02e5ab4713a81404b927b7718fb-d00894a522ba7fa5e4354799089331a1f11eb4ab234b58caa6ffcbbeee57f6e9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.godot.end-of-life-3.3",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:github/godotengine/godot",
+      "vers": "vers:semver/>=3.3.0-stable|<3.4.0-0",
+      "event": "end-of-life",
+      "title": "Godot 3.3 end of life",
+      "summary": "Godot's release policy lists 3.3 as no longer supported without giving a retirement date.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html"
+      },
+      "sources": [
+        {
+          "title": "Godot release policy",
+          "url": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/39c8c9b1ee53a87608c0e9b69f7c52ae21cbb02e5ab4713a81404b927b7718fb-d00894a522ba7fa5e4354799089331a1f11eb4ab234b58caa6ffcbbeee57f6e9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.godot.end-of-life-3.4",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:github/godotengine/godot",
+      "vers": "vers:semver/>=3.4.0-stable|<3.5.0-0",
+      "event": "end-of-life",
+      "title": "Godot 3.4 end of life",
+      "summary": "Godot's release policy lists 3.4 as no longer supported without giving a retirement date.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html"
+      },
+      "sources": [
+        {
+          "title": "Godot release policy",
+          "url": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/39c8c9b1ee53a87608c0e9b69f7c52ae21cbb02e5ab4713a81404b927b7718fb-d00894a522ba7fa5e4354799089331a1f11eb4ab234b58caa6ffcbbeee57f6e9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.godot.end-of-life-3.5",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:github/godotengine/godot",
+      "vers": "vers:semver/>=3.5.0-stable|<3.6.0-0",
+      "event": "end-of-life",
+      "title": "Godot 3.5 end of life",
+      "summary": "Godot's release policy lists 3.5 as no longer supported without giving a retirement date.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html"
+      },
+      "sources": [
+        {
+          "title": "Godot release policy",
+          "url": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/39c8c9b1ee53a87608c0e9b69f7c52ae21cbb02e5ab4713a81404b927b7718fb-d00894a522ba7fa5e4354799089331a1f11eb4ab234b58caa6ffcbbeee57f6e9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.godot.end-of-life-4.0",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:github/godotengine/godot",
+      "vers": "vers:semver/>=4.0.0-stable|<4.1.0-0",
+      "event": "end-of-life",
+      "title": "Godot 4.0 end of life",
+      "summary": "Godot's release policy lists 4.0 as no longer supported without giving a retirement date.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html"
+      },
+      "sources": [
+        {
+          "title": "Godot release policy",
+          "url": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/39c8c9b1ee53a87608c0e9b69f7c52ae21cbb02e5ab4713a81404b927b7718fb-d00894a522ba7fa5e4354799089331a1f11eb4ab234b58caa6ffcbbeee57f6e9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.godot.end-of-life-4.1",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:github/godotengine/godot",
+      "vers": "vers:semver/>=4.1.0-stable|<4.2.0-0",
+      "event": "end-of-life",
+      "title": "Godot 4.1 end of life",
+      "summary": "Godot's release policy lists 4.1 as no longer supported without giving a retirement date.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html"
+      },
+      "sources": [
+        {
+          "title": "Godot release policy",
+          "url": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/39c8c9b1ee53a87608c0e9b69f7c52ae21cbb02e5ab4713a81404b927b7718fb-d00894a522ba7fa5e4354799089331a1f11eb4ab234b58caa6ffcbbeee57f6e9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.godot.end-of-life-4.2",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:github/godotengine/godot",
+      "vers": "vers:semver/>=4.2.0-stable|<4.3.0-0",
+      "event": "end-of-life",
+      "title": "Godot 4.2 end of life",
+      "summary": "Godot's release policy lists 4.2 as no longer supported without giving a retirement date.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html"
+      },
+      "sources": [
+        {
+          "title": "Godot release policy",
+          "url": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/39c8c9b1ee53a87608c0e9b69f7c52ae21cbb02e5ab4713a81404b927b7718fb-d00894a522ba7fa5e4354799089331a1f11eb4ab234b58caa6ffcbbeee57f6e9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.godot.end-of-life-4.3",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:github/godotengine/godot",
+      "vers": "vers:semver/>=4.3.0-stable|<4.4.0-0",
+      "event": "end-of-life",
+      "title": "Godot 4.3 end of life",
+      "summary": "Godot's release policy lists 4.3 as no longer supported without giving a retirement date.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html"
+      },
+      "sources": [
+        {
+          "title": "Godot release policy",
+          "url": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/39c8c9b1ee53a87608c0e9b69f7c52ae21cbb02e5ab4713a81404b927b7718fb-d00894a522ba7fa5e4354799089331a1f11eb4ab234b58caa6ffcbbeee57f6e9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.godot.end-of-life-4.4",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:github/godotengine/godot",
+      "vers": "vers:semver/>=4.4.0-stable|<4.5.0-0",
+      "event": "end-of-life",
+      "title": "Godot 4.4 end of life",
+      "summary": "Godot's release policy lists 4.4 as no longer supported without giving a retirement date.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html"
+      },
+      "sources": [
+        {
+          "title": "Godot release policy",
+          "url": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/39c8c9b1ee53a87608c0e9b69f7c52ae21cbb02e5ab4713a81404b927b7718fb-d00894a522ba7fa5e4354799089331a1f11eb4ab234b58caa6ffcbbeee57f6e9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.godot.end-of-life-4.5",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:github/godotengine/godot",
+      "vers": "vers:semver/>=4.5.0-stable|<4.6.0-0",
+      "event": "end-of-life",
+      "title": "Godot 4.5 end of life",
+      "summary": "Godot's release policy lists 4.5 as no longer supported without giving a retirement date.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://docs.godotengine.org/en/stable/about/release_policy.html"
+      },
+      "sources": [
+        {
+          "title": "Godot release policy",
+          "url": "https://docs.godotengine.org/en/stable/about/release_policy.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/39c8c9b1ee53a87608c0e9b69f7c52ae21cbb02e5ab4713a81404b927b7718fb-d00894a522ba7fa5e4354799089331a1f11eb4ab234b58caa6ffcbbeee57f6e9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.julia.end-of-life-1.6",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:github/julialang/julia",
+      "vers": "vers:semver/>=1.6.0|<1.7.0-0",
+      "event": "end-of-life",
+      "title": "Julia 1.6 end of life",
+      "summary": "Julia's release team declared the 1.6 line unmaintained when it announced Julia 1.10 as the new LTS.",
+      "severity": "high",
+      "deadline": "2024-10-08",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://discourse.julialang.org/t/julia-v1-11-0-has-been-released-and-v1-10-is-now-lts/121064.json"
+      },
+      "sources": [
+        {
+          "title": "Julia 1.11 and Julia 1.10 LTS announcement",
+          "url": "https://discourse.julialang.org/t/julia-v1-11-0-has-been-released-and-v1-10-is-now-lts/121064.json",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/98818fc80c842c31fb906c4e1eb55f875a858a1e9547c9d78453cb8d7efc9260-6ebd42c6ce12705cc0d61b98fe94b4b1f6d04a0f1f09fd5dcfaa3a9f92746f67",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.lua.end-of-life-3.2",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/lua",
+      "vers": "vers:semver/>=3.2.0|<3.3.0-0",
+      "event": "end-of-life",
+      "title": "Lua 3.2 end of life",
+      "summary": "Lua's version archive explicitly closes the 3.2 line to further releases. It gives no separate retirement date.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.lua.org/versions.html",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.lua.org/versions.html"
+      },
+      "sources": [
+        {
+          "title": "Lua version history",
+          "url": "https://www.lua.org/versions.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/47ae05692d24729ecd2a414ab48d8fa5883708ce0b462a42d0393aae4a6bfa84-b568f909f92869dc76675ef99ace54960b96c5bf1b244700180b5aff21937dfc",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.lua.end-of-life-4.0",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/lua",
+      "vers": "vers:semver/>=4.0.0|<4.1.0-0",
+      "event": "end-of-life",
+      "title": "Lua 4.0 end of life",
+      "summary": "Lua's version archive explicitly closes the 4.0 line to further releases. It gives no separate retirement date.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.lua.org/versions.html",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.lua.org/versions.html"
+      },
+      "sources": [
+        {
+          "title": "Lua version history",
+          "url": "https://www.lua.org/versions.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/47ae05692d24729ecd2a414ab48d8fa5883708ce0b462a42d0393aae4a6bfa84-b568f909f92869dc76675ef99ace54960b96c5bf1b244700180b5aff21937dfc",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.lua.end-of-life-5.0",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/lua",
+      "vers": "vers:semver/>=5.0.0|<5.1.0-0",
+      "event": "end-of-life",
+      "title": "Lua 5.0 end of life",
+      "summary": "Lua's version archive explicitly closes the 5.0 line to further releases. It gives no separate retirement date.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.lua.org/versions.html",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.lua.org/versions.html"
+      },
+      "sources": [
+        {
+          "title": "Lua version history",
+          "url": "https://www.lua.org/versions.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/47ae05692d24729ecd2a414ab48d8fa5883708ce0b462a42d0393aae4a6bfa84-b568f909f92869dc76675ef99ace54960b96c5bf1b244700180b5aff21937dfc",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.lua.end-of-life-5.1",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/lua",
+      "vers": "vers:semver/>=5.1.0|<5.2.0-0",
+      "event": "end-of-life",
+      "title": "Lua 5.1 end of life",
+      "summary": "Lua's version archive explicitly closes the 5.1 line to further releases. It gives no separate retirement date.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.lua.org/versions.html",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.lua.org/versions.html"
+      },
+      "sources": [
+        {
+          "title": "Lua version history",
+          "url": "https://www.lua.org/versions.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/47ae05692d24729ecd2a414ab48d8fa5883708ce0b462a42d0393aae4a6bfa84-b568f909f92869dc76675ef99ace54960b96c5bf1b244700180b5aff21937dfc",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.lua.end-of-life-5.2",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/lua",
+      "vers": "vers:semver/>=5.2.0|<5.3.0-0",
+      "event": "end-of-life",
+      "title": "Lua 5.2 end of life",
+      "summary": "Lua's version archive explicitly closes the 5.2 line to further releases. It gives no separate retirement date.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.lua.org/versions.html",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.lua.org/versions.html"
+      },
+      "sources": [
+        {
+          "title": "Lua version history",
+          "url": "https://www.lua.org/versions.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/47ae05692d24729ecd2a414ab48d8fa5883708ce0b462a42d0393aae4a6bfa84-b568f909f92869dc76675ef99ace54960b96c5bf1b244700180b5aff21937dfc",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.lua.end-of-life-5.3",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/lua",
+      "vers": "vers:semver/>=5.3.0|<5.4.0-0",
+      "event": "end-of-life",
+      "title": "Lua 5.3 end of life",
+      "summary": "Lua's version archive explicitly closes the 5.3 line to further releases. It gives no separate retirement date.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.lua.org/versions.html",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.lua.org/versions.html"
+      },
+      "sources": [
+        {
+          "title": "Lua version history",
+          "url": "https://www.lua.org/versions.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/47ae05692d24729ecd2a414ab48d8fa5883708ce0b462a42d0393aae4a6bfa84-b568f909f92869dc76675ef99ace54960b96c5bf1b244700180b5aff21937dfc",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.lua.end-of-life-5.4",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/lua",
+      "vers": "vers:semver/>=5.4.0|<5.5.0-0",
+      "event": "end-of-life",
+      "title": "Lua 5.4 end of life",
+      "summary": "Lua's version archive explicitly closes the 5.4 line to further releases. It gives no separate retirement date.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://www.lua.org/versions.html",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://www.lua.org/versions.html"
+      },
+      "sources": [
+        {
+          "title": "Lua version history",
+          "url": "https://www.lua.org/versions.html",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/47ae05692d24729ecd2a414ab48d8fa5883708ce0b462a42d0393aae4a6bfa84-b568f909f92869dc76675ef99ace54960b96c5bf1b244700180b5aff21937dfc",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.nixos.end-of-life-24.11",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/nixos",
+      "vers": "vers:intdot/>=24.11|<24.12",
+      "event": "end-of-life",
+      "title": "NixOS 24.11 end of life",
+      "summary": "The NixOS release announcement says channel 24.11 stops receiving security updates after 2025-06-30.",
+      "severity": "high",
+      "deadline": "2025-06-30",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://nixos.org/blog/announcements/2025/nixos-2505/"
+      },
+      "sources": [
+        {
+          "title": "NixOS 25.05 release announcement",
+          "url": "https://nixos.org/blog/announcements/2025/nixos-2505/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/93d56edd02893bc9ddb67bad260c9db90712c29371d9b52666acac1640e1bc9c-8ba118874c10166578e1b82b0940c4bcf02765494b155e3f69ccac39cc4375a7",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.nixos.end-of-life-25.05",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/nixos",
+      "vers": "vers:intdot/>=25.05|<25.6",
+      "event": "end-of-life",
+      "title": "NixOS 25.05 end of life",
+      "summary": "The NixOS release announcement says channel 25.05 stops receiving security updates after 2025-12-31.",
+      "severity": "high",
+      "deadline": "2025-12-31",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://nixos.org/blog/announcements/2025/nixos-2511/"
+      },
+      "sources": [
+        {
+          "title": "NixOS 25.11 release announcement",
+          "url": "https://nixos.org/blog/announcements/2025/nixos-2511/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/5b9d983df021e452b36af421b49bc74999035ca6d306fae6fa8db685c65fff4f-420f4a22313b2dd15f3cbb61e40f3354813f780f8726b0cdb71f061559bf7454",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.nixos.end-of-life-25.11",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/nixos",
+      "vers": "vers:intdot/>=25.11|<25.12",
+      "event": "end-of-life",
+      "title": "NixOS 25.11 end of life",
+      "summary": "The NixOS release announcement says channel 25.11 stops receiving security updates after 2026-06-30.",
+      "severity": "high",
+      "deadline": "2026-06-30",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://nixos.org/blog/announcements/2026/nixos-2605/"
+      },
+      "sources": [
+        {
+          "title": "NixOS 26.05 release announcement",
+          "url": "https://nixos.org/blog/announcements/2026/nixos-2605/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/eb89422bbc81d9299891ed0aa088f77969f3be14461ceadac540d0627034b16d-fd8c6cb9c5f54e5058babef937e0b2f4a72d22256798d17917d8c4acf503959b",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.nixos.end-of-life-26.05",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/nixos",
+      "vers": "vers:intdot/>=26.05|<26.6",
+      "event": "scheduled-end-of-life",
+      "title": "NixOS 26.05 end of life",
+      "summary": "The NixOS release announcement says channel 26.05 stops receiving security updates after 2026-12-31.",
+      "severity": "low",
+      "deadline": "2026-12-31",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://nixos.org/blog/announcements/2026/nixos-2611/"
+      },
+      "sources": [
+        {
+          "title": "NixOS 26.11 release announcement",
+          "url": "https://nixos.org/blog/announcements/2026/nixos-2611/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/c7820b9ae75515198a1ccb16166a0cd2c09d971f88234133a244ed6bea4ca19b-c25a529efa4ab3c927d3d47add0a2a6b08c8b30fbef8f5c4ca53bc080dfe8ba2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.nixos.end-of-life-26.11",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/nixos",
+      "vers": "vers:intdot/>=26.11|<26.12",
+      "event": "scheduled-end-of-life",
+      "title": "NixOS 26.11 end of life",
+      "summary": "The NixOS release announcement states that channel 26.11 receives updates until 2027-06-30.",
+      "severity": "low",
+      "deadline": "2027-06-30",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://nixos.org/blog/announcements/2026/nixos-2611/"
+      },
+      "sources": [
+        {
+          "title": "NixOS 26.11 release announcement",
+          "url": "https://nixos.org/blog/announcements/2026/nixos-2611/",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/c7820b9ae75515198a1ccb16166a0cd2c09d971f88234133a244ed6bea4ca19b-c25a529efa4ab3c927d3d47add0a2a6b08c8b30fbef8f5c4ca53bc080dfe8ba2",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.perl.end-of-life-5.10",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/perl",
+      "vers": "vers:semver/>=5.10.0|<5.11.0-0",
+      "event": "end-of-life",
+      "title": "Perl 5.10 end of life",
+      "summary": "The Perl core policy marks stable series older than 5.40 end-of-life without dating their retirement.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod"
+      },
+      "sources": [
+        {
+          "title": "Perl 5.44 maintenance and support policy",
+          "url": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/4264cece8844596521545f09447079e49f49996042ec1957d07ebb17d3624eb3-fa8d28e58b7bcf99f6923313277443cec3d5f43e31b4226d76b8876478576aab",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.perl.end-of-life-5.12",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/perl",
+      "vers": "vers:semver/>=5.12.0|<5.13.0-0",
+      "event": "end-of-life",
+      "title": "Perl 5.12 end of life",
+      "summary": "The Perl core policy marks stable series older than 5.40 end-of-life without dating their retirement.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod"
+      },
+      "sources": [
+        {
+          "title": "Perl 5.44 maintenance and support policy",
+          "url": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/4264cece8844596521545f09447079e49f49996042ec1957d07ebb17d3624eb3-fa8d28e58b7bcf99f6923313277443cec3d5f43e31b4226d76b8876478576aab",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.perl.end-of-life-5.14",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/perl",
+      "vers": "vers:semver/>=5.14.0|<5.15.0-0",
+      "event": "end-of-life",
+      "title": "Perl 5.14 end of life",
+      "summary": "The Perl core policy marks stable series older than 5.40 end-of-life without dating their retirement.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod"
+      },
+      "sources": [
+        {
+          "title": "Perl 5.44 maintenance and support policy",
+          "url": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/4264cece8844596521545f09447079e49f49996042ec1957d07ebb17d3624eb3-fa8d28e58b7bcf99f6923313277443cec3d5f43e31b4226d76b8876478576aab",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.perl.end-of-life-5.16",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/perl",
+      "vers": "vers:semver/>=5.16.0|<5.17.0-0",
+      "event": "end-of-life",
+      "title": "Perl 5.16 end of life",
+      "summary": "The Perl core policy marks stable series older than 5.40 end-of-life without dating their retirement.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod"
+      },
+      "sources": [
+        {
+          "title": "Perl 5.44 maintenance and support policy",
+          "url": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/4264cece8844596521545f09447079e49f49996042ec1957d07ebb17d3624eb3-fa8d28e58b7bcf99f6923313277443cec3d5f43e31b4226d76b8876478576aab",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.perl.end-of-life-5.18",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/perl",
+      "vers": "vers:semver/>=5.18.0|<5.19.0-0",
+      "event": "end-of-life",
+      "title": "Perl 5.18 end of life",
+      "summary": "The Perl core policy marks stable series older than 5.40 end-of-life without dating their retirement.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod"
+      },
+      "sources": [
+        {
+          "title": "Perl 5.44 maintenance and support policy",
+          "url": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/4264cece8844596521545f09447079e49f49996042ec1957d07ebb17d3624eb3-fa8d28e58b7bcf99f6923313277443cec3d5f43e31b4226d76b8876478576aab",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.perl.end-of-life-5.20",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/perl",
+      "vers": "vers:semver/>=5.20.0|<5.21.0-0",
+      "event": "end-of-life",
+      "title": "Perl 5.20 end of life",
+      "summary": "The Perl core policy marks stable series older than 5.40 end-of-life without dating their retirement.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod"
+      },
+      "sources": [
+        {
+          "title": "Perl 5.44 maintenance and support policy",
+          "url": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/4264cece8844596521545f09447079e49f49996042ec1957d07ebb17d3624eb3-fa8d28e58b7bcf99f6923313277443cec3d5f43e31b4226d76b8876478576aab",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.perl.end-of-life-5.22",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/perl",
+      "vers": "vers:semver/>=5.22.0|<5.23.0-0",
+      "event": "end-of-life",
+      "title": "Perl 5.22 end of life",
+      "summary": "The Perl core policy marks stable series older than 5.40 end-of-life without dating their retirement.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod"
+      },
+      "sources": [
+        {
+          "title": "Perl 5.44 maintenance and support policy",
+          "url": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/4264cece8844596521545f09447079e49f49996042ec1957d07ebb17d3624eb3-fa8d28e58b7bcf99f6923313277443cec3d5f43e31b4226d76b8876478576aab",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.perl.end-of-life-5.24",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/perl",
+      "vers": "vers:semver/>=5.24.0|<5.25.0-0",
+      "event": "end-of-life",
+      "title": "Perl 5.24 end of life",
+      "summary": "The Perl core policy marks stable series older than 5.40 end-of-life without dating their retirement.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod"
+      },
+      "sources": [
+        {
+          "title": "Perl 5.44 maintenance and support policy",
+          "url": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/4264cece8844596521545f09447079e49f49996042ec1957d07ebb17d3624eb3-fa8d28e58b7bcf99f6923313277443cec3d5f43e31b4226d76b8876478576aab",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.perl.end-of-life-5.26",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/perl",
+      "vers": "vers:semver/>=5.26.0|<5.27.0-0",
+      "event": "end-of-life",
+      "title": "Perl 5.26 end of life",
+      "summary": "The Perl core policy marks stable series older than 5.40 end-of-life without dating their retirement.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod"
+      },
+      "sources": [
+        {
+          "title": "Perl 5.44 maintenance and support policy",
+          "url": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/4264cece8844596521545f09447079e49f49996042ec1957d07ebb17d3624eb3-fa8d28e58b7bcf99f6923313277443cec3d5f43e31b4226d76b8876478576aab",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.perl.end-of-life-5.28",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/perl",
+      "vers": "vers:semver/>=5.28.0|<5.29.0-0",
+      "event": "end-of-life",
+      "title": "Perl 5.28 end of life",
+      "summary": "The Perl core policy marks stable series older than 5.40 end-of-life without dating their retirement.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod"
+      },
+      "sources": [
+        {
+          "title": "Perl 5.44 maintenance and support policy",
+          "url": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/4264cece8844596521545f09447079e49f49996042ec1957d07ebb17d3624eb3-fa8d28e58b7bcf99f6923313277443cec3d5f43e31b4226d76b8876478576aab",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.perl.end-of-life-5.30",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/perl",
+      "vers": "vers:semver/>=5.30.0|<5.31.0-0",
+      "event": "end-of-life",
+      "title": "Perl 5.30 end of life",
+      "summary": "The Perl core policy marks stable series older than 5.40 end-of-life without dating their retirement.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod"
+      },
+      "sources": [
+        {
+          "title": "Perl 5.44 maintenance and support policy",
+          "url": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/4264cece8844596521545f09447079e49f49996042ec1957d07ebb17d3624eb3-fa8d28e58b7bcf99f6923313277443cec3d5f43e31b4226d76b8876478576aab",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.perl.end-of-life-5.32",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/perl",
+      "vers": "vers:semver/>=5.32.0|<5.33.0-0",
+      "event": "end-of-life",
+      "title": "Perl 5.32 end of life",
+      "summary": "The Perl core policy marks stable series older than 5.40 end-of-life without dating their retirement.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod"
+      },
+      "sources": [
+        {
+          "title": "Perl 5.44 maintenance and support policy",
+          "url": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/4264cece8844596521545f09447079e49f49996042ec1957d07ebb17d3624eb3-fa8d28e58b7bcf99f6923313277443cec3d5f43e31b4226d76b8876478576aab",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.perl.end-of-life-5.34",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/perl",
+      "vers": "vers:semver/>=5.34.0|<5.35.0-0",
+      "event": "end-of-life",
+      "title": "Perl 5.34 end of life",
+      "summary": "The Perl core policy marks stable series older than 5.40 end-of-life without dating their retirement.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod"
+      },
+      "sources": [
+        {
+          "title": "Perl 5.44 maintenance and support policy",
+          "url": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/4264cece8844596521545f09447079e49f49996042ec1957d07ebb17d3624eb3-fa8d28e58b7bcf99f6923313277443cec3d5f43e31b4226d76b8876478576aab",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.perl.end-of-life-5.36",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/perl",
+      "vers": "vers:semver/>=5.36.0|<5.37.0-0",
+      "event": "end-of-life",
+      "title": "Perl 5.36 end of life",
+      "summary": "The Perl core policy marks stable series older than 5.40 end-of-life without dating their retirement.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod"
+      },
+      "sources": [
+        {
+          "title": "Perl 5.44 maintenance and support policy",
+          "url": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/4264cece8844596521545f09447079e49f49996042ec1957d07ebb17d3624eb3-fa8d28e58b7bcf99f6923313277443cec3d5f43e31b4226d76b8876478576aab",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.perl.end-of-life-5.38",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/perl",
+      "vers": "vers:semver/>=5.38.0|<5.39.0-0",
+      "event": "end-of-life",
+      "title": "Perl 5.38 end of life",
+      "summary": "The Perl core policy marks stable series older than 5.40 end-of-life without dating their retirement.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod"
+      },
+      "sources": [
+        {
+          "title": "Perl 5.44 maintenance and support policy",
+          "url": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/4264cece8844596521545f09447079e49f49996042ec1957d07ebb17d3624eb3-fa8d28e58b7bcf99f6923313277443cec3d5f43e31b4226d76b8876478576aab",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.perl.end-of-life-5.6",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/perl",
+      "vers": "vers:semver/>=5.6.0|<5.7.0-0",
+      "event": "end-of-life",
+      "title": "Perl 5.6 end of life",
+      "summary": "The Perl core policy marks stable series older than 5.40 end-of-life without dating their retirement.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod"
+      },
+      "sources": [
+        {
+          "title": "Perl 5.44 maintenance and support policy",
+          "url": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/4264cece8844596521545f09447079e49f49996042ec1957d07ebb17d3624eb3-fa8d28e58b7bcf99f6923313277443cec3d5f43e31b4226d76b8876478576aab",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.perl.end-of-life-5.8",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/perl",
+      "vers": "vers:semver/>=5.8.0|<5.9.0-0",
+      "event": "end-of-life",
+      "title": "Perl 5.8 end of life",
+      "summary": "The Perl core policy marks stable series older than 5.40 end-of-life without dating their retirement.",
+      "severity": "high",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+        "checkedAt": "2026-12-20"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod"
+      },
+      "sources": [
+        {
+          "title": "Perl 5.44 maintenance and support policy",
+          "url": "https://raw.githubusercontent.com/Perl/perl5/v5.44.0/pod/perlpolicy.pod",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/4264cece8844596521545f09447079e49f49996042ec1957d07ebb17d3624eb3-fa8d28e58b7bcf99f6923313277443cec3d5f43e31b4226d76b8876478576aab",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.unity.end-of-life-2021.3",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:chocolatey/unity",
+      "vers": "vers:intdot/>=2021.3|<2021.4",
+      "event": "end-of-life",
+      "title": "Unity Editor 2021.3 end of life",
+      "summary": "Standard Unity 2021 LTS coverage ended with the public Unity 6 launch. Unity separately offered an additional year for enterprise customers.",
+      "severity": "high",
+      "deadline": "2024-10-17",
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://unity.com/blog/unity-2021-long-term-support-extended"
+      },
+      "sources": [
+        {
+          "title": "Unity 2021 LTS support extension",
+          "url": "https://unity.com/blog/unity-2021-long-term-support-extended",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/2d989fae65dfe95cd314c144c77b36d749c112b53f93eef37f24261b63ede54e-f656a9336aea9e813e6ab8ddb7cc6c1b1fbe92ed6518a54d28884d4eff2dab6d",
+          "archivedAt": "2026-12-20"
+        },
+        {
+          "title": "Unity 6 release announcement",
+          "url": "https://unity.com/blog/unity-6-features-announcement",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/5a56b596ba80ed3d593ac42b23e9d7883f54dd94676137677b6f7acd143762cf-5332a4a24c672f61d45fda7d659435f9c686870e2149e0f39f79f2ab5e1f1878",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.unity.end-of-life-6000.0",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:chocolatey/unity",
+      "vers": "vers:intdot/>=6000.0|<6000.1",
+      "event": "end-of-life",
+      "title": "Unity Editor 6000.0 end of life",
+      "summary": "Unity publishes October 2026 as the end of standard LTS coverage for Unity 6.0.",
+      "severity": "high",
+      "deadline": "2026-10-31",
+      "endOfLifeMonth": "2026-10",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://unity.com/releases/unity-6/support"
+      },
+      "sources": [
+        {
+          "title": "Unity 6 release support",
+          "url": "https://unity.com/releases/unity-6/support",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/020a58e3f634a2c3cfb50924338e1437d272d74d63fdf731daca5e070f84658d-021cf6558451b0e78eac923b53db9f51d0c4ab24d753bc47856752435d9f641d",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.unity.end-of-life-6000.3",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:chocolatey/unity",
+      "vers": "vers:intdot/>=6000.3|<6000.4",
+      "event": "scheduled-end-of-life",
+      "title": "Unity Editor 6000.3 end of life",
+      "summary": "Unity publishes December 2027 as the end of standard LTS coverage for Unity 6.3.",
+      "severity": "low",
+      "deadline": "2027-12-31",
+      "endOfLifeMonth": "2027-12",
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The publisher maintains the cited lifecycle policy or notice."
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://unity.com/releases/unity-6/support"
+      },
+      "sources": [
+        {
+          "title": "Unity 6 release support",
+          "url": "https://unity.com/releases/unity-6/support",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/f5233da93e8f0b390fdc066778317f55852d9ef4/importer-evidence/vendor-feeds/2026-12-20/020a58e3f634a2c3cfb50924338e1437d272d74d63fdf731daca5e070f84658d-021cf6558451b0e78eac923b53db9f51d0c4ab24d753bc47856752435d9f641d",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "method": "upstream",
+        "importer": "dev-tools",
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@31",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@31"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed"
+    }
+  ]
+}

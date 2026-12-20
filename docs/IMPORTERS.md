@@ -86,6 +86,12 @@ node dist/tools/importers/kit/after-kit.js "$RUN_ID" "$ARTIFACTS"
 Commit `metrics/importers/after-kit.json` and cite the scheduled run in the release check. Only compare like-for-like
 measurements with the same verified selection pin.
 
+## Developer tool coverage
+
+The [developer tool coverage report](https://github.com/velella-sh/ebb/blob/main/metrics/coverage/dev-tools.json) records reviewed identities, primary sources, lifecycle verdicts and publication-history exceptions. The catalog measures coverage and helps identify projects. Lifecycle claims replay against archived maintainer responses through `tools/importers/dev-tools.ts` and the normal machine evidence gates.
+
+History also covers products whose maintainers publish releases without a line retirement claim. Check the public verdict with `check(purl, version)` and the publication history with `ebb versions <purl> --json`. For example, Zig's release index supplies versions and artifacts, with no lifecycle finding for those versions.
+
 ## The importers
 
 | Importer | Registry | Reads | Candidate list |

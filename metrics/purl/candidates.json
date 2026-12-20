@@ -52,6 +52,14 @@
     "reason": "The rules cover JDK support from multiple vendors. The OpenJDK development repository has its own build and GA tag conventions and does not identify those supported distributions."
   },
   {
+    "purl": "pkg:generic/lua",
+    "canonical": null,
+    "project": "https://www.lua.org/versions.html",
+    "tags": "https://www.lua.org/ftp/",
+    "checkedAt": "2026-12-20",
+    "reason": "This identity names the Lua interpreter release lines published by Lua.org. LuaRocks packages identify individual Lua modules."
+  },
+  {
     "purl": "pkg:generic/mariadb",
     "canonical": null,
     "project": "https://github.com/MariaDB/server",
@@ -84,12 +92,28 @@
     "reason": "Oracle identifies this as the MySQL Server source, but repository tags include a mysql- prefix the semantic-version matcher cannot compare."
   },
   {
+    "purl": "pkg:generic/nixos",
+    "canonical": null,
+    "project": "https://nixos.org/manual/nixpkgs/stable/#sec-channels",
+    "tags": "https://channels.nixos.org/",
+    "checkedAt": "2026-12-20",
+    "reason": "This identity names a stable NixOS distribution channel. Nixpkgs source tags identify the package repository shared by NixOS and other distributions."
+  },
+  {
     "purl": "pkg:generic/odoo",
     "canonical": null,
     "project": "https://www.odoo.com/documentation/19.0/administration/on_premise/source.html",
     "tags": "https://github.com/odoo/odoo/tags",
     "checkedAt": "2026-12-05",
     "reason": "Odoo documents versioned branches rather than release tags for the Community repository. The rules use a semantic-version range."
+  },
+  {
+    "purl": "pkg:generic/perl",
+    "canonical": null,
+    "project": "https://perldoc.perl.org/5.44.0/perlpolicy",
+    "tags": "https://www.cpan.org/src/",
+    "checkedAt": "2026-12-20",
+    "reason": "The maintenance policy covers Perl core releases. CPAN module identities and package-manager builds have their own version and maintenance policies."
   },
   {
     "purl": "pkg:generic/php",

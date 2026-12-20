@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" version="XHTML+RDFa 1.0" dir="ltr"
+  xmlns:fb="http://ogp.me/ns/fb#"
+  xmlns:og="http://ogp.me/ns#">
+<head profile="http://www.w3.org/1999/xhtml/vocab">
+  <meta name="HandheldFriendly" content="true" />
+  <meta name="viewport" content="width=device-width" />
+  <meta name="MobileOptimized" content="width" />
+  <!--[if IE]><![endif]-->
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+<meta name="description" content="Schedule for major, minor, and patch releases of Drupal." />
+<meta name="generator" content="Drupal 7 (https://www.drupal.org)" />
+<link rel="image_src" href="https://www.drupal.org/sites/all/themes/bluecheese/images/drupal_meta_image.png" />
+<link rel="canonical" href="https://classic.drupal.org/about/core/policies/core-release-cycles/schedule" />
+<link rel="shortlink" href="https://classic.drupal.org/node/2383987" />
+<meta property="og:site_name" content="Drupal.org" />
+<meta property="og:type" content="article" />
+<meta property="og:url" content="https://classic.drupal.org/about/core/policies/core-release-cycles/schedule" />
+<meta property="og:title" content="Drupal core release schedule" />
+<meta property="og:description" content="This page is maintained by the Drupal core release managers. If you have suggestions create a Drupal core issue for discussion. We prefer that instead of the &#039;Discuss&#039; feature. However, fixing typos is welcome. Key dates A release window may be used to release a new Drupal version. However, there is no guarantee that all release windows will be used to release new Drupal versions. In rare cases, a security release may be published outside of the pre-set release windows. Release windows Windows are scheduled in advance for each release." />
+<meta property="og:updated_time" content="2026-12-11T14:41:24+00:00" />
+<meta property="article:published_time" content="2014-11-28T21:10:15+00:00" />
+<meta property="article:modified_time" content="2026-12-11T14:41:24+00:00" />
+  <title>Drupal core release schedule | Core release cycles | About guide on Drupal.org</title>
+  <link type="text/css" rel="stylesheet" href="/files/advagg_css/css__IGnvPR1nQd12eUWIitgZ6GDDyWxn9W82zUE-pgSt6Y8__Gh7RLUb1X-_kkfJcUW2xrjQQJCrbwuGgKr5Ix51cJYc__GQCOG_5X4JdBg8xqE6I_5UauRcuiOOxRN8X0bCH_ZVg.css" media="all" />
+<link type="text/css" rel="stylesheet" href="/files/advagg_css/css__Xi-PZpvKTY78w7l1WNsqwUA52MIupHJebCMiX34Ugt0__D_EUHDAfEQdxcLiSDY7hREUWkG1Ge56_h2z3Er8V188__GQCOG_5X4JdBg8xqE6I_5UauRcuiOOxRN8X0bCH_ZVg.css" media="all" />
+<link type="text/css" rel="stylesheet" href="/files/advagg_css/css__WF0PRotZAhCcl0aJjY5W2LYj8UwiYuB2dZEFluOh3Tc__FviX13FUB-Ppa2XB29BUIJQZ1Wg-F5XiDE7XD5y7mjQ__GQCOG_5X4JdBg8xqE6I_5UauRcuiOOxRN8X0bCH_ZVg.css" media="all" />
+<link type="text/css" rel="stylesheet" href="/files/advagg_css/css__Fx0_w1L9q3nwzXnALG7UfjLF34FGYgJTz636-GWbM6k__0jWLTEHP3h5U5RcXuZcFhf0DdvRdzP3_wzCVNT015Ls__GQCOG_5X4JdBg8xqE6I_5UauRcuiOOxRN8X0bCH_ZVg.css" media="all" />
+<link type="text/css" rel="stylesheet" href="/files/advagg_css/css__71G6gao0TOuJxFfw9efqGV9HafmPRGSqQoYV4yqGUWc__3YcwiuJQxTBeqz27KP0Q26MGdlhMDT2zfcjAWn40LVA__GQCOG_5X4JdBg8xqE6I_5UauRcuiOOxRN8X0bCH_ZVg.css" media="all" />
+  </head>
+<body class="html not-front not-logged-in no-sidebars page-node page-node- page-node-2383987 node-type-documentation drupalorg-site-main panels-layout og-context og-context-node og-context-node-3175357" >
+  <div id="skip-link" tabindex="-1">
+    <a class="element-invisible element-focusable" href="#content">Skip to main content</a>
+    <a class="element-invisible element-focusable skip-link-search" href="#search-block-form">Skip to search</a>
+  </div>
+    <div class="region region-page-top">
+    <noscript aria-hidden="true"><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-W36H8DW" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<div id="drupalorg-crosssite-gdpr">Can we use first and third party cookies and web beacons to <a href="https://www.drupal.org/terms">understand our audience, and to tailor promotions you see</a>?<br><button class="yes">Yes, please</button><button class="no">No, do not track me</button></div>  </div>
+      <div id="nav-header">
+          <div class="menu-nav">
+        <a class="nav-btn" id="nav-open-btn" href="#block-system-main-menu"><img src="/sites/all/themes/bluecheese/images/icon-w-menu.svg" alt="Main menu"></a>
+      </div>
+        <nav id="navigation-inner" class="container-12" role="navigation">
+        <div class="region region-navigation">
+    <div id="block-system-main-menu" class="block block-system block-menu">
+<div class="block-inner">
+    
+  <div class="content">
+    <div class="menu-block"><ul class="menu button"><li class="first leaf"><a href="/home" title="Drupal.org home page">Drupal.org home</a></li>
+<li class="expanded"><a href="https://www.drupal.org/about/overview/technical" title="">Discover Drupal</a><div class="menu-block"><ul class="menu button"><li class="first leaf"><a href="https://www.drupal.org/about/overview/technical" title="The open source framework behind millions of websites.">Drupal Core</a></li>
+<li class="leaf"><a href="https://www.drupal.org/drupal-cms" title="Drupal CMS puts the power of Drupal into the hands of marketers, designers and content creators.">Drupal CMS</a></li>
+<li class="leaf"><a href="https://www.drupal.org/ai" title="Open limitless possibilities with Drupal AI">Drupal AI</a></li>
+<li class="leaf"><a href="https://www.drupal.org/case-studies" title="Powerful stories that show Drupal solutions in the real world.">Case Studies</a></li>
+<li class="leaf"><a href="https://www.drupal.org/industries/government" title="Drupal is the open-source CMS that enables digital transformation of government and increases citizen engagement.">Drupal for Government</a></li>
+<li class="leaf"><a href="https://www.drupal.org/industries/education" title="See why 70% of the world&#039;s leading universities chose Drupal.">Drupal for Higher Education</a></li>
+<li class="leaf"><a href="https://www.drupal.org/industries/nonprofit" title="See why Drupal is the open-source CMS choice for some of the world’s most influential nonprofits.">Drupal for Nonprofit</a></li>
+<li class="leaf"><a href="https://www.drupal.org/industries/ecommerce" title="Natively integrate content and commerce.">Drupal for eCommerce</a></li>
+<li class="leaf"><a href="https://www.drupal.org/industries/fintech" title="Secure and trustworth FinTech infrastructure.">Drupal for FinTech</a></li>
+<li class="leaf"><a href="https://www.drupal.org/industries/healthcare" title="Drupal powers systems that are secure, patient-centric and engaging.">Drupal for Healthcare</a></li>
+<li class="leaf"><a href="https://www.drupal.org/industries/enterprise" title="Why enterprise organizations choose Drupal for multi-brand governance and global scale.">Drupal for Enterprise</a></li>
+<li class="leaf"><a href="https://www.drupal.org/industries/retail" title="See how Drupal delivers retail experiences across every channel and touchpoint.">Drupal for Retail</a></li>
+<li class="last leaf"><a href="https://www.drupal.org/industries/travel" title="Discover how Drupal powers travel across websites, mobile, and onboard experiences.">Drupal for Travel &amp; Tourism</a></li>
+</ul></div></li>
+<li class="expanded"><a href="/docs/official_docs/local-development-guide" title="">Build with Drupal</a><div class="menu-block"><ul class="menu button"><li class="first collapsed"><a href="https://www.drupal.org/download" title=" Download Drupal and the extensions you need">Download Drupal</a></li>
+<li class="leaf"><a href="/documentation" title="Full knowledge base including Drupal 7 resources">Documentation</a></li>
+<li class="leaf"><a href="/docs/getting-started" title="All documentation">Getting started</a></li>
+<li class="leaf"><a href="/docs/official_docs/local-development-guide" title="">Local Development Guide</a></li>
+<li class="leaf"><a href="/developers" title="">Developer Resources</a></li>
+<li class="leaf"><a href="https://project.pages.drupalcode.org/drupal_cms/" title="Drupal CMS User Guide">Drupal CMS User Guide</a></li>
+<li class="leaf"><a href="/docs/user_guide/en/index.html" title="Drupal User Guide">Drupal User Guide</a></li>
+<li class="leaf"><a href="https://api.drupal.org/api/drupal/11.x" title="Drupal API">API</a></li>
+<li class="leaf"><a href="/project/project_module" title="Drupal Modules">Modules</a></li>
+<li class="leaf"><a href="/project/project_theme" title="Drupal themes">Themes</a></li>
+<li class="leaf"><a href="https://www.drupal.org/browse/recipes" title="">Recipes</a></li>
+<li class="leaf"><a href="https://www.drupal.org/browse/site-templates" title="">Site Templates</a></li>
+<li class="leaf"><a href="/project/issues" title="Report issues and contribute improvements">Issue queues</a></li>
+<li class="last leaf"><a href="/security" title="Stay on top of the latest security alerts and updates">Security Advisories</a></li>
+</ul></div></li>
+<li class="expanded"><a href="https://www.drupal.org/drupal-services" title="">Partners &amp; Services</a><div class="menu-block"><ul class="menu button"><li class="first leaf"><a href="https://www.drupal.org/drupal-services" title="Connect with the best Drupal agencies around the world.">Find a Drupal Certified Partner</a></li>
+<li class="leaf"><a href="https://www.drupal.org/association/become-a-drupal-certified-partner" title="Join an elite network of agencies committed to Drupal excellence and innovation.
+">Become a Drupal Certified Partner</a></li>
+<li class="leaf"><a href="/hosting" title="Find a hosting provider for your Drupal project.">Find a Hosting Provider</a></li>
+<li class="leaf"><a href="/about/drupal-7/d7eol/migration-resource-center/enterprise" title="Get help with your migration to the latest version of Drupal.">Find a Migration Partner</a></li>
+<li class="leaf"><a href="https://www.drupal.org/training" title="Upskill your Drupal team.">Find Training</a></li>
+<li class="last leaf"><a href="https://www.drupal.org/steward" title="Ensure your website is protected with Drupal Steward.">Drupal Steward</a></li>
+</ul></div></li>
+<li class="expanded"><a href="/community" title="">Community</a><div class="menu-block"><ul class="menu button"><li class="first leaf"><a href="/community" title="Come for the code, stay for the community.">About the Community</a></li>
+<li class="leaf"><a href="/community/contributor-guide" title="Get involved in growing and evolving Drupal.">How to Contribute</a></li>
+<li class="leaf"><a href="https://events.drupal.org/" title="DrupalCon unites experts from around the globe who create ambitious digital experiences. Network, learn, and be inspired.">DrupalCon</a></li>
+<li class="leaf"><a href="/community/events" title="Discover local events, community meet-ups, and training.">Events</a></li>
+<li class="leaf"><a href="/blog" title="News and stories about Drupal.">News &amp; Blogs</a></li>
+<li class="leaf"><a href="/forum" title="Got a question about Drupal? Find answers on the Drupal forums.">Forum</a></li>
+<li class="leaf"><a href="/community/contributor-guide/reference-information/talk/tools/slack" title="Get support and comminicate with the global Drupal community.">Slack</a></li>
+<li class="leaf"><a href="/association/newsletter-subscriptions" title="Sign up for Drupal news and manage your subscriptions.">Newsletters</a></li>
+<li class="leaf"><a href="/swag" title="Get your Drupal branded merch!">Drupal Swag Shop</a></li>
+<li class="last leaf"><a href="https://www.drupal.org/advocacy" title="Help the world catch up to what Drupal can do.">Drupal Advocacy Program</a></li>
+</ul></div></li>
+<li class="expanded"><a href="/association" title="Support the Drupal Association - the non-profit that supports the Drupal project">Support Drupal</a><div class="menu-block"><ul class="menu button"><li class="first leaf"><a href="/association" title="Meet the non-profit accelerating Drupal innovation ">The Drupal Association</a></li>
+<li class="leaf"><a href="/association/donate" title="Donate to the non-profit that supports Drupal">Donate</a></li>
+<li class="leaf"><a href="https://www.drupal.org/association/become-a-drupal-certified-partner" title="Join the network of official Drupal Certified Partners">Become a Partner</a></li>
+<li class="leaf"><a href="/association/RippleMakers" title="Become an individual member of the Drupal Association">Become a Ripple Maker</a></li>
+<li class="leaf"><a href="https://www.drupal.org/sustaining-members" title="">Become a Drupal Sustaining Member</a></li>
+<li class="last leaf"><a href="/swag?utm_source=drupalorg&amp;utm_medium=banner&amp;utm_campaign=drupal_swag_shop_2020_09_17" title="Get your Drupal-branded bucket hats, hoodies, and more">Drupal Swag Shop</a></li>
+</ul></div></li>
+<li class="last expanded"><a href="https://www.drupal.org/try-hosting" title="Try Drupal">Get Started</a><div class="menu-block"><ul class="menu button"><li class="first leaf"><a href="https://www.drupal.org/drupal-cms/demo" title="">Try Drupal CMS</a></li>
+<li class="last leaf"><a href="https://www.drupal.org/try-hosting" title="">Try Hosting</a></li>
+</ul></div></li>
+</ul></div><a class="close-btn" href="#top">Return to content</a>  </div>
+  </div>
+</div>
+<div id="block-search-form" class="block block-search">
+<div class="block-inner">
+    
+  <div class="content">
+    <form action="/about/core/policies/core-release-cycles/schedule" method="post" id="search-block-form" accept-charset="UTF-8"><div><div class="container-inline">
+      <h2 class="element-invisible">Search form</h2>
+    <div class="form-item form-type-textfield form-item-search-block-form">
+  <label class="element-invisible" for="edit-search-block-form--2">Search </label>
+ <input placeholder="Search…" type="text" id="edit-search-block-form--2" name="search_block_form" value="" size="15" maxlength="128" class="form-text" />
+</div>
+<div class="form-actions form-wrapper" id="edit-actions"><input alt="Search" type="image" id="edit-submit" name="submit" value="Search" src="/sites/all/themes/bluecheese/images/icon-w-search.svg" class="form-submit" /></div><input type="hidden" name="form_build_id" value="form-mJho0B17nPIQYvILTZAYwpfK9XosujPv_0Y60Z27q1o" />
+<input type="hidden" name="form_id" value="search_block_form" />
+</div>
+</div></form>  </div>
+  </div>
+</div>
+<div id="block-system-user-menu" class="block block-system block-menu">
+<div class="block-inner">
+    
+  <div class="content">
+    <div class="menu-block"><ul class="menu"><li class="button default"><a href="#block-system-user-menu"><img src="https://classic.drupal.org/sites/all/themes/bluecheese/images/icon-w-user.svg" alt="Log in, view profile, and more"></a><ul><li class="first leaf"><a href="/user/login?destination=node/2383987" title="">Log in</a></li>
+<li class="last leaf"><a href="/user/register?destination=node/2383987" title="">Create account</a></li>
+</ul></li></ul></div>  </div>
+  </div>
+</div>
+  </div>
+    </nav>
+  </div>
+
+    <div id="header" class="clearfix">
+    <div id="header-inner" class="container-12 clearfix">
+      <div id="header-left">
+        <div id="site-name"><a href="/" title="Drupal.org"><img src="https://classic.drupal.org/sites/all/modules/drupalorg/drupalorg/images/drupal-wordmark-062025.svg" alt="Drupal.org" /></a></div>
+              </div>
+      <div id="header-right">
+          <div class="region region-header">
+    <div id="block-drupalorg-search-documentation" class="block block-drupalorg">
+<div class="block-inner">
+    
+  <div class="content">
+    <form class="container-inline" action="/about/core/policies/core-release-cycles/schedule" method="post" id="drupalorg-documentation-search-form" accept-charset="UTF-8"><div><input type="hidden" name="form_build_id" value="form-aUZrpAUzhG4aliVmNidLJuq0afTvNrDPuXniHgv5P98" />
+<input type="hidden" name="form_id" value="drupalorg_documentation_search_form" />
+<div class="form-item form-type-textfield form-item-drupalorg-documentation-search-form">
+  <label class="element-invisible" for="edit-drupalorg-documentation-search-form--2">Search </label>
+ <input placeholder="Search documentation…" type="text" id="edit-drupalorg-documentation-search-form--2" name="drupalorg_documentation_search_form" value="" size="15" maxlength="128" class="form-text" />
+</div>
+<div class="form-actions form-wrapper" id="edit-actions--2"><input alt="Search" type="image" id="edit-submit--2" name="submit" value="Search" src="/sites/all/themes/bluecheese/images/icon-w-search.svg" class="form-submit" /></div></div></form>  </div>
+  </div>
+</div>
+  </div>
+      </div>
+    </div>
+  </div>
+  
+  
+  <div id="page" class="clearfix">
+    <div class="breadbox"><nav class="breadcrumb container-12"><span><a href="/about/core">Drupal Core Development</a></span><span><a href="/about/core/policies">Core development policies and practices</a></span><span><a href="/about/core/policies/core-release-cycles">Core release cycles</a></span></nav></div>
+
+    <div id="main" role="main">
+      
+      <div id="content" class="clearfix">
+                                <div id="content-inner" class="clearfix">
+
+          
+            <div class="region region-content">
+    <div id="block-system-main" class="block block-system">
+<div class="block-inner">
+    
+  <div class="content">
+    
+<div class="panelizer-view-mode node node-full node-documentation node-2383987">
+        
+<div class="panel-display hydra panel-layout clearfix " >
+
+  <div class="container preface clearfix panel-panel">
+    <div class="container-inner preface-inner panel-panel-inner">
+          </div>
+  </div>
+
+  <div class="container content clearfix">
+    <div class="container-inner content-inner panel-panel-inner">
+      <div class="column-content-region top-right-content column panel-panel">
+        <div class="column-content-region-inner top-right-content-inner column-inner panel-panel-inner">
+          <div class="panel-pane pane-block pane-drupalorg-carbon-ad-sidebar"  >
+  
+      
+  
+  <div class="pane-content">
+    <script async type="text/javascript" src="//cdn.carbonads.com/carbon.js?serve=CKYIEKJI&placement=drupalorg" id="_carbonads_js"></script><div class="ad-explanation description">Advertising sustains the DA. Ads are hidden for members. <a href="/association/individual-membership">Join today</a></div>  </div>
+
+  
+  </div>
+<div class="panel-separator"></div><div class="panel-pane pane-block pane-table-of-contents-toc-w-3y7froeoqmgrpcmgnphqwt4pi3"  id="on-this-page" >
+  
+        <h3 class="pane-title">
+      On this page    </h3>
+    
+  
+  <div class="pane-content">
+    <div class="item-list"><ul class="anchor-list"><li class="anchor-list__item h2-tag first"><a href="/about/core/policies/core-release-cycles/schedule#dates" class="toc-link active">Key dates</a></li>
+<li class="anchor-list__item h3-tag"><a href="/about/core/policies/core-release-cycles/schedule#windows" class="toc-link active">Release windows</a></li>
+<li class="anchor-list__item h3-tag"><a href="/about/core/policies/core-release-cycles/schedule#monthly" class="toc-link active">Monthly</a></li>
+<li class="anchor-list__item h3-tag"><a href="/about/core/policies/core-release-cycles/schedule#current" class="toc-link active">Current development cycle</a></li>
+<li class="anchor-list__item h3-tag"><a href="/about/core/policies/core-release-cycles/schedule#s-next-development-cycle" class="toc-link toc-link-invalid-id active">Next development cycle</a></li>
+<li class="anchor-list__item h3-tag"><a href="/about/core/policies/core-release-cycles/schedule#major-eol" class="toc-link active">End-of-life dates for major versions</a></li>
+<li class="anchor-list__item h2-tag last"><a href="/about/core/policies/core-release-cycles/schedule#s-past-milestones" class="toc-link toc-link-invalid-id active">Past milestones</a></li>
+</ul></div>  </div>
+
+  
+  </div>
+<div class="panel-separator"></div><div class="panel-pane pane-block pane-og-menu-og-single-menu-block"  id="core-release-cycles" >
+  
+        <h2 class="pane-title">
+      <a href="/about/core/policies/core-release-cycles">Core release cycles</a>    </h2>
+    
+  
+  <div class="pane-content">
+    <ul class="menu"><li class="first leaf active-trail"><a href="/about/core/policies/core-release-cycles/schedule" class="active-trail active">Drupal core release schedule</a></li>
+<li class="leaf"><a href="/about/core/policies/core-release-cycles/release-process-overview">Release process overview</a></li>
+<li class="last leaf"><a href="/about/core/policies/core-release-cycles/prior-to-drupal-core-800">Prior to Drupal Core 8.0.0</a></li>
+</ul>  </div>
+
+  
+  </div>
+<div class="panel-separator"></div><div class="panel-pane pane-node-links"  >
+  
+      
+  
+  <div class="pane-content">
+      </div>
+
+  
+  </div>
+        </div>
+      </div>
+      <div class="column-content-region left-content column panel-panel ">
+        <div class="column-content-region-inner left-content-inner column-inner panel-panel-inner">
+          <div class="panel-pane pane-node-title"  >
+  
+      
+  
+  <div class="pane-content">
+    <h1>Drupal core release schedule</h1>
+  </div>
+
+  
+  </div>
+<div class="panel-separator"></div><div class="panel-pane pane-node-updated"  id="last-updated-on" >
+  
+        <span class="pane-title">
+      Last <a href="/node/2383987/discuss">updated</a> on    </span>
+    
+  
+  <div class="pane-content">
+    11 December 2026  </div>
+
+  
+  </div>
+<div class="panel-separator"></div><div class="panel-pane pane-entity-field pane-node-body"  >
+  
+      
+  
+  <div class="pane-content">
+    <div class="field field-name-body field-type-text-with-summary field-label-hidden"><div class="field-items"><div class="field-item even"><div class="note">
+<p>This page is maintained by the <a href="https://git.drupalcode.org/project/governance/-/blob/main/drupal-core.md?ref_type=heads#core-committers-release-manager-">Drupal core release managers</a>. If you have suggestions <a href="https://www.drupal.org/node/add/project-issue/drupal">create a Drupal core issue</a> for discussion. We prefer that instead of the 'Discuss' feature. However, fixing typos is welcome.</p>
+</div>
+<h2 id="dates"><a class="toc-anchor" title="Permalink to this headline" href="#dates"></a>Key dates</h2>
+<p>A release window may be used to release a new Drupal version. However, there is no guarantee that all release windows will be used to release new Drupal versions. In rare cases, a security release may be published outside of the pre-set release windows.</p>
+<h3 id="windows"><a class="toc-anchor" title="Permalink to this headline" href="#windows"></a>Release windows</h3>
+<p>Windows are scheduled in advance for each release. A commit freeze on the affected branch is typically in place during the window.</p>
+<ul>
+<li>
+<p>Release windows for security releases begin at 1200 America/New York (1600 or 1700 UTC depending on the season) and will usually be on the third Wednesday of the month. <strong>Not all core security windows will include a core security release</strong><em>. </em>However<em>,</em> you should watch for one and <strong>be ready to update your Drupal sites</strong> in the event of a security release.</p>
+</li>
+<li>
+<p>Release windows for non-security releases are a full week starting on Monday UTC, usually coinciding with the first Wednesday of the month. Commits are made at committer discretion. The full commit freeze typically begins at 1200 UTC Tuesday but the window may be adjusted as needed.</p>
+</li>
+<li>The release day is selected with consideration of the major Drupal events and major holidays for our user base.</li>
+</ul>
+<h3 id="monthly"><a class="toc-anchor" title="Permalink to this headline" href="#monthly"></a>Monthly</h3>
+<table>
+<tbody>
+<tr>
+<td style="width:40%">First Wednesday (1200 UTC Tuesday - 1200 UTC Thursday) of every month</td>
+<td>Bugfix release window for Drupal 12.0.x and 11.5.x.</td>
+</tr>
+<tr>
+<td>Third Wednesday (UTC) of every month</td>
+<td>Security release window for Drupal 12.0.x, 11.5.x and 11.4.x</td>
+</tr>
+</tbody>
+</table>
+<h3 id="current"><a class="toc-anchor" title="Permalink to this headline" href="#current"></a>Current development cycle</h3>
+<table>
+<tbody>
+<tr>
+<td>April 21, 2027 (UTC)</td>
+<td>Last day of security support for 11.4.x.</td>
+</tr>
+<tr>
+<td>Week of May 03, 2027 (UTC)</td>
+<td>Drupal 12.1.0-alpha1 and 11.6.0-alpha1 released.</td>
+</tr>
+<tr>
+<td>Week of May 17, 2027 (UTC)</td>
+<td>Drupal 12.1.0-beta1 and 11.6.0-beta1 released.</td>
+</tr>
+<tr>
+<td>Week of May 31, 2027 (UTC)</td>
+<td>Drupal 12.1.0-rc1 and 11.6.0-rc1 released.</td>
+</tr>
+<tr>
+<td>Week of Jun 14, 2027 (UTC)</td>
+<td>Drupal 12.1.0 and 11.6.0 released.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="s-next-development-cycle"><a class="toc-anchor" title="Permalink to this headline" href="#s-next-development-cycle"></a>Next development cycle</h3>
+<table>
+<tbody>
+<tr>
+<td>August 18, 2027 (UTC)</td>
+<td>Last day of security support for 12.0.x and 11.5.x.</td>
+</tr>
+<tr>
+<td>Week of October 25, 2027 (UTC)</td>
+<td>Drupal 12.2.0-alpha1 and 11.7.0-alpha1 released.</td>
+</tr>
+<tr>
+<td>Week of November 8, 2027 (UTC)</td>
+<td>Drupal 12.2.0-beta1 and 11.7.0-beta1 released.</td>
+</tr>
+<tr>
+<td>Week of November 22, 2027 (UTC)</td>
+<td>Drupal 12.2.0-rc1 and 11.7.0-rc1 released.</td>
+</tr>
+<tr>
+<td>Week of December 6, 2027 (UTC)</td>
+<td>Drupal 12.2.0 and 11.7.0 released.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="major-eol"><a class="toc-anchor" title="Permalink to this headline" href="#major-eol"></a>End-of-life dates for major versions</h3>
+<p>Each major version is supported for between 4 and 4.5 years. The major reaches its end of life in early December of the fourth year after its release, on the normal core release window. No new releases of the major version will be made after the given date.</p>
+<p>Drupal 10.6.x was the last minor version of Drupal 10. Drupal 11.7.x will be the last minor version of Drupal 7.</p>
+<table>
+<thead>
+<tr>
+<th>Major version</th>
+<th>Release date</th>
+<th>End-of-life date</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Drupal 10</td>
+<td>December 15, 2022</td>
+<td>December 11, 2026</td>
+</tr>
+<tr>
+<td>Drupal 11</td>
+<td>August 2, 2024</td>
+<td>Early December 2028</td>
+</tr>
+<tr>
+<td>Drupal 12</td>
+<td>December 9, 2026</td>
+<td>Early December 2030</td>
+</tr>
+</tbody>
+</table>
+<h2 id="s-past-milestones"><a class="toc-anchor" title="Permalink to this headline" href="#s-past-milestones"></a>Past milestones</h2>
+<table>
+<tbody>
+<tr>
+<td>November 19, 2015</td>
+<td>Drupal 8.0.0 released.</td>
+</tr>
+<tr>
+<td>February 24, 2016</td>
+<td>End-of-life for Drupal 6.</td>
+</tr>
+<tr>
+<td>June 3, 2020</td>
+<td>Drupal 9.0.0 and 8.9.0 released.</td>
+</tr>
+<tr>
+<td>November 17, 2021</td>
+<td>End of life for Drupal 8.</td>
+</tr>
+<tr>
+<td>December 15, 2022</td>
+<td>Drupal 10.0.0 and 9.5.0 released.</td>
+</tr>
+<tr>
+<td>November 1, 2023</td>
+<td>End of life for Drupal 9.</td>
+</tr>
+<tr>
+<td>August 2, 2024</td>
+<td>Drupal 11.0.0 and 10.3.0 released.</td>
+</tr>
+<tr>
+<td>January 5, 2025</td>
+<td>End of life for Drupal 7. (Check out the <a href="https://www.drupal.org/about/drupal-7/d7eol">Drupal 7 end of life resource center</a> for migration and long term support options.)</td>
+</tr>
+</tbody>
+</table>
+</div></div></div>  </div>
+
+  
+  </div>
+<div class="panel-separator"></div><div class="panel-pane pane-views-panes pane-documentation-related-content-related-content-pane"  id="related-content" >
+  
+        <h2 class="pane-title">
+      Related Content    </h2>
+    
+  
+  <div class="pane-content">
+    <div class="view view-documentation-related-content view-id-documentation_related_content view-display-id-related_content_pane view-dom-id-7d9792a10b8afdc45237bcb8f2fca367">
+        
+  
+  
+      <div class="view-content">
+        <div>
+    <div id="node-3357384" class="node node-documentation node-content-3357384 clearfix">
+
+  
+        <h2><a href="/about/core/policies/core-release-cycles/release-process-overview">Release process overview</a></h2>
+    
+  
+  <div class="content">
+    <div class="field field-name-field-summary field-type-text field-label-hidden"><div class="field-items"><div class="field-item even">High-level policy overview for the Drupal core release process.</div></div></div>  </div>
+
+  
+
+</div>
+
+  </div>
+    </div>
+  
+  
+  
+  
+  
+  
+</div>  </div>
+
+  
+  </div>
+        </div>
+      </div>
+      <div class="column-content-region bottom-right-content column panel-panel">
+        <div class="column-content-region-inner bottom-right-content-inner column-inner panel-panel-inner">
+          <div class="panel-pane pane-views-panes pane-documentation-help-improve-pane"  id="help-improve-this-page" >
+  
+        <h2 class="pane-title">
+      Help improve this page    </h2>
+    
+  
+  <div class="pane-content">
+    <div class="view view-documentation-help view-id-documentation_help view-display-id-improve_pane view-dom-id-1e4e3fdda1481ef5ebacb3fda54a5c65">
+        
+  
+  
+      <div class="view-content">
+        <div class="views-row views-row-1 views-row-odd views-row-first views-row-last">
+      
+  <span class="views-field views-field-field-documentation-status">    <strong class="views-label views-label-field-documentation-status">Page status: </strong>    <span class="field-content">No known problems</span>  </span>  
+  <div class="views-field views-field-nothing">        <span class="field-content"><br /><strong>You can:</strong><br />
+<ul>
+<li>Log in, click <a href="/node/2383987/edit">Edit</a>, and edit this page</li>
+<li>Log in, click <a href="/node/2383987/discuss">Discuss</a>, update the Page status value, and suggest an improvement</li>
+<li>Log in and <a href="/node/add/project-issue/documentation?title=Suggestion%20for%3A%20%282383987%29%20Drupal%20core%20release%20schedule">create a Documentation issue</a> with your suggestion</li>
+</ul></span>  </div>  </div>
+    </div>
+  
+  
+  
+  
+  
+  
+</div>  </div>
+
+  
+  </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer clearfix panel-panel">
+    <div class="container-inner footer-inner panel-panel-inner">
+          </div>
+  </div>
+
+</div><!-- /.sutro -->
+</div>
+  </div>
+  </div>
+</div>
+  </div>
+        </div>
+              </div> <!-- /#content -->
+
+    </div> <!-- /#column-left -->
+
+      </div> <!-- /#page -->
+
+  <div id="footer" role="contentinfo">
+            <div class="region region-footer">
+    <div id="block-drupalorg-documentation-license" class="block block-drupalorg">
+<div class="block-inner">
+    
+  <div class="content">
+    Drupal’s online documentation is © 2000-2026 by the individual contributors and can be used in accordance with the <a href="/terms">Creative Commons License, Attribution-ShareAlike 2.0</a>. PHP code is distributed under the <a href="https://www.gnu.org/licenses/old-licenses/gpl-2.0.html">GNU General Public License</a>.  </div>
+  </div>
+</div>
+<div id="block-drupalorg-crosssite-infra-partner" class="block block-drupalorg-crosssite">
+<div class="block-inner">
+    
+  <div class="content">
+    <a href="https://www.tag1.com/?utm_source=DA&utm_medium=referral&utm_campaign=drupal-org-footer" >Infrastructure management for Drupal.org provided by <img src="/sites/all/modules/drupalorg/drupalorg/images/tag1-w.svg" alt="Tag1 logo" ></a>  </div>
+  </div>
+</div>
+<div id="block-drupalorg-crosssite-drupalorg-footer" class="block block-drupalorg-crosssite">
+<div class="block-inner">
+    
+  <div class="content">
+    <h4 class="element-invisible">News items</h4><ul class="drupal-news"><li class="0 first"><a href="https://www.drupal.org/news">News</a></li>
+<li class="1"><a href="https://www.drupal.org/planet" title="News from Drupal community members">Planet Drupal</a></li>
+<li class="2"><a href="https://www.drupal.org/about/media-kit/social-media" title="Drupal on social media">Social media</a></li>
+<li class="3"><a href="https://www.drupal.org/subscribe">Sign up for Drupal news</a></li>
+<li class="4 last"><a href="https://www.drupal.org/security" title="Announcements from the Drupal Security Team">Security advisories</a></li>
+</ul><h4 class="element-invisible">Our community</h4><ul class="community"><li class="0 first"><a href="https://www.drupal.org/community">Community</a></li>
+<li class="1"><span><a href="https://www.drupal.org/drupal-services" title="People and organizations offering Drupal services">Services</a>, <a href="https://www.drupal.org/training" title="People and organizations offering Drupal training">Training</a> & <a href="https://www.drupal.org/hosting" title="Organizations offering Drupal hosting">Hosting</a></span></li>
+<li class="2"><a href="https://www.drupal.org/community/contributor-guide">Contributor guide</a></li>
+<li class="3"><a href="https://groups.drupal.org/groups" title="groups.drupal.org">Groups &amp; meetups</a></li>
+<li class="4"><a href="https://events.drupal.org" title="Upcoming and past DrupalCons">DrupalCon</a></li>
+<li class="5 last"><a href="https://www.drupal.org/dcoc" title="Drupal code of conduct">Code of conduct</a></li>
+</ul><h4 class="element-invisible">Documentation</h4><ul class="get-started"><li class="0 first"><a href="https://www.drupal.org/documentation" title="Documentation for working with Drupal">Documentation</a></li>
+<li class="1"><a href="https://www.drupal.org/docs">Drupal Guide</a></li>
+<li class="2"><a href="https://www.drupal.org/docs/user_guide/en/index.html">Drupal User Guide</a></li>
+<li class="3"><a href="https://www.drupal.org/documentation/develop">Developer docs</a></li>
+<li class="4 last"><a href="https://api.drupal.org/" title="Drupal API reference">API.Drupal.org</a></li>
+</ul><h4 class="element-invisible">Drupal code base</h4><ul class="download-extend"><li class="0 first"><a href="https://www.drupal.org/download">Download &amp; Extend</a></li>
+<li class="1"><a href="https://www.drupal.org/project/drupal" title="Download the latest version of the Drupal software">Drupal core</a></li>
+<li class="2"><a href="https://www.drupal.org/project/project_module" title="Download add-on features and functionality">Modules</a></li>
+<li class="3"><a href="https://www.drupal.org/project/project_theme" title="Download pre-designed styles for Drupal">Themes</a></li>
+<li class="4 last"><a href="https://www.drupal.org/project/project_distribution" title="Download a pre-packaged Drupal site">Distributions</a></li>
+</ul><h4 class="element-invisible">Governance of community</h4><ul class="about"><li class="0 first"><a href="https://www.drupal.org/about">About</a></li>
+<li class="1"><a href="https://www.drupal.org/about/features/accessibility" title="Our committment to accessibility">Web accessibility</a></li>
+<li class="2"><a href="https://www.drupal.org/association" title="About the Drupal Association">Drupal Association</a></li>
+<li class="3"><a href="https://www.drupal.org/drupalorg" title="About Drupal.org">About Drupal.org</a></li>
+<li class="4"><a href="https://www.drupal.org/terms" title="Drupal.org terms of service">Terms of service</a></li>
+<li class="5 last"><a href="https://www.drupal.org/privacy" title="Drupal.org privacy policy">Privacy policy</a></li>
+</ul>  </div>
+  </div>
+</div>
+<div id="block-block-77" class="block block-block">
+<div class="block-inner">
+    
+  <div class="content">
+    <p>Drupal is a <a href="/about/trademark">registered trademark</a> of <a href="https://dri.es">Dries Buytaert</a>.</p>
+  </div>
+  </div>
+</div>
+  </div>
+      </div>
+  <script type="text/javascript" src="/files/advagg_js/js__B0FBwiP97ZnD38IFraZus4upS4KVkMXI3ou0fJ2ZXGA__pPDESRJz9GHsxqQIwQ_V8xnFYEH5jipG2eicsfrdWCs__GQCOG_5X4JdBg8xqE6I_5UauRcuiOOxRN8X0bCH_ZVg.js" defer="defer"></script>
+
+<!--[if lte IE 9]>
+<script type="text/javascript" src="/files/advagg_js/js__79M6UrZjAw3oNGnUjsWip12JsvnUZmJGA3h9LI0kuzE__J0sbXAJNry2-C_ZL2xd0RdVuzwTLvwN-UisIv5RNCvU__GQCOG_5X4JdBg8xqE6I_5UauRcuiOOxRN8X0bCH_ZVg.js#ie9-" onload="if(jQuery.isFunction(jQuery.holdReady)){jQuery.holdReady(true);}"></script>
+<![endif]-->
+
+<!--[if gt IE 9]>
+<script type="text/javascript" src="/files/advagg_js/js__79M6UrZjAw3oNGnUjsWip12JsvnUZmJGA3h9LI0kuzE__J0sbXAJNry2-C_ZL2xd0RdVuzwTLvwN-UisIv5RNCvU__GQCOG_5X4JdBg8xqE6I_5UauRcuiOOxRN8X0bCH_ZVg.js#ie10+" defer="defer" onload="if(jQuery.isFunction(jQuery.holdReady)){jQuery.holdReady(true);}"></script>
+<![endif]-->
+
+<!--[if !IE]><!-->
+<script type="text/javascript" src="/files/advagg_js/js__79M6UrZjAw3oNGnUjsWip12JsvnUZmJGA3h9LI0kuzE__J0sbXAJNry2-C_ZL2xd0RdVuzwTLvwN-UisIv5RNCvU__GQCOG_5X4JdBg8xqE6I_5UauRcuiOOxRN8X0bCH_ZVg.js" defer="defer" onload="if(jQuery.isFunction(jQuery.holdReady)){jQuery.holdReady(true);}"></script>
+<!--<![endif]-->
+<script type="text/javascript" src="/files/advagg_js/js__pqoYaVR8NVhof-vNXe50j2TKhFv__IihVag_h4G6kus__B4mbn4wICLQjWm1m3-z1kw8F1FtP0cDAHKp00Xy_-88__GQCOG_5X4JdBg8xqE6I_5UauRcuiOOxRN8X0bCH_ZVg.js" defer="defer"></script>
+<script type="text/javascript" src="/files/advagg_js/js__H5AFmq1RrXKsrazzPq_xPQPy4K0wUKqecPjczzRiTgQ__wor4r9P8YTtQ7p6fbywTetZ47Z_orumIfrrhgxrpLus__GQCOG_5X4JdBg8xqE6I_5UauRcuiOOxRN8X0bCH_ZVg.js" defer="defer" onload="
+function advagg_mod_1() {
+  // Count how many times this function is called.
+  advagg_mod_1.count = ++advagg_mod_1.count || 1;
+  try {
+    if (advagg_mod_1.count <= 40) {
+      init_drupal_core_settings();
+
+      // Set this to 100 so that this function only runs once.
+      advagg_mod_1.count = 100;
+    }
+  }
+  catch(e) {
+    if (advagg_mod_1.count >= 40) {
+      // Throw the exception if this still fails after running 40 times.
+      throw e;
+    }
+    else {
+      // Try again in 1 ms.
+      window.setTimeout(advagg_mod_1, 1);
+    }
+  }
+}
+function advagg_mod_1_check() {
+  if (window.init_drupal_core_settings && window.jQuery && window.Drupal) {
+    advagg_mod_1();
+  }
+  else {
+    window.setTimeout(advagg_mod_1_check, 1);
+  }
+}
+advagg_mod_1_check();"></script>
+<script type="text/javascript" src="/files/advagg_js/js__Oc0wwB7MVRfxtYw6EQM7d9sXj9PAQePoWSzQJ0uTk6c__iXqOGoaPhZHCPEspUr5BC8BwOx5P8B11xv7VOhoUii8__GQCOG_5X4JdBg8xqE6I_5UauRcuiOOxRN8X0bCH_ZVg.js" defer="defer"></script>
+<script type="text/javascript" src="/files/advagg_js/js__FabcJ6qluktliDejymsuV-FqaN_HyMKGe93c2rO9Ky0__el1ZLGkKneOoCS6OWa01WHuIEsTsXZ46MRLCF390Fbw__GQCOG_5X4JdBg8xqE6I_5UauRcuiOOxRN8X0bCH_ZVg.js" defer="defer"></script>
+<script type="text/javascript" src="/files/advagg_js/js__YT6D1B_BKxvm6JCH_t9sZNI5L6yITa_DlU5QcSlOkAU__OXobH7d1IP1o3WABlniIrU_-pcJacVSIPUv9bpD-6pQ__GQCOG_5X4JdBg8xqE6I_5UauRcuiOOxRN8X0bCH_ZVg.js" defer="defer"></script>
+<script type="text/javascript" src="/files/advagg_js/js__06Uejkt2sN1AJAk3QcRQG9yrq-jCjZth0s-OymGOkVE__PYcTp7w1kQiorShjZof15sCaw_MRBOMJUwm2LrxqSiI__GQCOG_5X4JdBg8xqE6I_5UauRcuiOOxRN8X0bCH_ZVg.js" defer="defer"></script>
+<script type="text/javascript" src="/files/advagg_js/js__pLKQd4r7OrHglE7Qkqw53K2UXCqQdhqQ9v0cz7hMCQY__OErfYuQdGbFHcCoLoUW_ESSvaumApNojzjJit8-2xcw__GQCOG_5X4JdBg8xqE6I_5UauRcuiOOxRN8X0bCH_ZVg.js" defer="defer"></script>
+<script type="text/javascript" src="/files/advagg_js/js__hHUWFbMAa11eJtx5V0ym9o0YBsB1udk34qUT5wr1ihI__vSxsxbzmzuz4XPh--CL1BBciQpEQ_m8FfdQINCOAg14__GQCOG_5X4JdBg8xqE6I_5UauRcuiOOxRN8X0bCH_ZVg.js" defer="defer"></script>
+<script type="text/javascript">
+<!--//--><![CDATA[//><!--
+function init_drupal_core_settings() {jQuery.extend(Drupal.settings,{"basePath":"\/","pathPrefix":"","setHasJsCookie":0,"ajaxPageState":{"theme":"bluecheese","theme_token":"7tohR8vaRLGcUkorNjPzmUnjFv62vxfSrIhg0xe2CO4"},"drupalorgGitlab":{"gitlab_base_url":"https:\/\/git.drupalcode.org","base_url":"https:\/\/classic.drupal.org"},"better_exposed_filters":{"views":{"documentation_help":{"displays":{"improve_pane":{"filters":[]}}},"documentation_related_content":{"displays":{"related_content_pane":{"filters":[]}}},"drupalorg_issue_relations_blocks":{"displays":{"block_parent_issue":{"filters":[]},"block_related_issues":{"filters":[]}}}}},"urlIsAjaxTrusted":{"\/about\/core\/policies\/core-release-cycles\/schedule":true},"drupalorgCrosssiteConsentNeeded":true,"ogContext":{"groupType":"node","gid":"3175357"}}); 
+if(jQuery.isFunction(jQuery.holdReady)){jQuery.holdReady(false);}} if(window.jQuery && window.Drupal){init_drupal_core_settings();}
+//--><!]]>
+</script>
+<script type="text/javascript" src="/files/advagg_js/js__2k0CJ3KAQNFTFab3y6ZvNtxs3HLons0Brq7VwvPSkKo__sQv8imhcZRev08LnyQ7OzwuHrZ3Jdwo5NmznAARX0ig__GQCOG_5X4JdBg8xqE6I_5UauRcuiOOxRN8X0bCH_ZVg.js" defer="defer"></script>
+<script type="text/javascript" src="/files/advagg_js/js__vj0LjvNwl-3K1P9LGT4BGuXCZcAovYsVlVmoJN3TMRg__J5VfNt0zvFqdwU_mGP8B0k0hD0AkEczVPmjbG_NWpEQ__GQCOG_5X4JdBg8xqE6I_5UauRcuiOOxRN8X0bCH_ZVg.js" defer="defer"></script>
+</body>
+</html>

@@ -4,6 +4,7 @@ import { test } from "node:test";
 import { Ajv2020 } from "ajv/dist/2020.js";
 import { lookupProduct } from "../../src/lookup.js";
 import { releaseHistoryFor, type ReleaseHistoryLine } from "../../src/release-history.js";
+import { releaseLineFromVers } from "../../src/rule-versions.js";
 import { defaultRuleFiles } from "../../src/rule-lint.js";
 import { isComponentRule, validateRegistryV2 } from "../../src/registry.js";
 import { buildHistoryLines, mapCoveredProducts } from "../../tools/importers/release-history.js";
@@ -26,6 +27,7 @@ test("the history table validates and covers the reviewed catalog overlap", asyn
     json("tools/coverage/endoflife-products.json"),
     json("registry/aliases.json").aliases,
     rules,
+    json("tools/importers/release-history-sources.json"),
   );
   for (const product of dataset.products) {
     assert.deepEqual(product.purls, mapped.get(product.id), product.id);
@@ -45,6 +47,14 @@ test("stable versions sort numerically and keep distinct major and minor lines",
     { id: "1.10", first: "1.10.3", latest: "1.10.11" },
     { id: "2.x", first: "2.0.1", latest: "2.1.0" },
   ]);
+});
+
+test("release line IDs preserve calendar channels and recognize stable-tagged Godot ranges", () => {
+  assert.equal(buildHistoryLines(["25.05"], undefined, "year-month")[0]?.id, "25.05");
+  assert.equal(releaseLineFromVers("vers:intdot/>=25.05|<25.6", true)?.id, "25.05");
+  assert.equal(releaseLineFromVers("vers:semver/>=4.0.0-stable|<4.1.0-0", true)?.id, "4.0");
+  assert.equal(releaseLineFromVers("vers:semver/>=4.0.0-rc.1|<4.1.0-0", true), undefined);
+  assert.equal(releaseLineFromVers("vers:semver/>=10.11.0|<10.12.0-0"), undefined);
 });
 
 test("lookup adds publication metadata without adding a lifecycle finding", async () => {
