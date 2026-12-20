@@ -19,6 +19,7 @@
     "provider": "anthropic",
     "model": "claude-haiku-4-5-20251001",
     "cutoff": "2025-02",
+    "trainingCutoff": "2025-07",
     "cutoffSource": "https://platform.claude.com/docs/en/models/haiku-4-5/overview",
     "inputUsdPerMillion": 1,
     "outputUsdPerMillion": 5
@@ -27,6 +28,7 @@
     "provider": "anthropic",
     "model": "claude-sonnet-4-6",
     "cutoff": "2025-08",
+    "trainingCutoff": "2026-01",
     "cutoffSource": "https://platform.claude.com/docs/en/models/sonnet-4-6/overview",
     "inputUsdPerMillion": 3,
     "outputUsdPerMillion": 15
