@@ -116,6 +116,10 @@
           "name": "claude-haiku-4-5-20251001"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Claude API model deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2024-09-04"
       },
@@ -232,6 +236,10 @@
           "name": "claude-haiku-4-5-20251001"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Claude API model deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2024-09-04"
       },
@@ -348,6 +356,10 @@
           "name": "claude-haiku-4-5-20251001"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Claude API model deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2024-09-04"
       },
@@ -464,6 +476,10 @@
           "name": "claude-haiku-4-5-20251001"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Claude API model deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2024-09-04"
       },
@@ -580,6 +596,10 @@
           "name": "claude-opus-4-8"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Claude API model deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-01-21"
       },
@@ -696,6 +716,10 @@
           "name": "claude-opus-4-8"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Claude API model deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-01-21"
       },
@@ -812,6 +836,10 @@
           "name": "claude-haiku-4-5-20251001"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Claude API model deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-12-19"
       },
@@ -928,6 +956,10 @@
           "name": "claude-sonnet-5-5"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Claude API model deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-08-13"
       },
@@ -1044,6 +1076,10 @@
           "name": "claude-sonnet-5-5"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Claude API model deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-08-13"
       },
@@ -1160,6 +1196,10 @@
           "name": "claude-sonnet-5-5"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Claude API model deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-10-28"
       },
@@ -1276,6 +1316,10 @@
           "name": "claude-haiku-4-5-20251001"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Claude API model deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-02-19"
       },
@@ -1392,6 +1436,10 @@
           "name": "claude-opus-4-8"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Claude API model deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-06-30"
       },
@@ -1508,6 +1556,10 @@
           "name": "claude-sonnet-5-5"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Claude API model deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-01-21"
       },
@@ -1624,6 +1676,10 @@
           "name": "claude-haiku-4-5-20251001"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Claude API model deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2024-09-04"
       },
@@ -1740,6 +1796,10 @@
           "name": "claude-haiku-4-5-20251001"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Claude API model deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2024-09-04"
       },
@@ -1856,6 +1916,10 @@
           "name": "claude-haiku-4-5-20251001"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Claude API model deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2024-09-04"
       },
@@ -1956,6 +2020,19 @@
             "tool": "ebb-gates-authority@15"
           }
         ]
+      },
+      "noDeadline": {
+        "reason": "vendor-states-no-date",
+        "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md",
+        "checkedAt": "2026-12-20"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://platform.claude.com/docs/en/about-claude/model-deprecations.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Claude API model deprecations is the serving provider's lifecycle notice for this model scope."
       },
       "x-model-notice": {
         "announcedAt": "2026-06-09"
@@ -2073,6 +2150,10 @@
           "name": "claude-opus-4-8"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Claude API model deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-06-05"
       },
@@ -2189,6 +2270,10 @@
           "name": "claude-opus-4-8"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Claude API model deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-14"
       },
@@ -2305,6 +2390,10 @@
           "name": "claude-opus-5-5"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Claude API model deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-11-23"
       },
@@ -2421,6 +2510,10 @@
           "name": "claude-opus-5-5"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Claude API model deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-11-23",
         "aliasOf": "pkg:generic/anthropic-api/claude-opus-4-5-20251101"
@@ -2538,6 +2631,10 @@
           "name": "claude-sonnet-5-5"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Claude API model deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-14"
       },
@@ -2654,6 +2751,10 @@
           "name": "claude-sonnet-5-5"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Claude API model deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-09-30"
       },
@@ -2770,6 +2871,10 @@
           "name": "claude-sonnet-5-5"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Claude API model deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-09-30",
         "aliasOf": "pkg:generic/anthropic-api/claude-sonnet-4-5-20250929"

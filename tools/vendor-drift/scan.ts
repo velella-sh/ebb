@@ -71,6 +71,7 @@ export function modelNoticeChanges(
       rule.estimated !== draft.estimated ||
       !isDeepStrictEqual(rule.replacements, draft.replacements) ||
       !isDeepStrictEqual(rule.noSuccessor, draft.noSuccessor) ||
+      rule.noDeadline?.reason !== draft.noDeadline?.reason ||
       !isDeepStrictEqual(rule["x-model-notice"], draft["x-model-notice"])
     ) {
       errors.push(`Changed model notice: ${draft.id}`);

@@ -116,6 +116,10 @@
           "name": "gemini-embedding-2"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -229,6 +233,10 @@
           "name": "gemini-embedding-2"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -342,6 +350,10 @@
           "name": "gemini-3.6-flash"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -455,6 +467,10 @@
           "name": "gemini-3.1-flash-lite"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -568,6 +584,10 @@
           "name": "gemini-3.1-flash-lite"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -681,6 +701,10 @@
           "name": "gemini-3.1-flash-lite"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -794,6 +818,10 @@
           "name": "gemini-3.1-flash-lite"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -907,6 +935,10 @@
           "name": "gemini-4-live"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -1020,6 +1052,10 @@
           "name": "gemini-nano-banana-3"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -1133,6 +1169,10 @@
           "name": "gemini-3.6-flash"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -1246,6 +1286,10 @@
           "name": "gemini-3.8-flash"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -1359,6 +1403,10 @@
           "name": "gemini-nano-banana-3"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -1473,6 +1521,10 @@
           "name": "gemini-3.1-flash-lite-image"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -1586,6 +1638,10 @@
           "name": "gemini-3.1-flash-lite"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -1700,6 +1756,10 @@
           "name": "gemini-live-1"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -1813,6 +1873,10 @@
           "name": "gemini-3.6-flash"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -1926,6 +1990,10 @@
           "name": "gemini-3.5-flash-lite"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -2045,6 +2113,10 @@
           "name": "gemini-3.8-flash-lite-tts"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -2144,6 +2216,11 @@
           }
         ]
       },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://aistudio.google.com/docs/deprecations.md",
+        "checkedAt": "2026-12-20"
+      },
       "replacements": [
         {
           "purl": "pkg:generic/gemini-api/gemini-3.5-flash-lite",
@@ -2151,6 +2228,10 @@
           "name": "gemini-3.5-flash-lite"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -2264,6 +2345,10 @@
           "name": "gemini-3.8-flash"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -2377,6 +2462,10 @@
           "name": "gemini-3.8-flash"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -2490,6 +2579,10 @@
           "name": "gemini-3.8-flash"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -2609,6 +2702,10 @@
           "name": "gemini-3.8-flash-lite-tts"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -2708,6 +2805,11 @@
           }
         ]
       },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://aistudio.google.com/docs/deprecations.md",
+        "checkedAt": "2026-12-20"
+      },
       "replacements": [
         {
           "purl": "pkg:generic/gemini-api/gemini-3.8-flash",
@@ -2715,6 +2817,10 @@
           "name": "gemini-3.8-flash"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -2828,6 +2934,10 @@
           "name": "gemini-3-pro-image"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -2941,6 +3051,10 @@
           "name": "gemini-3.1-pro-preview"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -3054,6 +3168,10 @@
           "name": "gemini-nano-banana-3"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -3167,6 +3285,10 @@
           "name": "gemini-3.1-flash-lite"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -3281,6 +3403,10 @@
           "name": "gemini-3.5-flash-lite"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -3400,6 +3526,10 @@
           "name": "gemini-3.8-flash-lite-tts"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -3499,6 +3629,11 @@
           }
         ]
       },
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://aistudio.google.com/docs/deprecations.md",
+        "checkedAt": "2026-12-20"
+      },
       "replacements": [
         {
           "purl": "pkg:generic/gemini-api/gemini-4-carbon",
@@ -3506,6 +3641,10 @@
           "name": "gemini-4-carbon"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -3620,6 +3759,10 @@
           "name": "gemini-embedding-2"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -3733,6 +3876,10 @@
           "name": "gemini-embedding-2"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -3846,6 +3993,10 @@
           "name": "gemini-embedding-2"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -3959,6 +4110,10 @@
           "name": "gemini-embedding-2"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -4072,6 +4227,10 @@
           "name": "gemini-4-live"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -4185,6 +4344,10 @@
           "name": "gemini-omni-1.2-flash"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -4298,6 +4461,10 @@
           "name": "gemini-omni-1.2-flash"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -4411,6 +4578,10 @@
           "name": "gemini-robotics-er-2-preview"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -4524,6 +4695,10 @@
           "name": "gemini-robotics-er-2-preview"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -4637,6 +4812,10 @@
           "name": "gemini-nano-banana-3"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -4750,6 +4929,10 @@
           "name": "gemini-nano-banana-3"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -4863,6 +5046,10 @@
           "name": "gemini-nano-banana-3"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -4976,6 +5163,10 @@
           "name": "gemini-nano-banana-3"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -5089,6 +5280,10 @@
           "name": "gemini-nano-banana-3"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -5202,6 +5397,10 @@
           "name": "gemini-nano-banana-3"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -5325,6 +5524,10 @@
           "name": "lyria-3-clip-preview"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -5438,6 +5641,10 @@
           "name": "gemini-embedding-2"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -5551,6 +5758,10 @@
           "name": "gemini-omni-1.2-flash"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -5664,6 +5875,10 @@
           "name": "gemini-omni-1.2-flash"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -5777,6 +5992,10 @@
           "name": "gemini-omni-1.2-flash"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -5890,6 +6109,10 @@
           "name": "gemini-omni-1.2-flash"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -6003,6 +6226,10 @@
           "name": "gemini-omni-1.2-flash"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -6116,6 +6343,10 @@
           "name": "gemini-omni-1.2-flash"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -6229,6 +6460,10 @@
           "name": "gemini-omni-1.2-flash"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     },
     {
@@ -6342,6 +6577,10 @@
           "name": "gemini-omni-1.2-flash"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Gemini API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "confidence": "confirmed"
     }
   ]

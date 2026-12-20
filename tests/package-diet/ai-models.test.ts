@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { copyFileSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { test } from "node:test";
@@ -22,12 +22,11 @@ test("installed Ebb resolves model shutdowns, successors, and regional calendars
   const installed = "node_modules/@velella/ebb";
   const bin = `${installed}/dist/src/bin.js`;
   const cli = (...args: string[]) => execFileSync(process.execPath, [bin, ...args], cwd);
-  copyFileSync("conformance/fixtures/ai-models/vectors.json", join(temp, "vectors.json"));
   cli(
     "conformance",
     "consumer",
     "--vectors",
-    "vectors.json",
+    `${installed}/conformance/fixtures/ai-models/vectors.json`,
     "--report",
     "report.json",
     "--",

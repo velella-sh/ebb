@@ -204,7 +204,9 @@ function modelClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>
     !sameClaim(rule, draft) ||
     rule.estimated !== draft.estimated ||
     !isDeepStrictEqual(rule["x-model-notice"], draft["x-model-notice"]) ||
-    !isDeepStrictEqual(rule.noSuccessor, draft.noSuccessor)
+    !isDeepStrictEqual(rule.noSuccessor, draft.noSuccessor) ||
+    rule.noDeadline?.reason !== draft.noDeadline?.reason ||
+    rule.noDeadline?.source !== draft.noDeadline?.source
   )
     return;
   return { capture, draft };

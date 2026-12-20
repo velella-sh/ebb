@@ -27,7 +27,6 @@ type Notice = {
   successors?: string[];
   region?: string;
   aliasOf?: string;
-  noSuccessor?: true;
   requiresPro?: true;
 };
 
@@ -63,7 +62,6 @@ function openaiNotices(body: string): Notice[] {
       if (!/^`[^`]+`(?:, `[^`]+`)*(?: \(including .*\)| Historical price .*)?$/u.test(affected)) continue;
       const successorCell = row.at(-2)!;
       const successors = codes(successorCell);
-      const noSuccessor = /^No (?:one-to-one )?replacement$/iu.test(successorCell);
       const requiresPro = successorCell.includes("`reasoning.mode: pro`");
       for (const model of codes(affected)) {
         notices.push({
@@ -72,7 +70,6 @@ function openaiNotices(body: string): Notice[] {
           deadline,
           announced,
           successors,
-          ...(noSuccessor && { noSuccessor: true }),
           ...(requiresPro && { requiresPro: true }),
         });
       }
@@ -206,11 +203,17 @@ export function modelDrafts(provider: ModelProvider, body: string, day: string) 
   const rules = new Map<string, DraftRule>();
   const disagreements = new Set<string>();
   const source = modelSources[provider];
-  for (const notice of readers[provider](body)) {
+  const notices = readers[provider](body);
+  const ended = new Set(
+    notices
+      .filter(({ event }) => event === "end-of-life" || event === "deprecated")
+      .map(({ model, region }) => modelPurl(provider, model, region)),
+  );
+  for (const notice of notices) {
     const { model, event, region, deadline, estimated, announced, aliasOf } = notice;
     const id = `ai-models.${provider}.${region ? `${region}.` : ""}${model.replaceAll(":", "-")}.${deadline ? "shutdown" : "deprecation"}`;
     const purl = modelPurl(provider, model, region);
-    const replacements: RegistryV2Rule["replacements"] = [...new Set(notice.successors ?? [])]
+    const candidates: NonNullable<RegistryV2Rule["replacements"]> = [...new Set(notice.successors ?? [])]
       .filter((target) => target !== model && target !== aliasOf)
       .map((name) => ({
         purl: modelPurl(provider, name, region),
@@ -218,6 +221,8 @@ export function modelDrafts(provider: ModelProvider, body: string, day: string) 
         name,
         ...(notice.requiresPro && { note: "Use reasoning.mode set to pro in the Responses API." }),
       }));
+    const replacements = candidates.filter(({ purl }) => !ended.has(purl));
+    const historicalSuccessors = candidates.filter(({ purl }) => ended.has(purl)).map(({ purl }) => purl);
     const summary =
       event === "deprecated"
         ? "The provider lists this model ID as deprecated."
@@ -235,16 +240,30 @@ export function modelDrafts(provider: ModelProvider, body: string, day: string) 
       title: `${model}${region ? ` in ${region}` : ""} ${event === "deprecated" ? "deprecation" : "shutdown"}`,
       summary,
       severity: event === "end-of-life" ? "high" : "low",
-      ...(deadline && { deadline }),
+      ...(deadline
+        ? { deadline }
+        : {
+            noDeadline: {
+              reason: provider === "anthropic-api" ? "vendor-states-no-date" : "vendor-gives-no-date",
+              source: source.url,
+              checkedAt: day,
+            },
+          }),
+      singleSource: {
+        reason: "sole-publisher",
+        note: `${source.title} is the serving provider's lifecycle notice for this model scope.`,
+      },
       ...(estimated && { estimated }),
-      ...((announced || aliasOf) && {
+      ...((announced || aliasOf || historicalSuccessors.length) && {
         "x-model-notice": {
           ...(announced && { announcedAt: announced }),
           ...(aliasOf && { aliasOf: modelPurl(provider, aliasOf, region) }),
+          ...(historicalSuccessors.length && { historicalSuccessors }),
         },
       }),
-      ...(replacements.length && { replacements, replacement: replacements.map(({ name }) => name).join(" or ") }),
-      ...(notice.noSuccessor && { noSuccessor: { reason: "vendor-names-none", source: source.url } }),
+      ...(replacements.length
+        ? { replacements, replacement: replacements.map(({ name }) => name).join(" or ") }
+        : { noSuccessor: { reason: "vendor-names-none", source: source.url } }),
       sources: [{ ...source, accessedAt: day }],
     };
     const previous = rules.get(id);

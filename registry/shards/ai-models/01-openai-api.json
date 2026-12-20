@@ -14,7 +14,6 @@
       "title": "ada shutdown",
       "summary": "The provider lists this model ID as retired.",
       "severity": "high",
-      "replacement": "babbage-002",
       "deadline": "2024-01-04",
       "sources": [
         {
@@ -109,15 +108,19 @@
           }
         ]
       },
-      "replacements": [
-        {
-          "purl": "pkg:generic/openai-api/babbage-002",
-          "kind": "successor",
-          "name": "babbage-002"
-        }
-      ],
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developers.openai.com/api/docs/deprecations.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
-        "announcedAt": "2023-07-06"
+        "announcedAt": "2023-07-06",
+        "historicalSuccessors": [
+          "pkg:generic/openai-api/babbage-002"
+        ]
       },
       "confidence": "confirmed"
     },
@@ -232,6 +235,10 @@
           "name": "gpt-5.6-terra"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-09-26"
       },
@@ -246,7 +253,6 @@
       "title": "babbage shutdown",
       "summary": "The provider lists this model ID as retired.",
       "severity": "high",
-      "replacement": "babbage-002",
       "deadline": "2024-01-04",
       "sources": [
         {
@@ -341,15 +347,19 @@
           }
         ]
       },
-      "replacements": [
-        {
-          "purl": "pkg:generic/openai-api/babbage-002",
-          "kind": "successor",
-          "name": "babbage-002"
-        }
-      ],
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developers.openai.com/api/docs/deprecations.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
-        "announcedAt": "2023-07-06"
+        "announcedAt": "2023-07-06",
+        "historicalSuccessors": [
+          "pkg:generic/openai-api/babbage-002"
+        ]
       },
       "confidence": "confirmed"
     },
@@ -362,7 +372,6 @@
       "title": "chatgpt-4o-latest shutdown",
       "summary": "The provider lists this model ID as retired.",
       "severity": "high",
-      "replacement": "gpt-5.1-chat-latest",
       "deadline": "2026-02-17",
       "sources": [
         {
@@ -457,15 +466,19 @@
           }
         ]
       },
-      "replacements": [
-        {
-          "purl": "pkg:generic/openai-api/gpt-5.1-chat-latest",
-          "kind": "successor",
-          "name": "gpt-5.1-chat-latest"
-        }
-      ],
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developers.openai.com/api/docs/deprecations.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
-        "announcedAt": "2025-11-18"
+        "announcedAt": "2025-11-18",
+        "historicalSuccessors": [
+          "pkg:generic/openai-api/gpt-5.1-chat-latest"
+        ]
       },
       "confidence": "confirmed"
     },
@@ -585,6 +598,10 @@
           "name": "gpt-image-2.6-flare"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-06-02"
       },
@@ -701,6 +718,10 @@
           "name": "gpt-4o"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2023-03-20"
       },
@@ -817,6 +838,10 @@
           "name": "gpt-4o"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2023-03-20"
       },
@@ -933,6 +958,10 @@
           "name": "gpt-4o"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2023-03-20"
       },
@@ -1049,6 +1078,10 @@
           "name": "gpt-4o"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2023-07-06"
       },
@@ -1165,6 +1198,10 @@
           "name": "text-embedding-3-small"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2023-07-06"
       },
@@ -1281,6 +1318,10 @@
           "name": "text-embedding-3-small"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2023-07-06"
       },
@@ -1397,6 +1438,10 @@
           "name": "text-embedding-3-small"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2023-07-06"
       },
@@ -1513,6 +1558,10 @@
           "name": "text-embedding-3-small"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2023-07-06"
       },
@@ -1629,6 +1678,10 @@
           "name": "gpt-5-codex-mini"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-11-17"
       },
@@ -1745,6 +1798,10 @@
           "name": "gpt-5.6-terra"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -1861,6 +1918,10 @@
           "name": "gpt-5.6-terra"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -1875,7 +1936,6 @@
       "title": "curie shutdown",
       "summary": "The provider lists this model ID as retired.",
       "severity": "high",
-      "replacement": "davinci-002",
       "deadline": "2024-01-04",
       "sources": [
         {
@@ -1970,15 +2030,19 @@
           }
         ]
       },
-      "replacements": [
-        {
-          "purl": "pkg:generic/openai-api/davinci-002",
-          "kind": "successor",
-          "name": "davinci-002"
-        }
-      ],
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developers.openai.com/api/docs/deprecations.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
-        "announcedAt": "2023-07-06"
+        "announcedAt": "2023-07-06",
+        "historicalSuccessors": [
+          "pkg:generic/openai-api/davinci-002"
+        ]
       },
       "confidence": "confirmed"
     },
@@ -2084,6 +2148,14 @@
             "tool": "ebb-gates-authority@15"
           }
         ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developers.openai.com/api/docs/deprecations.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
       },
       "x-model-notice": {
         "announcedAt": "2025-11-14"
@@ -2192,6 +2264,14 @@
             "tool": "ebb-gates-authority@15"
           }
         ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developers.openai.com/api/docs/deprecations.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
       },
       "x-model-notice": {
         "announcedAt": "2025-11-14"
@@ -2309,6 +2389,10 @@
           "name": "gpt-5.6-terra"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-09-26"
       },
@@ -2323,7 +2407,6 @@
       "title": "davinci shutdown",
       "summary": "The provider lists this model ID as retired.",
       "severity": "high",
-      "replacement": "davinci-002",
       "deadline": "2024-01-04",
       "sources": [
         {
@@ -2418,15 +2501,19 @@
           }
         ]
       },
-      "replacements": [
-        {
-          "purl": "pkg:generic/openai-api/davinci-002",
-          "kind": "successor",
-          "name": "davinci-002"
-        }
-      ],
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developers.openai.com/api/docs/deprecations.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
-        "announcedAt": "2023-07-06"
+        "announcedAt": "2023-07-06",
+        "historicalSuccessors": [
+          "pkg:generic/openai-api/davinci-002"
+        ]
       },
       "confidence": "confirmed"
     },
@@ -2541,6 +2628,10 @@
           "name": "gpt-5.6-terra"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -2657,6 +2748,10 @@
           "name": "gpt-5.6-terra"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -2671,7 +2766,6 @@
       "title": "gpt-3.5-turbo-0301 shutdown",
       "summary": "The provider lists this model ID as retired.",
       "severity": "high",
-      "replacement": "gpt-3.5-turbo",
       "deadline": "2024-09-13",
       "sources": [
         {
@@ -2766,15 +2860,19 @@
           }
         ]
       },
-      "replacements": [
-        {
-          "purl": "pkg:generic/openai-api/gpt-3.5-turbo",
-          "kind": "successor",
-          "name": "gpt-3.5-turbo"
-        }
-      ],
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developers.openai.com/api/docs/deprecations.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
-        "announcedAt": "2023-06-13"
+        "announcedAt": "2023-06-13",
+        "historicalSuccessors": [
+          "pkg:generic/openai-api/gpt-3.5-turbo"
+        ]
       },
       "confidence": "confirmed"
     },
@@ -2787,7 +2885,6 @@
       "title": "gpt-3.5-turbo-0613 shutdown",
       "summary": "The provider lists this model ID as retired.",
       "severity": "high",
-      "replacement": "gpt-3.5-turbo",
       "deadline": "2024-09-13",
       "sources": [
         {
@@ -2882,15 +2979,19 @@
           }
         ]
       },
-      "replacements": [
-        {
-          "purl": "pkg:generic/openai-api/gpt-3.5-turbo",
-          "kind": "successor",
-          "name": "gpt-3.5-turbo"
-        }
-      ],
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developers.openai.com/api/docs/deprecations.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
-        "announcedAt": "2023-11-06"
+        "announcedAt": "2023-11-06",
+        "historicalSuccessors": [
+          "pkg:generic/openai-api/gpt-3.5-turbo"
+        ]
       },
       "confidence": "confirmed"
     },
@@ -3005,6 +3106,10 @@
           "name": "gpt-5.6-terra"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-09-26"
       },
@@ -3019,7 +3124,6 @@
       "title": "gpt-3.5-turbo-16k-0613 shutdown",
       "summary": "The provider lists this model ID as retired.",
       "severity": "high",
-      "replacement": "gpt-3.5-turbo",
       "deadline": "2024-09-13",
       "sources": [
         {
@@ -3114,15 +3218,19 @@
           }
         ]
       },
-      "replacements": [
-        {
-          "purl": "pkg:generic/openai-api/gpt-3.5-turbo",
-          "kind": "successor",
-          "name": "gpt-3.5-turbo"
-        }
-      ],
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developers.openai.com/api/docs/deprecations.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
-        "announcedAt": "2023-11-06"
+        "announcedAt": "2023-11-06",
+        "historicalSuccessors": [
+          "pkg:generic/openai-api/gpt-3.5-turbo"
+        ]
       },
       "confidence": "confirmed"
     },
@@ -3237,6 +3345,10 @@
           "name": "gpt-5.6-terra"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -3353,6 +3465,10 @@
           "name": "gpt-5.6-terra"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-09-26"
       },
@@ -3469,6 +3585,10 @@
           "name": "gpt-5.6-terra"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -3483,7 +3603,7 @@
       "title": "gpt-4-0125-preview shutdown",
       "summary": "The provider lists this model ID as retired.",
       "severity": "high",
-      "replacement": "gpt-5 or gpt-4.1",
+      "replacement": "gpt-4.1",
       "deadline": "2026-03-26",
       "sources": [
         {
@@ -3580,18 +3700,20 @@
       },
       "replacements": [
         {
-          "purl": "pkg:generic/openai-api/gpt-5",
-          "kind": "successor",
-          "name": "gpt-5"
-        },
-        {
           "purl": "pkg:generic/openai-api/gpt-4.1",
           "kind": "successor",
           "name": "gpt-4.1"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
-        "announcedAt": "2025-09-26"
+        "announcedAt": "2025-09-26",
+        "historicalSuccessors": [
+          "pkg:generic/openai-api/gpt-5"
+        ]
       },
       "confidence": "confirmed"
     },
@@ -3604,7 +3726,7 @@
       "title": "gpt-4-0314 shutdown",
       "summary": "The provider lists this model ID as retired.",
       "severity": "high",
-      "replacement": "gpt-5 or gpt-4.1",
+      "replacement": "gpt-4.1",
       "deadline": "2026-03-26",
       "sources": [
         {
@@ -3701,18 +3823,20 @@
       },
       "replacements": [
         {
-          "purl": "pkg:generic/openai-api/gpt-5",
-          "kind": "successor",
-          "name": "gpt-5"
-        },
-        {
           "purl": "pkg:generic/openai-api/gpt-4.1",
           "kind": "successor",
           "name": "gpt-4.1"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
-        "announcedAt": "2025-09-26"
+        "announcedAt": "2025-09-26",
+        "historicalSuccessors": [
+          "pkg:generic/openai-api/gpt-5"
+        ]
       },
       "confidence": "confirmed"
     },
@@ -3827,6 +3951,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -3943,6 +4071,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -4059,6 +4191,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -4175,6 +4311,10 @@
           "name": "gpt-4o"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2024-06-06"
       },
@@ -4291,6 +4431,10 @@
           "name": "gpt-4o"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2023-06-13"
       },
@@ -4407,6 +4551,10 @@
           "name": "gpt-4o"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2024-06-06"
       },
@@ -4523,6 +4671,10 @@
           "name": "gpt-4o"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2024-06-06"
       },
@@ -4639,6 +4791,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -4755,6 +4911,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -4871,6 +5031,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -4885,7 +5049,7 @@
       "title": "gpt-4-turbo-preview-completions shutdown",
       "summary": "The provider lists this model ID as retired.",
       "severity": "high",
-      "replacement": "gpt-5 or gpt-4.1",
+      "replacement": "gpt-4.1",
       "deadline": "2026-03-26",
       "sources": [
         {
@@ -4982,18 +5146,20 @@
       },
       "replacements": [
         {
-          "purl": "pkg:generic/openai-api/gpt-5",
-          "kind": "successor",
-          "name": "gpt-5"
-        },
-        {
           "purl": "pkg:generic/openai-api/gpt-4.1",
           "kind": "successor",
           "name": "gpt-4.1"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
-        "announcedAt": "2025-09-26"
+        "announcedAt": "2025-09-26",
+        "historicalSuccessors": [
+          "pkg:generic/openai-api/gpt-5"
+        ]
       },
       "confidence": "confirmed"
     },
@@ -5006,7 +5172,7 @@
       "title": "gpt-4-turbo-preview shutdown",
       "summary": "The provider lists this model ID as retired.",
       "severity": "high",
-      "replacement": "gpt-5 or gpt-4.1",
+      "replacement": "gpt-4.1",
       "deadline": "2026-03-26",
       "sources": [
         {
@@ -5103,18 +5269,20 @@
       },
       "replacements": [
         {
-          "purl": "pkg:generic/openai-api/gpt-5",
-          "kind": "successor",
-          "name": "gpt-5"
-        },
-        {
           "purl": "pkg:generic/openai-api/gpt-4.1",
           "kind": "successor",
           "name": "gpt-4.1"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
-        "announcedAt": "2025-09-26"
+        "announcedAt": "2025-09-26",
+        "historicalSuccessors": [
+          "pkg:generic/openai-api/gpt-5"
+        ]
       },
       "confidence": "confirmed"
     },
@@ -5229,6 +5397,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -5345,6 +5517,10 @@
           "name": "gpt-4o"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2024-06-06"
       },
@@ -5461,6 +5637,10 @@
           "name": "gpt-6-luna"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-10-14"
       },
@@ -5577,6 +5757,10 @@
           "name": "gpt-6-luna"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-10-14"
       },
@@ -5693,6 +5877,10 @@
           "name": "gpt-6-luna"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-10-14"
       },
@@ -5809,6 +5997,10 @@
           "name": "gpt-5.6-luna"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -5925,6 +6117,10 @@
           "name": "gpt-5.6-luna"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -6041,6 +6237,10 @@
           "name": "gpt-6-luna"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-10-14"
       },
@@ -6157,6 +6357,10 @@
           "name": "gpt-4.1"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-04-14"
       },
@@ -6273,6 +6477,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -6389,6 +6597,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -6505,6 +6717,10 @@
           "name": "gpt-6-luna"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-10-14"
       },
@@ -6621,6 +6837,10 @@
           "name": "gpt-6-luna"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-10-14"
       },
@@ -6737,6 +6957,10 @@
           "name": "gpt-audio-1.5"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-06-10"
       },
@@ -6853,6 +7077,10 @@
           "name": "gpt-audio-1.5"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-09-15"
       },
@@ -6969,6 +7197,10 @@
           "name": "gpt-audio-1.5"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-07-20"
       },
@@ -7085,6 +7317,10 @@
           "name": "gpt-6-luna"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-10-14"
       },
@@ -7201,6 +7437,10 @@
           "name": "gpt-audio-mini"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-09-15"
       },
@@ -7317,6 +7557,10 @@
           "name": "gpt-audio-1.5"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-07-20"
       },
@@ -7433,6 +7677,10 @@
           "name": "gpt-realtime-mini"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-09-15"
       },
@@ -7549,6 +7797,10 @@
           "name": "gpt-realtime-2.1-mini"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-07-20"
       },
@@ -7665,6 +7917,10 @@
           "name": "gpt-5.6-terra"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -7781,6 +8037,10 @@
           "name": "gpt-4o-mini-transcribe-2025-12-15"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-07-20"
       },
@@ -7902,6 +8162,10 @@
           "name": "gpt-transcribe"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-08-26"
       },
@@ -8023,6 +8287,10 @@
           "name": "gpt-transcribe"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-08-26"
       },
@@ -8139,6 +8407,10 @@
           "name": "gpt-realtime-2.1-mini"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-10-01"
       },
@@ -8255,6 +8527,10 @@
           "name": "gpt-realtime-2.1-mini"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-10-01"
       },
@@ -8371,6 +8647,10 @@
           "name": "gpt-realtime-2.1-mini"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-10-01"
       },
@@ -8487,6 +8767,10 @@
           "name": "gpt-6-luna"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-10-14"
       },
@@ -8603,6 +8887,10 @@
           "name": "gpt-realtime-1.5"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-06-10"
       },
@@ -8719,6 +9007,10 @@
           "name": "gpt-realtime-1.5"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-09-15"
       },
@@ -8835,6 +9127,10 @@
           "name": "gpt-realtime-1.5"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-09-15"
       },
@@ -8951,6 +9247,10 @@
           "name": "gpt-realtime-1.5"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-09-15"
       },
@@ -9067,6 +9367,10 @@
           "name": "gpt-realtime-2.1"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-07-20"
       },
@@ -9183,6 +9487,10 @@
           "name": "gpt-5.6-terra"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -9304,6 +9612,10 @@
           "name": "gpt-transcribe"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-08-26"
       },
@@ -9425,6 +9737,10 @@
           "name": "gpt-transcribe"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-08-26"
       },
@@ -9541,6 +9857,10 @@
           "name": "gpt-6-luna"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-10-14"
       },
@@ -9657,6 +9977,10 @@
           "name": "gpt-6.2-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-06-11"
       },
@@ -9773,6 +10097,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -9889,6 +10217,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -10005,6 +10337,10 @@
           "name": "gpt-6.1-terra"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-06-11"
       },
@@ -10121,6 +10457,10 @@
           "name": "gpt-6.1-terra"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-06-11"
       },
@@ -10237,6 +10577,10 @@
           "name": "gpt-6-luna"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-06-11"
       },
@@ -10353,6 +10697,10 @@
           "name": "gpt-6-luna"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-06-11"
       },
@@ -10470,6 +10818,10 @@
           "note": "Use reasoning.mode set to pro in the Responses API."
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-06-11"
       },
@@ -10587,6 +10939,10 @@
           "note": "Use reasoning.mode set to pro in the Responses API."
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-06-11"
       },
@@ -10703,6 +11059,10 @@
           "name": "gpt-6.2-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-10-01"
       },
@@ -10819,6 +11179,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -10935,6 +11299,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -11051,6 +11419,10 @@
           "name": "gpt-5.6-terra"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -11167,6 +11539,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -11283,6 +11659,10 @@
           "name": "gpt-6.2-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-10-01"
       },
@@ -11399,6 +11779,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-05-08"
       },
@@ -11515,6 +11899,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -11631,6 +12019,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-05-08"
       },
@@ -11747,6 +12139,10 @@
           "name": "gpt-6.2-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-10-01"
       },
@@ -11854,6 +12250,14 @@
             "tool": "ebb-gates-authority@15"
           }
         ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developers.openai.com/api/docs/deprecations.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
       },
       "x-model-notice": {
         "announcedAt": "2026-09-11"
@@ -11971,6 +12375,10 @@
           "name": "gpt-6-luna"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-10-01"
       },
@@ -12087,6 +12495,10 @@
           "name": "gpt-6-luna"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-10-01"
       },
@@ -12194,6 +12606,14 @@
             "tool": "ebb-gates-authority@15"
           }
         ]
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developers.openai.com/api/docs/deprecations.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
       },
       "x-model-notice": {
         "announcedAt": "2026-11-05"
@@ -12311,6 +12731,10 @@
           "name": "gpt-6.2-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-06-11"
       },
@@ -12427,6 +12851,10 @@
           "name": "gpt-audio-1.5"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-07-20"
       },
@@ -12543,6 +12971,10 @@
           "name": "gpt-audio-1.5"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -12659,6 +13091,10 @@
           "name": "gpt-audio-1.5"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-07-20"
       },
@@ -12775,6 +13211,10 @@
           "name": "gpt-audio-1.5"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-07-20"
       },
@@ -12891,6 +13331,10 @@
           "name": "gpt-audio-1.5"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-07-20"
       },
@@ -13012,6 +13456,10 @@
           "name": "gpt-image-2.6-flare"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-06-02"
       },
@@ -13133,6 +13581,10 @@
           "name": "gpt-image-2.6-flare"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-06-02"
       },
@@ -13254,6 +13706,10 @@
           "name": "gpt-image-2.6-flare"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-06-02"
       },
@@ -13375,6 +13831,10 @@
           "name": "gpt-image-2.5-flare"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -13496,6 +13956,10 @@
           "name": "gpt-image-2.6-flare"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-11-10"
       },
@@ -13617,6 +14081,10 @@
           "name": "gpt-image-2.6-flare"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-11-10"
       },
@@ -13733,6 +14201,10 @@
           "name": "gpt-live-1.1"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-12-01"
       },
@@ -13849,6 +14321,10 @@
           "name": "gpt-realtime-2.1"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-12-01"
       },
@@ -13965,6 +14441,10 @@
           "name": "gpt-realtime-2.1"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-07-20"
       },
@@ -14081,6 +14561,10 @@
           "name": "gpt-realtime-2.1-mini"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -14197,6 +14681,10 @@
           "name": "gpt-realtime-2.1-mini"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-07-20"
       },
@@ -14313,6 +14801,10 @@
           "name": "gpt-realtime-2.1-mini"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-07-20"
       },
@@ -14429,6 +14921,10 @@
           "name": "gpt-realtime-2.1"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-07-20"
       },
@@ -14545,6 +15041,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -14559,7 +15059,6 @@
       "title": "o1-mini shutdown",
       "summary": "The provider lists this model ID as retired.",
       "severity": "high",
-      "replacement": "o4-mini",
       "deadline": "2025-10-27",
       "sources": [
         {
@@ -14654,15 +15153,19 @@
           }
         ]
       },
-      "replacements": [
-        {
-          "purl": "pkg:generic/openai-api/o4-mini",
-          "kind": "successor",
-          "name": "o4-mini"
-        }
-      ],
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developers.openai.com/api/docs/deprecations.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
-        "announcedAt": "2025-04-28"
+        "announcedAt": "2025-04-28",
+        "historicalSuccessors": [
+          "pkg:generic/openai-api/o4-mini"
+        ]
       },
       "confidence": "confirmed"
     },
@@ -14675,7 +15178,6 @@
       "title": "o1-preview shutdown",
       "summary": "The provider lists this model ID as retired.",
       "severity": "high",
-      "replacement": "o3",
       "deadline": "2025-07-28",
       "sources": [
         {
@@ -14770,15 +15272,19 @@
           }
         ]
       },
-      "replacements": [
-        {
-          "purl": "pkg:generic/openai-api/o3",
-          "kind": "successor",
-          "name": "o3"
-        }
-      ],
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developers.openai.com/api/docs/deprecations.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
-        "announcedAt": "2025-04-28"
+        "announcedAt": "2025-04-28",
+        "historicalSuccessors": [
+          "pkg:generic/openai-api/o3"
+        ]
       },
       "confidence": "confirmed"
     },
@@ -14894,6 +15400,10 @@
           "note": "Use reasoning.mode set to pro in the Responses API."
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -15011,6 +15521,10 @@
           "note": "Use reasoning.mode set to pro in the Responses API."
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -15127,6 +15641,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -15243,6 +15761,10 @@
           "name": "gpt-6.2-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-06-11"
       },
@@ -15359,6 +15881,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -15475,6 +16001,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -15591,6 +16121,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -15707,6 +16241,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -15824,6 +16362,10 @@
           "note": "Use reasoning.mode set to pro in the Responses API."
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-06-11"
       },
@@ -15941,6 +16483,10 @@
           "note": "Use reasoning.mode set to pro in the Responses API."
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-06-11"
       },
@@ -16057,6 +16603,10 @@
           "name": "gpt-6.2-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-06-11"
       },
@@ -16173,6 +16723,10 @@
           "name": "gpt-5.6-terra"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -16289,6 +16843,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -16405,6 +16963,10 @@
           "name": "gpt-5.6-sol"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -16521,6 +17083,10 @@
           "name": "gpt-5.6-terra"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-04-22"
       },
@@ -16632,6 +17198,10 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://developers.openai.com/api/docs/deprecations.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
       },
       "x-model-notice": {
         "announcedAt": "2026-03-24"
@@ -16745,6 +17315,10 @@
         "reason": "vendor-names-none",
         "source": "https://developers.openai.com/api/docs/deprecations.md"
       },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-03-24"
       },
@@ -16856,6 +17430,10 @@
       "noSuccessor": {
         "reason": "vendor-names-none",
         "source": "https://developers.openai.com/api/docs/deprecations.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
       },
       "x-model-notice": {
         "announcedAt": "2026-03-24"
@@ -16969,6 +17547,10 @@
         "reason": "vendor-names-none",
         "source": "https://developers.openai.com/api/docs/deprecations.md"
       },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-03-24"
       },
@@ -17081,6 +17663,10 @@
         "reason": "vendor-names-none",
         "source": "https://developers.openai.com/api/docs/deprecations.md"
       },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-03-24"
       },
@@ -17095,7 +17681,6 @@
       "title": "text-ada-001 shutdown",
       "summary": "The provider lists this model ID as retired.",
       "severity": "high",
-      "replacement": "gpt-3.5-turbo-instruct",
       "deadline": "2024-01-04",
       "sources": [
         {
@@ -17190,15 +17775,19 @@
           }
         ]
       },
-      "replacements": [
-        {
-          "purl": "pkg:generic/openai-api/gpt-3.5-turbo-instruct",
-          "kind": "successor",
-          "name": "gpt-3.5-turbo-instruct"
-        }
-      ],
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developers.openai.com/api/docs/deprecations.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
-        "announcedAt": "2023-07-06"
+        "announcedAt": "2023-07-06",
+        "historicalSuccessors": [
+          "pkg:generic/openai-api/gpt-3.5-turbo-instruct"
+        ]
       },
       "confidence": "confirmed"
     },
@@ -17211,7 +17800,6 @@
       "title": "text-babbage-001 shutdown",
       "summary": "The provider lists this model ID as retired.",
       "severity": "high",
-      "replacement": "gpt-3.5-turbo-instruct",
       "deadline": "2024-01-04",
       "sources": [
         {
@@ -17306,15 +17894,19 @@
           }
         ]
       },
-      "replacements": [
-        {
-          "purl": "pkg:generic/openai-api/gpt-3.5-turbo-instruct",
-          "kind": "successor",
-          "name": "gpt-3.5-turbo-instruct"
-        }
-      ],
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developers.openai.com/api/docs/deprecations.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
-        "announcedAt": "2023-07-06"
+        "announcedAt": "2023-07-06",
+        "historicalSuccessors": [
+          "pkg:generic/openai-api/gpt-3.5-turbo-instruct"
+        ]
       },
       "confidence": "confirmed"
     },
@@ -17327,7 +17919,6 @@
       "title": "text-curie-001 shutdown",
       "summary": "The provider lists this model ID as retired.",
       "severity": "high",
-      "replacement": "gpt-3.5-turbo-instruct",
       "deadline": "2024-01-04",
       "sources": [
         {
@@ -17422,15 +18013,19 @@
           }
         ]
       },
-      "replacements": [
-        {
-          "purl": "pkg:generic/openai-api/gpt-3.5-turbo-instruct",
-          "kind": "successor",
-          "name": "gpt-3.5-turbo-instruct"
-        }
-      ],
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developers.openai.com/api/docs/deprecations.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
-        "announcedAt": "2023-07-06"
+        "announcedAt": "2023-07-06",
+        "historicalSuccessors": [
+          "pkg:generic/openai-api/gpt-3.5-turbo-instruct"
+        ]
       },
       "confidence": "confirmed"
     },
@@ -17443,7 +18038,6 @@
       "title": "text-davinci-001 shutdown",
       "summary": "The provider lists this model ID as retired.",
       "severity": "high",
-      "replacement": "gpt-3.5-turbo-instruct",
       "deadline": "2024-01-04",
       "sources": [
         {
@@ -17538,15 +18132,19 @@
           }
         ]
       },
-      "replacements": [
-        {
-          "purl": "pkg:generic/openai-api/gpt-3.5-turbo-instruct",
-          "kind": "successor",
-          "name": "gpt-3.5-turbo-instruct"
-        }
-      ],
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developers.openai.com/api/docs/deprecations.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
-        "announcedAt": "2023-07-06"
+        "announcedAt": "2023-07-06",
+        "historicalSuccessors": [
+          "pkg:generic/openai-api/gpt-3.5-turbo-instruct"
+        ]
       },
       "confidence": "confirmed"
     },
@@ -17559,7 +18157,6 @@
       "title": "text-davinci-002 shutdown",
       "summary": "The provider lists this model ID as retired.",
       "severity": "high",
-      "replacement": "gpt-3.5-turbo-instruct",
       "deadline": "2024-01-04",
       "sources": [
         {
@@ -17654,15 +18251,19 @@
           }
         ]
       },
-      "replacements": [
-        {
-          "purl": "pkg:generic/openai-api/gpt-3.5-turbo-instruct",
-          "kind": "successor",
-          "name": "gpt-3.5-turbo-instruct"
-        }
-      ],
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developers.openai.com/api/docs/deprecations.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
-        "announcedAt": "2023-07-06"
+        "announcedAt": "2023-07-06",
+        "historicalSuccessors": [
+          "pkg:generic/openai-api/gpt-3.5-turbo-instruct"
+        ]
       },
       "confidence": "confirmed"
     },
@@ -17675,7 +18276,6 @@
       "title": "text-davinci-003 shutdown",
       "summary": "The provider lists this model ID as retired.",
       "severity": "high",
-      "replacement": "gpt-3.5-turbo-instruct",
       "deadline": "2024-01-04",
       "sources": [
         {
@@ -17770,15 +18370,19 @@
           }
         ]
       },
-      "replacements": [
-        {
-          "purl": "pkg:generic/openai-api/gpt-3.5-turbo-instruct",
-          "kind": "successor",
-          "name": "gpt-3.5-turbo-instruct"
-        }
-      ],
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://developers.openai.com/api/docs/deprecations.md"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
-        "announcedAt": "2023-07-06"
+        "announcedAt": "2023-07-06",
+        "historicalSuccessors": [
+          "pkg:generic/openai-api/gpt-3.5-turbo-instruct"
+        ]
       },
       "confidence": "confirmed"
     },
@@ -17893,6 +18497,10 @@
           "name": "gpt-4o"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2023-07-06"
       },
@@ -18009,6 +18617,10 @@
           "name": "omni-moderation"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-04-28"
       },
@@ -18125,6 +18737,10 @@
           "name": "omni-moderation"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-04-28"
       },
@@ -18241,6 +18857,10 @@
           "name": "omni-moderation"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2025-04-28"
       },
@@ -18357,6 +18977,10 @@
           "name": "text-embedding-3-small"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2023-07-06"
       },
@@ -18473,6 +19097,10 @@
           "name": "text-embedding-3-small"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2023-07-06"
       },
@@ -18589,6 +19217,10 @@
           "name": "text-embedding-3-small"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2023-07-06"
       },
@@ -18705,6 +19337,10 @@
           "name": "text-embedding-3-small"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2023-07-06"
       },
@@ -18821,6 +19457,10 @@
           "name": "text-embedding-3-small"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2023-07-06"
       },
@@ -18937,6 +19577,10 @@
           "name": "text-embedding-3-small"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2023-07-06"
       },
@@ -19053,6 +19697,10 @@
           "name": "text-embedding-3-small"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2023-07-06"
       },
@@ -19169,6 +19817,10 @@
           "name": "text-embedding-3-small"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2023-07-06"
       },
@@ -19285,6 +19937,10 @@
           "name": "text-embedding-3-small"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2023-07-06"
       },
@@ -19401,6 +20057,10 @@
           "name": "text-embedding-3-small"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2023-07-06"
       },
@@ -19517,6 +20177,10 @@
           "name": "text-embedding-3-small"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2023-07-06"
       },
@@ -19633,6 +20297,10 @@
           "name": "text-embedding-3-small"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2023-07-06"
       },
@@ -19749,6 +20417,10 @@
           "name": "gpt-realtime-2.1-mini"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-10-01"
       },
@@ -19865,6 +20537,10 @@
           "name": "gpt-realtime-2.1-mini"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-10-01"
       },
@@ -19986,6 +20662,10 @@
           "name": "gpt-transcribe"
         }
       ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "OpenAI API deprecations is the serving provider's lifecycle notice for this model scope."
+      },
       "x-model-notice": {
         "announcedAt": "2026-08-26"
       },

@@ -455,7 +455,9 @@ The four `models-*` importers run on demand through the importer kit. Run
 to capture and draft from the live source. Use `--replay responses.json` to reproduce the draft offline.
 Rule claims and successor identities replay against the immutable provider snapshot. The vendor drift
 scan compares live model rows with the registry and reports added, removed and changed notices for review.
-Date, state, scope and successor amendments go through rule review together. Increment
+Earlier recommendations that the same provider now lists as retired or deprecated remain in the
+notice metadata. Active recommendations are exposed in the replacement fields. Date, state, scope
+and successor amendments go through rule review together. Increment
 `calendarSequence` when an existing date moves or is removed.
 
 The initial Bedrock import uses the regional legacy schedule. For newer releases, consult AWS model

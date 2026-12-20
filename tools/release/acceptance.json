@@ -227,6 +227,11 @@
       "key": "cpe-input-3",
       "epic": 2517,
       "run": ["node", "--test", "dist/tests/packed-cpe.test.js"]
+    },
+    {
+      "key": "ai-models-3",
+      "epic": 2523,
+      "run": ["node", "--test", "dist/tests/package-diet/ai-models.test.js"]
     }
   ]
 }
