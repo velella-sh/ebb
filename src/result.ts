@@ -153,11 +153,17 @@ export interface Result {
    * @experimental
    */
   unmaintainedEvidence?: UnmaintainedEvidence[];
-  /** Latest package release, independent of the version checked. */
+  /** Latest package release, independent of the version checked.
+   * @experimental
+   */
   runtimeSupport?: RuntimeSupport;
-  /** Runtime compatibility on the observation date. */
+  /** Runtime compatibility on the observation date.
+   * @experimental
+   */
   runtimeStatus?: "no-data" | "compatible" | "stranded";
-  /** Present only when every admitted runtime line has ended. */
+  /** Present only when every admitted runtime line has ended.
+   * @experimental
+   */
   stranded?: true;
 }
 

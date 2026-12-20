@@ -24,10 +24,10 @@ Stability tags on `CheckResult` and `CheckMatch` match the JSDoc annotations in 
 | `asOf` | `string` (optional) | `@experimental` | The day `daysLeft` is measured from (`YYYY-MM-DD`), when supplied. Omitted for the two-argument call. |
 | `extendedSupportUntil` | `string` (optional) | `@experimental` | Date (`YYYY-MM-DD`) when extended or commercial support ends, when the component has extended support. |
 | `coverage` | `"none"` (optional) | `@experimental` | `"none"` when no rule is known for the component identity at any version, so `"ok"` is missing coverage and not evidence of support. Omitted when the component has rules. |
+| `unmaintainedEvidence` | `UnmaintainedEvidence[]` (optional) | `@experimental` | Source-backed maintenance observations for this package. |
 | `runtimeSupport` | `RuntimeSupport` (optional) | `@experimental` | Latest release and runtime sources on the observation day. |
 | `runtimeStatus` | `string` (optional) | `@experimental` | Whether a declared runtime line was still supported. |
 | `stranded` | `true` (optional) | `@experimental` | Every admitted runtime line had reached end of life. |
-| `unmaintainedEvidence` | `UnmaintainedEvidence[]` (optional) | `@experimental` | Source-backed maintenance observations for this package. |
 
 ### `CheckMatch`
 
