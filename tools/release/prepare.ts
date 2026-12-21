@@ -4,11 +4,24 @@ import { pathToFileURL } from "node:url";
 
 const files = ["package.json", "jsr.json", "server.json"] as const;
 
-export function nextPatch(version: string): string {
+/** One-time release transitions approved before a version moves to the next minor line. */
+export const approvedTransitions: Readonly<Record<string, string>> = {
+  "0.2.10": "0.3.0",
+};
+
+/** The approved next release version, shared by manifests, contracts, schemas and the workflow. */
+export function nextRelease(version: string): string {
+  const approved = approvedTransitions[version];
+  if (approved) return approved;
   const match = /^(\d+)\.(\d+)\.(\d+)$/.exec(version);
   if (!match)
     throw new Error(`Cannot bump ${version}: only plain MAJOR.MINOR.PATCH versions are released automatically.`);
   return `${match[1]}.${match[2]}.${Number(match[3]) + 1}`;
+}
+
+/** @deprecated Use {@link nextRelease}; kept for callers of the patch-only helper. */
+export function nextPatch(version: string): string {
+  return nextRelease(version);
 }
 
 /** Replace the version in the three manifests, including the npm package entry of server.json. */
@@ -17,7 +30,7 @@ export function bumpManifests(
   from: string,
   to: string,
 ): Record<(typeof files)[number], string> {
-  if (nextPatch(from) !== to) throw new Error(`${from} to ${to} is more than 0.0.1.`);
+  if (nextRelease(from) !== to) throw new Error(`${from} to ${to} is more than 0.0.1.`);
   const out = {} as Record<(typeof files)[number], string>;
   for (const name of files) {
     const data = JSON.parse(manifests[name]) as {
@@ -62,7 +75,7 @@ function main(args: string[]): void {
     string
   >;
   const from = (JSON.parse(manifests["package.json"]) as { version: string }).version;
-  const to = nextPatch(from);
+  const to = nextRelease(from);
   const bumped = bumpManifests(manifests, from, to);
   for (const f of files) writeFileSync(f, bumped[f]);
   const pulls = JSON.parse(readFileSync(pullsFile, "utf8")) as MergedPull[];

@@ -172,6 +172,7 @@ Build the declarations and run `node dist/tools/contracts/api-audit.js` for the 
 - `. rulesFor: lookup suffix` — review the historical suffix for a lookup that only takes a package identity.
 - `. sourcesOf: identity name` — review how the interface denotes its rule identifier and missing rules.
 - `./compat firstSupporting: positional arguments` and `./compat supports: positional arguments` — move runtime filters into options if these interfaces are promoted.
+- `./compat documentedSupport: positional arguments` — review the documented-support query when the evidence-resolution profile graduates.
 - `./predict predictionForVersion: positional arguments` — move the prediction collection into options if the interface is promoted.
 - `./verify verifyArtifactSignature: positional arguments` — review option grouping for explicit verification inputs.
 - Keep the existing result envelopes for `check` and `supportedVersions` through `0.x`. Review the conventions for no-match envelopes before 1.0.

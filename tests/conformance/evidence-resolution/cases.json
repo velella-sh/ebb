@@ -1,0 +1,26 @@
+{
+  "subject": "pkg:pypi/django",
+  "runtime": "pkg:generic/python",
+  "runtimeVersion": "3.14",
+  "legacyFirstSupporting": {
+    "version": "2.0a1",
+    "kind": "declared",
+    "status": "supported"
+  },
+  "documentedFirstSupporting": {
+    "version": "5.2.8",
+    "kind": "documented",
+    "status": "supported"
+  },
+  "supports": [
+    { "version": "5.2.7", "status": "not-supported", "kind": "documented" },
+    { "version": "5.2.8", "status": "supported", "kind": "documented" }
+  ],
+  "prerelease": { "version": "5.2.8", "runtimeVersion": "3.15.0rc1", "status": "unknown" },
+  "lifecycle": {
+    "purl": "pkg:pypi/django",
+    "version": "5.2.8",
+    "asOf": "2026-12-21",
+    "status": "scheduled"
+  }
+}

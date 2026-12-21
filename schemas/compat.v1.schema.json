@@ -3,51 +3,172 @@
   "$id": "https://velella.sh/ebb/api/v1/schemas/compat.v1.schema.json",
   "title": "Ebb compatibility table v1",
   "type": "object",
-  "required": ["schemaVersion", "rows"],
+  "required": [
+    "schemaVersion",
+    "rows"
+  ],
   "additionalProperties": false,
   "properties": {
-    "$schema": { "type": "string" },
-    "schemaVersion": { "const": "ebb.compat.v1" },
-    "rows": { "type": "array", "items": { "$ref": "#/$defs/row" }, "uniqueItems": true }
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "ebb.compat.v1"
+    },
+    "rows": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/row"
+      },
+      "uniqueItems": true
+    }
   },
   "$defs": {
-    "purl": { "type": "string", "pattern": "^pkg:[a-z][a-z0-9.+-]*/[^@#\\s]+$" },
-    "vers": { "type": "string", "pattern": "^vers:[a-z][a-z0-9.+-]*/[^\\s]+$" },
+    "purl": {
+      "type": "string",
+      "pattern": "^pkg:[a-z][a-z0-9.+-]*/[^@#\\s]+$"
+    },
+    "vers": {
+      "type": "string",
+      "pattern": "^vers:[a-z][a-z0-9.+-]*/[^\\s]+$"
+    },
     "requirement": {
       "type": "object",
-      "required": ["purl", "vers"],
+      "required": [
+        "purl",
+        "vers"
+      ],
       "additionalProperties": false,
       "properties": {
-        "purl": { "$ref": "#/$defs/purl" },
-        "vers": { "$ref": "#/$defs/vers" }
+        "purl": {
+          "$ref": "#/$defs/purl"
+        },
+        "vers": {
+          "$ref": "#/$defs/vers"
+        }
       }
     },
     "source": {
       "type": "object",
-      "required": ["url", "title", "accessedAt"],
+      "required": [
+        "url",
+        "title",
+        "accessedAt"
+      ],
       "additionalProperties": false,
       "properties": {
-        "url": { "type": "string", "pattern": "^https://[^\\s]+$" },
-        "title": { "type": "string", "minLength": 1 },
-        "accessedAt": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" }
+        "url": {
+          "type": "string",
+          "pattern": "^https://[^\\s]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
+        "accessedAt": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Stable identifier for this source."
+        },
+        "lineage": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Source lineage within which revisions supersede earlier revisions."
+        }
       }
     },
     "row": {
       "type": "object",
-      "required": ["subject", "subjectVers", "requires", "kind", "source"],
+      "required": [
+        "subject",
+        "subjectVers",
+        "requires",
+        "kind",
+        "source"
+      ],
       "additionalProperties": false,
       "properties": {
-        "subject": { "$ref": "#/$defs/purl" },
-        "subjectVers": { "$ref": "#/$defs/vers" },
+        "subject": {
+          "$ref": "#/$defs/purl"
+        },
+        "subjectVers": {
+          "$ref": "#/$defs/vers"
+        },
         "requires": {
           "type": "array",
-          "items": { "$ref": "#/$defs/requirement" },
+          "items": {
+            "$ref": "#/$defs/requirement"
+          },
           "minItems": 1,
           "uniqueItems": true
         },
-        "kind": { "enum": ["documented", "declared"] },
-        "source": { "$ref": "#/$defs/source" },
-        "note": { "type": "string", "minLength": 1 }
+        "kind": {
+          "enum": [
+            "documented",
+            "declared"
+          ]
+        },
+        "source": {
+          "$ref": "#/$defs/source"
+        },
+        "note": {
+          "type": "string",
+          "minLength": 1
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Stable identifier for this evidence claim."
+        },
+        "scope": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Assertion scope such as runtime. Defaults to runtime."
+        },
+        "effectiveFrom": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "First effective UTC calendar day, inclusive."
+        },
+        "effectiveTo": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Last effective UTC calendar day, inclusive."
+        },
+        "effectiveAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "Single effective UTC calendar day."
+        },
+        "observedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "description": "UTC calendar day this revision was observed, separate from source.accessedAt."
+        },
+        "revision": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Revision label within the source lineage."
+        },
+        "supersedes": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S",
+          "description": "Earlier claim id or revision in the same source lineage that this revision replaces."
+        },
+        "withdrawn": {
+          "type": "boolean",
+          "description": "Marks that this claim was withdrawn."
+        }
       }
     }
   }

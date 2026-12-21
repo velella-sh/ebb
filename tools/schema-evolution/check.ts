@@ -1,4 +1,4 @@
-import { nextPatch } from "../release/prepare.js";
+import { nextRelease } from "../release/prepare.js";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
@@ -31,7 +31,7 @@ function main() {
   const register = readRegister(workspace);
   const current = readVersion(readFileSync(join(workspace, "package.json"), "utf8"));
   // Release preparation bumps the manifest only after the milestone closes.
-  const version = release.tag === "v" + current ? nextPatch(current) : current;
+  const version = release.tag === "v" + current ? nextRelease(current) : current;
   console.log("Schema target: " + version);
   const publishedRegisters = new Map<string, ReturnType<typeof readRegister>>();
   console.log(`Schema baseline: ${release.tag} (${release.commit})`);

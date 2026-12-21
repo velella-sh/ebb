@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "ebb.evidence-resolution.v1",
+  "status": "supported",
+  "reason": "documented evidence supports the runtime",
+  "sourceIds": ["source-67dd1c01"],
+  "supporting": ["source-67dd1c01"],
+  "opposing": [],
+  "query": {
+    "subject": "pkg:pypi/django",
+    "version": "5.2.8",
+    "runtime": "pkg:generic/python",
+    "runtimeVersion": "3.14",
+    "evidence": "documented",
+    "scope": "runtime",
+    "asOf": null,
+    "observedAt": null
+  },
+  "decisionFields": [
+    "id",
+    "group",
+    "sourceId",
+    "sourceLineage",
+    "kind",
+    "subject",
+    "subjectVers",
+    "scope",
+    "runtime",
+    "runtimeVers",
+    "observedAt",
+    "effectiveFrom",
+    "effectiveTo",
+    "revision",
+    "supersedes",
+    "supports",
+    "disposition",
+    "reason"
+  ],
+  "acceptedCount": 1,
+  "rejectedCount": 15,
+  "unresolvedCount": 0
+}

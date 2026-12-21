@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://velella.sh/ebb/schemas/evidence-resolution.v1.schema.json",
+  "title": "Ebb evidence resolution v1",
+  "description": "Offline explanation of which compatibility evidence supports, opposes, or leaves a query unresolved. See docs/spec/evidence-resolution.md.",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "query",
+    "status",
+    "reason",
+    "sourceIds",
+    "supporting",
+    "opposing",
+    "accepted",
+    "rejected",
+    "unresolved"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "const": "ebb.evidence-resolution.v1"
+    },
+    "query": {
+      "type": "object",
+      "required": [
+        "subject",
+        "version",
+        "runtime",
+        "runtimeVersion",
+        "evidence",
+        "scope",
+        "asOf",
+        "observedAt"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "subject": {
+          "$ref": "#/$defs/purl"
+        },
+        "version": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "runtime": {
+          "$ref": "#/$defs/purl"
+        },
+        "runtimeVersion": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "evidence": {
+          "enum": [
+            "all",
+            "documented",
+            "declared"
+          ]
+        },
+        "scope": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "asOf": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "observedAt": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "status": {
+      "enum": [
+        "supported",
+        "not-supported",
+        "unknown",
+        "unresolved"
+      ]
+    },
+    "reason": {
+      "$ref": "#/$defs/nonEmpty"
+    },
+    "sourceIds": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmpty"
+      }
+    },
+    "supporting": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmpty"
+      }
+    },
+    "opposing": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "$ref": "#/$defs/nonEmpty"
+      }
+    },
+    "accepted": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/decision"
+      }
+    },
+    "rejected": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/decision"
+      }
+    },
+    "unresolved": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/decision"
+      }
+    }
+  },
+  "$defs": {
+    "purl": {
+      "type": "string",
+      "pattern": "^pkg:[a-z][a-z0-9.+-]*/[^@?#\\s]+$"
+    },
+    "nonEmpty": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "date": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "decision": {
+      "type": "object",
+      "required": [
+        "id",
+        "group",
+        "sourceId",
+        "sourceLineage",
+        "kind",
+        "subject",
+        "subjectVers",
+        "scope",
+        "runtime",
+        "runtimeVers",
+        "observedAt",
+        "effectiveFrom",
+        "effectiveTo",
+        "revision",
+        "supersedes",
+        "supports",
+        "disposition",
+        "reason"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "group": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "sourceId": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "sourceLineage": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "kind": {
+          "enum": [
+            "documented",
+            "declared"
+          ]
+        },
+        "subject": {
+          "$ref": "#/$defs/purl"
+        },
+        "subjectVers": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "scope": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "runtime": {
+          "$ref": "#/$defs/purl"
+        },
+        "runtimeVers": {
+          "$ref": "#/$defs/nonEmpty"
+        },
+        "observedAt": {
+          "$ref": "#/$defs/date"
+        },
+        "effectiveFrom": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "effectiveTo": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/date"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "revision": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/nonEmpty"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "supersedes": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/nonEmpty"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "supports": {
+          "oneOf": [
+            {
+              "type": "boolean"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "disposition": {
+          "enum": [
+            "accepted",
+            "rejected",
+            "superseded",
+            "withdrawn",
+            "filtered",
+            "not-effective",
+            "unobserved",
+            "out-of-range",
+            "unresolved"
+          ]
+        },
+        "reason": {
+          "$ref": "#/$defs/nonEmpty"
+        }
+      }
+    }
+  }
+}

@@ -374,8 +374,12 @@
     },
     "./compat": {
       "createCompatibilityReader": true,
+      "documentedSupport": true,
       "firstSupporting": true,
+      "replayEvidence": true,
       "requirementsOf": true,
+      "resolveBundledEvidence": true,
+      "resolveEvidence": true,
       "supports": true
     },
     "./confidence": {

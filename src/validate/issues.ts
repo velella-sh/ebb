@@ -24,6 +24,7 @@ export async function standaloneValidators() {
     validateDeclaration: SchemaValidator;
     validateCompatibility: SchemaValidator;
     validateImageVariants: SchemaValidator;
+    validateEvidenceResolution: SchemaValidator;
   };
 }
 

@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-21 · Evidence resolution
+
+The [evidence-resolution contract](https://velella.sh/ebb/spec/evidence-resolution/) adds the `ebb.evidence-resolution.v1` profile, its [JSON Schema](https://velella.sh/ebb/api/v1/schemas/evidence-resolution.v1.schema.json) and replayable source-linked decisions for compatibility evidence. Existing `ebb.compat.v1` tables and legacy query results remain readable.
+
 ## 2026-12-21 · Incremental data updates
 
 [ELF-INCR-01](https://velella.sh/ebb/spec/incremental-data-updates/#elf-incr-01), [ELF-INCR-02](https://velella.sh/ebb/spec/incremental-data-updates/#elf-incr-02), [ELF-INCR-03](https://velella.sh/ebb/spec/incremental-data-updates/#elf-incr-03) and [ELF-INCR-04](https://velella.sh/ebb/spec/incremental-data-updates/#elf-incr-04) add the optional `ebb.data-delta.v1` reconstruction recipe and its offline validation rules. Full signed bundles remain the interoperable fallback.

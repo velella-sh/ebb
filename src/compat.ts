@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
+import { EbbError } from "./errors.js";
 import { purlIdentity } from "./purl.js";
-import { parseVers, type VersRange, versContains, versionScheme } from "./vers.js";
+import { formatVers, parseVers, type VersRange, versContains, versionScheme } from "./vers.js";
 
 /** One version range required by the subject. */
 export interface CompatibilityRequirement {
@@ -12,6 +13,10 @@ export interface CompatibilitySource {
   readonly url: string;
   readonly title: string;
   readonly accessedAt: string;
+  /** Stable identifier for this source when the URL is not the desired identifier. */
+  readonly id?: string;
+  /** Revisions supersede only earlier revisions within the same source lineage. */
+  readonly lineage?: string;
 }
 
 export interface CompatibilityRow {
@@ -21,6 +26,24 @@ export interface CompatibilityRow {
   readonly kind: "documented" | "declared";
   readonly source: CompatibilitySource;
   readonly note?: string;
+  /** Stable identifier for this evidence claim. */
+  readonly id?: string;
+  /** Assertion scope, e.g. `runtime` or a deployment environment. Defaults to `runtime`. */
+  readonly scope?: string;
+  /** First effective UTC calendar day (inclusive) for this claim. */
+  readonly effectiveFrom?: string;
+  /** Last effective UTC calendar day (inclusive) for this claim. */
+  readonly effectiveTo?: string;
+  /** Single effective UTC calendar day when the claim is a point assertion. */
+  readonly effectiveAt?: string;
+  /** UTC calendar day this revision was observed; source.accessedAt remains the observation day of the source. */
+  readonly observedAt?: string;
+  /** Revision label within the source lineage. */
+  readonly revision?: string;
+  /** Earlier claim id or revision within the same source lineage that this revision replaces. */
+  readonly supersedes?: string;
+  /** Marks a withdrawal or retraction of this claim. */
+  readonly withdrawn?: boolean;
 }
 
 export interface CompatibilityTable {
@@ -29,27 +52,156 @@ export interface CompatibilityTable {
   readonly rows: readonly CompatibilityRow[];
 }
 
-type UnknownCompatibility = { readonly status: "unknown" };
+export type EvidenceKind = "documented" | "declared";
+export type EvidenceFilter = EvidenceKind | "all";
+
+export interface EvidenceQueryOptions {
+  /** Restrict the query to one assertion kind. Defaults to all kinds with legacy documented precedence. */
+  readonly evidence?: EvidenceFilter;
+  /** Alias for {@link evidence}. */
+  readonly kind?: EvidenceFilter;
+  /** Assertion scope. Defaults to `runtime`; `*` includes every scope. */
+  readonly scope?: string;
+  /** Effective snapshot day (YYYY-MM-DD): claims are evaluated on this day, separately from observation. */
+  readonly asOf?: string | null;
+  /** Observation cutoff day (YYYY-MM-DD): claims observed after it are not known to the query. */
+  readonly observedAt?: string | null;
+}
+
+export interface EvidenceQuery extends EvidenceQueryOptions {
+  readonly subject: string;
+  readonly version: string;
+  readonly runtime: string;
+  readonly runtimeVersion: string;
+}
+
+export type EvidenceDisposition =
+  | "accepted"
+  | "rejected"
+  | "superseded"
+  | "withdrawn"
+  | "filtered"
+  | "not-effective"
+  | "unobserved"
+  | "out-of-range"
+  | "unresolved";
+
+export interface EvidenceClaimDecision {
+  readonly id: string;
+  readonly group: string;
+  readonly sourceId: string;
+  readonly sourceLineage: string;
+  readonly kind: EvidenceKind;
+  readonly subject: string;
+  readonly subjectVers: string;
+  readonly scope: string;
+  readonly runtime: string;
+  readonly runtimeVers: string;
+  readonly observedAt: string;
+  readonly effectiveFrom: string | null;
+  readonly effectiveTo: string | null;
+  readonly revision: string | null;
+  readonly supersedes: string | null;
+  readonly supports: boolean | null;
+  readonly disposition: EvidenceDisposition;
+  readonly reason: string;
+}
+
+export interface EvidenceResolution {
+  readonly schemaVersion: "ebb.evidence-resolution.v1";
+  readonly query: {
+    readonly subject: string;
+    readonly version: string;
+    readonly runtime: string;
+    readonly runtimeVersion: string;
+    readonly evidence: EvidenceFilter;
+    readonly scope: string;
+    readonly asOf: string | null;
+    readonly observedAt: string | null;
+  };
+  readonly status: "supported" | "not-supported" | "unknown" | "unresolved";
+  readonly reason: string;
+  readonly sourceIds: readonly string[];
+  readonly supporting: readonly string[];
+  readonly opposing: readonly string[];
+  readonly accepted: readonly EvidenceClaimDecision[];
+  readonly rejected: readonly EvidenceClaimDecision[];
+  readonly unresolved: readonly EvidenceClaimDecision[];
+}
+
+export interface ArchivedObservation {
+  readonly observedAt: string;
+  readonly tables: readonly CompatibilityTable[];
+  /** Optional effective day for replaying a historical snapshot; defaults to the observation day. */
+  readonly asOf?: string;
+}
+
+export interface EvidenceReplayResult {
+  readonly query: EvidenceQuery;
+  readonly observations: readonly { readonly observedAt: string; readonly resolution: EvidenceResolution }[];
+}
+
+type UnknownCompatibility = { readonly status: "unknown"; readonly resolution?: EvidenceResolution };
 
 export type SupportResult =
   | UnknownCompatibility
-  | { readonly status: "supported" | "not-supported"; readonly row: CompatibilityRow };
+  | {
+      readonly status: "supported" | "not-supported";
+      readonly row: CompatibilityRow;
+      readonly resolution?: EvidenceResolution;
+    };
 
 export type FirstSupportingResult =
   | UnknownCompatibility
-  | { readonly status: "supported"; readonly version: string; readonly row: CompatibilityRow };
+  | {
+      readonly status: "supported";
+      readonly version: string;
+      readonly row: CompatibilityRow;
+      readonly resolution?: EvidenceResolution;
+    };
 
 interface CompiledRow {
   row: CompatibilityRow;
   subject: VersRange;
-  requirements: readonly { purl: string; range: VersRange }[];
+  subjectText: string;
+  requirements: readonly { purl: string; range: VersRange; text: string }[];
+  scope: string;
+  kind: EvidenceKind;
+  sourceId: string;
+  lineage: string;
+  id: string;
+  group: string;
+  observedAt: string;
 }
 
 /** A reader backed by an explicit set of compatibility tables. */
 export interface CompatibilityReader {
   requirementsOf(purl: string, version: string): readonly CompatibilityRow[];
-  supports(purl: string, version: string, runtimePurl: string, runtimeVersion: string): SupportResult;
-  firstSupporting(purl: string, runtimePurl: string, runtimeVersion: string): FirstSupportingResult;
+  supports(
+    purl: string,
+    version: string,
+    runtimePurl: string,
+    runtimeVersion: string,
+    options?: EvidenceQueryOptions,
+  ): SupportResult;
+  firstSupporting(
+    purl: string,
+    runtimePurl: string,
+    runtimeVersion: string,
+    options?: EvidenceQueryOptions,
+  ): FirstSupportingResult;
+  resolve(query: EvidenceQuery): EvidenceResolution;
+}
+
+const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+function hash(value: string): string {
+  let digest = 0x811c9dc5;
+  for (let index = 0; index < value.length; index++) {
+    digest ^= value.charCodeAt(index);
+    digest = Math.imul(digest, 0x01000193) >>> 0;
+  }
+  return digest.toString(16).padStart(8, "0");
 }
 
 function matches(range: VersRange, version: string): boolean {
@@ -64,19 +216,448 @@ function canUse(row: CompatibilityRow, runtime: string, version: string): boolea
   return true;
 }
 
+function isStableRuntime(runtime: string, version: string): boolean {
+  if (runtime === "pkg:generic/nodejs") return /^v?\d+(?:\.\d+){0,2}(?:\+[\w.-]+)?$/.test(version);
+  if (runtime === "pkg:generic/python") return /^\d+(?:\.\d+){0,2}$/.test(version);
+  return !/(?:\d[-.]?(?:alpha|beta|preview|pre|dev|rc|a|b)\d*)(?:[-.+]|$)|\d-[A-Za-z]/i.test(version);
+}
+
+function compileRow(row: CompatibilityRow): CompiledRow {
+  const scope = row.scope ?? "runtime";
+  const sourceText = row.source.id ?? row.source.lineage ?? row.source.url;
+  const sourceId = row.source.id ?? `source-${hash(row.source.url)}`;
+  const lineage = row.source.lineage ?? row.source.id ?? row.source.url;
+  const subject = parseVers(row.subjectVers);
+  const subjectText = formatVers(subject);
+  const requirements = row.requires.map(({ purl, vers }) => ({
+    purl,
+    range: parseVers(vers),
+    text: formatVers(parseVers(vers)),
+  }));
+  const content = JSON.stringify({
+    subject: purlIdentity(row.subject),
+    subjectVers: subjectText,
+    kind: row.kind,
+    scope,
+    requires: requirements.map(({ purl, text }) => [purl, text]).sort(),
+    source: [sourceText, row.source.url, row.source.title, row.source.accessedAt],
+    note: row.note ?? null,
+    effectiveFrom: row.effectiveFrom ?? null,
+    effectiveTo: row.effectiveTo ?? null,
+    effectiveAt: row.effectiveAt ?? null,
+    observedAt: row.observedAt ?? null,
+    revision: row.revision ?? null,
+    supersedes: row.supersedes ?? null,
+    withdrawn: row.withdrawn ?? false,
+  });
+  const id = row.id ?? `${sourceId}:${row.revision ?? hash(content)}`;
+  const group = [
+    purlIdentity(row.subject),
+    subjectText,
+    row.kind,
+    scope,
+    requirements
+      .map(({ purl, text }) => `${purl}=${text}`)
+      .sort()
+      .join("&"),
+  ].join("|");
+  return {
+    row,
+    subject,
+    subjectText,
+    requirements,
+    scope,
+    kind: row.kind,
+    sourceId,
+    lineage,
+    id,
+    group,
+    observedAt: row.observedAt ?? row.source.accessedAt,
+  };
+}
+
+function compileTables(tables: readonly CompatibilityTable[]): CompiledRow[] {
+  return tables.flatMap(({ rows }) => rows.map(compileRow));
+}
+
+function sortedCompiled(rows: readonly CompiledRow[]): CompiledRow[] {
+  return [...rows].sort((left, right) => {
+    if (left.id !== right.id) return left.id < right.id ? -1 : 1;
+    if (left.group !== right.group) return left.group < right.group ? -1 : 1;
+    if (left.sourceId !== right.sourceId) return left.sourceId < right.sourceId ? -1 : 1;
+    return left.lineage < right.lineage ? -1 : left.lineage > right.lineage ? 1 : 0;
+  });
+}
+
+function effectiveAt(row: CompatibilityRow, asOf: string | undefined): boolean {
+  if (asOf === undefined) return true;
+  if (row.effectiveAt !== undefined && asOf !== row.effectiveAt) return false;
+  if (row.effectiveFrom !== undefined && asOf < row.effectiveFrom) return false;
+  if (row.effectiveTo !== undefined && asOf > row.effectiveTo) return false;
+  return true;
+}
+
+function specificity(compiled: CompiledRow): number {
+  return compiled.subject.constraints.some(({ comparator }) => comparator === "=") ? 2 : 1;
+}
+
+interface ResolutionInternal {
+  resolution: EvidenceResolution;
+  rows: Map<string, CompatibilityRow>;
+}
+
+function resolveCompiled(compiled: readonly CompiledRow[], query: EvidenceQuery): ResolutionInternal {
+  const subjectIdentity = purlIdentity(query.subject);
+  const runtimeIdentity = purlIdentity(query.runtime);
+  const evidence: EvidenceFilter = query.evidence ?? query.kind ?? "all";
+  const scope = query.scope ?? "runtime";
+  const asOf = query.asOf ?? undefined;
+  const observedAt = query.observedAt ?? undefined;
+  if (asOf !== undefined && !ISO_DATE.test(asOf)) throw new EbbError("invalid-date", `Invalid asOf date "${asOf}".`);
+  if (observedAt !== undefined && !ISO_DATE.test(observedAt))
+    throw new EbbError("invalid-date", `Invalid observedAt date "${observedAt}".`);
+  const rowsById = new Map<string, CompatibilityRow>();
+  const relevant = sortedCompiled(
+    compiled.filter(
+      (entry) =>
+        purlIdentity(entry.row.subject) === subjectIdentity &&
+        (scope === "*" || entry.scope === scope) &&
+        entry.requirements.some(({ purl }) => purl === runtimeIdentity),
+    ),
+  );
+  for (const entry of relevant) rowsById.set(entry.id, entry.row);
+  const decisions = new Map<string, EvidenceClaimDecision>();
+  const makeDecision = (
+    entry: CompiledRow,
+    disposition: EvidenceDisposition,
+    reason: string,
+    supports: boolean | null,
+  ): EvidenceClaimDecision => ({
+    id: entry.id,
+    group: entry.group,
+    sourceId: entry.sourceId,
+    sourceLineage: entry.lineage,
+    kind: entry.kind,
+    subject: purlIdentity(entry.row.subject),
+    subjectVers: entry.subjectText,
+    scope: entry.scope,
+    runtime: runtimeIdentity,
+    runtimeVers: entry.requirements
+      .filter(({ purl }) => purl === runtimeIdentity)
+      .map(({ text }) => text)
+      .sort()
+      .join("&"),
+    observedAt: entry.observedAt,
+    effectiveFrom: entry.row.effectiveFrom ?? entry.row.effectiveAt ?? null,
+    effectiveTo: entry.row.effectiveTo ?? entry.row.effectiveAt ?? null,
+    revision: entry.row.revision ?? null,
+    supersedes: entry.row.supersedes ?? null,
+    supports,
+    disposition,
+    reason,
+  });
+
+  // Apply supersession only inside the same source lineage. A cross-lineage reference is rejected.
+  const supersededBy = new Map<string, string>();
+  for (const entry of relevant) {
+    const reference = entry.row.supersedes;
+    if (reference === undefined) continue;
+    const sameLineage = relevant.filter(
+      (target) =>
+        target.id !== entry.id &&
+        target.lineage === entry.lineage &&
+        (target.id === reference || target.row.revision === reference || target.sourceId === reference),
+    );
+    if (sameLineage.length) {
+      for (const target of sameLineage) supersededBy.set(target.id, entry.id);
+      continue;
+    }
+    const otherLineage = relevant.some(
+      (target) =>
+        target.id !== entry.id &&
+        target.lineage !== entry.lineage &&
+        (target.id === reference || target.row.revision === reference || target.sourceId === reference),
+    );
+    if (otherLineage) {
+      decisions.set(
+        entry.id,
+        makeDecision(entry, "rejected", `supersession of ${reference} crosses source lineage`, null),
+      );
+    }
+  }
+
+  const active: CompiledRow[] = [];
+  for (const entry of relevant) {
+    if (decisions.has(entry.id)) continue;
+    const runtimeRanges = entry.requirements.filter(({ purl }) => purl === runtimeIdentity);
+    const supports = runtimeRanges.every(({ range }) => matches(range, query.runtimeVersion));
+    if (entry.row.withdrawn) {
+      decisions.set(entry.id, makeDecision(entry, "withdrawn", "claim was withdrawn", supports));
+      continue;
+    }
+    if (!matches(entry.subject, query.version)) {
+      decisions.set(
+        entry.id,
+        makeDecision(entry, "out-of-range", "subject range does not cover the queried version", supports),
+      );
+      continue;
+    }
+    if (!effectiveAt(entry.row, asOf)) {
+      decisions.set(
+        entry.id,
+        makeDecision(entry, "not-effective", "claim is not effective on the queried day", supports),
+      );
+      continue;
+    }
+    if (observedAt !== undefined && entry.observedAt > observedAt) {
+      decisions.set(entry.id, makeDecision(entry, "unobserved", "claim was not observed by the queried day", supports));
+      continue;
+    }
+    const superseding = supersededBy.get(entry.id);
+    if (superseding !== undefined) {
+      decisions.set(entry.id, makeDecision(entry, "superseded", `superseded by ${superseding}`, supports));
+      continue;
+    }
+    if (evidence !== "all" && entry.kind !== evidence) {
+      decisions.set(
+        entry.id,
+        makeDecision(entry, "filtered", `${entry.kind} evidence was filtered out by the ${evidence} query`, supports),
+      );
+      continue;
+    }
+    active.push(entry);
+  }
+
+  let candidates = active;
+  if (evidence === "all") {
+    const documented = active.filter((entry) => entry.kind === "documented");
+    if (documented.length > 0) {
+      candidates = documented;
+      for (const entry of active.filter((item) => item.kind === "declared")) {
+        const runtimeRanges = entry.requirements.filter(({ purl }) => purl === runtimeIdentity);
+        const supports = runtimeRanges.every(({ range }) => matches(range, query.runtimeVersion));
+        decisions.set(entry.id, makeDecision(entry, "rejected", "documented evidence takes precedence", supports));
+      }
+    }
+  }
+
+  const acceptsSupport = (entry: CompiledRow) =>
+    entry.requirements
+      .filter(({ purl }) => purl === runtimeIdentity)
+      .every(({ range }) => matches(range, query.runtimeVersion));
+
+  // Explicit documented queries compare stable runtime releases only.
+  if (evidence === "documented" && !isStableRuntime(runtimeIdentity, query.runtimeVersion)) {
+    for (const entry of candidates) {
+      decisions.set(
+        entry.id,
+        makeDecision(entry, "filtered", "prerelease runtime versions have no stable documented support", null),
+      );
+    }
+    const rejected = [...decisions.values()].filter((decision) => decision.disposition !== "accepted");
+    const resolution: EvidenceResolution = {
+      schemaVersion: "ebb.evidence-resolution.v1",
+      query: {
+        subject: subjectIdentity,
+        version: query.version,
+        runtime: runtimeIdentity,
+        runtimeVersion: query.runtimeVersion,
+        evidence,
+        scope,
+        asOf: asOf ?? null,
+        observedAt: observedAt ?? null,
+      },
+      status: "unknown",
+      reason: "prerelease runtime versions have no stable documented support",
+      sourceIds: [],
+      supporting: [],
+      opposing: [],
+      accepted: [],
+      rejected: sortDecisions(rejected),
+      unresolved: [],
+    };
+    return { resolution, rows: rowsById };
+  }
+
+  // Order by authority: documented over declared (already applied), then specificity of the subject range.
+  const rankOf = (entry: CompiledRow) => specificity(entry);
+  const topRank = candidates.reduce((best, entry) => Math.max(best, rankOf(entry)), 0);
+  const primary = candidates.filter((entry) => rankOf(entry) === topRank);
+  for (const entry of candidates.filter((item) => rankOf(item) < topRank)) {
+    decisions.set(
+      entry.id,
+      makeDecision(entry, "rejected", "less specific evidence than the preferred primary claim", acceptsSupport(entry)),
+    );
+  }
+  if (primary.length === 0) {
+    const knownKinds = evidence === "all" ? "documented or declared" : evidence;
+    const rejected = [...decisions.values()].filter((decision) => decision.disposition !== "accepted");
+    const resolution: EvidenceResolution = {
+      schemaVersion: "ebb.evidence-resolution.v1",
+      query: {
+        subject: subjectIdentity,
+        version: query.version,
+        runtime: runtimeIdentity,
+        runtimeVersion: query.runtimeVersion,
+        evidence,
+        scope,
+        asOf: asOf ?? null,
+        observedAt: observedAt ?? null,
+      },
+      status: "unknown",
+      reason:
+        evidence === "documented"
+          ? "no applicable documented evidence; installability metadata does not establish documented support"
+          : `no applicable ${knownKinds} evidence`,
+      sourceIds: [],
+      supporting: [],
+      opposing: [],
+      accepted: [],
+      rejected: sortDecisions(rejected),
+      unresolved: [],
+    };
+    return { resolution, rows: rowsById };
+  }
+
+  const supporting = primary.filter(acceptsSupport);
+  const opposing = primary.filter((entry) => !acceptsSupport(entry));
+  if (supporting.length > 0 && opposing.length > 0) {
+    const unresolved = primary.map((entry) => {
+      const support = acceptsSupport(entry);
+      const decision = makeDecision(
+        entry,
+        "unresolved",
+        `equally authoritative ${entry.kind} evidence conflicts with ${primary
+          .filter((other) => other.id !== entry.id)
+          .map((other) => other.id)
+          .join(", ")}`,
+        support,
+      );
+      decisions.set(entry.id, decision);
+      return decision;
+    });
+    const rejected = [...decisions.values()].filter(
+      (decision) => decision.disposition !== "accepted" && decision.disposition !== "unresolved",
+    );
+    const resolution: EvidenceResolution = {
+      schemaVersion: "ebb.evidence-resolution.v1",
+      query: {
+        subject: subjectIdentity,
+        version: query.version,
+        runtime: runtimeIdentity,
+        runtimeVersion: query.runtimeVersion,
+        evidence,
+        scope,
+        asOf: asOf ?? null,
+        observedAt: observedAt ?? null,
+      },
+      status: "unresolved",
+      reason: `equally authoritative ${primary[0]!.kind} evidence conflicts`,
+      sourceIds: [],
+      supporting: sortDecisions(supporting.map((entry) => decisions.get(entry.id)!)).map(
+        (decision) => decision.sourceId,
+      ),
+      opposing: sortDecisions(opposing.map((entry) => decisions.get(entry.id)!)).map((decision) => decision.sourceId),
+      accepted: [],
+      rejected: sortDecisions(rejected),
+      unresolved: sortDecisions(unresolved),
+    };
+    return { resolution, rows: rowsById };
+  }
+
+  const acceptedEntries = supporting.length > 0 ? supporting : opposing;
+  const accepted = acceptedEntries.map((entry) => {
+    const support = acceptsSupport(entry);
+    const decision = makeDecision(
+      entry,
+      "accepted",
+      support
+        ? `${entry.kind} evidence supports the runtime on the queried version`
+        : `${entry.kind} evidence excludes the runtime on the queried version`,
+      support,
+    );
+    decisions.set(entry.id, decision);
+    return decision;
+  });
+  const rejected = [...decisions.values()].filter((decision) => decision.disposition !== "accepted");
+  const status = supporting.length > 0 ? "supported" : "not-supported";
+  const sourceIds = [...new Set(accepted.map((decision) => decision.sourceId))].sort();
+  const resolution: EvidenceResolution = {
+    schemaVersion: "ebb.evidence-resolution.v1",
+    query: {
+      subject: subjectIdentity,
+      version: query.version,
+      runtime: runtimeIdentity,
+      runtimeVersion: query.runtimeVersion,
+      evidence,
+      scope,
+      asOf: asOf ?? null,
+      observedAt: observedAt ?? null,
+    },
+    status,
+    reason:
+      status === "supported"
+        ? `${accepted[0]!.kind} evidence supports the runtime`
+        : `${accepted[0]!.kind} evidence excludes the runtime`,
+    sourceIds,
+    supporting: sortDecisions(accepted.filter((decision) => decision.supports === true)).map(
+      (decision) => decision.sourceId,
+    ),
+    opposing: sortDecisions(accepted.filter((decision) => decision.supports === false)).map(
+      (decision) => decision.sourceId,
+    ),
+    accepted: sortDecisions(accepted),
+    rejected: sortDecisions(rejected),
+    unresolved: [],
+  };
+  return { resolution, rows: rowsById };
+}
+
+function sortDecisions(decisions: readonly EvidenceClaimDecision[]): EvidenceClaimDecision[] {
+  return [...decisions].sort((left, right) => {
+    if (left.id !== right.id) return left.id < right.id ? -1 : 1;
+    if (left.disposition !== right.disposition) return left.disposition < right.disposition ? -1 : 1;
+    return left.sourceId < right.sourceId ? -1 : left.sourceId > right.sourceId ? 1 : 0;
+  });
+}
+
+/** Resolve conflicting compatibility evidence deterministically, explaining each accepted and rejected source. */
+export function resolveEvidence(
+  tables: CompatibilityTable | readonly CompatibilityTable[],
+  query: EvidenceQuery,
+): EvidenceResolution {
+  const list = Array.isArray(tables) ? (tables as readonly CompatibilityTable[]) : [tables as CompatibilityTable];
+  return resolveCompiled(compileTables(list), query).resolution;
+}
+
+/** Replay archived observations in chronological order against the same query. */
+export function replayEvidence(
+  observations: readonly ArchivedObservation[],
+  query: EvidenceQuery,
+): EvidenceReplayResult {
+  return {
+    query,
+    observations: [...observations]
+      .sort((left, right) => (left.observedAt < right.observedAt ? -1 : left.observedAt > right.observedAt ? 1 : 0))
+      .map((observation) => ({
+        observedAt: observation.observedAt,
+        resolution: resolveEvidence(observation.tables, {
+          ...query,
+          observedAt: query.observedAt ?? observation.observedAt,
+          asOf: query.asOf ?? observation.asOf ?? observation.observedAt,
+        }),
+      })),
+  };
+}
+
 /** Creates an offline compatibility reader. Table order breaks ties at the same evidence level. */
 export function createCompatibilityReader(tables: readonly CompatibilityTable[]): CompatibilityReader {
+  const compiled = compileTables(tables);
   const bySubject = new Map<string, CompiledRow[]>();
-  for (const { rows } of tables) {
-    for (const row of rows) {
-      const entries = bySubject.get(row.subject) ?? [];
-      entries.push({
-        row,
-        subject: parseVers(row.subjectVers),
-        requirements: row.requires.map(({ purl, vers }) => ({ purl, range: parseVers(vers) })),
-      });
-      bySubject.set(row.subject, entries);
-    }
+  for (const entry of compiled) {
+    const entries = bySubject.get(entry.row.subject) ?? [];
+    entries.push(entry);
+    bySubject.set(entry.row.subject, entries);
   }
 
   function requirementsOf(purl: string, version: string): readonly CompatibilityRow[] {
@@ -85,7 +666,7 @@ export function createCompatibilityReader(tables: readonly CompatibilityTable[])
       .map(({ row }) => row);
   }
 
-  function supports(purl: string, version: string, runtimePurl: string, runtimeVersion: string): SupportResult {
+  function legacySupports(purl: string, version: string, runtimePurl: string, runtimeVersion: string): SupportResult {
     const runtime = purlIdentity(runtimePurl);
     const candidates = (bySubject.get(purlIdentity(purl)) ?? []).filter(
       ({ row, requirements }) =>
@@ -103,7 +684,7 @@ export function createCompatibilityReader(tables: readonly CompatibilityTable[])
     return fallback ? { status: "not-supported", row: fallback.row } : { status: "unknown" };
   }
 
-  function firstSupporting(purl: string, runtimePurl: string, runtimeVersion: string): FirstSupportingResult {
+  function legacyFirstSupporting(purl: string, runtimePurl: string, runtimeVersion: string): FirstSupportingResult {
     const runtime = purlIdentity(runtimePurl);
     const entries = (bySubject.get(purlIdentity(purl)) ?? []).filter(({ row, requirements }) => {
       const ranges = requirements.filter(({ purl }) => purl === runtime);
@@ -124,13 +705,84 @@ export function createCompatibilityReader(tables: readonly CompatibilityTable[])
       ),
     );
     for (const version of [...candidates].sort((left, right) => compare.compare(left, right))) {
-      const answer = supports(purl, version, runtime, runtimeVersion);
+      const answer = legacySupports(purl, version, runtime, runtimeVersion);
       if (answer.status === "supported") return { status: answer.status, row: answer.row, version };
     }
     return { status: "unknown" };
   }
 
-  return { requirementsOf, supports, firstSupporting };
+  function resolve(query: EvidenceQuery): EvidenceResolution {
+    return resolveCompiled(compiled, query).resolution;
+  }
+
+  function supports(
+    purl: string,
+    version: string,
+    runtimePurl: string,
+    runtimeVersion: string,
+    options?: EvidenceQueryOptions,
+  ): SupportResult {
+    if (options === undefined) return legacySupports(purl, version, runtimePurl, runtimeVersion);
+    const internal = resolveCompiled(compiled, {
+      ...options,
+      subject: purl,
+      version,
+      runtime: runtimePurl,
+      runtimeVersion,
+    });
+    const { resolution } = internal;
+    if (resolution.status === "supported" || resolution.status === "not-supported") {
+      const row = internal.rows.get(resolution.accepted[0]!.id);
+      if (row) return { status: resolution.status, row, resolution };
+    }
+    return { status: "unknown", resolution };
+  }
+
+  function firstSupporting(
+    purl: string,
+    runtimePurl: string,
+    runtimeVersion: string,
+    options?: EvidenceQueryOptions,
+  ): FirstSupportingResult {
+    if (options === undefined) return legacyFirstSupporting(purl, runtimePurl, runtimeVersion);
+    const runtime = purlIdentity(runtimePurl);
+    const evidence = options.evidence ?? options.kind ?? "all";
+    const scope = options.scope ?? "runtime";
+    const entries = (bySubject.get(purlIdentity(purl)) ?? []).filter(({ row, requirements, scope: rowScope }) => {
+      if (scope !== "*" && rowScope !== scope) return false;
+      if (evidence !== "all" && row.kind !== evidence) return false;
+      if (evidence === "documented" && !isStableRuntime(runtime, runtimeVersion)) return false;
+      const ranges = requirements.filter(({ purl: requirementPurl }) => requirementPurl === runtime);
+      return (
+        canUse(row, runtime, runtimeVersion) &&
+        ranges.length > 0 &&
+        ranges.every(({ range }) => matches(range, runtimeVersion))
+      );
+    });
+    const scheme = entries[0]?.subject.scheme;
+    if (!scheme) return { status: "unknown" };
+    const compare = versionScheme(scheme);
+    const candidates = new Set(
+      entries.flatMap(({ subject }) =>
+        subject.constraints
+          .filter(({ comparator }) => comparator === "=" || comparator === ">=")
+          .map(({ version }) => version),
+      ),
+    );
+    for (const version of [...candidates].sort((left, right) => compare.compare(left, right))) {
+      const answer = supports(purl, version, runtime, runtimeVersion, options);
+      if (answer.status === "supported")
+        return {
+          status: answer.status,
+          row: answer.row,
+          version,
+          ...(answer.resolution !== undefined ? { resolution: answer.resolution } : {}),
+        };
+    }
+    return { status: "unknown" };
+  }
+
+  return { requirementsOf, supports, firstSupporting, resolve };
 }
 
 let bundledReader: CompatibilityReader | undefined;
@@ -154,11 +806,38 @@ export function requirementsOf(purl: string, version: string): readonly Compatib
 }
 
 /** Evaluates one runtime against the applicable compatibility rows. */
-export function supports(purl: string, version: string, runtimePurl: string, runtimeVersion: string): SupportResult {
-  return bundled().supports(purl, version, runtimePurl, runtimeVersion);
+export function supports(
+  purl: string,
+  version: string,
+  runtimePurl: string,
+  runtimeVersion: string,
+  options?: EvidenceQueryOptions,
+): SupportResult {
+  return bundled().supports(purl, version, runtimePurl, runtimeVersion, options);
 }
 
 /** Finds the first explicitly supported release evidenced by the bundled tables. */
-export function firstSupporting(purl: string, runtimePurl: string, runtimeVersion: string): FirstSupportingResult {
-  return bundled().firstSupporting(purl, runtimePurl, runtimeVersion);
+export function firstSupporting(
+  purl: string,
+  runtimePurl: string,
+  runtimeVersion: string,
+  options?: EvidenceQueryOptions,
+): FirstSupportingResult {
+  return bundled().firstSupporting(purl, runtimePurl, runtimeVersion, options);
+}
+
+/** Explicit documented-support query; declared installation metadata cannot answer it. */
+export function documentedSupport(
+  purl: string,
+  version: string,
+  runtimePurl: string,
+  runtimeVersion: string,
+  options?: Omit<EvidenceQueryOptions, "evidence" | "kind">,
+): SupportResult {
+  return bundled().supports(purl, version, runtimePurl, runtimeVersion, { ...options, evidence: "documented" });
+}
+
+/** Explain a compatibility decision using the bundled tables. */
+export function resolveBundledEvidence(query: EvidenceQuery): EvidenceResolution {
+  return bundled().resolve(query);
 }

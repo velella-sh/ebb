@@ -58,6 +58,24 @@ assert.equal(supports(django, "5.1.3", python, "3.13").row.kind, "documented");
 
 Django’s PyPI declaration for 2.0a1 allows Python 3.13 on paper. For the Django 5.1 line, the official Python 3.13 support boundary is 5.1.3. [Django installation FAQ](https://docs.djangoproject.com/en/6.1/faq/install/#what-python-version-can-i-use-with-django)
 
+
+To ask only for documented support, use `documentedSupport` or pass `{ evidence: "documented" }` to `firstSupporting`. Declared installability metadata is filtered out first, and prerelease runtime versions remain unknown.
+
+```js
+import assert from "node:assert/strict";
+import { documentedSupport, firstSupporting } from "@velella/ebb/compat";
+
+const django = "pkg:pypi/django";
+const python = "pkg:generic/python";
+assert.equal(documentedSupport(django, "5.2.7", python, "3.14").status, "not-supported");
+assert.equal(documentedSupport(django, "5.2.8", python, "3.14").status, "supported");
+assert.equal(firstSupporting(django, python, "3.14").version, "2.0a1");
+const documented = firstSupporting(django, python, "3.14", { evidence: "documented" });
+assert.equal(documented.version, "5.2.8");
+assert.equal(documented.row.kind, "documented");
+assert.equal(documentedSupport(django, "5.2.8", python, "3.15.0rc1").status, "unknown");
+```
+
 ## Refresh declared metadata
 
 From an Ebb checkout, build the tools and run the runtime support importer.
