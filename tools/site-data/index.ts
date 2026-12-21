@@ -8,6 +8,7 @@ import { BUNDLED_ECOSYSTEMS } from "../../src/data/ecosystems.js";
 import type { RegistryV2 } from "../../src/registry.js";
 import { readDeclarationIndex } from "../importers/declared-index.js";
 import { writeDeclarationDirectory } from "./declarations.js";
+import { writeCutoffs } from "./cutoff.js";
 import { generateSiteData } from "./generate.js";
 import { imagePages } from "./images.js";
 import { modelPages } from "./models.js";
@@ -33,11 +34,12 @@ export async function main(argv: string[]): Promise<void> {
   const sha256 = getArg(argv, "--sha256");
   const historicalVerifier = getArg(argv, "--historical-verifier");
   const mizzenOut = getArg(argv, "--mizzen-out");
+  const cutoffModule = getArg(argv, "--cutoff-module");
   const ruleRoutesOut = getArg(argv, "--rule-routes-out");
   const declarationIndex = getArg(argv, "--declaration-index");
   const asOf = getArg(argv, "--as-of");
   const shouldValidate = argv.includes("--validate") || bundlePath !== undefined;
-  if (!bundlePath && (signaturePath || sha256 || historicalVerifier || mizzenOut || ruleRoutesOut)) {
+  if (!bundlePath && (signaturePath || sha256 || historicalVerifier || mizzenOut || cutoffModule || ruleRoutesOut)) {
     throw new Error("Signed release options require --bundle.");
   }
   if (declarationIndex && !mizzenOut) throw new Error("--declaration-index requires signed Mizzen site records.");
@@ -77,6 +79,7 @@ export async function main(argv: string[]): Promise<void> {
     const valResult = await validateSiteDataDir(outDir, { root });
     process.stderr.write(`✅ Site data validated against schema (${valResult.checkedFiles} files checked).\n`);
   }
+  if (rules) await writeCutoffs(root, join(outDir, "cutoff"), result.dataVersion, rules, cutoffModule);
   if (mizzenOut && rules && releaseLog) {
     // Package observations have their own provenance and do not change the signed rule set.
     const bundled = argv.includes("--package-maintenance")

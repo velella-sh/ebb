@@ -4,90 +4,6 @@
   "freshness": {
     "maxReviewAgeDays": 90
   },
-  "runtimeSupport": [
-    {
-      "purl": "pkg:composer/doctrine/doctrine-cache-bundle",
-      "latest": "1.4.0",
-      "runtime": "pkg:generic/php",
-      "source": {
-        "url": "https://packagist.org/packages/doctrine/doctrine-cache-bundle.json",
-        "accessedAt": "2026-12-20"
-      },
-      "constraint": "^7.1",
-      "history": {
-        "url": "https://github.com/php/php-src/tags",
-        "accessedAt": "2026-12-20"
-      },
-      "lines": [
-        {
-          "version": "7.1.33",
-          "ruleId": "php.runtime.eol-7.1",
-          "vers": "vers:semver/>=7.1.0|<7.2.0",
-          "deadline": "2019-12-01",
-          "source": {
-            "url": "https://www.php.net/releases/branches.php",
-            "accessedAt": "2026-12-09"
-          }
-        },
-        {
-          "version": "7.2.34",
-          "ruleId": "php.runtime.eol-7.2",
-          "vers": "vers:semver/>=7.2.0|<7.3.0",
-          "deadline": "2020-11-30",
-          "source": {
-            "url": "https://www.php.net/releases/branches.php",
-            "accessedAt": "2026-12-09"
-          }
-        },
-        {
-          "version": "7.3.33",
-          "ruleId": "php.runtime.eol-7.3",
-          "vers": "vers:semver/>=7.3.0|<7.4.0",
-          "deadline": "2021-12-06",
-          "source": {
-            "url": "https://www.php.net/releases/branches.php",
-            "accessedAt": "2026-12-09"
-          }
-        },
-        {
-          "version": "7.4.33",
-          "ruleId": "php.runtime.eol-7.4",
-          "vers": "vers:semver/>=7.4.0|<7.5.0",
-          "deadline": "2022-11-28",
-          "source": {
-            "url": "https://www.php.net/eol.php",
-            "accessedAt": "2026-12-12"
-          }
-        }
-      ]
-    },
-    {
-      "purl": "pkg:composer/doctrine/cache",
-      "latest": "2.2.0",
-      "runtime": "pkg:generic/php",
-      "source": {
-        "url": "https://packagist.org/packages/doctrine/cache.json",
-        "accessedAt": "2026-12-20"
-      },
-      "constraint": "~7.1 || ^8.0",
-      "history": {
-        "url": "https://github.com/php/php-src/tags",
-        "accessedAt": "2026-12-20"
-      },
-      "lines": [
-        {
-          "version": "8.2.37",
-          "ruleId": "php.runtime.eol-8.2",
-          "vers": "vers:semver/>=8.2.0|<8.3.0",
-          "deadline": "2026-12-31",
-          "source": {
-            "url": "https://www.php.net/supported-versions.php",
-            "accessedAt": "2026-12-13"
-          }
-        }
-      ]
-    }
-  ],
   "rules": [
     {
       "id": "php.drupal.end-of-life-8",
@@ -123,6 +39,12 @@
         "reviewedAt": "2026-12-20",
         "reviewer": "ebb-gates@31",
         "checks": [
+          {
+            "check": "source-reachable",
+            "result": "fail",
+            "at": "2026-12-21",
+            "tool": "review-trail@a574727a"
+          },
           {
             "check": "schema",
             "result": "pass",
@@ -233,6 +155,12 @@
         "reviewedAt": "2026-12-20",
         "reviewer": "ebb-gates@31",
         "checks": [
+          {
+            "check": "source-reachable",
+            "result": "fail",
+            "at": "2026-12-21",
+            "tool": "review-trail@a574727a"
+          },
           {
             "check": "schema",
             "result": "pass",
@@ -527,6 +455,90 @@
         ]
       },
       "confidence": "confirmed"
+    }
+  ],
+  "runtimeSupport": [
+    {
+      "purl": "pkg:composer/doctrine/doctrine-cache-bundle",
+      "latest": "1.4.0",
+      "runtime": "pkg:generic/php",
+      "source": {
+        "url": "https://packagist.org/packages/doctrine/doctrine-cache-bundle.json",
+        "accessedAt": "2026-12-20"
+      },
+      "constraint": "^7.1",
+      "history": {
+        "url": "https://github.com/php/php-src/tags",
+        "accessedAt": "2026-12-20"
+      },
+      "lines": [
+        {
+          "version": "7.1.33",
+          "ruleId": "php.runtime.eol-7.1",
+          "vers": "vers:semver/>=7.1.0|<7.2.0",
+          "deadline": "2019-12-01",
+          "source": {
+            "url": "https://www.php.net/releases/branches.php",
+            "accessedAt": "2026-12-09"
+          }
+        },
+        {
+          "version": "7.2.34",
+          "ruleId": "php.runtime.eol-7.2",
+          "vers": "vers:semver/>=7.2.0|<7.3.0",
+          "deadline": "2020-11-30",
+          "source": {
+            "url": "https://www.php.net/releases/branches.php",
+            "accessedAt": "2026-12-09"
+          }
+        },
+        {
+          "version": "7.3.33",
+          "ruleId": "php.runtime.eol-7.3",
+          "vers": "vers:semver/>=7.3.0|<7.4.0",
+          "deadline": "2021-12-06",
+          "source": {
+            "url": "https://www.php.net/releases/branches.php",
+            "accessedAt": "2026-12-09"
+          }
+        },
+        {
+          "version": "7.4.33",
+          "ruleId": "php.runtime.eol-7.4",
+          "vers": "vers:semver/>=7.4.0|<7.5.0",
+          "deadline": "2022-11-28",
+          "source": {
+            "url": "https://www.php.net/eol.php",
+            "accessedAt": "2026-12-12"
+          }
+        }
+      ]
+    },
+    {
+      "purl": "pkg:composer/doctrine/cache",
+      "latest": "2.2.0",
+      "runtime": "pkg:generic/php",
+      "source": {
+        "url": "https://packagist.org/packages/doctrine/cache.json",
+        "accessedAt": "2026-12-20"
+      },
+      "constraint": "~7.1 || ^8.0",
+      "history": {
+        "url": "https://github.com/php/php-src/tags",
+        "accessedAt": "2026-12-20"
+      },
+      "lines": [
+        {
+          "version": "8.2.37",
+          "ruleId": "php.runtime.eol-8.2",
+          "vers": "vers:semver/>=8.2.0|<8.3.0",
+          "deadline": "2026-12-31",
+          "source": {
+            "url": "https://www.php.net/supported-versions.php",
+            "accessedAt": "2026-12-13"
+          }
+        }
+      ]
     }
   ]
 }

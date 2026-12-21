@@ -4,7 +4,7 @@ export const osvLines = [
     ruleId: "go.runtime.end-of-support-1.25",
     vers: "vers:golang/>=1.25.0|<1.26.0",
     deadline: "2026-08-19",
-    observedAt: "2026-12-20",
+    observedAt: "2026-12-21",
     ids: [
       "GO-2026-6599",
       "GO-2026-6600",
@@ -32,7 +32,7 @@ export const osvLines = [
     ruleId: "go.runtime.end-of-support-1.24",
     vers: "vers:golang/>=1.24.0|<1.25.0",
     deadline: "2026-02-10",
-    observedAt: "2026-12-20",
+    observedAt: "2026-12-21",
     ids: [
       "GO-2026-4601",
       "GO-2026-4602",
@@ -89,7 +89,7 @@ export const osvLines = [
     ruleId: "go.runtime.end-of-support-1.23",
     vers: "vers:golang/>=1.23.0|<1.24.0",
     deadline: "2025-08-12",
-    observedAt: "2026-12-20",
+    observedAt: "2026-12-21",
     ids: [
       "GO-2025-4006",
       "GO-2025-4007",
@@ -162,7 +162,7 @@ export const osvLines = [
     ruleId: "go.runtime.end-of-support-1.22",
     vers: "vers:golang/>=1.22.0|<1.23.0",
     deadline: "2025-02-11",
-    observedAt: "2026-12-20",
+    observedAt: "2026-12-21",
     ids: [
       "GO-2025-3503",
       "GO-2025-3563",
@@ -242,7 +242,7 @@ export const osvLines = [
     ruleId: "go.runtime.end-of-support-1.21",
     vers: "vers:golang/>=1.21.0|<1.22.0",
     deadline: "2024-08-13",
-    observedAt: "2026-12-20",
+    observedAt: "2026-12-21",
     ids: [
       "GO-2024-3105",
       "GO-2024-3106",

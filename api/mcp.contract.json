@@ -1,5 +1,317 @@
 {
   "resources": {
+    "ebb://cutoff/claude-haiku-4-5-20251001": {
+      "contentSchema": {
+        "properties": {
+          "asOf": {
+            "type": "string"
+          },
+          "cutoff": {
+            "type": "string"
+          },
+          "cutoffKind": {
+            "enum": [
+              "training",
+              "knowledge"
+            ],
+            "type": "string"
+          },
+          "cutoffSource": {
+            "type": "string"
+          },
+          "dataVersion": {
+            "type": "string"
+          },
+          "events": {
+            "items": {
+              "properties": {
+                "deadline": {
+                  "type": "string"
+                },
+                "event": {
+                  "type": "string"
+                },
+                "purl": {
+                  "type": "string"
+                },
+                "ruleId": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ruleId",
+                "purl",
+                "event",
+                "deadline",
+                "source"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "model": {
+            "type": "string"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "model",
+          "cutoff",
+          "cutoffKind",
+          "cutoffSource",
+          "dataVersion",
+          "asOf",
+          "total",
+          "truncated",
+          "events"
+        ],
+        "type": "object"
+      },
+      "mimeType": "application/json",
+      "name": "Lifecycle events after the declared cutoff for claude-haiku-4-5-20251001"
+    },
+    "ebb://cutoff/claude-sonnet-4-6": {
+      "contentSchema": {
+        "properties": {
+          "asOf": {
+            "type": "string"
+          },
+          "cutoff": {
+            "type": "string"
+          },
+          "cutoffKind": {
+            "enum": [
+              "training",
+              "knowledge"
+            ],
+            "type": "string"
+          },
+          "cutoffSource": {
+            "type": "string"
+          },
+          "dataVersion": {
+            "type": "string"
+          },
+          "events": {
+            "items": {
+              "properties": {
+                "deadline": {
+                  "type": "string"
+                },
+                "event": {
+                  "type": "string"
+                },
+                "purl": {
+                  "type": "string"
+                },
+                "ruleId": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ruleId",
+                "purl",
+                "event",
+                "deadline",
+                "source"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "model": {
+            "type": "string"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "model",
+          "cutoff",
+          "cutoffKind",
+          "cutoffSource",
+          "dataVersion",
+          "asOf",
+          "total",
+          "truncated",
+          "events"
+        ],
+        "type": "object"
+      },
+      "mimeType": "application/json",
+      "name": "Lifecycle events after the declared cutoff for claude-sonnet-4-6"
+    },
+    "ebb://cutoff/gpt-5.4-mini-2026-03-17": {
+      "contentSchema": {
+        "properties": {
+          "asOf": {
+            "type": "string"
+          },
+          "cutoff": {
+            "type": "string"
+          },
+          "cutoffKind": {
+            "enum": [
+              "training",
+              "knowledge"
+            ],
+            "type": "string"
+          },
+          "cutoffSource": {
+            "type": "string"
+          },
+          "dataVersion": {
+            "type": "string"
+          },
+          "events": {
+            "items": {
+              "properties": {
+                "deadline": {
+                  "type": "string"
+                },
+                "event": {
+                  "type": "string"
+                },
+                "purl": {
+                  "type": "string"
+                },
+                "ruleId": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ruleId",
+                "purl",
+                "event",
+                "deadline",
+                "source"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "model": {
+            "type": "string"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "model",
+          "cutoff",
+          "cutoffKind",
+          "cutoffSource",
+          "dataVersion",
+          "asOf",
+          "total",
+          "truncated",
+          "events"
+        ],
+        "type": "object"
+      },
+      "mimeType": "application/json",
+      "name": "Lifecycle events after the declared cutoff for gpt-5.4-mini-2026-03-17"
+    },
+    "ebb://cutoff/gpt-5.5-2026-04-23": {
+      "contentSchema": {
+        "properties": {
+          "asOf": {
+            "type": "string"
+          },
+          "cutoff": {
+            "type": "string"
+          },
+          "cutoffKind": {
+            "enum": [
+              "training",
+              "knowledge"
+            ],
+            "type": "string"
+          },
+          "cutoffSource": {
+            "type": "string"
+          },
+          "dataVersion": {
+            "type": "string"
+          },
+          "events": {
+            "items": {
+              "properties": {
+                "deadline": {
+                  "type": "string"
+                },
+                "event": {
+                  "type": "string"
+                },
+                "purl": {
+                  "type": "string"
+                },
+                "ruleId": {
+                  "type": "string"
+                },
+                "source": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "ruleId",
+                "purl",
+                "event",
+                "deadline",
+                "source"
+              ],
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "model": {
+            "type": "string"
+          },
+          "total": {
+            "type": "integer"
+          },
+          "truncated": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "model",
+          "cutoff",
+          "cutoffKind",
+          "cutoffSource",
+          "dataVersion",
+          "asOf",
+          "total",
+          "truncated",
+          "events"
+        ],
+        "type": "object"
+      },
+      "mimeType": "application/json",
+      "name": "Lifecycle events after the declared cutoff for gpt-5.5-2026-04-23"
+    },
     "ebb://upcoming": {
       "contentSchema": {
         "properties": {

@@ -8,7 +8,7 @@ on:
     - cron: "17 3 * * *"
   push:
     branches: [main]
-    paths: ["docs/**", "registry/**", "tools/cards/**", "tools/coverage/**", "metrics/top-packages/**", "tools/static-api/**", "tools/site-data/**", "schemas/site-data.v1.schema.json", "schemas/prediction.v1.schema.json", "schemas/lifecycle/**", "src/**", "llms.txt", "llms-full.txt", ".github/workflows/deploy-site.yml"]
+    paths: ["evals/cutoff/models.json", "docs/**", "registry/**", "tools/cards/**", "tools/coverage/**", "metrics/top-packages/**", "tools/static-api/**", "tools/site-data/**", "schemas/site-data.v1.schema.json", "schemas/prediction.v1.schema.json", "schemas/lifecycle/**", "src/**", "llms.txt", "llms-full.txt", ".github/workflows/deploy-site.yml"]
 
 permissions: {}
 
@@ -41,6 +41,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 75
     outputs:
+      cutoff-sha256: ${{ steps.cutoffs.outputs.sha256 }}
       safety-sha256: ${{ steps.safety.outputs.sha256 }}
       eol-compat-sha256: ${{ steps.eol-compat.outputs.sha256 }}
     permissions:
@@ -110,8 +111,10 @@ jobs:
           node dist/tools/site-data/index.js \
             --bundle "$release_dir/$bundle" --signature "$release_dir/$bundle.sigstore.json" \
             --sha256 "$SITE_DATA_SHA256" --data-version "$SITE_DATA_VERSION" --as-of "$site_as_of" \
+            --cutoff-module src/mcp/resources/cutoff-data.ts \
             --out "$RUNNER_TEMP/site-records" --mizzen-out docs/_data/site-records --package-maintenance "${args[@]}"
-          if ! git diff --quiet -- tools/site-data/public-rule-routes.ts; then
+          npm exec --offline -- biome format --write src/mcp/resources/cutoff-data.ts
+          if ! git diff --quiet -- tools/site-data/public-rule-routes.ts src/mcp/resources/cutoff-data.ts; then
             npm run build --silent
           fi
       - name: Render the signed coverage report
@@ -307,6 +310,13 @@ jobs:
           node dist/tools/static-api/index.js --out "$RUNNER_TEMP/site/api/v1" \
             --eol-compat-out "$RUNNER_TEMP/site/api/eol-compat/v1" \
             --lifecycle-schemas-out "$RUNNER_TEMP/site/schemas/lifecycle" "${args[@]}"
+      - name: Compare signed cutoff files with the installed MCP server
+        id: cutoffs
+        run: |
+          cp -R "$RUNNER_TEMP/site-records/cutoff" "$RUNNER_TEMP/site/"
+          export LC_ALL=C
+          echo "sha256=$(cat "$RUNNER_TEMP/site/cutoff/"* | sha256sum | cut -d" " -f1)" >> "$GITHUB_OUTPUT"
+          EBB_CUTOFF_DIR="$RUNNER_TEMP/site/cutoff" node --test dist/tests/mcp/packed.test.js
       - name: Check published declaration directory links
         run: EBB_SITE_BUILT_HTML="$RUNNER_TEMP/site" node --test --test-name-pattern='the built declaration directory' dist/tests/declared-directory.test.js
       - name: Record built compatibility response
@@ -351,6 +361,11 @@ jobs:
           PAGE_URL: ${{ steps.deploy.outputs.page_url }}
           EOL_COMPAT_SHA256: ${{ needs.build.outputs.eol-compat-sha256 }}
         run: node dist/tools/static-api/smoke.js "${PAGE_URL}api/v1" "$EOL_COMPAT_SHA256" --lifecycle-schemas
+      - name: Check deployed cutoff files
+        env:
+          EBB_CUTOFF_SHA256: ${{ needs.build.outputs.cutoff-sha256 }}
+          EBB_CUTOFF_PUBLIC: ${{ steps.deploy.outputs.page_url }}cutoff/
+        run: node --test dist/tests/cutoff/digest.test.js
       - name: Check the published data safety counts
         if: github.repository == 'velella-sh/ebb'
         env:

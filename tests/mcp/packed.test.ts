@@ -6,6 +6,8 @@ import { basename, join, resolve } from "node:path";
 import { describe, it } from "node:test";
 import { McpServer, type McpToolResult } from "../../src/mcp/index.js";
 import { rpc } from "../../tools/contracts/mcp.js";
+import { markdown, type Digest } from "../../tools/site-data/cutoff.js";
+import { cutoffData } from "../../src/mcp/resources/cutoff-data.js";
 import { packageTarball } from "../package-tarball.js";
 import { StdioJsonRpcSession } from "./stdio-wait.js";
 
@@ -144,6 +146,16 @@ describe("MCP packed tarball stdio", () => {
         Object.fromEntries(available.result.tools.map(({ name, description }) => [name, description])),
         snapshot,
       );
+
+      for (const [model, snapshot] of Object.entries(cutoffData)) {
+        const uri = "ebb://cutoff/" + model;
+        session.write({ jsonrpc: "2.0", id: model, method: "resources/read", params: { uri } });
+        const response = (await session.waitForResponse(model)) as { result: { contents: unknown[] } };
+        const dir = process.env.EBB_CUTOFF_DIR;
+        const text = dir ? readFileSync(join(dir, model + ".json"), "utf8") : snapshot;
+        assert.deepEqual(response.result.contents, [{ uri, mimeType: "application/json", text }]);
+        if (dir) assert.equal(readFileSync(join(dir, model + ".md"), "utf8"), markdown(JSON.parse(text) as Digest));
+      }
 
       const candidate = new McpServer();
       assert.deepEqual(available.result, await rpc(candidate, "tools/list"));
