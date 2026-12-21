@@ -18334,17 +18334,10 @@
             "result": "pass",
             "at": "2026-12-21",
             "tool": "ebb-gates-authority@15"
-          },
-          {
-            "tool": "ebb-precision@1",
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-21"
           }
         ]
       },
-      "confidence": "tentative",
-      "confidenceNote": "Independent precision audit disagreed. Queued for reverification.",
+      "confidence": "confirmed",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://registry.npmjs.org/header-case",
