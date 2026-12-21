@@ -1902,6 +1902,12 @@
         "importer": "aws-rds",
         "checks": [
           {
+            "tool": "ebb-precision@1",
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-21"
+          },
+          {
             "check": "schema",
             "result": "pass",
             "at": "2026-12-21",
@@ -1972,12 +1978,6 @@
             "result": "pass",
             "at": "2026-12-21",
             "tool": "ebb-gates-authority@15"
-          },
-          {
-            "tool": "ebb-precision@1",
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-21"
           }
         ]
       },
@@ -2057,6 +2057,12 @@
         "method": "imported",
         "checks": [
           {
+            "tool": "ebb-precision@1",
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-21"
+          },
+          {
             "check": "schema",
             "result": "pass",
             "at": "2026-12-21",
@@ -2127,12 +2133,6 @@
             "result": "pass",
             "at": "2026-12-21",
             "tool": "ebb-gates-authority@15"
-          },
-          {
-            "tool": "ebb-precision@1",
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-21"
           }
         ],
         "reviewers": [
@@ -3169,6 +3169,12 @@
         "importer": "aws-rds",
         "checks": [
           {
+            "tool": "ebb-precision@1",
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-21"
+          },
+          {
             "check": "schema",
             "result": "pass",
             "at": "2026-12-21",
@@ -3239,12 +3245,6 @@
             "result": "pass",
             "at": "2026-12-21",
             "tool": "ebb-gates-authority@15"
-          },
-          {
-            "tool": "ebb-precision@1",
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-21"
           }
         ]
       },

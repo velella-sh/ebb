@@ -1641,6 +1641,12 @@
         "importer": "npm-deprecated",
         "checks": [
           {
+            "tool": "ebb-precision@1",
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-19"
+          },
+          {
             "check": "schema",
             "result": "pass",
             "at": "2026-12-19",
@@ -1705,12 +1711,6 @@
             "result": "pass",
             "at": "2026-12-19",
             "tool": "ebb-gates-authority@15"
-          },
-          {
-            "tool": "ebb-precision@1",
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-19"
           }
         ]
       },
@@ -2112,6 +2112,12 @@
         "importer": "npm-deprecated",
         "checks": [
           {
+            "tool": "ebb-precision@1",
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-21"
+          },
+          {
             "check": "schema",
             "result": "pass",
             "at": "2026-12-21",
@@ -2176,12 +2182,6 @@
             "result": "pass",
             "at": "2026-12-21",
             "tool": "ebb-gates-authority@15"
-          },
-          {
-            "tool": "ebb-precision@1",
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-21"
           }
         ]
       },
@@ -15142,6 +15142,12 @@
         "importer": "npm-deprecated",
         "checks": [
           {
+            "tool": "ebb-precision@1",
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-21"
+          },
+          {
             "check": "schema",
             "result": "pass",
             "at": "2026-12-21",
@@ -15206,12 +15212,6 @@
             "result": "pass",
             "at": "2026-12-21",
             "tool": "ebb-gates-authority@15"
-          },
-          {
-            "tool": "ebb-precision@1",
-            "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-21"
           }
         ]
       },

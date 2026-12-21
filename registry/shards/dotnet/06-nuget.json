@@ -7534,6 +7534,12 @@
         "importer": "dotnet-2",
         "checks": [
           {
+            "check": "source-reachable",
+            "result": "fail",
+            "at": "2026-12-21",
+            "tool": "review-trail@a574727a"
+          },
+          {
             "check": "schema",
             "result": "pass",
             "at": "2026-12-19",
@@ -7664,6 +7670,12 @@
         "method": "imported",
         "importer": "dotnet-2",
         "checks": [
+          {
+            "check": "source-reachable",
+            "result": "fail",
+            "at": "2026-12-21",
+            "tool": "review-trail@a574727a"
+          },
           {
             "check": "schema",
             "result": "pass",
