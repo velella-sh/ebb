@@ -1,0 +1,15 @@
+{
+  "schemaVersion": "ebb.lifecycle-consequences.v1",
+  "query": {
+    "purl": "pkg:generic/aws-lambda-runtime/nodejs22.x",
+    "version": "1.0.0",
+    "asOf": "2027-08-01"
+  },
+  "milestoneFields": ["id", "ruleId", "event", "operation", "scope", "datePrecision", "projection", "source"],
+  "sourceFields": ["title", "url", "pointer"],
+  "operationFields": ["operation", "scope", "status", "evidence", "reason"],
+  "milestoneCount": 3,
+  "operationCount": 3,
+  "events": ["deprecation", "creation-block", "update-block"],
+  "statuses": ["deprecated", "blocked", "available"]
+}

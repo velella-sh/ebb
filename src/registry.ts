@@ -1,5 +1,6 @@
 import type { RuntimeSupport } from "./data-update/runtime-support.js";
 import type {
+  ConsequenceMilestoneDefinition,
   EvidenceSource,
   MigrationGuidance,
   ReplacementItem,
@@ -163,6 +164,8 @@ export interface RegistryV2Rule {
   unmaintainedEvidence?: UnmaintainedEvidence[];
   /** Latest package release and its declared runtime compatibility. */
   runtimeSupport?: RuntimeSupport;
+  /** Evidence-backed operational consequence milestones, independent of the legacy deadline. */
+  consequences?: ConsequenceMilestoneDefinition[];
   /** Review and observation metadata supporting this rule. */
   provenance: Provenance;
   /** Migration guidance attached to the rule, when available. */
@@ -258,6 +261,7 @@ const RULE_FIELDS = new Set([
   "sources",
   "unmaintainedEvidence",
   "runtimeSupport",
+  "consequences",
   "provenance",
   "migration",
   "usage",
@@ -1067,6 +1071,7 @@ const V2_ONLY_FIELDS = new Set([
   "provenance",
   "unmaintainedEvidence",
   "runtimeSupport",
+  "consequences",
 ]);
 
 /**

@@ -1,0 +1,79 @@
+{
+  "rules": [
+    {
+      "id": "example.service.lifecycle",
+      "ecosystem": "generic",
+      "purl": "pkg:generic/example-service",
+      "vers": "vers:semver/*",
+      "event": "end-of-life",
+      "title": "Example service lifecycle",
+      "summary": "Fixed fixture for consequence evaluation.",
+      "severity": "high",
+      "deadline": "2027-04-15",
+      "sources": [
+        {
+          "title": "Example lifecycle schedule",
+          "url": "https://example.test/schedule",
+          "accessedAt": "2026-12-22",
+          "pointer": "/schedule"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@35",
+        "method": "manual"
+      },
+      "consequences": [
+        {
+          "id": "maintenance-end",
+          "event": "maintenance-end",
+          "operation": "use",
+          "scope": "service",
+          "date": "2027-01-01",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Example lifecycle schedule",
+            "url": "https://example.test/schedule",
+            "pointer": "/schedule/maintenance-end",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        {
+          "id": "creation-block",
+          "event": "creation-block",
+          "operation": "create",
+          "scope": "resource",
+          "date": "2027-02-01",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "Example lifecycle schedule",
+            "url": "https://example.test/schedule",
+            "pointer": "/schedule/creation-block",
+            "accessedAt": "2026-12-22"
+          }
+        },
+        {
+          "id": "update-block",
+          "event": "update-block",
+          "operation": "update",
+          "scope": "resource",
+          "range": {
+            "from": "2027-04-01",
+            "to": "2027-04-15"
+          },
+          "datePrecision": "range",
+          "projection": "projected",
+          "source": {
+            "title": "Example lifecycle schedule",
+            "url": "https://example.test/schedule",
+            "pointer": "/schedule/update-block",
+            "accessedAt": "2026-12-22"
+          }
+        }
+      ]
+    }
+  ]
+}

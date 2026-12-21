@@ -140,6 +140,7 @@
       "sourcesOf": true,
       "stale": true,
       "supportedVersions": true,
+      "timeline": true,
       "toICal": true,
       "upcoming": true
     },
@@ -399,6 +400,15 @@
     "./conformance/producer": {
       "checkProducer": true,
       "producerIssues": true
+    },
+    "./consequences": {
+      "evaluateRuleConsequences": true,
+      "legacyCheckMilestone": true,
+      "legacyConsequenceMilestones": true,
+      "mapLegacyCheckEvent": true,
+      "milestoneBounds": true,
+      "sortConsequenceMilestones": true,
+      "summarizeConsequenceOperations": true
     },
     "./countdown": {
       "COUNTDOWN_BAR_WIDTH": true,
@@ -918,6 +928,12 @@
       "formatDiffText": true
     },
     "./domain": {
+      "consequenceEventValues": true,
+      "consequenceOperationValues": true,
+      "consequencePrecisionValues": true,
+      "consequenceProjectionValues": true,
+      "consequenceScopeValues": true,
+      "consequenceStatusValues": true,
       "severityValues": true,
       "sourceLanguageValues": true,
       "symbolShapeValues": true
@@ -997,6 +1013,7 @@
       "sourcesOf": true,
       "stale": true,
       "supportedVersions": true,
+      "timeline": true,
       "toICal": true,
       "upcoming": true
     },
@@ -1395,6 +1412,9 @@
       "normalizeSupportContext": true,
       "resolveSupportContext": true,
       "supportContextCacheKey": true
+    },
+    "./timeline": {
+      "timeline": true
     },
     "./upcoming": {
       "UpcomingError": true,

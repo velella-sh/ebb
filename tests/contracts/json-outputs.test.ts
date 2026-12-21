@@ -15,7 +15,14 @@ import { cliGoldens } from "../../tools/testing/refresh-cli-golden.js";
 import { rpc } from "../../tools/contracts/mcp.js";
 
 const ajv = new Ajv2020({ strict: false, validateFormats: false, allErrors: true });
-for (const name of ["result.v1", "rule.v2", "release-metadata.v1", "release-history.v1", "cli-output.v1"]) {
+for (const name of [
+  "result.v1",
+  "rule.v2",
+  "release-metadata.v1",
+  "release-history.v1",
+  "cli-output.v1",
+  "lifecycle-consequences.v1",
+]) {
   ajv.addSchema(JSON.parse(readFileSync(`schemas/${name}.schema.json`, "utf8")));
 }
 
@@ -92,7 +99,7 @@ describe("MCP tool structured output and outputSchema validation", () => {
 
     assert.ok(resp && resp.result);
     const tools = (resp.result as { tools: McpToolDefinition[] }).tools;
-    assert.equal(tools.length, 10);
+    assert.equal(tools.length, 11);
     assert.deepEqual(tools.map((tool) => tool.name).sort(), toolCalls.map((fixture) => fixture.name).sort());
 
     for (const tool of tools) {
@@ -115,6 +122,10 @@ describe("MCP tool structured output and outputSchema validation", () => {
     },
     { name: "sources_of", args: { ruleId: "npm.package.request.deprecated" } },
     { name: "upcoming", args: { as_of: "2026-01-01" } },
+    {
+      name: "timeline",
+      args: { purl: "pkg:generic/aws-lambda-runtime/nodejs22.x", version: "1.0.0", as_of: "2027-08-01" },
+    },
   ];
 
   for (const { name, args } of toolCalls) {

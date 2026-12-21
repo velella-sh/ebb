@@ -22,6 +22,7 @@ import { normalizePurl, parsePurl, purlIdentity } from "./purl.js";
 import { deadlineForVersion, isComponentRule, lifecycleEventPrecedence } from "./registry.js";
 import type { LifecycleEvent, RegistryV2Rule } from "./registry.js";
 import { confidenceOf } from "./confidence.js";
+import { evaluateRuleConsequences } from "./consequences.js";
 import {
   daysLeft as daysUntil,
   RESULT_SCHEMA_VERSION,
@@ -462,6 +463,10 @@ function toCheckMatch(
   if (rule.noSuccessor) match.noSuccessor = rule.noSuccessor;
   if (rule.migration) match.migration = rule.migration;
   if (rule.requires) match.requires = rule.requires;
+  if (rule.consequences?.length) {
+    const consequences = evaluateRuleConsequences(rule, asOf);
+    if (consequences) match.consequences = consequences;
+  }
   return match;
 }
 

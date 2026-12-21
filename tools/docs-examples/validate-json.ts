@@ -9,6 +9,7 @@ const knownVersions: Record<string, string> = {
   "ebb.codenames.v1": "codenames.v1.schema.json",
   "ebb.evidence-resolution.v1": "evidence-resolution.v1.schema.json",
   "ebb.support-context.v1": "support-context.v1.schema.json",
+  "ebb.lifecycle-consequences.v1": "lifecycle-consequences.v1.schema.json",
   "ebb.release-metadata.v1": "release-metadata.v1.schema.json",
   "ebb.compat.v1": "compat.v1.schema.json",
   "ebb.data-bundle.v2": "data-bundle.v2.schema.json",

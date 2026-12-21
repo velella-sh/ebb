@@ -49,6 +49,7 @@ Stability tags on `CheckResult` and `CheckMatch` match the JSDoc annotations in 
 | `sources` | `EvidenceSource[]` | `@stable` | Authoritative evidence pages the rule cites. |
 | `reviewedAt` | `string` | `@stable` | Date (`YYYY-MM-DD`) the rule was last checked against its sources. |
 | `confidence` | `"confirmed" \| "likely" \| "tentative"` (optional) | `@stable` | Confidence level of the rule match. |
+| `consequences` | `MatchConsequences` (optional) | `@experimental` | Evidence-linked operation milestones and resulting operation states. |
 
 ## Maintenance evidence
 
@@ -594,6 +595,44 @@ Minimum runtime versions for the replacement. Optional, `@experimental`.
 ```json
 {
   "node": "18.0.0"
+}
+```
+
+### `consequences`
+
+Optional `@experimental` milestones and operation states evaluated at the query date. The object has `milestones` and `operations` arrays; each operation links its evidence milestone ids.
+
+<!-- example: output result.v1.schema.json#/$defs/match/properties/consequences -->
+
+```json
+{
+  "milestones": [
+    {
+      "id": "example:deprecation",
+      "ruleId": "example",
+      "event": "deprecation",
+      "operation": "use",
+      "scope": "runtime",
+      "date": "2027-05-30",
+      "datePrecision": "day",
+      "projection": "documented",
+      "source": {
+        "title": "Example policy",
+        "url": "https://example.test/policy",
+        "pointer": "/support/deprecation",
+        "accessedAt": "2026-12-22"
+      }
+    }
+  ],
+  "operations": [
+    {
+      "operation": "use",
+      "scope": "runtime",
+      "status": "deprecated",
+      "evidence": ["example:deprecation"],
+      "reason": "deprecation applies on 2027-05-30 (example:deprecation)."
+    }
+  ]
 }
 ```
 

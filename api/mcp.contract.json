@@ -438,6 +438,9 @@
                   "format": "uri",
                   "type": "string"
                 },
+                "consequences": {
+                  "type": "object"
+                },
                 "date": {
                   "type": [
                     "string",
@@ -1121,6 +1124,70 @@
         "required": [
           "ruleId",
           "sources",
+          "asOf",
+          "dataVersion"
+        ],
+        "type": "object"
+      }
+    },
+    "timeline": {
+      "inputSchema": {
+        "properties": {
+          "asOf": {
+            "type": "string"
+          },
+          "as_of": {
+            "type": "string"
+          },
+          "purl": {
+            "type": "string"
+          },
+          "version": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "purl",
+          "version"
+        ],
+        "type": "object"
+      },
+      "outputSchema": {
+        "properties": {
+          "asOf": {
+            "type": "string"
+          },
+          "dataVersion": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "milestones": {
+            "type": "array"
+          },
+          "operations": {
+            "type": "array"
+          },
+          "query": {
+            "type": "object"
+          },
+          "schemaVersion": {
+            "type": "string"
+          },
+          "sourceUrls": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "schemaVersion",
+          "query",
+          "milestones",
+          "operations",
+          "sourceUrls",
           "asOf",
           "dataVersion"
         ],

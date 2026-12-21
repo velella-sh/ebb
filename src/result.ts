@@ -5,7 +5,13 @@ import type { RuntimeSupport } from "./data-update/runtime-support.js";
  */
 
 import type { NoSuccessor } from "./replacement-core.js";
-import type { EvidenceSource, ReplacementItem, MigrationGuidance, ReplacementRequirements } from "./domain.js";
+import type {
+  EvidenceSource,
+  MatchConsequences,
+  ReplacementItem,
+  MigrationGuidance,
+  ReplacementRequirements,
+} from "./domain.js";
 import { EbbError } from "./errors.js";
 import { isIsoDate } from "./registry.js";
 import type { UnmaintainedEvidence } from "./data-update/unmaintained.js";
@@ -119,6 +125,12 @@ export interface ResultMatch {
    * @stable
    */
   confidence?: RuleConfidence;
+  /**
+   * Evidence-backed operational consequences declared by the rule.
+   * Absent for legacy rules that only carry a single deadline.
+   * @experimental
+   */
+  consequences?: MatchConsequences;
 }
 
 /**

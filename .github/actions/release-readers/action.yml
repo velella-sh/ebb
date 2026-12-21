@@ -115,4 +115,14 @@ runs:
           '. + {supportContext:{typescript:$ts, go:$go, python:$py}}' \
           "$RUNNER_TEMP/readers.json" > "$work/readers.json"
         mv "$work/readers.json" "$RUNNER_TEMP/readers.json"
+        consequences="$GITHUB_WORKSPACE/tests/conformance/lifecycle-consequences"
+        node "$consequences/reader.mjs" | tee "$work/lifecycle-consequences-typescript.txt"
+        go run "$consequences/reader.go" "$consequences" | tee "$work/lifecycle-consequences-go.txt"
+        python3 "$consequences/reader.py" "$consequences" | tee "$work/lifecycle-consequences-python.txt"
+        jq -e --argjson ts "$(grep -c '^ok lifecycle-consequences typescript' "$work/lifecycle-consequences-typescript.txt")" \
+          --argjson go "$(grep -c '^ok lifecycle-consequences go' "$work/lifecycle-consequences-go.txt")" \
+          --argjson py "$(grep -c '^ok lifecycle-consequences python' "$work/lifecycle-consequences-python.txt")" \
+          '. + {lifecycleConsequences:{typescript:$ts, go:$go, python:$py}}' \
+          "$RUNNER_TEMP/readers.json" > "$work/readers.json"
+        mv "$work/readers.json" "$RUNNER_TEMP/readers.json"
         cat "$RUNNER_TEMP/readers.json" >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,94 @@
+[
+  {
+    "id": "lambda-source-linked-milestones",
+    "spec": [
+      "ELF-CONSEQUENCE-01"
+    ],
+    "category": "positive",
+    "description": "AWS Lambda nodejs22.x exposes source-linked deprecation, creation-block and update-block milestones with event, operation, scope, date precision, projection and source pointer.",
+    "input": {
+      "purl": "pkg:generic/aws-lambda-runtime/nodejs22.x",
+      "version": "1.0.0",
+      "asOf": "2027-08-01"
+    },
+    "expected": {
+      "events": [
+        "deprecation",
+        "creation-block",
+        "update-block"
+      ],
+      "shutdownInferred": false
+    }
+  },
+  {
+    "id": "stable-order-ties-and-revision",
+    "spec": [
+      "ELF-CONSEQUENCE-02"
+    ],
+    "category": "positive",
+    "description": "Milestones are ordered by effective date and precision with stable ties; revising one milestone leaves unaffected milestones and the legacy check response unchanged.",
+    "input": {
+      "fixture": "tests/conformance/lifecycle-consequences/rules.json",
+      "asOf": "2027-05-05"
+    },
+    "expected": {
+      "unaffectedEventsStable": true
+    }
+  },
+  {
+    "id": "independent-operation-statuses",
+    "spec": [
+      "ELF-CONSEQUENCE-03"
+    ],
+    "category": "positive",
+    "description": "Maintenance end, creation block and update block are evaluated independently on each operation and scope; availability requires a referenced future boundary.",
+    "input": {
+      "fixture": "tests/conformance/lifecycle-consequences/cases.json"
+    },
+    "expected": {
+      "operationStatuses": [
+        "available",
+        "restricted",
+        "blocked",
+        "uncertain"
+      ]
+    }
+  },
+  {
+    "id": "same-evaluator-surfaces",
+    "spec": [
+      "ELF-CONSEQUENCE-04"
+    ],
+    "category": "positive",
+    "description": "check(), timeline(), ebb timeline, MCP timeline and static API expose the same milestones and operation states.",
+    "input": {
+      "purl": "pkg:generic/aws-lambda-runtime/nodejs22.x",
+      "version": "1.0.0",
+      "asOf": "2027-08-01"
+    },
+    "expected": {
+      "schemaVersion": "ebb.lifecycle-consequences.v1"
+    }
+  },
+  {
+    "id": "lambda-no-inferred-shutdown-or-charges",
+    "spec": [
+      "ELF-CONSEQUENCE-05"
+    ],
+    "category": "negative",
+    "description": "Lambda documentation provides no shutdown, billing, forced-upgrade or API-disablement milestone, so none is reported.",
+    "input": {
+      "purl": "pkg:generic/aws-lambda-runtime/nodejs22.x",
+      "version": "1.0.0",
+      "asOf": "2027-08-01"
+    },
+    "expected": {
+      "absentEvents": [
+        "shutdown",
+        "billing",
+        "forced-upgrade",
+        "api-disablement"
+      ]
+    }
+  }
+]

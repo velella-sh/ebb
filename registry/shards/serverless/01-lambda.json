@@ -1010,15 +1010,15 @@
         {
           "title": "AWS Lambda runtimes",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
           "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@35",
         "reviewers": [
           "arminazimi",
           "codex-agent",
@@ -1029,74 +1029,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -1132,7 +1132,60 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "AWS publishes the date for this runtime in its Lambda runtimes table. No separate AWS announcement stating this date was identified."
-      }
+      },
+      "consequences": [
+        {
+          "id": "deprecation",
+          "event": "deprecation",
+          "operation": "use",
+          "scope": "runtime",
+          "date": "2028-04-30",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/nodejs24.x/deprecation-date"
+          }
+        },
+        {
+          "id": "creation-block",
+          "event": "creation-block",
+          "operation": "create",
+          "scope": "function",
+          "date": "2028-06-01",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/nodejs24.x/block-function-create"
+          }
+        },
+        {
+          "id": "update-block",
+          "event": "update-block",
+          "operation": "update",
+          "scope": "function",
+          "date": "2028-07-01",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/nodejs24.x/block-function-update"
+          }
+        }
+      ]
     },
     {
       "id": "serverless.aws-lambda.nodejs22.x",
@@ -1158,22 +1211,22 @@
         {
           "title": "AWS Lambda runtimes",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261205002239/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
           "archivedAt": "2026-12-05"
         },
         {
           "title": "Building Lambda Event Functions with Node.js",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-nodejs.html",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-22",
           "archivedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/7953531f4bc99de9d01559ad40b36bde76cff0d7/importer-evidence/reverify/2026-12-09/df31b801f0afe2877af3d3c033c5a7ea6c0c2e768dc20ee68458fa5763b4301e.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@35",
         "reviewers": [
           "arminazimi",
           "codex-agent"
@@ -1183,74 +1236,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -1281,7 +1334,60 @@
           }
         ]
       },
-      "confidence": "confirmed"
+      "confidence": "confirmed",
+      "consequences": [
+        {
+          "id": "deprecation",
+          "event": "deprecation",
+          "operation": "use",
+          "scope": "runtime",
+          "date": "2027-05-30",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261205002239/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-12-05",
+            "pointer": "/supported/nodejs22.x/deprecation-date"
+          }
+        },
+        {
+          "id": "creation-block",
+          "event": "creation-block",
+          "operation": "create",
+          "scope": "function",
+          "date": "2027-07-29",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261205002239/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-12-05",
+            "pointer": "/supported/nodejs22.x/block-function-create"
+          }
+        },
+        {
+          "id": "update-block",
+          "event": "update-block",
+          "operation": "update",
+          "scope": "function",
+          "date": "2027-08-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261205002239/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-12-05",
+            "pointer": "/supported/nodejs22.x/block-function-update"
+          }
+        }
+      ]
     },
     {
       "id": "serverless.aws-lambda.python3.14",
@@ -1306,15 +1412,15 @@
         {
           "title": "AWS Lambda runtimes",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
           "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@35",
         "reviewers": [
           "arminazimi",
           "codex-agent",
@@ -1325,74 +1431,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -1428,7 +1534,60 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "AWS publishes the date for this runtime in its Lambda runtimes table. No separate AWS announcement stating this date was identified."
-      }
+      },
+      "consequences": [
+        {
+          "id": "deprecation",
+          "event": "deprecation",
+          "operation": "use",
+          "scope": "runtime",
+          "date": "2029-06-30",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/python3.14/deprecation-date"
+          }
+        },
+        {
+          "id": "creation-block",
+          "event": "creation-block",
+          "operation": "create",
+          "scope": "function",
+          "date": "2029-07-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/python3.14/block-function-create"
+          }
+        },
+        {
+          "id": "update-block",
+          "event": "update-block",
+          "operation": "update",
+          "scope": "function",
+          "date": "2029-08-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/python3.14/block-function-update"
+          }
+        }
+      ]
     },
     {
       "id": "serverless.aws-lambda.python3.13",
@@ -1453,15 +1612,15 @@
         {
           "title": "AWS Lambda runtimes",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
           "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@35",
         "reviewers": [
           "arminazimi",
           "codex-agent",
@@ -1472,74 +1631,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -1575,7 +1734,60 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "AWS publishes the date for this runtime in its Lambda runtimes table. No separate AWS announcement stating this date was identified."
-      }
+      },
+      "consequences": [
+        {
+          "id": "deprecation",
+          "event": "deprecation",
+          "operation": "use",
+          "scope": "runtime",
+          "date": "2029-06-30",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/python3.13/deprecation-date"
+          }
+        },
+        {
+          "id": "creation-block",
+          "event": "creation-block",
+          "operation": "create",
+          "scope": "function",
+          "date": "2029-07-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/python3.13/block-function-create"
+          }
+        },
+        {
+          "id": "update-block",
+          "event": "update-block",
+          "operation": "update",
+          "scope": "function",
+          "date": "2029-08-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/python3.13/block-function-update"
+          }
+        }
+      ]
     },
     {
       "id": "serverless.aws-lambda.python3.12",
@@ -1606,15 +1818,15 @@
         {
           "title": "AWS Lambda runtimes",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
           "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@35",
         "reviewers": [
           "arminazimi",
           "codex-agent",
@@ -1625,74 +1837,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -1728,7 +1940,60 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "AWS publishes the date for this runtime in its Lambda runtimes table. No separate AWS announcement stating this date was identified."
-      }
+      },
+      "consequences": [
+        {
+          "id": "deprecation",
+          "event": "deprecation",
+          "operation": "use",
+          "scope": "runtime",
+          "date": "2028-10-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/python3.12/deprecation-date"
+          }
+        },
+        {
+          "id": "creation-block",
+          "event": "creation-block",
+          "operation": "create",
+          "scope": "function",
+          "date": "2028-11-30",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/python3.12/block-function-create"
+          }
+        },
+        {
+          "id": "update-block",
+          "event": "update-block",
+          "operation": "update",
+          "scope": "function",
+          "date": "2029-01-10",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/python3.12/block-function-update"
+          }
+        }
+      ]
     },
     {
       "id": "serverless.aws-lambda.python3.11",
@@ -1759,15 +2024,15 @@
         {
           "title": "AWS Lambda runtimes",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
           "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@35",
         "reviewers": [
           "arminazimi",
           "codex-agent",
@@ -1778,74 +2043,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -1881,7 +2146,60 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "AWS publishes the date for this runtime in its Lambda runtimes table. No separate AWS announcement stating this date was identified."
-      }
+      },
+      "consequences": [
+        {
+          "id": "deprecation",
+          "event": "deprecation",
+          "operation": "use",
+          "scope": "runtime",
+          "date": "2027-06-30",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/python3.11/deprecation-date"
+          }
+        },
+        {
+          "id": "creation-block",
+          "event": "creation-block",
+          "operation": "create",
+          "scope": "function",
+          "date": "2027-07-29",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/python3.11/block-function-create"
+          }
+        },
+        {
+          "id": "update-block",
+          "event": "update-block",
+          "operation": "update",
+          "scope": "function",
+          "date": "2027-08-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/python3.11/block-function-update"
+          }
+        }
+      ]
     },
     {
       "id": "serverless.aws-lambda.python3.10",
@@ -2075,15 +2393,15 @@
         {
           "title": "AWS Lambda runtimes",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
           "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@35",
         "reviewers": [
           "arminazimi",
           "claude-agent"
@@ -2093,74 +2411,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -2200,7 +2518,60 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "AWS publishes the date for this runtime in its Lambda runtimes table. No separate AWS announcement stating this date was identified."
-      }
+      },
+      "consequences": [
+        {
+          "id": "deprecation",
+          "event": "deprecation",
+          "operation": "use",
+          "scope": "runtime",
+          "date": "2029-06-30",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/java25/deprecation-date"
+          }
+        },
+        {
+          "id": "creation-block",
+          "event": "creation-block",
+          "operation": "create",
+          "scope": "function",
+          "date": "2029-07-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/java25/block-function-create"
+          }
+        },
+        {
+          "id": "update-block",
+          "event": "update-block",
+          "operation": "update",
+          "scope": "function",
+          "date": "2029-08-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/java25/block-function-update"
+          }
+        }
+      ]
     },
     {
       "id": "serverless.aws-lambda.java21",
@@ -2225,15 +2596,15 @@
         {
           "title": "AWS Lambda runtimes",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
           "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@35",
         "reviewers": [
           "arminazimi",
           "codex-agent",
@@ -2244,74 +2615,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -2347,7 +2718,60 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "AWS publishes the date for this runtime in its Lambda runtimes table. No separate AWS announcement stating this date was identified."
-      }
+      },
+      "consequences": [
+        {
+          "id": "deprecation",
+          "event": "deprecation",
+          "operation": "use",
+          "scope": "runtime",
+          "date": "2029-06-30",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/java21/deprecation-date"
+          }
+        },
+        {
+          "id": "creation-block",
+          "event": "creation-block",
+          "operation": "create",
+          "scope": "function",
+          "date": "2029-07-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/java21/block-function-create"
+          }
+        },
+        {
+          "id": "update-block",
+          "event": "update-block",
+          "operation": "update",
+          "scope": "function",
+          "date": "2029-08-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/java21/block-function-update"
+          }
+        }
+      ]
     },
     {
       "id": "serverless.aws-lambda.java17.al2023",
@@ -2378,15 +2802,15 @@
         {
           "title": "AWS Lambda runtimes",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
           "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@35",
         "reviewers": [
           "arminazimi",
           "codex-agent",
@@ -2397,74 +2821,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -2500,7 +2924,60 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "AWS publishes the date for this runtime in its Lambda runtimes table. No separate AWS announcement stating this date was identified."
-      }
+      },
+      "consequences": [
+        {
+          "id": "deprecation",
+          "event": "deprecation",
+          "operation": "use",
+          "scope": "runtime",
+          "date": "2029-06-30",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/java17.al2023/deprecation-date"
+          }
+        },
+        {
+          "id": "creation-block",
+          "event": "creation-block",
+          "operation": "create",
+          "scope": "function",
+          "date": "2029-07-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/java17.al2023/block-function-create"
+          }
+        },
+        {
+          "id": "update-block",
+          "event": "update-block",
+          "operation": "update",
+          "scope": "function",
+          "date": "2029-08-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/java17.al2023/block-function-update"
+          }
+        }
+      ]
     },
     {
       "id": "serverless.aws-lambda.java11.al2023",
@@ -2531,15 +3008,15 @@
         {
           "title": "AWS Lambda runtimes",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
           "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@35",
         "reviewers": [
           "arminazimi",
           "codex-agent",
@@ -2550,74 +3027,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -2653,7 +3130,60 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "AWS publishes the date for this runtime in its Lambda runtimes table. No separate AWS announcement stating this date was identified."
-      }
+      },
+      "consequences": [
+        {
+          "id": "deprecation",
+          "event": "deprecation",
+          "operation": "use",
+          "scope": "runtime",
+          "date": "2029-06-30",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/java11.al2023/deprecation-date"
+          }
+        },
+        {
+          "id": "creation-block",
+          "event": "creation-block",
+          "operation": "create",
+          "scope": "function",
+          "date": "2029-07-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/java11.al2023/block-function-create"
+          }
+        },
+        {
+          "id": "update-block",
+          "event": "update-block",
+          "operation": "update",
+          "scope": "function",
+          "date": "2029-08-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/java11.al2023/block-function-update"
+          }
+        }
+      ]
     },
     {
       "id": "serverless.aws-lambda.java8.al2023",
@@ -2684,15 +3214,15 @@
         {
           "title": "AWS Lambda runtimes",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
           "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@35",
         "reviewers": [
           "arminazimi",
           "codex-agent",
@@ -2703,74 +3233,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -2806,7 +3336,60 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "AWS publishes the date for this runtime in its Lambda runtimes table. No separate AWS announcement stating this date was identified."
-      }
+      },
+      "consequences": [
+        {
+          "id": "deprecation",
+          "event": "deprecation",
+          "operation": "use",
+          "scope": "runtime",
+          "date": "2029-06-30",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/java8.al2023/deprecation-date"
+          }
+        },
+        {
+          "id": "creation-block",
+          "event": "creation-block",
+          "operation": "create",
+          "scope": "function",
+          "date": "2029-07-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/java8.al2023/block-function-create"
+          }
+        },
+        {
+          "id": "update-block",
+          "event": "update-block",
+          "operation": "update",
+          "scope": "function",
+          "date": "2029-08-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/java8.al2023/block-function-update"
+          }
+        }
+      ]
     },
     {
       "id": "serverless.aws-lambda.java17",
@@ -2837,15 +3420,15 @@
         {
           "title": "AWS Lambda runtimes",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
           "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@35",
         "reviewers": [
           "arminazimi",
           "codex-agent",
@@ -2856,74 +3439,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -2959,7 +3542,60 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "AWS publishes the date for this runtime in its Lambda runtimes table. No separate AWS announcement stating this date was identified."
-      }
+      },
+      "consequences": [
+        {
+          "id": "deprecation",
+          "event": "deprecation",
+          "operation": "use",
+          "scope": "runtime",
+          "date": "2027-06-30",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/java17/deprecation-date"
+          }
+        },
+        {
+          "id": "creation-block",
+          "event": "creation-block",
+          "operation": "create",
+          "scope": "function",
+          "date": "2027-07-29",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/java17/block-function-create"
+          }
+        },
+        {
+          "id": "update-block",
+          "event": "update-block",
+          "operation": "update",
+          "scope": "function",
+          "date": "2027-08-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/java17/block-function-update"
+          }
+        }
+      ]
     },
     {
       "id": "serverless.aws-lambda.java11",
@@ -2990,15 +3626,15 @@
         {
           "title": "AWS Lambda runtimes",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
           "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@35",
         "reviewers": [
           "arminazimi",
           "codex-agent",
@@ -3009,74 +3645,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -3112,7 +3748,60 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "AWS publishes the date for this runtime in its Lambda runtimes table. No separate AWS announcement stating this date was identified."
-      }
+      },
+      "consequences": [
+        {
+          "id": "deprecation",
+          "event": "deprecation",
+          "operation": "use",
+          "scope": "runtime",
+          "date": "2027-06-30",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/java11/deprecation-date"
+          }
+        },
+        {
+          "id": "creation-block",
+          "event": "creation-block",
+          "operation": "create",
+          "scope": "function",
+          "date": "2027-07-29",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/java11/block-function-create"
+          }
+        },
+        {
+          "id": "update-block",
+          "event": "update-block",
+          "operation": "update",
+          "scope": "function",
+          "date": "2027-08-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/java11/block-function-update"
+          }
+        }
+      ]
     },
     {
       "id": "serverless.aws-lambda.java8.al2",
@@ -3143,15 +3832,15 @@
         {
           "title": "AWS Lambda runtimes",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
           "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@35",
         "reviewers": [
           "arminazimi",
           "codex-agent",
@@ -3162,74 +3851,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -3265,7 +3954,60 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "AWS publishes the date for this runtime in its Lambda runtimes table. No separate AWS announcement stating this date was identified."
-      }
+      },
+      "consequences": [
+        {
+          "id": "deprecation",
+          "event": "deprecation",
+          "operation": "use",
+          "scope": "runtime",
+          "date": "2027-06-30",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/java8.al2/deprecation-date"
+          }
+        },
+        {
+          "id": "creation-block",
+          "event": "creation-block",
+          "operation": "create",
+          "scope": "function",
+          "date": "2027-07-29",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/java8.al2/block-function-create"
+          }
+        },
+        {
+          "id": "update-block",
+          "event": "update-block",
+          "operation": "update",
+          "scope": "function",
+          "date": "2027-08-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/java8.al2/block-function-update"
+          }
+        }
+      ]
     },
     {
       "id": "serverless.aws-lambda.dotnet10",
@@ -3281,15 +4023,15 @@
         {
           "title": "AWS Lambda runtimes",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
           "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@35",
         "reviewers": [
           "arminazimi",
           "claude-agent"
@@ -3299,74 +4041,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -3406,7 +4148,60 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "AWS publishes the date for this runtime in its Lambda runtimes table. No separate AWS announcement stating this date was identified."
-      }
+      },
+      "consequences": [
+        {
+          "id": "deprecation",
+          "event": "deprecation",
+          "operation": "use",
+          "scope": "runtime",
+          "date": "2028-11-14",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/dotnet10/deprecation-date"
+          }
+        },
+        {
+          "id": "creation-block",
+          "event": "creation-block",
+          "operation": "create",
+          "scope": "function",
+          "date": "2028-12-14",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/dotnet10/block-function-create"
+          }
+        },
+        {
+          "id": "update-block",
+          "event": "update-block",
+          "operation": "update",
+          "scope": "function",
+          "date": "2029-01-15",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/dotnet10/block-function-update"
+          }
+        }
+      ]
     },
     {
       "id": "serverless.aws-lambda.dotnet9",
@@ -3734,15 +4529,15 @@
         {
           "title": "AWS Lambda runtimes",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
           "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@35",
         "reviewers": [
           "arminazimi",
           "claude-agent"
@@ -3752,74 +4547,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -3859,7 +4654,60 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "AWS publishes the date for this runtime in its Lambda runtimes table. No separate AWS announcement stating this date was identified."
-      }
+      },
+      "consequences": [
+        {
+          "id": "deprecation",
+          "event": "deprecation",
+          "operation": "use",
+          "scope": "runtime",
+          "date": "2029-03-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/ruby4.0/deprecation-date"
+          }
+        },
+        {
+          "id": "creation-block",
+          "event": "creation-block",
+          "operation": "create",
+          "scope": "function",
+          "date": "2029-04-30",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/ruby4.0/block-function-create"
+          }
+        },
+        {
+          "id": "update-block",
+          "event": "update-block",
+          "operation": "update",
+          "scope": "function",
+          "date": "2029-05-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/ruby4.0/block-function-update"
+          }
+        }
+      ]
     },
     {
       "id": "serverless.aws-lambda.ruby3.4",
@@ -3884,15 +4732,15 @@
         {
           "title": "AWS Lambda runtimes",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
           "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@35",
         "reviewers": [
           "arminazimi",
           "codex-agent",
@@ -3903,74 +4751,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -4006,7 +4854,60 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "AWS publishes the date for this runtime in its Lambda runtimes table. No separate AWS announcement stating this date was identified."
-      }
+      },
+      "consequences": [
+        {
+          "id": "deprecation",
+          "event": "deprecation",
+          "operation": "use",
+          "scope": "runtime",
+          "date": "2028-03-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/ruby3.4/deprecation-date"
+          }
+        },
+        {
+          "id": "creation-block",
+          "event": "creation-block",
+          "operation": "create",
+          "scope": "function",
+          "date": "2028-04-30",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/ruby3.4/block-function-create"
+          }
+        },
+        {
+          "id": "update-block",
+          "event": "update-block",
+          "operation": "update",
+          "scope": "function",
+          "date": "2028-05-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/ruby3.4/block-function-update"
+          }
+        }
+      ]
     },
     {
       "id": "serverless.aws-lambda.ruby3.3",
@@ -4037,15 +4938,15 @@
         {
           "title": "AWS Lambda runtimes",
           "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
-          "accessedAt": "2026-12-12",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
           "archivedAt": "2026-11-29"
         }
       ],
       "provenance": {
         "observedAt": "2026-10-30",
-        "reviewedAt": "2026-12-12",
-        "reviewer": "ebb-gates@14",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@35",
         "reviewers": [
           "arminazimi",
           "codex-agent",
@@ -4056,74 +4957,74 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "date-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-12",
-            "tool": "ebb-gates-authority@14"
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -4159,7 +5060,60 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "AWS publishes the date for this runtime in its Lambda runtimes table. No separate AWS announcement stating this date was identified."
-      }
+      },
+      "consequences": [
+        {
+          "id": "deprecation",
+          "event": "deprecation",
+          "operation": "use",
+          "scope": "runtime",
+          "date": "2027-03-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/ruby3.3/deprecation-date"
+          }
+        },
+        {
+          "id": "creation-block",
+          "event": "creation-block",
+          "operation": "create",
+          "scope": "function",
+          "date": "2027-07-29",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/ruby3.3/block-function-create"
+          }
+        },
+        {
+          "id": "update-block",
+          "event": "update-block",
+          "operation": "update",
+          "scope": "function",
+          "date": "2027-08-31",
+          "datePrecision": "day",
+          "projection": "documented",
+          "source": {
+            "title": "AWS Lambda runtimes",
+            "url": "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://web.archive.org/web/20261129151524/https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html",
+            "archivedAt": "2026-11-29",
+            "pointer": "/supported/ruby3.3/block-function-update"
+          }
+        }
+      ]
     },
     {
       "id": "serverless.aws-lambda.provided.al2023",
@@ -5346,7 +6300,7 @@
           "archivedAt": "2026-11-29"
         },
         {
-          "title": "AWS Lambda Node.js 20 announcement gives the provider’s Node.js 16 deprecation date",
+          "title": "AWS Lambda Node.js 20 announcement gives the provider\u2019s Node.js 16 deprecation date",
           "url": "https://aws.amazon.com/blogs/compute/node-js-20-x-runtime-now-available-in-aws-lambda/",
           "accessedAt": "2026-12-05",
           "archiveUrl": "https://web.archive.org/web/20260811065133/https://aws.amazon.com/blogs/compute/node-js-20-x-runtime-now-available-in-aws-lambda/",

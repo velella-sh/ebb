@@ -201,3 +201,140 @@ export interface LifecycleScan {
   root: string;
   findings: readonly LifecycleFinding[];
 }
+
+/** Operational events a lifecycle milestone can cause for a service or resource. */
+export const consequenceEventValues = [
+  "deprecation",
+  "maintenance-end",
+  "security-end",
+  "creation-block",
+  "update-block",
+  "billing",
+  "forced-upgrade",
+  "api-disablement",
+  "shutdown",
+] as const;
+
+/** A lifecycle consequence event. */
+export type ConsequenceEvent = (typeof consequenceEventValues)[number];
+
+/** Operations a documented consequence can affect. */
+export const consequenceOperationValues = ["create", "update", "deploy", "invoke", "use", "none"] as const;
+
+/** An operation affected by a lifecycle milestone. */
+export type ConsequenceOperation = (typeof consequenceOperationValues)[number];
+
+/** The service or resource scope an operation acts on. */
+export const consequenceScopeValues = [
+  "runtime",
+  "function",
+  "service",
+  "resource",
+  "package",
+  "account",
+  "api",
+] as const;
+
+/** Scope of an affected operation. */
+export type ConsequenceScope = (typeof consequenceScopeValues)[number];
+
+/** Effective precision of a documented boundary. */
+export const consequencePrecisionValues = ["day", "month", "range"] as const;
+
+/** Precision of a consequence boundary date. */
+export type ConsequenceDatePrecision = (typeof consequencePrecisionValues)[number];
+
+/** Whether a boundary is documented, projected or conditional on other events. */
+export const consequenceProjectionValues = ["documented", "projected", "conditional"] as const;
+
+/** Projection status of a consequence boundary. */
+export type ConsequenceProjection = (typeof consequenceProjectionValues)[number];
+
+/** An inclusive UTC boundary whose exact day is uncertain. */
+export interface ConsequenceRange {
+  /** Earliest UTC day (YYYY-MM-DD) the boundary can apply. */
+  from: string;
+  /** Latest UTC day (YYYY-MM-DD) the boundary can apply. */
+  to: string;
+}
+
+/** Source and locator for one consequence boundary. */
+export interface ConsequenceSource {
+  /** Human-readable title of the source document. */
+  title: string;
+  /** HTTPS URL of the source document. */
+  url: string;
+  /** UTC calendar day the source was accessed, when recorded. */
+  accessedAt?: string;
+  /** HTTPS URL of a preserved archive snapshot, when recorded. */
+  archiveUrl?: string;
+  /** UTC calendar day the archive snapshot was captured, when recorded. */
+  archivedAt?: string;
+  /** Locator of the exact claim in the source document. */
+  pointer: string;
+}
+
+/** A milestone declared on a lifecycle rule. */
+export interface ConsequenceMilestoneDefinition {
+  /** Local identifier, unique within the rule. */
+  id: string;
+  /** Event or operation the boundary announces. */
+  event: ConsequenceEvent;
+  /** Operation affected by the boundary. */
+  operation: ConsequenceOperation;
+  /** Resource or service scope of the operation. */
+  scope: ConsequenceScope;
+  /** Exact boundary date (YYYY-MM-DD, or YYYY-MM for month precision). */
+  date?: string;
+  /** Inclusive uncertain boundary range, used instead of date when precision is range. */
+  range?: ConsequenceRange;
+  /** Precision of the boundary. */
+  datePrecision: ConsequenceDatePrecision;
+  /** Evidence status of the projected boundary. */
+  projection: ConsequenceProjection;
+  /** Source and locator of the documented boundary. */
+  source: ConsequenceSource;
+  /** Optional explanation shown by consumers. */
+  note?: string;
+}
+
+/** An evaluated milestone in a consequence document or check match. */
+export interface ConsequenceMilestone extends ConsequenceMilestoneDefinition {
+  /** Rule that declared the milestone. */
+  ruleId: string;
+}
+
+/** State of an operation at the requested UTC reference day. */
+export const consequenceStatusValues = [
+  "available",
+  "deprecated",
+  "restricted",
+  "blocked",
+  "uncertain",
+  "unknown",
+] as const;
+
+/** Evaluated status of one operation and scope. */
+export type ConsequenceStatus = (typeof consequenceStatusValues)[number];
+
+/** One evaluated operation and the milestone IDs that support its status. */
+export interface ConsequenceOperationState {
+  /** Operation evaluated at the reference day. */
+  operation: ConsequenceOperation;
+  /** Scope of the operation. */
+  scope: ConsequenceScope;
+  /** Status at the reference day. */
+  status: ConsequenceStatus;
+  /** Evidence-linked milestone IDs that establish the status. */
+  evidence: string[];
+  /** Human-readable reason for the status. */
+  reason: string;
+}
+
+/** Evaluated consequence milestones and operation states for a rule set at one day. */
+export interface MatchConsequences {
+  /** Milestones ordered by effective boundary, then precision and declaration order. */
+  milestones: ConsequenceMilestone[];
+  /** Operation states derived only from declared, evidenced milestones. */
+  operations: ConsequenceOperationState[];
+}

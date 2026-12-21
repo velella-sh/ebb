@@ -88,6 +88,80 @@ export type CheckResult = Result;
 // @public
 export type CheckStatus = ResultStatus;
 
+// Warning: (ae-forgotten-export) The symbol "consequencePrecisionValues" needs to be exported by the entry point index.d.ts
+//
+// @public
+export type ConsequenceDatePrecision = (typeof consequencePrecisionValues)[number];
+
+// Warning: (ae-forgotten-export) The symbol "consequenceEventValues" needs to be exported by the entry point index.d.ts
+//
+// @public
+export type ConsequenceEvent = (typeof consequenceEventValues)[number];
+
+// @public
+export interface ConsequenceMilestone extends ConsequenceMilestoneDefinition {
+    ruleId: string;
+}
+
+// @public
+export interface ConsequenceMilestoneDefinition {
+    date?: string;
+    datePrecision: ConsequenceDatePrecision;
+    event: ConsequenceEvent;
+    id: string;
+    note?: string;
+    operation: ConsequenceOperation;
+    projection: ConsequenceProjection;
+    range?: ConsequenceRange;
+    scope: ConsequenceScope;
+    source: ConsequenceSource;
+}
+
+// Warning: (ae-forgotten-export) The symbol "consequenceOperationValues" needs to be exported by the entry point index.d.ts
+//
+// @public
+export type ConsequenceOperation = (typeof consequenceOperationValues)[number];
+
+// @public
+export interface ConsequenceOperationState {
+    evidence: string[];
+    operation: ConsequenceOperation;
+    reason: string;
+    scope: ConsequenceScope;
+    status: ConsequenceStatus;
+}
+
+// Warning: (ae-forgotten-export) The symbol "consequenceProjectionValues" needs to be exported by the entry point index.d.ts
+//
+// @public
+export type ConsequenceProjection = (typeof consequenceProjectionValues)[number];
+
+// @public
+export interface ConsequenceRange {
+    from: string;
+    to: string;
+}
+
+// Warning: (ae-forgotten-export) The symbol "consequenceScopeValues" needs to be exported by the entry point index.d.ts
+//
+// @public
+export type ConsequenceScope = (typeof consequenceScopeValues)[number];
+
+// @public
+export interface ConsequenceSource {
+    accessedAt?: string;
+    archivedAt?: string;
+    archiveUrl?: string;
+    pointer: string;
+    title: string;
+    url: string;
+}
+
+// Warning: (ae-forgotten-export) The symbol "consequenceStatusValues" needs to be exported by the entry point index.d.ts
+//
+// @public
+export type ConsequenceStatus = (typeof consequenceStatusValues)[number];
+
 // @public
 export function createEbb(options: CreateEbbOptions): EbbInstance;
 
@@ -155,10 +229,28 @@ export interface EvidenceSource {
     url: string;
 }
 
+// @public
+export interface LifecycleConsequencesDocument {
+    milestones: ConsequenceMilestone[];
+    operations: ConsequenceOperationState[];
+    query: {
+        purl: string;
+        version: string;
+        asOf: string;
+    };
+    schemaVersion: "ebb.lifecycle-consequences.v1";
+}
+
 // Warning: (ae-forgotten-export) The symbol "lifecycleEvents" needs to be exported by the entry point index.d.ts
 //
 // @public
 export type LifecycleEvent = (typeof lifecycleEvents)[number];
+
+// @public
+export interface MatchConsequences {
+    milestones: ConsequenceMilestone[];
+    operations: ConsequenceOperationState[];
+}
 
 // @public
 export interface NormalizedSupportContext {
@@ -245,6 +337,7 @@ export interface RegistryV2Rule {
     calendarSequence?: number;
     confidence?: RuleConfidence;
     confidenceNote?: string;
+    consequences?: ConsequenceMilestoneDefinition[];
     deadline?: string;
     ecosystem: string;
     endOfLifeMonth?: string;
@@ -359,6 +452,7 @@ export type ResultEvent = Exclude<ResultStatus, "ok">;
 // @public @deprecated
 export interface ResultMatch {
     confidence?: RuleConfidence;
+    consequences?: MatchConsequences;
     date: string | null;
     datePrecision?: "day" | "month";
     daysLeft: number | null;
@@ -622,6 +716,15 @@ export interface SupportedVersionsResult {
     readonly purl: string | null;
     readonly reason: string;
     readonly recommendation: VersionRecommendation | null;
+}
+
+// @public
+export function timeline(purl: string, version?: string, options?: TimelineOptions): LifecycleConsequencesDocument;
+
+// @public
+export interface TimelineOptions {
+    asOf?: string;
+    readonly rules?: readonly RegistryV2Rule[];
 }
 
 // @public

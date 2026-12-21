@@ -47,6 +47,7 @@ test("root entry exports only the public functions at runtime", () => {
     "sourcesOf",
     "stale",
     "supportedVersions",
+    "timeline",
     "toICal",
     "upcoming",
   ]);

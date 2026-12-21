@@ -308,6 +308,21 @@ ebb recent --within 30d
 ebb recent --ecosystem npm --within 6m --json
 ```
 
+### `ebb timeline <purl> [version] [options]`
+
+Shows source-linked lifecycle consequence milestones and independent operation states for a component version at a UTC reference day. Rules without structured consequences keep their legacy single-deadline behavior.
+
+Options:
+- `--as-of <YYYY-MM-DD>`: Reference date for operation states (UTC; defaults to today).
+- `--format <text|markdown|json>`: Output format (default: `text`).
+- `--json`: Shortcut for `--format json`.
+
+Examples:
+```bash
+ebb timeline pkg:generic/aws-lambda-runtime/nodejs22.x 1.0.0 --as-of 2027-08-01
+ebb timeline pkg:generic/aws-lambda-runtime/nodejs22.x 1.0.0 --as-of 2027-08-01 --json
+```
+
 ### `ebb stale`
 
 Lists lifecycle rules whose review window has expired, and rules that will expire soon. See [Stale rule review](freshness.md#stale-rule-review).
