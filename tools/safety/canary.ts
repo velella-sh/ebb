@@ -94,7 +94,7 @@ export function compareCanary(
       .filter(
         (rule) =>
           !previousIds.has(rule.id) &&
-          ((rule.event === "scheduled-end-of-life" &&
+          (((rule.event === "scheduled-end-of-life" || rule.event === "end-of-support") &&
             !!rule.provenance.importer &&
             vendorFeeds.has(rule.provenance.importer)) ||
             (rule.event === "deprecated" &&
