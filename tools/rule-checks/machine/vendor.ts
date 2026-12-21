@@ -458,6 +458,11 @@ export function documentedVendorSuccessor(
     const estimate = /: [A-Z][a-z]+(?:\/[A-Z][a-z]+)? (\d{4})$/u.exec(result?.block ?? "");
     return !!estimate && estimate[1]! > today.slice(0, 4);
   }
+  if (
+    rule.provenance.importer?.startsWith("platform-") &&
+    rule.replacements?.some((target) => target.purl === purl && target.vers === range)
+  )
+    return !!vendorFeedClaim(rule, captures);
   if (serverVendorSuccessor(rule, purl, range, captures)) return true;
   if (purl !== rule.purl || !range) return false;
   if (vendorDistroSuccessor(rule, range, today, captures)) return true;

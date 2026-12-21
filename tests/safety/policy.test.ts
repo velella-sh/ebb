@@ -124,6 +124,19 @@ test("a verified scheduled vendor addition needs an explicit verdict case", () =
   assert.equal(compare({ ...rule, provenance: { ...rule.provenance, reviewer: "unreviewed" } }, [updated]), false);
 });
 
+test("a verified past-dated vendor addition needs an explicit verdict case", () => {
+  const npm = JSON.parse(readFileSync("registry/npm.json", "utf8")) as { rules: RegistryV2Rule[] };
+  const rule = npm.rules.find(({ id }) => id === "npm.package.aws-sdk.end-of-support-2");
+  const previous = npm.rules.find(({ id }) => id === "npm.package.aws-sdk.deprecated");
+  assert.ok(rule && previous);
+  const query = { purl: rule.purl, version: "2.1693.0", rules: [previous.id] };
+  const updated = { ...query, rules: [previous.id, rule.id] };
+  const compare = (recorded: (typeof updated)[]) =>
+    compareCanary([previous], [previous, rule], [query], [], "2026-12-21", new Set(), recorded).passed;
+  assert.equal(compare([]), false);
+  assert.equal(compare([updated]), true);
+});
+
 test("a new Cloud SQL deprecation requires a matching future vendor date and preserves earlier findings", async () => {
   const db = JSON.parse(readFileSync("registry/database.json", "utf8")) as { rules: RegistryV2Rule[] };
   const rule = db.rules.find((r) => r.id === "database.managed.google-cloud-sql-postgresql.13.0.0.deprecated")!;

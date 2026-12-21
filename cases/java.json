@@ -903,6 +903,76 @@
       "purl": "pkg:maven/org.apache.tomcat/tomcat",
       "version": "10.1.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:maven/com.amazonaws/aws-java-sdk-bom",
+      "version": "1.12.700",
+      "rules": ["java.aws-java-sdk-bom.end-of-support-1"]
+    },
+    {
+      "purl": "pkg:maven/com.amazonaws/aws-java-sdk-bom",
+      "version": "2.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/com.amazonaws/aws-java-sdk-core",
+      "version": "1.12.700",
+      "rules": ["java.aws-java-sdk-core.end-of-support-1"]
+    },
+    {
+      "purl": "pkg:maven/com.amazonaws/aws-java-sdk-core",
+      "version": "2.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/com.amazonaws/aws-java-sdk-dynamodb",
+      "version": "1.12.700",
+      "rules": ["java.aws-java-sdk-dynamodb.end-of-support-1"]
+    },
+    {
+      "purl": "pkg:maven/com.amazonaws/aws-java-sdk-dynamodb",
+      "version": "2.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/com.amazonaws/aws-java-sdk-ec2",
+      "version": "1.12.700",
+      "rules": ["java.aws-java-sdk-ec2.end-of-support-1"]
+    },
+    {
+      "purl": "pkg:maven/com.amazonaws/aws-java-sdk-ec2",
+      "version": "2.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/com.amazonaws/aws-java-sdk-s3",
+      "version": "1.12.700",
+      "rules": ["java.aws-java-sdk-s3.end-of-support-1"]
+    },
+    {
+      "purl": "pkg:maven/com.amazonaws/aws-java-sdk-s3",
+      "version": "2.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/com.amazonaws/aws-java-sdk",
+      "version": "1.12.700",
+      "rules": ["java.aws-java-sdk.end-of-support-1"]
+    },
+    {
+      "purl": "pkg:maven/com.amazonaws/aws-java-sdk",
+      "version": "2.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:maven/com.microsoft.azure/azure-servicebus",
+      "version": "3.6.7",
+      "rules": ["java.azure-servicebus.end-of-support"]
+    },
+    {
+      "purl": "pkg:maven/com.azure/azure-messaging-servicebus",
+      "version": "7.17.0",
+      "rules": []
     }
   ]
 }

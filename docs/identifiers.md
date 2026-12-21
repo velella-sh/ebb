@@ -63,6 +63,25 @@ Call `check(purl, version, "2026-12-19")`. The route shows whether the match car
 | `pkg:generic/ubuntu` | `18.04` | `end-of-life` | direct |
 | `pkg:generic/linux/ubuntu` | `18.04` | `ok` | coverage none |
 
+## Cloud SDKs and platform APIs
+
+Check an installed SDK by its package coordinates. Check a hosted API separately with the version selected by the request. For example, `pkg:generic/github-rest-api@2022-11-28` splits into `check("pkg:generic/github-rest-api", "2022-11-28", "2026-12-20")`. A client package version alone cannot establish the API version.
+
+| Vendor schedule | Component and release line | Event and migration |
+| --- | --- | --- |
+| [AWS JavaScript](https://github.com/aws/aws-sdk-js/blob/master/README.md) | `pkg:npm/aws-sdk` 2.x | Support ended 2025-09-08. Choose the v3 client for each service. The existing npm deprecation remains independently visible. |
+| [AWS Java](https://github.com/aws/aws-sdk-java/blob/master/README.md) | `pkg:maven/com.amazonaws/aws-java-sdk` 1.x and its `-bom`, `-core`, `-s3`, `-ec2` and `-dynamodb` artifacts | Support ended 2025-12-31. Migrate to Java SDK 2.x. Other artifacts require their own coordinates. |
+| [Azure Service Bus](https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-amqp-dotnet) | All `pkg:maven/com.microsoft.azure/azure-servicebus` releases | Support ended 2026-09-30. Use `com.azure:azure-messaging-servicebus`. AMQP can still work. The WCF Relay exception prevents a blanket retirement claim for WindowsAzure.ServiceBus. |
+| [Google Gemini libraries](https://aistudio.google.com/docs/libraries) | All `pkg:npm/%40google/generativeai` releases | Deprecated 2025-11-30. Use `@google/genai`. Other Google Cloud libraries and individual model retirements have independent schedules. |
+| [GitHub REST](https://docs.github.com/en/rest/about-the-rest-api/api-versions) | `pkg:generic/github-rest-api@2022-11-28` | Support ends 2028-03-10. Set `X-GitHub-Api-Version` to `2026-03-10` after testing the changes. |
+| [Google Ad Manager SOAP](https://developers.google.com/ad-manager/api/soap/deprecation) | `pkg:generic/google-ad-manager-soap-api` with `v202602`, `v202605` or `v202608` | Sunsets on 2027-03-01, 2027-06-01 and 2028-03-01 respectively. Migrate to the Ad Manager API. The cutoff for new clients is a separate event. |
+
+Google Cloud [deprecated the Generative AI module in the Vertex AI SDK](https://docs.cloud.google.com/vertex-ai/docs/core-release-notes) on 2025-06-24. That notice covers a module. Applying it to every installation of `google-cloud-aiplatform` would flag unrelated uses.
+
+The [AWS matrix](https://docs.aws.amazon.com/sdkref/latest/guide/version-support-matrix.html) identifies Boto2 as out of support but lists a general availability date and a 1.x line. The [boto project](https://github.com/boto/boto/blob/master/README.rst) describes 2.49.0 and recommends boto3 without a cutoff day. Ebb leaves `pkg:pypi/boto` outside this dated import. The [Google Ads timetable](https://developers.google.com/google-ads/api/docs/sunset-dates) gives tentative months for upcoming versions. Those months cannot establish a retirement day.
+
+The six `platform-*` importers read provider notices on demand. Each rule links to the source and an immutable capture. The evidence gates rerun the parser against the capture and compare the component, range, event, date and replacement. The packed consumer test checks the dates and successor identities independently.
+
 ## Hosted AI models
 
 Use the exact model identifier accepted by the serving API. These are hosted selectors under the

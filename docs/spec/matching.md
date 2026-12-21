@@ -15,6 +15,8 @@ For example, Ebb retains the case of a generic name and its namespace. Under its
 
 A consumer MUST use the scheme in the rule's [VERS range](https://github.com/package-url/vers-spec/tree/v1.2.1) to evaluate the version. A version that the applicable scheme cannot parse or compare MUST produce an indeterminate or invalid-input result. The consumer MUST distinguish it from a successful comparison outside the range. For example, `1.25.4` is inside `vers:golang/>=1.25.0|<1.26.0`, `1.26.0` is outside, and `not-a-version` cannot be compared in that scheme.
 
+For a [versioned hosted API](/identifiers/#cloud-sdks-and-platform-apis), compare the published request selector exactly with the rule's `lexicographic` scheme. Preserve the leading `v` in `pkg:generic/google-ad-manager-soap-api@v202602` and the hyphens in `pkg:generic/github-rest-api@2022-11-28`. A consumer MUST NOT infer either selector from the installed SDK major.
+
 ### ELF-MATCH-03
 
 A consumer MUST distinguish an affected version with one or more matching rules, a known component with no matching rule for the version, and an unknown component with no applicable known rules for any version. A consumer MUST NOT present missing coverage as evidence of support. For example, Go 1.25.4 is affected by its end-of-support rule, Go 1.26.0 is known without a matching version rule in the current example snapshot, and `pkg:npm/ebb-spec-unknown-example` has no known component rules.

@@ -6263,6 +6263,16 @@
     ]
   },
   {
+    "purl": "pkg:generic/github-rest-api",
+    "rules": 1,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
+    ]
+  },
+  {
     "purl": "pkg:generic/github-runner/macos-10.15",
     "rules": 1,
     "reasonClass": "feature-or-setting",
@@ -6433,6 +6443,16 @@
       "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json",
       "https://github.com/golang/go#the-go-programming-language",
       "https://github.com/golang/go/tree/go1.25.0"
+    ]
+  },
+  {
+    "purl": "pkg:generic/google-ad-manager-soap-api",
+    "rules": 3,
+    "reasonClass": "managed-service",
+    "reason": "Managed service or hosted runtime selector. The service proposal may apply, pending a registered type and confirmed provider naming.",
+    "references": [
+      "https://github.com/package-url/purl-spec/discussions/878",
+      "https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json"
     ]
   },
   {

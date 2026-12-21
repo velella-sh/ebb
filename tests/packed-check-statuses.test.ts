@@ -33,6 +33,32 @@ for (const {purl,version,expected} of read("tests/stranded","vectors.json")) {
   assert.equal(before.status,check(purl,version).status);
 }
 
+// Independent vendor vectors catch both an incorrect import and lossy packing.
+for (const [purl, version, status, date, successor] of [
+  ["pkg:npm/aws-sdk","2.1693.0","unsupported","2025-09-08","pkg:github/aws/aws-sdk-js-v3"],
+  ["pkg:maven/com.amazonaws/aws-java-sdk","1.12.700","unsupported","2025-12-31","pkg:github/aws/aws-sdk-java-v2"],
+  ["pkg:maven/com.microsoft.azure/azure-servicebus","3.6.7","unsupported","2026-09-30","pkg:maven/com.azure/azure-messaging-servicebus"],
+  ["pkg:npm/%40google/generativeai","0.24.1","deprecated","2025-11-30","pkg:npm/%40google/genai"],
+  ["pkg:generic/github-rest-api","2022-11-28","scheduled","2028-03-10","pkg:generic/github-rest-api"],
+  ["pkg:generic/google-ad-manager-soap-api","v202602","scheduled","2027-03-01","pkg:generic/google-ad-manager-api"],
+  ["pkg:generic/google-ad-manager-soap-api","v202605","scheduled","2027-06-01","pkg:generic/google-ad-manager-api"],
+  ["pkg:generic/google-ad-manager-soap-api","v202608","scheduled","2028-03-01","pkg:generic/google-ad-manager-api"],
+]) {
+  const result = check(purl,version,"2026-12-20");
+  assert.equal(result.status,status,purl);
+  assert.equal(result.matches[0].date,date,version);
+  assert.equal(result.matches[0].replacements[0].purl,successor,version);
+}
+for (const [purl, version] of [
+  ["pkg:generic/github-rest-api","2026-03-10"],
+  ["pkg:generic/github-rest-api","2022-11-28-preview"],
+  ["pkg:generic/google-ad-manager-soap-api","202602"],
+  ["pkg:generic/google-ad-manager-soap-api","v202602.0"],
+  ["pkg:generic/google-ad-manager-api","v202602"],
+  ["pkg:maven/software.amazon.awssdk/s3","2.25.0"],
+  ["pkg:npm/%40aws-sdk/client-s3","3.600.0"],
+]) assert.deepEqual(check(purl,version,"2026-12-20").matches,[],purl+" "+version);
+
 const files = readdirSync(join(root,"cases")).filter(file => file.endsWith(".json"));
 const rules = new Map(files.flatMap(file => read("registry",file).rules.map(rule => [rule.id,rule])));
 for (const file of files) {

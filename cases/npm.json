@@ -658,7 +658,7 @@
     {
       "purl": "pkg:npm/aws-sdk",
       "version": "2.1693.0",
-      "rules": ["npm.package.aws-sdk.deprecated"]
+      "rules": ["npm.package.aws-sdk.deprecated", "npm.package.aws-sdk.end-of-support-2"]
     },
     {
       "purl": "pkg:npm/axios-retry",
@@ -3326,6 +3326,21 @@
     {
       "purl": "pkg:npm/socket.io",
       "version": "2.4.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/aws-sdk",
+      "version": "3.0.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/%40google/generativeai",
+      "version": "0.24.1",
+      "rules": ["npm.package.google-generativeai.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/%40google/genai",
+      "version": "1.0.0",
       "rules": []
     }
   ]
