@@ -33,6 +33,7 @@ export async function runVerify({
   const signatureArg = typeof values.signature === "string" ? values.signature : undefined;
   const {
     DATA_DELTA_SCHEMA_VERSION,
+    DataDeltaError,
     checkDeltaTargetSignature,
     deltaBaseMatches,
     parseDataDelta,
@@ -104,9 +105,9 @@ export async function runVerify({
           if (deltaBaseMatches(delta, candidate)) baseBytes = candidate;
         }
       }
-      if (!baseBytes) throw new Error("Verify a delta with --base <bundle> or an active cached base.");
+      if (!baseBytes) throw new DataDeltaError("Verify a delta with --base <bundle> or an active cached base.");
       if (!deltaBaseMatches(delta, baseBytes))
-        throw new Error("The base bundle does not match the delta base identity.");
+        throw new DataDeltaError("The base bundle does not match the delta base identity.");
       const targetBytes = reconstructDataDelta(delta, baseBytes);
       checkDeltaTargetSignature(delta, Buffer.from(signatureJson));
       const target = verifyDataBundle(targetBytes, signatureJson);

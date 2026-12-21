@@ -125,7 +125,8 @@ If verification fails or the signature file is missing, the update is rejected a
 
 When a release publishes `ebb-data-<version>.delta.json`, transfer that manifest, the matching base bundle, and the target `.sigstore.json` signature instead of the full target bundle. The files are reconstructed and fully verified locally with no network access:
 
-<!-- test: tests/incremental-data-updates.test.ts ("offline delta update reconstructs and installs exact verified target") -->
+<!-- test: tests/incremental-data-updates.test.ts ("ELF-INCR-04: offline delta update reconstructs and installs the exact verified target") -->
+<!-- example: illustrative requires a locally downloaded delta, base bundle and target signature -->
 ```bash
 ebb update --offline \
   --delta /path/to/ebb-data-2026.12.21.delta.json \
@@ -135,6 +136,7 @@ ebb update --offline \
 
 The delta must name the exact base bytes and the target signature asset digest. Its schema, copy ranges, output size and memory budget are checked before staging. Any mismatch, corruption or bad signature leaves the active cache untouched. Check the reconstruction before installing with:
 
+<!-- example: illustrative requires a locally downloaded delta, base bundle and target signature -->
 ```bash
 ebb verify /path/to/ebb-data-2026.12.21.delta.json \
   --base /path/to/ebb-data-2026.12.20.json \
