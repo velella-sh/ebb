@@ -4238,15 +4238,15 @@
         {
           "title": "composer-unused/symbol-parser official Packagist package metadata",
           "url": "https://packagist.org/packages/composer-unused/symbol-parser.json",
-          "accessedAt": "2026-12-19",
+          "accessedAt": "2026-12-21",
           "archivedAt": "2026-12-09",
           "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/930927b0438b17f94588822c9b8f7130f4862f263ce84bfd1cd93cc1d0f854f8.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-19",
-        "reviewer": "ebb-gates@23",
+        "reviewedAt": "2026-12-21",
+        "reviewer": "ebb-gates@33",
         "reviewers": [
           "claude-agent"
         ],
@@ -4256,73 +4256,79 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@23"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-19",
+            "at": "2026-12-21",
             "tool": "ebb-gates-authority@15"
+          },
+          {
+            "tool": "ebb-precision@1",
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-21"
           }
         ]
       },
-      "confidence": "confirmed",
-      "confidenceNote": "Packagist directly confirms abandonment. Its metadata gives no abandonment date.",
+      "confidence": "tentative",
+      "confidenceNote": "Independent precision audit disagreed. Queued for reverification.",
       "singleSource": {
         "reason": "sole-publisher",
         "note": "Packagist publishes the package abandonment flag."
