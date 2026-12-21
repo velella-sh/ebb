@@ -191,6 +191,7 @@ templates intentionally repeat headings.
 | spec/distribution.md | Reached from this map · [/spec/distribution/](/spec/distribution/) |
 | spec/events.md | Reached from this map · [/spec/events/](/spec/events/) |
 | spec/evidence.md | Reached from this map · [/spec/evidence/](/spec/evidence/) |
+| spec/incremental-data-updates.md | Reached from this map · [/spec/incremental-data-updates/](/spec/incremental-data-updates/) |
 | spec/mapping.md | Reached from this map · [/spec/mapping/](/spec/mapping/) |
 | spec/matching.md | Reached from this map · [/spec/matching/](/spec/matching/) |
 | spec/predictions.md | Reached from this map · [/spec/predictions/](/spec/predictions/) |

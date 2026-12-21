@@ -1,0 +1,67 @@
+{
+  "schemaVersion": "ebb.incremental-updates.measurement.v1",
+  "measuredAt": "2026-12-21T20:21:57.062Z",
+  "commit": "ad4a682324dfcf991c756b48c158fe41ae089bac",
+  "unit": {
+    "bytes": "bytes",
+    "time": "milliseconds"
+  },
+  "measurements": {
+    "sparse": {
+      "scenario": "sparse",
+      "inputBytes": 12766713,
+      "fullCompressedBytes": 672520,
+      "deltaCompressedBytes": 1006,
+      "transferredBytes": 1006,
+      "savedBytes": 671514,
+      "deltaOmitted": false,
+      "operationCount": 14,
+      "copyBytes": 12766210,
+      "insertBytes": 503,
+      "peakMemoryBytes": 25535506,
+      "rebuildTimeMs": 75.026
+    },
+    "dense": {
+      "scenario": "dense",
+      "inputBytes": 12897520,
+      "fullCompressedBytes": 731954,
+      "deltaCompressedBytes": 77319,
+      "transferredBytes": 77319,
+      "savedBytes": 654635,
+      "deltaOmitted": false,
+      "operationCount": 14,
+      "copyBytes": 12766208,
+      "insertBytes": 131312,
+      "peakMemoryBytes": 25840728,
+      "rebuildTimeMs": 72.467
+    },
+    "unchanged": {
+      "scenario": "unchanged",
+      "inputBytes": 12766629,
+      "fullCompressedBytes": 672511,
+      "deltaCompressedBytes": 409,
+      "transferredBytes": 409,
+      "savedBytes": 672102,
+      "deltaOmitted": false,
+      "operationCount": 1,
+      "copyBytes": 12766629,
+      "insertBytes": 0,
+      "peakMemoryBytes": 25534119,
+      "rebuildTimeMs": 76.782
+    },
+    "uneconomicCounterexample": {
+      "scenario": "uneconomic-counterexample",
+      "inputBytes": 32251,
+      "fullCompressedBytes": 335,
+      "deltaCompressedBytes": null,
+      "transferredBytes": 335,
+      "savedBytes": 0,
+      "deltaOmitted": true,
+      "operationCount": 0,
+      "copyBytes": 0,
+      "insertBytes": 0,
+      "peakMemoryBytes": 64502,
+      "rebuildTimeMs": 0
+    }
+  }
+}

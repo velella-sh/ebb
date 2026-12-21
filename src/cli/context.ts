@@ -40,6 +40,8 @@ export const commandOptions = {
   "no-hint": { type: "boolean", default: false },
   offline: { type: "boolean", default: false },
   from: { type: "string" },
+  delta: { type: "string" },
+  base: { type: "string" },
   quiet: { type: "boolean", short: "q", default: false },
   "print-config": { type: "string" },
   "self-test": { type: "boolean", default: false },

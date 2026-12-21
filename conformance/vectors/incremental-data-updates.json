@@ -1,0 +1,698 @@
+[
+  {
+    "id": "delta-valid-copy-insert",
+    "spec": [
+      "ELF-INCR-01"
+    ],
+    "category": "positive",
+    "description": "Valid bounded copy plus insert reconstructs the exact target.",
+    "input": {
+      "delta": {
+        "manifest": {
+          "schemaVersion": "ebb.data-delta.v1",
+          "base": {
+            "version": "2026.12.20",
+            "sequence": 1,
+            "createdAt": "2026-12-20T00:00:00Z",
+            "contentDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "bytes": 1156,
+            "sha256": "04c0fe54f2c0dbfdb7989e784502dae58238792f743d1e78d63eaf56d119aa38"
+          },
+          "target": {
+            "version": "2026.12.21",
+            "sequence": 2,
+            "createdAt": "2026-12-21T00:00:00Z",
+            "contentDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "minimumEbbVersion": "0.2.10",
+            "bytes": 1158,
+            "sha256": "ffeae880e70bae4a47ac71033284c4887cbd435ed12705b1259b5e459f04d804",
+            "signature": {
+              "name": "ebb-data-2026.12.21.json.sigstore.json",
+              "sha256": "91205333e04315bbef7b070bb1ffc54de11e30a0116b2bab7367074f797b454b"
+            }
+          },
+          "operationCount": 3,
+          "copyBytes": 600,
+          "insertBytes": 558
+        },
+        "operations": [
+          {
+            "op": "insert",
+            "at": 0,
+            "data": "eyJmaWxlcyI6eyJyZWdpc3RyeS9ucG0uanNvbiI6eyJlY29zeXN0ZW0iOiJucG0iLCJydWxlcyI6W3siaWQiOiJleGFtcGxlLiIsInBhZGRpbmciOiI="
+          },
+          {
+            "op": "copy",
+            "from": 86,
+            "to": 686,
+            "at": 86
+          },
+          {
+            "op": "insert",
+            "at": 686,
+            "data": "IiwidmFyaWFudCI6InRhcmdldCJ9XSwic2NoZW1hVmVyc2lvbiI6ImViYi5yZWdpc3RyeS52MiJ9fSwibWFuaWZlc3QiOnsiY29udGVudERpZ2VzdCI6InNoYTI1NjoyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0yMVQwMDowMDowMFoiLCJmaWxlcyI6W3siYnl0ZXMiOjY0LCJlY29zeXN0ZW0iOiJucG0iLCJraW5kIjoicmVnaXN0cnkiLCJwYXRoIjoicmVnaXN0cnkvbnBtLmpzb24iLCJydWxlcyI6MSwic2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9XSwibWluaW11bUViYlZlcnNpb24iOiIwLjIuMTAiLCJzY2hlbWFWZXJzaW9uIjoiZWJiLmRhdGEtYnVuZGxlLnYyIiwic2VxdWVuY2UiOjIsInZlcnNpb24iOiIyMDI2LjEyLjIxIn19Cg=="
+          }
+        ]
+      },
+      "baseBase64": "eyJmaWxlcyI6eyJyZWdpc3RyeS9ucG0uanNvbiI6eyJlY29zeXN0ZW0iOiJucG0iLCJydWxlcyI6W3siaWQiOiJleGFtcGxlLiIsInBhZGRpbmciOiJzaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy0iLCJ2YXJpYW50IjoiYmFzZSJ9XSwic2NoZW1hVmVyc2lvbiI6ImViYi5yZWdpc3RyeS52MiJ9fSwibWFuaWZlc3QiOnsiY29udGVudERpZ2VzdCI6InNoYTI1NjoxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0yMFQwMDowMDowMFoiLCJmaWxlcyI6W3siYnl0ZXMiOjY0LCJlY29zeXN0ZW0iOiJucG0iLCJraW5kIjoicmVnaXN0cnkiLCJwYXRoIjoicmVnaXN0cnkvbnBtLmpzb24iLCJydWxlcyI6MSwic2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9XSwibWluaW11bUViYlZlcnNpb24iOiIwLjIuMTAiLCJzY2hlbWFWZXJzaW9uIjoiZWJiLmRhdGEtYnVuZGxlLnYyIiwic2VxdWVuY2UiOjEsInZlcnNpb24iOiIyMDI2LjEyLjIwIn19Cg==",
+      "signatureBase64": "eyJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZGV2LnNpZ3N0b3JlLmJ1bmRsZStqc29uO3ZlcnNpb249MC4zIiwic3ludGhldGljIjp0cnVlfQ=="
+    },
+    "expected": {
+      "valid": true,
+      "targetSha256": "ffeae880e70bae4a47ac71033284c4887cbd435ed12705b1259b5e459f04d804"
+    }
+  },
+  {
+    "id": "delta-unknown-schema",
+    "spec": [
+      "ELF-INCR-01"
+    ],
+    "category": "negative",
+    "description": "Unknown schema version is rejected.",
+    "input": {
+      "delta": {
+        "manifest": {
+          "schemaVersion": "ebb.data-delta.v2",
+          "base": {
+            "version": "2026.12.20",
+            "sequence": 1,
+            "createdAt": "2026-12-20T00:00:00Z",
+            "contentDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "bytes": 1156,
+            "sha256": "04c0fe54f2c0dbfdb7989e784502dae58238792f743d1e78d63eaf56d119aa38"
+          },
+          "target": {
+            "version": "2026.12.21",
+            "sequence": 2,
+            "createdAt": "2026-12-21T00:00:00Z",
+            "contentDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "minimumEbbVersion": "0.2.10",
+            "bytes": 1158,
+            "sha256": "ffeae880e70bae4a47ac71033284c4887cbd435ed12705b1259b5e459f04d804",
+            "signature": {
+              "name": "ebb-data-2026.12.21.json.sigstore.json",
+              "sha256": "91205333e04315bbef7b070bb1ffc54de11e30a0116b2bab7367074f797b454b"
+            }
+          },
+          "operationCount": 3,
+          "copyBytes": 600,
+          "insertBytes": 558
+        },
+        "operations": [
+          {
+            "op": "insert",
+            "at": 0,
+            "data": "eyJmaWxlcyI6eyJyZWdpc3RyeS9ucG0uanNvbiI6eyJlY29zeXN0ZW0iOiJucG0iLCJydWxlcyI6W3siaWQiOiJleGFtcGxlLiIsInBhZGRpbmciOiI="
+          },
+          {
+            "op": "copy",
+            "from": 86,
+            "to": 686,
+            "at": 86
+          },
+          {
+            "op": "insert",
+            "at": 686,
+            "data": "IiwidmFyaWFudCI6InRhcmdldCJ9XSwic2NoZW1hVmVyc2lvbiI6ImViYi5yZWdpc3RyeS52MiJ9fSwibWFuaWZlc3QiOnsiY29udGVudERpZ2VzdCI6InNoYTI1NjoyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0yMVQwMDowMDowMFoiLCJmaWxlcyI6W3siYnl0ZXMiOjY0LCJlY29zeXN0ZW0iOiJucG0iLCJraW5kIjoicmVnaXN0cnkiLCJwYXRoIjoicmVnaXN0cnkvbnBtLmpzb24iLCJydWxlcyI6MSwic2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9XSwibWluaW11bUViYlZlcnNpb24iOiIwLjIuMTAiLCJzY2hlbWFWZXJzaW9uIjoiZWJiLmRhdGEtYnVuZGxlLnYyIiwic2VxdWVuY2UiOjIsInZlcnNpb24iOiIyMDI2LjEyLjIxIn19Cg=="
+          }
+        ]
+      },
+      "baseBase64": "eyJmaWxlcyI6eyJyZWdpc3RyeS9ucG0uanNvbiI6eyJlY29zeXN0ZW0iOiJucG0iLCJydWxlcyI6W3siaWQiOiJleGFtcGxlLiIsInBhZGRpbmciOiJzaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy0iLCJ2YXJpYW50IjoiYmFzZSJ9XSwic2NoZW1hVmVyc2lvbiI6ImViYi5yZWdpc3RyeS52MiJ9fSwibWFuaWZlc3QiOnsiY29udGVudERpZ2VzdCI6InNoYTI1NjoxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0yMFQwMDowMDowMFoiLCJmaWxlcyI6W3siYnl0ZXMiOjY0LCJlY29zeXN0ZW0iOiJucG0iLCJraW5kIjoicmVnaXN0cnkiLCJwYXRoIjoicmVnaXN0cnkvbnBtLmpzb24iLCJydWxlcyI6MSwic2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9XSwibWluaW11bUViYlZlcnNpb24iOiIwLjIuMTAiLCJzY2hlbWFWZXJzaW9uIjoiZWJiLmRhdGEtYnVuZGxlLnYyIiwic2VxdWVuY2UiOjEsInZlcnNpb24iOiIyMDI2LjEyLjIwIn19Cg==",
+      "signatureBase64": "eyJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZGV2LnNpZ3N0b3JlLmJ1bmRsZStqc29uO3ZlcnNpb249MC4zIiwic3ludGhldGljIjp0cnVlfQ=="
+    },
+    "expected": {
+      "valid": false,
+      "reason": "unsupported schema"
+    }
+  },
+  {
+    "id": "delta-stale-base",
+    "spec": [
+      "ELF-INCR-03"
+    ],
+    "category": "negative",
+    "description": "Changed base identity is rejected.",
+    "input": {
+      "delta": {
+        "manifest": {
+          "schemaVersion": "ebb.data-delta.v1",
+          "base": {
+            "version": "2026.12.20",
+            "sequence": 1,
+            "createdAt": "2026-12-20T00:00:00Z",
+            "contentDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "bytes": 1156,
+            "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+          },
+          "target": {
+            "version": "2026.12.21",
+            "sequence": 2,
+            "createdAt": "2026-12-21T00:00:00Z",
+            "contentDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "minimumEbbVersion": "0.2.10",
+            "bytes": 1158,
+            "sha256": "ffeae880e70bae4a47ac71033284c4887cbd435ed12705b1259b5e459f04d804",
+            "signature": {
+              "name": "ebb-data-2026.12.21.json.sigstore.json",
+              "sha256": "91205333e04315bbef7b070bb1ffc54de11e30a0116b2bab7367074f797b454b"
+            }
+          },
+          "operationCount": 3,
+          "copyBytes": 600,
+          "insertBytes": 558
+        },
+        "operations": [
+          {
+            "op": "insert",
+            "at": 0,
+            "data": "eyJmaWxlcyI6eyJyZWdpc3RyeS9ucG0uanNvbiI6eyJlY29zeXN0ZW0iOiJucG0iLCJydWxlcyI6W3siaWQiOiJleGFtcGxlLiIsInBhZGRpbmciOiI="
+          },
+          {
+            "op": "copy",
+            "from": 86,
+            "to": 686,
+            "at": 86
+          },
+          {
+            "op": "insert",
+            "at": 686,
+            "data": "IiwidmFyaWFudCI6InRhcmdldCJ9XSwic2NoZW1hVmVyc2lvbiI6ImViYi5yZWdpc3RyeS52MiJ9fSwibWFuaWZlc3QiOnsiY29udGVudERpZ2VzdCI6InNoYTI1NjoyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0yMVQwMDowMDowMFoiLCJmaWxlcyI6W3siYnl0ZXMiOjY0LCJlY29zeXN0ZW0iOiJucG0iLCJraW5kIjoicmVnaXN0cnkiLCJwYXRoIjoicmVnaXN0cnkvbnBtLmpzb24iLCJydWxlcyI6MSwic2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9XSwibWluaW11bUViYlZlcnNpb24iOiIwLjIuMTAiLCJzY2hlbWFWZXJzaW9uIjoiZWJiLmRhdGEtYnVuZGxlLnYyIiwic2VxdWVuY2UiOjIsInZlcnNpb24iOiIyMDI2LjEyLjIxIn19Cg=="
+          }
+        ]
+      },
+      "baseBase64": "eyJmaWxlcyI6eyJyZWdpc3RyeS9ucG0uanNvbiI6eyJlY29zeXN0ZW0iOiJucG0iLCJydWxlcyI6W3siaWQiOiJleGFtcGxlLiIsInBhZGRpbmciOiJzaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy0iLCJ2YXJpYW50IjoiYmFzZSJ9XSwic2NoZW1hVmVyc2lvbiI6ImViYi5yZWdpc3RyeS52MiJ9fSwibWFuaWZlc3QiOnsiY29udGVudERpZ2VzdCI6InNoYTI1NjoxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0yMFQwMDowMDowMFoiLCJmaWxlcyI6W3siYnl0ZXMiOjY0LCJlY29zeXN0ZW0iOiJucG0iLCJraW5kIjoicmVnaXN0cnkiLCJwYXRoIjoicmVnaXN0cnkvbnBtLmpzb24iLCJydWxlcyI6MSwic2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9XSwibWluaW11bUViYlZlcnNpb24iOiIwLjIuMTAiLCJzY2hlbWFWZXJzaW9uIjoiZWJiLmRhdGEtYnVuZGxlLnYyIiwic2VxdWVuY2UiOjEsInZlcnNpb24iOiIyMDI2LjEyLjIwIn19Cg==",
+      "signatureBase64": "eyJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZGV2LnNpZ3N0b3JlLmJ1bmRsZStqc29uO3ZlcnNpb249MC4zIiwic3ludGhldGljIjp0cnVlfQ=="
+    },
+    "expected": {
+      "valid": false,
+      "reason": "base identity"
+    }
+  },
+  {
+    "id": "delta-copy-range",
+    "spec": [
+      "ELF-INCR-03"
+    ],
+    "category": "negative",
+    "description": "Copy range past the base bundle is rejected.",
+    "input": {
+      "delta": {
+        "manifest": {
+          "schemaVersion": "ebb.data-delta.v1",
+          "base": {
+            "version": "2026.12.20",
+            "sequence": 1,
+            "createdAt": "2026-12-20T00:00:00Z",
+            "contentDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "bytes": 1156,
+            "sha256": "04c0fe54f2c0dbfdb7989e784502dae58238792f743d1e78d63eaf56d119aa38"
+          },
+          "target": {
+            "version": "2026.12.21",
+            "sequence": 2,
+            "createdAt": "2026-12-21T00:00:00Z",
+            "contentDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "minimumEbbVersion": "0.2.10",
+            "bytes": 1158,
+            "sha256": "ffeae880e70bae4a47ac71033284c4887cbd435ed12705b1259b5e459f04d804",
+            "signature": {
+              "name": "ebb-data-2026.12.21.json.sigstore.json",
+              "sha256": "91205333e04315bbef7b070bb1ffc54de11e30a0116b2bab7367074f797b454b"
+            }
+          },
+          "operationCount": 3,
+          "copyBytes": 600,
+          "insertBytes": 558
+        },
+        "operations": [
+          {
+            "op": "insert",
+            "at": 0,
+            "data": "eyJmaWxlcyI6eyJyZWdpc3RyeS9ucG0uanNvbiI6eyJlY29zeXN0ZW0iOiJucG0iLCJydWxlcyI6W3siaWQiOiJleGFtcGxlLiIsInBhZGRpbmciOiI="
+          },
+          {
+            "op": "copy",
+            "from": 86,
+            "to": 1157,
+            "at": 86
+          },
+          {
+            "op": "insert",
+            "at": 686,
+            "data": "IiwidmFyaWFudCI6InRhcmdldCJ9XSwic2NoZW1hVmVyc2lvbiI6ImViYi5yZWdpc3RyeS52MiJ9fSwibWFuaWZlc3QiOnsiY29udGVudERpZ2VzdCI6InNoYTI1NjoyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0yMVQwMDowMDowMFoiLCJmaWxlcyI6W3siYnl0ZXMiOjY0LCJlY29zeXN0ZW0iOiJucG0iLCJraW5kIjoicmVnaXN0cnkiLCJwYXRoIjoicmVnaXN0cnkvbnBtLmpzb24iLCJydWxlcyI6MSwic2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9XSwibWluaW11bUViYlZlcnNpb24iOiIwLjIuMTAiLCJzY2hlbWFWZXJzaW9uIjoiZWJiLmRhdGEtYnVuZGxlLnYyIiwic2VxdWVuY2UiOjIsInZlcnNpb24iOiIyMDI2LjEyLjIxIn19Cg=="
+          }
+        ]
+      },
+      "baseBase64": "eyJmaWxlcyI6eyJyZWdpc3RyeS9ucG0uanNvbiI6eyJlY29zeXN0ZW0iOiJucG0iLCJydWxlcyI6W3siaWQiOiJleGFtcGxlLiIsInBhZGRpbmciOiJzaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy0iLCJ2YXJpYW50IjoiYmFzZSJ9XSwic2NoZW1hVmVyc2lvbiI6ImViYi5yZWdpc3RyeS52MiJ9fSwibWFuaWZlc3QiOnsiY29udGVudERpZ2VzdCI6InNoYTI1NjoxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0yMFQwMDowMDowMFoiLCJmaWxlcyI6W3siYnl0ZXMiOjY0LCJlY29zeXN0ZW0iOiJucG0iLCJraW5kIjoicmVnaXN0cnkiLCJwYXRoIjoicmVnaXN0cnkvbnBtLmpzb24iLCJydWxlcyI6MSwic2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9XSwibWluaW11bUViYlZlcnNpb24iOiIwLjIuMTAiLCJzY2hlbWFWZXJzaW9uIjoiZWJiLmRhdGEtYnVuZGxlLnYyIiwic2VxdWVuY2UiOjEsInZlcnNpb24iOiIyMDI2LjEyLjIwIn19Cg==",
+      "signatureBase64": "eyJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZGV2LnNpZ3N0b3JlLmJ1bmRsZStqc29uO3ZlcnNpb249MC4zIiwic3ludGhldGljIjp0cnVlfQ=="
+    },
+    "expected": {
+      "valid": false,
+      "reason": "copy range"
+    }
+  },
+  {
+    "id": "delta-operation-count",
+    "spec": [
+      "ELF-INCR-03"
+    ],
+    "category": "negative",
+    "description": "Operation count mismatch is rejected before reconstruction.",
+    "input": {
+      "delta": {
+        "manifest": {
+          "schemaVersion": "ebb.data-delta.v1",
+          "base": {
+            "version": "2026.12.20",
+            "sequence": 1,
+            "createdAt": "2026-12-20T00:00:00Z",
+            "contentDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "bytes": 1156,
+            "sha256": "04c0fe54f2c0dbfdb7989e784502dae58238792f743d1e78d63eaf56d119aa38"
+          },
+          "target": {
+            "version": "2026.12.21",
+            "sequence": 2,
+            "createdAt": "2026-12-21T00:00:00Z",
+            "contentDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "minimumEbbVersion": "0.2.10",
+            "bytes": 1158,
+            "sha256": "ffeae880e70bae4a47ac71033284c4887cbd435ed12705b1259b5e459f04d804",
+            "signature": {
+              "name": "ebb-data-2026.12.21.json.sigstore.json",
+              "sha256": "91205333e04315bbef7b070bb1ffc54de11e30a0116b2bab7367074f797b454b"
+            }
+          },
+          "operationCount": 4,
+          "copyBytes": 600,
+          "insertBytes": 558
+        },
+        "operations": [
+          {
+            "op": "insert",
+            "at": 0,
+            "data": "eyJmaWxlcyI6eyJyZWdpc3RyeS9ucG0uanNvbiI6eyJlY29zeXN0ZW0iOiJucG0iLCJydWxlcyI6W3siaWQiOiJleGFtcGxlLiIsInBhZGRpbmciOiI="
+          },
+          {
+            "op": "copy",
+            "from": 86,
+            "to": 686,
+            "at": 86
+          },
+          {
+            "op": "insert",
+            "at": 686,
+            "data": "IiwidmFyaWFudCI6InRhcmdldCJ9XSwic2NoZW1hVmVyc2lvbiI6ImViYi5yZWdpc3RyeS52MiJ9fSwibWFuaWZlc3QiOnsiY29udGVudERpZ2VzdCI6InNoYTI1NjoyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0yMVQwMDowMDowMFoiLCJmaWxlcyI6W3siYnl0ZXMiOjY0LCJlY29zeXN0ZW0iOiJucG0iLCJraW5kIjoicmVnaXN0cnkiLCJwYXRoIjoicmVnaXN0cnkvbnBtLmpzb24iLCJydWxlcyI6MSwic2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9XSwibWluaW11bUViYlZlcnNpb24iOiIwLjIuMTAiLCJzY2hlbWFWZXJzaW9uIjoiZWJiLmRhdGEtYnVuZGxlLnYyIiwic2VxdWVuY2UiOjIsInZlcnNpb24iOiIyMDI2LjEyLjIxIn19Cg=="
+          }
+        ]
+      },
+      "baseBase64": "eyJmaWxlcyI6eyJyZWdpc3RyeS9ucG0uanNvbiI6eyJlY29zeXN0ZW0iOiJucG0iLCJydWxlcyI6W3siaWQiOiJleGFtcGxlLiIsInBhZGRpbmciOiJzaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy0iLCJ2YXJpYW50IjoiYmFzZSJ9XSwic2NoZW1hVmVyc2lvbiI6ImViYi5yZWdpc3RyeS52MiJ9fSwibWFuaWZlc3QiOnsiY29udGVudERpZ2VzdCI6InNoYTI1NjoxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0yMFQwMDowMDowMFoiLCJmaWxlcyI6W3siYnl0ZXMiOjY0LCJlY29zeXN0ZW0iOiJucG0iLCJraW5kIjoicmVnaXN0cnkiLCJwYXRoIjoicmVnaXN0cnkvbnBtLmpzb24iLCJydWxlcyI6MSwic2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9XSwibWluaW11bUViYlZlcnNpb24iOiIwLjIuMTAiLCJzY2hlbWFWZXJzaW9uIjoiZWJiLmRhdGEtYnVuZGxlLnYyIiwic2VxdWVuY2UiOjEsInZlcnNpb24iOiIyMDI2LjEyLjIwIn19Cg==",
+      "signatureBase64": "eyJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZGV2LnNpZ3N0b3JlLmJ1bmRsZStqc29uO3ZlcnNpb249MC4zIiwic3ludGhldGljIjp0cnVlfQ=="
+    },
+    "expected": {
+      "valid": false,
+      "reason": "operation count"
+    }
+  },
+  {
+    "id": "delta-output-overflow",
+    "spec": [
+      "ELF-INCR-03"
+    ],
+    "category": "negative",
+    "description": "Declared target size mismatch is rejected.",
+    "input": {
+      "delta": {
+        "manifest": {
+          "schemaVersion": "ebb.data-delta.v1",
+          "base": {
+            "version": "2026.12.20",
+            "sequence": 1,
+            "createdAt": "2026-12-20T00:00:00Z",
+            "contentDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "bytes": 1156,
+            "sha256": "04c0fe54f2c0dbfdb7989e784502dae58238792f743d1e78d63eaf56d119aa38"
+          },
+          "target": {
+            "version": "2026.12.21",
+            "sequence": 2,
+            "createdAt": "2026-12-21T00:00:00Z",
+            "contentDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "minimumEbbVersion": "0.2.10",
+            "bytes": 1159,
+            "sha256": "ffeae880e70bae4a47ac71033284c4887cbd435ed12705b1259b5e459f04d804",
+            "signature": {
+              "name": "ebb-data-2026.12.21.json.sigstore.json",
+              "sha256": "91205333e04315bbef7b070bb1ffc54de11e30a0116b2bab7367074f797b454b"
+            }
+          },
+          "operationCount": 3,
+          "copyBytes": 600,
+          "insertBytes": 558
+        },
+        "operations": [
+          {
+            "op": "insert",
+            "at": 0,
+            "data": "eyJmaWxlcyI6eyJyZWdpc3RyeS9ucG0uanNvbiI6eyJlY29zeXN0ZW0iOiJucG0iLCJydWxlcyI6W3siaWQiOiJleGFtcGxlLiIsInBhZGRpbmciOiI="
+          },
+          {
+            "op": "copy",
+            "from": 86,
+            "to": 686,
+            "at": 86
+          },
+          {
+            "op": "insert",
+            "at": 686,
+            "data": "IiwidmFyaWFudCI6InRhcmdldCJ9XSwic2NoZW1hVmVyc2lvbiI6ImViYi5yZWdpc3RyeS52MiJ9fSwibWFuaWZlc3QiOnsiY29udGVudERpZ2VzdCI6InNoYTI1NjoyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0yMVQwMDowMDowMFoiLCJmaWxlcyI6W3siYnl0ZXMiOjY0LCJlY29zeXN0ZW0iOiJucG0iLCJraW5kIjoicmVnaXN0cnkiLCJwYXRoIjoicmVnaXN0cnkvbnBtLmpzb24iLCJydWxlcyI6MSwic2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9XSwibWluaW11bUViYlZlcnNpb24iOiIwLjIuMTAiLCJzY2hlbWFWZXJzaW9uIjoiZWJiLmRhdGEtYnVuZGxlLnYyIiwic2VxdWVuY2UiOjIsInZlcnNpb24iOiIyMDI2LjEyLjIxIn19Cg=="
+          }
+        ]
+      },
+      "baseBase64": "eyJmaWxlcyI6eyJyZWdpc3RyeS9ucG0uanNvbiI6eyJlY29zeXN0ZW0iOiJucG0iLCJydWxlcyI6W3siaWQiOiJleGFtcGxlLiIsInBhZGRpbmciOiJzaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy0iLCJ2YXJpYW50IjoiYmFzZSJ9XSwic2NoZW1hVmVyc2lvbiI6ImViYi5yZWdpc3RyeS52MiJ9fSwibWFuaWZlc3QiOnsiY29udGVudERpZ2VzdCI6InNoYTI1NjoxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0yMFQwMDowMDowMFoiLCJmaWxlcyI6W3siYnl0ZXMiOjY0LCJlY29zeXN0ZW0iOiJucG0iLCJraW5kIjoicmVnaXN0cnkiLCJwYXRoIjoicmVnaXN0cnkvbnBtLmpzb24iLCJydWxlcyI6MSwic2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9XSwibWluaW11bUViYlZlcnNpb24iOiIwLjIuMTAiLCJzY2hlbWFWZXJzaW9uIjoiZWJiLmRhdGEtYnVuZGxlLnYyIiwic2VxdWVuY2UiOjEsInZlcnNpb24iOiIyMDI2LjEyLjIwIn19Cg==",
+      "signatureBase64": "eyJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZGV2LnNpZ3N0b3JlLmJ1bmRsZStqc29uO3ZlcnNpb249MC4zIiwic3ludGhldGljIjp0cnVlfQ=="
+    },
+    "expected": {
+      "valid": false,
+      "reason": "byte counters"
+    }
+  },
+  {
+    "id": "delta-corrupt-base64",
+    "spec": [
+      "ELF-INCR-03"
+    ],
+    "category": "negative",
+    "description": "Corrupt base64 insert data is rejected.",
+    "input": {
+      "delta": {
+        "manifest": {
+          "schemaVersion": "ebb.data-delta.v1",
+          "base": {
+            "version": "2026.12.20",
+            "sequence": 1,
+            "createdAt": "2026-12-20T00:00:00Z",
+            "contentDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "bytes": 1156,
+            "sha256": "04c0fe54f2c0dbfdb7989e784502dae58238792f743d1e78d63eaf56d119aa38"
+          },
+          "target": {
+            "version": "2026.12.21",
+            "sequence": 2,
+            "createdAt": "2026-12-21T00:00:00Z",
+            "contentDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "minimumEbbVersion": "0.2.10",
+            "bytes": 1158,
+            "sha256": "ffeae880e70bae4a47ac71033284c4887cbd435ed12705b1259b5e459f04d804",
+            "signature": {
+              "name": "ebb-data-2026.12.21.json.sigstore.json",
+              "sha256": "91205333e04315bbef7b070bb1ffc54de11e30a0116b2bab7367074f797b454b"
+            }
+          },
+          "operationCount": 3,
+          "copyBytes": 600,
+          "insertBytes": 558
+        },
+        "operations": [
+          {
+            "op": "insert",
+            "at": 0,
+            "data": "not base64!"
+          },
+          {
+            "op": "copy",
+            "from": 86,
+            "to": 686,
+            "at": 86
+          },
+          {
+            "op": "insert",
+            "at": 686,
+            "data": "IiwidmFyaWFudCI6InRhcmdldCJ9XSwic2NoZW1hVmVyc2lvbiI6ImViYi5yZWdpc3RyeS52MiJ9fSwibWFuaWZlc3QiOnsiY29udGVudERpZ2VzdCI6InNoYTI1NjoyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0yMVQwMDowMDowMFoiLCJmaWxlcyI6W3siYnl0ZXMiOjY0LCJlY29zeXN0ZW0iOiJucG0iLCJraW5kIjoicmVnaXN0cnkiLCJwYXRoIjoicmVnaXN0cnkvbnBtLmpzb24iLCJydWxlcyI6MSwic2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9XSwibWluaW11bUViYlZlcnNpb24iOiIwLjIuMTAiLCJzY2hlbWFWZXJzaW9uIjoiZWJiLmRhdGEtYnVuZGxlLnYyIiwic2VxdWVuY2UiOjIsInZlcnNpb24iOiIyMDI2LjEyLjIxIn19Cg=="
+          }
+        ]
+      },
+      "baseBase64": "eyJmaWxlcyI6eyJyZWdpc3RyeS9ucG0uanNvbiI6eyJlY29zeXN0ZW0iOiJucG0iLCJydWxlcyI6W3siaWQiOiJleGFtcGxlLiIsInBhZGRpbmciOiJzaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy0iLCJ2YXJpYW50IjoiYmFzZSJ9XSwic2NoZW1hVmVyc2lvbiI6ImViYi5yZWdpc3RyeS52MiJ9fSwibWFuaWZlc3QiOnsiY29udGVudERpZ2VzdCI6InNoYTI1NjoxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0yMFQwMDowMDowMFoiLCJmaWxlcyI6W3siYnl0ZXMiOjY0LCJlY29zeXN0ZW0iOiJucG0iLCJraW5kIjoicmVnaXN0cnkiLCJwYXRoIjoicmVnaXN0cnkvbnBtLmpzb24iLCJydWxlcyI6MSwic2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9XSwibWluaW11bUViYlZlcnNpb24iOiIwLjIuMTAiLCJzY2hlbWFWZXJzaW9uIjoiZWJiLmRhdGEtYnVuZGxlLnYyIiwic2VxdWVuY2UiOjEsInZlcnNpb24iOiIyMDI2LjEyLjIwIn19Cg==",
+      "signatureBase64": "eyJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZGV2LnNpZ3N0b3JlLmJ1bmRsZStqc29uO3ZlcnNpb249MC4zIiwic3ludGhldGljIjp0cnVlfQ=="
+    },
+    "expected": {
+      "valid": false,
+      "reason": "bad base64"
+    }
+  },
+  {
+    "id": "delta-target-digest",
+    "spec": [
+      "ELF-INCR-04"
+    ],
+    "category": "negative",
+    "description": "Reconstructed bytes must match the target SHA-256.",
+    "input": {
+      "delta": {
+        "manifest": {
+          "schemaVersion": "ebb.data-delta.v1",
+          "base": {
+            "version": "2026.12.20",
+            "sequence": 1,
+            "createdAt": "2026-12-20T00:00:00Z",
+            "contentDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "bytes": 1156,
+            "sha256": "04c0fe54f2c0dbfdb7989e784502dae58238792f743d1e78d63eaf56d119aa38"
+          },
+          "target": {
+            "version": "2026.12.21",
+            "sequence": 2,
+            "createdAt": "2026-12-21T00:00:00Z",
+            "contentDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "minimumEbbVersion": "0.2.10",
+            "bytes": 1158,
+            "sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "signature": {
+              "name": "ebb-data-2026.12.21.json.sigstore.json",
+              "sha256": "91205333e04315bbef7b070bb1ffc54de11e30a0116b2bab7367074f797b454b"
+            }
+          },
+          "operationCount": 3,
+          "copyBytes": 600,
+          "insertBytes": 558
+        },
+        "operations": [
+          {
+            "op": "insert",
+            "at": 0,
+            "data": "eyJmaWxlcyI6eyJyZWdpc3RyeS9ucG0uanNvbiI6eyJlY29zeXN0ZW0iOiJucG0iLCJydWxlcyI6W3siaWQiOiJleGFtcGxlLiIsInBhZGRpbmciOiI="
+          },
+          {
+            "op": "copy",
+            "from": 86,
+            "to": 686,
+            "at": 86
+          },
+          {
+            "op": "insert",
+            "at": 686,
+            "data": "IiwidmFyaWFudCI6InRhcmdldCJ9XSwic2NoZW1hVmVyc2lvbiI6ImViYi5yZWdpc3RyeS52MiJ9fSwibWFuaWZlc3QiOnsiY29udGVudERpZ2VzdCI6InNoYTI1NjoyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0yMVQwMDowMDowMFoiLCJmaWxlcyI6W3siYnl0ZXMiOjY0LCJlY29zeXN0ZW0iOiJucG0iLCJraW5kIjoicmVnaXN0cnkiLCJwYXRoIjoicmVnaXN0cnkvbnBtLmpzb24iLCJydWxlcyI6MSwic2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9XSwibWluaW11bUViYlZlcnNpb24iOiIwLjIuMTAiLCJzY2hlbWFWZXJzaW9uIjoiZWJiLmRhdGEtYnVuZGxlLnYyIiwic2VxdWVuY2UiOjIsInZlcnNpb24iOiIyMDI2LjEyLjIxIn19Cg=="
+          }
+        ]
+      },
+      "baseBase64": "eyJmaWxlcyI6eyJyZWdpc3RyeS9ucG0uanNvbiI6eyJlY29zeXN0ZW0iOiJucG0iLCJydWxlcyI6W3siaWQiOiJleGFtcGxlLiIsInBhZGRpbmciOiJzaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy0iLCJ2YXJpYW50IjoiYmFzZSJ9XSwic2NoZW1hVmVyc2lvbiI6ImViYi5yZWdpc3RyeS52MiJ9fSwibWFuaWZlc3QiOnsiY29udGVudERpZ2VzdCI6InNoYTI1NjoxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0yMFQwMDowMDowMFoiLCJmaWxlcyI6W3siYnl0ZXMiOjY0LCJlY29zeXN0ZW0iOiJucG0iLCJraW5kIjoicmVnaXN0cnkiLCJwYXRoIjoicmVnaXN0cnkvbnBtLmpzb24iLCJydWxlcyI6MSwic2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9XSwibWluaW11bUViYlZlcnNpb24iOiIwLjIuMTAiLCJzY2hlbWFWZXJzaW9uIjoiZWJiLmRhdGEtYnVuZGxlLnYyIiwic2VxdWVuY2UiOjEsInZlcnNpb24iOiIyMDI2LjEyLjIwIn19Cg==",
+      "signatureBase64": "eyJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZGV2LnNpZ3N0b3JlLmJ1bmRsZStqc29uO3ZlcnNpb249MC4zIiwic3ludGhldGljIjp0cnVlfQ=="
+    },
+    "expected": {
+      "valid": false,
+      "reason": "target digest"
+    }
+  },
+  {
+    "id": "delta-memory-budget",
+    "spec": [
+      "ELF-INCR-03"
+    ],
+    "category": "negative",
+    "description": "Declared base plus target over the memory budget is rejected before allocation.",
+    "input": {
+      "delta": {
+        "manifest": {
+          "schemaVersion": "ebb.data-delta.v1",
+          "base": {
+            "version": "2026.12.20",
+            "sequence": 1,
+            "createdAt": "2026-12-20T00:00:00Z",
+            "contentDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "bytes": 17825792,
+            "sha256": "04c0fe54f2c0dbfdb7989e784502dae58238792f743d1e78d63eaf56d119aa38"
+          },
+          "target": {
+            "version": "2026.12.21",
+            "sequence": 2,
+            "createdAt": "2026-12-21T00:00:00Z",
+            "contentDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "minimumEbbVersion": "0.2.10",
+            "bytes": 17825792,
+            "sha256": "ffeae880e70bae4a47ac71033284c4887cbd435ed12705b1259b5e459f04d804",
+            "signature": {
+              "name": "ebb-data-2026.12.21.json.sigstore.json",
+              "sha256": "91205333e04315bbef7b070bb1ffc54de11e30a0116b2bab7367074f797b454b"
+            }
+          },
+          "operationCount": 3,
+          "copyBytes": 17825792,
+          "insertBytes": 0
+        },
+        "operations": [
+          {
+            "op": "insert",
+            "at": 0,
+            "data": "eyJmaWxlcyI6eyJyZWdpc3RyeS9ucG0uanNvbiI6eyJlY29zeXN0ZW0iOiJucG0iLCJydWxlcyI6W3siaWQiOiJleGFtcGxlLiIsInBhZGRpbmciOiI="
+          },
+          {
+            "op": "copy",
+            "from": 86,
+            "to": 686,
+            "at": 86
+          },
+          {
+            "op": "insert",
+            "at": 686,
+            "data": "IiwidmFyaWFudCI6InRhcmdldCJ9XSwic2NoZW1hVmVyc2lvbiI6ImViYi5yZWdpc3RyeS52MiJ9fSwibWFuaWZlc3QiOnsiY29udGVudERpZ2VzdCI6InNoYTI1NjoyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0yMVQwMDowMDowMFoiLCJmaWxlcyI6W3siYnl0ZXMiOjY0LCJlY29zeXN0ZW0iOiJucG0iLCJraW5kIjoicmVnaXN0cnkiLCJwYXRoIjoicmVnaXN0cnkvbnBtLmpzb24iLCJydWxlcyI6MSwic2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9XSwibWluaW11bUViYlZlcnNpb24iOiIwLjIuMTAiLCJzY2hlbWFWZXJzaW9uIjoiZWJiLmRhdGEtYnVuZGxlLnYyIiwic2VxdWVuY2UiOjIsInZlcnNpb24iOiIyMDI2LjEyLjIxIn19Cg=="
+          }
+        ]
+      },
+      "baseBase64": "eyJmaWxlcyI6eyJyZWdpc3RyeS9ucG0uanNvbiI6eyJlY29zeXN0ZW0iOiJucG0iLCJydWxlcyI6W3siaWQiOiJleGFtcGxlLiIsInBhZGRpbmciOiJzaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy0iLCJ2YXJpYW50IjoiYmFzZSJ9XSwic2NoZW1hVmVyc2lvbiI6ImViYi5yZWdpc3RyeS52MiJ9fSwibWFuaWZlc3QiOnsiY29udGVudERpZ2VzdCI6InNoYTI1NjoxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0yMFQwMDowMDowMFoiLCJmaWxlcyI6W3siYnl0ZXMiOjY0LCJlY29zeXN0ZW0iOiJucG0iLCJraW5kIjoicmVnaXN0cnkiLCJwYXRoIjoicmVnaXN0cnkvbnBtLmpzb24iLCJydWxlcyI6MSwic2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9XSwibWluaW11bUViYlZlcnNpb24iOiIwLjIuMTAiLCJzY2hlbWFWZXJzaW9uIjoiZWJiLmRhdGEtYnVuZGxlLnYyIiwic2VxdWVuY2UiOjEsInZlcnNpb24iOiIyMDI2LjEyLjIwIn19Cg==",
+      "signatureBase64": "eyJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZGV2LnNpZ3N0b3JlLmJ1bmRsZStqc29uO3ZlcnNpb249MC4zIiwic3ludGhldGljIjp0cnVlfQ=="
+    },
+    "expected": {
+      "valid": false,
+      "reason": "memory budget"
+    }
+  },
+  {
+    "id": "delta-signature-reference-mismatch",
+    "spec": [
+      "ELF-INCR-04",
+      "ELF-INCR-01"
+    ],
+    "category": "uncertain",
+    "description": "A valid recipe with an unexpected signature file is refused.",
+    "input": {
+      "delta": {
+        "manifest": {
+          "schemaVersion": "ebb.data-delta.v1",
+          "base": {
+            "version": "2026.12.20",
+            "sequence": 1,
+            "createdAt": "2026-12-20T00:00:00Z",
+            "contentDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "bytes": 1156,
+            "sha256": "04c0fe54f2c0dbfdb7989e784502dae58238792f743d1e78d63eaf56d119aa38"
+          },
+          "target": {
+            "version": "2026.12.21",
+            "sequence": 2,
+            "createdAt": "2026-12-21T00:00:00Z",
+            "contentDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "minimumEbbVersion": "0.2.10",
+            "bytes": 1158,
+            "sha256": "ffeae880e70bae4a47ac71033284c4887cbd435ed12705b1259b5e459f04d804",
+            "signature": {
+              "name": "ebb-data-2026.12.21.json.sigstore.json",
+              "sha256": "91205333e04315bbef7b070bb1ffc54de11e30a0116b2bab7367074f797b454b"
+            }
+          },
+          "operationCount": 3,
+          "copyBytes": 600,
+          "insertBytes": 558
+        },
+        "operations": [
+          {
+            "op": "insert",
+            "at": 0,
+            "data": "eyJmaWxlcyI6eyJyZWdpc3RyeS9ucG0uanNvbiI6eyJlY29zeXN0ZW0iOiJucG0iLCJydWxlcyI6W3siaWQiOiJleGFtcGxlLiIsInBhZGRpbmciOiI="
+          },
+          {
+            "op": "copy",
+            "from": 86,
+            "to": 686,
+            "at": 86
+          },
+          {
+            "op": "insert",
+            "at": 686,
+            "data": "IiwidmFyaWFudCI6InRhcmdldCJ9XSwic2NoZW1hVmVyc2lvbiI6ImViYi5yZWdpc3RyeS52MiJ9fSwibWFuaWZlc3QiOnsiY29udGVudERpZ2VzdCI6InNoYTI1NjoyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0yMVQwMDowMDowMFoiLCJmaWxlcyI6W3siYnl0ZXMiOjY0LCJlY29zeXN0ZW0iOiJucG0iLCJraW5kIjoicmVnaXN0cnkiLCJwYXRoIjoicmVnaXN0cnkvbnBtLmpzb24iLCJydWxlcyI6MSwic2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9XSwibWluaW11bUViYlZlcnNpb24iOiIwLjIuMTAiLCJzY2hlbWFWZXJzaW9uIjoiZWJiLmRhdGEtYnVuZGxlLnYyIiwic2VxdWVuY2UiOjIsInZlcnNpb24iOiIyMDI2LjEyLjIxIn19Cg=="
+          }
+        ]
+      },
+      "baseBase64": "eyJmaWxlcyI6eyJyZWdpc3RyeS9ucG0uanNvbiI6eyJlY29zeXN0ZW0iOiJucG0iLCJydWxlcyI6W3siaWQiOiJleGFtcGxlLiIsInBhZGRpbmciOiJzaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy0iLCJ2YXJpYW50IjoiYmFzZSJ9XSwic2NoZW1hVmVyc2lvbiI6ImViYi5yZWdpc3RyeS52MiJ9fSwibWFuaWZlc3QiOnsiY29udGVudERpZ2VzdCI6InNoYTI1NjoxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0yMFQwMDowMDowMFoiLCJmaWxlcyI6W3siYnl0ZXMiOjY0LCJlY29zeXN0ZW0iOiJucG0iLCJraW5kIjoicmVnaXN0cnkiLCJwYXRoIjoicmVnaXN0cnkvbnBtLmpzb24iLCJydWxlcyI6MSwic2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9XSwibWluaW11bUViYlZlcnNpb24iOiIwLjIuMTAiLCJzY2hlbWFWZXJzaW9uIjoiZWJiLmRhdGEtYnVuZGxlLnYyIiwic2VxdWVuY2UiOjEsInZlcnNpb24iOiIyMDI2LjEyLjIwIn19Cg==",
+      "signatureBase64": "ZGlmZmVyZW50LXNpZ25hdHVyZQ=="
+    },
+    "expected": {
+      "valid": false,
+      "reason": "signature mismatch"
+    }
+  },
+  {
+    "id": "delta-full-bundle-selection",
+    "spec": [
+      "ELF-INCR-02",
+      "ELF-INCR-04"
+    ],
+    "category": "uncertain",
+    "description": "Absent delta falls back to the full verified bundle.",
+    "input": {
+      "delta": {
+        "manifest": {
+          "schemaVersion": "ebb.data-delta.v1",
+          "base": {
+            "version": "2026.12.20",
+            "sequence": 1,
+            "createdAt": "2026-12-20T00:00:00Z",
+            "contentDigest": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+            "bytes": 1156,
+            "sha256": "04c0fe54f2c0dbfdb7989e784502dae58238792f743d1e78d63eaf56d119aa38"
+          },
+          "target": {
+            "version": "2026.12.21",
+            "sequence": 2,
+            "createdAt": "2026-12-21T00:00:00Z",
+            "contentDigest": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+            "minimumEbbVersion": "0.2.10",
+            "bytes": 1158,
+            "sha256": "ffeae880e70bae4a47ac71033284c4887cbd435ed12705b1259b5e459f04d804",
+            "signature": {
+              "name": "ebb-data-2026.12.21.json.sigstore.json",
+              "sha256": "91205333e04315bbef7b070bb1ffc54de11e30a0116b2bab7367074f797b454b"
+            }
+          },
+          "operationCount": 3,
+          "copyBytes": 600,
+          "insertBytes": 558
+        },
+        "operations": [
+          {
+            "op": "insert",
+            "at": 0,
+            "data": "eyJmaWxlcyI6eyJyZWdpc3RyeS9ucG0uanNvbiI6eyJlY29zeXN0ZW0iOiJucG0iLCJydWxlcyI6W3siaWQiOiJleGFtcGxlLiIsInBhZGRpbmciOiI="
+          },
+          {
+            "op": "copy",
+            "from": 86,
+            "to": 686,
+            "at": 86
+          },
+          {
+            "op": "insert",
+            "at": 686,
+            "data": "IiwidmFyaWFudCI6InRhcmdldCJ9XSwic2NoZW1hVmVyc2lvbiI6ImViYi5yZWdpc3RyeS52MiJ9fSwibWFuaWZlc3QiOnsiY29udGVudERpZ2VzdCI6InNoYTI1NjoyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyMjIyIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0yMVQwMDowMDowMFoiLCJmaWxlcyI6W3siYnl0ZXMiOjY0LCJlY29zeXN0ZW0iOiJucG0iLCJraW5kIjoicmVnaXN0cnkiLCJwYXRoIjoicmVnaXN0cnkvbnBtLmpzb24iLCJydWxlcyI6MSwic2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9XSwibWluaW11bUViYlZlcnNpb24iOiIwLjIuMTAiLCJzY2hlbWFWZXJzaW9uIjoiZWJiLmRhdGEtYnVuZGxlLnYyIiwic2VxdWVuY2UiOjIsInZlcnNpb24iOiIyMDI2LjEyLjIxIn19Cg=="
+          }
+        ]
+      },
+      "baseBase64": "eyJmaWxlcyI6eyJyZWdpc3RyeS9ucG0uanNvbiI6eyJlY29zeXN0ZW0iOiJucG0iLCJydWxlcyI6W3siaWQiOiJleGFtcGxlLiIsInBhZGRpbmciOiJzaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy1zaGFyZWQtcGFkZGluZy0iLCJ2YXJpYW50IjoiYmFzZSJ9XSwic2NoZW1hVmVyc2lvbiI6ImViYi5yZWdpc3RyeS52MiJ9fSwibWFuaWZlc3QiOnsiY29udGVudERpZ2VzdCI6InNoYTI1NjoxMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExMTExIiwiY3JlYXRlZEF0IjoiMjAyNi0xMi0yMFQwMDowMDowMFoiLCJmaWxlcyI6W3siYnl0ZXMiOjY0LCJlY29zeXN0ZW0iOiJucG0iLCJraW5kIjoicmVnaXN0cnkiLCJwYXRoIjoicmVnaXN0cnkvbnBtLmpzb24iLCJydWxlcyI6MSwic2hhMjU2IjoiYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYSJ9XSwibWluaW11bUViYlZlcnNpb24iOiIwLjIuMTAiLCJzY2hlbWFWZXJzaW9uIjoiZWJiLmRhdGEtYnVuZGxlLnYyIiwic2VxdWVuY2UiOjEsInZlcnNpb24iOiIyMDI2LjEyLjIwIn19Cg==",
+      "signatureBase64": "eyJtZWRpYVR5cGUiOiJhcHBsaWNhdGlvbi92bmQuZGV2LnNpZ3N0b3JlLmJ1bmRsZStqc29uO3ZlcnNpb249MC4zIiwic3ludGhldGljIjp0cnVlfQ=="
+    },
+    "expected": {
+      "valid": true,
+      "selection": "full-bundle",
+      "targetSha256": "ffeae880e70bae4a47ac71033284c4887cbd435ed12705b1259b5e459f04d804"
+    }
+  }
+]

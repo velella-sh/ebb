@@ -1436,6 +1436,204 @@
       "tests": []
     },
     {
+      "id": "ELF-INCR-01",
+      "chapter": "incremental-data-updates.md",
+      "roles": [
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "A delta manifest MUST declare `schemaVersion` `ebb.data-delta.v1`, the complete base and target identities, target signature asset reference, operation count, and byte counters.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "A producer MUST publish the delta beside the full signed target bundle; unknown schema versions MUST NOT be interpreted as another version.",
+          "keywords": [
+            "MUST",
+            "MUST NOT"
+          ],
+          "roles": [
+            "producer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/incremental-data-updates.json",
+          "id": "delta-valid-copy-insert"
+        },
+        {
+          "file": "conformance/vectors/incremental-data-updates.json",
+          "id": "delta-unknown-schema"
+        },
+        {
+          "file": "conformance/vectors/incremental-data-updates.json",
+          "id": "delta-signature-reference-mismatch"
+        }
+      ],
+      "tests": [
+        "tests/conformance/incremental-data-updates.test.ts",
+        "tests/incremental-data-updates.test.ts"
+      ]
+    },
+    {
+      "id": "ELF-INCR-02",
+      "chapter": "incremental-data-updates.md",
+      "roles": [
+        "consumer",
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "A producer MUST emit only bounded `copy` and `insert` operations, with copy ranges inside the base bundle and contiguous output offsets starting at zero.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "A producer SHOULD omit a delta when its compressed transfer size, including the manifest, is not smaller than the compressed full target bundle.",
+          "keywords": [
+            "SHOULD"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "A reader MUST accept the full bundle when no delta exists.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/incremental-data-updates.json",
+          "id": "delta-full-bundle-selection"
+        }
+      ],
+      "tests": [
+        "tests/conformance/incremental-data-updates.test.ts",
+        "tests/incremental-data-updates.test.ts"
+      ]
+    },
+    {
+      "id": "ELF-INCR-03",
+      "chapter": "incremental-data-updates.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "A consumer MUST validate schema version, base identity, operation count, copy ranges, output size, byte counters and memory budget before allocating or staging target bytes.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "A consumer MUST reject an invalid delta and MUST leave the active cache unchanged on any failure, including corruption, interruption or a bad target signature.",
+          "keywords": [
+            "MUST",
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/incremental-data-updates.json",
+          "id": "delta-stale-base"
+        },
+        {
+          "file": "conformance/vectors/incremental-data-updates.json",
+          "id": "delta-copy-range"
+        },
+        {
+          "file": "conformance/vectors/incremental-data-updates.json",
+          "id": "delta-operation-count"
+        },
+        {
+          "file": "conformance/vectors/incremental-data-updates.json",
+          "id": "delta-output-overflow"
+        },
+        {
+          "file": "conformance/vectors/incremental-data-updates.json",
+          "id": "delta-corrupt-base64"
+        },
+        {
+          "file": "conformance/vectors/incremental-data-updates.json",
+          "id": "delta-memory-budget"
+        }
+      ],
+      "tests": [
+        "tests/conformance/incremental-data-updates.test.ts",
+        "tests/incremental-data-updates.test.ts"
+      ]
+    },
+    {
+      "id": "ELF-INCR-04",
+      "chapter": "incremental-data-updates.md",
+      "roles": [
+        "consumer"
+      ],
+      "sentences": [
+        {
+          "text": "A consumer MUST reconstruct the target byte for byte and MUST verify the reconstructed bytes with full signed bundle verification, including its target signature reference, content digest and minimum Ebb version.",
+          "keywords": [
+            "MUST",
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        },
+        {
+          "text": "A conforming reader MUST continue to read existing full bundles unchanged, and online updates MUST fall back to the full verified bundle when the delta is absent or the active base is incompatible.",
+          "keywords": [
+            "MUST",
+            "MUST"
+          ],
+          "roles": [
+            "consumer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/incremental-data-updates.json",
+          "id": "delta-target-digest"
+        },
+        {
+          "file": "conformance/vectors/incremental-data-updates.json",
+          "id": "delta-signature-reference-mismatch"
+        },
+        {
+          "file": "conformance/vectors/incremental-data-updates.json",
+          "id": "delta-full-bundle-selection"
+        }
+      ],
+      "tests": [
+        "tests/conformance/incremental-data-updates.test.ts",
+        "tests/incremental-data-updates.test.ts"
+      ]
+    },
+    {
       "id": "ELF-MATCH-01",
       "chapter": "matching.md",
       "roles": [
@@ -2998,8 +3196,8 @@
     }
   ],
   "totals": {
-    "ids": 55,
-    "keywords": 111,
+    "ids": 59,
+    "keywords": 124,
     "idsWithoutVectors": 0
   }
 }

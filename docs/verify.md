@@ -226,6 +226,27 @@ console.log(`Verified bundle ${bundle.manifest.version} signed by ${signer.ident
 refreshTrustedRoot(customTrustedRootJson);
 ```
 
+The signed delta recipe in [Incremental data updates](spec/incremental-data-updates.md#elf-incr-03) is additive. A base must match the exact previous bytes; bounded copy ranges, output size and memory budget are checked before staging, reconstructed bytes pass full `verifyDataBundle` signature and integrity verification, and any failure leaves the active cache untouched. An online update falls back to the full signed bundle when a delta is absent or the active base is incompatible.
+
+<!-- example: illustrative verifies a delta against an explicit base and target signature -->
+```ts
+import { readFile } from "node:fs/promises";
+import {
+  checkDeltaTargetSignature,
+  parseDataDelta,
+  reconstructDataDelta,
+} from "@velella/ebb/data-update";
+import { verifyDataBundle } from "@velella/ebb/verify";
+
+const delta = parseDataDelta(await readFile("ebb-data-2026.12.21.delta.json"));
+const base = await readFile("ebb-data-2026.12.20.json");
+const signature = await readFile("ebb-data-2026.12.21.json.sigstore.json", "utf8");
+const targetBytes = reconstructDataDelta(delta, base);
+checkDeltaTargetSignature(delta, Buffer.from(signature));
+const { bundle } = verifyDataBundle(targetBytes, signature);
+console.log(bundle.manifest.version, bundle.manifest.contentDigest);
+```
+
 ### Historic bundles and as-of lookup
 
 `loadBundle()` reads signed v2 bundles and returns it in the current contract, with every rule ready for a reproducible historical lookup. It checks the signature and every digest on the published bytes first. Only then does it normalize a legacy bundle, so a changed or unsigned bundle is rejected before normalization.

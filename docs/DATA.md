@@ -15,6 +15,8 @@ Ebb data bundles package lifecycle registries, GitHub Actions SHA maps, and OSV 
 
 For new official data releases, the sequence is the one-based position in the signed release log.
 
+Releases may also publish `ebb-data-<version>.delta.json`, a bounded copy/insert recipe from the previous signed bundle for offline reconstruction. The full bundle remains the fallback and the only input old readers need. See [incremental data updates](https://velella.sh/ebb/spec/incremental-data-updates/) and the [offline delta workflow](offline.md#2b-apply-an-offline-delta).
+
 Building the bundle is deterministic: the same registry files and build parameters yield identical bytes.
 
 ### OSV advisories

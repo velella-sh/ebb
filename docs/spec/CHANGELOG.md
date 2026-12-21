@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-21 · Incremental data updates
+
+[ELF-INCR-01](https://velella.sh/ebb/spec/incremental-data-updates/#elf-incr-01), [ELF-INCR-02](https://velella.sh/ebb/spec/incremental-data-updates/#elf-incr-02), [ELF-INCR-03](https://velella.sh/ebb/spec/incremental-data-updates/#elf-incr-03) and [ELF-INCR-04](https://velella.sh/ebb/spec/incremental-data-updates/#elf-incr-04) add the optional `ebb.data-delta.v1` reconstruction recipe and its offline validation rules. Full signed bundles remain the interoperable fallback.
+
 ## 2026-12-20 · Maintenance evidence
 
 Registry documents, rule objects and check results gain optional maintenance observations for archived repositories, registry abandonment and publication inactivity. [Maintenance evidence requirements](/spec/component-data/#maintenance-evidence)

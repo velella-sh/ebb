@@ -42,6 +42,8 @@ export async function runUpdate({
       offline: Boolean(values.offline),
       ifOlderThan,
     };
+    if (values.delta) updateOpts.delta = values.delta as string;
+    if (values.base) updateOpts.base = values.base as string;
     if (targetVersion) {
       updateOpts.version = targetVersion;
     }
