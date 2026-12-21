@@ -12,7 +12,7 @@ As of 19 December 2026, `main` requires a pull request and passing status checks
 The weekly watcher records the [OpenSSF API response](https://api.securityscorecards.dev/projects/github.com/velella-sh/ebb) in `metrics/scorecard/latest.json`. A dash means the engine could not score the check. The release workflow requires a public score of at least 7 and a report published in the past seven days.
 
 <!-- scorecard-table:start -->
-Score **8** for `3ba2fb6`, published `2026-12-19T14:08:57Z`.
+Score **8** for `4172013`, published `2026-12-21T17:12:14Z`.
 
 | Check | Score |
 | --- | ---: |
