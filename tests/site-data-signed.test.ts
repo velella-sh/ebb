@@ -657,6 +657,39 @@ test("signed site data verifies the pinned bundle, builds deterministic records 
   await assert.rejects(writeSitePages({ from, out: second, version, rules }), /Invalid site collection/);
 });
 
+test("extension rule pages preserve scope, citations, date precision and migration", async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), "ebb-extension-pages-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  const { rules }: RegistryV2 = JSON.parse(
+    await readFile("registry/shards/infrastructure/06-browser-extensions.json", "utf8"),
+  );
+  const from = join(dir, "source"),
+    out = join(dir, "pages"),
+    version = "2026.12.20";
+  await generateSiteData({ outDir: from, dataVersion: version, rules });
+  await writeSitePages({ from, out, version, rules });
+  const pages = JSON.parse(await readFile(join(out, "rules.json"), "utf8"));
+  assert.equal(pages.length, 5);
+  for (const page of pages) {
+    const rule = rules.find((r) => r.id === page.id)!;
+    assert.deepEqual(
+      [page.purl, page.vers, page.status, page.replacement],
+      [rule.purl, rule.vers, rule.event, rule.replacement],
+    );
+    assert.deepEqual(
+      page.claims.status.map((c: { url: string }) => c.url),
+      rule.sources.map((s) => s.url),
+    );
+    const date =
+      page.id === "browser-extension.chrome.manifest-v2"
+        ? ["2025-08-05", "day"]
+        : page.id === "browser-extension.edge-consumer.manifest-v2"
+          ? ["2026-11", "month"]
+          : [null, "No published date"];
+    assert.deepEqual([page.deadline, page.precision], date);
+  }
+});
+
 // ELF-COMPONENT-05 and ELF-COMPONENT-07
 test("public rule records show sourced maintenance evidence without adding lifecycle rules", async (t) => {
   const dir = await mkdtemp(join(tmpdir(), "ebb-maintenance-pages-"));

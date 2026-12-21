@@ -1698,6 +1698,13 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/browser-extensions.ts",
+      "callers": ["docs/IMPORTERS.md", "tools/rule-checks/machine/vendor.ts", "tests/rule-checks/machine-gates.test.ts"],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/dev-tools.ts",
       "callers": ["docs/IMPORTERS.md", "tools/rule-checks/machine/vendor-feed.ts"],
       "folder": "tools/importers",

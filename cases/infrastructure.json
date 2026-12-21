@@ -929,6 +929,43 @@
       "purl": "pkg:generic/envoy",
       "version": "1.41.0",
       "rules": []
-    }
+    },
+    {
+      "purl": "pkg:generic/browser-extension/chrome/manifest",
+      "version": "2",
+      "rules": ["browser-extension.chrome.manifest-v2"]
+    },
+    { "purl": "pkg:generic/browser-extension/chrome/manifest", "version": "3", "rules": [] },
+    {
+      "purl": "pkg:generic/browser-extension/edge-consumer/manifest",
+      "version": "2",
+      "rules": ["browser-extension.edge-consumer.manifest-v2"]
+    },
+    { "purl": "pkg:generic/browser-extension/edge-consumer/manifest", "version": "3", "rules": [] },
+    { "purl": "pkg:generic/browser-extension/chrome/symbol/chrome.browserAction", "version": "2", "rules": [] },
+    {
+      "purl": "pkg:generic/browser-extension/chrome/symbol/chrome.browserAction",
+      "version": "3",
+      "rules": ["browser-extension.chrome.browseraction"]
+    },
+    { "purl": "pkg:generic/browser-extension/edge/symbol/chrome.browserAction", "version": "2", "rules": [] },
+    {
+      "purl": "pkg:generic/browser-extension/edge/symbol/chrome.browserAction",
+      "version": "3",
+      "rules": ["browser-extension.edge.browseraction"]
+    },
+    {
+      "purl": "pkg:generic/browser-extension/firefox/symbol/browser.extension.getURL",
+      "version": "2",
+      "rules": ["browser-extension.firefox.extension-geturl"]
+    },
+    {
+      "purl": "pkg:generic/browser-extension/firefox/symbol/browser.extension.getURL",
+      "version": "3",
+      "rules": ["browser-extension.firefox.extension-geturl"]
+    },
+    { "purl": "pkg:generic/browser-extension/firefox/symbol/browser.extension.getURL", "version": "4", "rules": [] },
+    { "purl": "pkg:generic/browser-extension/edge-enterprise/manifest", "version": "2", "rules": [] },
+    { "purl": "pkg:generic/browser-extension/firefox/manifest", "version": "2", "rules": [] }
   ]
 }
