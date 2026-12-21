@@ -10,6 +10,7 @@ import { EbbError } from "./errors.js";
 import { isIsoDate } from "./registry.js";
 import type { UnmaintainedEvidence } from "./data-update/unmaintained.js";
 import type { RuleConfidence } from "./confidence.js";
+import type { SupportContextReport } from "./support-context.js";
 
 /** Schema version for the v1 result model (#110). Never bump without a decision record. */
 export const RESULT_SCHEMA_VERSION = 1 as const;
@@ -179,6 +180,10 @@ export interface Result {
    * @experimental
    */
   stranded?: true;
+  /** Independent upstream, distribution, managed-service and commercial coverage, when requested.
+   * @experimental
+   */
+  supportContext?: SupportContextReport;
 }
 
 const MS_PER_DAY = 86_400_000;

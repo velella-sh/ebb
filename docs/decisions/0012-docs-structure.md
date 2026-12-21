@@ -69,6 +69,7 @@ templates intentionally repeat headings.
 ## Documentation inventory
 
 - [/spec/evidence-resolution/](/spec/evidence-resolution/)
+- [/spec/support-context/](/spec/support-context/)
 | Original source | Disposition and destination |
 | --- | --- |
 | _templates/ai-model.md | Kept as a build template. |

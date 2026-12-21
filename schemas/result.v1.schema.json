@@ -26,6 +26,10 @@
     "extendedSupportUntil": {
       "description": "Final date of vendor-backed extended or commercial support (YYYY-MM-DD).",
       "$ref": "#/$defs/date"
+    },
+    "supportContext": {
+      "description": "Source-linked upstream, distribution, managed-service and commercial coverage when a support context is requested.",
+      "type": "object"
     }
   },
   "allOf": [

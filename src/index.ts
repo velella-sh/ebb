@@ -7,7 +7,6 @@ import {
   type CheckEvent,
   type CheckMatch,
   type CheckOptions,
-  checkReferenceDay,
   type CheckResult,
   type CheckStatus,
   type VersionlessCheckResult,
@@ -21,6 +20,18 @@ setNodeLoaderProvider(getActiveDataSync);
 
 export type { UnmaintainedEvidence } from "./data-update/unmaintained.js";
 export type { CheckEvent, CheckMatch, CheckOptions, CheckResult, CheckStatus, VersionlessCheckResult };
+export type {
+  NormalizedSupportContext,
+  SupportContext,
+  SupportContextEntitlement,
+  SupportContextFixReport,
+  SupportContextLayer,
+  SupportContextLayerReport,
+  SupportContextReport,
+  SupportContextSnapshot,
+  SupportContextSource,
+  SupportContextStatus,
+} from "./support-context.js";
 
 export {
   type CreateEbbOptions,
@@ -55,7 +66,7 @@ export function check(
   version?: string,
   options?: CheckOptions | string,
 ): CheckResult | VersionlessCheckResult {
-  return checkFromSubpath(purlOrName, version, checkReferenceDay(options));
+  return checkFromSubpath(purlOrName, version, options);
 }
 
 export {

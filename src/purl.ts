@@ -147,6 +147,27 @@ function typeRule(type: string): TypeRule | undefined {
   return TYPE_RULES[type];
 }
 
+/** Qualifiers that describe the deployment context of a component build. */
+export const SUPPORT_CONTEXT_QUALIFIER_KEYS = [
+  "distribution",
+  "release",
+  "stream",
+  "provider",
+  "plan",
+  "build",
+  "repository",
+  "architecture",
+  "entitlement",
+] as const;
+
+/** @internal Support-context qualifiers present on a parsed PURL. */
+export function supportContextQualifiers(purl: PackageUrl): Record<string, string> | undefined {
+  const entries = Object.entries(purl.qualifiers ?? {}).filter(([key]) =>
+    (SUPPORT_CONTEXT_QUALIFIER_KEYS as readonly string[]).includes(key),
+  );
+  return entries.length > 0 ? Object.fromEntries(entries) : undefined;
+}
+
 function normalize(purl: PackageUrl): PackageUrl {
   const type = purl.type.toLowerCase();
   const rule = typeRule(type);

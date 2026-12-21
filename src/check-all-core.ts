@@ -222,6 +222,5 @@ export function checkAllWith(
  * Offline and synchronous; never reads files outside {@link check}'s active data index.
  */
 export function checkAll(items: Iterable<CheckAllItem>, options?: CheckOptions): CheckAllResult {
-  const asOf = options?.asOf;
-  return checkAllWith(items, asOf === undefined ? check : (purl, version) => check(purl, version, asOf));
+  return checkAllWith(items, options === undefined ? check : (purl, version) => check(purl, version, options));
 }

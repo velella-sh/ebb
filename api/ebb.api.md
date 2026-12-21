@@ -79,6 +79,7 @@ export type CheckMatch = ResultMatch;
 // @public
 export interface CheckOptions {
     asOf?: string;
+    context?: SupportContext;
 }
 
 // @public
@@ -158,6 +159,19 @@ export interface EvidenceSource {
 //
 // @public
 export type LifecycleEvent = (typeof lifecycleEvents)[number];
+
+// @public
+export interface NormalizedSupportContext {
+    architecture?: string;
+    build?: string;
+    distribution?: string;
+    entitlement: SupportContextEntitlement;
+    plan?: string;
+    provider?: string;
+    release?: string;
+    repository?: string;
+    stream?: string;
+}
 
 // @public
 export type NoSuccessor = NonNullable<RegistryV2Rule["noSuccessor"]>;
@@ -334,6 +348,7 @@ export interface Result {
     schemaVersion: typeof RESULT_SCHEMA_VERSION;
     status: ResultStatus;
     stranded?: true;
+    supportContext?: SupportContextReport;
     unmaintainedEvidence?: UnmaintainedEvidence[];
     version: string;
 }
@@ -515,6 +530,80 @@ export interface StaleResult {
 }
 
 // @public
+export interface SupportContext {
+    architecture?: string;
+    build?: string;
+    distribution?: string;
+    entitlement?: SupportContextEntitlement;
+    plan?: string;
+    provider?: string;
+    release?: string;
+    repository?: string;
+    stream?: string;
+}
+
+// @public
+export type SupportContextEntitlement = "active" | "inactive" | "unknown";
+
+// @public
+export interface SupportContextFixReport {
+    // Warning: (ae-forgotten-export) The symbol "SupportContextAdvisory" needs to be exported by the entry point index.d.ts
+    advisory: SupportContextAdvisory;
+    build: string;
+    conditions: string[];
+    id: string;
+    layer: Exclude<SupportContextLayer, "upstream">;
+    sources: SupportContextSource[];
+}
+
+// Warning: (ae-forgotten-export) The symbol "SUPPORT_CONTEXT_LAYERS" needs to be exported by the entry point index.d.ts
+//
+// @public
+export type SupportContextLayer = (typeof SUPPORT_CONTEXT_LAYERS)[number];
+
+// @public
+export interface SupportContextLayerReport {
+    claims: string[];
+    conditions: string[];
+    fixes?: SupportContextFixReport[];
+    layer: SupportContextLayer;
+    sources: SupportContextSource[];
+    status: SupportContextStatus;
+}
+
+// @public
+export interface SupportContextReport {
+    layers: SupportContextLayerReport[];
+    query: {
+        purl: string;
+        version: string;
+        asOf: string | null;
+        context: NormalizedSupportContext;
+    };
+    schemaVersion: "ebb.support-context.v1";
+    snapshot: SupportContextSnapshot;
+}
+
+// @public
+export interface SupportContextSnapshot {
+    contentDigest: string | null;
+    source: string;
+    version: string | null;
+}
+
+// @public
+export interface SupportContextSource {
+    accessedAt: string;
+    title: string;
+    url: string;
+}
+
+// Warning: (ae-forgotten-export) The symbol "SUPPORT_CONTEXT_STATUSES" needs to be exported by the entry point index.d.ts
+//
+// @public
+export type SupportContextStatus = (typeof SUPPORT_CONTEXT_STATUSES)[number];
+
+// @public
 export function supportedVersions(purlOrName: string, options?: SupportedVersionsOptions): SupportedVersionsResult;
 
 // @public
@@ -625,8 +714,8 @@ export interface VersionRecommendation {
 
 // Warnings were encountered during analysis:
 //
-// dist/src/registry.d.ts:41:9 - (ae-forgotten-export) The symbol "provenanceCheckNames" needs to be exported by the entry point index.d.ts
-// dist/src/registry.d.ts:43:9 - (ae-forgotten-export) The symbol "provenanceCheckResults" needs to be exported by the entry point index.d.ts
+// dist/src/registry.d.ts:42:9 - (ae-forgotten-export) The symbol "provenanceCheckNames" needs to be exported by the entry point index.d.ts
+// dist/src/registry.d.ts:44:9 - (ae-forgotten-export) The symbol "provenanceCheckResults" needs to be exported by the entry point index.d.ts
 
 // (No @packageDocumentation comment for this package)
 

@@ -7737,5 +7737,191 @@
       },
       "confidence": "confirmed"
     }
-  ]
+  ],
+  "supportContext": {
+    "claims": [
+      {
+        "id": "distro.ubuntu.openssl.upstream-3.0.supported",
+        "layer": "upstream",
+        "purl": "pkg:deb/ubuntu/openssl",
+        "vers": "vers:deb/>=3.0.2-0ubuntu1|<3.0.3",
+        "status": "supported",
+        "effectiveTo": "2026-09-07",
+        "conditions": [
+          "OpenSSL 3.0 LTS upstream standard support was active through 2026-09-07."
+        ],
+        "sources": [
+          {
+            "title": "OpenSSL release strategy",
+            "url": "https://openssl-library.org/policies/releasestrat.html",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "OpenSSL README",
+            "url": "https://raw.githubusercontent.com/openssl/openssl/master/README.md",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.ubuntu.openssl.upstream-3.0.end-of-life",
+        "layer": "upstream",
+        "purl": "pkg:deb/ubuntu/openssl",
+        "vers": "vers:deb/>=3.0.2-0ubuntu1|<3.0.3",
+        "status": "end-of-life",
+        "effectiveFrom": "2026-09-08",
+        "conditions": [
+          "OpenSSL 3.0 LTS upstream support ended on 2026-09-07; later builds on this line are past upstream end of life."
+        ],
+        "sources": [
+          {
+            "title": "OpenSSL release strategy",
+            "url": "https://openssl-library.org/policies/releasestrat.html",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "OpenSSL README",
+            "url": "https://raw.githubusercontent.com/openssl/openssl/master/README.md",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.ubuntu.openssl.jammy-standard-support",
+        "layer": "distribution",
+        "purl": "pkg:deb/ubuntu/openssl",
+        "vers": "vers:deb/>=3.0.2-0ubuntu1|<3.0.3",
+        "status": "supported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "22.04",
+          "stream": "server",
+          "repository": "ubuntu-security",
+          "architecture": "amd64"
+        },
+        "effectiveFrom": "2022-04-21",
+        "effectiveTo": "2027-06-01",
+        "conditions": [
+          "Ubuntu 22.04 standard security support for the openssl package lasts through 2027-06-01."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu release cycle",
+            "url": "https://ubuntu.com/about/release-cycle",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu Security Notice USN-6986-1",
+            "url": "https://ubuntu.com/security/notices/USN-6986-1",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.ubuntu.openssl.jammy-esm-infra",
+        "layer": "managed-service",
+        "purl": "pkg:deb/ubuntu/openssl",
+        "vers": "vers:deb/>=3.0.2-0ubuntu1|<3.0.3",
+        "status": "supported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "22.04",
+          "stream": "server",
+          "repository": "ubuntu-security",
+          "architecture": "amd64",
+          "provider": "ubuntu-pro",
+          "plan": "esm-infra",
+          "build": "3.0.2-0ubuntu1.18"
+        },
+        "requiresEntitlement": true,
+        "effectiveFrom": "2022-04-21",
+        "effectiveTo": "2032-04-21",
+        "conditions": [
+          "Ubuntu Pro ESM covers this installed openssl build through 2032-04-21 when the subscription is active."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Extended Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.ubuntu.openssl.jammy-esm-legacy",
+        "layer": "commercial",
+        "purl": "pkg:deb/ubuntu/openssl",
+        "vers": "vers:deb/>=3.0.2-0ubuntu1|<3.0.3",
+        "status": "supported",
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "22.04",
+          "stream": "server",
+          "repository": "ubuntu-security",
+          "architecture": "amd64",
+          "provider": "ubuntu-pro",
+          "plan": "esm-legacy",
+          "build": "3.0.2-0ubuntu1.18"
+        },
+        "requiresEntitlement": true,
+        "effectiveFrom": "2022-04-21",
+        "effectiveTo": "2037-04-30",
+        "conditions": [
+          "Ubuntu Pro Legacy add-on coverage for this installed openssl build lasts through 2037-04-30 when the subscription is active."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Pro Extended Security Maintenance",
+            "url": "https://ubuntu.com/security/esm",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Ubuntu release dates and support windows (distro-info-data)",
+            "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      }
+    ],
+    "fixes": [
+      {
+        "id": "distro.ubuntu.openssl.jammy-usn-6986-1",
+        "layer": "distribution",
+        "purl": "pkg:deb/ubuntu/openssl",
+        "vers": "vers:deb/>=3.0.2-0ubuntu1|<3.0.3",
+        "build": "3.0.2-0ubuntu1.18",
+        "advisory": {
+          "id": "USN-6986-1",
+          "url": "https://ubuntu.com/security/notices/USN-6986-1"
+        },
+        "scope": {
+          "distribution": "ubuntu",
+          "release": "22.04",
+          "stream": "server",
+          "repository": "ubuntu-security",
+          "architecture": "amd64"
+        },
+        "conditions": [
+          "The installed package build matches 3.0.2-0ubuntu1.18, the USN-6986-1 fixed build."
+        ],
+        "sources": [
+          {
+            "title": "Ubuntu Security Notice USN-6986-1",
+            "url": "https://ubuntu.com/security/notices/USN-6986-1",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      }
+    ]
+  }
 }

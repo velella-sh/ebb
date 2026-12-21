@@ -8,7 +8,13 @@ import { fullRule, verdictReaders } from "./packed/verdict-rules.js";
 
 import { BUNDLED_ECOSYSTEMS } from "./data/ecosystems.js";
 import { isCpeInput, resolveCpe } from "./cpe.js";
-import { getDataLoader, getDataLoaderVersion, loadEcosystemSync, ruleEcosystems } from "./data/load.js";
+import {
+  getDataLoader,
+  getDataLoaderVersion,
+  loadEcosystemSync,
+  loadSupportContextData,
+  ruleEcosystems,
+} from "./data/load.js";
 import { productsFromRules, productVersionScopeCount, rankProductsForName } from "./product-name.js";
 import type { ProductRecord } from "./product-name.js";
 import { registeredRuleAlias } from "./purl-alias.js";
@@ -27,6 +33,15 @@ import {
 import { getCompiledVers } from "./vers/compile.js";
 import { checkUnmaintained, loadedUnmaintained, type UnmaintainedEvidence } from "./data-update/unmaintained.js";
 import { VersError, versContains } from "./vers.js";
+import {
+  normalizeSupportContext,
+  resolveSupportContext,
+  type SupportContext,
+  type SupportContextClaim,
+  type SupportContextData,
+  type SupportContextFix,
+  type SupportContextSnapshot,
+} from "./support-context.js";
 
 /** Thrown when a product name is unknown or matches more than one package. */
 export class CheckError extends Error {
@@ -74,6 +89,59 @@ export interface VersionlessCheckResult {
 export interface CheckOptions {
   /** UTC calendar day (YYYY-MM-DD) for deadline countdowns. */
   asOf?: string;
+  /** Explicit deployment context for independent support-layer coverage. */
+  context?: SupportContext;
+}
+
+/** @internal Snapshot identity of the active data being queried. */
+export function supportContextSnapshot(): { snapshot: SupportContextSnapshot; key: string } {
+  const loader = getDataLoader() as DataLoaderWithInfo;
+  const info = loader.info;
+  const snapshot: SupportContextSnapshot = {
+    source: typeof info?.source === "string" ? info.source : "custom",
+    version: typeof info?.version === "string" ? info.version : null,
+    contentDigest: typeof info?.contentDigest === "string" ? info.contentDigest : null,
+  };
+  return {
+    snapshot,
+    key: `${getDataLoaderVersion()}|${snapshot.source}|${snapshot.version}|${snapshot.contentDigest}`,
+  };
+}
+
+interface DataLoaderWithInfo {
+  readonly info?: {
+    readonly source?: unknown;
+    readonly version?: unknown;
+    readonly contentDigest?: unknown;
+  };
+}
+
+function supportContextIdentity(
+  purlOrName: string,
+  cpe: ReturnType<typeof resolveCpe> | undefined,
+): string | undefined {
+  if (cpe) return cpe.purl ? purlIdentity(parsePurl(normalizePurl(cpe.purl))) : undefined;
+  if (purlOrName.toLowerCase().startsWith("pkg:")) {
+    return purlIdentity(parsePurl(normalizePurl(purlOrName)));
+  }
+  try {
+    return purlIdentity(parsePurl(normalizePurl(resolveProductName(purlOrName))));
+  } catch {
+    return undefined;
+  }
+}
+
+function supportContextData(identity: string): SupportContextData {
+  const ecosystems = ruleEcosystems(identity, registeredRuleAlias(identity));
+  const claims: SupportContextClaim[] = [];
+  const fixes: SupportContextFix[] = [];
+  for (const ecosystem of ecosystems) {
+    const data = loadSupportContextData(ecosystem);
+    if (!data) continue;
+    claims.push(...data.claims);
+    if (data.fixes) fixes.push(...data.fixes);
+  }
+  return { claims, fixes };
 }
 
 /** @internal Resolve the old positional day and the options object to the same input. */
@@ -469,12 +537,23 @@ export function checkWithoutVersion(
  * always `null`, and `asOf` is omitted from the result). An invalid `asOf` throws.
  * @deprecated Import `check` from `@velella/ebb` instead. Subpath imports will be removed in 1.0.
  */
-export function check(purlOrName: string, version: string, asOf?: string): CheckResult;
+export function check(purlOrName: string, version: string, options?: CheckOptions | string): CheckResult;
 /** @deprecated Import `check` from `@velella/ebb` instead. Subpath imports will be removed in 1.0. */
-export function check(purlOrName: string, version?: string, asOf?: string): CheckResult | VersionlessCheckResult;
-export function check(purlOrName: string, versionInput?: string, asOf?: string): CheckResult | VersionlessCheckResult {
+export function check(
+  purlOrName: string,
+  version?: string,
+  options?: CheckOptions | string,
+): CheckResult | VersionlessCheckResult;
+export function check(
+  purlOrName: string,
+  versionInput?: string,
+  options?: CheckOptions | string,
+): CheckResult | VersionlessCheckResult {
+  const asOf = checkReferenceDay(options);
   // Validate asOf even when no rule matches, so callers never see an unchecked day.
   if (asOf !== undefined) daysUntil(null, asOf);
+  const explicitContext = typeof options === "object" && options !== null ? options.context : undefined;
+  const normalizedSupport = normalizeSupportContext(purlOrName, explicitContext);
   const cpe = isCpeInput(purlOrName) ? resolveCpe(purlOrName) : undefined;
   const { rules: candidates, matchedVia, evidence, runtime } = verdictCandidates(purlOrName, cpe);
   const version = cpe ? (versionInput ?? cpe.version) : versionForCheck(purlOrName, versionInput);
@@ -499,6 +578,25 @@ export function check(purlOrName: string, versionInput?: string, asOf?: string):
       status = "unsupported";
     }
   }
+  let supportContext: CheckResult["supportContext"];
+  if (normalizedSupport.requested) {
+    const identity = supportContextIdentity(purlOrName, cpe);
+    if (identity) {
+      const { snapshot, key } = supportContextSnapshot();
+      const data = supportContextData(identity);
+      supportContext = resolveSupportContext({
+        purl: identity,
+        version,
+        normalizedVersion: normalised,
+        ...(asOf !== undefined ? { asOf } : {}),
+        context: normalizedSupport.context,
+        snapshot,
+        snapshotKey: key,
+        claims: data.claims,
+        fixes: data.fixes,
+      });
+    }
+  }
   return {
     schemaVersion: RESULT_SCHEMA_VERSION,
     ...checkUnmaintained(evidence, matchingRules, asOf),
@@ -509,5 +607,6 @@ export function check(purlOrName: string, versionInput?: string, asOf?: string):
     ...(asOf !== undefined ? { asOf } : {}),
     ...(extendedSupportUntil !== undefined ? { extendedSupportUntil } : {}),
     ...(candidates.length === 0 ? { coverage: "none" as const } : {}),
+    ...(supportContext !== undefined ? { supportContext } : {}),
   };
 }
