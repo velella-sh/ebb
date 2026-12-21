@@ -33,7 +33,12 @@ export function withEntry(entries: unknown[], snapshot: object, evidence: Releas
   const entry = {
     ...snapshot,
     release: {
-      ...(evidence.version === "0.2.7" || evidence.version === "0.2.8" || evidence.version === "0.2.9" ? evidence : {}),
+      ...(evidence.version === "0.2.7" ||
+      evidence.version === "0.2.8" ||
+      evidence.version === "0.2.9" ||
+      evidence.version === "0.2.10"
+        ? evidence
+        : {}),
       version: evidence.version,
       commit: evidence.commit,
       dataVersion: evidence.dataVersion,
@@ -113,7 +118,7 @@ async function main(args: string[]): Promise<void> {
     ],
     recordedAt: new Date().toISOString(),
   };
-  if (version === "0.2.6" || version === "0.2.7" || version === "0.2.8" || version === "0.2.9") {
+  if (["0.2.6", "0.2.7", "0.2.8", "0.2.9", "0.2.10"].includes(version)) {
     const directory = process.env.EBB_VERIFICATION_DIR;
     const dangerousWorkflow = score?.checks.find((c) => c.name === "Dangerous-Workflow")?.score;
     if (!score || score.score < 7 || dangerousWorkflow !== 10) throw Error("Missing passing post-release Scorecard");
@@ -124,7 +129,7 @@ async function main(args: string[]): Promise<void> {
     const ci = JSON.parse(verification.acceptance.find((r: { key: string }) => r.key === "tests-tidy-6").detail);
     if (!verification.ok || !readiness.ready || readiness.version !== version || ci.mainCI.commit !== commit)
       throw Error("Release verification does not match tag");
-    if (version === "0.2.7" || version === "0.2.8" || version === "0.2.9") {
+    if (["0.2.7", "0.2.8", "0.2.9", "0.2.10"].includes(version)) {
       const candidate = load("candidate");
       const readers = load("readers");
       for (const report of [candidate, { ...verification, readers }]) {
@@ -136,6 +141,12 @@ async function main(args: string[]): Promise<void> {
             )
           )
             throw Error("Missing acceptance result for " + row.key);
+        }
+        if (version === "0.2.10") {
+          for (const key of ["static-api", "pages/ai-models", "pages/readiness", "pages/images", "pages/versions"]) {
+            if (!report.acceptance.some((r: { key: string; ok: boolean }) => r.key === key && r.ok))
+              throw Error("Missing acceptance result for " + key);
+          }
         }
         if (version === "0.2.9") {
           for (const key of [
@@ -162,7 +173,7 @@ async function main(args: string[]): Promise<void> {
           if (!(reader.pass > 0) || reader.fail !== 0) throw Error("Missing passing reader " + name);
         }
       }
-      if (version === "0.2.8" || version === "0.2.9") {
+      if (["0.2.8", "0.2.9", "0.2.10"].includes(version)) {
         if (candidate.tarballSha256 !== evidence.tarballSha256)
           throw Error("Candidate archive differs from the release");
         if (candidate.dataTag !== "data-v" + dataVersion || !ci.site)
@@ -175,7 +186,17 @@ async function main(args: string[]): Promise<void> {
           precisionByImporter: comparison(reports),
           precisionDate: reports.at(-1)!.date,
         });
-        if (version === "0.2.9") {
+        if (version === "0.2.10") {
+          const pageCounts: Record<string, number> = {};
+          for (const type of ["ai-models", "readiness", "images", "versions"]) {
+            const row = candidate.acceptance.find(
+              (r: { key: string; ok: boolean }) => r.key === `pages/${type}` && r.ok,
+            );
+            pageCounts[type] = row ? JSON.parse(row.detail).count : 0;
+            if (!(pageCounts[type]! > 0)) throw Error("Missing public pages of type " + type);
+          }
+          Object.assign(evidence, { pageCounts });
+        } else if (version === "0.2.9") {
           const bytes = readFileSync(coveragePath);
           const { catalog, baseline, candidate: after, baselineSha256 } = JSON.parse(bytes.toString());
           Object.assign(evidence, {

@@ -272,6 +272,61 @@
       "key": "unmaintained-3",
       "epic": 2525,
       "run": ["node", "--test", "dist/tests/packed-check-statuses.test.js"]
+    },
+    {
+      "key": "stranded-packages-3",
+      "epic": 2568,
+      "run": ["node", "--test", "dist/tests/packed-check-statuses.test.js", "dist/tests/compat/importer.test.js"]
+    },
+    {
+      "key": "ai-model-tracker-3",
+      "epic": 2569,
+      "run": ["node", "--test", "dist/tests/site-models.test.js", "dist/tests/site-feeds.test.js"]
+    },
+    {
+      "key": "readiness-pages-3",
+      "epic": 2570,
+      "run": ["node", "--test", "dist/tests/readiness.test.js"]
+    },
+    {
+      "key": "security-md-lines-3",
+      "epic": 2571,
+      "run": ["node", "--test", "dist/tests/importers/security-md.test.js", "dist/tests/packed-check-statuses.test.js"]
+    },
+    {
+      "key": "image-tag-pages-3",
+      "epic": 2572,
+      "run": ["node", "--test", "dist/tests/site-images.test.js"]
+    },
+    {
+      "key": "version-picker-pages-3",
+      "epic": 2573,
+      "run": ["node", "--test", "dist/tests/version-picker.test.js"]
+    },
+    {
+      "key": "unpatched-after-eol-3",
+      "epic": 2574,
+      "run": ["node", "--test", "dist/tests/importers/osv-lines.test.js", "dist/tests/packed-runtime-lines.test.js"]
+    },
+    {
+      "key": "cutoff-digest-3",
+      "epic": 2575,
+      "run": ["node", "--test", "dist/tests/cutoff/digest.test.js", "dist/tests/mcp/packed.test.js"]
+    },
+    {
+      "key": "browser-extensions-data-3",
+      "epic": 2576,
+      "run": ["node", "--test", "dist/tests/packed-check-statuses.test.js"]
+    },
+    {
+      "key": "platform-sunsets-3",
+      "epic": 2577,
+      "run": [
+        "node",
+        "--test",
+        "dist/tests/importers/platform-sunsets.test.js",
+        "dist/tests/packed-check-statuses.test.js"
+      ]
     }
   ]
 }
