@@ -85,8 +85,10 @@ const checks = new Map([
   ["0.2.7", 2446],
   ["0.2.8", 2499],
   ["0.2.9", 2556],
+  ["0.2.10", 2608],
 ]);
 const coverageRoadmap = [2516, 2517, 2518, 2519, 2520, 2521, 2522, 2523, 2524, 2525];
+const sunsetRoadmap = [2568, 2569, 2570, 2571, 2572, 2573, 2574, 2575, 2576, 2577];
 const depthRoadmap = [2463, 2464, 2465, 2466, 2467, 2468, 2469, 2470, 2471];
 const roadmap = [2418, 2421, 2424, 2427, 2430, 2433, 2436, 2439, 2442, 2445];
 const outsideCases = new Map([
@@ -103,6 +105,7 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
   const current = input.version === "0.2.7";
   const depth = input.version === "0.2.8";
   const coverage = input.version === "0.2.9";
+  const sunsets = input.version === "0.2.10";
   const issue = checks.get(input.version);
   const candidate = issue !== undefined;
   if (candidate && milestone?.state === "open" && milestone.openIssues === 1 && milestone.onlyReleaseCheck) {
@@ -153,7 +156,7 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
       input.publicEvidence?.find((c) => c.id === "owner-decision") ??
         missing("owner-decision", "The depth-first decision"),
     );
-  if (input.version === "0.2.10") {
+  if (input.version === "0.2.11") {
     for (const { key: id } of outsideCases.values()) {
       conditions.push(input.publicEvidence?.find((c) => c.id === id) ?? missing(id, "Public evidence for " + id));
     }
@@ -222,7 +225,7 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
         epic: k.epic,
         key: k.key,
         status: "deferred",
-        reason: `Approved in #${issue} for ${previous ? "0.2.7" : current ? "0.2.8" : depth ? "0.2.9" : "0.2.10"}. Tracked in #${deferral.issue}.`,
+        reason: `Approved in #${issue} for ${previous ? "0.2.7" : current ? "0.2.8" : depth ? "0.2.9" : coverage ? "0.2.10" : "0.2.11"}. Tracked in #${deferral.issue}.`,
       };
     const evidence = conditions.find((c) => c.id === k.key);
     if (evidence && !evidence.ok) return { epic: k.epic, key: k.key, status: "deferred", reason: evidence.detail };
@@ -235,12 +238,12 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
     return { epic: k.epic, key: k.key, status: "usable", reason };
   });
 
-  if (candidate || input.version === "0.2.10") {
+  if (candidate || input.version === "0.2.11") {
     const required = previous
       ? Array.from({ length: 10 }, (_, i) => 2295 + i)
       : [
           ...outsideCases.keys(),
-          ...(current ? roadmap : depth ? depthRoadmap : coverage ? coverageRoadmap : []),
+          ...(current ? roadmap : depth ? depthRoadmap : coverage ? coverageRoadmap : sunsets ? sunsetRoadmap : []),
           ...(candidate ? [2296] : []),
         ];
     const pending = required.filter((id) => {
@@ -254,15 +257,17 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
       ok: !pending.length,
       detail: pending.length
         ? "Pending epics " + pending.join(", ")
-        : coverage
-          ? "Ten cases and main CI required. Three approved deferrals to 0.2.10."
-          : depth
-            ? "Nine cases and main CI required. Three approved deferrals to 0.2.9."
-            : current
-              ? "Ten cases and main CI required. Three approved deferrals to 0.2.8."
-              : previous
-                ? "Seven cases required. Three approved deferrals to 0.2.7."
-                : "All three deferred cases are available.",
+        : sunsets
+          ? "Ten cases and main CI required. Three approved deferrals to 0.2.11."
+          : coverage
+            ? "Ten cases and main CI required. Three approved deferrals to 0.2.10."
+            : depth
+              ? "Nine cases and main CI required. Three approved deferrals to 0.2.9."
+              : current
+                ? "Ten cases and main CI required. Three approved deferrals to 0.2.8."
+                : previous
+                  ? "Seven cases required. Three approved deferrals to 0.2.7."
+                  : "All three deferred cases are available.",
     });
   }
   return { ready: conditions.every((c) => c.ok), version: input.version, conditions, epics };
@@ -305,7 +310,8 @@ export function collect(now: number, milestoneTitle: string, repository: string)
     if (version === "0.2.7") return roadmap.includes(k.epic) || outsideCases.has(k.epic) || k.epic === 2296;
     if (version === "0.2.8") return depthRoadmap.includes(k.epic) || outsideCases.has(k.epic) || k.epic === 2296;
     if (version === "0.2.9") return coverageRoadmap.includes(k.epic) || outsideCases.has(k.epic) || k.epic === 2296;
-    if (outsideCases.has(k.epic)) return version === "0.2.10";
+    if (version === "0.2.10") return sunsetRoadmap.includes(k.epic) || outsideCases.has(k.epic) || k.epic === 2296;
+    if (outsideCases.has(k.epic)) return version === "0.2.11";
     return k.epic < 2295 || k.epic === 2298 || k.epic === 2299;
   });
   const publicEvidence: Condition[] = [];
@@ -328,7 +334,7 @@ export function collect(now: number, milestoneTitle: string, repository: string)
         : "Missing owner decision or evidence links for #2498.",
     });
   }
-  if (version === "0.2.10") {
+  if (version === "0.2.11") {
     for (const [kind, id] of [
       ["first", "contrib-merge-8"],
       ["issues", "issue-to-rule-7"],
@@ -343,7 +349,7 @@ export function collect(now: number, milestoneTitle: string, repository: string)
       });
     }
   }
-  if (version === "0.2.6" || version === "0.2.10") {
+  if (version === "0.2.6" || version === "0.2.11") {
     const [path, id] =
       version === "0.2.6"
         ? (["milestones/6", "milestone-debt-6"] as const)
@@ -453,7 +459,7 @@ function checkEvidence(key: string, repository: string) {
       "databaseId",
     ) as { databaseId: number }[];
   const id = runs("ci.yml")[0]?.databaseId;
-  const requireSite = ["0.2.8", "0.2.9"].includes(JSON.parse(readFileSync("package.json", "utf8")).version);
+  const requireSite = ["0.2.8", "0.2.9", "0.2.10"].includes(JSON.parse(readFileSync("package.json", "utf8")).version);
   const site = requireSite ? runs("deploy-site.yml")[0]?.databaseId : undefined;
   if (requireSite && !site) throw Error("No successful site and API deployment for " + commit);
   if (!id) throw Error("No successful main CI run for " + commit);

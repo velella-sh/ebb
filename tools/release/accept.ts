@@ -23,6 +23,30 @@ function sha256(path: string): string {
   return createHash("sha256").update(readFileSync(path)).digest("hex");
 }
 
+export const pageTypes = ["ai-models", "readiness", "images", "versions"] as const;
+const site = "https://velella.sh/ebb/";
+
+/** Group sitemap locations by static page type, leaving out each type's index page. */
+export function sitemapPages(sitemap: string): Record<(typeof pageTypes)[number], string[]> {
+  const urls = [...sitemap.matchAll(/<loc>\s*([^<\s]+)\s*<\/loc>/g)].map((m) => m[1]!);
+  const group = (type: string) => urls.filter((u) => u.startsWith(`${site}${type}/`) && u !== `${site}${type}/`);
+  return Object.fromEntries(pageTypes.map((t) => [t, group(t)])) as Record<(typeof pageTypes)[number], string[]>;
+}
+
+/** Every static page type must be in the sitemap, reachable and carry a share image. Records the page count. */
+export function checkPublicPages(run: (argv: string[]) => { status: number | null; output: string }): KeyResult[] {
+  const fetch = (url: string) => run(["curl", "-fsSL", "--retry", "3", url]);
+  const map = fetch(`${site}sitemap.xml`);
+  const pages = map.status === 0 ? sitemapPages(map.output) : undefined;
+  return pageTypes.map((type) => {
+    const urls = pages?.[type] ?? [];
+    const sample = urls[0];
+    const page = sample ? fetch(sample) : undefined;
+    const ok = page?.status === 0 && /property="og:image"|name="twitter:image"/.test(page.output);
+    return { key: `pages/${type}`, ok, detail: JSON.stringify({ count: urls.length, sample: sample ?? null }) };
+  });
+}
+
 /** Keys the report lists as usable must all run; a usable key without a command is a failure, not a skip. */
 export function runKeys(
   report: Pick<ReadinessReport, "epics">,
@@ -96,36 +120,42 @@ function main(args: string[]): void {
       detail: contracts.status === 0 ? "passed" : contracts.output.slice(-600),
     });
   }
-  if ((report.version === "0.2.8" || report.version === "0.2.9") && results.every((r) => r.ok)) {
+  if (
+    (report.version === "0.2.8" || report.version === "0.2.9" || report.version === "0.2.10") &&
+    results.every((r) => r.ok)
+  ) {
     const api = spawnRunner(["node", "dist/tools/static-api/smoke.js"], {});
     results.push({ key: "static-api", ok: api.status === 0, detail: api.output.trim() });
+    if (report.version === "0.2.10") results.push(...checkPublicPages((cmd) => spawnRunner(cmd, {})));
     const pages: [string, string[]][] =
-      report.version === "0.2.9"
-        ? [
-            [
-              "rules/github-actions-archived-actions-rs-cargo",
+      report.version === "0.2.10"
+        ? []
+        : report.version === "0.2.9"
+          ? [
               [
-                "Source repository archived",
-                "Publication inactivity (low confidence",
-                "https://api.github.com/repos/actions-rs/cargo/releases",
+                "rules/github-actions-archived-actions-rs-cargo",
+                [
+                  "Source repository archived",
+                  "Publication inactivity (low confidence",
+                  "https://api.github.com/repos/actions-rs/cargo/releases",
+                ],
               ],
-            ],
-            [
-              "rules/php-package-doctrine-cache-abandoned",
-              ["Registry declares the package abandoned", "https://packagist.org/packages/doctrine/cache.json"],
-            ],
-          ]
-        : [
-            ["migrations", ["pkg:npm/inflight@1.0.6", "pkg:npm/uuid@8.3.2"]],
-            [
-              "depth-review",
               [
-                "metrics/coverage/successors.json",
-                "metrics/precision/false-positive-hunt.md",
-                "metrics/milestones/0.2.8.json",
+                "rules/php-package-doctrine-cache-abandoned",
+                ["Registry declares the package abandoned", "https://packagist.org/packages/doctrine/cache.json"],
               ],
-            ],
-          ];
+            ]
+          : [
+              ["migrations", ["pkg:npm/inflight@1.0.6", "pkg:npm/uuid@8.3.2"]],
+              [
+                "depth-review",
+                [
+                  "metrics/coverage/successors.json",
+                  "metrics/precision/false-positive-hunt.md",
+                  "metrics/milestones/0.2.8.json",
+                ],
+              ],
+            ];
     for (const [page, expected] of pages) {
       const url = "https://velella.sh/ebb/" + page + "/";
       const response = spawnRunner(["curl", "-fsSL", "--retry", "3", url], {});

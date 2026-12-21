@@ -172,7 +172,32 @@ test("0.2.6 permits only the three approved deferrals and the open verification 
   assert.equal(evaluate({ ...coverage, mainChecks: ready.mainChecks }).ready, false);
   assert.equal(evaluate({ ...coverage, apiCheckPassed: false }).ready, false);
   assert.equal(evaluate({ ...coverage, milestone: { ...coverage.milestone, onlyReleaseCheck: false } }).ready, false);
-  const next = { ...input, version: "0.2.10", milestone: { state: "closed", openIssues: 0 } };
+  const sunsetKeys = JSON.parse(readFileSync("tools/release/acceptance.json", "utf8")).keys.filter(
+    (k: { epic: number }) => k.epic >= 2568 && k.epic <= 2577,
+  );
+  assert.equal(sunsetKeys.length, 10);
+  const sunsets = {
+    ...input,
+    version: "0.2.10",
+    keys: [...keys, ...sunsetKeys],
+    closedEpics: [...input.closedEpics, ...sunsetKeys.map((k: { epic: number }) => k.epic)],
+    publicEvidence: [],
+  };
+  const sunsetCandidate = evaluate(sunsets);
+  assert.equal(sunsetCandidate.ready, true);
+  assert.match(renderReport(sunsetCandidate), /#2608/);
+  for (const issue of [2312, 2453, 2454]) assert.match(renderReport(sunsetCandidate), new RegExp("0.2.11.*#" + issue));
+  for (const key of sunsetKeys) {
+    assert.equal(
+      evaluate({ ...sunsets, closedEpics: sunsets.closedEpics.filter((id: number) => id !== key.epic) }).ready,
+      false,
+    );
+    assert.equal(evaluate({ ...sunsets, keys: sunsets.keys.filter((k: { epic: number }) => k !== key) }).ready, false);
+  }
+  assert.equal(evaluate({ ...sunsets, mainChecks: ready.mainChecks }).ready, false);
+  assert.equal(evaluate({ ...sunsets, apiCheckPassed: false }).ready, false);
+  assert.equal(evaluate({ ...sunsets, milestone: { ...sunsets.milestone, onlyReleaseCheck: false } }).ready, false);
+  const next = { ...input, version: "0.2.11", milestone: { state: "closed", openIssues: 0 } };
   assert.equal(evaluate(next).ready, true);
   for (const proof of next.publicEvidence.slice(0, 3)) {
     assert.equal(evaluate({ ...next, publicEvidence: next.publicEvidence.filter((c) => c !== proof) }).ready, false);
