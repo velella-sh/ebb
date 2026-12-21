@@ -51,7 +51,7 @@ async function replayVendorFeed(importer: import("../../tools/importers/types.js
 /** Replay smaller recorded candidate pins through the same importer factories used by the CLI. */
 export async function replayFixture(registered: RegisteredImporter) {
   const id = registered.id;
-  if (!("format" in registered) && /^(?:framework|models)-/u.test(id)) return replayVendorFeed(registered);
+  if (!("format" in registered) && /^(?:framework|models|platform)-/u.test(id)) return replayVendorFeed(registered);
   let importer = registered;
   let path = `${recordings}/${id}.json`;
   switch (id) {

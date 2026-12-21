@@ -1,0 +1,234 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "npm",
+  "rules": [
+    {
+      "id": "npm.package.aws-sdk.end-of-support-2",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/aws-sdk",
+      "vers": "vers:npm/>=2.0.0|<3.0.0-0",
+      "event": "end-of-support",
+      "title": "AWS SDK for JavaScript v2 end of support",
+      "summary": "AWS SDK for JavaScript v2 gives 2025-09-08 as the end of support date for AWS SDK for JavaScript v2.",
+      "severity": "high",
+      "replacement": "AWS SDK for JavaScript v3",
+      "deadline": "2025-09-08",
+      "sources": [
+        {
+          "title": "AWS SDK for JavaScript v2",
+          "url": "https://raw.githubusercontent.com/aws/aws-sdk-js/master/README.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ea47bf02b1ef710e244baec7d60f9a83e3b25302/importer-evidence/vendor-feeds/2026-12-20/831af8e94e8c0faa42767d39f0facaacb38d59fda2177750d18926402e8023fb-389a1659eaaac65a1b4891100423f6b15d70114b656ffabd1de75200262dbbf9",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@34",
+        "method": "imported",
+        "importer": "platform-aws-js",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:github/aws/aws-sdk-js-v3",
+          "name": "AWS SDK for JavaScript v3",
+          "kind": "successor"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The provider publishes the lifecycle and migration notice for this product."
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "npm.package.google-generativeai.deprecated",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/%40google/generativeai",
+      "vers": "vers:npm/*",
+      "event": "deprecated",
+      "title": "@google/generativeai deprecation",
+      "summary": "Google Gemini API legacy libraries and migration gives 2025-11-30 as the deprecation date for @google/generativeai.",
+      "severity": "medium",
+      "replacement": "@google/genai",
+      "deadline": "2025-11-30",
+      "sources": [
+        {
+          "title": "Google Gemini API legacy libraries and migration",
+          "url": "https://aistudio.google.com/docs/libraries",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ea47bf02b1ef710e244baec7d60f9a83e3b25302/importer-evidence/vendor-feeds/2026-12-20/10cc6afe2895a7906d27c09da3ab2230102037024881f5eea288136c3d5e25f6-ddf92fa8a745d2815f267d9b261a034414a2b0c9c894ab6b57539e533f1c1403",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@34",
+        "method": "imported",
+        "importer": "platform-google-genai",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:npm/%40google/genai",
+          "name": "@google/genai",
+          "kind": "successor"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The provider publishes the lifecycle and migration notice for this product."
+      },
+      "confidence": "confirmed"
+    }
+  ]
+}

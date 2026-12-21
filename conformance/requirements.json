@@ -1533,6 +1533,15 @@
           "roles": [
             "consumer"
           ]
+        },
+        {
+          "text": "A consumer MUST NOT infer either selector from the installed SDK major.",
+          "keywords": [
+            "MUST NOT"
+          ],
+          "roles": [
+            "consumer"
+          ]
         }
       ],
       "vectors": [
@@ -2990,7 +2999,7 @@
   ],
   "totals": {
     "ids": 55,
-    "keywords": 110,
+    "keywords": 111,
     "idsWithoutVectors": 0
   }
 }

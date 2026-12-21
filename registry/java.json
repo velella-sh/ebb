@@ -12940,6 +12940,384 @@
         ]
       },
       "confidence": "confirmed"
+    },
+    {
+      "id": "java.aws-java-sdk-bom.end-of-support-1",
+      "ecosystem": "java",
+      "purl": "pkg:maven/com.amazonaws/aws-java-sdk-bom",
+      "vers": "vers:maven/>=1.0.0|<2.0.0",
+      "event": "end-of-support",
+      "title": "AWS SDK for Java 1.x (aws-java-sdk-bom) end of support",
+      "summary": "AWS SDK for Java 1.x gives 2025-12-31 as the end of support date for AWS SDK for Java 1.x (aws-java-sdk-bom).",
+      "severity": "high",
+      "replacement": "AWS SDK for Java 2.x",
+      "deadline": "2025-12-31",
+      "sources": [
+        {
+          "title": "AWS SDK for Java 1.x",
+          "url": "https://raw.githubusercontent.com/aws/aws-sdk-java/master/README.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ea47bf02b1ef710e244baec7d60f9a83e3b25302/importer-evidence/vendor-feeds/2026-12-20/e6b091b86fe19238ec307be8c427c04a567c550de989ba7262277efa71aea8ed-1658cf5ce8562f3c39ddf928721bc3015932f7e875e853d6dbc7c0e69c97d779",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@34",
+        "method": "imported",
+        "importer": "platform-aws-java",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:github/aws/aws-sdk-java-v2",
+          "name": "AWS SDK for Java 2.x",
+          "kind": "successor"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The provider publishes the lifecycle and migration notice for this product."
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.aws-java-sdk-core.end-of-support-1",
+      "ecosystem": "java",
+      "purl": "pkg:maven/com.amazonaws/aws-java-sdk-core",
+      "vers": "vers:maven/>=1.0.0|<2.0.0",
+      "event": "end-of-support",
+      "title": "AWS SDK for Java 1.x (aws-java-sdk-core) end of support",
+      "summary": "AWS SDK for Java 1.x gives 2025-12-31 as the end of support date for AWS SDK for Java 1.x (aws-java-sdk-core).",
+      "severity": "high",
+      "replacement": "AWS SDK for Java 2.x",
+      "deadline": "2025-12-31",
+      "sources": [
+        {
+          "title": "AWS SDK for Java 1.x",
+          "url": "https://raw.githubusercontent.com/aws/aws-sdk-java/master/README.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ea47bf02b1ef710e244baec7d60f9a83e3b25302/importer-evidence/vendor-feeds/2026-12-20/e6b091b86fe19238ec307be8c427c04a567c550de989ba7262277efa71aea8ed-1658cf5ce8562f3c39ddf928721bc3015932f7e875e853d6dbc7c0e69c97d779",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@34",
+        "method": "imported",
+        "importer": "platform-aws-java",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:github/aws/aws-sdk-java-v2",
+          "name": "AWS SDK for Java 2.x",
+          "kind": "successor"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The provider publishes the lifecycle and migration notice for this product."
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.aws-java-sdk-dynamodb.end-of-support-1",
+      "ecosystem": "java",
+      "purl": "pkg:maven/com.amazonaws/aws-java-sdk-dynamodb",
+      "vers": "vers:maven/>=1.0.0|<2.0.0",
+      "event": "end-of-support",
+      "title": "AWS SDK for Java 1.x (aws-java-sdk-dynamodb) end of support",
+      "summary": "AWS SDK for Java 1.x gives 2025-12-31 as the end of support date for AWS SDK for Java 1.x (aws-java-sdk-dynamodb).",
+      "severity": "high",
+      "replacement": "AWS SDK for Java 2.x",
+      "deadline": "2025-12-31",
+      "sources": [
+        {
+          "title": "AWS SDK for Java 1.x",
+          "url": "https://raw.githubusercontent.com/aws/aws-sdk-java/master/README.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ea47bf02b1ef710e244baec7d60f9a83e3b25302/importer-evidence/vendor-feeds/2026-12-20/e6b091b86fe19238ec307be8c427c04a567c550de989ba7262277efa71aea8ed-1658cf5ce8562f3c39ddf928721bc3015932f7e875e853d6dbc7c0e69c97d779",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@34",
+        "method": "imported",
+        "importer": "platform-aws-java",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:github/aws/aws-sdk-java-v2",
+          "name": "AWS SDK for Java 2.x",
+          "kind": "successor"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The provider publishes the lifecycle and migration notice for this product."
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.aws-java-sdk-ec2.end-of-support-1",
+      "ecosystem": "java",
+      "purl": "pkg:maven/com.amazonaws/aws-java-sdk-ec2",
+      "vers": "vers:maven/>=1.0.0|<2.0.0",
+      "event": "end-of-support",
+      "title": "AWS SDK for Java 1.x (aws-java-sdk-ec2) end of support",
+      "summary": "AWS SDK for Java 1.x gives 2025-12-31 as the end of support date for AWS SDK for Java 1.x (aws-java-sdk-ec2).",
+      "severity": "high",
+      "replacement": "AWS SDK for Java 2.x",
+      "deadline": "2025-12-31",
+      "sources": [
+        {
+          "title": "AWS SDK for Java 1.x",
+          "url": "https://raw.githubusercontent.com/aws/aws-sdk-java/master/README.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ea47bf02b1ef710e244baec7d60f9a83e3b25302/importer-evidence/vendor-feeds/2026-12-20/e6b091b86fe19238ec307be8c427c04a567c550de989ba7262277efa71aea8ed-1658cf5ce8562f3c39ddf928721bc3015932f7e875e853d6dbc7c0e69c97d779",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@34",
+        "method": "imported",
+        "importer": "platform-aws-java",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:github/aws/aws-sdk-java-v2",
+          "name": "AWS SDK for Java 2.x",
+          "kind": "successor"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The provider publishes the lifecycle and migration notice for this product."
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.aws-java-sdk-s3.end-of-support-1",
+      "ecosystem": "java",
+      "purl": "pkg:maven/com.amazonaws/aws-java-sdk-s3",
+      "vers": "vers:maven/>=1.0.0|<2.0.0",
+      "event": "end-of-support",
+      "title": "AWS SDK for Java 1.x (aws-java-sdk-s3) end of support",
+      "summary": "AWS SDK for Java 1.x gives 2025-12-31 as the end of support date for AWS SDK for Java 1.x (aws-java-sdk-s3).",
+      "severity": "high",
+      "replacement": "AWS SDK for Java 2.x",
+      "deadline": "2025-12-31",
+      "sources": [
+        {
+          "title": "AWS SDK for Java 1.x",
+          "url": "https://raw.githubusercontent.com/aws/aws-sdk-java/master/README.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ea47bf02b1ef710e244baec7d60f9a83e3b25302/importer-evidence/vendor-feeds/2026-12-20/e6b091b86fe19238ec307be8c427c04a567c550de989ba7262277efa71aea8ed-1658cf5ce8562f3c39ddf928721bc3015932f7e875e853d6dbc7c0e69c97d779",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@34",
+        "method": "imported",
+        "importer": "platform-aws-java",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:github/aws/aws-sdk-java-v2",
+          "name": "AWS SDK for Java 2.x",
+          "kind": "successor"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The provider publishes the lifecycle and migration notice for this product."
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.aws-java-sdk.end-of-support-1",
+      "ecosystem": "java",
+      "purl": "pkg:maven/com.amazonaws/aws-java-sdk",
+      "vers": "vers:maven/>=1.0.0|<2.0.0",
+      "event": "end-of-support",
+      "title": "AWS SDK for Java 1.x (aws-java-sdk) end of support",
+      "summary": "AWS SDK for Java 1.x gives 2025-12-31 as the end of support date for AWS SDK for Java 1.x (aws-java-sdk).",
+      "severity": "high",
+      "replacement": "AWS SDK for Java 2.x",
+      "deadline": "2025-12-31",
+      "sources": [
+        {
+          "title": "AWS SDK for Java 1.x",
+          "url": "https://raw.githubusercontent.com/aws/aws-sdk-java/master/README.md",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ea47bf02b1ef710e244baec7d60f9a83e3b25302/importer-evidence/vendor-feeds/2026-12-20/e6b091b86fe19238ec307be8c427c04a567c550de989ba7262277efa71aea8ed-1658cf5ce8562f3c39ddf928721bc3015932f7e875e853d6dbc7c0e69c97d779",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@34",
+        "method": "imported",
+        "importer": "platform-aws-java",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:github/aws/aws-sdk-java-v2",
+          "name": "AWS SDK for Java 2.x",
+          "kind": "successor"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The provider publishes the lifecycle and migration notice for this product."
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "java.azure-servicebus.end-of-support",
+      "ecosystem": "java",
+      "purl": "pkg:maven/com.microsoft.azure/azure-servicebus",
+      "vers": "vers:maven/*",
+      "event": "end-of-support",
+      "title": "Azure Service Bus for Java (com.microsoft.azure) end of support",
+      "summary": "Microsoft Service Bus library retirement gives 2026-09-30 as the end of support date for Azure Service Bus for Java (com.microsoft.azure).",
+      "severity": "high",
+      "replacement": "com.azure:azure-messaging-servicebus",
+      "deadline": "2026-09-30",
+      "sources": [
+        {
+          "title": "Microsoft Service Bus library retirement",
+          "url": "https://learn.microsoft.com/en-us/azure/service-bus-messaging/service-bus-amqp-dotnet",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ea47bf02b1ef710e244baec7d60f9a83e3b25302/importer-evidence/vendor-feeds/2026-12-20/94e80343276a8de2ef3281510ca9163356b2dbf4d97a6f53cbb63614725b43d6-57f5c8046b70eb90a9d2bb3230c72e9ae1f86281153c4bdad468e09182c6d225",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@34",
+        "method": "imported",
+        "importer": "platform-azure-servicebus",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "date-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates@34" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-20", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:maven/com.azure/azure-messaging-servicebus",
+          "name": "com.azure:azure-messaging-servicebus",
+          "kind": "successor"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The provider publishes the lifecycle and migration notice for this product."
+      },
+      "confidence": "confirmed"
     }
   ],
   "unmaintained": [

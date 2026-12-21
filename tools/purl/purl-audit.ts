@@ -58,6 +58,8 @@ const managedServices: ReadonlySet<string> = new Set([
   "azure-database-postgresql",
   "azure-functions",
   "azure-kubernetes-service",
+  "github-rest-api",
+  "google-ad-manager-soap-api",
   "google-appengine-runtime",
   "google-cloud-functions-runtime",
   "google-cloud-sql-mysql",

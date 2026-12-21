@@ -23,6 +23,7 @@ import {
 } from "../../importers/distro-packages.js";
 import { vendorPageDrafts, vendorPageImporters, vendorPages } from "../../importers/vendor-page.js";
 import { frameworkForImporter, frameworkImporters, frameworkRules } from "../../importers/frameworks.js";
+import { platformDrafts, platformImporters, platforms } from "../../importers/platform-sunsets.js";
 import { modelDrafts, modelImporters, modelSources, type ModelProvider } from "../../importers/ai-models.js";
 import type { DraftRule } from "../../importers/types.js";
 import { osReleaseDrafts, osReleaseUrl } from "../../importers/os-releases.js";
@@ -37,17 +38,16 @@ import {
 import { devToolDrafts, isDevToolSource } from "../../importers/dev-tools.js";
 import type { Capture } from "./claim.js";
 
-export const vendorFeeds = new Set([
-  "distro-packages",
-  ...[...distroImporters, ...vendorPageImporters, ...frameworkImporters, ...modelImporters, ...serverImporters].map(
-    ({ id }) => id,
-  ),
-]);
-const vendorUrls = new Set(
-  [...distroImporters, ...vendorPageImporters, ...frameworkImporters, ...modelImporters, ...serverImporters].flatMap(
-    ({ sources }) => sources.map(({ url }) => url),
-  ),
-);
+const feeds = [
+  ...distroImporters,
+  ...vendorPageImporters,
+  ...frameworkImporters,
+  ...modelImporters,
+  ...platformImporters,
+  ...serverImporters,
+];
+export const vendorFeeds = new Set(["distro-packages", ...feeds.map(({ id }) => id)]);
+const vendorUrls = new Set(feeds.flatMap(({ sources }) => sources.map(({ url }) => url)));
 
 export function vendorArchiveName(url: string, digest: string) {
   return `${createHash("sha256").update(url).digest("hex")}-${digest}`;
@@ -286,6 +286,21 @@ export function serverVendorSuccessor(
 }
 
 export function vendorFeedClaim(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capture>) {
+  const importer = rule.provenance.importer;
+  if (importer && Object.hasOwn(platforms, importer)) {
+    const feed = platforms[importer]!;
+    const capture = citedVendorArchive(rule, feed.source.url, captures);
+    if (!capture || rule.ecosystem !== feed.ecosystem) return;
+    const draft = platformDrafts(feed, capture.body, capture.at).rules.find((d) => d.id === rule.id);
+    if (
+      draft &&
+      sameClaim(rule, draft) &&
+      rule.replacement === draft.replacement &&
+      isDeepStrictEqual(rule.replacements, draft.replacements)
+    )
+      return { authoritative: true, location: capture.url, date: true };
+    return;
+  }
   if (serverImporters.some(({ id }) => id === rule.provenance.importer)) {
     try {
       return serverClaim(rule, captures);

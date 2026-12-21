@@ -150,6 +150,12 @@ History also covers products whose maintainers publish releases without a line r
 | `nodejs-schedule` | `nodejs` | The Node.js Release Working Group's `schedule.json`: one `end-of-life` rule per release line from v18 whose end date has passed. | none |
 | `php-1` | `php` | The PHP release-branch JSON (`/releases/branches.php`), the machine-readable form of the [supported versions](https://www.php.net/supported-versions.php) / eol tables: one `end-of-life` rule per branch from 7.0 whose security-support end date has passed. Older lines are noted and skipped. Replacement is the lowest branch still in active support (`state: stable`), not security-only. | none |
 | `php-2` | `php` | [Packagist list](https://packagist.org/apidoc#list-packages) with a floor of 100,000 lifetime downloads. Composer metadata confirms each `deprecated` draft. | Full abandonment list in the weekly scan |
+| `platform-ad-manager` | `infrastructure` | The Ad Manager SOAP API deprecation and sunset schedule: one `scheduled-end-of-life` rule per reviewed `v2026xx` row with its sunset day. | none |
+| `platform-aws-java` | `java` | The AWS SDK for Java 1.x README: one `end-of-support` rule per reviewed 1.x Maven artifact (`aws-java-sdk`, its BOM and four service artifacts). | none |
+| `platform-aws-js` | `npm` | The AWS SDK for JavaScript v2 README: the 2.x end-of-support day and the v3 successor. | none |
+| `platform-azure-servicebus` | `java` | The Microsoft Service Bus library retirement notice: the retirement day for `com.microsoft.azure:azure-servicebus` and its `com.azure` successor. | none |
+| `platform-github-rest` | `infrastructure` | The GitHub REST API version table: the end-of-support day for the `2022-11-28` selector and the `2026-03-10` replacement. | none |
+| `platform-google-genai` | `npm` | The Gemini API libraries notice: the deprecation day for `@google/generativeai` and the `@google/genai` successor. | none |
 | `python-release-cycle` | `python` | `peps.python.org/api/release-cycle.json`: the single "Python X.Y and older" runtime rule the Python detector reads. | none |
 | `models-anthropic-api` | `ai-models` | Claude API deprecation history and named model aliases. | [Model inventory](../metrics/coverage/ai-models.json) |
 | `models-aws-bedrock` | `ai-models` | Bedrock EOL notices for named model IDs in published AWS Regions. | [Model inventory](../metrics/coverage/ai-models.json) |

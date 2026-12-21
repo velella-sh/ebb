@@ -1,0 +1,463 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "infrastructure",
+  "rules": [
+    {
+      "id": "infrastructure.github-rest-api.2022-11-28",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/github-rest-api",
+      "vers": "vers:lexicographic/2022-11-28",
+      "event": "scheduled-end-of-life",
+      "title": "GitHub REST API 2022-11-28 end of support",
+      "summary": "GitHub REST API versions gives 2028-03-10 as the end of support date for GitHub REST API 2022-11-28.",
+      "severity": "low",
+      "replacement": "GitHub REST API 2026-03-10",
+      "deadline": "2028-03-10",
+      "sources": [
+        {
+          "title": "GitHub REST API versions",
+          "url": "https://docs.github.com/en/rest/about-the-rest-api/api-versions",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ea47bf02b1ef710e244baec7d60f9a83e3b25302/importer-evidence/vendor-feeds/2026-12-20/11e621e65cbb65a5a1a1365618b01c78b30378ce86591fd1bfa4440e898cbf41-230161f91db36047094d3f177e653db3eb47b53270aade12725637abe57ed4c8",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@34",
+        "method": "imported",
+        "importer": "platform-github-rest",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/github-rest-api",
+          "name": "GitHub REST API 2026-03-10",
+          "kind": "upgrade",
+          "vers": "vers:lexicographic/2026-03-10"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The provider publishes the lifecycle and migration notice for this product."
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.google-ad-manager-soap.v202602",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/google-ad-manager-soap-api",
+      "vers": "vers:lexicographic/v202602",
+      "event": "scheduled-end-of-life",
+      "title": "Google Ad Manager SOAP API v202602 end of support",
+      "summary": "Google Ad Manager SOAP API deprecation schedule gives 2027-03-01 as the end of support date for Google Ad Manager SOAP API v202602.",
+      "severity": "low",
+      "replacement": "Google Ad Manager API",
+      "deadline": "2027-03-01",
+      "sources": [
+        {
+          "title": "Google Ad Manager SOAP API deprecation schedule",
+          "url": "https://developers.google.com/ad-manager/api/soap/deprecation",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ea47bf02b1ef710e244baec7d60f9a83e3b25302/importer-evidence/vendor-feeds/2026-12-20/e177755f336549125e62c1b40884e7f5c92904ce893d7af769e1466e5ded871b-f3efa3ff7154529b850bf11090043d00c8fbd9eec70f24475c3f1bd4d5fff8e8",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@34",
+        "method": "imported",
+        "importer": "platform-ad-manager",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-ad-manager-api",
+          "name": "Google Ad Manager API",
+          "kind": "successor"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The provider publishes the lifecycle and migration notice for this product."
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.google-ad-manager-soap.v202605",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/google-ad-manager-soap-api",
+      "vers": "vers:lexicographic/v202605",
+      "event": "scheduled-end-of-life",
+      "title": "Google Ad Manager SOAP API v202605 end of support",
+      "summary": "Google Ad Manager SOAP API deprecation schedule gives 2027-06-01 as the end of support date for Google Ad Manager SOAP API v202605.",
+      "severity": "low",
+      "replacement": "Google Ad Manager API",
+      "deadline": "2027-06-01",
+      "sources": [
+        {
+          "title": "Google Ad Manager SOAP API deprecation schedule",
+          "url": "https://developers.google.com/ad-manager/api/soap/deprecation",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ea47bf02b1ef710e244baec7d60f9a83e3b25302/importer-evidence/vendor-feeds/2026-12-20/e177755f336549125e62c1b40884e7f5c92904ce893d7af769e1466e5ded871b-f3efa3ff7154529b850bf11090043d00c8fbd9eec70f24475c3f1bd4d5fff8e8",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@34",
+        "method": "imported",
+        "importer": "platform-ad-manager",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-ad-manager-api",
+          "name": "Google Ad Manager API",
+          "kind": "successor"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The provider publishes the lifecycle and migration notice for this product."
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "infrastructure.google-ad-manager-soap.v202608",
+      "ecosystem": "infrastructure",
+      "purl": "pkg:generic/google-ad-manager-soap-api",
+      "vers": "vers:lexicographic/v202608",
+      "event": "scheduled-end-of-life",
+      "title": "Google Ad Manager SOAP API v202608 end of support",
+      "summary": "Google Ad Manager SOAP API deprecation schedule gives 2028-03-01 as the end of support date for Google Ad Manager SOAP API v202608.",
+      "severity": "low",
+      "replacement": "Google Ad Manager API",
+      "deadline": "2028-03-01",
+      "sources": [
+        {
+          "title": "Google Ad Manager SOAP API deprecation schedule",
+          "url": "https://developers.google.com/ad-manager/api/soap/deprecation",
+          "accessedAt": "2026-12-20",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/ea47bf02b1ef710e244baec7d60f9a83e3b25302/importer-evidence/vendor-feeds/2026-12-20/e177755f336549125e62c1b40884e7f5c92904ce893d7af769e1466e5ded871b-f3efa3ff7154529b850bf11090043d00c8fbd9eec70f24475c3f1bd4d5fff8e8",
+          "archivedAt": "2026-12-20"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-20",
+        "reviewedAt": "2026-12-20",
+        "reviewer": "ebb-gates@34",
+        "method": "imported",
+        "importer": "platform-ad-manager",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "replacements": [
+        {
+          "purl": "pkg:generic/google-ad-manager-api",
+          "name": "Google Ad Manager API",
+          "kind": "successor"
+        }
+      ],
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "The provider publishes the lifecycle and migration notice for this product."
+      },
+      "confidence": "confirmed"
+    }
+  ]
+}

@@ -929,6 +929,36 @@
       "purl": "pkg:generic/envoy",
       "version": "1.41.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:generic/github-rest-api",
+      "version": "2022-11-28",
+      "rules": ["infrastructure.github-rest-api.2022-11-28"]
+    },
+    {
+      "purl": "pkg:generic/github-rest-api",
+      "version": "2026-03-10",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/google-ad-manager-soap-api",
+      "version": "v202602",
+      "rules": ["infrastructure.google-ad-manager-soap.v202602"]
+    },
+    {
+      "purl": "pkg:generic/google-ad-manager-soap-api",
+      "version": "v202602-preview",
+      "rules": []
+    },
+    {
+      "purl": "pkg:generic/google-ad-manager-soap-api",
+      "version": "v202605",
+      "rules": ["infrastructure.google-ad-manager-soap.v202605"]
+    },
+    {
+      "purl": "pkg:generic/google-ad-manager-soap-api",
+      "version": "v202608",
+      "rules": ["infrastructure.google-ad-manager-soap.v202608"]
     }
   ]
 }

@@ -2581,6 +2581,17 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/platform-sunsets.ts",
+      "callers": [
+        "tests/importers/platform-sunsets.test.ts",
+        "tools/importers/manifest.ts",
+        "tools/rule-checks/machine/vendor-feed.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/pypi-audit.ts",
       "callers": [
         "docs/IMPORTERS.md",
