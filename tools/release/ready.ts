@@ -86,6 +86,7 @@ const checks = new Map([
   ["0.2.8", 2499],
   ["0.2.9", 2556],
   ["0.2.10", 2608],
+  ["0.3.0", 2648],
 ]);
 const coverageRoadmap = [2516, 2517, 2518, 2519, 2520, 2521, 2522, 2523, 2524, 2525];
 const sunsetRoadmap = [2568, 2569, 2570, 2571, 2572, 2573, 2574, 2575, 2576, 2577];
@@ -106,6 +107,7 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
   const depth = input.version === "0.2.8";
   const coverage = input.version === "0.2.9";
   const sunsets = input.version === "0.2.10";
+  const evidenceResolution = input.version === "0.3.0";
   const issue = checks.get(input.version);
   const candidate = issue !== undefined;
   if (candidate && milestone?.state === "open" && milestone.openIssues === 1 && milestone.onlyReleaseCheck) {
@@ -241,11 +243,13 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
   if (candidate || input.version === "0.2.11") {
     const required = previous
       ? Array.from({ length: 10 }, (_, i) => 2295 + i)
-      : [
-          ...outsideCases.keys(),
-          ...(current ? roadmap : depth ? depthRoadmap : coverage ? coverageRoadmap : sunsets ? sunsetRoadmap : []),
-          ...(candidate ? [2296] : []),
-        ];
+      : evidenceResolution
+        ? [2610]
+        : [
+            ...outsideCases.keys(),
+            ...(current ? roadmap : depth ? depthRoadmap : coverage ? coverageRoadmap : sunsets ? sunsetRoadmap : []),
+            ...(candidate ? [2296] : []),
+          ];
     const pending = required.filter((id) => {
       const row = epics.find((e) => e.epic === id);
       const followUp = outsideCases.get(id);
@@ -257,17 +261,19 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
       ok: !pending.length,
       detail: pending.length
         ? "Pending epics " + pending.join(", ")
-        : sunsets
-          ? "Ten cases and main CI required. Three approved deferrals to 0.2.11."
-          : coverage
-            ? "Ten cases and main CI required. Three approved deferrals to 0.2.10."
-            : depth
-              ? "Nine cases and main CI required. Three approved deferrals to 0.2.9."
-              : current
-                ? "Ten cases and main CI required. Three approved deferrals to 0.2.8."
-                : previous
-                  ? "Seven cases required. Three approved deferrals to 0.2.7."
-                  : "All three deferred cases are available.",
+        : evidenceResolution
+          ? "Evidence resolution acceptance and main CI required."
+          : sunsets
+            ? "Ten cases and main CI required. Three approved deferrals to 0.2.11."
+            : coverage
+              ? "Ten cases and main CI required. Three approved deferrals to 0.2.10."
+              : depth
+                ? "Nine cases and main CI required. Three approved deferrals to 0.2.9."
+                : current
+                  ? "Ten cases and main CI required. Three approved deferrals to 0.2.8."
+                  : previous
+                    ? "Seven cases required. Three approved deferrals to 0.2.7."
+                    : "All three deferred cases are available.",
     });
   }
   return { ready: conditions.every((c) => c.ok), version: input.version, conditions, epics };
@@ -311,6 +317,7 @@ export function collect(now: number, milestoneTitle: string, repository: string)
     if (version === "0.2.8") return depthRoadmap.includes(k.epic) || outsideCases.has(k.epic) || k.epic === 2296;
     if (version === "0.2.9") return coverageRoadmap.includes(k.epic) || outsideCases.has(k.epic) || k.epic === 2296;
     if (version === "0.2.10") return sunsetRoadmap.includes(k.epic) || outsideCases.has(k.epic) || k.epic === 2296;
+    if (version === "0.3.0") return k.epic === 2610;
     if (outsideCases.has(k.epic)) return version === "0.2.11";
     return k.epic < 2295 || k.epic === 2298 || k.epic === 2299;
   });
@@ -459,7 +466,9 @@ function checkEvidence(key: string, repository: string) {
       "databaseId",
     ) as { databaseId: number }[];
   const id = runs("ci.yml")[0]?.databaseId;
-  const requireSite = ["0.2.8", "0.2.9", "0.2.10"].includes(JSON.parse(readFileSync("package.json", "utf8")).version);
+  const requireSite = ["0.2.8", "0.2.9", "0.2.10", "0.3.0"].includes(
+    JSON.parse(readFileSync("package.json", "utf8")).version,
+  );
   const site = requireSite ? runs("deploy-site.yml")[0]?.databaseId : undefined;
   if (requireSite && !site) throw Error("No successful site and API deployment for " + commit);
   if (!id) throw Error("No successful main CI run for " + commit);

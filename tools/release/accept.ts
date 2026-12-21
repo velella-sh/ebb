@@ -121,14 +121,17 @@ function main(args: string[]): void {
     });
   }
   if (
-    (report.version === "0.2.8" || report.version === "0.2.9" || report.version === "0.2.10") &&
+    (report.version === "0.2.8" ||
+      report.version === "0.2.9" ||
+      report.version === "0.2.10" ||
+      report.version === "0.3.0") &&
     results.every((r) => r.ok)
   ) {
     const api = spawnRunner(["node", "dist/tools/static-api/smoke.js"], {});
     results.push({ key: "static-api", ok: api.status === 0, detail: api.output.trim() });
     if (report.version === "0.2.10") results.push(...checkPublicPages((cmd) => spawnRunner(cmd, {})));
     const pages: [string, string[]][] =
-      report.version === "0.2.10"
+      report.version === "0.3.0" || report.version === "0.2.10"
         ? []
         : report.version === "0.2.9"
           ? [

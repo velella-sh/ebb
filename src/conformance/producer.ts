@@ -102,12 +102,21 @@ export async function producerIssues(document: unknown, asOf: string): Promise<P
 
 export async function checkProducer(document: unknown, asOf: string): Promise<string[]> {
   const format = (document as { schemaVersion?: unknown } | null)?.schemaVersion;
-  if (format === "ebb.compat.v1" || format === "ebb.image-variants.v1") {
-    const { validateCompatibility, validateImageVariants } = await standaloneValidators();
-    const compatibility = format === "ebb.compat.v1";
-    const validate = compatibility ? validateCompatibility : validateImageVariants;
+  if (format === "ebb.compat.v1" || format === "ebb.image-variants.v1" || format === "ebb.evidence-resolution.v1") {
+    const { validateCompatibility, validateImageVariants, validateEvidenceResolution } = await standaloneValidators();
+    const validate =
+      format === "ebb.compat.v1"
+        ? validateCompatibility
+        : format === "ebb.image-variants.v1"
+          ? validateImageVariants
+          : validateEvidenceResolution;
     if (validate(document)) return [];
-    const id = compatibility ? "ELF-COMPONENT-02" : "ELF-COMPONENT-04";
+    const id =
+      format === "ebb.compat.v1"
+        ? "ELF-COMPONENT-02"
+        : format === "ebb.image-variants.v1"
+          ? "ELF-COMPONENT-04"
+          : "ELF-COMPONENT-01";
     return (validate.errors ?? []).map(
       (error) => `${id} ${errorPointer(error) || "/"}: ${error.message ?? error.keyword}`,
     );

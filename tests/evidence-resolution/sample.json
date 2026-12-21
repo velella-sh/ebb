@@ -1,0 +1,57 @@
+{
+  "cases": [
+    {
+      "id": "django-5.2.8-python-3.14",
+      "source": "django-install-faq",
+      "subject": "pkg:pypi/django",
+      "version": "5.2.8",
+      "runtime": "pkg:generic/python",
+      "runtimeVersion": "3.14",
+      "expected": "supported"
+    },
+    {
+      "id": "django-5.2.7-python-3.14",
+      "source": "django-install-faq",
+      "subject": "pkg:pypi/django",
+      "version": "5.2.7",
+      "runtime": "pkg:generic/python",
+      "runtimeVersion": "3.14",
+      "expected": "not-supported"
+    },
+    {
+      "id": "django-5.2.8-python-3.15-rc",
+      "source": "django-install-faq",
+      "subject": "pkg:pypi/django",
+      "version": "5.2.8",
+      "runtime": "pkg:generic/python",
+      "runtimeVersion": "3.15.0rc1",
+      "expected": "unknown"
+    },
+    {
+      "id": "django-5.2.8-python-3.13",
+      "source": "django-install-faq",
+      "subject": "pkg:pypi/django",
+      "version": "5.2.8",
+      "runtime": "pkg:generic/python",
+      "runtimeVersion": "3.13"
+    },
+    {
+      "id": "django-3.2.25-python-3.14",
+      "source": "django-pypi-declared",
+      "subject": "pkg:pypi/django",
+      "version": "3.2.25",
+      "runtime": "pkg:generic/python",
+      "runtimeVersion": "3.14",
+      "expected": "unknown"
+    },
+    {
+      "id": "next-12-node-16.20",
+      "source": "npm-engines",
+      "subject": "pkg:npm/next",
+      "version": "12.0.0",
+      "runtime": "pkg:generic/nodejs",
+      "runtimeVersion": "16.20.0",
+      "expected": "unknown"
+    }
+  ]
+}

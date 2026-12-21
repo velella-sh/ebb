@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { bumpManifests, nextPatch, releaseNotes } from "../../tools/release/prepare.js";
+import { bumpManifests, nextPatch, nextRelease, releaseNotes } from "../../tools/release/prepare.js";
 
 const manifests = {
   "package.json": JSON.stringify({ name: "x", version: "0.2.4" }),
@@ -11,8 +11,28 @@ const manifests = {
 test("bumps exactly 0.0.1", () => {
   assert.equal(nextPatch("0.2.4"), "0.2.5");
   assert.equal(nextPatch("0.2.9"), "0.2.10");
-  assert.throws(() => nextPatch("0.3.0-rc.1"));
+  assert.equal(nextRelease("0.2.10"), "0.3.0");
+  assert.equal(nextRelease("0.3.0"), "0.3.1");
+  assert.throws(() => nextRelease("0.3.0-rc.1"));
   assert.throws(() => bumpManifests(manifests, "0.2.4", "0.3.0"), /more than 0\.0\.1/);
+  assert.throws(
+    () => bumpManifests({ ...manifests, "package.json": '{"version":"0.2.10"}' }, "0.2.10", "0.2.11"),
+    /more than 0\.0\.1/,
+  );
+  assert.equal(
+    JSON.parse(
+      bumpManifests(
+        {
+          "package.json": '{"version":"0.2.10"}',
+          "jsr.json": '{"version":"0.2.10"}',
+          "server.json": '{"version":"0.2.10","packages":[{"registryType":"npm","version":"0.2.10"}]}',
+        },
+        "0.2.10",
+        "0.3.0",
+      )["package.json"],
+    ).version,
+    "0.3.0",
+  );
 });
 
 test("updates all three manifests and the server package entry", () => {

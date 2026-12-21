@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 import { parse } from "yaml";
+import { nextRelease } from "../../tools/release/prepare.js";
 
 const load = async (name: string) => parse(await readFile(`.github/workflows/${name}.yml`, "utf8"));
 
@@ -89,10 +90,10 @@ test("closing the shipped milestone skips readiness, upload and the next version
   const dir = await mkdtemp(join(tmpdir(), "ebb-milestone-"));
   t.after(() => rm(dir, { recursive: true, force: true }));
   const current = JSON.parse(await readFile("package.json", "utf8")).version;
-  const [major, minor, patch] = current.split(".");
   for (const [milestone, eligible] of [
     [`v${current}`, false],
-    [`v${major}.${minor}.${Number(patch) + 1}`, true],
+    [`v${current.replace(/^0\.2\.10$/, "0.2.11")}`, false],
+    [`v${nextRelease(current)}`, true],
   ] as const) {
     const output = join(dir, milestone);
     execFileSync("bash", ["-eo", "pipefail", "-c", next.run], {

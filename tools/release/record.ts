@@ -36,7 +36,8 @@ export function withEntry(entries: unknown[], snapshot: object, evidence: Releas
       ...(evidence.version === "0.2.7" ||
       evidence.version === "0.2.8" ||
       evidence.version === "0.2.9" ||
-      evidence.version === "0.2.10"
+      evidence.version === "0.2.10" ||
+      evidence.version === "0.3.0"
         ? evidence
         : {}),
       version: evidence.version,
@@ -118,7 +119,7 @@ async function main(args: string[]): Promise<void> {
     ],
     recordedAt: new Date().toISOString(),
   };
-  if (["0.2.6", "0.2.7", "0.2.8", "0.2.9", "0.2.10"].includes(version)) {
+  if (["0.2.6", "0.2.7", "0.2.8", "0.2.9", "0.2.10", "0.3.0"].includes(version)) {
     const directory = process.env.EBB_VERIFICATION_DIR;
     const dangerousWorkflow = score?.checks.find((c) => c.name === "Dangerous-Workflow")?.score;
     if (!score || score.score < 7 || dangerousWorkflow !== 10) throw Error("Missing passing post-release Scorecard");
@@ -129,7 +130,7 @@ async function main(args: string[]): Promise<void> {
     const ci = JSON.parse(verification.acceptance.find((r: { key: string }) => r.key === "tests-tidy-6").detail);
     if (!verification.ok || !readiness.ready || readiness.version !== version || ci.mainCI.commit !== commit)
       throw Error("Release verification does not match tag");
-    if (["0.2.7", "0.2.8", "0.2.9", "0.2.10"].includes(version)) {
+    if (["0.2.7", "0.2.8", "0.2.9", "0.2.10", "0.3.0"].includes(version)) {
       const candidate = load("candidate");
       const readers = load("readers");
       for (const report of [candidate, { ...verification, readers }]) {

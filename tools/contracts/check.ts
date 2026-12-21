@@ -1,4 +1,4 @@
-import { nextPatch } from "../release/prepare.js";
+import { nextRelease } from "../release/prepare.js";
 import { readFileSync } from "node:fs";
 import { compareStrictSemver } from "../../src/vers/semver.js";
 import { git } from "../schema-evolution/baseline.js";
@@ -14,7 +14,7 @@ const releases = publishedTags
   .filter((tag) => /^v\d+\.\d+\.\d+$/u.test(tag) && ancestors.has(tag))
   .map((tag) => tag.slice(1))
   .sort((a, b) => compareStrictSemver(b, a));
-const target = process.argv[2] !== "--release" && releases[0] === version ? nextPatch(version) : version;
+const target = process.argv[2] !== "--release" && releases[0] === version ? nextRelease(version) : version;
 console.log("Public contract target: " + target);
 const previous = releases.find((release) => compareStrictSemver(release, version) < 0);
 const ref = process.argv[2] === "--release" ? previous && `refs/tags/v${previous}` : process.argv[2];

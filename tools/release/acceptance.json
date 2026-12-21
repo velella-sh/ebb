@@ -329,9 +329,15 @@
       ]
     },
     {
+<<<<<<< HEAD
       "key": "incremental-data-updates-9",
       "epic": 2638,
       "run": ["node", "--test", "dist/tests/packed-incremental-data-updates.test.js"]
+=======
+      "key": "evidence-resolution-9",
+      "epic": 2610,
+      "run": ["node", "--test", "dist/tests/packed-evidence-resolution.test.js"]
+>>>>>>> 83d770716 (Resolve lifecycle evidence and allow 0.3.0 release transition (#2610))
     }
   ]
 }

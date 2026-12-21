@@ -65,7 +65,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           version="${{ steps.tag.outputs.version }}"
-          node dist/tools/release/ready.js "v$version" "$RUNNER_TEMP/readiness.md" || [[ "$version" != 0.2.[6789] && "$version" != 0.2.10 ]]
+          node dist/tools/release/ready.js "v$version" "$RUNNER_TEMP/readiness.md" || [[ "$version" != 0.2.[6789] && "$version" != 0.2.10 && "$version" != 0.3.0 ]]
       - name: Check the public deprecation notice and rule specification
         if: steps.tag.outputs.version == '0.2.6'
         run: |
@@ -75,7 +75,7 @@ jobs:
           curl -fsSL https://velella.sh/ebb/spec/rule/ -o "$RUNNER_TEMP/rule.html"
           grep -Fq 'structured replacement' "$RUNNER_TEMP/rule.html"
       - name: Check public pages and download the released archives
-        if: (steps.tag.outputs.version == '0.2.7' || steps.tag.outputs.version == '0.2.8' || steps.tag.outputs.version == '0.2.9' || steps.tag.outputs.version == '0.2.10')
+        if: (steps.tag.outputs.version == '0.2.7' || steps.tag.outputs.version == '0.2.8' || steps.tag.outputs.version == '0.2.9' || steps.tag.outputs.version == '0.2.10' || steps.tag.outputs.version == '0.3.0')
         env:
           GH_TOKEN: ${{ github.token }}
           VERSION: ${{ steps.tag.outputs.version }}
@@ -90,7 +90,7 @@ jobs:
             --pattern "ebb-conformance-$VERSION.tar.gz*" --pattern "velella-ebb-$VERSION.tgz" --pattern "candidate-v$VERSION.json"
           cp "$RUNNER_TEMP/conformance-release/candidate-v$VERSION.json" "$RUNNER_TEMP/candidate.json"
       - name: Replay published conformance with three readers
-        if: (steps.tag.outputs.version == '0.2.7' || steps.tag.outputs.version == '0.2.8' || steps.tag.outputs.version == '0.2.9' || steps.tag.outputs.version == '0.2.10')
+        if: (steps.tag.outputs.version == '0.2.7' || steps.tag.outputs.version == '0.2.8' || steps.tag.outputs.version == '0.2.9' || steps.tag.outputs.version == '0.2.10' || steps.tag.outputs.version == '0.3.0')
         uses: ./.github/actions/release-readers
         with:
           directory: ${{ runner.temp }}/conformance-release
@@ -175,17 +175,17 @@ jobs:
         run: |
           tarball="velella-ebb-$VERSION.tgz"
           data_tag=$(gh release list --repo "$GITHUB_REPOSITORY" --exclude-drafts --limit 50 --json tagName --jq '[.[].tagName | select(startswith("data-v"))] | first')
-          if [[ "$VERSION" == 0.2.[89] || "$VERSION" == 0.2.10 ]]; then
+          if [[ "$VERSION" == 0.2.[89] || "$VERSION" == 0.2.10 || "$VERSION" == 0.3.0 ]]; then
             data_tag=$(jq -er '.dataTag | select(startswith("data-v"))' "$RUNNER_TEMP/verified/candidate.json")
           fi
           test -n "$data_tag"
-          if [[ "$VERSION" == 0.2.[6789] || "$VERSION" == 0.2.10 ]]; then
+          if [[ "$VERSION" == 0.2.[6789] || "$VERSION" == 0.2.10 || "$VERSION" == 0.3.0 ]]; then
             node --test dist/tests/tools-layout.test.js
             echo 'Tools and metrics layout: npm run check (metrics/tools/inventory.json)' >> "$GITHUB_STEP_SUMMARY"
             test -s metrics/tests/after-tidy.json
             echo 'Test consolidation: metrics/tests/after-tidy.json' >> "$GITHUB_STEP_SUMMARY"
           fi
-          if [[ "$VERSION" == 0.2.5 || "$VERSION" == 0.2.[6789] || "$VERSION" == 0.2.10 ]]; then
+          if [[ "$VERSION" == 0.2.5 || "$VERSION" == 0.2.[6789] || "$VERSION" == 0.2.10 || "$VERSION" == 0.3.0 ]]; then
             node dist/tools/scorecard/release-signatures.js verify-provenance "$GITHUB_REPOSITORY" "$TAG"
             node dist/tools/scorecard/release-signatures.js verify-provenance "$GITHUB_REPOSITORY" "$data_tag"
             published_at=$(gh release view "$TAG" --repo "$GITHUB_REPOSITORY" --json publishedAt --jq .publishedAt)
@@ -196,7 +196,7 @@ jobs:
           fi
           gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern "$tarball" --dir "$RUNNER_TEMP"
           mkdir "$RUNNER_TEMP/release-evidence"
-          if [[ "$VERSION" == 0.2.[6789] || "$VERSION" == 0.2.10 ]]; then
+          if [[ "$VERSION" == 0.2.[6789] || "$VERSION" == 0.2.10 || "$VERSION" == 0.3.0 ]]; then
             test -s "metrics/scorecard/after-$VERSION.json"
             jq -e '.score >= 7 and any(.checks[]; .name == "Dangerous-Workflow" and .score == 10)' "metrics/scorecard/after-$VERSION.json"
             export EBB_VERIFICATION_DIR="$RUNNER_TEMP/verified"
@@ -260,6 +260,7 @@ jobs:
             0.2.8) milestone=16; issue=2499 ;;
             0.2.9) milestone=17; issue=2556 ;;
             0.2.10) milestone=18; issue=2608 ;;
+          0.3.0) milestone=19; issue=2648 ;;
             *) exit 1 ;;
           esac
           gh api "$repo/milestones/$milestone" | jq -e --arg title "v$version" '.title == $title'

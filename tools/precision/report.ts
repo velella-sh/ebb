@@ -1,4 +1,5 @@
 import { metric } from "../metrics/header.js";
+import { createCompatibilityReader, resolveEvidence, type CompatibilityTable } from "../../src/compat.js";
 import { readFile, writeFile, mkdir, readdir } from "node:fs/promises";
 import { gunzipSync } from "node:zlib";
 import { pathToFileURL } from "node:url";
@@ -24,6 +25,61 @@ export function summarize(importer: string, population: number, results: Map<str
   };
 }
 export type Report = { baseline?: Report; date: string; seed: string; groups: ReturnType<typeof summarize>[] };
+
+export interface EvidenceSampleCase {
+  id: string;
+  source: string;
+  subject: string;
+  version: string;
+  runtime: string;
+  runtimeVersion: string;
+  expected?: "supported" | "not-supported" | "unknown" | "unresolved";
+}
+
+export interface EvidenceCounts {
+  confirmations: number;
+  disagreements: number;
+  unverified: number;
+}
+
+export interface EvidenceSourceAccuracy {
+  source: string;
+  before: EvidenceCounts;
+  after: EvidenceCounts;
+}
+
+function classify(expected: EvidenceSampleCase["expected"], status: string): keyof EvidenceCounts {
+  if (!expected) return "unverified";
+  if (status === expected) return "confirmations";
+  if (status === "unknown" || status === "unresolved") return "unverified";
+  return "disagreements";
+}
+
+/** Compare legacy declared-range answers with documented-only resolution on one fixed sample. */
+export function measureEvidenceResolution(
+  tables: CompatibilityTable | readonly CompatibilityTable[],
+  sample: readonly EvidenceSampleCase[],
+): EvidenceSourceAccuracy[] {
+  const reader = createCompatibilityReader(Array.isArray(tables) ? tables : [tables]);
+  const sources = [...new Set(sample.map((item) => item.source))].sort();
+  return sources.map((source) => {
+    const before: EvidenceCounts = { confirmations: 0, disagreements: 0, unverified: 0 };
+    const after: EvidenceCounts = { confirmations: 0, disagreements: 0, unverified: 0 };
+    for (const item of sample.filter((entry) => entry.source === source)) {
+      const legacy = reader.supports(item.subject, item.version, item.runtime, item.runtimeVersion).status;
+      const resolved = resolveEvidence(tables, {
+        subject: item.subject,
+        version: item.version,
+        runtime: item.runtime,
+        runtimeVersion: item.runtimeVersion,
+        evidence: "documented",
+      }).status;
+      before[classify(item.expected, legacy)]++;
+      after[classify(item.expected, resolved)]++;
+    }
+    return { source, before, after };
+  });
+}
 const dir = "metrics/precision";
 export async function history(): Promise<Report[]> {
   const files = (

@@ -107,7 +107,11 @@ function main(args: string[]): void {
   const clean = mkdtempSync(join(tmpdir(), "ebb-verify-"));
   spawnSync("npm", ["init", "-y"], { cwd: clean, stdio: "ignore" });
   const outcome = verify(steps(version, repository, `v${version}`, clean), exec);
+<<<<<<< HEAD
   if (["0.2.6", "0.2.7", "0.2.8", "0.2.9", "0.2.10", "0.2.11"].includes(version) && outcome.ok) {
+=======
+  if (["0.2.6", "0.2.7", "0.2.8", "0.2.9", "0.2.10", "0.3.0"].includes(version) && outcome.ok) {
+>>>>>>> 83d770716 (Resolve lifecycle evidence and allow 0.3.0 release transition (#2610))
     const acceptance = JSON.parse(readFileSync(join(clean, "acceptance.json"), "utf8"));
     Object.assign(outcome, { acceptance });
   }

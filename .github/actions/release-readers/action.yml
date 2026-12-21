@@ -95,4 +95,14 @@ runs:
             "$RUNNER_TEMP/readers.json" > "$work/readers.json"
           mv "$work/readers.json" "$RUNNER_TEMP/readers.json"
         fi
+        resolution="$GITHUB_WORKSPACE/tests/conformance/evidence-resolution"
+        node "$resolution/reader.mjs" | tee "$work/evidence-resolution-typescript.txt"
+        go run "$resolution/reader.go" "$resolution" | tee "$work/evidence-resolution-go.txt"
+        python3 "$resolution/reader.py" "$resolution" | tee "$work/evidence-resolution-python.txt"
+        jq -e --argjson ts "$(grep -c '^ok evidence-resolution typescript' "$work/evidence-resolution-typescript.txt")" \
+          --argjson go "$(grep -c '^ok evidence-resolution go' "$work/evidence-resolution-go.txt")" \
+          --argjson py "$(grep -c '^ok evidence-resolution python' "$work/evidence-resolution-python.txt")" \
+          '. + {evidenceResolution:{typescript:$ts, go:$go, python:$py}}' \
+          "$RUNNER_TEMP/readers.json" > "$work/readers.json"
+        mv "$work/readers.json" "$RUNNER_TEMP/readers.json"
         cat "$RUNNER_TEMP/readers.json" >> "$GITHUB_STEP_SUMMARY"

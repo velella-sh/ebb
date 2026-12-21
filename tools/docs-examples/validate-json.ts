@@ -7,6 +7,7 @@ import type { Block } from "./inventory.js";
 const knownVersions: Record<string, string> = {
   "ebb.api.v1": "static-api.v1.schema.json",
   "ebb.codenames.v1": "codenames.v1.schema.json",
+  "ebb.evidence-resolution.v1": "evidence-resolution.v1.schema.json",
   "ebb.release-metadata.v1": "release-metadata.v1.schema.json",
   "ebb.compat.v1": "compat.v1.schema.json",
   "ebb.data-bundle.v2": "data-bundle.v2.schema.json",
