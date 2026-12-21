@@ -69,6 +69,8 @@ Options:
   --no-hint                     Deprecated (no-op)
   --offline                     Run in offline mode; block any network requests
   --from <file>                 Update data from a local bundle file and adjacent signature
+  --delta <file>                Update data offline by rebuilding a target from a delta manifest
+  --base <file>                 Base bundle for --delta (defaults to the active cached bundle)
   -q, --quiet                   Silence warnings on stderr
   -h, --help                    Show help
   -v, --version                 Show version

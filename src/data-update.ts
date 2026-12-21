@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import http from "node:http";
-import { dirname, join } from "node:path";
-import { defaultCacheDirectory, resolveActiveData } from "./data-source.js";
+import { dirname, basename, join } from "node:path";
+import { BUNDLE_FILE, cachedBundleDirectory, defaultCacheDirectory, resolveActiveData } from "./data-source.js";
 import { parseWithinWindow } from "./upcoming.js";
 import {
   DATA_UPDATE_SCHEMA_VERSION,
@@ -12,6 +12,7 @@ import {
 import {
   DEFAULT_RELEASES_URL,
   MAXIMUM_BUNDLE_BYTES,
+  MAXIMUM_DELTA_BYTES,
   MAXIMUM_SIGNATURE_BYTES,
   RELEASE_LOG_FILE,
   RELEASE_LOG_SIGNATURE_FILE,
@@ -33,6 +34,12 @@ import {
   upToDateResult,
   applyUpdate,
 } from "./data-update/apply.js";
+import {
+  checkDeltaTargetSignature,
+  deltaBaseMatches,
+  parseDataDelta,
+  reconstructDataDelta,
+} from "./data-update/delta.js";
 
 export {
   DATA_UPDATE_SCHEMA_VERSION,
@@ -42,7 +49,12 @@ export {
   type DataRollbackOptions,
 } from "./data-update/types.js";
 
-export { DEFAULT_RELEASES_URL, compareBundleVersions, latestDataRelease } from "./data-update/download.js";
+export {
+  DEFAULT_RELEASES_URL,
+  MAXIMUM_DELTA_BYTES,
+  compareBundleVersions,
+  latestDataRelease,
+} from "./data-update/download.js";
 
 export { PREVIOUS_FILE, RELEASES_ETAG_FILE, writeAtomically } from "./data-update/cache.js";
 
@@ -50,6 +62,27 @@ export { rollback } from "./data-update/apply.js";
 
 export { ReleaseLogError } from "./data-release-log.js";
 export { CacheLockError, cacheLockPath } from "./cache-lock.js";
+
+export {
+  DATA_DELTA_SCHEMA_VERSION,
+  DataDeltaError,
+  MAX_DELTA_MEMORY_BYTES,
+  MAX_DELTA_OPERATIONS,
+  MAX_DELTA_OUTPUT_BYTES,
+  checkDeltaTargetSignature,
+  createDataDelta,
+  deltaBaseMatches,
+  parseDataDelta,
+  reconstructDataDelta,
+  serializeDataDelta,
+  validateDataDeltaManifest,
+  type CreateDataDeltaOptions,
+  type DataDelta,
+  type DataDeltaBase,
+  type DataDeltaManifest,
+  type DataDeltaOperation,
+  type DataDeltaTarget,
+} from "./data-update/delta.js";
 
 /**
  * Downloads the newest signed data bundle into the user cache. This is the only place Ebb uses the network,
@@ -63,8 +96,11 @@ export async function update(options: DataUpdateOptions = {}): Promise<DataUpdat
   const releasesUrl =
     options.releasesUrl ?? process.env.EBB_RELEASES_URL ?? process.env.EBB_DATA_URL ?? DEFAULT_RELEASES_URL;
 
+  if (options.from && options.delta) {
+    throw new DataUpdateError("Use either --from for a full bundle or --delta for a delta manifest, not both.");
+  }
   const isOffline = process.env.EBB_OFFLINE === "1" || options.offline === true;
-  if (isOffline && !options.from) {
+  if (isOffline && !options.from && !options.delta) {
     throw new DataUpdateError(
       "Cannot update data: Ebb is running in offline mode (EBB_OFFLINE=1). Network requests are disabled.",
       "offline",
@@ -100,6 +136,79 @@ export async function update(options: DataUpdateOptions = {}): Promise<DataUpdat
         return result;
       }
     }
+  }
+
+  if (options.delta) {
+    const deltaPath = options.delta;
+    let deltaBytes: Uint8Array;
+    try {
+      deltaBytes = await readFile(deltaPath);
+    } catch (err) {
+      throw new DataUpdateError(`Could not read delta file at "${deltaPath}": ${(err as Error).message}`);
+    }
+    const delta = parseDataDelta(deltaBytes);
+    let baseBytes: Uint8Array;
+    if (options.base) {
+      try {
+        baseBytes = await readFile(options.base);
+      } catch (err) {
+        throw new DataUpdateError(`Could not read base bundle at "${options.base}": ${(err as Error).message}`);
+      }
+    } else {
+      if (before.info.source !== "cache") {
+        throw new DataUpdateError(
+          "A local delta needs the base bundle. Pass --base <bundle> or activate the matching cached data first.",
+        );
+      }
+      const cachedBase = join(cachedBundleDirectory(cache, before.info.version), BUNDLE_FILE);
+      try {
+        baseBytes = await readFile(cachedBase);
+      } catch {
+        throw new DataUpdateError(`The active cached base bundle is missing at "${cachedBase}". Pass --base <bundle>.`);
+      }
+    }
+    if (!deltaBaseMatches(delta, baseBytes)) {
+      throw new DataUpdateError("Refusing delta: the supplied base bundle does not match the delta base identity.");
+    }
+    const targetBytes = reconstructDataDelta(delta, baseBytes);
+    const signaturePath = options.signature ?? join(dirname(deltaPath), delta.manifest.target.signature.name);
+    let signature: string;
+    try {
+      signature = await readFile(signaturePath, "utf8");
+    } catch (err) {
+      throw new DataUpdateError(
+        `Could not read target signature file at "${signaturePath}": ${(err as Error).message}`,
+      );
+    }
+    checkDeltaTargetSignature(delta, Buffer.from(signature));
+    const version = delta.manifest.target.version;
+    const verified = verifyRelease(
+      { version, bundleUrl: deltaPath, signatureUrl: signaturePath, deltaUrl: deltaPath },
+      targetBytes,
+      signature,
+      options,
+    );
+    let releaseLog: AuthenticatedReleaseLog | undefined;
+    if (options.version === undefined) {
+      const [log, logSignature] = await Promise.all([
+        readOptionalFile(join(dirname(deltaPath), RELEASE_LOG_FILE)),
+        readOptionalFile(join(dirname(deltaPath), RELEASE_LOG_SIGNATURE_FILE)),
+      ]);
+      if (log && logSignature) releaseLog = authenticateReleaseLog(log, logSignature.toString("utf8"), options);
+    }
+    return applyUpdate(
+      {
+        before,
+        bytes: targetBytes,
+        signature,
+        bundle: verified.bundle,
+        signer: verified.signer,
+        rules: await ruleChanges(before, verified.bundle.files),
+        cache,
+        releaseLog,
+      },
+      options,
+    );
   }
 
   if (options.from) {
@@ -232,16 +341,59 @@ export async function update(options: DataUpdateOptions = {}): Promise<DataUpdat
   }
 
   const latest = latestResult.release;
-  const bundleDl = await download(latest.bundleUrl, MAXIMUM_BUNDLE_BYTES, `data bundle ${latest.version}`, request);
-  const bytes = bundleDl.bytes;
-  const sigDl = await download(
-    latest.signatureUrl,
-    MAXIMUM_SIGNATURE_BYTES,
-    `the signature of ${latest.version}`,
-    request,
-  );
-  const signature = Buffer.from(sigDl.bytes).toString("utf8");
-  const verified = verifyRelease(latest, bytes, signature, options);
+  const releaseDl = async (): Promise<{ bytes: Uint8Array; signature: string }> => {
+    const bundleDl = await download(latest.bundleUrl, MAXIMUM_BUNDLE_BYTES, `data bundle ${latest.version}`, request);
+    const sigDl = await download(
+      latest.signatureUrl,
+      MAXIMUM_SIGNATURE_BYTES,
+      `the signature of ${latest.version}`,
+      request,
+    );
+    return { bytes: bundleDl.bytes, signature: Buffer.from(sigDl.bytes).toString("utf8") };
+  };
+  let bytes: Uint8Array;
+  let signature: string;
+  let verified: ReturnType<typeof verifyRelease> | undefined;
+  if (latest.deltaUrl && before.info.source === "cache") {
+    const cachedBase = join(cachedBundleDirectory(cache, before.info.version), BUNDLE_FILE);
+    let baseBytes: Uint8Array | undefined;
+    try {
+      baseBytes = await readFile(cachedBase);
+    } catch {
+      baseBytes = undefined;
+    }
+    if (baseBytes) {
+      const deltaDl = await download(latest.deltaUrl, MAXIMUM_DELTA_BYTES, `the delta for ${latest.version}`, request);
+      const delta = parseDataDelta(deltaDl.bytes);
+      if (delta.manifest.target.version !== latest.version) {
+        throw new DataUpdateError(
+          `Refusing delta: it targets ${delta.manifest.target.version}, not ${latest.version}.`,
+        );
+      }
+      if (deltaBaseMatches(delta, baseBytes)) {
+        const sigDl = await download(
+          latest.signatureUrl,
+          MAXIMUM_SIGNATURE_BYTES,
+          `the signature of ${latest.version}`,
+          request,
+        );
+        const sigBytes = Buffer.from(sigDl.bytes);
+        const sigName = basename(new URL(latest.signatureUrl).pathname);
+        checkDeltaTargetSignature(delta, sigBytes, sigName);
+        const targetBytes = reconstructDataDelta(delta, baseBytes);
+        signature = sigBytes.toString("utf8");
+        verified = verifyRelease(latest, targetBytes, signature, options);
+        bytes = targetBytes;
+      } else {
+        ({ bytes, signature } = await releaseDl());
+      }
+    } else {
+      ({ bytes, signature } = await releaseDl());
+    }
+  } else {
+    ({ bytes, signature } = await releaseDl());
+  }
+  if (!verified) verified = verifyRelease(latest, bytes, signature, options);
 
   let releaseLog: AuthenticatedReleaseLog | undefined;
   if (options.version === undefined && latest.releaseLogUrl && latest.releaseLogSignatureUrl) {

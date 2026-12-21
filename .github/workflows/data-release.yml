@@ -309,6 +309,23 @@ jobs:
             --certificate-identity-regexp "${IDENTITY_PATTERN}" \
             "$BUNDLE"
 
+      - name: Build an offline delta from the previous signed bundle
+        if: steps.check_needed.outputs.needed == 'changed' || !inputs.source_run
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREVIOUS_TAG: ${{ steps.check_needed.outputs.previous_tag }}
+        run: |
+          if [ -n "${PREVIOUS_TAG}" ]; then
+            previous_filename="ebb-data-${PREVIOUS_TAG#data-v}.json"
+            mkdir -p previous-data-delta
+            if gh release download "${PREVIOUS_TAG}" --pattern "$previous_filename" --dir previous-data-delta; then
+              node dist/tools/release/build-data-delta.js \
+                --base "previous-data-delta/${previous_filename}" \
+                --target "${BUNDLE}" \
+                --out "out/ebb-data-${VERSION}.delta.json"
+            fi
+          fi
+
       - name: Extend the release log
         if: steps.check_needed.outputs.needed == 'changed' || !inputs.source_run
         env:
@@ -608,6 +625,23 @@ jobs:
           fi
           ebb update --data-version "$VERSION"
           ebb verify "$EBB_DATA_DIR/data/$VERSION/bundle.json"
+          mkdir -p published-delta
+          if gh release download "data-v${VERSION}" --pattern "ebb-data-${VERSION}.delta.json" --dir published-delta; then
+            base_version="$(node -p "require('./published-delta/ebb-data-${VERSION}.delta.json').manifest.base.version")"
+            gh release download "data-v${base_version}" --pattern "ebb-data-${base_version}.json" --dir published-delta
+            gh release download "data-v${VERSION}" --pattern "ebb-data-${VERSION}.json.sigstore.json" --dir published-delta
+            ebb verify "published-delta/ebb-data-${VERSION}.delta.json" \
+              --base "published-delta/ebb-data-${base_version}.json" \
+              --signature "published-delta/ebb-data-${VERSION}.json.sigstore.json"
+            EBB_DATA_DIR="$RUNNER_TEMP/ebb-delta-release-verification" \
+              ebb update --offline \
+                --delta "published-delta/ebb-data-${VERSION}.delta.json" \
+                --base "published-delta/ebb-data-${base_version}.json" \
+                --signature "published-delta/ebb-data-${VERSION}.json.sigstore.json" \
+                --data-version "$VERSION"
+            EBB_DATA_DIR="$RUNNER_TEMP/ebb-delta-release-verification" \
+              ebb verify "$RUNNER_TEMP/ebb-delta-release-verification/data/$VERSION/bundle.json"
+          fi
 
   dataset:
     needs: release

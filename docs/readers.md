@@ -55,3 +55,5 @@ Both source builds loaded the same 100,000 synthetic rules and passed all 1,000 
 ## Verify signed data
 
 Download the full Ebb data bundle and its detached Sigstore signature. Verify the signer and bundle integrity before replacing a cache. The verified-reader contract covers release discovery, preserving the last verified copy offline, and rollback handling. [Verification commands](verify.md#verify-the-published-snapshot-and-release-log) · [Reader contract](spec/distribution.md#elf-dist-04)
+
+The optional [incremental data updates](spec/incremental-data-updates.md) contract adds a frozen, language-neutral delta manifest and vectors in `conformance/vectors/incremental-data-updates.json`. Readers may keep downloading and verifying the full bundle; a delta is only a bounded copy/insert recipe whose reconstructed bytes must pass the same full verification. The standalone Python validator and the TypeScript reader check the same positive, negative and uncertain vectors, so Go, Python and JavaScript readers share the frozen field semantics without changing the existing full-bundle contract.

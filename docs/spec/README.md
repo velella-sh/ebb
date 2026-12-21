@@ -42,6 +42,7 @@ The Lifecycle Format has no version number. Producers and consumers MUST NOT ide
 | [Matching](https://velella.sh/ebb/spec/matching/) | Current semantics and implementation comparisons |
 | [Evidence and provenance](https://velella.sh/ebb/spec/evidence/) | Current evidence fields |
 | [Distribution and signatures](https://velella.sh/ebb/spec/distribution/) | Current published formats |
+| [Incremental data updates](https://velella.sh/ebb/spec/incremental-data-updates/) | Optional offline delta reconstruction |
 | [Versioning and extensions](https://velella.sh/ebb/spec/versioning/) | Compatibility policy |
 | [Predictions](https://velella.sh/ebb/spec/predictions/) | Optional profile |
 | [Component data profiles](https://velella.sh/ebb/spec/component-data/) | Optional runtime support, upgrade evidence and image variant profiles |

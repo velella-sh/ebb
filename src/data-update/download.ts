@@ -7,6 +7,7 @@ export const RELEASE_LOG_SIGNATURE_FILE = `${RELEASE_LOG_FILE}.sigstore.json`;
 
 export const MAXIMUM_BUNDLE_BYTES = 20 * 1024 * 1024;
 export const MAXIMUM_SIGNATURE_BYTES = 1024 * 1024;
+export const MAXIMUM_DELTA_BYTES = 8 * 1024 * 1024;
 const MAXIMUM_LISTING_BYTES = 4 * 1024 * 1024;
 const REQUEST_TIMEOUT_MS = 30_000;
 
@@ -21,6 +22,7 @@ export type LatestRelease = {
   version: string;
   bundleUrl: string;
   signatureUrl: string;
+  deltaUrl?: string | undefined;
   releaseLogUrl?: string | undefined;
   releaseLogSignatureUrl?: string | undefined;
 };
@@ -211,6 +213,7 @@ export function latestDataRelease(
     const bundle = release.assets?.find((asset) => asset.name === `ebb-data-${version}.json`);
     const signature = release.assets?.find((asset) => asset.name === `ebb-data-${version}.json.sigstore.json`);
     if (!bundle || !signature) continue;
+    const delta = release.assets?.find((asset) => asset.name === `ebb-data-${version}.delta.json`);
     const releaseLog = release.assets?.find((asset) => asset.name === RELEASE_LOG_FILE);
     const releaseLogSignature = release.assets?.find((asset) => asset.name === RELEASE_LOG_SIGNATURE_FILE);
     if (!best || compareBundleVersions(version, best.version) > 0) {
@@ -218,6 +221,7 @@ export function latestDataRelease(
         version,
         bundleUrl: bundle.browser_download_url,
         signatureUrl: signature.browser_download_url,
+        ...(delta ? { deltaUrl: delta.browser_download_url } : {}),
         releaseLogUrl: releaseLog?.browser_download_url,
         ...(releaseLogSignature ? { releaseLogSignatureUrl: releaseLogSignature.browser_download_url } : {}),
       };

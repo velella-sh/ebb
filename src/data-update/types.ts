@@ -53,8 +53,12 @@ export interface DataUpdateOptions extends DataSourceOptions {
   fetch?: typeof fetch | undefined;
   /** Update from a local bundle file instead of downloading from the network. */
   from?: string | undefined;
-  /** Explicit path to the bundle signature file (used with `from`). Defaults to `<from>.sigstore.json`. */
+  /** Explicit path to the bundle signature file (used with `from`, `delta` or `verify`). */
   signature?: string | undefined;
+  /** Update from a local delta manifest file (all files supplied offline). */
+  delta?: string | undefined;
+  /** Base bundle for local delta reconstruction. Defaults to the active cached bundle. */
+  base?: string | undefined;
   /** Run in offline mode; blocks network requests. */
   offline?: boolean | undefined;
   /** Skip checking network when cached data is newer than this window (e.g. "30d", "1w"). */

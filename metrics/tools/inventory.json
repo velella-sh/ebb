@@ -5658,6 +5658,36 @@
       "folder": "tools/workflows",
       "unused": false,
       "oneOff": false
+    },
+    {
+      "path": "tools/conformance/incremental-data-updates.py",
+      "callers": [
+        "conformance/vectors/incremental-data-updates.json",
+        "tests/conformance/incremental-data-updates.test.ts"
+      ],
+      "folder": "tools/conformance",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/release/build-data-delta.ts",
+      "callers": [
+        ".github/workflows/data-release.yml",
+        "tests/packed-incremental-data-updates.test.ts"
+      ],
+      "folder": "tools/release",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/release/measure-incremental-updates.ts",
+      "callers": [
+        "metrics/incremental-data-updates/delivery.json",
+        "tests/incremental-data-updates.test.ts"
+      ],
+      "folder": "tools/release",
+      "unused": false,
+      "oneOff": false
     }
   ]
 }

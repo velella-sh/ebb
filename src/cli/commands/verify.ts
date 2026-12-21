@@ -1,5 +1,5 @@
 import { existsSync, readFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { dirname, join, resolve } from "node:path";
 import { defaultCacheDirectory } from "../../cache-paths.js";
 import type { VerifiedSigner } from "../../verify.js";
 import { writeCliError } from "../errors.js";
@@ -31,7 +31,13 @@ export async function runVerify({
 
   const filePath = resolve(fileArg);
   const signatureArg = typeof values.signature === "string" ? values.signature : undefined;
-  const sigPath = signatureArg ? resolve(signatureArg) : `${filePath}.sigstore.json`;
+  const {
+    DATA_DELTA_SCHEMA_VERSION,
+    checkDeltaTargetSignature,
+    deltaBaseMatches,
+    parseDataDelta,
+    reconstructDataDelta,
+  } = await import("../../data-update/delta.js");
 
   let fileBytes: Buffer;
   try {
@@ -43,6 +49,34 @@ export async function runVerify({
       "Pass a readable file or provide input on stdin.",
     );
   }
+
+  let deltaPreview: ReturnType<typeof parseDataDelta> | undefined;
+  try {
+    const candidate = JSON.parse(fileBytes.toString("utf8")) as {
+      schemaVersion?: unknown;
+      manifest?: { schemaVersion?: unknown };
+    } | null;
+    if (
+      candidate?.schemaVersion === DATA_DELTA_SCHEMA_VERSION ||
+      candidate?.manifest?.schemaVersion === DATA_DELTA_SCHEMA_VERSION
+    )
+      deltaPreview = parseDataDelta(fileBytes);
+  } catch (err) {
+    if (err instanceof Error && err.name === "DataDeltaError") {
+      return writeCliError(json ? io.stdout : io.stderr, err, {
+        json,
+        exit: 2,
+        context: `Verification failed for ${fileArg}`,
+        remedy: "Check the delta manifest and its base identity.",
+        legacyFields: { file: fileArg },
+      });
+    }
+  }
+  const sigPath = signatureArg
+    ? resolve(signatureArg)
+    : deltaPreview
+      ? join(dirname(filePath), deltaPreview.manifest.target.signature.name)
+      : `${filePath}.sigstore.json`;
 
   let signatureJson: string;
   try {
@@ -56,6 +90,56 @@ export async function runVerify({
   }
 
   try {
+    if (deltaPreview) {
+      const delta = deltaPreview;
+      const { verifyDataBundle } = await import("../../verify.js");
+      let baseBytes: Buffer | undefined;
+      const baseArg = typeof values.base === "string" ? values.base : undefined;
+      if (baseArg) {
+        baseBytes = readFileSync(resolve(baseArg));
+      } else {
+        const defaultBase = join(defaultCacheDirectory(), "current", BUNDLE_FILE);
+        if (existsSync(defaultBase)) {
+          const candidate = readFileSync(defaultBase);
+          if (deltaBaseMatches(delta, candidate)) baseBytes = candidate;
+        }
+      }
+      if (!baseBytes) throw new Error("Verify a delta with --base <bundle> or an active cached base.");
+      if (!deltaBaseMatches(delta, baseBytes))
+        throw new Error("The base bundle does not match the delta base identity.");
+      const targetBytes = reconstructDataDelta(delta, baseBytes);
+      checkDeltaTargetSignature(delta, Buffer.from(signatureJson));
+      const target = verifyDataBundle(targetBytes, signatureJson);
+      const manifest = target.bundle.manifest;
+      if (format === "json") {
+        io.stdout.write(
+          `${JSON.stringify(
+            {
+              ok: true,
+              file: fileArg,
+              status: "valid",
+              type: "delta",
+              version: manifest.version,
+              baseVersion: delta.manifest.base.version,
+              schemaVersion: manifest.schemaVersion,
+              sequence: manifest.sequence,
+              ecosystem: manifest.ecosystem ?? null,
+              contentDigest: manifest.contentDigest,
+              files: manifest.files.length,
+              signer: { identity: target.signer.identity, issuer: target.signer.issuer },
+            },
+            null,
+            2,
+          )}\n`,
+        );
+      } else {
+        io.stdout.write(
+          `Verified: ${fileArg}\nStatus: valid\nType: delta\nSigner: ${target.signer.identity}\nIssuer: ${target.signer.issuer}\nVersion: ${manifest.version} (${manifest.schemaVersion})\nBase: ${delta.manifest.base.version}\nSequence: ${manifest.sequence}\nDigest: ${manifest.contentDigest}\nFiles: ${manifest.files.length}\n`,
+        );
+      }
+      return 0;
+    }
+
     let isBundle = true;
     let verifiedBundle: ReturnType<typeof verify> | undefined;
     let verifiedSigner: VerifiedSigner;
