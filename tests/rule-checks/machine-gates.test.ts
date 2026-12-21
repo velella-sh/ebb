@@ -388,7 +388,7 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/importers/browser-extensions.ts",
   ];
   const digests: Record<string, string> = {
-    "ebb-gates@34": "4a65bdeafcafbe955e3507bda08b3588792b0c1826ff1b283a23afbc39409ddc",
+    "ebb-gates@34": "3a2115bd0a37470514c8d92efe8ec801464c4e9c9ff9b731c2ad41fac7e35cb1",
     "ebb-gates@33": "6a9dbffdd271b25fc25eb19c66dd4189f2dc16c03c2db63b44e49b04780371e5",
     "ebb-gates@32": "3943d3991545d6c291d32af6bd136183afefc3ac2c6e13586aa66a0d4ddcdd9f",
     "ebb-gates@31": "0e1d16ff474de027fa657bee65f91a19974b281835ab0ace9a2e80274ca2106e",

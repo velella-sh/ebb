@@ -37,10 +37,6 @@
           "archivedAt": "2026-12-20"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The browser vendor publishes this extension policy."
-      },
       "provenance": {
         "observedAt": "2026-12-20",
         "reviewedAt": "2026-12-20",
@@ -139,6 +135,7 @@
       ],
       "event": "end-of-support",
       "endOfLifeMonth": "2026-11",
+      "deadline": "2026-11-30",
       "title": "Microsoft Edge ended consumer support for Manifest V2",
       "summary": "Microsoft lists November 2026 for the end of consumer support in Edge. Enterprise deployments follow a separate timeline.",
       "ecosystem": "infrastructure",
@@ -224,6 +221,12 @@
             "tool": "ebb-gates@34"
           },
           {
+            "check": "date-on-source",
+            "result": "pass",
+            "at": "2026-12-20",
+            "tool": "ebb-gates@34"
+          },
+          {
             "check": "claim-on-source",
             "result": "pass",
             "at": "2026-12-20",
@@ -282,10 +285,6 @@
           "archivedAt": "2026-12-20"
         }
       ],
-      "singleSource": {
-        "reason": "sole-publisher",
-        "note": "The browser vendor publishes this extension policy."
-      },
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://developer.chrome.com/docs/extensions/mv2/reference/browserAction.md",

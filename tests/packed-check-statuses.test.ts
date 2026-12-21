@@ -66,7 +66,7 @@ for (const [pkg, version, status] of [
 const platform = "pkg:generic/browser-extension/";
 for (const [path, manifest, status, date, successor] of [
   ["chrome/manifest","2","removed","2025-08-05","Manifest V3"],
-  ["edge-consumer/manifest","2","unsupported",null,"Manifest V3"],
+  ["edge-consumer/manifest","2","unsupported","2026-11-30","Manifest V3"],
   ["chrome/symbol/chrome.browserAction","3","removed",null,"chrome.action"],
   ["edge/symbol/chrome.browserAction","3","removed",null,"chrome.action"],
   ["firefox/symbol/browser.extension.getURL","2","deprecated",null,"browser.runtime.getURL"],

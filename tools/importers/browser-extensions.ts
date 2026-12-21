@@ -61,6 +61,7 @@ export function extensionDrafts(responses: Responses) {
     manifest("edge-consumer", ["edge"], {
       event: "end-of-support",
       endOfLifeMonth: "2026-11",
+      deadline: "2026-11-30",
       title: "Microsoft Edge ended consumer support for Manifest V2",
       summary:
         "Microsoft lists November 2026 for the end of consumer support in Edge. Enterprise deployments follow a separate timeline.",
