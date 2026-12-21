@@ -24,7 +24,15 @@ import {
 import { type CheckAllItem, type CheckAllResult, checkAllWith } from "./check-all-core.js";
 import { formatReplacement } from "./replacement-core.js";
 import { daysLeft as daysUntil, RESULT_SCHEMA_VERSION } from "./result.js";
-import { loadEcosystemSync } from "./data/load.js";
+import { loadEcosystemSync, loadSupportContextData } from "./data/load.js";
+import {
+  normalizeSupportContext,
+  resolveSupportContext,
+  type SupportContextClaim,
+  type SupportContextData,
+  type SupportContextFix,
+  type SupportContextReport,
+} from "./support-context.js";
 import { productsFromRules, rankProductsForName, type ProductRecord } from "./product-name.js";
 import { registeredRuleAlias } from "./purl-alias.js";
 import { isCpeInput, resolveCpe } from "./cpe.js";
@@ -145,6 +153,14 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
   const fullIndex = new Map<string, RegistryV2Rule[]>();
   const evidenceIndex = new Map<string, UnmaintainedEvidence[]>();
   const runtimeIndex = new Map<string, RuntimeSupport>();
+  const supportClaims: SupportContextClaim[] = [];
+  const supportFixes: SupportContextFix[] = [];
+
+  function indexSupportContext(data: SupportContextData | undefined) {
+    if (!data) return;
+    supportClaims.push(...data.claims);
+    supportFixes.push(...(data.fixes ?? []));
+  }
 
   function indexEvidence(rows: readonly UnmaintainedPackage[] = []) {
     for (const { purl, evidence } of rows) {
@@ -180,6 +196,7 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
       indexRules(rules);
       indexEvidence(loadedUnmaintained.get(input));
       for (const row of loadedRuntimeSupport.get(input) ?? []) runtimeIndex.set(row.purl, row);
+      indexSupportContext(loadSupportContextData(input));
     } else if (Array.isArray(input)) {
       indexRules(input as RegistryV2Rule[]);
       const first = (input as RegistryV2Rule[])[0];
@@ -190,6 +207,7 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
       indexRules(dataInput.rules);
       indexEvidence(dataInput.data?.unmaintained);
       for (const row of dataInput.data?.runtimeSupport ?? []) runtimeIndex.set(row.purl, row);
+      indexSupportContext(dataInput.data?.supportContext);
     }
   }
 
@@ -243,6 +261,9 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
   ): CheckResult | VersionlessCheckResult {
     const effectiveAsOf = checkReferenceDay(checkOptions) ?? options.asOf;
     if (effectiveAsOf !== undefined) daysUntil(null, effectiveAsOf);
+    const explicitContext =
+      typeof checkOptions === "object" && checkOptions !== null ? checkOptions.context : undefined;
+    const normalizedSupport = normalizeSupportContext(purlOrName, explicitContext);
     const cpe = isCpeInput(purlOrName) ? resolveCpe(purlOrName) : undefined;
     const {
       rules: candidates,
@@ -264,6 +285,23 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
         return match;
       }),
     );
+    let supportContext: SupportContextReport | undefined;
+    if (normalizedSupport.requested) {
+      const subject = cpe?.purl ?? (purlOrName.toLowerCase().startsWith("pkg:") ? purlOrName : matching[0]?.purl);
+      if (subject) {
+        supportContext = resolveSupportContext({
+          purl: purlIdentity(parsePurl(normalizePurl(subject))),
+          version,
+          normalizedVersion: normalised,
+          ...(effectiveAsOf !== undefined ? { asOf: effectiveAsOf } : {}),
+          context: normalizedSupport.context,
+          snapshot: { source: "instance", version: null, contentDigest: null },
+          snapshotKey: "instance",
+          claims: supportClaims,
+          fixes: supportFixes,
+        });
+      }
+    }
 
     return {
       schemaVersion: RESULT_SCHEMA_VERSION,
@@ -274,6 +312,7 @@ export function createEbb(options: CreateEbbOptions): EbbInstance {
       version,
       ...(effectiveAsOf !== undefined ? { asOf: effectiveAsOf } : {}),
       ...(candidates.length === 0 ? { coverage: "none" as const } : {}),
+      ...(supportContext ? { supportContext } : {}),
     };
   }
 

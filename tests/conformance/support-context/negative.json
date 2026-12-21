@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "ebb.support-context.v1",
+  "query": {
+    "purl": "pkg:deb/ubuntu/openssl",
+    "version": "3.0.2-0ubuntu1.18",
+    "asOf": "2026-12-22",
+    "context": {
+      "distribution": "ubuntu",
+      "release": "22.04",
+      "stream": "server",
+      "provider": "ubuntu-pro",
+      "plan": "esm-infra",
+      "build": "3.0.2-0ubuntu1.18",
+      "repository": "ubuntu-security",
+      "architecture": "amd64",
+      "entitlement": "unknown"
+    }
+  },
+  "snapshot": {
+    "source": "bundled",
+    "version": "0.2.10",
+    "contentDigest": null
+  },
+  "layers": [
+    {
+      "layer": "upstream",
+      "status": "probably",
+      "conditions": [
+        "OpenSSL 3.0 LTS upstream support ended on 2026-09-07; later builds on this line are past upstream end of life."
+      ],
+      "sources": [
+        {
+          "title": "OpenSSL release strategy",
+          "url": "https://openssl-library.org/policies/releasestrat.html",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "title": "OpenSSL README",
+          "url": "https://raw.githubusercontent.com/openssl/openssl/master/README.md",
+          "accessedAt": "2026-12-22"
+        }
+      ],
+      "claims": ["distro.ubuntu.openssl.upstream-3.0.end-of-life"]
+    },
+    {
+      "layer": "distribution",
+      "status": "supported",
+      "conditions": ["Ubuntu 22.04 standard security support for the openssl package lasts through 2027-06-01."],
+      "sources": [
+        {
+          "title": "Ubuntu release cycle",
+          "url": "https://ubuntu.com/about/release-cycle",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "title": "Ubuntu release dates and support windows (distro-info-data)",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "title": "Ubuntu Security Notice USN-6986-1",
+          "url": "https://ubuntu.com/security/notices/USN-6986-1",
+          "accessedAt": "2026-12-22"
+        }
+      ],
+      "claims": ["distro.ubuntu.openssl.jammy-standard-support", "distro.ubuntu.openssl.jammy-usn-6986-1"],
+      "fixes": [
+        {
+          "id": "distro.ubuntu.openssl.jammy-usn-6986-1",
+          "layer": "distribution",
+          "build": "3.0.2-0ubuntu1.18",
+          "advisory": {
+            "id": "USN-6986-1",
+            "url": "http://not-https.example/notice"
+          },
+          "conditions": ["The installed package build matches 3.0.2-0ubuntu1.18, the USN-6986-1 fixed build."],
+          "sources": [
+            {
+              "title": "Ubuntu Security Notice USN-6986-1",
+              "url": "https://ubuntu.com/security/notices/USN-6986-1",
+              "accessedAt": "2026-12-22"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layer": "managed-service",
+      "status": "unknown",
+      "conditions": [
+        "Ubuntu Pro ESM covers this installed openssl build through 2032-04-21 when the subscription is active.",
+        "Entitlement is unknown; paid support coverage was not activated."
+      ],
+      "sources": [
+        {
+          "title": "Ubuntu Pro Extended Security Maintenance",
+          "url": "https://ubuntu.com/security/esm",
+          "accessedAt": "2026-12-22"
+        },
+        {
+          "title": "Ubuntu release dates and support windows (distro-info-data)",
+          "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+          "accessedAt": "2026-12-22"
+        }
+      ],
+      "claims": ["distro.ubuntu.openssl.jammy-esm-infra"]
+    },
+    {
+      "layer": "commercial",
+      "status": "unknown",
+      "conditions": [],
+      "sources": [],
+      "claims": []
+    }
+  ]
+}

@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-22 · Support context
+
+The [support-context contract](https://velella.sh/ebb/spec/support-context/) adds the `ebb.support-context.v1` profile, its [JSON Schema](https://velella.sh/ebb/api/v1/schemas/support-context.v1.schema.json) and independent upstream, distribution, managed-service and commercial coverage for a component build. Existing check results without a requested context remain unchanged.
+
 ## 2026-12-21 · Evidence resolution
 
 The [evidence-resolution contract](https://velella.sh/ebb/spec/evidence-resolution/) adds the `ebb.evidence-resolution.v1` profile, its [JSON Schema](https://velella.sh/ebb/api/v1/schemas/evidence-resolution.v1.schema.json) and replayable source-linked decisions for compatibility evidence. Existing `ebb.compat.v1` tables and legacy query results remain readable.

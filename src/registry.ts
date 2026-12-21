@@ -11,6 +11,7 @@ import type {
 import { severityValues } from "./domain.js";
 import type { RuleConfidence } from "./confidence.js";
 import { parsePurl, purlIdentity } from "./purl.js";
+import type { SupportContextData } from "./support-context.js";
 import { isMigrationGuidance, isUsageMatcher, RegistryValidationError, validateRegistry } from "./rule-guards.js";
 import type { Registry, RegistryDefinition } from "./rule-guards.js";
 import { parseVers, versContains, validateVersVersions, versionScheme } from "./vers/index.js";
@@ -211,6 +212,8 @@ export interface RegistryV2 {
   unmaintained?: UnmaintainedPackage[];
   /** Latest package release and its declared runtime compatibility. */
   runtimeSupport?: RuntimeSupport[];
+  /** Source-linked upstream, distribution, managed-service and commercial coverage claims. */
+  supportContext?: SupportContextData;
 }
 
 export interface StaleRule {
@@ -756,6 +759,150 @@ function ruleIssues(rule: unknown, index: number, ecosystem: string | undefined)
   return issues;
 }
 
+const SUPPORT_LAYERS = new Set(["upstream", "distribution", "managed-service", "commercial"]);
+const SUPPORT_STATUSES = new Set(["supported", "unsupported", "end-of-life"]);
+const SUPPORT_SCOPE_KEYS = new Set([
+  "distribution",
+  "release",
+  "stream",
+  "provider",
+  "plan",
+  "build",
+  "repository",
+  "architecture",
+]);
+
+function supportContextIssues(value: unknown, problem: Problem): void {
+  if (!isRecord(value) || Object.keys(value).some((key) => key !== "claims" && key !== "fixes")) {
+    problem("must contain claims and optional fixes");
+    return;
+  }
+  const checkScope = (scope: unknown) => {
+    if (scope === undefined) return;
+    if (!isRecord(scope) || Object.keys(scope).some((key) => !SUPPORT_SCOPE_KEYS.has(key))) {
+      problem("scope has unknown fields");
+      return;
+    }
+    for (const [key, item] of Object.entries(scope)) {
+      if (!isNonEmptyString(item)) problem(`scope.${key} must be a non-empty string`);
+    }
+  };
+  const checkSources = (sources: unknown) => {
+    if (!Array.isArray(sources) || sources.length === 0) {
+      problem("sources must list at least one authoritative source");
+      return;
+    }
+    sources.forEach((source, index) => sourceIssues(source, index, problem));
+  };
+  const checkConditions = (conditions: unknown) => {
+    if (conditions !== undefined && (!Array.isArray(conditions) || !conditions.every(isNonEmptyString))) {
+      problem("conditions must be a non-empty string list");
+    }
+  };
+  if (!Array.isArray(value.claims) || value.claims.length === 0) {
+    problem("claims must be a non-empty array");
+    return;
+  }
+  const ids = new Set<string>();
+  value.claims.forEach((claim, index) => {
+    const label = isRecord(claim) && isNonEmptyString(claim.id) ? `claim "${claim.id}"` : `claims[${index}]`;
+    const fail = (message: string) => problem(`${label}: ${message}`);
+    if (!isRecord(claim)) return fail("must be an object");
+    if (!isNonEmptyString(claim.id)) fail("id is required");
+    else if (ids.has(claim.id)) fail("id is duplicated");
+    else ids.add(claim.id);
+    if (!SUPPORT_LAYERS.has(claim.layer as string)) fail("invalid layer");
+    if (claim.status !== undefined ? !SUPPORT_STATUSES.has(claim.status as string) : true) fail("invalid status");
+    const identity = isNonEmptyString(claim.purl)
+      ? (() => {
+          try {
+            const parsed = parsePurl(claim.purl as string);
+            const canonical = purlIdentity(parsed);
+            if (canonical !== claim.purl) fail(`purl must be canonical and version-less (expected "${canonical}")`);
+            return canonical;
+          } catch (error) {
+            fail(`purl is invalid: ${(error as Error).message}`);
+            return undefined;
+          }
+        })()
+      : (fail("purl is required"), undefined);
+    if (!isNonEmptyString(claim.vers)) fail("vers is required");
+    else {
+      try {
+        parseVers(claim.vers as string);
+      } catch (error) {
+        fail(`vers is invalid: ${(error as Error).message}`);
+      }
+    }
+    if (identity) checkScope(claim.scope);
+    if (claim.requiresEntitlement !== undefined && typeof claim.requiresEntitlement !== "boolean")
+      fail("requiresEntitlement must be boolean");
+    for (const key of ["effectiveFrom", "effectiveTo"]) {
+      if (claim[key] !== undefined && !isIsoDate(claim[key])) fail(`${key} must be a valid date`);
+    }
+    if (isIsoDate(claim.effectiveFrom) && isIsoDate(claim.effectiveTo) && claim.effectiveFrom > claim.effectiveTo)
+      fail("effectiveFrom must not be after effectiveTo");
+    checkConditions(claim.conditions);
+    checkSources(claim.sources);
+    const allowed = new Set([
+      "id",
+      "layer",
+      "purl",
+      "vers",
+      "status",
+      "scope",
+      "requiresEntitlement",
+      "effectiveFrom",
+      "effectiveTo",
+      "conditions",
+      "sources",
+    ]);
+    for (const key of Object.keys(claim)) if (!allowed.has(key)) fail(`unknown field "${key}"`);
+  });
+  if (value.fixes !== undefined) {
+    if (!Array.isArray(value.fixes) || value.fixes.length === 0) {
+      problem("fixes must be a non-empty array when present");
+      return;
+    }
+    value.fixes.forEach((fix, index) => {
+      const label = isRecord(fix) && isNonEmptyString(fix.id) ? `fix "${fix.id}"` : `fixes[${index}]`;
+      const fail = (message: string) => problem(`${label}: ${message}`);
+      if (!isRecord(fix)) return fail("must be an object");
+      if (!isNonEmptyString(fix.id)) fail("id is required");
+      else if (ids.has(fix.id)) fail("id is duplicated");
+      else ids.add(fix.id);
+      if (!["distribution", "managed-service", "commercial"].includes(fix.layer as string)) fail("invalid fix layer");
+      if (!isNonEmptyString(fix.purl)) fail("purl is required");
+      else {
+        try {
+          const parsed = parsePurl(fix.purl);
+          const canonical = purlIdentity(parsed);
+          if (canonical !== fix.purl) fail(`purl must be canonical and version-less (expected "${canonical}")`);
+        } catch (error) {
+          fail(`purl is invalid: ${(error as Error).message}`);
+        }
+      }
+      if (!isNonEmptyString(fix.vers)) fail("vers is required");
+      else {
+        try {
+          parseVers(fix.vers);
+        } catch (error) {
+          fail(`vers is invalid: ${(error as Error).message}`);
+        }
+      }
+      if (!isNonEmptyString(fix.build)) fail("build is required");
+      if (!isRecord(fix.advisory) || !isNonEmptyString(fix.advisory.id) || !isNonEmptyString(fix.advisory.url))
+        fail("advisory with id and url is required");
+      else if (!/^https:\/\/\S+$/.test(fix.advisory.url)) fail("advisory.url must be an https URL");
+      checkScope(fix.scope);
+      checkConditions(fix.conditions);
+      checkSources(fix.sources);
+      const allowed = new Set(["id", "layer", "purl", "vers", "build", "advisory", "scope", "conditions", "sources"]);
+      for (const key of Object.keys(fix)) if (!allowed.has(key)) fail(`unknown field "${key}"`);
+    });
+  }
+}
+
 /** Lists every problem in a v2 registry, or an empty array when it is valid. Never throws. */
 export function registryV2Issues(value: unknown): string[] {
   if (!isRecord(value)) return ["registry must be a JSON object"];
@@ -775,7 +922,17 @@ export function registryV2Issues(value: unknown): string[] {
     }
   }
   for (const key of Object.keys(value)) {
-    if (!["schemaVersion", "ecosystem", "freshness", "rules", "unmaintained", "runtimeSupport"].includes(key))
+    if (
+      ![
+        "schemaVersion",
+        "ecosystem",
+        "freshness",
+        "rules",
+        "unmaintained",
+        "runtimeSupport",
+        "supportContext",
+      ].includes(key)
+    )
       issues.push(`unknown field "${key}"`);
   }
 
@@ -816,6 +973,9 @@ export function registryV2Issues(value: unknown): string[] {
     }
   }
 
+  if (value.supportContext !== undefined) {
+    supportContextIssues(value.supportContext, (message) => issues.push(`supportContext: ${message}`));
+  }
   if (!Array.isArray(value.rules)) {
     issues.push("rules must be an array");
     return issues;

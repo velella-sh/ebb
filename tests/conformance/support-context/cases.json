@@ -1,0 +1,130 @@
+{
+  "purl": "pkg:deb/ubuntu/openssl",
+  "version": "3.0.2-0ubuntu1.18",
+  "asOf": "2026-12-22",
+  "context": {
+    "distribution": "ubuntu",
+    "release": "22.04",
+    "stream": "server",
+    "repository": "ubuntu-security",
+    "architecture": "amd64",
+    "build": "3.0.2-0ubuntu1.18",
+    "provider": "ubuntu-pro",
+    "plan": "esm-infra"
+  },
+  "unknownEntitlement": {
+    "layers": {
+      "upstream": "end-of-life",
+      "distribution": "supported",
+      "managed-service": "unknown",
+      "commercial": "unknown"
+    },
+    "fixCount": 1,
+    "advisoryId": "USN-6986-1"
+  },
+  "activeEntitlement": {
+    "context": {
+      "distribution": "ubuntu",
+      "release": "22.04",
+      "stream": "server",
+      "repository": "ubuntu-security",
+      "architecture": "amd64",
+      "build": "3.0.2-0ubuntu1.18",
+      "provider": "ubuntu-pro",
+      "plan": "esm-infra",
+      "entitlement": "active"
+    },
+    "layers": {
+      "upstream": "end-of-life",
+      "distribution": "supported",
+      "managed-service": "supported",
+      "commercial": "unknown"
+    },
+    "fixCount": 1
+  },
+  "legacyEntitlement": {
+    "context": {
+      "distribution": "ubuntu",
+      "release": "22.04",
+      "stream": "server",
+      "repository": "ubuntu-security",
+      "architecture": "amd64",
+      "build": "3.0.2-0ubuntu1.18",
+      "provider": "ubuntu-pro",
+      "plan": "esm-legacy",
+      "entitlement": "active"
+    },
+    "layers": {
+      "upstream": "end-of-life",
+      "distribution": "supported",
+      "managed-service": "unknown",
+      "commercial": "supported"
+    },
+    "fixCount": 1
+  },
+  "inactiveEntitlement": {
+    "context": {
+      "distribution": "ubuntu",
+      "release": "22.04",
+      "stream": "server",
+      "repository": "ubuntu-security",
+      "architecture": "amd64",
+      "build": "3.0.2-0ubuntu1.18",
+      "provider": "ubuntu-pro",
+      "plan": "esm-infra",
+      "entitlement": "inactive"
+    },
+    "layers": {
+      "upstream": "end-of-life",
+      "distribution": "supported",
+      "managed-service": "not-covered",
+      "commercial": "unknown"
+    },
+    "fixCount": 1
+  },
+  "otherBuild": {
+    "context": {
+      "distribution": "ubuntu",
+      "release": "22.04",
+      "stream": "server",
+      "repository": "ubuntu-security",
+      "architecture": "amd64",
+      "build": "3.0.2-0ubuntu1.10",
+      "provider": "ubuntu-pro",
+      "plan": "esm-infra",
+      "entitlement": "active"
+    },
+    "layers": {
+      "upstream": "end-of-life",
+      "distribution": "supported",
+      "managed-service": "unknown",
+      "commercial": "unknown"
+    },
+    "fixCount": 0
+  },
+  "earlierDate": {
+    "asOf": "2023-09-01",
+    "context": {
+      "distribution": "ubuntu",
+      "release": "22.04",
+      "stream": "server",
+      "repository": "ubuntu-security",
+      "architecture": "amd64",
+      "build": "3.0.2-0ubuntu1.18",
+      "provider": "ubuntu-pro",
+      "plan": "esm-infra"
+    },
+    "layers": {
+      "upstream": "supported",
+      "distribution": "supported",
+      "managed-service": "unknown",
+      "commercial": "unknown"
+    },
+    "fixCount": 1
+  },
+  "purlQualifiers": "pkg:deb/ubuntu/openssl?distribution=ubuntu&release=22.04&stream=server&repository=ubuntu-security&architecture=amd64&build=3.0.2-0ubuntu1.18&provider=ubuntu-pro&plan=esm-infra&entitlement=active",
+  "conflictContext": {
+    "distribution": "debian"
+  },
+  "legacyVersionlessStatus": "version-dependent"
+}

@@ -11,6 +11,7 @@ import { BUNDLED_ECOSYSTEMS } from "./ecosystems.js";
 import type { DataLoader } from "./loader.js";
 import { validateRegistryV2 } from "./../registry.js";
 import type { RegistryV2Rule } from "./../registry.js";
+import type { SupportContextData } from "../support-context.js";
 import { loadedUnmaintained } from "../data-update/unmaintained.js";
 import { parsePurl } from "./../purl.js";
 import { compileRulesVers } from "./../vers/compile.js";
@@ -82,6 +83,9 @@ const loadedRulesByEcosystem = new Map<string, readonly RegistryV2Rule[]>();
 /** In-flight load promises to ensure a single async load per ecosystem. */
 const inFlightLoads = new Map<string, Promise<readonly RegistryV2Rule[]>>();
 
+/** Support-context claims and fixes parsed with each registry document. */
+const loadedSupportContext = new Map<string, SupportContextData>();
+
 let activeDataLoader: DataLoader | undefined;
 let nodeLoaderProvider: (() => DataLoader) | undefined;
 let loaderVersion = 0;
@@ -91,6 +95,7 @@ function checkActiveDataChanged(current: unknown): void {
   if (activeDataSource !== current) {
     loadedRulesByEcosystem.clear();
     loadedUnmaintained.clear();
+    loadedSupportContext.clear();
     inFlightLoads.clear();
     activeDataSource = current;
   }
@@ -104,6 +109,7 @@ export function setNodeLoaderProvider(provider: (() => DataLoader) | undefined):
   loaderVersion++;
   loadedRulesByEcosystem.clear();
   loadedUnmaintained.clear();
+  loadedSupportContext.clear();
   inFlightLoads.clear();
   activeDataSource = undefined;
 }
@@ -115,6 +121,7 @@ export function setDataLoader(loader: DataLoader): void {
   loaderVersion++;
   loadedRulesByEcosystem.clear();
   loadedUnmaintained.clear();
+  loadedSupportContext.clear();
   inFlightLoads.clear();
   activeDataSource = undefined;
 }
@@ -190,6 +197,7 @@ export function isEcosystemLoaded(ecosystem: string): boolean {
 export function clearLoadedEcosystems(): void {
   loadedRulesByEcosystem.clear();
   loadedUnmaintained.clear();
+  loadedSupportContext.clear();
   inFlightLoads.clear();
   activeDataLoader = undefined;
   activeDataSource = undefined;
@@ -221,6 +229,7 @@ export function loadEcosystem(ecosystem: string): Promise<readonly RegistryV2Rul
       loadedRulesByEcosystem.set(ecosystem, validated.rules);
       loadedUnmaintained.set(ecosystem, validated.unmaintained ?? []);
       loadedRuntimeSupport.set(ecosystem, validated.runtimeSupport ?? []);
+      loadedSupportContext.set(ecosystem, validated.supportContext ?? { claims: [] });
       return validated.rules;
     } finally {
       inFlightLoads.delete(ecosystem);
@@ -256,7 +265,25 @@ export function loadEcosystemSync(ecosystem: string): readonly RegistryV2Rule[] 
   loadedRulesByEcosystem.set(ecosystem, validated.rules);
   loadedUnmaintained.set(ecosystem, validated.unmaintained ?? []);
   loadedRuntimeSupport.set(ecosystem, validated.runtimeSupport ?? []);
+  loadedSupportContext.set(ecosystem, validated.supportContext ?? { claims: [] });
   return validated.rules;
+}
+
+/** Reads and caches support-context data for an ecosystem without loading its rules. @internal */
+export function loadSupportContextData(ecosystem: string): SupportContextData | undefined {
+  const loader = getDataLoader();
+  checkActiveDataChanged(loader);
+  const cached = loadedSupportContext.get(ecosystem);
+  if (cached !== undefined) return cached;
+  if (typeof loader.readSync !== "function") return undefined;
+  try {
+    const validated = validateRegistryV2(loader.readSync(`registry/${ecosystem}.json`));
+    const data = validated.supportContext ?? { claims: [] };
+    loadedSupportContext.set(ecosystem, data);
+    return data;
+  } catch {
+    return undefined;
+  }
 }
 
 /**

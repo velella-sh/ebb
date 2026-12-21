@@ -1,0 +1,35 @@
+{
+  "schemaVersion": "ebb.support-context.v1",
+  "query": {
+    "purl": "pkg:deb/ubuntu/openssl",
+    "version": "3.0.2-0ubuntu1.18",
+    "asOf": "2026-12-22",
+    "context": {
+      "distribution": "ubuntu",
+      "release": "22.04",
+      "stream": "server",
+      "provider": "ubuntu-pro",
+      "plan": "esm-infra",
+      "build": "3.0.2-0ubuntu1.18",
+      "repository": "ubuntu-security",
+      "architecture": "amd64",
+      "entitlement": "unknown"
+    }
+  },
+  "snapshot": {
+    "source": "bundled",
+    "version": "0.2.10",
+    "contentDigest": null
+  },
+  "layerCount": 4,
+  "layers": {
+    "upstream": "end-of-life",
+    "distribution": "supported",
+    "managed-service": "unknown",
+    "commercial": "unknown"
+  },
+  "layerFields": ["layer", "status", "conditions", "sources", "claims"],
+  "fixCount": 1,
+  "advisoryId": "USN-6986-1",
+  "contextEntitlement": "unknown"
+}

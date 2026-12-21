@@ -234,6 +234,7 @@
       "ruleMatchesVersion": true,
       "rulesIndex": true,
       "statusFromMatches": true,
+      "supportContextSnapshot": true,
       "versionForCheck": true
     },
     "./check-all": {
@@ -261,6 +262,7 @@
       "ruleMatchesVersion": true,
       "rulesIndex": true,
       "statusFromMatches": true,
+      "supportContextSnapshot": true,
       "versionForCheck": true
     },
     "./cle": {
@@ -824,6 +826,7 @@
       "isEcosystemLoaded": true,
       "loadEcosystem": true,
       "loadEcosystemSync": true,
+      "loadSupportContextData": true,
       "preload": true,
       "purlToEcosystems": true,
       "ruleEcosystems": true,
@@ -1085,10 +1088,12 @@
     },
     "./purl": {
       "PurlError": true,
+      "SUPPORT_CONTEXT_QUALIFIER_KEYS": true,
       "formatPurl": true,
       "normalizePurl": true,
       "parsePurl": true,
-      "purlIdentity": true
+      "purlIdentity": true,
+      "supportContextQualifiers": true
     },
     "./purl-alias": {
       "genericRuleAlias": true,
@@ -1382,6 +1387,14 @@
       "classifySuccessor": true,
       "hasUnstructuredNamedSuccessor": true,
       "successorKinds": true
+    },
+    "./support-context": {
+      "SUPPORT_CONTEXT_LAYERS": true,
+      "SUPPORT_CONTEXT_STATUSES": true,
+      "clearSupportContextCache": true,
+      "normalizeSupportContext": true,
+      "resolveSupportContext": true,
+      "supportContextCacheKey": true
     },
     "./upcoming": {
       "UpcomingError": true,

@@ -337,6 +337,11 @@
       "key": "evidence-resolution-9",
       "epic": 2610,
       "run": ["node", "--test", "dist/tests/packed-evidence-resolution.test.js"]
+    },
+    {
+      "key": "support-context-7",
+      "epic": 2611,
+      "run": ["node", "--test", "dist/tests/packed-support-context.test.js"]
     }
   ]
 }
