@@ -4524,6 +4524,1956 @@
         },
         "dangerousWorkflow": 10
       }
+    },
+    {
+      "date": "2026-12-21",
+      "recordedAt": "2026-12-21T19:53:09.718Z",
+      "sources": {
+        "github": "https://api.github.com/repos/velella-sh/ebb",
+        "githubDependents": "https://github.com/velella-sh/ebb/network/dependents",
+        "npm": "https://registry.npmjs.org/%40velella%2Febb",
+        "npmDownloads": "https://api.npmjs.org/downloads/point/last-week/@velella/ebb"
+      },
+      "stars": 1,
+      "forks": 3,
+      "npmLatest": "0.2.10",
+      "npmWeeklyDownloads": 3461,
+      "npmWeeklyDownloadWindow": {
+        "start": "2026-12-14",
+        "end": "2026-12-20"
+      },
+      "githubDependentRepositories": 4,
+      "npmDependentPackages": null,
+      "documentedIntegrations": 7,
+      "release": {
+        "version": "0.2.10",
+        "commit": "4172013b012c7b77e2199e2b66573370b0d9718a",
+        "dataVersion": "2026.12.19",
+        "tarballSha256": "17bb0d93fc127ec6f00520129e8d25249679edc2874b177073a1d363b9b72524",
+        "rules": 4387,
+        "precision": {
+          "baselineDisagreements": 18,
+          "candidateDisagreements": 18
+        },
+        "scorecard": {
+          "score": 8,
+          "commit": "ad4a682324dfcf991c756b48c158fe41ae089bac",
+          "date": "2026-12-21T19:05:03Z",
+          "record": "metrics/scorecard/after-0.2.10.json"
+        },
+        "ciLinks": [
+          "https://github.com/velella-sh/ebb/actions/runs/50879216648",
+          "https://github.com/velella-sh/ebb/commit/4172013b012c7b77e2199e2b66573370b0d9718a",
+          "https://github.com/velella-sh/ebb/actions/runs/50854925735",
+          "https://github.com/velella-sh/ebb/actions/runs/50867972248",
+          "https://github.com/velella-sh/ebb/actions/runs/50854925616"
+        ],
+        "recordedAt": "2026-12-21T19:53:09.711Z",
+        "precisionByImporter": [
+          {
+            "importer": "actions-archived",
+            "size": 48,
+            "precision": 0,
+            "interval": [
+              0,
+              0.0741026511527422
+            ],
+            "disagreements": 0,
+            "unverified": 48,
+            "baseline": {
+              "size": 48,
+              "precision": 0,
+              "disagreements": 0,
+              "unverified": 48
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "android-1",
+            "size": 1,
+            "precision": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ],
+            "disagreements": 0,
+            "unverified": 1,
+            "baseline": {
+              "size": 1,
+              "precision": 0,
+              "disagreements": 0,
+              "unverified": 1
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "aws-rds",
+            "size": 17,
+            "precision": 0.5294117647058824,
+            "interval": [
+              0.3096289731154949,
+              0.738351988039119
+            ],
+            "disagreements": 2,
+            "unverified": 6,
+            "baseline": {
+              "size": 17,
+              "precision": 0.5294117647058824,
+              "disagreements": 2,
+              "unverified": 6
+            },
+            "reason": "Support deadline",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "container-official-images",
+            "size": 4,
+            "precision": 0,
+            "interval": [
+              0,
+              0.48990002040399916
+            ],
+            "disagreements": 0,
+            "unverified": 4,
+            "baseline": {
+              "size": 4,
+              "precision": 0,
+              "disagreements": 0,
+              "unverified": 4
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "container-tags",
+            "size": 12,
+            "precision": 0,
+            "interval": [
+              0,
+              0.2425007574992425
+            ],
+            "disagreements": 0,
+            "unverified": 12,
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "contrib",
+            "size": 1,
+            "precision": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ],
+            "disagreements": 0,
+            "unverified": 1,
+            "reason": "—",
+            "gate": "—",
+            "pause": "—"
+          },
+          {
+            "importer": "dart-1",
+            "size": 1,
+            "precision": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ],
+            "disagreements": 0,
+            "unverified": 1,
+            "baseline": {
+              "size": 1,
+              "precision": 0,
+              "disagreements": 0,
+              "unverified": 1
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "database-1",
+            "size": 5,
+            "precision": 1,
+            "interval": [
+              0.565508505247919,
+              1
+            ],
+            "disagreements": 0,
+            "unverified": 0,
+            "baseline": {
+              "size": 5,
+              "precision": 1,
+              "disagreements": 0,
+              "unverified": 0
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Pass",
+            "pause": "—"
+          },
+          {
+            "importer": "database-2",
+            "size": 18,
+            "precision": 0,
+            "interval": [
+              0,
+              0.1758845505823749
+            ],
+            "disagreements": 0,
+            "unverified": 18,
+            "baseline": {
+              "size": 18,
+              "precision": 0,
+              "disagreements": 0,
+              "unverified": 18
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "dev-tools",
+            "size": 59,
+            "precision": 0.1016949152542373,
+            "interval": [
+              0.047447326513182495,
+              0.2046404624673654
+            ],
+            "disagreements": 0,
+            "unverified": 53,
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "distro-alpine",
+            "size": 3,
+            "precision": 1,
+            "interval": [
+              0.4384939195509822,
+              1
+            ],
+            "disagreements": 0,
+            "unverified": 0,
+            "baseline": {
+              "size": 3,
+              "precision": 1,
+              "disagreements": 0,
+              "unverified": 0
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Pass",
+            "pause": "—"
+          },
+          {
+            "importer": "distro-debian",
+            "size": 2,
+            "precision": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ],
+            "disagreements": 0,
+            "unverified": 2,
+            "baseline": {
+              "size": 2,
+              "precision": 0,
+              "disagreements": 0,
+              "unverified": 2
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "distro-packages",
+            "size": 97,
+            "precision": 0,
+            "interval": [
+              0,
+              0.03809538920445529
+            ],
+            "disagreements": 0,
+            "unverified": 97,
+            "baseline": {
+              "size": 97,
+              "precision": 0,
+              "disagreements": 0,
+              "unverified": 97
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "distro-ubuntu",
+            "size": 1,
+            "precision": 1,
+            "interval": [
+              0.20654329147389294,
+              1
+            ],
+            "disagreements": 0,
+            "unverified": 0,
+            "baseline": {
+              "size": 1,
+              "precision": 1,
+              "disagreements": 0,
+              "unverified": 0
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Pass",
+            "pause": "—"
+          },
+          {
+            "importer": "dotnet-1",
+            "size": 6,
+            "precision": 0,
+            "interval": [
+              0,
+              0.3903430336530645
+            ],
+            "disagreements": 0,
+            "unverified": 6,
+            "baseline": {
+              "size": 6,
+              "precision": 0,
+              "disagreements": 0,
+              "unverified": 6
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "dotnet-2",
+            "size": 97,
+            "precision": 0.18556701030927836,
+            "interval": [
+              0.12072806645374706,
+              0.27436284840678665
+            ],
+            "disagreements": 0,
+            "unverified": 79,
+            "baseline": {
+              "size": 97,
+              "precision": 0.16494845360824742,
+              "disagreements": 0,
+              "unverified": 81
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "endoflife-date",
+            "size": 21,
+            "precision": 0.09523809523809523,
+            "interval": [
+              0.026518208796947225,
+              0.2891458386074067
+            ],
+            "disagreements": 0,
+            "unverified": 19,
+            "baseline": {
+              "size": 21,
+              "precision": 0.09523809523809523,
+              "disagreements": 0,
+              "unverified": 19
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "framework-angular",
+            "size": 14,
+            "precision": 0,
+            "interval": [
+              0,
+              0.21531701192718142
+            ],
+            "disagreements": 0,
+            "unverified": 14,
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "framework-angularjs",
+            "size": 12,
+            "precision": 0,
+            "interval": [
+              0,
+              0.2425007574992425
+            ],
+            "disagreements": 0,
+            "unverified": 12,
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "framework-electron",
+            "size": 2,
+            "precision": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ],
+            "disagreements": 0,
+            "unverified": 2,
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "framework-laravel",
+            "size": 32,
+            "precision": 0,
+            "interval": [
+              0,
+              0.1071827150573635
+            ],
+            "disagreements": 0,
+            "unverified": 32,
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "framework-quarkus",
+            "size": 3,
+            "precision": 0,
+            "interval": [
+              0,
+              0.5615060804490177
+            ],
+            "disagreements": 0,
+            "unverified": 3,
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "framework-rails",
+            "size": 13,
+            "precision": 0,
+            "interval": [
+              0,
+              0.22810184305529166
+            ],
+            "disagreements": 0,
+            "unverified": 13,
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "framework-spring-framework",
+            "size": 45,
+            "precision": 0,
+            "interval": [
+              0,
+              0.07865426194064076
+            ],
+            "disagreements": 0,
+            "unverified": 45,
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "framework-symfony",
+            "size": 63,
+            "precision": 0,
+            "interval": [
+              0,
+              0.05747319034852546
+            ],
+            "disagreements": 0,
+            "unverified": 63,
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "go-2",
+            "size": 97,
+            "precision": 0.7216494845360825,
+            "interval": [
+              0.6253217812082499,
+              0.8010895411031771
+            ],
+            "disagreements": 2,
+            "unverified": 25,
+            "baseline": {
+              "size": 97,
+              "precision": 0.6701030927835051,
+              "disagreements": 4,
+              "unverified": 28
+            },
+            "reason": "Module replacement or retraction",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "helm-deprecated",
+            "size": 40,
+            "precision": 0,
+            "interval": [
+              0,
+              0.08762453925039232
+            ],
+            "disagreements": 0,
+            "unverified": 40,
+            "baseline": {
+              "size": 40,
+              "precision": 0,
+              "disagreements": 0,
+              "unverified": 40
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "java-2",
+            "size": 5,
+            "precision": 1,
+            "interval": [
+              0.565508505247919,
+              1
+            ],
+            "disagreements": 0,
+            "unverified": 0,
+            "baseline": {
+              "size": 5,
+              "precision": 1,
+              "disagreements": 0,
+              "unverified": 0
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Pass",
+            "pause": "—"
+          },
+          {
+            "importer": "jvm-vendors",
+            "size": 56,
+            "precision": 0.03571428571428571,
+            "interval": [
+              0.009849218502577643,
+              0.12119005852210084
+            ],
+            "disagreements": 0,
+            "unverified": 54,
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "kubernetes-2",
+            "size": 8,
+            "precision": 0,
+            "interval": [
+              0,
+              0.3244156195108769
+            ],
+            "disagreements": 0,
+            "unverified": 8,
+            "baseline": {
+              "size": 8,
+              "precision": 0,
+              "disagreements": 0,
+              "unverified": 8
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "kubernetes-gates",
+            "size": 97,
+            "precision": 0,
+            "interval": [
+              0,
+              0.03809538920445529
+            ],
+            "disagreements": 0,
+            "unverified": 97,
+            "baseline": {
+              "size": 97,
+              "precision": 0,
+              "disagreements": 0,
+              "unverified": 97
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "managed-aws-database",
+            "size": 97,
+            "precision": 0.09278350515463918,
+            "interval": [
+              0.04958265664341581,
+              0.16701049538907872
+            ],
+            "disagreements": 6,
+            "unverified": 82,
+            "baseline": {
+              "size": 97,
+              "precision": 0.10309278350515463,
+              "disagreements": 10,
+              "unverified": 77
+            },
+            "reason": "Support deadline",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "managed-aws-kubernetes",
+            "size": 7,
+            "precision": 1,
+            "interval": [
+              0.6456611570247934,
+              1
+            ],
+            "disagreements": 0,
+            "unverified": 0,
+            "baseline": {
+              "size": 7,
+              "precision": 1,
+              "disagreements": 0,
+              "unverified": 0
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Pass",
+            "pause": "—"
+          },
+          {
+            "importer": "managed-azure-database",
+            "size": 13,
+            "precision": 0.5384615384615384,
+            "interval": [
+              0.29143432431832045,
+              0.7679424569851186
+            ],
+            "disagreements": 0,
+            "unverified": 6,
+            "baseline": {
+              "size": 13,
+              "precision": 0.5384615384615384,
+              "disagreements": 0,
+              "unverified": 6
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "managed-azure-kubernetes",
+            "size": 1,
+            "precision": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ],
+            "disagreements": 0,
+            "unverified": 1,
+            "baseline": {
+              "size": 1,
+              "precision": 0,
+              "disagreements": 0,
+              "unverified": 1
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "managed-google-database",
+            "size": 11,
+            "precision": 0.9090909090909091,
+            "interval": [
+              0.6226353745137962,
+              0.9837682477371741
+            ],
+            "disagreements": 0,
+            "unverified": 1,
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Pass",
+            "pause": "—"
+          },
+          {
+            "importer": "managed-google-kubernetes",
+            "size": 12,
+            "precision": 0,
+            "interval": [
+              0,
+              0.2425007574992425
+            ],
+            "disagreements": 9,
+            "unverified": 3,
+            "baseline": {
+              "size": 12,
+              "precision": 0,
+              "disagreements": 9,
+              "unverified": 3
+            },
+            "reason": "Support deadline",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "managed-heroku-database",
+            "size": 3,
+            "precision": 1,
+            "interval": [
+              0.4384939195509822,
+              1
+            ],
+            "disagreements": 0,
+            "unverified": 0,
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Pass",
+            "pause": "—"
+          },
+          {
+            "importer": "manual",
+            "size": 97,
+            "precision": 0.10309278350515463,
+            "interval": [
+              0.05696687937241661,
+              0.1794593574187489
+            ],
+            "disagreements": 1,
+            "unverified": 86,
+            "baseline": {
+              "size": 97,
+              "precision": 0.041237113402061855,
+              "disagreements": 0,
+              "unverified": 93
+            },
+            "reason": "Claim differs",
+            "gate": "—",
+            "pause": "—"
+          },
+          {
+            "importer": "models-anthropic-api",
+            "size": 24,
+            "precision": 0,
+            "interval": [
+              0,
+              0.13798057582897535
+            ],
+            "disagreements": 0,
+            "unverified": 24,
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "models-aws-bedrock",
+            "size": 97,
+            "precision": 0,
+            "interval": [
+              0,
+              0.03809538920445529
+            ],
+            "disagreements": 0,
+            "unverified": 97,
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "models-gemini-api",
+            "size": 56,
+            "precision": 0,
+            "interval": [
+              0,
+              0.06419614448811528
+            ],
+            "disagreements": 0,
+            "unverified": 56,
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "models-openai-api",
+            "size": 97,
+            "precision": 0,
+            "interval": [
+              0,
+              0.03809538920445529
+            ],
+            "disagreements": 0,
+            "unverified": 97,
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "nodejs-schedule",
+            "size": 7,
+            "precision": 1,
+            "interval": [
+              0.6456611570247934,
+              1
+            ],
+            "disagreements": 0,
+            "unverified": 0,
+            "baseline": {
+              "size": 7,
+              "precision": 1,
+              "disagreements": 0,
+              "unverified": 0
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Pass",
+            "pause": "—"
+          },
+          {
+            "importer": "npm-deprecated",
+            "size": 97,
+            "precision": 0.5567010309278351,
+            "interval": [
+              0.45755626177249387,
+              0.6515257044001969
+            ],
+            "disagreements": 13,
+            "unverified": 30,
+            "baseline": {
+              "size": 97,
+              "precision": 0.5154639175257731,
+              "disagreements": 12,
+              "unverified": 35
+            },
+            "reason": "Version flag, event or replacement",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "npm-deprecated-versions",
+            "size": 97,
+            "precision": 0.8041237113402062,
+            "interval": [
+              0.7142143988267906,
+              0.8708616015540047
+            ],
+            "disagreements": 0,
+            "unverified": 19,
+            "baseline": {
+              "size": 97,
+              "precision": 0.9587628865979382,
+              "disagreements": 0,
+              "unverified": 4
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "os-releases",
+            "size": 58,
+            "precision": 0,
+            "interval": [
+              0,
+              0.062119996895293766
+            ],
+            "disagreements": 0,
+            "unverified": 58,
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "osv",
+            "size": 2,
+            "precision": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ],
+            "disagreements": 0,
+            "unverified": 2,
+            "baseline": {
+              "size": 2,
+              "precision": 0,
+              "disagreements": 0,
+              "unverified": 2
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "php-2",
+            "size": 97,
+            "precision": 0.9484536082474226,
+            "interval": [
+              0.8849549104296393,
+              0.9777842765725503
+            ],
+            "disagreements": 5,
+            "unverified": 0,
+            "baseline": {
+              "size": 97,
+              "precision": 0.979381443298969,
+              "disagreements": 2,
+              "unverified": 0
+            },
+            "reason": "Abandonment or replacement",
+            "threshold": 0.9,
+            "gate": "Pass",
+            "pause": "two consecutive weekly precision disagreements"
+          },
+          {
+            "importer": "pypi-inactive",
+            "size": 27,
+            "precision": 0.3333333333333333,
+            "interval": [
+              0.1864305444359335,
+              0.521755801278945
+            ],
+            "disagreements": 1,
+            "unverified": 17,
+            "baseline": {
+              "size": 27,
+              "precision": 0.4444444444444444,
+              "disagreements": 1,
+              "unverified": 14
+            },
+            "reason": "Project status or version range",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "pypi-status",
+            "size": 22,
+            "precision": 0.045454545454545456,
+            "interval": [
+              0.008069219301147859,
+              0.21798489499518056
+            ],
+            "disagreements": 0,
+            "unverified": 21,
+            "baseline": {
+              "size": 22,
+              "precision": 0,
+              "disagreements": 0,
+              "unverified": 22
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "python-release-cycle",
+            "size": 1,
+            "precision": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ],
+            "disagreements": 0,
+            "unverified": 1,
+            "baseline": {
+              "size": 1,
+              "precision": 0,
+              "disagreements": 0,
+              "unverified": 1
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "runner-images",
+            "size": 18,
+            "precision": 0,
+            "interval": [
+              0,
+              0.1758845505823749
+            ],
+            "disagreements": 0,
+            "unverified": 18,
+            "baseline": {
+              "size": 18,
+              "precision": 0,
+              "disagreements": 0,
+              "unverified": 18
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "rust-1",
+            "size": 1,
+            "precision": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ],
+            "disagreements": 0,
+            "unverified": 1,
+            "baseline": {
+              "size": 1,
+              "precision": 0,
+              "disagreements": 0,
+              "unverified": 1
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "rust-2",
+            "size": 4,
+            "precision": 1,
+            "interval": [
+              0.5100999795960008,
+              1
+            ],
+            "disagreements": 0,
+            "unverified": 0,
+            "baseline": {
+              "size": 4,
+              "precision": 1,
+              "disagreements": 0,
+              "unverified": 0
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Pass",
+            "pause": "—"
+          },
+          {
+            "importer": "security-md-lines",
+            "size": 2,
+            "precision": 1,
+            "interval": [
+              0.3423719528896193,
+              1
+            ],
+            "disagreements": 0,
+            "unverified": 0,
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Pass",
+            "pause": "—"
+          },
+          {
+            "importer": "server-software-container",
+            "size": 11,
+            "precision": 0,
+            "interval": [
+              2.057132194452876e-17,
+              0.2588400172488141
+            ],
+            "disagreements": 0,
+            "unverified": 11,
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "server-software-database",
+            "size": 19,
+            "precision": 0,
+            "interval": [
+              0,
+              0.16818436536845052
+            ],
+            "disagreements": 0,
+            "unverified": 19,
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "server-software-infrastructure",
+            "size": 59,
+            "precision": 0.3050847457627119,
+            "interval": [
+              0.20253473477602127,
+              0.43146567259743834
+            ],
+            "disagreements": 0,
+            "unverified": 41,
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "server-software-java",
+            "size": 3,
+            "precision": 0,
+            "interval": [
+              0,
+              0.5615060804490177
+            ],
+            "disagreements": 0,
+            "unverified": 3,
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "serverless-1",
+            "size": 26,
+            "precision": 1,
+            "interval": [
+              0.8712669561953783,
+              1
+            ],
+            "disagreements": 0,
+            "unverified": 0,
+            "baseline": {
+              "size": 26,
+              "precision": 1,
+              "disagreements": 0,
+              "unverified": 0
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Pass",
+            "pause": "—"
+          },
+          {
+            "importer": "serverless-2",
+            "size": 25,
+            "precision": 0,
+            "interval": [
+              0,
+              0.13319649395317873
+            ],
+            "disagreements": 0,
+            "unverified": 25,
+            "baseline": {
+              "size": 25,
+              "precision": 0,
+              "disagreements": 0,
+              "unverified": 25
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "shell-1",
+            "size": 2,
+            "precision": 0,
+            "interval": [
+              0,
+              0.6576280471103807
+            ],
+            "disagreements": 0,
+            "unverified": 2,
+            "baseline": {
+              "size": 2,
+              "precision": 0,
+              "disagreements": 0,
+              "unverified": 2
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "terraform-1",
+            "size": 10,
+            "precision": 0,
+            "interval": [
+              0,
+              0.2775401687666165
+            ],
+            "disagreements": 0,
+            "unverified": 10,
+            "baseline": {
+              "size": 10,
+              "precision": 0,
+              "disagreements": 0,
+              "unverified": 10
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "terraform-3",
+            "size": 5,
+            "precision": 0,
+            "interval": [
+              0,
+              0.43449149475208104
+            ],
+            "disagreements": 0,
+            "unverified": 5,
+            "baseline": {
+              "size": 5,
+              "precision": 0,
+              "disagreements": 0,
+              "unverified": 5
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "vendor-rds-postgres",
+            "size": 1,
+            "precision": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ],
+            "disagreements": 1,
+            "unverified": 0,
+            "baseline": {
+              "size": 1,
+              "precision": 0,
+              "disagreements": 1,
+              "unverified": 0
+            },
+            "reason": "Support deadline",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          },
+          {
+            "importer": "vendor-sles",
+            "size": 1,
+            "precision": 0,
+            "interval": [
+              0,
+              0.7934567085261071
+            ],
+            "disagreements": 0,
+            "unverified": 1,
+            "baseline": {
+              "size": 1,
+              "precision": 0,
+              "disagreements": 0,
+              "unverified": 1
+            },
+            "reason": "—",
+            "threshold": 0.9,
+            "gate": "Hold",
+            "pause": "below precision floor"
+          }
+        ],
+        "precisionDate": "2026-12-21",
+        "pageCounts": {
+          "ai-models": 745,
+          "readiness": 18,
+          "images": 6,
+          "versions": 24
+        },
+        "candidate": {
+          "run": "https://github.com/velella-sh/ebb/actions/runs/50867972248",
+          "dataTag": "data-v2026.12.19",
+          "tarballSha256": "17bb0d93fc127ec6f00520129e8d25249679edc2874b177073a1d363b9b72524",
+          "acceptance": [
+            {
+              "key": "tests-tidy-6",
+              "ok": true,
+              "detail": "{\"mainCI\":{\"run\":\"https://github.com/velella-sh/ebb/actions/runs/50854925616\",\"commit\":\"4172013b012c7b77e2199e2b66573370b0d9718a\",\"runner\":\"ubuntu-latest\",\"node24CheckStepSeconds\":466},\"site\":\"https://github.com/velella-sh/ebb/actions/runs/50854925735\",\"coverage\":{\"LF\":72818,\"LH\":69603,\"BRF\":29252,\"BRH\":25694}}"
+            },
+            {
+              "key": "stranded-packages-3",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "ai-model-tracker-3",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "readiness-pages-3",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "security-md-lines-3",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "image-tag-pages-3",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "version-picker-pages-3",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "unpatched-after-eol-3",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "cutoff-digest-3",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "browser-extensions-data-3",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "platform-sunsets-3",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "static-api",
+              "ok": true,
+              "detail": "Starting smoke test against https://velella.sh/ebb/api/v1...\nSmoke test passed: all requested endpoints validated."
+            },
+            {
+              "key": "pages/ai-models",
+              "ok": true,
+              "detail": "{\"count\":745,\"sample\":\"https://velella.sh/ebb/ai-models/anthropic-api-claude-1-0/\"}"
+            },
+            {
+              "key": "pages/readiness",
+              "ok": true,
+              "detail": "{\"count\":18,\"sample\":\"https://velella.sh/ebb/readiness/dotnet-10-0/\"}"
+            },
+            {
+              "key": "pages/images",
+              "ok": true,
+              "detail": "{\"count\":6,\"sample\":\"https://velella.sh/ebb/images/node-22/\"}"
+            },
+            {
+              "key": "pages/versions",
+              "ok": true,
+              "detail": "{\"count\":24,\"sample\":\"https://velella.sh/ebb/versions/android-com-android-billingclient-billing/\"}"
+            }
+          ],
+          "readers": {
+            "typescript": {
+              "pass": 112,
+              "fail": 0,
+              "skipped": 0
+            },
+            "patchedGo": {
+              "pass": 102,
+              "fail": 0,
+              "skipped": 5
+            },
+            "patchedPython": {
+              "pass": 100,
+              "fail": 0,
+              "skipped": 7
+            },
+            "cpe": {
+              "typescript": 21,
+              "go": 21,
+              "python": 21
+            }
+          }
+        },
+        "readers": {
+          "typescript": {
+            "pass": 112,
+            "fail": 0,
+            "skipped": 0
+          },
+          "patchedGo": {
+            "pass": 102,
+            "fail": 0,
+            "skipped": 5
+          },
+          "patchedPython": {
+            "pass": 100,
+            "fail": 0,
+            "skipped": 7
+          },
+          "cpe": {
+            "typescript": 21,
+            "go": 21,
+            "python": 21
+          }
+        },
+        "readiness": {
+          "ready": true,
+          "version": "0.2.10",
+          "conditions": [
+            {
+              "id": "roadmap",
+              "ok": true,
+              "detail": "Only release verification #2608 remains open."
+            },
+            {
+              "id": "main-green",
+              "ok": true,
+              "detail": "Every check on main is green."
+            },
+            {
+              "id": "npm-check",
+              "ok": true,
+              "detail": "Node 24 check passed on main."
+            },
+            {
+              "id": "scorecard",
+              "ok": true,
+              "detail": "Scorecard 8 is at least 7."
+            },
+            {
+              "id": "no-breaking-change",
+              "ok": true,
+              "detail": "No unannounced breaking contract change."
+            },
+            {
+              "id": "safety-checks",
+              "ok": true,
+              "detail": "Safety checks are green."
+            },
+            {
+              "id": "precision-gates",
+              "ok": true,
+              "detail": "Candidate disagreements (18) do not exceed the baseline (18)."
+            },
+            {
+              "id": "recovery-proof",
+              "ok": true,
+              "detail": "Both forced failures recovered without a manual step and the summary matches the metrics."
+            },
+            {
+              "id": "acceptance",
+              "ok": true,
+              "detail": "Ten cases and main CI required. Three approved deferrals to 0.2.11."
+            }
+          ],
+          "epics": [
+            {
+              "epic": 2296,
+              "key": "tests-tidy-6",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2303,
+              "key": "repo-autopilot-7",
+              "status": "deferred",
+              "reason": "Approved in #2608 for 0.2.11. Tracked in #2453."
+            },
+            {
+              "epic": 2295,
+              "key": "contrib-merge-8",
+              "status": "deferred",
+              "reason": "Approved in #2608 for 0.2.11. Tracked in #2312."
+            },
+            {
+              "epic": 2297,
+              "key": "issue-to-rule-7",
+              "status": "deferred",
+              "reason": "Approved in #2608 for 0.2.11. Tracked in #2454."
+            },
+            {
+              "epic": 2568,
+              "key": "stranded-packages-3",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2569,
+              "key": "ai-model-tracker-3",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2570,
+              "key": "readiness-pages-3",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2571,
+              "key": "security-md-lines-3",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2572,
+              "key": "image-tag-pages-3",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2573,
+              "key": "version-picker-pages-3",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2574,
+              "key": "unpatched-after-eol-3",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2575,
+              "key": "cutoff-digest-3",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2576,
+              "key": "browser-extensions-data-3",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            },
+            {
+              "epic": 2577,
+              "key": "platform-sunsets-3",
+              "status": "usable",
+              "reason": "Epic is closed and the key can run."
+            }
+          ]
+        },
+        "verification": {
+          "ok": true,
+          "results": [
+            {
+              "name": "npm install",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "npm pack",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "acceptance keys",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "npm registry",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "GitHub, npm and homepage release numbers",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "site",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "static api",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "npm audit signatures",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "download release asset",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "compare npm and GitHub bytes",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "gh attestation verify",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "name": "scorecard",
+              "ok": true,
+              "detail": "passed"
+            }
+          ],
+          "acceptance": [
+            {
+              "key": "tests-tidy-6",
+              "ok": true,
+              "detail": "{\"mainCI\":{\"run\":\"https://github.com/velella-sh/ebb/actions/runs/50854925616\",\"commit\":\"4172013b012c7b77e2199e2b66573370b0d9718a\",\"runner\":\"ubuntu-latest\",\"node24CheckStepSeconds\":466},\"site\":\"https://github.com/velella-sh/ebb/actions/runs/50854925735\",\"coverage\":{\"LF\":72818,\"LH\":69603,\"BRF\":29252,\"BRH\":25694}}"
+            },
+            {
+              "key": "stranded-packages-3",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "ai-model-tracker-3",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "readiness-pages-3",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "security-md-lines-3",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "image-tag-pages-3",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "version-picker-pages-3",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "unpatched-after-eol-3",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "cutoff-digest-3",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "browser-extensions-data-3",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "platform-sunsets-3",
+              "ok": true,
+              "detail": "passed"
+            },
+            {
+              "key": "static-api",
+              "ok": true,
+              "detail": "Starting smoke test against https://velella.sh/ebb/api/v1...\nSmoke test passed: all requested endpoints validated."
+            },
+            {
+              "key": "pages/ai-models",
+              "ok": true,
+              "detail": "{\"count\":745,\"sample\":\"https://velella.sh/ebb/ai-models/anthropic-api-claude-1-0/\"}"
+            },
+            {
+              "key": "pages/readiness",
+              "ok": true,
+              "detail": "{\"count\":18,\"sample\":\"https://velella.sh/ebb/readiness/dotnet-10-0/\"}"
+            },
+            {
+              "key": "pages/images",
+              "ok": true,
+              "detail": "{\"count\":6,\"sample\":\"https://velella.sh/ebb/images/node-22/\"}"
+            },
+            {
+              "key": "pages/versions",
+              "ok": true,
+              "detail": "{\"count\":24,\"sample\":\"https://velella.sh/ebb/versions/android-com-android-billingclient-billing/\"}"
+            }
+          ]
+        },
+        "coverage": {
+          "LF": 72818,
+          "LH": 69603,
+          "BRF": 29252,
+          "BRH": 25694
+        },
+        "mainCI": {
+          "run": "https://github.com/velella-sh/ebb/actions/runs/50854925616",
+          "commit": "4172013b012c7b77e2199e2b66573370b0d9718a",
+          "runner": "ubuntu-latest",
+          "node24CheckStepSeconds": 466
+        },
+        "assets": {
+          "software": [
+            {
+              "digest": "sha256:67dd746b73883258672bdf0dc7dc62580d5730d6009b2467a729d37aa1b3475e",
+              "name": "candidate-v0.2.10.json"
+            },
+            {
+              "digest": "sha256:52360d9e9bd84afe22c219c67c931cd0fb10d1d64b7d636d3ba188baed0bd369",
+              "name": "candidate-v0.2.10.json.sigstore.json"
+            },
+            {
+              "digest": "sha256:7d42f0962675671261d91a6c3baeff935c66084865d84b55fa147695f7568457",
+              "name": "ebb-conformance-0.2.10.tar.gz"
+            },
+            {
+              "digest": "sha256:28079fa885d70e87646aacdd0eb751514700cb71b431e60593288ccda4d3aac2",
+              "name": "ebb-conformance-0.2.10.tar.gz.sha256"
+            },
+            {
+              "digest": "sha256:5b38187b8ce848f04aec03ae5db3dce9533b7c517db2ec754e32138a0a65fe1b",
+              "name": "ebb-conformance-0.2.10.tar.gz.sha256.sigstore.json"
+            },
+            {
+              "digest": "sha256:5b38187b8ce848f04aec03ae5db3dce9533b7c517db2ec754e32138a0a65fe1b",
+              "name": "ebb-conformance-0.2.10.tar.gz.sigstore.json"
+            },
+            {
+              "digest": "sha256:04bf994029cb052db2cbeb156061cbed31631e426602f236f68026c0688e74ab",
+              "name": "size-and-scale-0.2.10.json"
+            },
+            {
+              "digest": "sha256:52360d9e9bd84afe22c219c67c931cd0fb10d1d64b7d636d3ba188baed0bd369",
+              "name": "size-and-scale-0.2.10.json.sigstore.json"
+            },
+            {
+              "digest": "sha256:17bb0d93fc127ec6f00520129e8d25249679edc2874b177073a1d363b9b72524",
+              "name": "velella-ebb-0.2.10.tgz"
+            },
+            {
+              "digest": "sha256:44def90c1ad5858c6996572a1a951060466888f355a3c6e5d760e31e3d7475e8",
+              "name": "velella-ebb-0.2.10.tgz.intoto.jsonl"
+            },
+            {
+              "digest": "sha256:6c6484607e4e417e3aafc584bcd33fb29b54ac49ae46caecd6f4166ea59ba24d",
+              "name": "velella-ebb-0.2.10.tgz.sha256"
+            },
+            {
+              "digest": "sha256:52360d9e9bd84afe22c219c67c931cd0fb10d1d64b7d636d3ba188baed0bd369",
+              "name": "velella-ebb-0.2.10.tgz.sha256.sigstore.json"
+            },
+            {
+              "digest": "sha256:52360d9e9bd84afe22c219c67c931cd0fb10d1d64b7d636d3ba188baed0bd369",
+              "name": "velella-ebb-0.2.10.tgz.sigstore.json"
+            }
+          ],
+          "data": [
+            {
+              "digest": "sha256:bd2672189a928965bd3c4d7436d8c9ae7d1dadfb658b3548efb2a0761ac6cb67",
+              "name": "counts-by-ecosystem.csv"
+            },
+            {
+              "digest": "sha256:7c99f0e9504f92cc2ceed5275fea9596d4f23075b874c0aef4ed6859fe54670a",
+              "name": "counts-by-event.csv"
+            },
+            {
+              "digest": "sha256:afa2ce48bbc1000a4f9d040612d1e6a3e60623176f9a7aa53c0ec217d199dc02",
+              "name": "counts-by-month.csv"
+            },
+            {
+              "digest": "sha256:ac7ba58ad7502e2a940a74c9edb1d5788463f49e3ef573c4c55a0112454bd98a",
+              "name": "data-changelog.atom"
+            },
+            {
+              "digest": "sha256:0c421d7e23fe36dcfe9372bca117025998bf42c72d51cd3e24da294a9ffc01bf",
+              "name": "data-diff.json"
+            },
+            {
+              "digest": "sha256:ad4b7244143568392c7a82dad37da75a1aa7619aaf40fa0e627f1e333a050543",
+              "name": "dataset-manifest.json"
+            },
+            {
+              "digest": "sha256:fe64f652defb806335c7a684dd94bd169ae7aadce249a5136370d8ea3180c2f4",
+              "name": "DATASET-SHA256SUMS"
+            },
+            {
+              "digest": "sha256:e36461e29f36376944452e574185253b41abb4c4cdaf9e7c288b7d8336b56f5e",
+              "name": "DATASET-SHA256SUMS.sigstore.json"
+            },
+            {
+              "digest": "sha256:656eeb52fd3fd3a562ab306b89e957352d500980f96733eb9967062530938e4e",
+              "name": "ebb-data-2026.12.19-dotnet.json"
+            },
+            {
+              "digest": "sha256:817215cccb1626ebb6ba8c6426a262e294d3080226a8f6aefdadb63a9cdd3ec6",
+              "name": "ebb-data-2026.12.19-dotnet.json.gz"
+            },
+            {
+              "digest": "sha256:68c424f2c0cbdcc962ee81ae814ab4816f2067a8e3c1e5417d9713a174952fe7",
+              "name": "ebb-data-2026.12.19-go.json"
+            },
+            {
+              "digest": "sha256:df8ae5d528554dd9a858f72b244502e1419b0a6c51789ae76edb81b29552237a",
+              "name": "ebb-data-2026.12.19-go.json.gz"
+            },
+            {
+              "digest": "sha256:0d5068f695389d1266f6b88dbe6190c72ad046d30ce6df5366ff78ec886b9a4c",
+              "name": "ebb-data-2026.12.19-java.json"
+            },
+            {
+              "digest": "sha256:7fc1a7645d7f904747b4537426274960865fdbb6f3b4e58e9f2ec6cca91aa2e3",
+              "name": "ebb-data-2026.12.19-java.json.gz"
+            },
+            {
+              "digest": "sha256:8d30e7f43e404050294536fef44a856f06e9bb446efefb97f02714332a33d8a9",
+              "name": "ebb-data-2026.12.19-npm.json"
+            },
+            {
+              "digest": "sha256:f965d0f3857b7248887a4b821b8728a6e23498a04bb9c389a911f2a8e9f93e71",
+              "name": "ebb-data-2026.12.19-npm.json.gz"
+            },
+            {
+              "digest": "sha256:1ed7255ca616ad5c40cfa27e63f5216b94e351e31276dd2131a6e4896e5befb2",
+              "name": "ebb-data-2026.12.19-python.json"
+            },
+            {
+              "digest": "sha256:fd9ec989ac21336c8c606dfcdce1fa1d7e667d2fadbbfdbc0ad817fd7d0092a5",
+              "name": "ebb-data-2026.12.19-python.json.gz"
+            },
+            {
+              "digest": "sha256:6376c856d63e2d7fa05c4b9ea51f34f1ea9391a5f78ee1dfbfbdf09b3c210da7",
+              "name": "ebb-data-2026.12.19-ruby.json"
+            },
+            {
+              "digest": "sha256:a29107bb7ed4af59f56b249afdc65a42f2f7209c5b5f93be7b77fc65beb9eb6c",
+              "name": "ebb-data-2026.12.19-ruby.json.gz"
+            },
+            {
+              "digest": "sha256:d2bab2a1954fa8cde50e417078fd5e3b08c696b074ca6572a3cace7c2f1cbe69",
+              "name": "ebb-data-2026.12.19-rust.json"
+            },
+            {
+              "digest": "sha256:64cbb8ad62eed2689445af103fb26e38370b723d1f8d08782d51fdc79c861f74",
+              "name": "ebb-data-2026.12.19-rust.json.gz"
+            },
+            {
+              "digest": "sha256:1681bc713e502010b21fd40c19373225d44b6cf3e0b799e0e3d46118ea3a5879",
+              "name": "ebb-data-2026.12.19.json"
+            },
+            {
+              "digest": "sha256:61d52026a4d1f6dd572c4fa2f141912286ee3dbb85b5cf4f9f07453c6634f911",
+              "name": "ebb-data-2026.12.19.json.gz"
+            },
+            {
+              "digest": "sha256:20e2214d5aa09de98e35308b9045b4b94cacf0ff579fb580afbfc37491cef8c2",
+              "name": "ebb-data-2026.12.19.json.sigstore.json"
+            },
+            {
+              "digest": "sha256:9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94",
+              "name": "LICENSE-DATA"
+            },
+            {
+              "digest": "sha256:02cd2d1b4bfff820f153c90c868059371318c346a4ac790043783bf2f21a0aac",
+              "name": "prediction-table.json"
+            },
+            {
+              "digest": "sha256:d31e4d8b04fcbf3998e6d1ec5ec0420835f706fedb0a539b10982cc997f54179",
+              "name": "predictions.csv"
+            },
+            {
+              "digest": "sha256:f9c2e12b75b41689699bc573c3a0dad0574514c0830aa0b39c1fd8d29ee33374",
+              "name": "predictions.jsonl"
+            },
+            {
+              "digest": "sha256:8717d8de246d2a9cee7f66c39d27238f946e028df72ca5674a5c56c47cc3406c",
+              "name": "release-log.jsonl"
+            },
+            {
+              "digest": "sha256:539d70dda92d1dc20da9d6474fe5c5bcc653cd3965286138355a076f53e39c22",
+              "name": "release-log.jsonl.sigstore.json"
+            },
+            {
+              "digest": "sha256:fe539bbae44e1debf5307764e92ed121c414a7b66880123f773fa37197146302",
+              "name": "release-notes.md"
+            },
+            {
+              "digest": "sha256:546579235d63d206abef5d5588f8765fa1a32a94ebffd955abfac1f5ee705f1e",
+              "name": "release-provenance.intoto.jsonl"
+            },
+            {
+              "digest": "sha256:f8145769ed3e9eb251dbbe4ebc92f79e61e38753a5ce75bd11cd1deb99ec0c85",
+              "name": "release-provenance.sigstore.json"
+            },
+            {
+              "digest": "sha256:ecaf05b97a7e09c9563e37de80aabc4c76c1ef243719ead9e1410d0821941d0f",
+              "name": "rules.csv"
+            },
+            {
+              "digest": "sha256:4a4384c10d2c4a27c0b76840ca36c4587591eec70b71ab7b590cb139b81f798d",
+              "name": "rules.jsonl"
+            },
+            {
+              "digest": "sha256:746ae59ca1762f1fd48b2c4ce9fa88f804236aba6b935f6aa8769aad056f20e8",
+              "name": "SHA256SUMS"
+            }
+          ]
+        },
+        "dangerousWorkflow": 10
+      }
     }
   ]
 }
