@@ -141,7 +141,7 @@ describe("MCP packed tarball stdio", () => {
       };
       const manifest = JSON.parse(readFileSync(join(repoRoot, "server.json"), "utf8"));
       const snapshot = manifest._meta["io.modelcontextprotocol.registry/publisher-provided"].toolDescriptions;
-      assert.equal(available.result.tools.length, 10);
+      assert.equal(available.result.tools.length, 11);
       assert.deepEqual(
         Object.fromEntries(available.result.tools.map(({ name, description }) => [name, description])),
         snapshot,

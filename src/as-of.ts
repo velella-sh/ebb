@@ -1,3 +1,4 @@
+import { evaluateRuleConsequences } from "./consequences.js";
 import { checkRuntimeSupport } from "./data-update/runtime-support.js";
 import { checkUnmaintained } from "./data-update/unmaintained.js";
 /**
@@ -157,6 +158,10 @@ export function asOf(date: string, options?: AsOfOptions): AsOfClient {
       };
       if (rule.replacements && rule.replacements.length > 0) {
         matchItem.replacements = rule.replacements;
+      }
+      if (rule.consequences?.length) {
+        const consequences = evaluateRuleConsequences(rule, date);
+        if (consequences) matchItem.consequences = consequences;
       }
 
       matches.push(matchItem);

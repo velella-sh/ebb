@@ -17,6 +17,7 @@ Deadlines and evidence
   ebb upcoming [options]                     List upcoming end-of-life events
   ebb forecast [options]                     Forecast end-of-life events grouped by month
   ebb recent [options]                       List recent end-of-life events
+  ebb timeline <purl> [version] [options]    Show lifecycle consequences and operation milestones
   ebb stale [options]                        List rules whose review window has expired
   ebb sources <rule-id> [options]            Show evidence sources and review status for a rule
 
@@ -95,6 +96,7 @@ Examples:
   ebb upcoming --purl pkg:npm/express --json
   ebb forecast --months 6
   ebb recent --within 30d
+  ebb timeline pkg:generic/aws-lambda-runtime/nodejs22.x 1.0.0 --as-of 2027-06-01
   ebb stale --as-of 2026-11-14
   ebb stale --older-than 90d --json
   ebb verify dist/data/bundle.json

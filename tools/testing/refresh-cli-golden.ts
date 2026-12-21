@@ -42,6 +42,7 @@ const commands = {
   upcoming: ["upcoming", "--ecosystem", "nodejs", "--within", "180d"],
   forecast: ["forecast", "--ecosystem", "nodejs", "--months", "6"],
   recent: ["recent", "--ecosystem", "nodejs", "--within", "30d"],
+  timeline: ["timeline", "pkg:npm/request@2.88.2", "--as-of", "2026-12-16"],
   stale: ["stale", "--ecosystem", "nodejs", "--older-than", "365d"],
   sources: ["sources", "npm.package.request.deprecated"],
   verify: ["verify"],

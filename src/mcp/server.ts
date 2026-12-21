@@ -108,6 +108,7 @@ export class McpServer {
         { pickVersionTool },
         { predictTool },
         { upcomingTool },
+        { timelineTool },
       ] = await Promise.all([
         import("./resources/upcoming.js"),
         import("./resources/cutoff.js"),
@@ -121,6 +122,7 @@ export class McpServer {
         import("./tools/pick_version.js"),
         import("./tools/predict.js"),
         import("./tools/upcoming.js"),
+        import("./tools/timeline.js"),
       ]);
       for (const tool of [
         checkTool,
@@ -133,6 +135,7 @@ export class McpServer {
         pickVersionTool,
         predictTool,
         upcomingTool,
+        timelineTool,
       ])
         this.registerTool(withResultContext(tool));
       this.registerResource(upcomingResource);

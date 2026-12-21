@@ -94,7 +94,29 @@ export {
   checkAll,
 } from "./check-all.js";
 
-export type { EvidenceSource, ReplacementItem, ReplacementKind, Severity } from "./domain.js";
+export type {
+  ConsequenceEvent,
+  ConsequenceMilestone,
+  ConsequenceMilestoneDefinition,
+  ConsequenceOperation,
+  ConsequenceDatePrecision,
+  ConsequenceOperationState,
+  ConsequenceProjection,
+  ConsequenceRange,
+  ConsequenceScope,
+  ConsequenceSource,
+  ConsequenceStatus,
+  EvidenceSource,
+  MatchConsequences,
+  ReplacementItem,
+  ReplacementKind,
+  Severity,
+} from "./domain.js";
+export {
+  type LifecycleConsequencesDocument,
+  type TimelineOptions,
+  timeline,
+} from "./timeline.js";
 export type { EbbErrorCode } from "./errors.js";
 export type { RuleConfidence } from "./confidence.js";
 export type { LifecycleEvent, RegistryV2Rule, Provenance, ProvenanceMethod } from "./registry.js";

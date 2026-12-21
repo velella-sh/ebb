@@ -148,6 +148,7 @@ The server provides these tools over JSON-RPC 2.0:
 | `runtime_support` | Call to check a framework version against a runtime. Omit version to find the lowest known compatible release. Missing evidence yields unknown. |
 | `replacement_for` | Call for migration options for a specific version. Distinguishes successors, alternatives, upgrades and documented absence. Inspect structured matches for sources and migration steps. |
 | `sources_of` | Call with a rule ID to inspect citations, recorded source health, available archives, review history and migration guidance. |
+| `timeline` | Call to inspect the operational consequences of lifecycle milestones for one component version. Returns evidence-linked milestones and per-operation statuses as of a UTC day. |
 | `upcoming` | Call to plan upgrades within a window (default 90 days). Returns dated events and sources. When datePrecision is month, display the year and month only. |
 
 ### Common structured fields
@@ -391,6 +392,56 @@ Call with a rule ID to inspect citations, recorded source health, available arch
     ],
     "reviewer": "claude-agent",
     "reviewedAt": "2026-12-06"
+  }
+  ```
+
+### `timeline`
+Call to inspect the operational consequences of lifecycle milestones for one component version. Returns evidence-linked milestones and per-operation statuses as of a UTC day.
+
+- **Parameters**:
+  - `purl` *(string, required)*: Package URL of the component (e.g. `pkg:generic/aws-lambda-runtime/nodejs22.x`).
+  - `version` *(string, required)*: Component version to evaluate (e.g. `1.0.0`).
+  - `as_of` *(string, optional)*: Reference date `YYYY-MM-DD`.
+  - `asOf` *(string, optional)*: Alias for `as_of`.
+- **Example call**:
+  ```json
+  {
+    "name": "timeline",
+    "arguments": {
+      "purl": "pkg:generic/aws-lambda-runtime/nodejs22.x",
+      "version": "1.0.0",
+      "as_of": "2027-08-01"
+    }
+  }
+  ```
+- **Example answer (excerpt)**:
+  <!-- example: illustrative MCP timeline response excerpt -->
+  ```json
+  {
+    "schemaVersion": "ebb.lifecycle-consequences.v1",
+    "query": {
+      "purl": "pkg:generic/aws-lambda-runtime/nodejs22.x",
+      "version": "1.0.0",
+      "asOf": "2027-08-01"
+    },
+    "milestones": [
+      {
+        "id": "serverless.aws-lambda.nodejs22.x:deprecation",
+        "event": "deprecation",
+        "date": "2027-05-30"
+      }
+    ],
+    "operations": [
+      {
+        "operation": "create",
+        "scope": "function",
+        "status": "blocked",
+        "evidence": ["serverless.aws-lambda.nodejs22.x:creation-block"],
+        "reason": "creation-block applies on 2027-07-29."
+      }
+    ],
+    "asOf": "2027-08-01",
+    "dataVersion": "0.2.10"
   }
   ```
 

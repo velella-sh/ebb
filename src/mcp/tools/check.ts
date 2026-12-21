@@ -88,6 +88,7 @@ export const checkTool: McpTool = {
               canonicalUrl: { type: "string", format: "uri" },
               date: { type: ["string", "null"], description: "Deprecated alias for deadline." },
               deadline: { type: ["string", "null"] },
+              consequences: { type: "object" },
             },
           },
         },

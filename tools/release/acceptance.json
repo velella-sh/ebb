@@ -342,6 +342,11 @@
       "key": "support-context-7",
       "epic": 2611,
       "run": ["node", "--test", "dist/tests/packed-support-context.test.js"]
+    },
+    {
+      "key": "lifecycle-consequences-6",
+      "epic": 2612,
+      "run": ["node", "--test", "dist/tests/packed-lifecycle-consequences.test.js"]
     }
   ]
 }

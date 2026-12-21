@@ -8,7 +8,8 @@ import { unpatchedAfterEol } from "./data-update/unpatched.js";
 import { checkCandidates, orderMatches } from "./check.js";
 import { BUNDLED_ECOSYSTEMS } from "./data-bundle.js";
 import { type ActiveData, getActiveDataSync } from "./data-source.js";
-import type { ReplacementItem } from "./domain.js";
+import type { ConsequenceMilestoneDefinition, ReplacementItem } from "./domain.js";
+import { evaluateRuleConsequences } from "./consequences.js";
 import { checkUnmaintained, type UnmaintainedEvidence } from "./data-update/unmaintained.js";
 import { EbbError } from "./errors.js";
 import type { LookupFinding, LookupResult } from "./lookup.js";
@@ -42,6 +43,7 @@ interface ActiveRuleMeta extends Pick<ResultMatch, "unpatchedAfterEol" | "noSucc
   confidence?: RuleConfidence;
   replacements?: ReplacementItem[];
   unmaintainedEvidence?: UnmaintainedEvidence[];
+  consequences?: ConsequenceMilestoneDefinition[];
 }
 
 let ruleMetaById: Map<string, ActiveRuleMeta> | undefined;
@@ -75,6 +77,7 @@ function activeRuleMeta(): Map<string, ActiveRuleMeta> {
       if (rule.migration) meta.migration = rule.migration;
       if (rule.requires) meta.requires = rule.requires;
       if (rule.unmaintainedEvidence) meta.unmaintainedEvidence = rule.unmaintainedEvidence;
+      if (rule.consequences?.length) meta.consequences = rule.consequences;
       map.set(rule.id, meta);
       order += 1;
     }
@@ -104,6 +107,10 @@ function toResultMatch(finding: LookupFinding, meta: ActiveRuleMeta, asOf: strin
   if (meta.noSuccessor) match.noSuccessor = meta.noSuccessor;
   if (meta.migration) match.migration = meta.migration;
   if (meta.requires) match.requires = meta.requires;
+  if (meta.consequences?.length) {
+    const consequences = evaluateRuleConsequences({ id: finding.ruleId, consequences: meta.consequences }, asOf);
+    if (consequences) match.consequences = consequences;
+  }
   return match;
 }
 

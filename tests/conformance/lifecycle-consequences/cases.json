@@ -1,0 +1,61 @@
+{
+  "ruleId": "example.service.lifecycle",
+  "purl": "pkg:generic/example-service",
+  "version": "1.0.0",
+  "cases": [
+    {
+      "id": "before-maintenance-end",
+      "asOf": "2026-12-31",
+      "statuses": {
+        "use/service": "available",
+        "create/resource": "available",
+        "update/resource": "available"
+      }
+    },
+    {
+      "id": "after-maintenance-end",
+      "asOf": "2027-01-15",
+      "statuses": {
+        "use/service": "restricted",
+        "create/resource": "available",
+        "update/resource": "available"
+      }
+    },
+    {
+      "id": "day-before-creation-block",
+      "asOf": "2027-01-31",
+      "statuses": {
+        "use/service": "restricted",
+        "create/resource": "available",
+        "update/resource": "available"
+      }
+    },
+    {
+      "id": "on-creation-block",
+      "asOf": "2027-02-01",
+      "statuses": {
+        "use/service": "restricted",
+        "create/resource": "blocked",
+        "update/resource": "available"
+      }
+    },
+    {
+      "id": "in-update-range",
+      "asOf": "2027-04-05",
+      "statuses": {
+        "use/service": "restricted",
+        "create/resource": "blocked",
+        "update/resource": "uncertain"
+      }
+    },
+    {
+      "id": "after-update-range",
+      "asOf": "2027-04-16",
+      "statuses": {
+        "use/service": "restricted",
+        "create/resource": "blocked",
+        "update/resource": "blocked"
+      }
+    }
+  ]
+}

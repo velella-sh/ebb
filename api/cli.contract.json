@@ -256,6 +256,14 @@
       "json": "cli-output.v1#/$defs/data-status",
       "parser": "main"
     },
+    "timeline": {
+      "exitCodes": [
+        0,
+        2
+      ],
+      "json": "lifecycle-consequences.v1",
+      "parser": "main"
+    },
     "upcoming": {
       "exitCodes": [
         0,

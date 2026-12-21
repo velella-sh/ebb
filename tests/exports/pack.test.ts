@@ -131,6 +131,7 @@ assert.deepEqual(Object.keys(root).sort(), [
   "sourcesOf",
   "stale",
   "supportedVersions",
+  "timeline",
   "toICal",
   "upcoming",
 ]);

@@ -22,6 +22,8 @@ const EXPECTED_SNAPSHOT: Record<string, string> = {
     'Call to check a framework version against a runtime. Omit version to find the lowest known compatible release. Missing evidence yields unknown. Example: {"purl":"pkg:pypi/django","runtimePurl":"pkg:generic/python","runtimeVersion":"3.13"}.',
   sources_of:
     'Call with a rule ID to inspect citations, recorded source health, available archives, review history and migration guidance. Example: {"ruleId":"npm.package.request.deprecated"}.',
+  timeline:
+    'Call to inspect the operational consequences of lifecycle milestones for one component version. Returns evidence-linked milestones and per-operation statuses as of a UTC day. Example: {"purl":"pkg:generic/aws-lambda-runtime/nodejs22.x","version":"1.0.0","as_of":"2027-08-01"}.',
   upcoming:
     'Call to plan upgrades within a window (default 90 days). Returns dated events and sources. When datePrecision is month, display the year and month only. Example: {"within":"60d","ecosystem":"python","as_of":"2027-10-01"}.',
 };

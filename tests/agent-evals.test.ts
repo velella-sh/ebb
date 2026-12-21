@@ -310,7 +310,7 @@ test("docs/agent-evals.md documents methodology, measured figures, and range", (
 
 const toolTasks: ToolTask[] = JSON.parse(readFileSync("evals/agents/tools.json", "utf8"));
 
-test("50 natural-language tool tasks cover the ten MCP tools and replay against their live schemas", async () => {
+test("55 natural-language tool tasks cover the eleven MCP tools and replay against their live schemas", async () => {
   const server = new McpServer();
   const list = await server.handleMessage({ jsonrpc: "2.0", id: 1, method: "tools/list" });
   const tools = (list?.result as { tools: McpToolDefinition[] }).tools;
@@ -319,8 +319,8 @@ test("50 natural-language tool tasks cover the ten MCP tools and replay against 
   const validateTasks = ajv.getSchema(`${schema.$id}#/$defs/toolTasks`);
   assert.ok(validateTasks);
   assert.ok(validateTasks(toolTasks), ajv.errorsText(validateTasks.errors));
-  assert.equal(toolTasks.length, 50);
-  assert.equal(new Set(toolTasks.map(({ id }) => id)).size, 50);
+  assert.equal(toolTasks.length, 55);
+  assert.equal(new Set(toolTasks.map(({ id }) => id)).size, 55);
   for (const tool of tools) {
     const group = toolTasks.filter(({ expectTool }) => expectTool === tool.name);
     assert.equal(group.length, 5, tool.name);
@@ -583,10 +583,10 @@ execFileSync(config.command, config.args, { input: JSON.stringify(request) + "\n
 });
 
 test("per-tool run fails closed without an adequate explicit task cap", () => {
-  assert.throws(() => verifyToolTaskLimit(300, undefined), /requires 300/);
-  assert.throws(() => verifyToolTaskLimit(300, "299"), /requires 300/);
-  assert.throws(() => verifyToolTaskLimit(299, "300"), /requires 300/);
-  assert.doesNotThrow(() => verifyToolTaskLimit(300, "300"));
+  assert.throws(() => verifyToolTaskLimit(330, undefined), /requires 330/);
+  assert.throws(() => verifyToolTaskLimit(330, "329"), /requires 330/);
+  assert.throws(() => verifyToolTaskLimit(329, "330"), /requires 330/);
+  assert.doesNotThrow(() => verifyToolTaskLimit(330, "330"));
 });
 
 describe("tool run scenarios", () => {
@@ -618,7 +618,7 @@ describe("tool run scenarios", () => {
   });
 
   function configure(): void {
-    process.env.EBB_MCP_EVAL_TASK_CAP = "300";
+    process.env.EBB_MCP_EVAL_TASK_CAP = "330";
     delete process.env.GITHUB_EVENT_NAME;
     process.env.ANTHROPIC_API_KEY = "test-key";
     process.env.OPENAI_API_KEY = "test-key";
@@ -632,16 +632,16 @@ describe("tool run scenarios", () => {
     await chmod(path, 0o755);
   }
 
-  test("verifyToolTaskLimit demands exactly 300 attempts within a numeric cap", () => {
-    verifyToolTaskLimit(300, "300");
+  test("verifyToolTaskLimit demands exactly 330 attempts within a numeric cap", () => {
+    verifyToolTaskLimit(330, "330");
     for (const [total, cap] of [
-      [299, "300"],
-      [300, undefined],
-      [300, "abc"],
-      [300, "299"],
-      [300, "99999999999999999999"],
+      [329, "330"],
+      [330, undefined],
+      [330, "abc"],
+      [330, "329"],
+      [330, "99999999999999999999"],
     ] as const) {
-      assert.throws(() => verifyToolTaskLimit(total, cap), /300 task attempts/);
+      assert.throws(() => verifyToolTaskLimit(total, cap), /330 task attempts/);
     }
   });
 
@@ -660,7 +660,7 @@ describe("tool run scenarios", () => {
     await assert.rejects(runMcpToolEvaluations(join(work, "out.json")), /provider credentials/);
 
     process.env.EBB_MCP_EVAL_TASK_CAP = "1";
-    await assert.rejects(runMcpToolEvaluations(join(work, "out.json")), /300 task attempts/);
+    await assert.rejects(runMcpToolEvaluations(join(work, "out.json")), /330 task attempts/);
   });
 
   test("runMcpToolEvaluations requires runner versions and models", async () => {
@@ -694,7 +694,7 @@ echo '{"type":"turn.completed","usage":{"input_tokens":4,"output_tokens":5}}'`,
     assert.equal(written.toolRepetitions.length, 6);
     assert.equal(written.toolRepetitions[0].agent, "Claude Code");
     assert.equal(written.toolRepetitions[3].agent, "Codex / Cursor");
-    assert.deepEqual(written.toolRepetitions[0].usage, { inputTokens: 150, outputTokens: 100 });
+    assert.deepEqual(written.toolRepetitions[0].usage, { inputTokens: 165, outputTokens: 110 });
     assert.equal(written.toolRepetitions[0].model, "claude-test");
   });
 

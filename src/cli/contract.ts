@@ -69,6 +69,10 @@ export const commands: Readonly<Record<string, Command>> = {
     json: "cli-output.v1#/$defs/forecast",
   },
   recent: { load: async () => (await import("./commands/recent.js")).runRecent, json: "cli-output.v1#/$defs/recent" },
+  timeline: {
+    load: async () => (await import("./commands/timeline.js")).runTimeline,
+    json: "lifecycle-consequences.v1",
+  },
   stale: {
     load: async () => (await import("./commands/stale.js")).runStale,
     verdict: true,

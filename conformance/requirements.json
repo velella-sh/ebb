@@ -329,6 +329,149 @@
       ]
     },
     {
+      "id": "ELF-CONSEQUENCE-01",
+      "chapter": "lifecycle-consequences.md",
+      "roles": [
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "A consequence milestone MUST preserve its event type, operation, scope, date precision, projection status and source pointer.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "`source` MUST name a title, HTTPS URL and non-empty pointer locating the claim within that source; `accessedAt`, `archiveUrl` and `archivedAt` are optional UTC day or URL metadata.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/lifecycle-consequences.json",
+          "id": "lambda-source-linked-milestones"
+        }
+      ],
+      "tests": [
+        "tests/conformance/lifecycle-consequences.test.ts"
+      ]
+    },
+    {
+      "id": "ELF-CONSEQUENCE-02",
+      "chapter": "lifecycle-consequences.md",
+      "roles": [
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "Output milestones and operations MUST retain every milestone with a stable order.",
+          "keywords": [
+            "MUST"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "A revised projection MUST be evaluated on a copy; revising one milestone MUST NOT change unaffected milestones or legacy `check()` fields such as `event`, `date`, `daysLeft` or `status`.",
+          "keywords": [
+            "MUST",
+            "MUST NOT"
+          ],
+          "roles": [
+            "producer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/lifecycle-consequences.json",
+          "id": "stable-order-ties-and-revision"
+        }
+      ],
+      "tests": [
+        "tests/conformance/lifecycle-consequences.test.ts"
+      ]
+    },
+    {
+      "id": "ELF-CONSEQUENCE-03",
+      "chapter": "lifecycle-consequences.md",
+      "roles": [
+        "producer"
+      ],
+      "sentences": [
+        {
+          "text": "An operation MUST NOT be reported as `available` unless documented milestone evidence establishes that boundary; otherwise its status is `unknown`.",
+          "keywords": [
+            "MUST NOT"
+          ],
+          "roles": [
+            "producer"
+          ]
+        },
+        {
+          "text": "Effects that a rule does not document MUST NOT be inferred.",
+          "keywords": [
+            "MUST NOT"
+          ],
+          "roles": [
+            "producer"
+          ]
+        }
+      ],
+      "vectors": [
+        {
+          "file": "conformance/vectors/lifecycle-consequences.json",
+          "id": "independent-operation-statuses"
+        }
+      ],
+      "tests": [
+        "tests/conformance/lifecycle-consequences.test.ts"
+      ]
+    },
+    {
+      "id": "ELF-CONSEQUENCE-04",
+      "chapter": "lifecycle-consequences.md",
+      "roles": [
+        "producer"
+      ],
+      "sentences": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/lifecycle-consequences.json",
+          "id": "same-evaluator-surfaces"
+        }
+      ],
+      "tests": [
+        "tests/conformance/lifecycle-consequences.test.ts"
+      ]
+    },
+    {
+      "id": "ELF-CONSEQUENCE-05",
+      "chapter": "lifecycle-consequences.md",
+      "roles": [
+        "producer"
+      ],
+      "sentences": [],
+      "vectors": [
+        {
+          "file": "conformance/vectors/lifecycle-consequences.json",
+          "id": "lambda-no-inferred-shutdown-or-charges"
+        }
+      ],
+      "tests": [
+        "tests/conformance/lifecycle-consequences.test.ts"
+      ]
+    },
+    {
       "id": "ELF-DECLARATION-01",
       "chapter": "declaration.md",
       "roles": [
@@ -3196,8 +3339,8 @@
     }
   ],
   "totals": {
-    "ids": 59,
-    "keywords": 124,
+    "ids": 64,
+    "keywords": 131,
     "idsWithoutVectors": 0
   }
 }

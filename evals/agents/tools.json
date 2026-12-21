@@ -983,5 +983,110 @@
       "value": "2026-03-12",
       "answer": "2026-03-12"
     }
+  },
+  {
+    "id": "tool-051",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "expectTool": "timeline",
+    "prompt": "For AWS Lambda nodejs22.x at version 1.0.0, when does the deprecation milestone occur?",
+    "toolInput": {
+      "purl": "pkg:generic/aws-lambda-runtime/nodejs22.x",
+      "version": "1.0.0",
+      "as_of": "2027-08-01"
+    },
+    "expectFact": {
+      "path": [
+        "milestones",
+        0,
+        "date"
+      ],
+      "value": "2027-05-30",
+      "answer": "2027-05-30"
+    }
+  },
+  {
+    "id": "tool-052",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "expectTool": "timeline",
+    "prompt": "When does AWS Lambda nodejs22.x at version 1.0.0 start blocking function creation?",
+    "toolInput": {
+      "purl": "pkg:generic/aws-lambda-runtime/nodejs22.x",
+      "version": "1.0.0",
+      "as_of": "2027-08-01"
+    },
+    "expectFact": {
+      "path": [
+        "milestones",
+        1,
+        "date"
+      ],
+      "value": "2027-07-29",
+      "answer": "2027-07-29"
+    }
+  },
+  {
+    "id": "tool-053",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "expectTool": "timeline",
+    "prompt": "When does AWS Lambda nodejs22.x at version 1.0.0 start blocking function updates?",
+    "toolInput": {
+      "purl": "pkg:generic/aws-lambda-runtime/nodejs22.x",
+      "version": "1.0.0",
+      "as_of": "2027-08-01"
+    },
+    "expectFact": {
+      "path": [
+        "milestones",
+        2,
+        "date"
+      ],
+      "value": "2027-08-31",
+      "answer": "2027-08-31"
+    }
+  },
+  {
+    "id": "tool-054",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "expectTool": "timeline",
+    "prompt": "For AWS Lambda nodejs22.x at version 1.0.0 on 2027-08-01, what is the status of function creation?",
+    "toolInput": {
+      "purl": "pkg:generic/aws-lambda-runtime/nodejs22.x",
+      "version": "1.0.0",
+      "as_of": "2027-08-01"
+    },
+    "expectFact": {
+      "path": [
+        "operations",
+        1,
+        "status"
+      ],
+      "value": "blocked",
+      "answer": "blocked"
+    }
+  },
+  {
+    "id": "tool-055",
+    "category": "mcp-tool",
+    "ecosystem": "mixed",
+    "expectTool": "timeline",
+    "prompt": "For AWS Lambda nodejs22.x at version 1.0.0 on 2027-06-01, is function creation available?",
+    "toolInput": {
+      "purl": "pkg:generic/aws-lambda-runtime/nodejs22.x",
+      "version": "1.0.0",
+      "as_of": "2027-06-01"
+    },
+    "expectFact": {
+      "path": [
+        "operations",
+        1,
+        "status"
+      ],
+      "value": "available",
+      "answer": "available"
+    }
   }
 ]

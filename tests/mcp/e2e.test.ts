@@ -92,7 +92,7 @@ describe("MCP Server End-to-End (real stdio pipes)", () => {
     assert.equal(pingResp.id, 2);
     assert.deepEqual(pingResp.result, {});
 
-    // 4. tools/list: all 9 tools registered
+    // 4. tools/list: all 11 tools registered
     send({
       jsonrpc: "2.0",
       id: 3,
@@ -101,7 +101,7 @@ describe("MCP Server End-to-End (real stdio pipes)", () => {
     const listResp = await waitForResponse(3);
     assert.equal(listResp.id, 3);
     const toolNames = listResp.result.tools.map((t: { name: string }) => t.name);
-    assert.equal(toolNames.length, 10);
+    assert.equal(toolNames.length, 11);
     assert.ok(toolNames.includes("check"));
     assert.ok(toolNames.includes("check_all"));
     assert.ok(toolNames.includes("check_install"));
@@ -111,6 +111,7 @@ describe("MCP Server End-to-End (real stdio pipes)", () => {
     assert.ok(toolNames.includes("replacement_for"));
     assert.ok(toolNames.includes("runtime_support"));
     assert.ok(toolNames.includes("sources_of"));
+    assert.ok(toolNames.includes("timeline"));
     assert.ok(toolNames.includes("upcoming"));
 
     // 5. tools/call check
