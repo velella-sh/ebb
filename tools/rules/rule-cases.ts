@@ -3,15 +3,14 @@
 //
 //   cases/<ecosystem>.json: { "cases": [{ "purl": "pkg:generic/nodejs", "version": "20.11.0", "rules": ["nodejs.runtime.eol-20"] }] }
 //
-// An empty `rules` list says that no rule may match: the version is still supported. Symbol rules (a `usage`
-// entry of kind `symbol`) are left out: they judge a call in source code, not the version alone.
+// An empty list means no matching rule. Symbol rules require an explicit browser symbol identity.
 
 import { readFile, readdir } from "node:fs/promises";
 import { join } from "node:path";
 
 import { registeredRuleAlias } from "../../src/purl-alias.js";
 import { purlIdentity } from "../../src/purl.js";
-import { isSourceUsageRule, registryV2Issues, validateRegistryV2 } from "../../src/registry.js";
+import { isBrowserSymbolRule, isSourceUsageRule, registryV2Issues, validateRegistryV2 } from "../../src/registry.js";
 import type { RegistryV2Rule } from "../../src/registry.js";
 import { versContains } from "../../src/vers/index.js";
 
@@ -65,7 +64,8 @@ export function matchingRules(
   return rules
     .filter((rule) => {
       const sourceRule = isSourceUsageRule(rule);
-      const applies = scope === "source" ? sourceRule : !sourceRule && !isSymbolRule(rule);
+      const applies =
+        scope === "source" ? sourceRule : !sourceRule && (!isSymbolRule(rule) || isBrowserSymbolRule(rule));
       return applies && purlIdentity(rule.purl) === identity && versContains(rule.vers, version);
     })
     .map((rule) => rule.id)

@@ -195,6 +195,7 @@ function classify(
     component.startsWith("kubernetes/") ||
     component.startsWith("github-actions/") ||
     component.startsWith("cmake-") ||
+    component.startsWith("browser-extension/") ||
     component === "android/targetSdk"
   ) {
     reason =
@@ -429,7 +430,7 @@ export function remainingIdentities(rows: readonly AuditRow[], publishedAliases:
     ) {
       reasonClass = "operating-system-distribution";
     } else if (
-      /^(android\/|cmake-(generator|module)\/|dockerfile$|github-actions\/|github-runner\/|hashicorp\/terraform-provider-|helm-repository\/)/u.test(
+      /^(android\/|browser-extension\/|cmake-(generator|module)\/|dockerfile$|github-actions\/|github-runner\/|hashicorp\/terraform-provider-|helm-repository\/)/u.test(
         key,
       )
     ) {

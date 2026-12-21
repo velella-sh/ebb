@@ -1,3 +1,4 @@
+import { extensionClaim, extensionSources } from "../../tools/importers/browser-extensions.js";
 import { metric } from "../../tools/metrics/header.js";
 import assert from "node:assert/strict";
 import { execFileSync, spawnSync } from "node:child_process";
@@ -124,7 +125,7 @@ test("the versioned map covers both rule kinds and dated claims", () => {
     "no-duplicate",
     "successor-valid",
   ];
-  assert.equal(gateVersion, "ebb-gates@34");
+  assert.equal(gateVersion, "ebb-gates@35");
   for (const kind of Object.keys(gateSets) as (keyof typeof gateSets)[]) {
     assert.deepEqual(requiredGates(kind, {}), undated);
     assert.deepEqual(requiredGates(kind, { deadline: at }), [...undated, "date-on-source"]);
@@ -317,6 +318,33 @@ test("developer tool claims bind publisher status, exact range and archive", asy
   assert.equal(vendorFeedClaim({ ...undated, vers: "vers:semver/>=4.6.0|<4.7.0" }, byUrl), undefined);
 });
 
+test("extension claims require exact vendor scope, dates, symbols and successors", async () => {
+  const { rules }: { rules: RegistryV2Rule[] } = JSON.parse(
+    await readFile("registry/shards/infrastructure/06-browser-extensions.json", "utf8"),
+  );
+  const captures = new Map((await readGateEvidence(".")).captures.map((c) => [c.url, c]));
+  assert.equal(rules.length, 5);
+  for (const rule of rules) {
+    assert.ok(extensionClaim(rule, captures), rule.id);
+    for (const patch of [
+      { vers: "vers:intdot/*" },
+      { deadline: "2025-07-24" },
+      { usage: [] },
+      { replacement: "unknown" },
+      { purl: rule.purl + "/other" },
+    ]) {
+      assert.equal(extensionClaim({ ...rule, ...patch }, captures), undefined);
+    }
+    for (const { url } of rule.sources) {
+      const missing = new Map(captures);
+      missing.delete(url);
+      assert.equal(extensionClaim(rule, missing), undefined);
+    }
+  }
+  const edge = rules.find((r) => r.sources[0]?.url === extensionSources.edge)!;
+  assert.equal(extensionClaim({ ...edge, endOfLifeMonth: "2026-12" }, captures), undefined);
+});
+
 test("changes to gate logic require a new version and fingerprint", async () => {
   const files = [
     "src/evidence-gates.ts",
@@ -358,9 +386,11 @@ test("changes to gate logic require a new version and fingerprint", async () => 
     "tools/importers/adopt.ts",
     "tools/importers/security-md.ts",
     "tools/importers/platform-sunsets.ts",
+    "tools/importers/browser-extensions.ts",
   ];
   const digests: Record<string, string> = {
-    "ebb-gates@34": "661136c6857c55b6978c48853c6fc1025b42eacc6c8613ba4831f74ef40e07c4",
+    "ebb-gates@35": "a677e7e342273ad6c3994e2210311b6e65edca7f85e22b59e47f88030baca868",
+    "ebb-gates@34": "3a2115bd0a37470514c8d92efe8ec801464c4e9c9ff9b731c2ad41fac7e35cb1",
     "ebb-gates@33": "6a9dbffdd271b25fc25eb19c66dd4189f2dc16c03c2db63b44e49b04780371e5",
     "ebb-gates@32": "3943d3991545d6c291d32af6bd136183afefc3ac2c6e13586aa66a0d4ddcdd9f",
     "ebb-gates@31": "0e1d16ff474de027fa657bee65f91a19974b281835ab0ace9a2e80274ca2106e",

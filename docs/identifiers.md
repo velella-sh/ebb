@@ -15,6 +15,27 @@ Use a [registered Package URL type](https://github.com/package-url/purl-spec/blo
 
 An image identified by Docker or OCI has its own lifecycle. The image variant table describes which base OS version an image contains. Use the base OS PURL to look up that OS separately. An image and its base OS are distinct entities.
 
+## Browser extensions
+
+Pass the integer `manifest_version` as a string. For example, `check("pkg:generic/browser-extension/chrome/manifest", "2")` reports removal. This scope describes the current platform. The version argument identifies neither the browser release nor the extension package release.
+
+| Platform PURL | Manifest V2 policy | Successor |
+| --- | --- | --- |
+| `pkg:generic/browser-extension/chrome/manifest` | [Chrome 139 and later](https://developer.chrome.com/docs/extensions/develop/migrate/mv2-deprecation-timeline) cannot run MV2, including enterprise installs. [Chrome 139 stable](https://developer.chrome.com/release-notes/139) shipped on 2025-08-05. Store delisting is a separate event. | Manifest V3 |
+| `pkg:generic/browser-extension/edge-consumer/manifest` | [Microsoft](https://learn.microsoft.com/en-us/microsoft-edge/extensions/developer-guide/manifest-v3) lists November 2026 for consumer retirement. The rule page shows month precision and the match has no day. | Manifest V3 |
+| `pkg:generic/browser-extension/edge-enterprise/manifest` | The [enterprise timeline](https://learn.microsoft.com/en-us/microsoft-edge/extensions/developer-guide/manifest-v3) forecasts deprecation in early 2027. No confirmed retirement date. | No verdict |
+| `pkg:generic/browser-extension/firefox/manifest` | [Mozilla documents continued MV2 distribution](https://extensionworkshop.com/documentation/publish/distribute-manifest-versions/). No retirement announced in this guidance. | No verdict |
+
+For API usage, append the exact, case-sensitive global symbol to `pkg:generic/browser-extension/<browser>/symbol/`. Query only symbols observed in the extension. JavaScript and TypeScript use the same spelling. Ordinary package queries still exclude symbol-only rules.
+
+| Symbol PURL | Manifest versions | Status and replacement |
+| --- | --- | --- |
+| `pkg:generic/browser-extension/chrome/symbol/chrome.browserAction` | 3 | [Removed in MV3](https://developer.chrome.com/docs/extensions/mv2/reference/browserAction). Use [chrome.action](https://developer.chrome.com/docs/extensions/develop/migrate/api-calls). |
+| `pkg:generic/browser-extension/edge/symbol/chrome.browserAction` | 3 | [Edge lists browserAction for MV2 and action for MV3](https://learn.microsoft.com/en-us/microsoft-edge/extensions/developer-guide/api-support). Use `chrome.action`. |
+| `pkg:generic/browser-extension/firefox/symbol/browser.extension.getURL` | 2 and 3 | [Deprecated by Mozilla](https://developer.mozilla.org/en-US/docs/Mozilla/Add-ons/WebExtensions/API/extension/getURL). Use `browser.runtime.getURL`. |
+
+These API notices give no exact event day. A response with `coverage: "none"` leaves the lifecycle unknown.
+
 ## Stable generic identities
 
 On 19 December 2026 the [type index](https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/purl-types-index.json) had no dedicated type for these identities. The [generic definition](https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/types/generic-definition.json) leaves namespace choice to publishers. [Virtual packages](https://github.com/package-url/purl-spec/blob/70765e8fb475604072b9d476c2aae2d5df469a5b/types/virtual-definition.json) represent abstract requirements. Ebb retains the following concrete keys. No migration is scheduled for 0.2.8.

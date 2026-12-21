@@ -89,6 +89,26 @@ for (const [pkg, version, status] of [
   assert.equal(result.matches.length, status === "unsupported" ? 1 : 0);
 }
 
+const platform = "pkg:generic/browser-extension/";
+for (const [path, manifest, status, date, successor] of [
+  ["chrome/manifest","2","removed","2025-08-05","Manifest V3"],
+  ["edge-consumer/manifest","2","unsupported","2026-11-30","Manifest V3"],
+  ["chrome/symbol/chrome.browserAction","3","removed",null,"chrome.action"],
+  ["edge/symbol/chrome.browserAction","3","removed",null,"chrome.action"],
+  ["firefox/symbol/browser.extension.getURL","2","deprecated",null,"browser.runtime.getURL"],
+  ["firefox/symbol/browser.extension.getURL","3","deprecated",null,"browser.runtime.getURL"],
+]) {
+  const result=check(platform+path,manifest);
+  assert.equal(result.status,status,path);
+  assert.deepEqual(result.matches.map(m=>[m.date,m.replacement]),[[date,successor]],path);
+}
+for (const path of ["firefox/manifest","edge-enterprise/manifest","chrome/symbol/chrome.action","firefox/symbol/browser.runtime.getURL"]) {
+  assert.equal(check(platform+path,"2").coverage,"none",path);
+}
+for(const sample of read("cases","infrastructure.json").cases.filter(c=>c.purl.startsWith(platform))){
+ assert.deepEqual(check(sample.purl,sample.version).matches.map(m=>m.ruleId),sample.rules,sample.purl);
+}
+
 const AS_OF = "2026-04-01";
 const shape = ({ status, matches, coverage }) => ({ status, matches: matches.length, coverage: coverage ?? null });
 const bundled = {
