@@ -8321,15 +8321,15 @@
         {
           "title": "github.com/deepmap/oapi-codegen v1.16.3 go.mod",
           "url": "https://proxy.golang.org/github.com/deepmap/oapi-codegen/@v/v1.16.3.mod",
-          "accessedAt": "2026-12-19",
+          "accessedAt": "2026-12-21",
           "archiveUrl": "https://raw.githubusercontent.com/deepmap/oapi-codegen/a3ecfddb938876274de77c8a13dc61193017e2ec/go.mod",
           "archivedAt": "2024-06-04"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-19",
-        "reviewer": "ebb-gates@20",
+        "reviewedAt": "2026-12-21",
+        "reviewer": "ebb-gates@33",
         "reviewers": [
           "codex-agent"
         ],
@@ -8340,72 +8340,78 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-19",
-            "tool": "ebb-gates@20"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-19",
+            "at": "2026-12-21",
             "tool": "ebb-gates-authority@15"
+          },
+          {
+            "tool": "ebb-precision@1",
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-21"
           }
         ]
       },
-      "confidence": "confirmed",
+      "confidence": "tentative",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/deepmap/oapi-codegen/@v/v1.16.3.mod",
@@ -8422,7 +8428,8 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
-      }
+      },
+      "confidenceNote": "Independent precision audit disagreed. Queued for reverification."
     },
     {
       "id": "go.module.github.com.dgraph.io.badger.v4.retracted",
@@ -13060,15 +13067,15 @@
         {
           "title": "github.com/lestrrat-go/jwx v1.2.31 go.mod",
           "url": "https://proxy.golang.org/github.com/lestrrat-go/jwx/@v/v1.2.31.mod",
-          "accessedAt": "2026-12-09",
+          "accessedAt": "2026-12-21",
           "archiveUrl": "https://raw.githubusercontent.com/lestrrat-go/jwx/26ecf5d02cf6226f49e703bdddcae54dcf5ae0da/go.mod",
           "archivedAt": "2025-04-09"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-05",
-        "reviewedAt": "2026-12-09",
-        "reviewer": "ebb-gates@6",
+        "reviewedAt": "2026-12-21",
+        "reviewer": "ebb-gates@33",
         "reviewers": [
           "codex-agent"
         ],
@@ -13079,72 +13086,78 @@
           {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "source-reachable",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "archive-verified",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "no-conflict",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "no-duplicate",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "successor-valid",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates@6"
+            "at": "2026-12-21",
+            "tool": "ebb-gates@33"
           },
           {
             "check": "claim-on-source",
             "result": "pass",
-            "at": "2026-12-09",
-            "tool": "ebb-gates-authority@6"
+            "at": "2026-12-21",
+            "tool": "ebb-gates-authority@15"
+          },
+          {
+            "tool": "ebb-precision@1",
+            "check": "claim-on-source",
+            "result": "fail",
+            "at": "2026-12-21"
           }
         ]
       },
-      "confidence": "confirmed",
+      "confidence": "tentative",
       "noDeadline": {
         "reason": "vendor-gives-no-date",
         "source": "https://proxy.golang.org/github.com/lestrrat-go/jwx/@v/v1.2.31.mod",
@@ -13161,7 +13174,8 @@
       "singleSource": {
         "reason": "sole-publisher",
         "note": "The module author publishes the applicable directive in go.mod. Go Packages displays upstream module metadata."
-      }
+      },
+      "confidenceNote": "Independent precision audit disagreed. Queued for reverification."
     },
     {
       "id": "go.module.github.com.lestrrat.go.jwx.retracted",
