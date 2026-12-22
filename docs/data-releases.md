@@ -17,39 +17,47 @@ Follow signed data releases by [RSS](https://velella.sh/ebb/feed.xml) or [Atom](
 <!-- pipeline-health:start -->
 ## Pipeline health
 
-Week ending 2026-12-19, built from the GitHub Actions runs API and importer output.
+Week ending 2026-12-22, built from the GitHub Actions runs API and importer output.
 
 | Pipeline | Runs | Success | Reruns | Median seconds |
 | --- | ---: | ---: | ---: | ---: |
 | accuracy-bench.yml | 1 | 100% | 0 | 94 |
-| action-canary.yml | 1 | 100% | 0 | 187 |
+| action-canary.yml | 1 | 100% | 0 | 235 |
 | aliases.yml | 1 | 100% | 0 | 38 |
-| archive-sources.yml | 1 | 100% | 0 | 294 |
-| codeql.yml | 1 | 100% | 0 | 126 |
+| archive-sources.yml | 2 | 100% | 0 | 294 |
+| autopilot.yml | 3 | 66.7% | 0 | 23 |
+| codeql.yml | 1 | 100% | 0 | 232 |
 | conformance-asset.yml | 1 | 100% | 0 | 44 |
+| contrib-merge.yml | 3 | 100% | 0 | 11 |
 | coverage-report.yml | 1 | 100% | 0 | 68 |
 | data-release.yml | 3 | 0% | 0 | 474 |
-| declare-outreach.yml | 1 | 100% | 0 | 23 |
-| deploy-site.yml | 1 | 100% | 0 | 759 |
-| fuzz.yml | 1 | 100% | 0 | 27 |
-| importers.yml | 6 | 0% | 0 | 11514 |
-| mutation.yml | 2 | 100% | 0 | 327 |
-| pipeline-health.yml | 4 | 100% | 0 | 491 |
+| declare-outreach.yml | 1 | 100% | 0 | 20 |
+| deploy-site.yml | 3 | 66.7% | 0 | 759 |
+| fuzz.yml | 1 | 100% | 0 | 33 |
+| importers.yml | 6 | 0% | 0 | 12668 |
+| jsr-recovery.yml | 2 | 100% | 0 | 73 |
+| mutation.yml | 3 | 66.7% | 0 | 327 |
+| pipeline-health.yml | 6 | 66.7% | 0 | 577 |
+| precision.yml | 1 | 100% | 0 | 167 |
 | quickstart-time.yml | 1 | 0% | 0 | 111 |
-| release-signatures.yml | 6 | 0% | 0 | 57 |
-| release.yml | 2 | 50% | 0 | 773 |
-| renovate-e2e.yml | 1 | 100% | 0 | 51 |
-| reverify.yml | 3 | 100% | 0 | 228 |
-| schedule.yml | 3 | 66.7% | 0 | 788 |
-| scorecard-watch.yml | 1 | 100% | 0 | 35 |
-| scorecard.yml | 1 | 100% | 0 | 49 |
-| sources.yml | 3 | 100% | 0 | 368 |
-| tide-report.yml | 1 | 100% | 0 | 10 |
+| release-prepare.yml | 1 | 0% | 0 | 52 |
+| release-signatures.yml | 6 | 33.3% | 0 | 77 |
+| release-verify.yml | 2 | 100% | 2 | 272 |
+| release.yml | 4 | 75% | 2 | 545 |
+| renovate-e2e.yml | 1 | 100% | 0 | 81 |
+| reverify.yml | 2 | 100% | 0 | 248 |
+| schedule.yml | 6 | 50% | 0 | 838 |
+| scorecard-watch.yml | 1 | 100% | 0 | 23 |
+| scorecard.yml | 1 | 100% | 0 | 46 |
+| sources.yml | 2 | 100% | 0 | 431 |
+| tide-report.yml | 1 | 100% | 0 | 9 |
 | vendor-drift.yml | 1 | 100% | 0 | 207 |
 
 Automatic fixes this week: 0.
 
 Importers switched off:
 
+- `actions-archived`: unknown failure
 - `php-2`: unknown failure
+- `rust-2`: unknown failure
 <!-- pipeline-health:end -->
