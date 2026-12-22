@@ -260,6 +260,18 @@ test("a missing line or a truncated response does not reverse a prior yank", () 
   assert.equal(carried.history.find(({ version }) => version === "1.0.0")?.yanked, true, "prior answer preserved");
 });
 
+test("a line missing from an earlier response is not a first observation later", () => {
+  const first = snapshotCargoIndex("bytes", line("1.0.0", true), "2026-12-18");
+  const missing = snapshotCargoIndex("bytes", line("0.9.0", false), "2026-12-19");
+  const truncated = snapshotCargoIndex("bytes", `${line("1.0.0", false)}\n{broken`, "2026-12-20");
+  const { snapshots, history } = replayCargoIndexSnapshots([first, missing, truncated]);
+  assert.deepEqual(snapshots[1]?.corrections.missing, ["1.0.0"]);
+  assert.deepEqual(snapshots[2]?.corrections.added, []);
+  assert.deepEqual(snapshots[2]?.corrections.reinstated, []);
+  assert.ok(snapshots[2]?.corrections.carried.includes("1.0.0"));
+  assert.equal(history.find(({ version }) => version === "1.0.0")?.yanked, true, "prior answer preserved");
+});
+
 test("a changed checksum with the same yank flag stays in the history", () => {
   const first = snapshotCargoIndex("bytes", line("1.0.0", true, "a".repeat(64)), "2026-12-18");
   const second = snapshotCargoIndex("bytes", line("1.0.0", true, "b".repeat(64)), "2026-12-19");

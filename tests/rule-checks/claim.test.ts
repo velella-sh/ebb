@@ -277,6 +277,17 @@ test("a cargo sparse-index line proves only its own yanked version", () => {
     /does not support/,
     "a line for another crate proves nothing",
   );
+  const wrongPath = "https://index.crates.io/wr/on/wrong";
+  const wrongPage = capture(wrongPath, body);
+  assert.match(
+    registryClaim(
+      rule("pkg:cargo/bytes", "vers:cargo/2.0.0", [wrongPath], "removed"),
+      refer(wrongPage, "/lines/1/yanked"),
+      captures(wrongPage),
+    ).reason ?? "",
+    /does not support/,
+    "the index path must identify the crate",
+  );
   assert.match(
     registryClaim(rule("pkg:cargo/bytes", "vers:cargo/3.0.0", [url], "removed"), reference, all).reason ?? "",
     /do not cover the claimed VERS range/,

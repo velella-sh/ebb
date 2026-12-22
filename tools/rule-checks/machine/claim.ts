@@ -235,7 +235,7 @@ function readFlag(rule: RegistryV2Rule, url: string, pointer: string, document: 
         rustSecUnmaintained(document as Parameters<typeof rustSecUnmaintained>[0], value, name)
       )
         return "all";
-      if (source.hostname === "index.crates.io") {
+      if (source.hostname === "index.crates.io" && url === cargoIndexUrl(name)) {
         const match = /^\/lines\/(\d+)\/yanked$/u.exec(pointer);
         if (!match || rule.event !== "removed" || value !== true) return;
         const line = json(document, `/lines/${match[1]}`) as

@@ -261,28 +261,34 @@ export function replayCargoIndexSnapshots(snapshots: readonly CargoIndexSnapshot
   snapshots: ReplayedCargoIndexSnapshot[];
   history: CargoVersionHistory[];
 } {
-  const replayed = snapshots.map((snapshot, index) => ({
-    snapshot: structuredClone(snapshot),
-    corrections: snapshots[index - 1]
-      ? compareCargoIndexSnapshots(snapshots[index - 1]!, snapshot)
-      : emptyCorrections(),
-  }));
+  // Compare against the last known answer, not the raw neighbor: a line that vanished
+  // from an earlier response must not come back as a first observation.
+  const effective = new Map<string, CargoIndexRecord>();
   const state = new Map<string, { yanked: boolean; lastChangedAt?: string }>();
   const observations = new Map<string, { capturedAt: string; digest: string; yanked: boolean; cksum: string }[]>();
+  const replayed: ReplayedCargoIndexSnapshot[] = [];
   for (const [index, snapshot] of snapshots.entries()) {
-    const previous = snapshots[index - 1];
-    const corrections = index === 0 ? emptyCorrections() : compareCargoIndexSnapshots(previous!, snapshot);
+    const previous = index === 0 ? undefined : { ...snapshots[index - 1]!, records: [...effective.values()] };
+    const corrections = previous ? compareCargoIndexSnapshots(previous, snapshot) : emptyCorrections();
+    replayed.push({ snapshot: structuredClone(snapshot), corrections });
     const carried = new Set([...corrections.missing, ...corrections.carried]);
     for (const record of snapshot.records) {
+      if (carried.has(record.version) && effective.has(record.version)) continue;
+      effective.set(record.version, record);
       const prior = state.get(record.version);
-      const yanked = carried.has(record.version) && prior ? prior.yanked : record.yanked;
-      if (!prior) state.set(record.version, { yanked });
-      else if (prior.yanked !== yanked) state.set(record.version, { yanked, lastChangedAt: snapshot.capturedAt });
-      const list = observations.get(record.version) ?? [];
-      const last = list.at(-1);
-      if (!last || last.yanked !== yanked || last.cksum !== record.cksum) {
-        list.push({ capturedAt: snapshot.capturedAt, digest: snapshot.digest, yanked, cksum: record.cksum });
-        observations.set(record.version, list);
+      if (!prior) state.set(record.version, { yanked: record.yanked });
+      else if (prior.yanked !== record.yanked)
+        state.set(record.version, { yanked: record.yanked, lastChangedAt: snapshot.capturedAt });
+      const observationsForVersion = observations.get(record.version) ?? [];
+      const last = observationsForVersion.at(-1);
+      if (!last || last.yanked !== record.yanked || last.cksum !== record.cksum) {
+        observationsForVersion.push({
+          capturedAt: snapshot.capturedAt,
+          digest: snapshot.digest,
+          yanked: record.yanked,
+          cksum: record.cksum,
+        });
+        observations.set(record.version, observationsForVersion);
       }
     }
   }
