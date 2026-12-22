@@ -1,0 +1,62 @@
+{
+  "schemaVersion": "ebb.npm-version-depth.selection.v1",
+  "selectionQuery": "fixed wave-5 cohort of npm packages with complete, partial-major and patch-level deprecations: glob, rimraf, uuid",
+  "cursor": {
+    "offset": 0,
+    "limit": 3,
+    "next": null
+  },
+  "capturedAt": "2026-12-22",
+  "packages": [
+    {
+      "name": "glob",
+      "purl": "pkg:npm/glob"
+    },
+    {
+      "name": "rimraf",
+      "purl": "pkg:npm/rimraf"
+    },
+    {
+      "name": "uuid",
+      "purl": "pkg:npm/uuid"
+    }
+  ],
+  "inputs": [
+    {
+      "url": "https://registry.npmjs.org/glob",
+      "accessedAt": "2026-12-22",
+      "sha256": "e9fe81be1f065b2aa8b01e5d077dcdcd12d364382f2fc0a4d5fa80b3b3835e24",
+      "upstreamSha256": "65216b0d6b4e047ebb7a16f46a917042342e4901d680b7e6f517be95f51e7a43",
+      "pointer": "/versions"
+    },
+    {
+      "url": "https://registry.npmjs.org/rimraf",
+      "accessedAt": "2026-12-22",
+      "sha256": "81ba931f94713d759498d107219310e04abe7ecbcb4e090575f513bc40182a98",
+      "upstreamSha256": "ab637598a174151a8b81ed297f8156e79b945f7f9d9a5946d6f67ec07044b4a3",
+      "pointer": "/versions"
+    },
+    {
+      "url": "https://registry.npmjs.org/uuid",
+      "accessedAt": "2026-12-22",
+      "sha256": "67ffef9e83e7d8f208f9e71831c706705b868233f5f3aa4acc0e9df10ab29ea9",
+      "upstreamSha256": "7cd79ef08c8d263de1b5160e1c7b72b14353ac1683b3bcd9b737315fc26e0bc1",
+      "pointer": "/versions"
+    }
+  ],
+  "skippedScopes": [
+    {
+      "scope": "npm packages outside the fixed cohort",
+      "reason": "The frozen wave-5 cohort covers complete, partial-major and patch-level deprecations in glob, rimraf and uuid."
+    },
+    {
+      "scope": "unflagged npm prereleases",
+      "reason": "Versions without a publisher deprecation flag stay clear and are excluded from ranges."
+    },
+    {
+      "scope": "npm dist-tags",
+      "reason": "Version claims are read from /versions independently of dist-tags."
+    }
+  ],
+  "digest": "a063908484bc2e8914707fb148b88c37dbc8edd6a656ab97f799905412911df3"
+}

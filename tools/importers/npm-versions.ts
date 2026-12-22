@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { deprecatedTitle, noSuccessor, publisher } from "./registry-text.js";
 import { measureHttpRun } from "./kit/metrics.js";
 import { responseHash } from "./kit/cache.js";
@@ -22,13 +23,15 @@ import {
 import { sourceHash } from "../safety/anomaly.js";
 import { recordsClaim } from "../rule-checks/machine/claim.js";
 import { recordsSuccessor } from "../rule-checks/machine/successor.js";
-import { fetchJson, type DraftRule, type Importer, type ImporterContext } from "./types.js";
+import type { DraftRule, Importer, ImporterContext } from "./types.js";
 
 export const NPM_DOWNLOAD_FLOOR = 100_000;
 export const NPM_INSTALL_V1 = "application/vnd.npm.install-v1+json";
 
 export interface NpmPackument {
   name?: string;
+  url?: string;
+  upstreamSha256?: string;
   "dist-tags"?: { latest?: string };
   modified?: string;
   time?: { modified?: string };
@@ -53,76 +56,122 @@ export interface DeprecatedMajorRange {
 export const npmMessage = (version: { deprecated?: unknown } | undefined): string | undefined =>
   typeof version?.deprecated === "string" && version.deprecated.trim() ? version.deprecated : undefined;
 
+interface VersionEntry {
+  version: string;
+  message: string | undefined;
+  prerelease: boolean;
+  major: number;
+}
+
+interface RangeDraft {
+  firstMajor: number;
+  lastMajor: number;
+  version: string;
+  message: string;
+  versions: string[];
+  uniform: boolean;
+}
+
 export function deprecatedMajorRanges(packument: NpmPackument): DeprecatedMajorRange[] {
-  const byMajor = new Map<number, [string, string | undefined][]>();
-  const unflaggedPrereleases = new Map<number, string[]>();
+  const entries: VersionEntry[] = [];
   for (const [version, manifest] of Object.entries(packument.versions ?? {})) {
     if (!isValidStrictSemver(version)) continue;
-    const major = Number(version.replace(/^v/u, "").split(".", 1)[0]);
-    const message = npmMessage(manifest);
-    if (version.split("+", 1)[0]?.includes("-")) {
-      if (!message) {
-        const existing = unflaggedPrereleases.get(major);
-        if (existing) existing.push(version);
-        else unflaggedPrereleases.set(major, [version]);
-      }
-      continue;
-    }
-    const entry: [string, string | undefined] = [version, message];
-    const entries = byMajor.get(major);
-    if (entries) entries.push(entry);
-    else byMajor.set(major, [entry]);
+    entries.push({
+      version,
+      message: npmMessage(manifest),
+      prerelease: version.split("+", 1)[0]!.includes("-"),
+      major: Number(version.replace(/^v/u, "").split(".", 1)[0]),
+    });
   }
-  const ranges: Omit<DeprecatedMajorRange, "vers">[] = [];
-  for (const [major, versions] of [...byMajor].sort(([a], [b]) => a - b)) {
-    if (versions.some(([, message]) => message === undefined) || major === Number.MAX_SAFE_INTEGER) continue;
-    versions.sort(([a], [b]) => compareStrictSemver(a, b));
-    const [version, message] = versions.at(-1)!;
-    const previous = ranges.at(-1);
-    const uniform = versions.every(([, text]) => text === message);
-    if (
-      uniform &&
-      previous?.lastMajor === major - 1 &&
-      previous.message === message &&
-      previous.versions.every((version) => npmMessage(packument.versions?.[version]) === message)
-    ) {
-      previous.lastMajor = major;
-      previous.version = version;
-      previous.message = message!;
-      previous.versions.push(...versions.map(([version]) => version));
-    } else
-      ranges.push({
+  entries.sort((left, right) => compareStrictSemver(left.version, right.version));
+  const byMajor = new Map<number, VersionEntry[]>();
+  for (const entry of entries) {
+    const list = byMajor.get(entry.major);
+    if (list) list.push(entry);
+    else byMajor.set(entry.major, [entry]);
+  }
+  const drafts: RangeDraft[] = [];
+  for (const [major, versions] of [...byMajor].sort(([left], [right]) => left - right)) {
+    // Equivalent messages form runs. Unflagged prereleases are transparent exclusions; unflagged stable
+    // versions and different messages end the run.
+    const runs: { message: string; versions: string[] }[] = [];
+    let run: { message: string; versions: string[] } | undefined;
+    for (const entry of versions) {
+      if (entry.message === undefined) {
+        if (!entry.prerelease) run = undefined;
+        continue;
+      }
+      if (!run || run.message !== entry.message) {
+        run = { message: entry.message, versions: [entry.version] };
+        runs.push(run);
+      } else run.versions.push(entry.version);
+    }
+    if (!runs.length) continue;
+    const uniform =
+      runs.length === 1 &&
+      versions.every((entry) => (entry.message === undefined ? entry.prerelease : entry.message === runs[0]!.message));
+    for (const item of runs) {
+      const draft: RangeDraft = {
         firstMajor: major,
         lastMajor: major,
-        version,
-        message: message!,
-        versions: versions.map(([version]) => version),
-      });
+        version: item.versions.at(-1)!,
+        message: item.message,
+        versions: [...item.versions],
+        uniform,
+      };
+      const previous = drafts.at(-1);
+      if (previous?.uniform && uniform && previous.lastMajor === major - 1 && previous.message === item.message) {
+        previous.lastMajor = major;
+        previous.version = draft.version;
+        previous.versions.push(...draft.versions);
+      } else drafts.push(draft);
+    }
   }
-  return ranges
-    .filter(({ versions }) => versions.length > 1)
-    .map((range) => {
-      const lower = range.versions[0]!;
-      const upper = range.version;
-      const exclusions = [...unflaggedPrereleases]
-        .filter(([major]) => range.firstMajor <= major && major <= range.lastMajor)
-        .flatMap(([, prereleases]) => prereleases)
-        .filter((version) => compareStrictSemver(version, lower) >= 0 && compareStrictSemver(version, upper) <= 0)
-        .sort(compareStrictSemver)
-        .map((version) => `!=${version}`);
-      const bounds = [`>=${lower}`, ...exclusions, `<=${upper}`];
-      return { ...range, vers: `vers:npm/${bounds.join("|")}` };
-    });
+  const unflaggedPrereleases = entries
+    .filter((entry) => entry.message === undefined && entry.prerelease)
+    .map((entry) => entry.version)
+    .sort(compareStrictSemver);
+  return drafts.map((draft) => {
+    const lower = draft.versions[0]!;
+    const upper = draft.version;
+    const exclusions = unflaggedPrereleases
+      .filter((version) => compareStrictSemver(version, lower) >= 0 && compareStrictSemver(version, upper) <= 0)
+      .map((version) => `!=${version}`);
+    const bounds =
+      draft.versions.length === 1 && exclusions.length === 0 ? [lower] : [`>=${lower}`, ...exclusions, `<=${upper}`];
+    return {
+      firstMajor: draft.firstMajor,
+      lastMajor: draft.lastMajor,
+      vers: `vers:npm/${bounds.join("|")}`,
+      version: upper,
+      message: draft.message,
+      versions: draft.versions,
+    };
+  });
+}
+
+export function npmPackumentRevision(packument: NpmPackument): string | undefined {
+  return packument.modified ?? packument.time?.modified ?? packument.upstreamSha256;
 }
 
 export async function readPackument(context: ImporterContext, name: string): Promise<NpmPackument | undefined> {
   const url = packageMetadataUrl(name);
   try {
-    const data = await fetchJson<NpmPackument>(context, url, { accept: NPM_INSTALL_V1, redirect: "error" });
+    const body = await context.fetchText(url, { accept: NPM_INSTALL_V1, redirect: "error" });
+    let data: NpmPackument;
+    try {
+      data = JSON.parse(body) as NpmPackument;
+    } catch {
+      throw new Error(`Response from ${url} is not valid JSON.`);
+    }
     if (typeof data.name !== "string" || data.name.toLowerCase() !== name.toLowerCase() || !data.versions) {
       throw new Error(`Unexpected npm packument at ${url}.`);
     }
-    return data;
+    return {
+      ...data,
+      url: data.url ?? url,
+      upstreamSha256: data.upstreamSha256 ?? createHash("sha256").update(body).digest("hex"),
+    };
   } catch (error) {
     if (error instanceof Error && /HTTP 404\b/u.test(error.message)) return undefined;
     throw error;
@@ -135,7 +184,13 @@ async function draft(
   span: { vers: string; message: string },
   suffix: string,
   title: string,
-  observation: { latest?: string; versions?: string[] },
+  observation: {
+    latest?: string;
+    versions?: string[];
+    message?: string;
+    revision?: string;
+    sourceDigest?: string;
+  },
 ): Promise<DraftRule> {
   const replacement = await npmReplacement(context, span.message, name);
   return {
@@ -279,13 +334,20 @@ export function npmSelectionImporter(
         } else {
           // The latest importer already represents these packages using the actual per-version flags.
           if (latestMessage) continue;
+          const perMajor = new Map<number, number>();
+          const revision = npmPackumentRevision(packument);
           for (const range of deprecatedMajorRanges(packument)) {
-            const suffix = `.major-${range.firstMajor}`;
+            const count = perMajor.get(range.firstMajor) ?? 0;
+            perMajor.set(range.firstMajor, count + 1);
+            const suffix = `.major-${range.firstMajor}${count ? `-${count + 1}` : ""}`;
             const majors =
               range.firstMajor === range.lastMajor ? `${range.firstMajor}` : `${range.firstMajor}–${range.lastMajor}`;
             rules.push(
               await draft(context, name, range, suffix, deprecatedTitle(name, majors), {
                 versions: range.versions,
+                message: range.message,
+                ...(revision ? { revision } : {}),
+                ...(packument.upstreamSha256 ? { sourceDigest: packument.upstreamSha256 } : {}),
               }),
             );
           }

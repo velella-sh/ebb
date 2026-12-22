@@ -357,6 +357,11 @@
       "key": "javascript-compatibility-7",
       "epic": 2623,
       "run": ["node", "--test", "dist/tests/packed-javascript-compatibility.test.js"]
+    },
+    {
+      "key": "npm-version-depth-6",
+      "epic": 2615,
+      "run": ["node", "--test", "dist/tests/packed-npm-version-depth.test.js"]
     }
   ]
 }
