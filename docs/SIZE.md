@@ -120,4 +120,6 @@ The RHEL Application Streams cohort adds 13 scoped distribution claims for RHEL 
 
 With the Alpine, Debian support depth and RHEL Application Streams cohorts, the combined Worker measures 653,304 gzip bytes, so its budget rises from 634 KiB to 640 KiB.
 
-The Hex retirement cohort adds support context claims for 15 retired releases to `registry/elixir.json`. With the serverless lifecycle cohort merged, the combined Worker measures 659,520 gzip bytes, so its budget rises from 644 KiB to 646 KiB.
+The Hackage cohort adds 12 package deprecation rules in a new `haskell` registry. The gzipped all-rules response measures 663,928 bytes, so `ebb.staticApiBudgets.allGzip` rises from 663,000 to 671,000 bytes (about 1% headroom). The combined Worker measures 659,768 gzip bytes, so its budget rises from 644 KiB to 649 KiB.
+
+The Hex retirement cohort adds support context claims for 15 retired releases to `registry/elixir.json`. With the serverless lifecycle and Hackage cohorts merged, the combined Worker measures 660,580 gzip bytes, within the 649 KiB budget.

@@ -6,8 +6,8 @@
   "observedAt": "2026-12-16T18:01:18.432Z",
   "since": "2026-09-17T18:01:18.432Z",
   "revision": "dd48360fadce90c9842e55b129cf9470065c72ce",
-  "workflowCount": 67,
-  "cronCount": 39,
+  "workflowCount": 68,
+  "cronCount": 40,
   "workflows": [
     {
       "file": "accuracy-bench.yml",
@@ -12249,6 +12249,29 @@
         {"conclusion":"success","created_at":"2026-12-05T19:46:25Z","event":"workflow_dispatch","id":47561508646,"status":"completed"}
       ],
       "noRuns": false,
+      "everyRunFailed": false
+    },
+    {
+      "file": "hackage-deprecations.yml",
+      "triggers": {
+        "schedule": [
+          {
+            "cron": "57 7 * * 5"
+          }
+        ],
+        "workflow_dispatch": null
+      },
+      "permissions": {},
+      "jobs": {
+        "refresh": {
+          "permissions": {
+            "contents": "write",
+            "pull-requests": "write"
+          }
+        }
+      },
+      "runs": [],
+      "noRuns": true,
       "everyRunFailed": false
     },
     {

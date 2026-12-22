@@ -1,6 +1,7 @@
 import { formatPurl, parsePurl, purlIdentity } from "../../../src/purl.js";
 import type { RegistryV2Rule } from "../../../src/registry.js";
 import { parseVers, validateVersVersions, versionScheme, versContains } from "../../../src/vers.js";
+import { preferredUrl } from "../../importers/hackage-deprecations.js";
 import { goModUrl, goModulePurl, isGoModule, latestUrl, moduleInfo } from "../../importers/go-mod.js";
 import { observedTags } from "../../importers/container-tags.js";
 import { metadataUrl, pomUrl, relocationOf } from "../../importers/java-2.js";
@@ -61,6 +62,8 @@ function endpoints(component: Component): string[] {
       return [`https://pypi.org/pypi/${component.name}/json`];
     case "nuget":
       return [registrationUrl(component.name)];
+    case "hackage":
+      return [preferredUrl(component.name)];
     case "composer":
       return [`https://packagist.org/packages/${pkg}.json`];
     case "golang":
@@ -221,6 +224,15 @@ function release(component: Component, captures: ReadonlyMap<string, Capture>, r
         version: doc.info.version,
         retired: doc.info.classifiers?.includes("Development Status :: 7 - Inactive") === true,
       };
+    case "hackage": {
+      const versions = doc["normal-version"];
+      if ((capture.finalUrl ?? capture.url) !== url || !Array.isArray(versions)) throw new Error();
+      // Package deprecation of a successor is judged by its own rules, not by this version list.
+      return latest(
+        "intdot",
+        versions.map((version: string) => ({ version })),
+      );
+    }
     case "nuget":
       return latest(
         "nuget",
