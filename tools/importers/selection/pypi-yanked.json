@@ -1,0 +1,69 @@
+{
+  "schemaVersion": "ebb.pypi-yanked.selection.v1",
+  "selectionQuery": "fixed wave-6 cohort of PyPI projects with withdrawn releases: click, pip, requests, urllib3",
+  "cursor": {
+    "offset": 0,
+    "limit": 4,
+    "next": null
+  },
+  "capturedAt": "2026-12-22",
+  "packages": [
+    {
+      "name": "click",
+      "purl": "pkg:pypi/click"
+    },
+    {
+      "name": "pip",
+      "purl": "pkg:pypi/pip"
+    },
+    {
+      "name": "requests",
+      "purl": "pkg:pypi/requests"
+    },
+    {
+      "name": "urllib3",
+      "purl": "pkg:pypi/urllib3"
+    }
+  ],
+  "inputs": [
+    {
+      "url": "https://pypi.org/simple/click/",
+      "accessedAt": "2026-12-22",
+      "sha256": "0ba49b60ff771348a0bd95b1ec459df3e4ca2d9535063eb2281ec1eeb2f24ba4",
+      "pointer": "/files"
+    },
+    {
+      "url": "https://pypi.org/simple/pip/",
+      "accessedAt": "2026-12-22",
+      "sha256": "fdc85ce877f2b12a73f803c04120222dcbb1101089d9dd0cb0bd78d8dc47e86c",
+      "pointer": "/files"
+    },
+    {
+      "url": "https://pypi.org/simple/requests/",
+      "accessedAt": "2026-12-22",
+      "sha256": "10134c88be5b9cf099b4b23c758c26a85f47097243c082f126019f1b3dbbf654",
+      "pointer": "/files"
+    },
+    {
+      "url": "https://pypi.org/simple/urllib3/",
+      "accessedAt": "2026-12-22",
+      "sha256": "71a02a2ae97a88c48c126f7a46391ce66cbfe53d01778ff2eeec7f0dfac6dffe",
+      "pointer": "/files"
+    }
+  ],
+  "skippedScopes": [
+    {
+      "scope": "PyPI projects outside the fixed cohort",
+      "reason": "The frozen wave-6 cohort covers complete, reason-bearing and reasonless yanked releases in click, pip, requests and urllib3."
+    },
+    {
+      "scope": "live and partially yanked releases",
+      "reason": "A live file or an incomplete inventory cannot establish a full withdrawal and is excluded from promoted rules."
+    },
+    {
+      "scope": "PyPI release files outside the Simple API file list",
+      "reason": "File identity, digest, yank marker and optional reason come from the pinned Simple API inventory."
+    }
+  ],
+  "digest": "c0bf7639281b438499ca713c53e24be327b4eb988ae58a0352fa5e674b7dfb51"
+}

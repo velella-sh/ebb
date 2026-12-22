@@ -8,6 +8,12 @@ import { goRetractionsVers, parseGoRetractions } from "../../importers/go-retrac
 import { metadataUrl, pomUrl, relocationOf } from "../../importers/java-2.js";
 import { packageMetadataUrl, registryUrl } from "../../importers/npm.js";
 import { abandonmentOf, PACKAGIST_LIST_URL } from "../../importers/packagist-list.js";
+import {
+  isPypiYanked,
+  pypiArtifactVersion,
+  pypiYankMarker,
+  parsePypiSimpleDocument,
+} from "../../importers/pypi-http.js";
 import { simpleUrl } from "../../importers/pypi.js";
 import { rustSecUnmaintained, rustSecUrl } from "../../importers/rustsec.js";
 import { milestones } from "../../rules/lifecycle-declaration.js";
@@ -151,6 +157,17 @@ function readFlag(rule: RegistryV2Rule, url: string, pointer: string, document: 
         rule.event === "deprecated"
       )
         return "all";
+      if (url === simpleUrl(pkg) && rule.event === "removed") {
+        const match = /^\/files\/(\d+)\/yanked$/u.exec(pointer);
+        const files = (document as { files?: unknown }).files;
+        if (!match || typeof json(document, "/name") !== "string" || !Array.isArray(files)) return;
+        if (simpleUrl(json(document, "/name") as string) !== url) return;
+        const file = files[Number(match[1])];
+        if (!file || typeof file !== "object" || typeof (file as { filename?: unknown }).filename !== "string") return;
+        if (!isPypiYanked(pypiYankMarker(file))) return;
+        const version = pypiArtifactVersion((file as { filename: string }).filename, pkg);
+        return version ? [version] : undefined;
+      }
       return;
     }
     case "nuget": {
@@ -282,6 +299,24 @@ function publishedVersions(rule: RegistryV2Rule, captures: ReadonlyMap<string, C
       const capture = cited(url) && captures.get(url);
       return capture ? mavenInventory(capture.body, component.namespace, component.name).versions : [];
     }
+    case "pypi": {
+      const pkg = component.namespace ? `${component.namespace}/${component.name}` : component.name;
+      const url = simpleUrl(pkg);
+      const capture = cited(url) && captures.get(url);
+      if (!capture) return [];
+      const files = parsePypiSimpleDocument(capture.body).files;
+      if (!Array.isArray(files)) return [];
+      return [
+        ...new Set(
+          files.flatMap((file) => {
+            if (!file || typeof file !== "object" || typeof (file as { filename?: unknown }).filename !== "string")
+              return [];
+            const version = pypiArtifactVersion((file as { filename: string }).filename, pkg);
+            return version ? [version] : [];
+          }),
+        ),
+      ];
+    }
     default:
       return [];
   }
@@ -370,6 +405,7 @@ export function recordedClaimPointers(url: string, body: string): string[] {
       (registry === "golang" && path === "/retractions") ||
       (registry === "cargo" && path === "/id") ||
       path === "/project-status/status" ||
+      (registry === "pypi" && /^\/files\/\d+\/yanked$/u.test(path)) ||
       (path.startsWith("/info/classifiers/") && value === "Development Status :: 7 - Inactive")
     ) {
       pointers.push(path);

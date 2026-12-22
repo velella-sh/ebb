@@ -886,6 +886,15 @@
       "oneOff": false
     },
     {
+      "path": "tools/coverage/pypi-yanked.ts",
+      "callers": [
+        "tests/importers/pypi-yanked.test.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/coverage/rank.ts",
       "callers": [
         "docs/coverage.md",
@@ -2696,8 +2705,12 @@
       "callers": [
         "tests/importers/pypi-http.test.ts",
         "tests/importers/pypi-inactive.test.ts",
+        "tests/importers/pypi-yanked.test.ts",
         "tools/importers/pypi-audit.ts",
-        "tools/importers/run.ts"
+        "tools/importers/pypi-yanked.ts",
+        "tools/importers/run.ts",
+        "tools/rule-checks/machine/claim.ts",
+        "tools/safety/registry-evidence.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -2731,8 +2744,10 @@
       "path": "tools/importers/pypi.ts",
       "callers": [
         "tests/importers/pypi-inactive.test.ts",
+        "tests/importers/pypi-yanked.test.ts",
         "tests/importers/pypi.test.ts",
         "tools/coverage/pypi-inactive.ts",
+        "tools/coverage/pypi-yanked.ts",
         "tools/coverage/top-flags.ts",
         "tools/coverage/top-lists.ts",
         "tools/gap-discovery/route.ts",
@@ -2740,10 +2755,26 @@
         "tools/importers/manifest.ts",
         "tools/importers/pypi-audit.ts",
         "tools/importers/pypi-candidates.ts",
+        "tools/importers/pypi-http.ts",
         "tools/importers/pypi-inactive.ts",
+        "tools/importers/pypi-yanked.ts",
         "tools/importers/release-metadata.ts",
         "tools/rule-checks/machine/claim.ts",
         "tools/rule-checks/machine/successor.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/pypi-yanked.ts",
+      "callers": [
+        "tests/importers/pypi-yanked.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/coverage/pypi-yanked.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/pypi-audit.ts",
+        "tools/importers/run.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -3173,6 +3204,20 @@
         "tools/coverage/pypi-inactive.ts",
         "tools/coverage/pypi-maven-full.ts",
         "tools/importers/pypi-audit.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers/selection",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/selection/pypi-yanked.ts",
+      "callers": [
+        "tests/importers/pypi-yanked.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/coverage/pypi-yanked.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/pypi-yanked.ts",
         "tools/importers/run.ts"
       ],
       "folder": "tools/importers/selection",

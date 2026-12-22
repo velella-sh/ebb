@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-22 · PyPI yanked releases
+
+The [PyPI yanked releases contract](https://velella.sh/ebb/spec/pypi-yanked/) records complete file withdrawal snapshots, preserved per-file reasons, immutable reinstatement replay and fixed-cohort coverage with unresolved records and evidence links.
+
 ## 2026-12-22 · npm version depth
 
 The [npm version depth contract](https://velella.sh/ebb/spec/npm-version-depth/) records version-level npm deprecation ranges, exact messages and source revisions, immutable correction snapshots and fixed-cohort coverage with unresolved records and evidence links.

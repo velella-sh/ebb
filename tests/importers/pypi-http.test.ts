@@ -52,7 +52,12 @@ test("Simple responses are reduced to status fields and cached with their ETag",
   try {
     const first = make([new Response(simpleBody, { headers: { etag: '"abc"' } })], directory);
     const body = JSON.parse(await first.context.fetchText(SIMPLE));
-    assert.deepEqual(body, { name: "demo", meta: { "api-version": "1.4" }, "project-status": { status: "archived" } });
+    assert.deepEqual(body, {
+      name: "demo",
+      meta: { "api-version": "1.4" },
+      "project-status": { status: "archived" },
+      files: [{}],
+    });
     assert.deepEqual(await readdir(directory), ["simple-demo.json"]);
     assert.equal(first.requests[0]!.headers["accept"], "application/json");
 
@@ -98,6 +103,38 @@ test("JSON release responses keep only importer fields unless claims are preserv
     0,
   );
   assert.equal(await make([new Response(simpleBody)], undefined, true).context.fetchText(SIMPLE), simpleBody);
+});
+
+test("Simple file markers survive compacting and yanked files preserve the raw claim body", async () => {
+  const body = JSON.stringify({
+    name: "demo",
+    files: [
+      {
+        filename: "demo-1.0-py3-none-any.whl",
+        hashes: { sha256: "a".repeat(64) },
+        yanked: "Broken wheel",
+        url: "x",
+      },
+      { filename: "demo-1.0.tar.gz", hashes: { sha256: "b".repeat(64) }, yanked: false },
+      { filename: "demo-0.9.tar.gz", hashes: { sha256: "c".repeat(64) } },
+    ],
+  });
+  const compact = JSON.parse(await make([new Response(body)]).context.fetchText(SIMPLE)) as {
+    files: Record<string, unknown>[];
+  };
+  assert.deepEqual(compact.files, [
+    { filename: "demo-1.0-py3-none-any.whl", hashes: { sha256: "a".repeat(64) }, yanked: "Broken wheel" },
+    { filename: "demo-1.0.tar.gz", hashes: { sha256: "b".repeat(64) }, yanked: false },
+    { filename: "demo-0.9.tar.gz", hashes: { sha256: "c".repeat(64) } },
+  ]);
+  const raw = await make([new Response(body)], undefined, true).context.fetchText(SIMPLE);
+  assert.equal(raw, body);
+  const html = `<a href="https://files.pythonhosted.org/x/demo-1.0.tar.gz#sha256=${"d".repeat(64)}" data-yanked="">demo-1.0.tar.gz</a>`;
+  const parsed = JSON.parse(await make([new Response(html)]).context.fetchText(SIMPLE)) as {
+    files: Record<string, unknown>[];
+  };
+  assert.equal(parsed.files[0]?.yanked, "");
+  assert.equal(parsed.files[0]?.hashes && (parsed.files[0]?.hashes as { sha256: string }).sha256, "d".repeat(64));
 });
 
 test("invalid JSON and wrong shapes are rejected", async () => {

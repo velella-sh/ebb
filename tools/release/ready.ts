@@ -244,7 +244,7 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
     const required = previous
       ? Array.from({ length: 10 }, (_, i) => 2295 + i)
       : evidenceResolution
-        ? [2610, 2611, 2612, 2615, 2623, 2624, 2625, 2626]
+        ? [2610, 2611, 2612, 2615, 2616, 2623, 2624, 2625, 2626]
         : [
             ...outsideCases.keys(),
             ...(current ? roadmap : depth ? depthRoadmap : coverage ? coverageRoadmap : sunsets ? sunsetRoadmap : []),
@@ -262,7 +262,7 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
       detail: pending.length
         ? "Pending epics " + pending.join(", ")
         : evidenceResolution
-          ? "Evidence resolution, support context, lifecycle consequences, Python, JavaScript, database driver, Kubernetes and npm version depth compatibility acceptance and main CI required."
+          ? "Evidence resolution, support context, lifecycle consequences, Python, JavaScript, database driver, Kubernetes, npm version depth and PyPI yanked compatibility acceptance and main CI required."
           : sunsets
             ? "Ten cases and main CI required. Three approved deferrals to 0.2.11."
             : coverage
@@ -317,7 +317,7 @@ export function collect(now: number, milestoneTitle: string, repository: string)
     if (version === "0.2.8") return depthRoadmap.includes(k.epic) || outsideCases.has(k.epic) || k.epic === 2296;
     if (version === "0.2.9") return coverageRoadmap.includes(k.epic) || outsideCases.has(k.epic) || k.epic === 2296;
     if (version === "0.2.10") return sunsetRoadmap.includes(k.epic) || outsideCases.has(k.epic) || k.epic === 2296;
-    if (version === "0.3.0") return [2610, 2611, 2612, 2615, 2623, 2624, 2625, 2626].includes(k.epic);
+    if (version === "0.3.0") return [2610, 2611, 2612, 2615, 2616, 2623, 2624, 2625, 2626].includes(k.epic);
     if (outsideCases.has(k.epic)) return version === "0.2.11";
     return k.epic < 2295 || k.epic === 2298 || k.epic === 2299;
   });

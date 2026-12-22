@@ -187,7 +187,7 @@ export async function execute(
   )
     ? (process.env.GH_TOKEN ?? process.env.GITHUB_TOKEN)
     : undefined;
-  const pypi = importer.id === "pypi-status" || importer.id === "pypi-inactive";
+  const pypi = importer.id === "pypi-status" || importer.id === "pypi-inactive" || importer.id === "pypi-yanked";
   const transport = httpTransport({
     ...(options.requestCap !== undefined && { cap: options.requestCap }),
     spacing: (host) => {
@@ -341,6 +341,18 @@ export async function main(argv: string[]): Promise<number> {
     );
     selectionKey = selection.digest;
     importer = npmVersionDepthImporter(selection);
+  }
+  const pypiYankedSelectionPath = values.get("--pypi-yanked-selection");
+  if (pypiYankedSelectionPath && id !== "pypi-yanked")
+    throw new ImporterError("--pypi-yanked-selection is only supported by pypi-yanked.");
+  if (id === "pypi-yanked") {
+    const [{ readPypiYankedSelection, PYPI_YANKED_SELECTION_PATH }, { pypiYankedImporter }] = await Promise.all([
+      import("./selection/pypi-yanked.js"),
+      import("./pypi-yanked.js"),
+    ]);
+    const selection = await readPypiYankedSelection(pypiYankedSelectionPath ?? PYPI_YANKED_SELECTION_PATH);
+    selectionKey = selection.digest;
+    importer = pypiYankedImporter(selection);
   }
   const mavenSelection = values.get("--maven-selection");
   if (mavenSelection) {

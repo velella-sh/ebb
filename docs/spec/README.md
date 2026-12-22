@@ -56,6 +56,7 @@ The Lifecycle Format has no version number. Producers and consumers MUST NOT ide
 | [Database driver compatibility](https://velella.sh/ebb/spec/database-driver-compatibility/) | Additive offline joint database driver, server and runtime compatibility contract |
 | [Kubernetes compatibility](https://velella.sh/ebb/spec/kubernetes-compatibility/) | Additive offline directional Kubernetes version skew contract |
 | [npm version depth](https://velella.sh/ebb/spec/npm-version-depth/) | Version-level npm deprecation ranges, immutable corrections and fixed-cohort coverage |
+| [PyPI yanked releases](https://velella.sh/ebb/spec/pypi-yanked/) | Complete PyPI file withdrawal snapshots, reinstatements, preserved reasons and fixed-cohort coverage |
 
 See the [changelog](https://velella.sh/ebb/spec/changelog/) and [declaration publication issue](https://github.com/velella-sh/ebb/issues/959).
 

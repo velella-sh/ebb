@@ -115,7 +115,7 @@ test("persists only compact Simple metadata, reuses ETag on a new run, and backs
   t.after(() => rm(directory, { recursive: true, force: true }));
   const url = simpleUrl("name");
   const body = { name: "name", files: [{ url: "not kept" }], "project-status": { status: "archived" } };
-  const expected = { name: "name", "project-status": { status: "archived" } };
+  const expected = { name: "name", "project-status": { status: "archived" }, files: [{}] };
   const waits: number[] = [];
   let attempts = 0;
   const first = pypiHttpContext(
@@ -129,7 +129,11 @@ test("persists only compact Simple metadata, reuses ETag on a new run, and backs
       waits.push(ms);
     },
   );
-  assert.deepEqual(JSON.parse(await first.fetchText(url)), expected);
+  assert.deepEqual(JSON.parse(await first.fetchText(url)), {
+    name: "name",
+    "project-status": { status: "archived" },
+    files: [{}],
+  });
   assert.equal(attempts, 2);
   assert.ok(waits.includes(1000));
   const disk = JSON.parse(await readFile(join(directory, "simple-name.json"), "utf8"));
