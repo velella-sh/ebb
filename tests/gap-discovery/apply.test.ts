@@ -80,7 +80,7 @@ test("the scheduled Rust importer checks added names and returns draft and no-ev
     now: new Date(day),
     async fetchText(url) {
       const name = url.split("/").at(-1);
-      return JSON.stringify({ name, vers: "1.0.0", yanked: name === "first" });
+      return JSON.stringify({ name, vers: "1.0.0", cksum: "a".repeat(64), yanked: name === "first" });
     },
   });
   assert.deepEqual(

@@ -78,6 +78,7 @@ templates intentionally repeat headings.
 - [/spec/support-optimizer/](/spec/support-optimizer/)
 - [/spec/npm-version-depth/](/spec/npm-version-depth/)
 - [/spec/pypi-yanked/](/spec/pypi-yanked/)
+- [/spec/cargo-yanked/](/spec/cargo-yanked/)
 - [/spec/nuget-version-history/](/spec/nuget-version-history/)
 | Original source | Disposition and destination |
 | --- | --- |

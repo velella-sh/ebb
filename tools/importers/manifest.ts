@@ -405,7 +405,7 @@ const policies: Record<string, Policy> = {
   "rust-2": {
     discovery: { type: "cargo" },
     freshnessDays: 90,
-    candidateSource: "pinned RustSec database and crates.io index",
+    candidateSource: "pinned RustSec database and the frozen cargo-yanked selection over the crates.io index",
     kind: "registry-flag",
   },
   rustsec: {

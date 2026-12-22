@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-22 · Cargo yanked versions
+
+The [Cargo yanked versions contract](https://velella.sh/ebb/spec/cargo-yanked/) records sparse-index version withdrawal snapshots, preserved yank and unyank history with index revisions and fixed-cohort coverage with evidence links.
+
 ## 2026-12-22 · NuGet version history
 
 The [NuGet version history contract](https://velella.sh/ebb/spec/nuget-version-history/) records version-specific NuGet deprecation snapshots with listed state, reasons, messages and alternate ranges kept separate, immutable revision replay that preserves state on a missing page, and fixed-cohort coverage with unresolved records and evidence links.

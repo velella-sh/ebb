@@ -104,7 +104,7 @@ test("rust-2 drafts one yanked-versions rule per crate that has any, from the re
   assert.ok(versContains(bytes.vers, "1.6.0") && !versContains(bytes.vers, "1.6.1"), "exactly the yanked versions");
   assert.ok(
     drafts.rules.every(
-      (rule) => rule.provenance.importer === "rust-2" && rule.sources[0]!.url.startsWith("https://crates.io/crates/"),
+      (rule) => rule.provenance.importer === "rust-2" && rule.sources[0]!.url.startsWith("https://index.crates.io/"),
     ),
   );
   assert.equal(
@@ -122,7 +122,8 @@ test("rust-2 builds index paths, orders pre-releases, and says why it drafts not
     "se/rd/serde",
     "to/ki/tokio",
   ]);
-  const line = (vers: string, yankedFlag: boolean) => JSON.stringify({ name: "demo", vers, yanked: yankedFlag });
+  const line = (vers: string, yankedFlag: boolean) =>
+    JSON.stringify({ name: "demo", vers, cksum: "a".repeat(64), yanked: yankedFlag });
   const run = (lines: string[]) => {
     const original = RUST_CRATE_CANDIDATES.slice();
     return rustYankedImporter.import({
@@ -134,16 +135,15 @@ test("rust-2 builds index paths, orders pre-releases, and says why it drafts not
     });
   };
   const output = await run(
-    [line("1.0.0", false), "not json", line("2.0.0-beta.1", true), line("2.0.0", true), line("0.9.0", true)].map(
-      (text) => text.replace('"demo"', '"bytes"'),
+    [line("1.0.0", false), line("2.0.0-beta.1", true), line("2.0.0", true), line("0.9.0", true)].map((text) =>
+      text.replace('"demo"', '"bytes"'),
     ),
   );
   const bytes = output.rules.find((rule) => rule.purl === "pkg:cargo/bytes")!;
-  assert.equal(
-    bytes.vers,
-    "vers:cargo/0.9.0|2.0.0-beta.1|2.0.0",
-    "ascending, a pre-release before its release; the malformed line is skipped",
-  );
+  assert.equal(bytes.vers, "vers:cargo/0.9.0|2.0.0-beta.1|2.0.0", "ascending, a pre-release before its release");
+  const broken = await run([line("1.0.0", false), "not json"].map((text) => text.replace('"demo"', '"bytes"')));
+  assert.equal(broken.rules.length, 0, "an unreadable line makes the response incomplete");
+  assert.match(broken.notes.join("\n"), /incomplete index response/);
   assert.match(output.notes.join("\n"), /memchr: the index has no versions for it/);
   const clean = await run([line("1.0.0", false)].map((text) => text.replace('"demo"', '"bytes"')));
   assert.match(clean.notes.join("\n"), /bytes: none of its 1 versions is yanked/);

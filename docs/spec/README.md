@@ -58,6 +58,7 @@ The Lifecycle Format has no version number. Producers and consumers MUST NOT ide
 | [Support optimizer](https://velella.sh/ebb/spec/support-optimizer/) | Additive offline ranking of compatible version tuples by guaranteed shared support |
 | [npm version depth](https://velella.sh/ebb/spec/npm-version-depth/) | Version-level npm deprecation ranges, immutable corrections and fixed-cohort coverage |
 | [PyPI yanked releases](https://velella.sh/ebb/spec/pypi-yanked/) | Complete PyPI file withdrawal snapshots, reinstatements, preserved reasons and fixed-cohort coverage |
+| [Cargo yanked versions](https://velella.sh/ebb/spec/cargo-yanked/) | Sparse-index version withdrawal snapshots, preserved yank and unyank history and fixed-cohort coverage |
 | [NuGet version history](https://velella.sh/ebb/spec/nuget-version-history/) | Version-specific NuGet deprecations, preserved listed state and alternates, immutable revisions and fixed-cohort coverage |
 
 See the [changelog](https://velella.sh/ebb/spec/changelog/) and [declaration publication issue](https://github.com/velella-sh/ebb/issues/959).

@@ -240,6 +240,41 @@ test("registry evidence is gathered per rule, archived, turned into cases and sa
   }
 });
 
+test("the Cargo sparse index inventory keeps only canonical lines for the rule's crate", async () => {
+  const { temp } = await workspace();
+  try {
+    const url = "https://index.crates.io/by/te/bytes";
+    const body = [
+      JSON.stringify({ name: "bytes", vers: "1.0.0", cksum: "a".repeat(64), yanked: false }),
+      JSON.stringify({ name: "bytes", vers: "v1.5.0", cksum: "a".repeat(64), yanked: true }),
+      JSON.stringify({ name: "other", vers: "2.0.0", cksum: "a".repeat(64), yanked: false }),
+      "null",
+    ].join("\n");
+    await record(temp, importer, { [url]: body });
+    const item = rule("rust.crate.bytes.yanked", "pkg:cargo/bytes", url, {
+      event: "removed",
+      vers: "vers:cargo/1.0.0",
+    });
+    const prepared = await prepareRegistryEvidence(temp, temp, draft([item]), [item.id], day);
+    assert.deepEqual(prepared.failed, {});
+    const casePath = join(temp, "cases/rust.json");
+    const generated = (await prepared.validation.withCases(prepared.drafts.rules, async () =>
+      JSON.parse(await readFile(casePath, "utf8")),
+    )) as { cases: { purl: string; version: string; rules: string[] }[] };
+    assert.deepEqual(
+      generated.cases
+        .filter(({ purl }) => purl === "pkg:cargo/bytes")
+        .map(({ version, rules }) => [version, rules.length]),
+      [
+        ["1.0.0", 1],
+        ["0.0.0", 0],
+      ],
+    );
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
 test("vendor feeds archive under their own path, keep their versions and skip claims and coverage", async () => {
   const { temp } = await workspace();
   try {

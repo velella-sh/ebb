@@ -24,6 +24,7 @@ const FLAG_DOCUMENTATION = new Set([
   "https://packaging.python.org/en/latest/specifications/project-status-markers",
   "https://packaging.python.org/specifications/file-yanking",
   "https://packaging.python.org/en/latest/specifications/file-yanking",
+  "https://doc.rust-lang.org/cargo/commands/cargo-yank.html",
 ]);
 
 function citationUrl(value: unknown): URL | undefined {
