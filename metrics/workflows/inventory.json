@@ -27336,6 +27336,29 @@
       "everyRunFailed": false
     },
     {
+      "file": "serverless-lifecycle.yml",
+      "triggers": {
+        "schedule": [
+          {
+            "cron": "17 8 * * 4"
+          }
+        ],
+        "workflow_dispatch": null
+      },
+      "permissions": {},
+      "jobs": {
+        "refresh": {
+          "permissions": {
+            "contents": "write",
+            "pull-requests": "write"
+          }
+        }
+      },
+      "runs": [],
+      "noRuns": true,
+      "everyRunFailed": false
+    },
+    {
       "file": "sign-release-assets.yml",
       "triggers": {
         "workflow_dispatch": {

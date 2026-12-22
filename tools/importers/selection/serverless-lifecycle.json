@@ -1,0 +1,40 @@
+{
+  "schemaVersion": "ebb.serverless-lifecycle.selection.v1",
+  "selectionQuery": "Every runtime and generation on the Google page, and every language version and worker model on the Azure page.",
+  "cursor": {
+    "offset": 0,
+    "limit": 105,
+    "next": null
+  },
+  "capturedAt": "2026-12-22",
+  "skippedScopes": [
+    {
+      "scope": "Azure hosting plans",
+      "reason": "Plan retirement is a different subject from language and worker model support."
+    },
+    {
+      "scope": "Azure Functions runtime host",
+      "reason": "The existing rules on pkg:generic/azure-functions already cover host versions."
+    },
+    {
+      "scope": "Month-only and empty dates",
+      "reason": "Not a day boundary; listed under unresolved in the coverage report."
+    }
+  ],
+  "inputs": [
+    {
+      "url": "https://cloud.google.com/functions/docs/runtime-support?hl=en",
+      "accessedAt": "2026-12-22",
+      "sha256": "7f75b686ca464afb8912a77ddfbe907e0a567a88ce3dd5ae9e8790d0f1411bda",
+      "pointer": "#support_schedule",
+      "archiveUrl": "https://web.archive.org/web/20261221161523/https://docs.cloud.google.com/functions/docs/runtime-support"
+    },
+    {
+      "url": "https://learn.microsoft.com/en-us/azure/azure-functions/supported-languages",
+      "accessedAt": "2026-12-22",
+      "sha256": "87f3c3717e7f7258c0463b5b1d00508ce30433c918aecee8a1a837193edb1beb",
+      "pointer": "#languages-by-runtime-version"
+    }
+  ],
+  "digest": "7abd1308d105a33a1bb0030d73f5e97ab9a524f1649ad03645e0de4e652ec4cd"
+}

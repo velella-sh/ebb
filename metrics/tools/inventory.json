@@ -1396,6 +1396,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/serverless-lifecycle.ts",
+      "callers": [
+        "tests/importers/serverless-lifecycle.test.ts",
+        ".github/workflows/serverless-lifecycle.yml"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/lambda-consequences.ts",
       "callers": [
         "tests/importers/lambda-consequences.test.ts",
