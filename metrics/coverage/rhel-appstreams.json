@@ -1,0 +1,839 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-22",
+  "commit": null,
+  "selection": {
+    "path": "tools/importers/selection/rhel-appstreams.json",
+    "query": "fixed wave-8 cohort of RHEL 8, 9 and 10 Application Streams rows keyed by OS major, module and stream",
+    "cursor": {
+      "offset": 0,
+      "limit": 13,
+      "next": null
+    },
+    "capturedAt": "2026-12-22",
+    "digest": "c45e85e52d9b80980422096332567de521b064aa4852ef8f65130c8ae56e3095"
+  },
+  "baseline": {
+    "path": "tests/importers/recordings/rhel-appstreams/baseline.json",
+    "inputDigest": "2f4d861affef43fa82102fc59dd485cef405cc34e9eb781e969699bef4f0ae99",
+    "selectionDigest": "c45e85e52d9b80980422096332567de521b064aa4852ef8f65130c8ae56e3095",
+    "denominator": 13,
+    "numerator": 0,
+    "unresolved": 13,
+    "claims": []
+  },
+  "coverage": {
+    "numerator": 11,
+    "denominator": 13,
+    "unknowns": 2,
+    "rate": 0.8461538461538461,
+    "growth": 11,
+    "items": [
+      {
+        "key": "rhel9/php/8.1",
+        "osMajor": "9",
+        "module": "php",
+        "stream": "8.1",
+        "purl": "pkg:rpm/redhat/php",
+        "version": "8.1.10",
+        "nonmatchingVersion": "8.2.5",
+        "state": "verified",
+        "observationKind": "short-lived",
+        "rowPointer": "/tables/3/rows/36",
+        "deadline": "2025-05-31",
+        "deadlineSource": "stream-table",
+        "inheritance": "none",
+        "claims": [
+          "distro.redhat.appstream.rhel9.php.8.1.end-of-life",
+          "distro.redhat.appstream.rhel9.php.8.1.supported"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.redhat.appstream.rhel9.php.8.1.end-of-life",
+            "title": "Red Hat Enterprise Linux Application Streams Life Cycle",
+            "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "claimId": "distro.redhat.appstream.rhel9.php.8.1.supported",
+            "title": "Red Hat Enterprise Linux Application Streams Life Cycle",
+            "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "key": "rhel9/php/8.2",
+        "osMajor": "9",
+        "module": "php",
+        "stream": "8.2",
+        "purl": "pkg:rpm/redhat/php",
+        "version": "8.2.10",
+        "nonmatchingVersion": "8.1.10",
+        "state": "verified",
+        "observationKind": "short-lived",
+        "rowPointer": "/tables/3/rows/37",
+        "deadline": "2029-05-31",
+        "deadlineSource": "stream-table",
+        "inheritance": "none",
+        "claims": [
+          "distro.redhat.appstream.rhel9.php.8.2.supported"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.redhat.appstream.rhel9.php.8.2.supported",
+            "title": "Red Hat Enterprise Linux Application Streams Life Cycle",
+            "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "key": "rhel9/php/8.3",
+        "osMajor": "9",
+        "module": "php",
+        "stream": "8.3",
+        "purl": "pkg:rpm/redhat/php",
+        "version": "8.3.6",
+        "nonmatchingVersion": "8.2.10",
+        "state": "verified",
+        "observationKind": "short-lived",
+        "rowPointer": "/tables/3/rows/38",
+        "deadline": "2029-05-31",
+        "deadlineSource": "stream-table",
+        "inheritance": "none",
+        "claims": [
+          "distro.redhat.appstream.rhel9.php.8.3.supported"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.redhat.appstream.rhel9.php.8.3.supported",
+            "title": "Red Hat Enterprise Linux Application Streams Life Cycle",
+            "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "key": "rhel9/php/8.4",
+        "osMajor": "9",
+        "module": "php",
+        "stream": "8.4",
+        "purl": "pkg:rpm/redhat/php",
+        "version": "8.4.0",
+        "nonmatchingVersion": "8.3.6",
+        "state": "verified",
+        "observationKind": "short-lived",
+        "rowPointer": "/tables/3/rows/39",
+        "deadline": "2029-05-31",
+        "deadlineSource": "stream-table",
+        "inheritance": "none",
+        "claims": [
+          "distro.redhat.appstream.rhel9.php.8.4.supported"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.redhat.appstream.rhel9.php.8.4.supported",
+            "title": "Red Hat Enterprise Linux Application Streams Life Cycle",
+            "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "key": "rhel10/php/8.3",
+        "osMajor": "10",
+        "module": "php",
+        "stream": "8.3",
+        "purl": "pkg:rpm/redhat/php",
+        "version": "8.3.10",
+        "nonmatchingVersion": "8.4.0",
+        "state": "verified",
+        "observationKind": "full-life",
+        "rowPointer": "/tables/1/rows/6",
+        "deadline": "2035-05-31",
+        "deadlineSource": "inherited-platform",
+        "inheritance": "full-life",
+        "claims": [
+          "distro.redhat.appstream.rhel10.php.8.3.supported"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.redhat.appstream.rhel10.php.8.3.supported",
+            "title": "Red Hat Enterprise Linux Application Streams Life Cycle",
+            "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "claimId": "distro.redhat.appstream.rhel10.php.8.3.supported",
+            "title": "Red Hat Enterprise Linux life cycle",
+            "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "key": "rhel10/php/8.4",
+        "osMajor": "10",
+        "module": "php",
+        "stream": "8.4",
+        "purl": "pkg:rpm/redhat/php8.4",
+        "version": "8.4.0",
+        "nonmatchingVersion": "8.3.10",
+        "state": "verified",
+        "observationKind": "short-lived",
+        "rowPointer": "/tables/0/rows/15",
+        "deadline": "2029-05-31",
+        "deadlineSource": "stream-table",
+        "inheritance": "none",
+        "claims": [
+          "distro.redhat.appstream.rhel10.php.8.4.supported"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.redhat.appstream.rhel10.php.8.4.supported",
+            "title": "Red Hat Enterprise Linux Application Streams Life Cycle",
+            "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "claimId": "distro.redhat.appstream.rhel10.php.8.4.supported",
+            "title": "Installing the PHP scripting language (Red Hat Enterprise Linux 10)",
+            "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/develop-installing_the_php_scripting_language",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "key": "rhel9/postgresql/13",
+        "osMajor": "9",
+        "module": "postgresql",
+        "stream": "13",
+        "purl": "pkg:rpm/redhat/postgresql-server",
+        "version": "13.14",
+        "nonmatchingVersion": "15.8",
+        "state": "verified",
+        "observationKind": "full-life",
+        "rowPointer": "/tables/4/rows/9",
+        "deadline": "2032-05-31",
+        "deadlineSource": "inherited-platform",
+        "inheritance": "full-life",
+        "claims": [
+          "distro.redhat.appstream.rhel9.postgresql.13.supported"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.redhat.appstream.rhel9.postgresql.13.supported",
+            "title": "Red Hat Enterprise Linux Application Streams Life Cycle",
+            "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "claimId": "distro.redhat.appstream.rhel9.postgresql.13.supported",
+            "title": "Red Hat Enterprise Linux life cycle",
+            "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "claimId": "distro.redhat.appstream.rhel9.postgresql.13.supported",
+            "title": "Configuring and using database servers: Using PostgreSQL (Red Hat Enterprise Linux 9)",
+            "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_using_database_servers/using-postgresql_configuring-and-using-database-servers",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "key": "rhel10/postgresql/16",
+        "osMajor": "10",
+        "module": "postgresql",
+        "stream": "16",
+        "purl": "pkg:rpm/redhat/postgresql-server",
+        "version": "16.11",
+        "nonmatchingVersion": "15.8",
+        "state": "verified",
+        "observationKind": "full-life",
+        "rowPointer": "/tables/1/rows/7",
+        "deadline": "2035-05-31",
+        "deadlineSource": "inherited-platform",
+        "inheritance": "full-life",
+        "claims": [
+          "distro.redhat.appstream.rhel10.postgresql.16.supported"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.redhat.appstream.rhel10.postgresql.16.supported",
+            "title": "Red Hat Enterprise Linux Application Streams Life Cycle",
+            "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "claimId": "distro.redhat.appstream.rhel10.postgresql.16.supported",
+            "title": "Red Hat Enterprise Linux life cycle",
+            "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "claimId": "distro.redhat.appstream.rhel10.postgresql.16.supported",
+            "title": "Configuring and using database servers: Using PostgreSQL (Red Hat Enterprise Linux 10)",
+            "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/configuring_and_using_database_servers/using-postgresql",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "key": "rhel9/go/1.26.7",
+        "osMajor": "9",
+        "module": "go",
+        "stream": "1.26.7",
+        "purl": "pkg:rpm/redhat/go-toolset",
+        "version": "1.26.7",
+        "nonmatchingVersion": "1.26.8",
+        "state": "verified",
+        "observationKind": "rolling",
+        "rowPointer": "/tables/5/rows/5",
+        "deadline": "2032-05-31",
+        "deadlineSource": "inherited-platform",
+        "inheritance": "rolling",
+        "claims": [
+          "distro.redhat.appstream.rhel9.go.1.26.7.supported"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.redhat.appstream.rhel9.go.1.26.7.supported",
+            "title": "Red Hat Enterprise Linux Application Streams Life Cycle",
+            "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "claimId": "distro.redhat.appstream.rhel9.go.1.26.7.supported",
+            "title": "Red Hat Enterprise Linux life cycle",
+            "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "claimId": "distro.redhat.appstream.rhel9.go.1.26.7.supported",
+            "title": "Using Go Toolset (Red Hat Developer Tools)",
+            "url": "https://docs.redhat.com/en/documentation/red_hat_developer_tools/1/html/using_go_1.24_toolset/assembly_go-toolset_using-go-toolset",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "key": "rhel10/go/1.26.7",
+        "osMajor": "10",
+        "module": "go",
+        "stream": "1.26.7",
+        "purl": "pkg:rpm/redhat/go-toolset",
+        "version": "1.26.7",
+        "nonmatchingVersion": "1.26.8",
+        "state": "verified",
+        "observationKind": "rolling",
+        "rowPointer": "/tables/2/rows/4",
+        "deadline": "2035-05-31",
+        "deadlineSource": "inherited-platform",
+        "inheritance": "rolling",
+        "claims": [
+          "distro.redhat.appstream.rhel10.go.1.26.7.supported"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.redhat.appstream.rhel10.go.1.26.7.supported",
+            "title": "Red Hat Enterprise Linux Application Streams Life Cycle",
+            "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "claimId": "distro.redhat.appstream.rhel10.go.1.26.7.supported",
+            "title": "Red Hat Enterprise Linux life cycle",
+            "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "claimId": "distro.redhat.appstream.rhel10.go.1.26.7.supported",
+            "title": "Using Go Toolset (Red Hat Developer Tools)",
+            "url": "https://docs.redhat.com/en/documentation/red_hat_developer_tools/1/html/using_go_1.24_toolset/assembly_go-toolset_using-go-toolset",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "key": "rhel9/go/1.17.12",
+        "osMajor": "9",
+        "module": "go",
+        "stream": "1.17.12",
+        "purl": "pkg:rpm/redhat/go-toolset",
+        "version": "1.17.12",
+        "nonmatchingVersion": "1.17.13",
+        "state": "verified",
+        "observationKind": "retired-rolling",
+        "rowPointer": "/tables/0/rows/3",
+        "deadline": "2022-11-30",
+        "deadlineSource": "retired-rolling-table",
+        "inheritance": "none",
+        "claims": [
+          "distro.redhat.appstream.rhel9.go.1.17.12.end-of-life",
+          "distro.redhat.appstream.rhel9.go.1.17.12.supported"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.redhat.appstream.rhel9.go.1.17.12.end-of-life",
+            "title": "Retired Red Hat Enterprise Linux Rolling Application Streams",
+            "url": "https://access.redhat.com/support/policy/updates/rhel-app-retired-rolling-streams",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "claimId": "distro.redhat.appstream.rhel9.go.1.17.12.end-of-life",
+            "title": "Using Go Toolset (Red Hat Developer Tools)",
+            "url": "https://docs.redhat.com/en/documentation/red_hat_developer_tools/1/html/using_go_1.24_toolset/assembly_go-toolset_using-go-toolset",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "claimId": "distro.redhat.appstream.rhel9.go.1.17.12.supported",
+            "title": "Retired Red Hat Enterprise Linux Rolling Application Streams",
+            "url": "https://access.redhat.com/support/policy/updates/rhel-app-retired-rolling-streams",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "claimId": "distro.redhat.appstream.rhel9.go.1.17.12.supported",
+            "title": "Using Go Toolset (Red Hat Developer Tools)",
+            "url": "https://docs.redhat.com/en/documentation/red_hat_developer_tools/1/html/using_go_1.24_toolset/assembly_go-toolset_using-go-toolset",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "key": "rhel8/dotnet/8.0",
+        "osMajor": "8",
+        "module": ".net",
+        "stream": "8.0",
+        "purl": null,
+        "version": "8.0.0",
+        "nonmatchingVersion": "8.0.1",
+        "state": "unresolved",
+        "observationKind": "short-lived",
+        "rowPointer": "/tables/6/rows/14",
+        "deadline": null,
+        "deadlineSource": null,
+        "inheritance": null,
+        "unresolvedReason": "The .NET Application Stream ships multiple SDK and runtime RPMs; the lifecycle table names no single canonical package, so no package alias is applied.",
+        "claims": [],
+        "evidence": []
+      },
+      {
+        "key": "rhel8/389-ds/1.4",
+        "osMajor": "8",
+        "module": "389-ds",
+        "stream": "1.4",
+        "purl": null,
+        "version": "1.4.3",
+        "nonmatchingVersion": "1.4.4",
+        "state": "unresolved",
+        "observationKind": "dependent",
+        "rowPointer": "/tables/9/rows/1",
+        "deadline": null,
+        "deadlineSource": null,
+        "inheritance": null,
+        "unresolvedReason": "Dependent Application Stream: Red Hat supports it only as used by depending Application Streams and not standalone.",
+        "claims": [],
+        "evidence": []
+      }
+    ]
+  },
+  "uniqueVerifiedFacts": {
+    "count": 11,
+    "baseline": 0,
+    "growth": 11
+  },
+  "inventoryGrowth": {
+    "baselineClaims": 0,
+    "claims": [
+      "distro.redhat.appstream.rhel10.go.1.26.7.supported",
+      "distro.redhat.appstream.rhel10.php.8.3.supported",
+      "distro.redhat.appstream.rhel10.php.8.4.supported",
+      "distro.redhat.appstream.rhel10.postgresql.16.supported",
+      "distro.redhat.appstream.rhel9.go.1.17.12.end-of-life",
+      "distro.redhat.appstream.rhel9.go.1.17.12.supported",
+      "distro.redhat.appstream.rhel9.go.1.26.7.supported",
+      "distro.redhat.appstream.rhel9.php.8.1.end-of-life",
+      "distro.redhat.appstream.rhel9.php.8.1.supported",
+      "distro.redhat.appstream.rhel9.php.8.2.supported",
+      "distro.redhat.appstream.rhel9.php.8.3.supported",
+      "distro.redhat.appstream.rhel9.php.8.4.supported",
+      "distro.redhat.appstream.rhel9.postgresql.13.supported"
+    ],
+    "addedClaims": [
+      "distro.redhat.appstream.rhel10.go.1.26.7.supported",
+      "distro.redhat.appstream.rhel10.php.8.3.supported",
+      "distro.redhat.appstream.rhel10.php.8.4.supported",
+      "distro.redhat.appstream.rhel10.postgresql.16.supported",
+      "distro.redhat.appstream.rhel9.go.1.17.12.end-of-life",
+      "distro.redhat.appstream.rhel9.go.1.17.12.supported",
+      "distro.redhat.appstream.rhel9.go.1.26.7.supported",
+      "distro.redhat.appstream.rhel9.php.8.1.end-of-life",
+      "distro.redhat.appstream.rhel9.php.8.1.supported",
+      "distro.redhat.appstream.rhel9.php.8.2.supported",
+      "distro.redhat.appstream.rhel9.php.8.3.supported",
+      "distro.redhat.appstream.rhel9.php.8.4.supported",
+      "distro.redhat.appstream.rhel9.postgresql.13.supported"
+    ],
+    "verifiedFacts": 11
+  },
+  "unresolvedRecords": [
+    {
+      "key": "rhel8/dotnet/8.0",
+      "state": "short-lived",
+      "reason": "The .NET Application Stream ships multiple SDK and runtime RPMs; the lifecycle table names no single canonical package, so no package alias is applied."
+    },
+    {
+      "key": "rhel8/389-ds/1.4",
+      "state": "dependent",
+      "reason": "Dependent Application Stream: Red Hat supports it only as used by depending Application Streams and not standalone."
+    }
+  ],
+  "freshness": {
+    "measuredAt": "2026-12-22",
+    "maxAgeDays": 90,
+    "oldest": "2026-12-22",
+    "days": 0,
+    "stale": 0,
+    "sources": [
+      {
+        "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0,
+        "sha256": "7fc476feec4cf52fcae2bb3a2779a9cb08cc88632fd13113870a98dfd03681fc",
+        "pointer": "/tables"
+      },
+      {
+        "url": "https://access.redhat.com/support/policy/updates/rhel-app-retired-rolling-streams",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0,
+        "sha256": "6802ba0f401b8feb5069cf5c03d684a23dc301b150cedf857f789ce9db0c72c6",
+        "pointer": "/tables"
+      },
+      {
+        "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0,
+        "sha256": "a2f9488f87705231b9c64eaca04543dac60ac2b552c334299f43a68f32346edc",
+        "pointer": "/data"
+      }
+    ]
+  },
+  "precision": {
+    "checkedCases": 22,
+    "verifiedCases": 22,
+    "ratio": 1
+  },
+  "replay": {
+    "identicalOnRepeat": true
+  },
+  "evidence": [
+    {
+      "key": "rhel10/go/1.26.7",
+      "purl": "pkg:rpm/redhat/go-toolset",
+      "version": "1.26.7",
+      "claimId": "distro.redhat.appstream.rhel10.go.1.26.7.supported",
+      "title": "Red Hat Enterprise Linux life cycle",
+      "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel10.go.1.26.7.supported"
+      ]
+    },
+    {
+      "key": "rhel10/go/1.26.7",
+      "purl": "pkg:rpm/redhat/go-toolset",
+      "version": "1.26.7",
+      "claimId": "distro.redhat.appstream.rhel10.go.1.26.7.supported",
+      "title": "Red Hat Enterprise Linux Application Streams Life Cycle",
+      "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel10.go.1.26.7.supported"
+      ]
+    },
+    {
+      "key": "rhel10/go/1.26.7",
+      "purl": "pkg:rpm/redhat/go-toolset",
+      "version": "1.26.7",
+      "claimId": "distro.redhat.appstream.rhel10.go.1.26.7.supported",
+      "title": "Using Go Toolset (Red Hat Developer Tools)",
+      "url": "https://docs.redhat.com/en/documentation/red_hat_developer_tools/1/html/using_go_1.24_toolset/assembly_go-toolset_using-go-toolset",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel10.go.1.26.7.supported"
+      ]
+    },
+    {
+      "key": "rhel10/php/8.3",
+      "purl": "pkg:rpm/redhat/php",
+      "version": "8.3.10",
+      "claimId": "distro.redhat.appstream.rhel10.php.8.3.supported",
+      "title": "Red Hat Enterprise Linux life cycle",
+      "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel10.php.8.3.supported"
+      ]
+    },
+    {
+      "key": "rhel10/php/8.3",
+      "purl": "pkg:rpm/redhat/php",
+      "version": "8.3.10",
+      "claimId": "distro.redhat.appstream.rhel10.php.8.3.supported",
+      "title": "Red Hat Enterprise Linux Application Streams Life Cycle",
+      "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel10.php.8.3.supported"
+      ]
+    },
+    {
+      "key": "rhel10/php/8.4",
+      "purl": "pkg:rpm/redhat/php8.4",
+      "version": "8.4.0",
+      "claimId": "distro.redhat.appstream.rhel10.php.8.4.supported",
+      "title": "Red Hat Enterprise Linux Application Streams Life Cycle",
+      "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel10.php.8.4.supported"
+      ]
+    },
+    {
+      "key": "rhel10/php/8.4",
+      "purl": "pkg:rpm/redhat/php8.4",
+      "version": "8.4.0",
+      "claimId": "distro.redhat.appstream.rhel10.php.8.4.supported",
+      "title": "Installing the PHP scripting language (Red Hat Enterprise Linux 10)",
+      "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/develop-installing_the_php_scripting_language",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel10.php.8.4.supported"
+      ]
+    },
+    {
+      "key": "rhel10/postgresql/16",
+      "purl": "pkg:rpm/redhat/postgresql-server",
+      "version": "16.11",
+      "claimId": "distro.redhat.appstream.rhel10.postgresql.16.supported",
+      "title": "Red Hat Enterprise Linux life cycle",
+      "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel10.postgresql.16.supported"
+      ]
+    },
+    {
+      "key": "rhel10/postgresql/16",
+      "purl": "pkg:rpm/redhat/postgresql-server",
+      "version": "16.11",
+      "claimId": "distro.redhat.appstream.rhel10.postgresql.16.supported",
+      "title": "Red Hat Enterprise Linux Application Streams Life Cycle",
+      "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel10.postgresql.16.supported"
+      ]
+    },
+    {
+      "key": "rhel10/postgresql/16",
+      "purl": "pkg:rpm/redhat/postgresql-server",
+      "version": "16.11",
+      "claimId": "distro.redhat.appstream.rhel10.postgresql.16.supported",
+      "title": "Configuring and using database servers: Using PostgreSQL (Red Hat Enterprise Linux 10)",
+      "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/configuring_and_using_database_servers/using-postgresql",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel10.postgresql.16.supported"
+      ]
+    },
+    {
+      "key": "rhel9/go/1.17.12",
+      "purl": "pkg:rpm/redhat/go-toolset",
+      "version": "1.17.12",
+      "claimId": "distro.redhat.appstream.rhel9.go.1.17.12.end-of-life",
+      "title": "Retired Red Hat Enterprise Linux Rolling Application Streams",
+      "url": "https://access.redhat.com/support/policy/updates/rhel-app-retired-rolling-streams",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel9.go.1.17.12.end-of-life",
+        "distro.redhat.appstream.rhel9.go.1.17.12.supported"
+      ]
+    },
+    {
+      "key": "rhel9/go/1.17.12",
+      "purl": "pkg:rpm/redhat/go-toolset",
+      "version": "1.17.12",
+      "claimId": "distro.redhat.appstream.rhel9.go.1.17.12.end-of-life",
+      "title": "Using Go Toolset (Red Hat Developer Tools)",
+      "url": "https://docs.redhat.com/en/documentation/red_hat_developer_tools/1/html/using_go_1.24_toolset/assembly_go-toolset_using-go-toolset",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel9.go.1.17.12.end-of-life",
+        "distro.redhat.appstream.rhel9.go.1.17.12.supported"
+      ]
+    },
+    {
+      "key": "rhel9/go/1.17.12",
+      "purl": "pkg:rpm/redhat/go-toolset",
+      "version": "1.17.12",
+      "claimId": "distro.redhat.appstream.rhel9.go.1.17.12.supported",
+      "title": "Retired Red Hat Enterprise Linux Rolling Application Streams",
+      "url": "https://access.redhat.com/support/policy/updates/rhel-app-retired-rolling-streams",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel9.go.1.17.12.end-of-life",
+        "distro.redhat.appstream.rhel9.go.1.17.12.supported"
+      ]
+    },
+    {
+      "key": "rhel9/go/1.17.12",
+      "purl": "pkg:rpm/redhat/go-toolset",
+      "version": "1.17.12",
+      "claimId": "distro.redhat.appstream.rhel9.go.1.17.12.supported",
+      "title": "Using Go Toolset (Red Hat Developer Tools)",
+      "url": "https://docs.redhat.com/en/documentation/red_hat_developer_tools/1/html/using_go_1.24_toolset/assembly_go-toolset_using-go-toolset",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel9.go.1.17.12.end-of-life",
+        "distro.redhat.appstream.rhel9.go.1.17.12.supported"
+      ]
+    },
+    {
+      "key": "rhel9/go/1.26.7",
+      "purl": "pkg:rpm/redhat/go-toolset",
+      "version": "1.26.7",
+      "claimId": "distro.redhat.appstream.rhel9.go.1.26.7.supported",
+      "title": "Red Hat Enterprise Linux life cycle",
+      "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel9.go.1.26.7.supported"
+      ]
+    },
+    {
+      "key": "rhel9/go/1.26.7",
+      "purl": "pkg:rpm/redhat/go-toolset",
+      "version": "1.26.7",
+      "claimId": "distro.redhat.appstream.rhel9.go.1.26.7.supported",
+      "title": "Red Hat Enterprise Linux Application Streams Life Cycle",
+      "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel9.go.1.26.7.supported"
+      ]
+    },
+    {
+      "key": "rhel9/go/1.26.7",
+      "purl": "pkg:rpm/redhat/go-toolset",
+      "version": "1.26.7",
+      "claimId": "distro.redhat.appstream.rhel9.go.1.26.7.supported",
+      "title": "Using Go Toolset (Red Hat Developer Tools)",
+      "url": "https://docs.redhat.com/en/documentation/red_hat_developer_tools/1/html/using_go_1.24_toolset/assembly_go-toolset_using-go-toolset",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel9.go.1.26.7.supported"
+      ]
+    },
+    {
+      "key": "rhel9/php/8.1",
+      "purl": "pkg:rpm/redhat/php",
+      "version": "8.1.10",
+      "claimId": "distro.redhat.appstream.rhel9.php.8.1.end-of-life",
+      "title": "Red Hat Enterprise Linux Application Streams Life Cycle",
+      "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel9.php.8.1.end-of-life",
+        "distro.redhat.appstream.rhel9.php.8.1.supported"
+      ]
+    },
+    {
+      "key": "rhel9/php/8.1",
+      "purl": "pkg:rpm/redhat/php",
+      "version": "8.1.10",
+      "claimId": "distro.redhat.appstream.rhel9.php.8.1.supported",
+      "title": "Red Hat Enterprise Linux Application Streams Life Cycle",
+      "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel9.php.8.1.end-of-life",
+        "distro.redhat.appstream.rhel9.php.8.1.supported"
+      ]
+    },
+    {
+      "key": "rhel9/php/8.2",
+      "purl": "pkg:rpm/redhat/php",
+      "version": "8.2.10",
+      "claimId": "distro.redhat.appstream.rhel9.php.8.2.supported",
+      "title": "Red Hat Enterprise Linux Application Streams Life Cycle",
+      "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel9.php.8.2.supported"
+      ]
+    },
+    {
+      "key": "rhel9/php/8.3",
+      "purl": "pkg:rpm/redhat/php",
+      "version": "8.3.6",
+      "claimId": "distro.redhat.appstream.rhel9.php.8.3.supported",
+      "title": "Red Hat Enterprise Linux Application Streams Life Cycle",
+      "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel9.php.8.3.supported"
+      ]
+    },
+    {
+      "key": "rhel9/php/8.4",
+      "purl": "pkg:rpm/redhat/php",
+      "version": "8.4.0",
+      "claimId": "distro.redhat.appstream.rhel9.php.8.4.supported",
+      "title": "Red Hat Enterprise Linux Application Streams Life Cycle",
+      "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel9.php.8.4.supported"
+      ]
+    },
+    {
+      "key": "rhel9/postgresql/13",
+      "purl": "pkg:rpm/redhat/postgresql-server",
+      "version": "13.14",
+      "claimId": "distro.redhat.appstream.rhel9.postgresql.13.supported",
+      "title": "Red Hat Enterprise Linux life cycle",
+      "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel9.postgresql.13.supported"
+      ]
+    },
+    {
+      "key": "rhel9/postgresql/13",
+      "purl": "pkg:rpm/redhat/postgresql-server",
+      "version": "13.14",
+      "claimId": "distro.redhat.appstream.rhel9.postgresql.13.supported",
+      "title": "Red Hat Enterprise Linux Application Streams Life Cycle",
+      "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel9.postgresql.13.supported"
+      ]
+    },
+    {
+      "key": "rhel9/postgresql/13",
+      "purl": "pkg:rpm/redhat/postgresql-server",
+      "version": "13.14",
+      "claimId": "distro.redhat.appstream.rhel9.postgresql.13.supported",
+      "title": "Configuring and using database servers: Using PostgreSQL (Red Hat Enterprise Linux 9)",
+      "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_using_database_servers/using-postgresql_configuring-and-using-database-servers",
+      "accessedAt": "2026-12-22",
+      "claims": [
+        "distro.redhat.appstream.rhel9.postgresql.13.supported"
+      ]
+    }
+  ]
+}
