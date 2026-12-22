@@ -20,6 +20,7 @@ import {
   readRegistration,
   reconcileNugetSnapshots,
   snapshotNugetRegistration,
+  validateNugetHistorySnapshotsFile,
   versionHistoryRanges,
   type NugetRegistrationSnapshot,
   type NugetVersionHistoryState,
@@ -285,6 +286,46 @@ test("an incremental run fetches only catalog changes, keeps claims and prunes c
   assert.ok(output.rules.some(({ purl }) => purl === "pkg:nuget/Tracked"));
   assert.ok(output.rules.some(({ purl }) => purl === "pkg:nuget/Changed"));
   assert.ok(output.observedPurls?.includes("pkg:nuget/Tracked"));
+});
+
+test("correction replay reports withdrawn, changed and reinstated records", () => {
+  const page = "https://api.nuget.org/v3/registration5-gz-semver2/example/index.json";
+  const entry = (version: string, reasons: ("Legacy" | "Other")[]) => ({ version, listed: true, reasons });
+  const file = validateNugetHistorySnapshotsFile({
+    schemaVersion: "ebb.nuget-version-history.snapshots.v1",
+    snapshots: [
+      {
+        id: "Example",
+        capturedAt: "2026-12-05",
+        complete: true,
+        pages: [page],
+        entries: [entry("1.0.0", ["Legacy"]), entry("2.0.0", ["Legacy"])],
+      },
+      {
+        id: "Example",
+        capturedAt: "2026-12-06",
+        complete: true,
+        pages: [page],
+        entries: [entry("1.0.0", []), entry("2.0.0", ["Other"])],
+      },
+      {
+        id: "Example",
+        capturedAt: "2026-12-07",
+        complete: true,
+        pages: [page],
+        entries: [entry("1.0.0", ["Legacy"]), entry("2.0.0", ["Other"])],
+      },
+    ],
+  });
+  assert.deepEqual(nugetCorrectionsSummary(file), {
+    snapshots: 3,
+    preserved: 0,
+    added: 0,
+    withdrawn: 1,
+    reinstated: 1,
+    changed: 1,
+    unchanged: 1,
+  });
 });
 
 test("the checked-in coverage report replays identically and separates cohort coverage from inventory", async (t) => {

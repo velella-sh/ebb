@@ -2,18 +2,19 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { purlIdentity } from "../../src/purl.js";
 import { isIsoDate, type RegistryV2, type RegistryV2Rule } from "../../src/registry.js";
-import { formatVers, parseVers, validateVersVersions, versContains, versionScheme } from "../../src/vers.js";
-import type { VersConstraint } from "../../src/vers.js";
+import { parseVers, versContains, versionScheme } from "../../src/vers.js";
 import { metric } from "../metrics/header.js";
 import { nugetCatalogPackages } from "./nuget-catalog.js";
 import {
   alternateVers,
   deprecationOf,
+  groupDeprecatedVersions,
+  metadataKey,
   normalizeNugetVersion,
   NUGET_PACKAGE_ID,
   pageItems,
   registrationUrl,
-  type Deprecation,
+  type DeprecatedRange,
   type NuGetReason,
   type RegistrationPage,
 } from "./nuget-deprecation.js";
@@ -149,10 +150,6 @@ export interface NugetSnapshotRevision {
   readonly unchanged: string[];
 }
 
-function withoutSource({ source: _source, ...entry }: NugetVersionRecord) {
-  return entry;
-}
-
 /** Compare two complete snapshots. A partial current snapshot never withdraws a prior record. */
 export function reconcileNugetSnapshots(
   previous: NugetRegistrationSnapshot,
@@ -180,11 +177,10 @@ export function reconcileNugetSnapshots(
       added.push(key);
       continue;
     }
-    const previousValue = JSON.stringify(recordValue({ ...withoutSource(prior), purl: prior.purl, id: prior.id }));
-    const currentValue = JSON.stringify(recordValue({ ...withoutSource(entry), purl: entry.purl, id: entry.id }));
+    const same = prior.listed === entry.listed && metadataKey(prior) === metadataKey(entry);
     const hadDeprecation = prior.reasons.length > 0;
     const hasDeprecation = entry.reasons.length > 0;
-    if (previousValue === currentValue) {
+    if (same) {
       unchanged.push(key);
     } else if (hadDeprecation && !hasDeprecation) {
       withdrawn.push(key);
@@ -218,98 +214,27 @@ export function reconcileNugetSnapshots(
   };
 }
 
-export interface NugetHistoryRange extends Deprecation {
-  versions: string[];
-  vers: string;
-}
-
-function metadataKey(info: Deprecation): string {
-  const alternate = info.alternatePackage;
-  return JSON.stringify([
-    info.reasons,
-    info.message?.replace(/\s+/gu, " "),
-    alternate?.id.toLowerCase(),
-    alternate?.range,
-  ]);
-}
-
 /**
  * Group consecutive stable listed versions with identical reasons, message and alternate. An unlisted version is
  * never deprecated and always separates runs, so it cannot be swallowed by a neighbor's range.
  */
-export function versionHistoryRanges(entries: readonly NugetVersionRecord[]): NugetHistoryRange[] {
-  const majors = new Map<number, { stable: number; deprecated: number }>();
-  const majorOf = (version: string) => Number(/^v?(\d+)/iu.exec(version)?.[1]);
-  for (const entry of entries) {
-    if (!entry.listed || entry.version.split("+", 1)[0]?.includes("-")) continue;
-    const major = majorOf(entry.version);
-    const counts = majors.get(major) ?? { stable: 0, deprecated: 0 };
-    counts.stable++;
-    if (entry.reasons.length) counts.deprecated++;
-    majors.set(major, counts);
-  }
-  const ranges: NugetHistoryRange[] = [];
-  let previous: NugetHistoryRange | undefined;
-  let previousMajor: number | undefined;
-  for (const entry of entries) {
-    if (!entry.listed || !entry.reasons.length) {
-      previous = undefined;
-      previousMajor = undefined;
-      continue;
-    }
-    const info: Deprecation = {
-      reasons: entry.reasons,
-      ...(entry.message === undefined ? {} : { message: entry.message }),
-      ...(entry.alternatePackage === undefined ? {} : { alternatePackage: entry.alternatePackage }),
-    };
-    const criticalOnly = info.reasons.length === 1 && info.reasons[0] === "CriticalBugs";
-    const major = majorOf(entry.version);
-    const counts = majors.get(major);
-    const qualifies = !criticalOnly || (counts && counts.stable > 1 && counts.stable === counts.deprecated);
-    if (!qualifies) {
-      previous = undefined;
-      continue;
-    }
-    const stable = !entry.version.split("+", 1)[0]?.includes("-");
-    const group =
-      previous && metadataKey(previous) === metadataKey(info) && (!criticalOnly || major === previousMajor)
-        ? previous
-        : undefined;
-    if (!stable) {
-      previous = group;
-      continue;
-    }
-    if (!group) {
-      previous = { ...info, versions: [entry.version], vers: "" };
-      ranges.push(previous);
-    } else {
-      group.versions.push(entry.version);
-    }
-    previousMajor = major;
-  }
-  const completeRanges = ranges.filter((range) => {
-    if (range.reasons.length !== 1 || range.reasons[0] !== "CriticalBugs") return true;
-    return range.versions.length === majors.get(majorOf(range.versions[0]!))?.stable;
-  });
-  for (const range of completeRanges) {
-    const first = range.versions[0]!;
-    const last = range.versions.at(-1)!;
-    range.vers = versOf(
-      compare(first, last) === 0
-        ? [{ comparator: "=", version: first }]
-        : [
-            { comparator: ">=", version: first },
-            { comparator: "<=", version: last },
-          ],
-    );
-  }
-  return completeRanges;
-}
-
-function versOf(constraints: VersConstraint[]): string {
-  const range = formatVers({ scheme: "nuget", all: constraints.length === 0, constraints });
-  validateVersVersions(range);
-  return range;
+export function versionHistoryRanges(entries: readonly NugetVersionRecord[]): DeprecatedRange[] {
+  return groupDeprecatedVersions(
+    entries.map((entry) => ({
+      version: entry.version,
+      stable: !entry.version.split("+", 1)[0]?.includes("-"),
+      listed: entry.listed,
+      ...(entry.reasons.length
+        ? {
+            deprecation: {
+              reasons: entry.reasons,
+              ...(entry.message === undefined ? {} : { message: entry.message }),
+              ...(entry.alternatePackage === undefined ? {} : { alternatePackage: entry.alternatePackage }),
+            },
+          }
+        : {}),
+    })),
+  );
 }
 
 export interface NugetVersionHistoryState {
@@ -356,10 +281,12 @@ export function validateNugetVersionHistoryState(value: unknown): NugetVersionHi
   for (const snapshot of input.snapshots) {
     if (!snapshot || typeof snapshot !== "object" || typeof snapshot.id !== "string")
       return fail("snapshots need an ID");
+    if (!NUGET_PACKAGE_ID.test(snapshot.id)) return fail(`invalid snapshot package ID: ${snapshot.id}`);
     if (snapshotIds.has(snapshot.id.toLowerCase())) return fail(`repeated snapshot for ${snapshot.id}`);
     snapshotIds.add(snapshot.id.toLowerCase());
     if (
       !Array.isArray(snapshot.pages) ||
+      snapshot.pages.length === 0 ||
       !snapshot.pages.every((url) => typeof url === "string" && url.startsWith("https://"))
     )
       return fail(`snapshot ${snapshot.id} needs page URLs`);
@@ -367,7 +294,9 @@ export function validateNugetVersionHistoryState(value: unknown): NugetVersionHi
     let priorVersion: string | undefined;
     const keys = new Set<string>();
     for (const entry of snapshot.entries) {
-      if (typeof entry.version !== "string" || entry.key !== recordKey(snapshot.id, entry.version))
+      if (!entry || typeof entry !== "object" || typeof entry.version !== "string")
+        return fail(`snapshot ${snapshot.id} has an invalid entry`);
+      if (entry.key !== recordKey(snapshot.id, entry.version))
         return fail(`snapshot ${snapshot.id} has a mismatched version key`);
       if (keys.has(entry.key)) return fail(`snapshot ${snapshot.id} repeats ${entry.version}`);
       keys.add(entry.key);
@@ -382,6 +311,8 @@ export function validateNugetVersionHistoryState(value: unknown): NugetVersionHi
         return fail(`snapshot ${snapshot.id} has an invalid record`);
       if (entry.message !== undefined && typeof entry.message !== "string")
         return fail(`snapshot ${snapshot.id} has an invalid message`);
+      if (entry.source !== undefined && (typeof entry.source !== "string" || !snapshot.pages.includes(entry.source)))
+        return fail(`snapshot ${snapshot.id} has a source outside its pages`);
       if (
         entry.alternatePackage !== undefined &&
         (typeof entry.alternatePackage.id !== "string" ||
@@ -897,14 +828,21 @@ export function nugetCorrectionsSummary(file: NugetVersionHistorySnapshotsFile):
       continue;
     }
     for (const key of revision.added) {
-      if (withdrawnEver.has(key)) summary.reinstated++;
+      if (withdrawnEver.delete(key)) summary.reinstated++;
       else summary.added++;
     }
     for (const key of revision.withdrawn) {
       withdrawnEver.add(key);
       summary.withdrawn++;
     }
-    summary.changed += revision.changed.length;
+    for (const { key, before, after } of revision.changed) {
+      if (withdrawnEver.has(key) && !before.reasons.length && after.reasons.length) {
+        withdrawnEver.delete(key);
+        summary.reinstated++;
+      } else {
+        summary.changed++;
+      }
+    }
     summary.unchanged += revision.unchanged.length;
     current = next;
   }
