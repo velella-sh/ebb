@@ -21,6 +21,8 @@ export interface GCloudRuntimeRow {
   deprecationText: string;
   decommissionText: string;
   preview: boolean;
+  /** Function generations the row lists, such as "1st gen" and "Run functions". */
+  generations: string[];
 }
 
 function cellText(html: string): string {
@@ -63,8 +65,12 @@ function isRuntimeScheduleTable(tableHtml: string): boolean {
  */
 function parseGCloudRuntimeTable(tableHtml: string): GCloudRuntimeRow[] {
   const rows: GCloudRuntimeRow[] = [];
-  for (const row of rowsOf(tableHtml).slice(1)) {
-    const cells = cellsOf(row);
+  // The published page has dropped a row boundary before, which leaves two runtimes in one row.
+  const split = rowsOf(tableHtml)
+    .slice(1)
+    .map(cellsOf)
+    .flatMap((all) => (all.length % 7 ? [all] : Array.from({ length: all.length / 7 }, (_, i) => all.slice(i * 7))));
+  for (const cells of split) {
     if (cells.length < 7) continue;
     const identifier = cellText(cells[2]!);
     if (!IDENTIFIER.test(identifier)) continue;
@@ -79,6 +85,10 @@ function parseGCloudRuntimeTable(tableHtml: string): GCloudRuntimeRow[] {
       deprecationText,
       decommissionText,
       preview: /\(preview\)/i.test(name),
+      generations: cellText(cells[1]!)
+        .split(",")
+        .map((item) => item.trim())
+        .filter(Boolean),
       ...(deprecation !== undefined ? { deprecation } : {}),
       ...(decommission !== undefined ? { decommission } : {}),
     });

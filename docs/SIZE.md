@@ -120,4 +120,4 @@ The RHEL Application Streams cohort adds 13 scoped distribution claims for RHEL 
 
 With the Alpine, Debian support depth and RHEL Application Streams cohorts, the combined Worker measures 653,304 gzip bytes, so its budget rises from 634 KiB to 640 KiB.
 
-The Hex retirement cohort adds support context claims for 15 retired releases to `registry/elixir.json`. With it, the combined Worker measures 654,183 gzip bytes, within the 640 KiB budget.
+The Hex retirement cohort adds support context claims for 15 retired releases to `registry/elixir.json`. With the serverless lifecycle cohort merged, the combined Worker measures 659,520 gzip bytes, so its budget rises from 644 KiB to 646 KiB.
