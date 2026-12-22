@@ -80,6 +80,7 @@ templates intentionally repeat headings.
 - [/spec/npm-version-depth/](/spec/npm-version-depth/)
 - [/spec/pypi-yanked/](/spec/pypi-yanked/)
 - [/spec/cargo-yanked/](/spec/cargo-yanked/)
+- [/spec/rhel-appstreams/](/spec/rhel-appstreams/)
 - [/spec/nuget-version-history/](/spec/nuget-version-history/)
 - [/spec/ubuntu-esm-depth/](/spec/ubuntu-esm-depth/)
 - [/spec/lambda-consequences/](/spec/lambda-consequences/)

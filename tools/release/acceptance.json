@@ -404,6 +404,11 @@
       "run": ["node", "--test", "dist/tests/packed-ubuntu-esm-depth.test.js"]
     },
     {
+      "key": "rhel-appstreams-5",
+      "epic": 2621,
+      "run": ["node", "--test", "dist/tests/packed-rhel-appstreams.test.js"]
+    },
+    {
       "key": "lambda-consequences-5",
       "epic": 2627,
       "run": ["node", "--test", "dist/tests/packed-lambda-consequences.test.js"]
