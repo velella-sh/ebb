@@ -18,6 +18,7 @@ export const BUNDLED_ECOSYSTEMS = [
   "elixir",
   "github-actions",
   "go",
+  "haskell",
   "helm-charts",
   "infrastructure",
   "java",

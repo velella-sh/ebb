@@ -65,6 +65,7 @@ The Lifecycle Format has no version number. Producers and consumers MUST NOT ide
 | [Lambda operation blocks](https://velella.sh/ebb/spec/lambda-consequences/) | Separate Lambda deprecation, creation-block and update-block dates with revision history |
 | [Ubuntu Pro and ESM tiers](https://velella.sh/ebb/spec/ubuntu-esm-depth/) | Support context by Ubuntu archive component and support plan for a fixed source package cohort |
 | [Alpine branches and repositories](https://velella.sh/ebb/spec/alpine-branches/) | Support context by Alpine branch, repository, architecture and package revision for a fixed cohort |
+| [Hackage deprecations](https://velella.sh/ebb/spec/hackage-deprecations/) | Deprecated Hackage packages and their declared successors, apart from preferred versions |
 
 See the [changelog](https://velella.sh/ebb/spec/changelog/) and [declaration publication issue](https://github.com/velella-sh/ebb/issues/959).
 

@@ -47,6 +47,7 @@ function provider(url: string) {
       return "composer";
     if (source.hostname === "proxy.golang.org" && source.pathname.endsWith(".mod")) return "golang";
     if (source.hostname === "index.crates.io") return "cargo";
+    if (source.hostname === "hackage.haskell.org" && source.pathname === "/packages/deprecated.json") return "hackage";
     if (source.hostname === "api.osv.dev" && /^\/v1\/vulns\/RUSTSEC-/.test(source.pathname)) return "cargo";
     if (source.hostname === "repo1.maven.org" && source.pathname.endsWith(".pom")) return "maven";
   } catch {
@@ -123,6 +124,14 @@ function readFlag(rule: RegistryV2Rule, url: string, pointer: string, document: 
   const value = json(document, pointer);
   const source = new URL(url);
   switch (registry) {
+    case "hackage": {
+      const entry = value as { "deprecated-package"?: unknown; "in-favour-of"?: unknown } | undefined;
+      const declared = entry?.["in-favour-of"];
+      if (rule.event !== "deprecated" || entry?.["deprecated-package"] !== name || !Array.isArray(declared)) return;
+      // A rule may name fewer successors than Hackage does, never another one.
+      if (rule.replacements?.some((target) => !declared.includes(parsePurl(target.purl).name))) return;
+      return "all";
+    }
     case "npm": {
       if (rule.event !== "deprecated" || !text(value) || json(document, "/name") !== pkg) return;
       if (url === registryUrl(pkg) && pointer === "/deprecated") {
@@ -408,6 +417,7 @@ export function recordedClaimPointers(url: string, body: string): string[] {
       )
       .sort();
   }
+  if (registry === "hackage") return Array.isArray(document) ? document.map((_, index) => `/${index}`) : [];
   const pointers: string[] = [];
   const visit = (value: unknown, path: string, key: string) => {
     if (value === undefined || value === null || value === false) return;
