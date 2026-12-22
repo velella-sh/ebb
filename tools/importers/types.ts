@@ -45,6 +45,8 @@ export type DraftRule = Omit<RegistryV2Rule, "provenance">;
 export interface ImporterOutput {
   /** Complete v2 rules, not yet reviewed. */
   rules: DraftRule[];
+  /** Context-specific claims that supplement or replace ordinary rules. */
+  supportContext?: SupportContextData;
   /** What the importer skipped or could not decide, in a stable order, for the reviewer. */
   notes: string[];
   /** Validated declaration index entries awaiting promotion. */
@@ -53,8 +55,6 @@ export interface ImporterOutput {
   declarationsAbsent?: { component: string; commit: string }[];
   /** Package identities this run could evaluate for the removal comparison. */
   observedPurls?: string[];
-  /** Support context claims awaiting promotion; source dates are stamped by the runner. */
-  supportContext?: SupportContextData;
   /** A discovered project name and the project whose metadata brought it into the scan. */
   dependencyParents?: Record<string, string>;
 }
@@ -108,14 +108,13 @@ export interface DraftRegistry {
   ecosystem: string;
   observedAt: string;
   rules: RegistryV2Rule[];
+  supportContext?: SupportContextData;
   notes: string[];
   declarationEntries?: DeclaredIndexEntry[];
   /** Projects read at a release commit that no longer publish a declaration. */
   declarationsAbsent?: { component: string; commit: string }[];
   /** Package identities this run could evaluate for the removal comparison. */
   observedPurls?: string[];
-  /** Support context claims awaiting promotion. */
-  supportContext?: SupportContextData;
   /** A discovered project name and the project whose metadata brought it into the scan. */
   dependencyParents?: Record<string, string>;
 }

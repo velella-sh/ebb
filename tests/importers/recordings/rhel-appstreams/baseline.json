@@ -1,0 +1,34 @@
+{
+  "schemaVersion": "ebb.rhel-appstreams.baseline.v1",
+  "capturedAt": "2026-12-22",
+  "selectionDigest": "c45e85e52d9b80980422096332567de521b064aa4852ef8f65130c8ae56e3095",
+  "inputDigest": "2f4d861affef43fa82102fc59dd485cef405cc34e9eb781e969699bef4f0ae99",
+  "cursor": {
+    "offset": 0,
+    "limit": 13,
+    "next": null
+  },
+  "eligibleKeys": [
+    "rhel9/php/8.1",
+    "rhel9/php/8.2",
+    "rhel9/php/8.3",
+    "rhel9/php/8.4",
+    "rhel10/php/8.3",
+    "rhel10/php/8.4",
+    "rhel9/postgresql/13",
+    "rhel10/postgresql/16",
+    "rhel9/go/1.26.7",
+    "rhel10/go/1.26.7",
+    "rhel9/go/1.17.12",
+    "rhel8/dotnet/8.0",
+    "rhel8/389-ds/1.4"
+  ],
+  "coveredKeys": [],
+  "coverageDenominator": 13,
+  "coverageNumerator": 0,
+  "claimIds": [],
+  "uniqueFacts": {
+    "count": 0,
+    "keys": []
+  }
+}

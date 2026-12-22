@@ -75,25 +75,12 @@ export async function runImporter(importer: Importer, context: ImporterContext):
     }) as unknown as RegistryV2Rule;
   });
   rules.sort((left, right) => left.id.localeCompare(right.id));
-  const supportContext = output.supportContext && {
-    ...output.supportContext,
-    claims: output.supportContext.claims.map((claim) => ({
-      ...claim,
-      sources: claim.sources.map((source) => ({ ...source, accessedAt: observedAt })),
-    })),
-    ...(output.supportContext.fixes !== undefined && {
-      fixes: output.supportContext.fixes.map((fix) => ({
-        ...fix,
-        sources: fix.sources.map((source) => ({ ...source, accessedAt: observedAt })),
-      })),
-    }),
-  };
 
   const issues = registryV2Issues({
     schemaVersion: REGISTRY_V2_SCHEMA_VERSION,
     ecosystem: importer.ecosystem,
     rules,
-    ...(supportContext !== undefined && { supportContext }),
+    ...(output.supportContext !== undefined && { supportContext: output.supportContext }),
   });
   if (issues.length > 0) {
     throw new ImporterError(
@@ -109,7 +96,7 @@ export async function runImporter(importer: Importer, context: ImporterContext):
     observedAt,
     rules,
     notes: output.notes,
-    ...(supportContext !== undefined && { supportContext }),
+    ...(output.supportContext !== undefined && { supportContext: output.supportContext }),
     ...(output.observedPurls !== undefined && { observedPurls: output.observedPurls }),
     ...(output.dependencyParents !== undefined && { dependencyParents: output.dependencyParents }),
     ...(output.declarationEntries !== undefined && { declarationEntries: output.declarationEntries }),

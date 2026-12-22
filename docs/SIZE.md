@@ -112,4 +112,10 @@ The Cargo yanked-version cohort adds 5 lifecycle entries for versions withdrawn 
 
 The Ubuntu ESM tier cohort adds component-scoped support context claims for `nginx`, `pcre3` and `redis`, each with exact build lists. The combined Worker measures 647,861 gzip bytes, so its budget rises from 632 KiB to 634 KiB.
 
-The Debian support depth cohort adds 49 suite-scoped security support claims with exact binary build lists and archived exception references. The Alpine branch cohort adds support context claims for `nginx`, `postgresql17` and `redis` per branch, repository and architecture. Together the combined Worker measures 652,192 gzip bytes, so its budget rises from 634 KiB to 638 KiB.
+The Alpine branch cohort adds support context claims for `nginx`, `postgresql17` and `redis` per branch, repository and architecture.
+
+The Debian support depth cohort adds 49 suite-scoped security support claims with exact binary build lists and archived exception references.
+
+The RHEL Application Streams cohort adds 13 scoped distribution claims for RHEL 8, 9 and 10 streams to `registry/distro.json`; two cohort records stay unresolved with reasons. Generated site data measures 31,748,971 bytes against the existing 31,900,000-byte budget. The gzipped all-rules response measures 662,763 bytes against the existing 663,000-byte budget.
+
+With the Alpine, Debian support depth and RHEL Application Streams cohorts, the combined Worker measures 653,304 gzip bytes, so its budget rises from 634 KiB to 640 KiB.
