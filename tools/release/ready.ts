@@ -317,7 +317,7 @@ export function collect(now: number, milestoneTitle: string, repository: string)
     if (version === "0.2.8") return depthRoadmap.includes(k.epic) || outsideCases.has(k.epic) || k.epic === 2296;
     if (version === "0.2.9") return coverageRoadmap.includes(k.epic) || outsideCases.has(k.epic) || k.epic === 2296;
     if (version === "0.2.10") return sunsetRoadmap.includes(k.epic) || outsideCases.has(k.epic) || k.epic === 2296;
-    if (version === "0.3.0") return [2610, 2611, 2612, 2613, 2615, 2616, 2623, 2624, 2625, 2626].includes(k.epic);
+    if (version === "0.3.0") return [2610, 2611, 2612, 2613, 2615, 2616, 2618, 2623, 2624, 2625, 2626].includes(k.epic);
     if (outsideCases.has(k.epic)) return version === "0.2.11";
     return k.epic < 2295 || k.epic === 2298 || k.epic === 2299;
   });

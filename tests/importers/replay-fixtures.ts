@@ -10,6 +10,8 @@ import { npmDeprecatedImporter } from "../../tools/importers/npm.js";
 import { npmSelectionImporter } from "../../tools/importers/npm-versions.js";
 import { npmVersionDepthImporter } from "../../tools/importers/npm-version-depth.js";
 import { readNpmVersionDepthSelection } from "../../tools/importers/selection/npm-version-depth.js";
+import { nugetVersionHistoryImporter } from "../../tools/importers/nuget-version-history.js";
+import { readNugetVersionHistorySelection } from "../../tools/importers/selection/nuget-version-history.js";
 import { pypiYankedImporter } from "../../tools/importers/pypi-yanked.js";
 import { readPypiYankedSelection } from "../../tools/importers/selection/pypi-yanked.js";
 import { pypiInactive } from "../../tools/importers/pypi-inactive.js";
@@ -114,6 +116,10 @@ export async function replayFixture(registered: RegisteredImporter) {
     case "npm-version-depth":
       importer = npmVersionDepthImporter(await readNpmVersionDepthSelection());
       path = `${recordings}/npm-version-depth/recording.json`;
+      break;
+    case "nuget-version-history":
+      importer = nugetVersionHistoryImporter({ selection: await readNugetVersionHistorySelection() });
+      path = `${recordings}/nuget-version-history/recording.json`;
       break;
     case "pypi-yanked":
       importer = pypiYankedImporter(await readPypiYankedSelection());

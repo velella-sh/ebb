@@ -382,6 +382,11 @@
       "key": "pypi-yanked-5",
       "epic": 2616,
       "run": ["node", "--test", "dist/tests/packed-pypi-yanked.test.js"]
+    },
+    {
+      "key": "nuget-version-history-6",
+      "epic": 2618,
+      "run": ["node", "--test", "dist/tests/packed-nuget-version-history.test.js"]
     }
   ]
 }

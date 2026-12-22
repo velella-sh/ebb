@@ -1,0 +1,88 @@
+{
+  "schemaVersion": "ebb.nuget-version-history.selection.v1",
+  "selectionQuery": "NuGet registration5-gz-semver2 for the four packages pinned in the NuGet deprecation recording, every inline and linked page",
+  "cursor": {
+    "at": "2026-12-08T00:00:00Z",
+    "limit": 24
+  },
+  "capturedAt": "2026-12-05",
+  "packages": [
+    {
+      "id": "Microsoft.AspNetCore.Mvc",
+      "purl": "pkg:nuget/Microsoft.AspNetCore.Mvc"
+    },
+    {
+      "id": "Microsoft.IdentityModel.Clients.ActiveDirectory",
+      "purl": "pkg:nuget/Microsoft.IdentityModel.Clients.ActiveDirectory"
+    },
+    {
+      "id": "NEST",
+      "purl": "pkg:nuget/NEST"
+    },
+    {
+      "id": "xunit",
+      "purl": "pkg:nuget/xunit"
+    }
+  ],
+  "inputs": [
+    {
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.aspnetcore.mvc/index.json",
+      "accessedAt": "2026-12-05",
+      "sha256": "058640c511868401eb74b0fd83ea4551055f2d8eb04fac9c41b1a4706a5b74b1",
+      "pointer": "/items"
+    },
+    {
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/microsoft.identitymodel.clients.activedirectory/index.json",
+      "accessedAt": "2026-12-05",
+      "sha256": "ed31ae6fdb6e67e081e2a2f9d09c084392b894ddf40b45da4ded3487801b7e37",
+      "pointer": "/items"
+    },
+    {
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/nest/index.json",
+      "accessedAt": "2026-12-05",
+      "sha256": "8d32edce55ed742779f385daa8f44a2f559e4fae934a4be7d61607a34ed91312",
+      "pointer": "/items"
+    },
+    {
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/nest/page/0.9.0.2/1.8.3.json",
+      "accessedAt": "2026-12-05",
+      "sha256": "19786af4138b879436c93325fcd57a55e501722863be68aa6582935d6c504296",
+      "pointer": "/items"
+    },
+    {
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/nest/page/1.9.0/6.0.2.json",
+      "accessedAt": "2026-12-05",
+      "sha256": "0ab6efcbf854535197a80f3cce4e75940c6991c320116284273fc66e515032db",
+      "pointer": "/items"
+    },
+    {
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/nest/page/6.1.0/7.16.0.json",
+      "accessedAt": "2026-12-05",
+      "sha256": "2a913468b38dae34a6a4f58c699a8b0e539e608cf733e8574302202700d1d874",
+      "pointer": "/items"
+    },
+    {
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/nest/page/7.17.0/7.17.5.json",
+      "accessedAt": "2026-12-05",
+      "sha256": "bc446a7837e0d9ef7ead943bf80333612e2ef61a4ae378c56294b0a6e1632014",
+      "pointer": "/items"
+    },
+    {
+      "url": "https://api.nuget.org/v3/registration5-gz-semver2/xunit/index.json",
+      "accessedAt": "2026-12-05",
+      "sha256": "a7760b8dfeb691cc1a77283dbe3a1adb4829254d1f09c6d6a253b4290cc3b14c",
+      "pointer": "/items"
+    }
+  ],
+  "skippedScopes": [
+    {
+      "scope": "NuGet catalog batches after the pinned cursor",
+      "reason": "The baseline replays the frozen cohort offline; the scheduled importer measures new catalog batches."
+    },
+    {
+      "scope": "packages outside the pinned cohort",
+      "reason": "Coverage is fixed-cohort. Inventory growth is reported separately."
+    }
+  ],
+  "digest": "0926d517cd8891839cf448a7a931fa646a8eeb04265a44711ac4a1282df240f6"
+}

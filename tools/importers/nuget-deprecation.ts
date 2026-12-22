@@ -11,7 +11,7 @@ const reasonNames = { criticalbugs: "CriticalBugs", legacy: "Legacy", other: "Ot
 
 export type NuGetReason = (typeof reasonNames)[keyof typeof reasonNames];
 
-interface Deprecation {
+export interface Deprecation {
   reasons: NuGetReason[];
   message?: string;
   alternatePackage?: { id: string; range?: string };
@@ -43,7 +43,7 @@ interface RegistrationItem {
   catalogEntry?: { version?: unknown; listed?: unknown; deprecation?: unknown };
 }
 
-interface RegistrationPage {
+export interface RegistrationPage {
   items?: RegistrationItem[];
   "@id"?: string;
 }
@@ -53,7 +53,27 @@ export function registrationUrl(id: string): string {
   return `${NUGET_REGISTRATION_BASE}/${id.toLowerCase()}/index.json`;
 }
 
-function deprecationOf(value: unknown): Deprecation | undefined {
+/**
+ * Canonical identity for a NuGet version. The scheme compares 1.0, 1.0.0 and 1.0.0.0 as equal, ignores build
+ * metadata and folds case in pre-release labels, so a key must do the same.
+ */
+export function normalizeNugetVersion(version: string): string {
+  compare(version, version);
+  const match =
+    /^\s*v?(\d+)(?:\.(\d+))?(?:\.(\d+))?(?:\.(\d+))?(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?\s*$/u.exec(
+      version,
+    );
+  if (!match) throw new Error(`Invalid NuGet version: ${version}`);
+  const [, major, minor, patch, revision, release] = match;
+  const numbers = [major, minor, patch, revision].map((part) => BigInt(part ?? 0).toString());
+  const label = release
+    ?.split(".")
+    .map((part) => (/^\d+$/u.test(part) ? BigInt(part).toString() : part.toLowerCase()))
+    .join(".");
+  return `${numbers.join(".")}${label ? `-${label}` : ""}`;
+}
+
+export function deprecationOf(value: unknown): Deprecation | undefined {
   if (typeof value !== "object" || value === null) return;
   const raw = value as { reasons?: unknown; message?: unknown; alternatePackage?: { id?: unknown; range?: unknown } };
   if (!Array.isArray(raw.reasons) || !raw.reasons.some((reason) => typeof reason === "string" && reason.trim())) {
@@ -86,7 +106,7 @@ function deprecationOf(value: unknown): Deprecation | undefined {
 }
 
 // Follow discovered links on NuGet's official host, independently of the page path shape.
-async function pageItems(context: ImporterContext, page: RegistrationPage, root: string, options: FetchOptions) {
+export async function pageItems(context: ImporterContext, page: RegistrationPage, root: string, options: FetchOptions) {
   if (Array.isArray(page.items)) return { items: page.items, source: root };
   if (!page["@id"]) throw new Error(`Missing linked page for ${root}`);
   const url = new URL(page["@id"]);
@@ -192,7 +212,7 @@ export async function scanNugetRegistrations<T>(
   return results;
 }
 
-function metadataKey(info: Deprecation): string {
+export function metadataKey(info: Deprecation): string {
   const alternate = info.alternatePackage;
   return JSON.stringify([
     info.reasons,
@@ -202,11 +222,20 @@ function metadataKey(info: Deprecation): string {
   ]);
 }
 
-export function deprecatedRanges(versions: readonly Version[]): DeprecatedRange[] {
+export interface GroupableVersion {
+  version: string;
+  stable: boolean;
+  /** An unlisted version is never deprecated and separates runs. */
+  listed: boolean;
+  deprecation?: Deprecation;
+}
+
+/** Group consecutive listed versions with identical reasons, message and alternate metadata. */
+export function groupDeprecatedVersions(versions: readonly GroupableVersion[]): DeprecatedRange[] {
   const majors = new Map<number, { stable: number; deprecated: number }>();
   const majorOf = (version: string) => Number(/^v?(\d+)/iu.exec(version)?.[1]);
   for (const entry of versions) {
-    if (!entry.stable) continue;
+    if (!entry.listed || !entry.stable) continue;
     const major = majorOf(entry.version);
     const counts = majors.get(major) ?? { stable: 0, deprecated: 0 };
     counts.stable++;
@@ -217,6 +246,11 @@ export function deprecatedRanges(versions: readonly Version[]): DeprecatedRange[
   let previous: DeprecatedRange | undefined;
   let previousMajor: number | undefined;
   for (const entry of versions) {
+    if (!entry.listed) {
+      previous = undefined;
+      previousMajor = undefined;
+      continue;
+    }
     const info = entry.deprecation;
     const criticalOnly = info?.reasons.length === 1 && info.reasons[0] === "CriticalBugs";
     const major = majorOf(entry.version);
@@ -260,6 +294,17 @@ export function deprecatedRanges(versions: readonly Version[]): DeprecatedRange[
     );
   }
   return completeRanges;
+}
+
+export function deprecatedRanges(versions: readonly Version[]): DeprecatedRange[] {
+  return groupDeprecatedVersions(
+    versions.map(({ version, stable, deprecation }) => ({
+      version,
+      stable,
+      listed: true,
+      ...(deprecation ? { deprecation } : {}),
+    })),
+  );
 }
 
 function vers(constraints: VersConstraint[]): string {
