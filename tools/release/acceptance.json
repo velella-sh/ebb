@@ -372,6 +372,11 @@
       "key": "npm-version-depth-6",
       "epic": 2615,
       "run": ["node", "--test", "dist/tests/packed-npm-version-depth.test.js"]
+    },
+    {
+      "key": "support-optimizer-8",
+      "epic": 2613,
+      "run": ["node", "--test", "dist/tests/packed-support-optimizer.test.js"]
     }
   ]
 }

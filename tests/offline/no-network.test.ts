@@ -117,6 +117,23 @@ describe("offline-1: core API makes no network requests", () => {
     assert.ok(Array.isArray(res.lines));
   });
 
+  it("optimizeSupport", () => {
+    const res = ebb.optimizeSupport({
+      asOf: "2026-12-22",
+      minDays: 730,
+      components: [
+        {
+          purl: "pkg:generic/app",
+          versions: ["1.0.0"],
+          windows: { "1.0.0": [{ from: "2026-12-22", to: "2029-03-12" }] },
+        },
+      ],
+      tables: [],
+    });
+    assert.equal(res.schemaVersion, "ebb.support-optimizer.v1");
+    assert.equal(res.best?.guaranteedDays, 812);
+  });
+
   it("checkAll", async () => {
     const res = await ebb.checkAll([{ purl: "pkg:npm/express", version: "4.18.2" }]);
     assert.ok(res);

@@ -123,6 +123,7 @@ assert.deepEqual(Object.keys(root).sort(), [
   "check",
   "checkAll",
   "createEbb",
+  "optimizeSupport",
   "preload",
   "recent",
   "replacementFor",

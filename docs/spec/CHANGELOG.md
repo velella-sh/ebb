@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-22 · Support optimizer
+
+The [support-optimizer contract](https://velella.sh/ebb/spec/support-optimizer/) adds the `ebb.support-optimizer.v1` profile, its [JSON Schema](https://velella.sh/ebb/schemas/support-optimizer.v1.schema.json) and `optimizeSupport()` for ranking compatible version tuples by guaranteed continuous documented support, retaining unknown candidate reasons and compatibility conflicts while keeping existing `supportedVersions()`, compatibility tables and readers readable.
+
 ## 2026-12-22 · npm version depth
 
 The [npm version depth contract](https://velella.sh/ebb/spec/npm-version-depth/) records version-level npm deprecation ranges, exact messages and source revisions, immutable correction snapshots and fixed-cohort coverage with unresolved records and evidence links.

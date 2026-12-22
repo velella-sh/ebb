@@ -1,0 +1,73 @@
+{
+  "input": {
+    "asOf": "2026-12-22",
+    "minDays": 730,
+    "maxStates": 10000,
+    "ltsOnly": false,
+    "evidence": "documented",
+    "scope": "runtime",
+    "components": [
+      {
+        "purl": "pkg:pypi/django",
+        "versions": ["5.2.7", "5.2.8", "6.0.0"],
+        "windows": {
+          "5.2.7": [{ "from": "2025-04-02", "to": "2028-12-19" }],
+          "5.2.8": [{ "from": "2025-04-02", "to": "2029-03-12" }],
+          "6.0.0": [{ "from": "2025-12-10", "to": null }]
+        }
+      },
+      {
+        "purl": "pkg:generic/python",
+        "versions": ["3.12", "3.14"],
+        "lts": ["3.12"],
+        "windows": {
+          "3.12": [{ "from": "2023-10-02", "to": "2030-01-01" }],
+          "3.14": [{ "from": "2025-10-07", "to": "2030-10-31" }]
+        }
+      }
+    ],
+    "tables": [
+      {
+        "schemaVersion": "ebb.compat.v1",
+        "rows": [
+          {
+            "subject": "pkg:pypi/django",
+            "subjectVers": "vers:pypi/5.2.7",
+            "requires": [{ "purl": "pkg:generic/python", "vers": "vers:pypi/>=3.10|<3.14" }],
+            "kind": "documented",
+            "source": {
+              "url": "https://docs.djangoproject.com/en/6.1/faq/install/#what-python-version-can-i-use-with-django",
+              "title": "Django Python installation FAQ",
+              "accessedAt": "2026-12-22"
+            },
+            "id": "support-optimizer.django.5.2.7"
+          },
+          {
+            "subject": "pkg:pypi/django",
+            "subjectVers": "vers:pypi/5.2.8",
+            "requires": [{ "purl": "pkg:generic/python", "vers": "vers:pypi/>=3.10|<3.15" }],
+            "kind": "documented",
+            "source": {
+              "url": "https://docs.djangoproject.com/en/6.1/faq/install/#what-python-version-can-i-use-with-django",
+              "title": "Django Python installation FAQ",
+              "accessedAt": "2026-12-22"
+            },
+            "id": "support-optimizer.django.5.2.8"
+          },
+          {
+            "subject": "pkg:pypi/django",
+            "subjectVers": "vers:pypi/6.0.0",
+            "requires": [{ "purl": "pkg:generic/python", "vers": "vers:pypi/>=3.12|<3.15" }],
+            "kind": "documented",
+            "source": {
+              "url": "https://docs.djangoproject.com/en/6.1/faq/install/#what-python-version-can-i-use-with-django",
+              "title": "Django Python installation FAQ",
+              "accessedAt": "2026-12-22"
+            },
+            "id": "support-optimizer.django.6.0.0"
+          }
+        ]
+      }
+    ]
+  }
+}
