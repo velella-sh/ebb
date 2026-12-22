@@ -83,6 +83,7 @@ templates intentionally repeat headings.
 - [/spec/nuget-version-history/](/spec/nuget-version-history/)
 - [/spec/ubuntu-esm-depth/](/spec/ubuntu-esm-depth/)
 - [/spec/lambda-consequences/](/spec/lambda-consequences/)
+- [/spec/alpine-branches/](/spec/alpine-branches/)
 | Original source | Disposition and destination |
 | --- | --- |
 | _templates/ai-model.md | Kept as a build template. |

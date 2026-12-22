@@ -8727,6 +8727,1464 @@
         ],
         "requiresEntitlement": true,
         "effectiveTo": "2041-04-30"
+      },
+      {
+        "id": "distro.alpine.nginx.3.21-main-aarch64-ended",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/nginx",
+        "vers": "vers:apk/1.26.3-r6",
+        "status": "end-of-life",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.21",
+          "repository": "main",
+          "architecture": "aarch64"
+        },
+        "effectiveFrom": "2026-11-01",
+        "conditions": [
+          "nginx is in Alpine 3.21 main for aarch64. Support for the main repository ended on 2026-11-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.21 main aarch64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.nginx.3.21-main-aarch64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/nginx",
+        "vers": "vers:apk/1.26.3-r6",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.21",
+          "repository": "main",
+          "architecture": "aarch64"
+        },
+        "effectiveFrom": "2024-12-05",
+        "effectiveTo": "2026-10-31",
+        "conditions": [
+          "nginx is in Alpine 3.21 main for aarch64. The main repository is supported until 2026-11-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.21 main aarch64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.nginx.3.21-main-x86_64-ended",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/nginx",
+        "vers": "vers:apk/1.26.3-r6",
+        "status": "end-of-life",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.21",
+          "repository": "main",
+          "architecture": "x86_64"
+        },
+        "effectiveFrom": "2026-11-01",
+        "conditions": [
+          "nginx is in Alpine 3.21 main for x86_64. Support for the main repository ended on 2026-11-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.21 main x86_64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.nginx.3.21-main-x86_64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/nginx",
+        "vers": "vers:apk/1.26.3-r6",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.21",
+          "repository": "main",
+          "architecture": "x86_64"
+        },
+        "effectiveFrom": "2024-12-05",
+        "effectiveTo": "2026-10-31",
+        "conditions": [
+          "nginx is in Alpine 3.21 main for x86_64. The main repository is supported until 2026-11-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.21 main x86_64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.nginx.3.22-main-aarch64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/nginx",
+        "vers": "vers:apk/1.28.3-r12",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.22",
+          "repository": "main",
+          "architecture": "aarch64"
+        },
+        "effectiveFrom": "2025-05-30",
+        "effectiveTo": "2027-04-30",
+        "conditions": [
+          "nginx is in Alpine 3.22 main for aarch64. The main repository is supported until 2027-05-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.22 main aarch64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/aarch64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.nginx.3.22-main-x86_64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/nginx",
+        "vers": "vers:apk/1.28.3-r12",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.22",
+          "repository": "main",
+          "architecture": "x86_64"
+        },
+        "effectiveFrom": "2025-05-30",
+        "effectiveTo": "2027-04-30",
+        "conditions": [
+          "nginx is in Alpine 3.22 main for x86_64. The main repository is supported until 2027-05-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.22 main x86_64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.nginx.3.23-main-aarch64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/nginx",
+        "vers": "vers:apk/1.28.3-r12",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.23",
+          "repository": "main",
+          "architecture": "aarch64"
+        },
+        "effectiveFrom": "2025-12-03",
+        "effectiveTo": "2027-10-31",
+        "conditions": [
+          "nginx is in Alpine 3.23 main for aarch64. The main repository is supported until 2027-11-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.23 main aarch64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/aarch64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.nginx.3.23-main-x86_64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/nginx",
+        "vers": "vers:apk/1.28.3-r12",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.23",
+          "repository": "main",
+          "architecture": "x86_64"
+        },
+        "effectiveFrom": "2025-12-03",
+        "effectiveTo": "2027-10-31",
+        "conditions": [
+          "nginx is in Alpine 3.23 main for x86_64. The main repository is supported until 2027-11-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.23 main x86_64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86_64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.nginx.3.24-main-aarch64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/nginx",
+        "vers": "vers:apk/1.30.9-r0",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.24",
+          "repository": "main",
+          "architecture": "aarch64"
+        },
+        "effectiveFrom": "2026-06-09",
+        "effectiveTo": "2028-05-31",
+        "conditions": [
+          "nginx is in Alpine 3.24 main for aarch64. The main repository is supported until 2028-06-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.24 main aarch64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/aarch64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.nginx.3.24-main-x86_64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/nginx",
+        "vers": "vers:apk/1.30.9-r0",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.24",
+          "repository": "main",
+          "architecture": "x86_64"
+        },
+        "effectiveFrom": "2026-06-09",
+        "effectiveTo": "2028-05-31",
+        "conditions": [
+          "nginx is in Alpine 3.24 main for x86_64. The main repository is supported until 2028-06-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.24 main x86_64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.nginx.3.25-main-aarch64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/nginx",
+        "vers": "vers:apk/1.30.9-r0",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.25",
+          "repository": "main",
+          "architecture": "aarch64"
+        },
+        "effectiveFrom": "2026-12-03",
+        "effectiveTo": "2028-10-31",
+        "conditions": [
+          "nginx is in Alpine 3.25 main for aarch64. The main repository is supported until 2028-11-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.25 main aarch64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.nginx.3.25-main-x86_64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/nginx",
+        "vers": "vers:apk/1.30.9-r0",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.25",
+          "repository": "main",
+          "architecture": "x86_64"
+        },
+        "effectiveFrom": "2026-12-03",
+        "effectiveTo": "2028-10-31",
+        "conditions": [
+          "nginx is in Alpine 3.25 main for x86_64. The main repository is supported until 2028-11-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.25 main x86_64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/x86_64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.postgresql17.3.21-main-aarch64-ended",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/postgresql17",
+        "vers": "vers:apk/17.12-r0",
+        "status": "end-of-life",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.21",
+          "repository": "main",
+          "architecture": "aarch64"
+        },
+        "effectiveFrom": "2026-11-01",
+        "conditions": [
+          "postgresql17 is in Alpine 3.21 main for aarch64. Support for the main repository ended on 2026-11-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.21 main aarch64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.postgresql17.3.21-main-aarch64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/postgresql17",
+        "vers": "vers:apk/17.12-r0",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.21",
+          "repository": "main",
+          "architecture": "aarch64"
+        },
+        "effectiveFrom": "2024-12-05",
+        "effectiveTo": "2026-10-31",
+        "conditions": [
+          "postgresql17 is in Alpine 3.21 main for aarch64. The main repository is supported until 2026-11-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.21 main aarch64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.postgresql17.3.21-main-x86_64-ended",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/postgresql17",
+        "vers": "vers:apk/17.12-r0",
+        "status": "end-of-life",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.21",
+          "repository": "main",
+          "architecture": "x86_64"
+        },
+        "effectiveFrom": "2026-11-01",
+        "conditions": [
+          "postgresql17 is in Alpine 3.21 main for x86_64. Support for the main repository ended on 2026-11-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.21 main x86_64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.postgresql17.3.21-main-x86_64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/postgresql17",
+        "vers": "vers:apk/17.12-r0",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.21",
+          "repository": "main",
+          "architecture": "x86_64"
+        },
+        "effectiveFrom": "2024-12-05",
+        "effectiveTo": "2026-10-31",
+        "conditions": [
+          "postgresql17 is in Alpine 3.21 main for x86_64. The main repository is supported until 2026-11-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.21 main x86_64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.postgresql17.3.22-main-aarch64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/postgresql17",
+        "vers": "vers:apk/17.12-r0",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.22",
+          "repository": "main",
+          "architecture": "aarch64"
+        },
+        "effectiveFrom": "2025-05-30",
+        "effectiveTo": "2027-04-30",
+        "conditions": [
+          "postgresql17 is in Alpine 3.22 main for aarch64. The main repository is supported until 2027-05-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.22 main aarch64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/aarch64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.postgresql17.3.22-main-x86_64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/postgresql17",
+        "vers": "vers:apk/17.12-r0",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.22",
+          "repository": "main",
+          "architecture": "x86_64"
+        },
+        "effectiveFrom": "2025-05-30",
+        "effectiveTo": "2027-04-30",
+        "conditions": [
+          "postgresql17 is in Alpine 3.22 main for x86_64. The main repository is supported until 2027-05-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.22 main x86_64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.postgresql17.3.23-main-aarch64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/postgresql17",
+        "vers": "vers:apk/17.12-r0",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.23",
+          "repository": "main",
+          "architecture": "aarch64"
+        },
+        "effectiveFrom": "2025-12-03",
+        "effectiveTo": "2027-10-31",
+        "conditions": [
+          "postgresql17 is in Alpine 3.23 main for aarch64. The main repository is supported until 2027-11-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.23 main aarch64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/aarch64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.postgresql17.3.23-main-x86_64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/postgresql17",
+        "vers": "vers:apk/17.12-r0",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.23",
+          "repository": "main",
+          "architecture": "x86_64"
+        },
+        "effectiveFrom": "2025-12-03",
+        "effectiveTo": "2027-10-31",
+        "conditions": [
+          "postgresql17 is in Alpine 3.23 main for x86_64. The main repository is supported until 2027-11-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.23 main x86_64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86_64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.postgresql17.3.24-main-aarch64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/postgresql17",
+        "vers": "vers:apk/17.12-r0",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.24",
+          "repository": "main",
+          "architecture": "aarch64"
+        },
+        "effectiveFrom": "2026-06-09",
+        "effectiveTo": "2028-05-31",
+        "conditions": [
+          "postgresql17 is in Alpine 3.24 main for aarch64. The main repository is supported until 2028-06-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.24 main aarch64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/aarch64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.postgresql17.3.24-main-x86_64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/postgresql17",
+        "vers": "vers:apk/17.12-r0",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.24",
+          "repository": "main",
+          "architecture": "x86_64"
+        },
+        "effectiveFrom": "2026-06-09",
+        "effectiveTo": "2028-05-31",
+        "conditions": [
+          "postgresql17 is in Alpine 3.24 main for x86_64. The main repository is supported until 2028-06-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.24 main x86_64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.postgresql17.3.25-community-aarch64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/postgresql17",
+        "vers": "vers:apk/17.12-r1",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.25",
+          "repository": "community",
+          "architecture": "aarch64"
+        },
+        "effectiveFrom": "2026-12-03",
+        "effectiveTo": "2027-04-30",
+        "conditions": [
+          "postgresql17 is in Alpine 3.25 community for aarch64. The community repository is supported until 2027-05-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.25 community aarch64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/community/aarch64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.postgresql17.3.25-community-x86_64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/postgresql17",
+        "vers": "vers:apk/17.12-r1",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.25",
+          "repository": "community",
+          "architecture": "x86_64"
+        },
+        "effectiveFrom": "2026-12-03",
+        "effectiveTo": "2027-04-30",
+        "conditions": [
+          "postgresql17 is in Alpine 3.25 community for x86_64. The community repository is supported until 2027-05-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.25 community x86_64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/community/x86_64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.redis.3.21-community-aarch64-ended",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/redis",
+        "vers": "vers:apk/7.2.11-r0",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.21",
+          "repository": "community",
+          "architecture": "aarch64"
+        },
+        "effectiveFrom": "2025-05-01",
+        "conditions": [
+          "redis is in Alpine 3.21 community for aarch64. Support for the community repository ended on 2025-05-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.21 community aarch64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/community/aarch64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.redis.3.21-community-aarch64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/redis",
+        "vers": "vers:apk/7.2.11-r0",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.21",
+          "repository": "community",
+          "architecture": "aarch64"
+        },
+        "effectiveFrom": "2024-12-05",
+        "effectiveTo": "2025-04-30",
+        "conditions": [
+          "redis is in Alpine 3.21 community for aarch64. The community repository is supported until 2025-05-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.21 community aarch64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/community/aarch64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.redis.3.21-community-x86_64-ended",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/redis",
+        "vers": "vers:apk/7.2.11-r0",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.21",
+          "repository": "community",
+          "architecture": "x86_64"
+        },
+        "effectiveFrom": "2025-05-01",
+        "conditions": [
+          "redis is in Alpine 3.21 community for x86_64. Support for the community repository ended on 2025-05-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.21 community x86_64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/community/x86_64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.redis.3.21-community-x86_64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/redis",
+        "vers": "vers:apk/7.2.11-r0",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.21",
+          "repository": "community",
+          "architecture": "x86_64"
+        },
+        "effectiveFrom": "2024-12-05",
+        "effectiveTo": "2025-04-30",
+        "conditions": [
+          "redis is in Alpine 3.21 community for x86_64. The community repository is supported until 2025-05-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.21 community x86_64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/community/x86_64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.redis.3.22-community-aarch64-ended",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/redis",
+        "vers": "vers:apk/8.0.4-r0",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.22",
+          "repository": "community",
+          "architecture": "aarch64"
+        },
+        "effectiveFrom": "2025-11-01",
+        "conditions": [
+          "redis is in Alpine 3.22 community for aarch64. Support for the community repository ended on 2025-11-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.22 community aarch64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/community/aarch64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.redis.3.22-community-aarch64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/redis",
+        "vers": "vers:apk/8.0.4-r0",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.22",
+          "repository": "community",
+          "architecture": "aarch64"
+        },
+        "effectiveFrom": "2025-05-30",
+        "effectiveTo": "2025-10-31",
+        "conditions": [
+          "redis is in Alpine 3.22 community for aarch64. The community repository is supported until 2025-11-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.22 community aarch64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/community/aarch64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.redis.3.22-community-x86_64-ended",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/redis",
+        "vers": "vers:apk/8.0.4-r0",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.22",
+          "repository": "community",
+          "architecture": "x86_64"
+        },
+        "effectiveFrom": "2025-11-01",
+        "conditions": [
+          "redis is in Alpine 3.22 community for x86_64. Support for the community repository ended on 2025-11-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.22 community x86_64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.redis.3.22-community-x86_64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/redis",
+        "vers": "vers:apk/8.0.4-r0",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.22",
+          "repository": "community",
+          "architecture": "x86_64"
+        },
+        "effectiveFrom": "2025-05-30",
+        "effectiveTo": "2025-10-31",
+        "conditions": [
+          "redis is in Alpine 3.22 community for x86_64. The community repository is supported until 2025-11-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.22 community x86_64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.redis.3.23-community-aarch64-ended",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/redis",
+        "vers": "vers:apk/8.4.2-r0",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.23",
+          "repository": "community",
+          "architecture": "aarch64"
+        },
+        "effectiveFrom": "2026-05-01",
+        "conditions": [
+          "redis is in Alpine 3.23 community for aarch64. Support for the community repository ended on 2026-05-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.23 community aarch64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/community/aarch64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.redis.3.23-community-aarch64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/redis",
+        "vers": "vers:apk/8.4.2-r0",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.23",
+          "repository": "community",
+          "architecture": "aarch64"
+        },
+        "effectiveFrom": "2025-12-03",
+        "effectiveTo": "2026-04-30",
+        "conditions": [
+          "redis is in Alpine 3.23 community for aarch64. The community repository is supported until 2026-05-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.23 community aarch64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/community/aarch64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.redis.3.23-community-x86_64-ended",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/redis",
+        "vers": "vers:apk/8.4.2-r0",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.23",
+          "repository": "community",
+          "architecture": "x86_64"
+        },
+        "effectiveFrom": "2026-05-01",
+        "conditions": [
+          "redis is in Alpine 3.23 community for x86_64. Support for the community repository ended on 2026-05-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.23 community x86_64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/community/x86_64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.redis.3.23-community-x86_64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/redis",
+        "vers": "vers:apk/8.4.2-r0",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.23",
+          "repository": "community",
+          "architecture": "x86_64"
+        },
+        "effectiveFrom": "2025-12-03",
+        "effectiveTo": "2026-04-30",
+        "conditions": [
+          "redis is in Alpine 3.23 community for x86_64. The community repository is supported until 2026-05-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.23 community x86_64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/community/x86_64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.redis.3.24-community-aarch64-ended",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/redis",
+        "vers": "vers:apk/8.8.0-r0",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.24",
+          "repository": "community",
+          "architecture": "aarch64"
+        },
+        "effectiveFrom": "2026-11-01",
+        "conditions": [
+          "redis is in Alpine 3.24 community for aarch64. Support for the community repository ended on 2026-11-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.24 community aarch64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/community/aarch64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.redis.3.24-community-aarch64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/redis",
+        "vers": "vers:apk/8.8.0-r0",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.24",
+          "repository": "community",
+          "architecture": "aarch64"
+        },
+        "effectiveFrom": "2026-06-09",
+        "effectiveTo": "2026-10-31",
+        "conditions": [
+          "redis is in Alpine 3.24 community for aarch64. The community repository is supported until 2026-11-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.24 community aarch64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/community/aarch64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.redis.3.24-community-x86_64-ended",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/redis",
+        "vers": "vers:apk/8.8.0-r0",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.24",
+          "repository": "community",
+          "architecture": "x86_64"
+        },
+        "effectiveFrom": "2026-11-01",
+        "conditions": [
+          "redis is in Alpine 3.24 community for x86_64. Support for the community repository ended on 2026-11-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.24 community x86_64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/community/x86_64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.redis.3.24-community-x86_64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/redis",
+        "vers": "vers:apk/8.8.0-r0",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.24",
+          "repository": "community",
+          "architecture": "x86_64"
+        },
+        "effectiveFrom": "2026-06-09",
+        "effectiveTo": "2026-10-31",
+        "conditions": [
+          "redis is in Alpine 3.24 community for x86_64. The community repository is supported until 2026-11-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.24 community x86_64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/community/x86_64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.redis.3.25-community-aarch64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/redis",
+        "vers": "vers:apk/8.8.1-r0",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.25",
+          "repository": "community",
+          "architecture": "aarch64"
+        },
+        "effectiveFrom": "2026-12-03",
+        "effectiveTo": "2027-04-30",
+        "conditions": [
+          "redis is in Alpine 3.25 community for aarch64. The community repository is supported until 2027-05-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.25 community aarch64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/community/aarch64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "id": "distro.alpine.redis.3.25-community-x86_64-supported",
+        "layer": "distribution",
+        "purl": "pkg:apk/alpine/redis",
+        "vers": "vers:apk/8.8.1-r0",
+        "status": "supported",
+        "scope": {
+          "distribution": "alpine",
+          "release": "3.25",
+          "repository": "community",
+          "architecture": "x86_64"
+        },
+        "effectiveFrom": "2026-12-03",
+        "effectiveTo": "2027-04-30",
+        "conditions": [
+          "redis is in Alpine 3.25 community for x86_64. The community repository is supported until 2027-05-01."
+        ],
+        "sources": [
+          {
+            "title": "Alpine Linux release branches",
+            "url": "https://alpinelinux.org/releases.json",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine Linux release and repository support policy",
+            "url": "https://alpinelinux.org/releases/",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "title": "Alpine 3.25 community x86_64 package index",
+            "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/community/x86_64/APKINDEX.tar.gz",
+            "accessedAt": "2026-12-22"
+          }
+        ]
       }
     ],
     "fixes": [

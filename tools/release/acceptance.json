@@ -407,6 +407,11 @@
       "key": "lambda-consequences-5",
       "epic": 2627,
       "run": ["node", "--test", "dist/tests/packed-lambda-consequences.test.js"]
+    },
+    {
+      "key": "alpine-branches-5",
+      "epic": 2622,
+      "run": ["node", "--test", "dist/tests/packed-alpine-branches.test.js"]
     }
   ]
 }
