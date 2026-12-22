@@ -1001,6 +1001,25 @@ test("component strings must contain a non-whitespace character", () => {
   assert.throws(() => optimizeSupport({ ...base, components: [{ ...component, lts: [" "] }] }), TypeError);
 });
 
+test("explicit windows reject ends that overflow four-digit UTC days", () => {
+  assert.throws(
+    () =>
+      optimizeSupport({
+        asOf,
+        minDays: 0,
+        components: [
+          {
+            purl: app,
+            versions: ["1.0.0"],
+            windows: { "1.0.0": [{ from: asOf, to: "9999-12-31" }] },
+          },
+        ],
+        tables: [],
+      }),
+    (error: unknown) => error instanceof Error && /exceeds four-digit UTC days/u.test(error.message),
+  );
+});
+
 test("the frozen exhaustive oracle matches the bounded search and reports memory", () => {
   const summary = measureSupportOptimizer(3);
   assert.equal(summary.matchesOracle, true);

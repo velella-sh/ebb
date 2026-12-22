@@ -263,7 +263,11 @@ function requireDate(value: string, label: string): void {
 }
 
 function addDays(date: string, days: number): string {
-  return new Date(Date.parse(`${date}T00:00:00Z`) + days * MS_PER_DAY).toISOString().slice(0, 10);
+  const next = new Date(Date.parse(`${date}T00:00:00Z`) + days * MS_PER_DAY).toISOString();
+  if (!/^\d{4}-\d{2}-\d{2}T/u.test(next)) {
+    throw new EbbError("invalid-date", `Support window end ${date} + ${days} day(s) exceeds four-digit UTC days.`);
+  }
+  return next.slice(0, 10);
 }
 
 function diffDays(from: string, to: string): number {
