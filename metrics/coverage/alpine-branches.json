@@ -1,0 +1,175 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-22",
+  "commit": null,
+  "date": "2026-12-22",
+  "selection": {
+    "path": "tools/importers/selection/alpine-branches.json",
+    "digest": "d70d3bd6ea896a8ea325e0c30746941da8ac11c951fcf5766736b73236c846fa"
+  },
+  "coverage": {
+    "numerator": 30,
+    "denominator": 36,
+    "growth": 30
+  },
+  "uniqueVerifiedFacts": [
+    {
+      "key": "pkg:apk/alpine/nginx@3.21/main/aarch64",
+      "version": "1.26.3-r6"
+    },
+    {
+      "key": "pkg:apk/alpine/postgresql17@3.21/main/aarch64",
+      "version": "17.12-r0"
+    },
+    {
+      "key": "pkg:apk/alpine/nginx@3.21/main/x86_64",
+      "version": "1.26.3-r6"
+    },
+    {
+      "key": "pkg:apk/alpine/postgresql17@3.21/main/x86_64",
+      "version": "17.12-r0"
+    },
+    {
+      "key": "pkg:apk/alpine/redis@3.21/community/aarch64",
+      "version": "7.2.11-r0"
+    },
+    {
+      "key": "pkg:apk/alpine/redis@3.21/community/x86_64",
+      "version": "7.2.11-r0"
+    },
+    {
+      "key": "pkg:apk/alpine/nginx@3.22/main/aarch64",
+      "version": "1.28.3-r12"
+    },
+    {
+      "key": "pkg:apk/alpine/postgresql17@3.22/main/aarch64",
+      "version": "17.12-r0"
+    },
+    {
+      "key": "pkg:apk/alpine/nginx@3.22/main/x86_64",
+      "version": "1.28.3-r12"
+    },
+    {
+      "key": "pkg:apk/alpine/postgresql17@3.22/main/x86_64",
+      "version": "17.12-r0"
+    },
+    {
+      "key": "pkg:apk/alpine/redis@3.22/community/aarch64",
+      "version": "8.0.4-r0"
+    },
+    {
+      "key": "pkg:apk/alpine/redis@3.22/community/x86_64",
+      "version": "8.0.4-r0"
+    },
+    {
+      "key": "pkg:apk/alpine/nginx@3.23/main/aarch64",
+      "version": "1.28.3-r12"
+    },
+    {
+      "key": "pkg:apk/alpine/postgresql17@3.23/main/aarch64",
+      "version": "17.12-r0"
+    },
+    {
+      "key": "pkg:apk/alpine/nginx@3.23/main/x86_64",
+      "version": "1.28.3-r12"
+    },
+    {
+      "key": "pkg:apk/alpine/postgresql17@3.23/main/x86_64",
+      "version": "17.12-r0"
+    },
+    {
+      "key": "pkg:apk/alpine/redis@3.23/community/aarch64",
+      "version": "8.4.2-r0"
+    },
+    {
+      "key": "pkg:apk/alpine/redis@3.23/community/x86_64",
+      "version": "8.4.2-r0"
+    },
+    {
+      "key": "pkg:apk/alpine/nginx@3.24/main/aarch64",
+      "version": "1.30.9-r0"
+    },
+    {
+      "key": "pkg:apk/alpine/postgresql17@3.24/main/aarch64",
+      "version": "17.12-r0"
+    },
+    {
+      "key": "pkg:apk/alpine/nginx@3.24/main/x86_64",
+      "version": "1.30.9-r0"
+    },
+    {
+      "key": "pkg:apk/alpine/postgresql17@3.24/main/x86_64",
+      "version": "17.12-r0"
+    },
+    {
+      "key": "pkg:apk/alpine/redis@3.24/community/aarch64",
+      "version": "8.8.0-r0"
+    },
+    {
+      "key": "pkg:apk/alpine/redis@3.24/community/x86_64",
+      "version": "8.8.0-r0"
+    },
+    {
+      "key": "pkg:apk/alpine/nginx@3.25/main/aarch64",
+      "version": "1.30.9-r0"
+    },
+    {
+      "key": "pkg:apk/alpine/nginx@3.25/main/x86_64",
+      "version": "1.30.9-r0"
+    },
+    {
+      "key": "pkg:apk/alpine/postgresql17@3.25/community/aarch64",
+      "version": "17.12-r1"
+    },
+    {
+      "key": "pkg:apk/alpine/redis@3.25/community/aarch64",
+      "version": "8.8.1-r0"
+    },
+    {
+      "key": "pkg:apk/alpine/postgresql17@3.25/community/x86_64",
+      "version": "17.12-r1"
+    },
+    {
+      "key": "pkg:apk/alpine/redis@3.25/community/x86_64",
+      "version": "8.8.1-r0"
+    }
+  ],
+  "claims": 42,
+  "unresolved": [
+    {
+      "key": "pkg:apk/alpine/nginx@edge/main/aarch64",
+      "reason": "Alpine publishes no support end date for edge main."
+    },
+    {
+      "key": "pkg:apk/alpine/nginx@edge/main/x86_64",
+      "reason": "Alpine publishes no support end date for edge main."
+    },
+    {
+      "key": "pkg:apk/alpine/postgresql17@edge/community/aarch64",
+      "reason": "Alpine publishes no support end date for edge community."
+    },
+    {
+      "key": "pkg:apk/alpine/redis@edge/community/aarch64",
+      "reason": "Alpine publishes no support end date for edge community."
+    },
+    {
+      "key": "pkg:apk/alpine/postgresql17@edge/community/x86_64",
+      "reason": "Alpine publishes no support end date for edge community."
+    },
+    {
+      "key": "pkg:apk/alpine/redis@edge/community/x86_64",
+      "reason": "Alpine publishes no support end date for edge community."
+    }
+  ],
+  "freshness": {
+    "accessedAt": "2026-12-22",
+    "maxAgeDays": 90
+  },
+  "precision": {
+    "basis": "recorded APKINDEX entries and releases.json dates",
+    "ambiguousPromoted": 0
+  },
+  "replay": {
+    "identicalOnRepeat": true
+  }
+}

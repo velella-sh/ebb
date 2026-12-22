@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-23 · Alpine branches and repositories
+
+The [Alpine branches and repositories contract](https://velella.sh/ebb/spec/alpine-branches/) adds support context claims by branch, repository, architecture and package revision over a fixed Alpine package cohort. Existing payloads and readers are unchanged.
+
 ## 2026-12-22 · Lambda operation blocks
 
 The [Lambda operation blocks contract](https://velella.sh/ebb/spec/lambda-consequences/) adds creation-block and update-block milestones to deprecated Lambda runtime rules. Existing fields and rule IDs are unchanged.

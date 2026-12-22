@@ -1,11 +1,11 @@
 {
   "schemaVersion": "ebb.release-history-coverage.v1",
-  "measuredAt": "2026-12-20",
-  "commit": "f5233da93e8f0b390fdc066778317f55852d9ef4",
+  "measuredAt": "2026-12-22",
+  "commit": "adeb4547cc7ae5747e25af08a8829f327c592b20",
   "catalog": {
-    "accessedAt": "2026-12-16",
-    "total": 211,
-    "mapped": 62
+    "accessedAt": "2026-12-22",
+    "total": 303,
+    "mapped": 59
   },
   "items": [
     {
@@ -1308,6 +1308,54 @@
           "purl": "pkg:docker/library/zookeeper",
           "ruleLines": 3,
           "publicationOnly": 11,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "erlang",
+      "purls": [
+        "pkg:github/erlang/otp"
+      ],
+      "first": "17.0",
+      "lines": 13,
+      "byPurl": [
+        {
+          "purl": "pkg:github/erlang/otp",
+          "ruleLines": 4,
+          "publicationOnly": 9,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "gradle",
+      "purls": [
+        "pkg:github/gradle/gradle"
+      ],
+      "first": "0.7",
+      "lines": 97,
+      "byPurl": [
+        {
+          "purl": "pkg:github/gradle/gradle",
+          "ruleLines": 0,
+          "publicationOnly": 97,
+          "ruleOnly": []
+        }
+      ]
+    },
+    {
+      "id": "rust",
+      "purls": [
+        "pkg:github/rust-lang/rust"
+      ],
+      "first": "0.11.0",
+      "lines": 103,
+      "byPurl": [
+        {
+          "purl": "pkg:github/rust-lang/rust",
+          "ruleLines": 12,
+          "publicationOnly": 91,
           "ruleOnly": []
         }
       ]

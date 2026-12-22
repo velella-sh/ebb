@@ -243,14 +243,12 @@ export function mergeClaims(
   packages: readonly string[],
 ): RegistryV2 {
   const purls = new Set(packages.map((name) => `pkg:deb/ubuntu/${name}`));
-  const existing = registry.supportContext?.claims ?? [];
-  const first = existing.findIndex((claim) => purls.has(claim.purl));
-  const kept = existing.filter((claim) => !purls.has(claim.purl));
-  const at = first < 0 ? kept.length : first;
-  return {
-    ...registry,
-    supportContext: { ...registry.supportContext, claims: [...kept.slice(0, at), ...claims, ...kept.slice(at)] },
-  };
+  const current = registry.supportContext?.claims ?? [];
+  const merged = current.filter((claim) => !purls.has(claim.purl));
+  // The block keeps its place, so another importer's claims after it are not reordered.
+  const at = current.findIndex((claim) => purls.has(claim.purl));
+  merged.splice(at < 0 ? merged.length : at, 0, ...claims);
+  return { ...registry, supportContext: { ...registry.supportContext, claims: merged } };
 }
 
 /** Rewrites only the trailing `supportContext` member, so the hand-formatted rules stay byte for byte. */

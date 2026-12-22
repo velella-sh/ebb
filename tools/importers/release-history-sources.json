@@ -554,7 +554,7 @@
         "pattern": "^v?(\\d+\\.\\d+\\.\\d+(?:\\.\\d+)?)$"
       }
     ],
-    "gap": "The PowerShell project archive excludes Windows PowerShell 1\u20135.1."
+    "gap": "The PowerShell project archive excludes Windows PowerShell 1–5.1."
   },
   "protractor": {
     "majorFrom": 1,
@@ -802,7 +802,7 @@
         "pattern": "<title>Unreal Engine (\\d+\\.\\d+) Release Notes\\b"
       }
     ],
-    "gap": "Epic\u2019s public release notes record these engine lines. They do not supply per-line support dates or a complete list of patch builds.",
+    "gap": "Epic’s public release notes record these engine lines. They do not supply per-line support dates or a complete list of patch builds.",
     "purls": ["pkg:generic/unreal-engine"]
   },
   "vue": {
@@ -846,5 +846,45 @@
       }
     ],
     "gap": "Pre-Apache tags and Apache release tags are both recorded where they use a numbered version."
+  },
+  "erlang": {
+    "majorFrom": 17,
+    "captures": [
+      {
+        "file": "erlang.tags",
+        "git": "erlang/otp",
+        "pattern": "^OTP-(\\d+\\.\\d+(?:\\.\\d+){0,2})$"
+      }
+    ],
+    "versionCommand": {
+      "command": "erl -eval 'erlang:display(erlang:system_info(otp_release)), halt().' -noshell",
+      "url": "https://www.erlang.org/doc/system/versions.html"
+    }
+  },
+  "gradle": {
+    "captures": [
+      {
+        "file": "gradle.tags",
+        "git": "gradle/gradle",
+        "pattern": "^v(\\d+\\.\\d+(?:\\.\\d+)?)$"
+      }
+    ],
+    "versionCommand": {
+      "command": "gradle --version",
+      "url": "https://docs.gradle.org/current/userguide/command_line_interface.html"
+    }
+  },
+  "rust": {
+    "captures": [
+      {
+        "file": "rust.tags",
+        "git": "rust-lang/rust",
+        "pattern": "^(\\d+\\.\\d+\\.\\d+)$"
+      }
+    ],
+    "versionCommand": {
+      "command": "rustc --version",
+      "url": "https://doc.rust-lang.org/rustc/command-line-arguments.html"
+    }
   }
 }

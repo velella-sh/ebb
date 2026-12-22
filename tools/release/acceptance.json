@@ -412,6 +412,11 @@
       "key": "debian-support-depth-6",
       "epic": 2619,
       "run": ["node", "--test", "dist/tests/packed-debian-support-depth.test.js"]
+    },
+    {
+      "key": "alpine-branches-5",
+      "epic": 2622,
+      "run": ["node", "--test", "dist/tests/packed-alpine-branches.test.js"]
     }
   ]
 }
