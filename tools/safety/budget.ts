@@ -1,3 +1,4 @@
+import type { SupportContextClaim } from "../../src/support-context.js";
 import type { DraftDiff } from "../importers/diff.js";
 
 export const policy = {
@@ -26,35 +27,53 @@ export function budget(
   registrySize: number,
   after: Partial<Record<(typeof changeKinds)[number], string>> = {},
 ) {
-  function sorted<T extends { id: string }>(rules: T[], kind: (typeof changeKinds)[number]): T[] {
-    const order = [...rules].sort((a, b) => a.id.localeCompare(b.id, "en"));
+  function sorted<T extends { id: string }>(items: T[], kind: (typeof changeKinds)[number], limit: number): T[] {
+    const order = [...items].sort((a, b) => a.id.localeCompare(b.id, "en"));
     const cursor = after[kind];
     const next = cursor === undefined ? 0 : order.findIndex(({ id }) => id.localeCompare(cursor, "en") > 0);
     const start = Math.max(0, next);
-    return [...order.slice(start), ...order.slice(0, start)].slice(0, limitFor(kind, registrySize));
+    return [...order.slice(start), ...order.slice(0, start)].slice(0, limit);
   }
+  type Added = { id: string; rule?: DraftDiff["added"][number]; claim?: SupportContextClaim };
+  type Changed = { id: string; entry?: DraftDiff["changed"][number]; claim?: SupportContextClaim };
+  const added = sorted<Added>(
+    [
+      ...diff.added.map((rule): Added => ({ id: rule.id, rule })),
+      ...(diff.supportContext?.added ?? []).map((claim): Added => ({ id: claim.id, claim })),
+    ],
+    "added",
+    limitFor("added", registrySize),
+  );
+  const changed = sorted<Changed>(
+    [
+      ...diff.changed.map((entry): Changed => ({ id: entry.id, entry })),
+      ...(diff.supportContext?.changed ?? []).map((item): Changed => ({ id: item.id, claim: item.after })),
+    ],
+    "changed",
+    limitFor("changed", registrySize),
+  );
   const batch = {
-    added: sorted(diff.added, "added"),
-    changed: sorted(diff.changed, "changed"),
-    removed: sorted(diff.removed, "removed"),
+    added: added.flatMap((item) => (item.rule ? [item.rule] : [])),
+    changed: changed.flatMap((item) => (item.entry ? [item.entry] : [])),
+    removed: sorted(diff.removed, "removed", limitFor("removed", registrySize)),
   };
-  const claims = diff.supportContext;
-  const claimBatch = claims
+  const claims = diff.supportContext
     ? {
-        added: sorted([...claims.added], "added"),
-        changed: sorted(
-          claims.changed.map((item) => item.after),
-          "changed",
-        ),
+        added: added.flatMap((item) => (item.claim ? [item.claim] : [])),
+        changed: changed.flatMap((item) => (item.claim ? [item.claim] : [])),
       }
     : undefined;
   return {
     batch,
-    ...(claimBatch && { supportContext: claimBatch }),
+    ...(claims && { supportContext: claims }),
     carried: {
-      added: diff.added.length + (claims?.added.length ?? 0) - batch.added.length - (claimBatch?.added.length ?? 0),
+      added:
+        diff.added.length + (diff.supportContext?.added.length ?? 0) - batch.added.length - (claims?.added.length ?? 0),
       changed:
-        diff.changed.length + (claims?.changed.length ?? 0) - batch.changed.length - (claimBatch?.changed.length ?? 0),
+        diff.changed.length +
+        (diff.supportContext?.changed.length ?? 0) -
+        batch.changed.length -
+        (claims?.changed.length ?? 0),
       removed: diff.removed.length - batch.removed.length,
     },
   };

@@ -659,7 +659,7 @@ test("check applies Debian exceptions only to matching suites and exact version 
   }
 });
 
-test("checkpointed replay resumes complete responses and partial responses preserve the prior snapshot", async () => {
+test("checkpointed replay resumes complete responses and partial responses are rejected", async () => {
   const selection = await readDebianSupportDepthSelection();
   const recording = await readRecording(DEBIAN_SUPPORT_DEPTH_RECORDING_PATH);
   const replay = replayContext(recording);
@@ -688,16 +688,12 @@ test("checkpointed replay resumes complete responses and partial responses prese
     assert.equal(reads, selection.inputs.length);
     assert.deepEqual(result, full);
 
-    const previous = { claims: [...(full.supportContext?.claims ?? [])] };
     const failing = {
       now: replay.now,
       async fetchText(): Promise<string> {
         throw new ImporterError("source response is incomplete");
       },
     };
-    const preserved = await debianSupportDepthImporter(selection, { previous }).import(failing);
-    assert.deepEqual(preserved.supportContext, previous);
-    assert.match(preserved.notes.join("\n"), /kept the prior support-context snapshot/u);
     await assert.rejects(debianSupportDepthImporter(selection).import(failing), /source response is incomplete/u);
   } finally {
     await rm(directory, { recursive: true, force: true });

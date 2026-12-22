@@ -6,7 +6,6 @@ import {
   normalizeSupportContext,
   resolveSupportContext,
   type SupportContextClaim,
-  type SupportContextData,
   type SupportContextSource,
   type SupportContextStatus,
 } from "../../src/support-context.js";
@@ -20,9 +19,10 @@ import {
   type DebianSourceBuildResolution,
   type DebianSupportSuite,
 } from "./distro-packages.js";
+import { supportContextClaimSignature } from "./diff.js";
 import type { DebianSupportDepthSelection, DebianSupportDepthInput } from "./selection/debian-support-depth.js";
 import { DEBIAN_SUPPORT_DEPTH_SELECTION_PATH } from "./selection/debian-support-depth.js";
-import { ImporterError, type Importer, type ImporterContext } from "./types.js";
+import type { Importer, ImporterContext } from "./types.js";
 
 export const DEBIAN_SUPPORT_DEPTH_ID = "debian-support-depth";
 export const DEBIAN_SUPPORT_DEPTH_RECORDING_PATH = "tests/importers/recordings/debian-support-depth/recording.json";
@@ -505,16 +505,8 @@ export async function analyzeDebianSupportDepth(
   };
 }
 
-export interface DebianSupportDepthOptions {
-  /** Prior support context snapshot to keep when a source response is partial. */
-  previous?: SupportContextData;
-}
-
 /** Debian limited and ended support exceptions linked to resolved binary builds per suite. */
-export function debianSupportDepthImporter(
-  selection: DebianSupportDepthSelection,
-  options: DebianSupportDepthOptions = {},
-): Importer {
+export function debianSupportDepthImporter(selection: DebianSupportDepthSelection): Importer {
   const sources = selection.inputs
     .filter(({ kind }) => kind === "exception-list")
     .map(({ suite, url }) => ({
@@ -528,28 +520,12 @@ export function debianSupportDepthImporter(
       "Debian limited and ended package security support exceptions linked to exact binary builds and suites",
     sources,
     async import(context) {
-      try {
-        const analysis = await analyzeDebianSupportDepth(selection, context);
-        return {
-          rules: [],
-          notes: [...analysis.notes],
-          supportContext: { claims: [...analysis.claims] },
-        };
-      } catch (error) {
-        if (
-          options.previous &&
-          error instanceof ImporterError &&
-          !/request cap/u.test(error.message) &&
-          !/^Invalid Debian/u.test(error.message)
-        ) {
-          return {
-            rules: [],
-            notes: [`A source response was incomplete (${error.message}); kept the prior support-context snapshot.`],
-            supportContext: options.previous,
-          };
-        }
-        throw error;
-      }
+      const analysis = await analyzeDebianSupportDepth(selection, context);
+      return {
+        rules: [],
+        notes: [...analysis.notes],
+        supportContext: { claims: [...analysis.claims] },
+      };
     },
   };
 }
@@ -670,21 +646,6 @@ export interface DebianSupportDepthCase {
   readonly claims?: readonly string[];
 }
 
-function claimSignature(claim: SupportContextClaim): string {
-  return JSON.stringify({
-    id: claim.id,
-    layer: claim.layer,
-    purl: claim.purl,
-    vers: claim.vers,
-    status: claim.status,
-    scope: claim.scope,
-    effectiveFrom: claim.effectiveFrom,
-    effectiveTo: claim.effectiveTo,
-    conditions: claim.conditions,
-    sources: claim.sources.map(({ accessedAt: _accessedAt, ...source }) => source),
-  });
-}
-
 function dayNumber(date: string): number {
   return Date.parse(`${date}T00:00:00Z`) / 86_400_000;
 }
@@ -734,7 +695,7 @@ export function debianSupportDepthCoverageReport(input: {
       .sort((left, right) => left.id.localeCompare(right.id));
     const matched = draft.filter((claim) => {
       const current = registryClaims.get(claim.id);
-      return current !== undefined && claimSignature(current) === claimSignature(claim);
+      return current !== undefined && supportContextClaimSignature(current) === supportContextClaimSignature(claim);
     });
     const verified = draft.length > 0 && matched.length === draft.length;
     const claims = draft
