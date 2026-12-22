@@ -1,0 +1,10 @@
+{
+  "schemaVersion": "ebb.upgrade-paths.v1",
+  "status": "found",
+  "complete": true,
+  "asOf": "2026-12-22",
+  "stepCount": 2,
+  "changes": ["pkg:pypi/django@5.2.7>5.2.8", "pkg:generic/python@3.11>3.14"],
+  "blockerReasons": ["incompatible"],
+  "visitedStates": 3
+}

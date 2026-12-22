@@ -76,6 +76,7 @@ templates intentionally repeat headings.
 - [/spec/database-driver-compatibility/](/spec/database-driver-compatibility/)
 - [/spec/kubernetes-compatibility/](/spec/kubernetes-compatibility/)
 - [/spec/support-optimizer/](/spec/support-optimizer/)
+- [/spec/upgrade-paths/](/spec/upgrade-paths/)
 - [/spec/npm-version-depth/](/spec/npm-version-depth/)
 - [/spec/pypi-yanked/](/spec/pypi-yanked/)
 - [/spec/cargo-yanked/](/spec/cargo-yanked/)

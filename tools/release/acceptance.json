@@ -379,6 +379,11 @@
       "run": ["node", "--test", "dist/tests/packed-support-optimizer.test.js"]
     },
     {
+      "key": "upgrade-paths-8",
+      "epic": 2614,
+      "run": ["node", "--test", "dist/tests/packed-upgrade-paths.test.js"]
+    },
+    {
       "key": "pypi-yanked-5",
       "epic": 2616,
       "run": ["node", "--test", "dist/tests/packed-pypi-yanked.test.js"]
