@@ -1,0 +1,38 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-22",
+  "commit": "0e2d066bdc1b572757b796fbf6ffb2f7f21a0bed",
+  "selection": "tools/importers/selection/kubernetes-compatibility.json",
+  "baseline": {
+    "eligibleKeys": 9,
+    "coverageDenominator": 9,
+    "uniqueVerifiedFacts": 0
+  },
+  "candidate": {
+    "uniqueVerifiedFacts": 9,
+    "coverageDenominator": 9,
+    "fixedCohortCovered": 9,
+    "addedUniqueVerifiedFacts": 9,
+    "inventoryRows": 9
+  },
+  "unresolvedRecords": [],
+  "sourceAge": {
+    "oldest": "2026-12-22",
+    "accessedAt": "2026-12-22",
+    "days": 0,
+    "maxAgeDays": 30
+  },
+  "precision": {
+    "checkedCases": 8,
+    "verifiedCases": 8,
+    "ratio": 1
+  },
+  "replay": {
+    "identicalOnRepeat": true
+  },
+  "inventoryGrowth": {
+    "apiServerPolicies": 3,
+    "kubeletPolicies": 3,
+    "kubeProxyPolicies": 3
+  }
+}

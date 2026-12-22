@@ -206,6 +206,71 @@ export interface JavascriptCompatibilityResult {
   readonly candidates: readonly JavascriptCompatibilityCandidate[];
 }
 
+export interface KubernetesCompatibilityComponent {
+  readonly purl: string;
+  readonly version: string;
+}
+
+export interface KubernetesCompatibilityQuery extends EvidenceQueryOptions {
+  /** Explicit kube-apiserver versions; two or more model a mixed HA control plane. */
+  readonly apiServers: readonly (string | KubernetesCompatibilityComponent)[];
+  /** Explicit dependent component versions to check against every supplied API server. */
+  readonly components: readonly KubernetesCompatibilityComponent[];
+}
+
+export interface KubernetesCompatibilityConstraint {
+  readonly purl: string;
+  readonly version: string;
+  readonly vers: string;
+  readonly status: "matched" | "mismatched" | "missing";
+}
+
+export interface KubernetesCompatibilityCandidate {
+  readonly rowId: string;
+  readonly subject: string;
+  readonly subjectVers: string;
+  readonly kind: EvidenceKind;
+  readonly source: CompatibilitySource;
+  readonly status: "supported" | "not-supported" | "unknown";
+  readonly constraints: readonly KubernetesCompatibilityConstraint[];
+}
+
+export interface KubernetesCompatibilityIntersection {
+  readonly purl: string;
+  readonly version: string;
+  readonly vers: string | null;
+  readonly status: "matched" | "mismatched" | "missing";
+  readonly apiServers: readonly {
+    readonly apiServer: string;
+    readonly vers: string;
+    readonly status: "matched" | "mismatched" | "missing";
+  }[];
+}
+
+export interface KubernetesCompatibilityResult {
+  readonly schemaVersion: "ebb.kubernetes-compatibility.v1";
+  readonly query: {
+    readonly apiServers: readonly string[];
+    readonly components: readonly KubernetesCompatibilityComponent[];
+    readonly evidence: EvidenceFilter;
+    readonly scope: string;
+    readonly asOf: string | null;
+    readonly observedAt: string | null;
+  };
+  readonly status: "supported" | "not-supported" | "unknown" | "unresolved";
+  readonly reason: string;
+  readonly acceptedRowIds: readonly string[];
+  readonly rejectedRowIds: readonly string[];
+  readonly apiServerSkew: {
+    readonly newest: string;
+    readonly oldest: string;
+    readonly span: number;
+    readonly status: "matched" | "mismatched" | "unknown";
+  };
+  readonly intersections: readonly KubernetesCompatibilityIntersection[];
+  readonly candidates: readonly KubernetesCompatibilityCandidate[];
+}
+
 interface CompiledRow {
   row: CompatibilityRow;
   subject: VersRange;
@@ -224,6 +289,7 @@ interface CompiledRow {
 export interface CompatibilityReader {
   requirementsOf(purl: string, version: string): readonly CompatibilityRow[];
   supports(query: JavascriptCompatibilityQuery): JavascriptCompatibilityResult;
+  supports(query: KubernetesCompatibilityQuery): KubernetesCompatibilityResult;
   supports(
     purl: string,
     version: string,
@@ -697,6 +763,42 @@ export function replayEvidence(
   };
 }
 
+const KUBERNETES_VERSION = /^v?(\d+)\.(\d+)(?:\.(\d+))?(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/u;
+
+function normalizeKubernetesVersion(raw: string): {
+  version: string;
+  minor: number;
+  stable: boolean;
+} {
+  const match = KUBERNETES_VERSION.exec(raw.trim());
+  if (!match) throw new EbbError("invalid-version", `Invalid Kubernetes version "${raw}".`);
+  const major = Number(match[1]);
+  const minor = Number(match[2]);
+  const patch = match[3] === undefined ? 0 : Number(match[3]);
+  const prerelease = match[4] === undefined ? "" : `-${match[4]}`;
+  return { version: `${major}.${minor}.${patch}${prerelease}`, minor: major * 1000 + minor, stable: !prerelease };
+}
+
+function semverInterval(text: string): { lower: string; upper: string } | undefined {
+  const match = /^vers:semver\/>=([^|]+)\|<([^|]+)$/u.exec(text);
+  return match ? { lower: match[1]!, upper: match[2]! } : undefined;
+}
+
+function intersectSemverIntervals(texts: readonly string[]): string | null {
+  if (!texts.length) return null;
+  const compare = versionScheme("semver").compare;
+  let lower: string | undefined;
+  let upper: string | undefined;
+  for (const text of texts) {
+    const interval = semverInterval(text);
+    if (!interval) return null;
+    if (lower === undefined || compare(interval.lower, lower) > 0) lower = interval.lower;
+    if (upper === undefined || compare(interval.upper, upper) < 0) upper = interval.upper;
+  }
+  if (lower === undefined || upper === undefined || compare(lower, upper) >= 0) return null;
+  return `vers:semver/>=${lower}|<${upper}`;
+}
+
 /** Creates an offline compatibility reader. Table order breaks ties at the same evidence level. */
 export function createCompatibilityReader(tables: readonly CompatibilityTable[]): CompatibilityReader {
   const compiled = compileTables(tables);
@@ -880,7 +982,254 @@ export function createCompatibilityReader(tables: readonly CompatibilityTable[])
     };
   }
 
+  function kubernetesSupports(query: KubernetesCompatibilityQuery): KubernetesCompatibilityResult {
+    const normalizeComponent = (entry: KubernetesCompatibilityComponent) => ({
+      purl: purlIdentity(entry.purl),
+      version: normalizeKubernetesVersion(entry.version),
+    });
+    const seenServers = new Set<string>();
+    const normalizedServers = query.apiServers
+      .map((entry) =>
+        typeof entry === "string" ? normalizeKubernetesVersion(entry) : normalizeKubernetesVersion(entry.version),
+      )
+      .filter((server) => {
+        if (seenServers.has(server.version)) return false;
+        seenServers.add(server.version);
+        return true;
+      });
+    const components = query.components.map(normalizeComponent);
+    const evidence = query.evidence ?? query.kind ?? "all";
+    const scope = query.scope ?? "runtime";
+    const asOf = query.asOf ?? null;
+    const observedAt = query.observedAt ?? null;
+    const normalizedQuery = {
+      apiServers: normalizedServers.map(({ version }) => version),
+      components: components.map(({ purl, version }) => ({ purl, version: version.version })),
+      evidence,
+      scope,
+      asOf,
+      observedAt,
+    };
+    const compare = versionScheme("semver").compare;
+    const sortedServers = [...normalizedServers].sort((left, right) => compare(left.version, right.version));
+    const newest = sortedServers.at(-1)?.version ?? "";
+    const oldest = sortedServers[0]?.version ?? "";
+    const span = sortedServers.length ? sortedServers.at(-1)!.minor - sortedServers[0]!.minor : 0;
+    if (!normalizedServers.length) {
+      return {
+        schemaVersion: "ebb.kubernetes-compatibility.v1",
+        query: normalizedQuery,
+        status: "unknown",
+        reason: "no kube-apiserver version was supplied",
+        acceptedRowIds: [],
+        rejectedRowIds: [],
+        apiServerSkew: { newest, oldest, span, status: "unknown" },
+        intersections: [],
+        candidates: [],
+      };
+    }
+    if (normalizedServers.some((server) => !server.stable) || components.some(({ version }) => !version.stable)) {
+      return {
+        schemaVersion: "ebb.kubernetes-compatibility.v1",
+        query: normalizedQuery,
+        status: "unknown",
+        reason: "prerelease versions have no stable documented version skew policy",
+        acceptedRowIds: [],
+        rejectedRowIds: [],
+        apiServerSkew: { newest, oldest, span, status: "unknown" },
+        intersections: [],
+        candidates: [],
+      };
+    }
+    const activeRows = sortedCompiled(
+      compiled.filter(
+        (entry) =>
+          entry.row.withdrawn !== true &&
+          (scope === "*" || entry.scope === scope) &&
+          (evidence === "all" || entry.kind === evidence) &&
+          effectiveAt(entry.row, asOf ?? undefined) &&
+          (observedAt === null || entry.observedAt <= observedAt),
+      ),
+    );
+    const rowsFor = (purl: string, version: string) =>
+      activeRows.filter(({ row, subject }) => purlIdentity(row.subject) === purl && matches(subject, version));
+    const apiServerPurl = "pkg:generic/kube-apiserver";
+    const apiRowsByServer = normalizedServers.map((server) => ({
+      apiServer: server.version,
+      rows: rowsFor(apiServerPurl, server.version),
+    }));
+    const missingServer = apiRowsByServer.find(({ rows }) => rows.length === 0);
+    if (missingServer) {
+      return {
+        schemaVersion: "ebb.kubernetes-compatibility.v1",
+        query: normalizedQuery,
+        status: "unknown",
+        reason:
+          evidence === "all"
+            ? `no version skew policy row covers kube-apiserver ${missingServer.apiServer}`
+            : `no applicable ${evidence} version skew policy row covers kube-apiserver ${missingServer.apiServer}`,
+        acceptedRowIds: [],
+        rejectedRowIds: [],
+        apiServerSkew: { newest, oldest, span, status: span <= 1 ? "matched" : "mismatched" },
+        intersections: [],
+        candidates: [],
+      };
+    }
+    const constrain = (
+      entry: CompiledRow,
+      component: { purl: string; version: { version: string } },
+    ): KubernetesCompatibilityConstraint => {
+      const ranges = entry.requirements.filter(({ purl }) => purl === component.purl);
+      if (!ranges.length)
+        return {
+          purl: component.purl,
+          version: component.version.version,
+          vers: "vers:generic/*",
+          status: "missing",
+        };
+      const stable = entry.kind !== "documented" || isStableRuntime(component.purl, component.version.version);
+      const accepted =
+        stable &&
+        canUse(entry.row, component.purl, component.version.version) &&
+        ranges.every(({ range }) => matches(range, component.version.version));
+      return {
+        purl: component.purl,
+        version: component.version.version,
+        vers: ranges.map(({ text }) => text).join("|"),
+        status: accepted ? "matched" : "mismatched",
+      };
+    };
+    const candidateFrom = (
+      entry: CompiledRow,
+      constraints: readonly KubernetesCompatibilityConstraint[],
+    ): KubernetesCompatibilityCandidate => ({
+      rowId: entry.id,
+      subject: entry.row.subject,
+      subjectVers: entry.row.subjectVers,
+      kind: entry.kind,
+      source: entry.row.source,
+      status: constraints.every(({ status }) => status === "matched")
+        ? "supported"
+        : constraints.some(({ status }) => status === "missing")
+          ? "unknown"
+          : "not-supported",
+      constraints,
+    });
+    const apiCandidates: KubernetesCompatibilityCandidate[] = [];
+    const conflictServers = new Set<string>();
+    for (const { apiServer, rows } of apiRowsByServer) {
+      const statuses = new Set<string>();
+      for (const entry of rows) {
+        const candidate = candidateFrom(
+          entry,
+          components.map((component) => constrain(entry, component)),
+        );
+        apiCandidates.push(candidate);
+        statuses.add(candidate.status);
+      }
+      if (statuses.has("supported") && statuses.has("not-supported")) conflictServers.add(apiServer);
+    }
+    const intersections: KubernetesCompatibilityIntersection[] = components.map((component) => {
+      const perServer = apiRowsByServer.map(({ apiServer, rows }) => {
+        const constraint = constrain(rows[0]!, component);
+        return { apiServer, vers: constraint.vers, status: constraint.status };
+      });
+      const status = perServer.some((entry) => entry.status === "missing")
+        ? "missing"
+        : perServer.some((entry) => entry.status === "mismatched")
+          ? "mismatched"
+          : "matched";
+      const ranges = perServer.map(({ vers }) => vers).filter((vers) => vers !== "vers:generic/*");
+      return {
+        purl: component.purl,
+        version: component.version.version,
+        vers: status === "missing" ? null : intersectSemverIntervals(ranges),
+        status,
+        apiServers: perServer,
+      };
+    });
+    const relationCandidates: KubernetesCompatibilityCandidate[] = [];
+    for (const component of components) {
+      if (component.purl === apiServerPurl) continue;
+      for (const entry of rowsFor(component.purl, component.version.version)) {
+        const constraints = components
+          .filter(
+            (other) =>
+              !(other.purl === component.purl && other.version.version === component.version.version) &&
+              entry.requirements.some(({ purl }) => purl === other.purl),
+          )
+          .map((other) => constrain(entry, other));
+        if (constraints.length) relationCandidates.push(candidateFrom(entry, constraints));
+      }
+    }
+    const allApiRows = apiRowsByServer.flatMap(({ rows }) => rows);
+    const selfRanges = allApiRows.flatMap((entry) => entry.requirements.filter(({ purl }) => purl === apiServerPurl));
+    let skewStatus: "matched" | "mismatched" = "matched";
+    for (const server of normalizedServers) {
+      if (!selfRanges.length) {
+        if (span > 1) skewStatus = "mismatched";
+        continue;
+      }
+      for (const { range } of selfRanges) if (!matches(range, server.version)) skewStatus = "mismatched";
+    }
+    const apiServerSkew = { newest, oldest, span, status: skewStatus };
+    const candidates = [...apiCandidates, ...relationCandidates].sort((left, right) =>
+      left.rowId < right.rowId ? -1 : left.rowId > right.rowId ? 1 : 0,
+    );
+    const anyNotSupported =
+      candidates.some(({ status }) => status === "not-supported") ||
+      intersections.some(({ status }) => status === "mismatched") ||
+      skewStatus === "mismatched";
+    const anyUnknown =
+      candidates.some(({ status }) => status === "unknown") || intersections.some(({ status }) => status === "missing");
+    const uniqueIds = (values: readonly string[]) => [...new Set(values)].sort();
+    let status: KubernetesCompatibilityResult["status"];
+    let reason: string;
+    if (conflictServers.size) {
+      status = "unresolved";
+      reason = "equally authoritative version skew policy rows disagree";
+    } else if (anyNotSupported) {
+      status = "not-supported";
+      reason =
+        skewStatus === "mismatched"
+          ? "newest and oldest kube-apiserver instances differ by more than one minor version"
+          : "at least one component violates the directional version skew policy";
+    } else if (anyUnknown) {
+      status = "unknown";
+      reason = intersections.some(({ status: entryStatus }) => entryStatus === "missing")
+        ? "no applicable version skew policy covers every supplied component"
+        : "no authoritative version skew policy applies";
+    } else {
+      status = "supported";
+      reason = "every supplied component satisfies the directional version skew policy for all supplied API servers";
+    }
+    const acceptedRowIds = status === "supported" ? uniqueIds(candidates.map(({ rowId }) => rowId)) : [];
+    const rejectedRowIds =
+      status === "not-supported"
+        ? uniqueIds(
+            candidates
+              .filter(({ status: candidateStatus }) => candidateStatus !== "supported")
+              .map(({ rowId }) => rowId),
+          )
+        : [];
+    return {
+      schemaVersion: "ebb.kubernetes-compatibility.v1",
+      query: normalizedQuery,
+      status,
+      reason,
+      acceptedRowIds,
+      rejectedRowIds:
+        status === "not-supported" && rejectedRowIds.length === 0 && candidates.length
+          ? uniqueIds(candidates.map(({ rowId }) => rowId))
+          : rejectedRowIds,
+      apiServerSkew,
+      intersections,
+      candidates,
+    };
+  }
+
   function supports(query: JavascriptCompatibilityQuery): JavascriptCompatibilityResult;
+  function supports(query: KubernetesCompatibilityQuery): KubernetesCompatibilityResult;
   function supports(
     purl: string,
     version: string,
@@ -889,13 +1238,14 @@ export function createCompatibilityReader(tables: readonly CompatibilityTable[])
     options?: EvidenceQueryOptions,
   ): SupportResult;
   function supports(
-    purlOrQuery: string | JavascriptCompatibilityQuery,
+    purlOrQuery: string | JavascriptCompatibilityQuery | KubernetesCompatibilityQuery,
     version?: string,
     runtimePurl?: string,
     runtimeVersion?: string,
     options?: EvidenceQueryOptions,
-  ): SupportResult | JavascriptCompatibilityResult {
-    if (typeof purlOrQuery !== "string") return javascriptSupports(purlOrQuery);
+  ): SupportResult | JavascriptCompatibilityResult | KubernetesCompatibilityResult {
+    if (typeof purlOrQuery !== "string")
+      return "apiServers" in purlOrQuery ? kubernetesSupports(purlOrQuery) : javascriptSupports(purlOrQuery);
     const purl = purlOrQuery;
     if (options === undefined) return legacySupports(purl, version!, runtimePurl!, runtimeVersion!);
     const internal = resolveCompiled(compiled, {
@@ -982,6 +1332,8 @@ export function requirementsOf(purl: string, version: string): readonly Compatib
 
 /** Evaluates one runtime or a joint set of runtimes against complete compatibility rows. */
 export function supports(query: JavascriptCompatibilityQuery): JavascriptCompatibilityResult;
+/** Evaluates explicit Kubernetes component versions against directional skew policies. */
+export function supports(query: KubernetesCompatibilityQuery): KubernetesCompatibilityResult;
 export function supports(
   purl: string,
   version: string,
@@ -990,13 +1342,14 @@ export function supports(
   options?: EvidenceQueryOptions,
 ): SupportResult;
 export function supports(
-  purlOrQuery: string | JavascriptCompatibilityQuery,
+  purlOrQuery: string | JavascriptCompatibilityQuery | KubernetesCompatibilityQuery,
   version?: string,
   runtimePurl?: string,
   runtimeVersion?: string,
   options?: EvidenceQueryOptions,
-): SupportResult | JavascriptCompatibilityResult {
-  if (typeof purlOrQuery !== "string") return bundled().supports(purlOrQuery);
+): SupportResult | JavascriptCompatibilityResult | KubernetesCompatibilityResult {
+  if (typeof purlOrQuery !== "string")
+    return "apiServers" in purlOrQuery ? bundled().supports(purlOrQuery) : bundled().supports(purlOrQuery);
   return bundled().supports(purlOrQuery, version!, runtimePurl!, runtimeVersion!, options);
 }
 

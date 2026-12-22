@@ -5760,6 +5760,26 @@
       "folder": "tools/workflows",
       "unused": false,
       "oneOff": false
+    },
+    {
+      "path": "tools/importers/kubernetes-compatibility.ts",
+      "callers": [
+        "tests/importers/kubernetes-compatibility.test.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/selection/kubernetes-compatibility.ts",
+      "callers": [
+        "tests/importers/kubernetes-compatibility.test.ts",
+        "tools/importers/kubernetes-compatibility.ts"
+      ],
+      "folder": "tools/importers/selection",
+      "unused": false,
+      "oneOff": false
     }
   ]
 }

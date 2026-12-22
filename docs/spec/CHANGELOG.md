@@ -14,6 +14,10 @@ The [python-compatibility contract](https://velella.sh/ebb/spec/python-compatibi
 
 The [javascript-compatibility contract](https://velella.sh/ebb/spec/javascript-compatibility/) adds the `ebb.javascript-compatibility.v1` profile, its [JSON Schema](https://velella.sh/ebb/schemas/javascript-compatibility.v1.schema.json) and joint framework/toolchain tuple evaluation for `supports()` while keeping existing `ebb.compat.v1` tables and positional queries readable.
 
+## 2026-12-22 · Kubernetes compatibility
+
+The [kubernetes-compatibility contract](https://velella.sh/ebb/spec/kubernetes-compatibility/) adds the `ebb.kubernetes-compatibility.v1` profile, its [JSON Schema](https://velella.sh/ebb/schemas/kubernetes-compatibility.v1.schema.json) and directional version skew evaluation across explicit API server and component versions while keeping existing `ebb.compat.v1` tables and positional queries readable.
+
 ## 2026-12-22 · Support context
 
 The [support-context contract](https://velella.sh/ebb/spec/support-context/) adds the `ebb.support-context.v1` profile, its [JSON Schema](https://velella.sh/ebb/api/v1/schemas/support-context.v1.schema.json) and independent upstream, distribution, managed-service and commercial coverage for a component build. Existing check results without a requested context remain unchanged.
