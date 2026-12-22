@@ -1396,6 +1396,17 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/hackage-deprecations.ts",
+      "callers": [
+        "tests/importers/hackage-deprecations.test.ts",
+        "tools/rule-checks/machine/successor.ts",
+        ".github/workflows/hackage-deprecations.yml"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/serverless-lifecycle.ts",
       "callers": [
         "tests/importers/serverless-lifecycle.test.ts",

@@ -119,3 +119,5 @@ The Debian support depth cohort adds 49 suite-scoped security support claims wit
 The RHEL Application Streams cohort adds 13 scoped distribution claims for RHEL 8, 9 and 10 streams to `registry/distro.json`; two cohort records stay unresolved with reasons. Generated site data measures 31,748,971 bytes against the existing 31,900,000-byte budget. The gzipped all-rules response measures 662,763 bytes against the existing 663,000-byte budget.
 
 With the Alpine, Debian support depth and RHEL Application Streams cohorts, the combined Worker measures 653,304 gzip bytes, so its budget rises from 634 KiB to 640 KiB.
+
+The Hackage cohort adds 12 package deprecation rules in a new `haskell` registry. The gzipped all-rules response measures 663,928 bytes, so `ebb.staticApiBudgets.allGzip` rises from 663,000 to 671,000 bytes (about 1% headroom). The combined Worker measures 659,768 gzip bytes, so its budget rises from 644 KiB to 649 KiB.

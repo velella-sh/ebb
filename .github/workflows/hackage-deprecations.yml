@@ -1,0 +1,70 @@
+name: Refresh Hackage deprecations
+
+on:
+  schedule:
+    - cron: "57 7 * * 5"
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: hackage-deprecations-${{ github.repository }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "24"
+      - run: npm ci
+      - run: npm run build --silent
+      - name: Read Hackage
+        id: refresh
+        run: |
+          set -euo pipefail
+          out=$(node dist/tools/importers/hackage-deprecations.js --record)
+          if git diff --quiet -- registry tests/importers/recordings/hackage-deprecations/observations.json; then
+            exit 0
+          fi
+          if ! git diff --quiet -- registry; then
+            npm run build --silent
+            # shellcheck disable=SC2086 # the last output line is a list of rule IDs
+            node dist/tools/rules/review-trail.js --write \
+              --recording tests/importers/recordings/hackage-deprecations/recording.json $(tail -n 1 <<< "$out")
+          fi
+          node_modules/.bin/biome format --write metrics/coverage/hackage-deprecations.json \
+            tools/importers/selection/hackage-deprecations.json \
+            tests/importers/recordings/hackage-deprecations/observations.json
+          git add registry metrics/coverage/hackage-deprecations.json \
+            tools/importers/selection/hackage-deprecations.json tools/rule-checks \
+            tests/importers/recordings/hackage-deprecations
+          if ! git diff --cached --quiet; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Open or update the pull request
+        if: steps.refresh.outputs.changed == 'true' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          branch=automation/hackage-deprecations
+          ref="refs/heads/$branch"
+          remote=$(git ls-remote --refs origin "$ref")
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          title="data: refresh Hackage deprecations"
+          git commit -m "$title"
+          git push --force-with-lease="$ref:${remote%%$'\t'*}" origin "HEAD:$ref"
+          pr=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$branch" --base main \
+            --json number,isCrossRepository --jq '.[] | select(.isCrossRepository | not) | .number')
+          if [ -z "$pr" ]; then
+            gh pr create --repo "$GITHUB_REPOSITORY" --head "$branch" --base main --title "$title" \
+              --body "Sources: https://hackage.haskell.org/packages/deprecated.json and the preferred version lists. Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          fi

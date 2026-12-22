@@ -12252,6 +12252,29 @@
       "everyRunFailed": false
     },
     {
+      "file": "hackage-deprecations.yml",
+      "triggers": {
+        "schedule": [
+          {
+            "cron": "57 7 * * 5"
+          }
+        ],
+        "workflow_dispatch": null
+      },
+      "permissions": {},
+      "jobs": {
+        "refresh": {
+          "permissions": {
+            "contents": "write",
+            "pull-requests": "write"
+          }
+        }
+      },
+      "runs": [],
+      "noRuns": true,
+      "everyRunFailed": false
+    },
+    {
       "file": "helm-selection.yml",
       "triggers": {
         "schedule": [

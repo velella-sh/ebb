@@ -424,6 +424,11 @@
       "run": ["node", "--test", "dist/tests/packed-alpine-branches.test.js"]
     },
     {
+      "key": "hackage-deprecations-5",
+      "epic": 2632,
+      "run": ["node", "--test", "dist/tests/packed-hackage-deprecations.test.js"]
+    },
+    {
       "key": "serverless-lifecycle-5",
       "epic": 2630,
       "run": ["node", "--test", "dist/tests/packed-serverless-lifecycle.test.js"]

@@ -1,0 +1,708 @@
+{
+  "schemaVersion": "ebb.registry.v2",
+  "ecosystem": "haskell",
+  "freshness": {
+    "maxReviewAgeDays": 90
+  },
+  "rules": [
+    {
+      "id": "haskell.hackage.aern-basics.deprecated",
+      "ecosystem": "haskell",
+      "purl": "pkg:hackage/AERN-Basics",
+      "vers": "vers:intdot/*",
+      "event": "deprecated",
+      "title": "AERN-Basics is deprecated on Hackage",
+      "summary": "Hackage marks AERN-Basics as deprecated in favour of aern2-mp, aern2-real.",
+      "severity": "medium",
+      "replacements": [
+        {
+          "purl": "pkg:hackage/aern2-mp",
+          "name": "aern2-mp",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:hackage/aern2-real",
+          "name": "aern2-real",
+          "kind": "alternative"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://hackage.haskell.org/packages/deprecated.json",
+        "checkedAt": "2026-12-22"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only the Hackage package database records package deprecation and its declared successors."
+      },
+      "sources": [
+        {
+          "title": "Hackage deprecated packages",
+          "url": "https://hackage.haskell.org/packages/deprecated.json",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261222214643id_/https://hackage.haskell.org/packages/deprecated.json",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@42",
+        "method": "imported",
+        "importer": "hackage-deprecations",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "haskell.hackage.monadcatchio-transformers.deprecated",
+      "ecosystem": "haskell",
+      "purl": "pkg:hackage/MonadCatchIO-transformers",
+      "vers": "vers:intdot/*",
+      "event": "deprecated",
+      "title": "MonadCatchIO-transformers is deprecated on Hackage",
+      "summary": "Hackage marks MonadCatchIO-transformers as deprecated in favour of exceptions.",
+      "severity": "medium",
+      "replacement": "pkg:hackage/exceptions",
+      "replacements": [
+        {
+          "purl": "pkg:hackage/exceptions",
+          "name": "exceptions",
+          "kind": "successor"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://hackage.haskell.org/packages/deprecated.json",
+        "checkedAt": "2026-12-22"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only the Hackage package database records package deprecation and its declared successors."
+      },
+      "sources": [
+        {
+          "title": "Hackage deprecated packages",
+          "url": "https://hackage.haskell.org/packages/deprecated.json",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261222214643id_/https://hackage.haskell.org/packages/deprecated.json",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@42",
+        "method": "imported",
+        "importer": "hackage-deprecations",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "haskell.hackage.control-monad-failure.deprecated",
+      "ecosystem": "haskell",
+      "purl": "pkg:hackage/control-monad-failure",
+      "vers": "vers:intdot/*",
+      "event": "deprecated",
+      "title": "control-monad-failure is deprecated on Hackage",
+      "summary": "Hackage marks control-monad-failure as deprecated and names no successor.",
+      "severity": "medium",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://hackage.haskell.org/packages/deprecated.json",
+        "checkedAt": "2026-12-22"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://hackage.haskell.org/packages/deprecated.json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only the Hackage package database records package deprecation and its declared successors."
+      },
+      "sources": [
+        {
+          "title": "Hackage deprecated packages",
+          "url": "https://hackage.haskell.org/packages/deprecated.json",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261222214643id_/https://hackage.haskell.org/packages/deprecated.json",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@42",
+        "method": "imported",
+        "importer": "hackage-deprecations",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "haskell.hackage.cryptonite.deprecated",
+      "ecosystem": "haskell",
+      "purl": "pkg:hackage/cryptonite",
+      "vers": "vers:intdot/*",
+      "event": "deprecated",
+      "title": "cryptonite is deprecated on Hackage",
+      "summary": "Hackage marks cryptonite as deprecated in favour of crypton, cryptohash-md5, cryptohash-sha1, cryptohash-sha256, cryptohash-sha512.",
+      "severity": "medium",
+      "replacements": [
+        {
+          "purl": "pkg:hackage/crypton",
+          "name": "crypton",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:hackage/cryptohash-md5",
+          "name": "cryptohash-md5",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:hackage/cryptohash-sha1",
+          "name": "cryptohash-sha1",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:hackage/cryptohash-sha256",
+          "name": "cryptohash-sha256",
+          "kind": "alternative"
+        },
+        {
+          "purl": "pkg:hackage/cryptohash-sha512",
+          "name": "cryptohash-sha512",
+          "kind": "alternative"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://hackage.haskell.org/packages/deprecated.json",
+        "checkedAt": "2026-12-22"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only the Hackage package database records package deprecation and its declared successors."
+      },
+      "sources": [
+        {
+          "title": "Hackage deprecated packages",
+          "url": "https://hackage.haskell.org/packages/deprecated.json",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261222214643id_/https://hackage.haskell.org/packages/deprecated.json",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@42",
+        "method": "imported",
+        "importer": "hackage-deprecations",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "haskell.hackage.enumerator.deprecated",
+      "ecosystem": "haskell",
+      "purl": "pkg:hackage/enumerator",
+      "vers": "vers:intdot/*",
+      "event": "deprecated",
+      "title": "enumerator is deprecated on Hackage",
+      "summary": "Hackage marks enumerator as deprecated and names no successor.",
+      "severity": "medium",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://hackage.haskell.org/packages/deprecated.json",
+        "checkedAt": "2026-12-22"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://hackage.haskell.org/packages/deprecated.json"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only the Hackage package database records package deprecation and its declared successors."
+      },
+      "sources": [
+        {
+          "title": "Hackage deprecated packages",
+          "url": "https://hackage.haskell.org/packages/deprecated.json",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261222214643id_/https://hackage.haskell.org/packages/deprecated.json",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@42",
+        "method": "imported",
+        "importer": "hackage-deprecations",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "haskell.hackage.failure.deprecated",
+      "ecosystem": "haskell",
+      "purl": "pkg:hackage/failure",
+      "vers": "vers:intdot/*",
+      "event": "deprecated",
+      "title": "failure is deprecated on Hackage",
+      "summary": "Hackage marks failure as deprecated in favour of exceptions.",
+      "severity": "medium",
+      "replacement": "pkg:hackage/exceptions",
+      "replacements": [
+        {
+          "purl": "pkg:hackage/exceptions",
+          "name": "exceptions",
+          "kind": "successor"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://hackage.haskell.org/packages/deprecated.json",
+        "checkedAt": "2026-12-22"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only the Hackage package database records package deprecation and its declared successors."
+      },
+      "sources": [
+        {
+          "title": "Hackage deprecated packages",
+          "url": "https://hackage.haskell.org/packages/deprecated.json",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261222214643id_/https://hackage.haskell.org/packages/deprecated.json",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@42",
+        "method": "imported",
+        "importer": "hackage-deprecations",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "haskell.hackage.happstack.deprecated",
+      "ecosystem": "haskell",
+      "purl": "pkg:hackage/happstack",
+      "vers": "vers:intdot/*",
+      "event": "deprecated",
+      "title": "happstack is deprecated on Hackage",
+      "summary": "Hackage marks happstack as deprecated in favour of happstack-server.",
+      "severity": "medium",
+      "replacement": "pkg:hackage/happstack-server",
+      "replacements": [
+        {
+          "purl": "pkg:hackage/happstack-server",
+          "name": "happstack-server",
+          "kind": "successor"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://hackage.haskell.org/packages/deprecated.json",
+        "checkedAt": "2026-12-22"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only the Hackage package database records package deprecation and its declared successors."
+      },
+      "sources": [
+        {
+          "title": "Hackage deprecated packages",
+          "url": "https://hackage.haskell.org/packages/deprecated.json",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261222214643id_/https://hackage.haskell.org/packages/deprecated.json",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@42",
+        "method": "imported",
+        "importer": "hackage-deprecations",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "haskell.hackage.monads-fd.deprecated",
+      "ecosystem": "haskell",
+      "purl": "pkg:hackage/monads-fd",
+      "vers": "vers:intdot/*",
+      "event": "deprecated",
+      "title": "monads-fd is deprecated on Hackage",
+      "summary": "Hackage marks monads-fd as deprecated in favour of mtl.",
+      "severity": "medium",
+      "replacement": "pkg:hackage/mtl",
+      "replacements": [
+        {
+          "purl": "pkg:hackage/mtl",
+          "name": "mtl",
+          "kind": "successor"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://hackage.haskell.org/packages/deprecated.json",
+        "checkedAt": "2026-12-22"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only the Hackage package database records package deprecation and its declared successors."
+      },
+      "sources": [
+        {
+          "title": "Hackage deprecated packages",
+          "url": "https://hackage.haskell.org/packages/deprecated.json",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261222214643id_/https://hackage.haskell.org/packages/deprecated.json",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@42",
+        "method": "imported",
+        "importer": "hackage-deprecations",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "haskell.hackage.network-bytestring.deprecated",
+      "ecosystem": "haskell",
+      "purl": "pkg:hackage/network-bytestring",
+      "vers": "vers:intdot/*",
+      "event": "deprecated",
+      "title": "network-bytestring is deprecated on Hackage",
+      "summary": "Hackage marks network-bytestring as deprecated in favour of network.",
+      "severity": "medium",
+      "replacement": "pkg:hackage/network",
+      "replacements": [
+        {
+          "purl": "pkg:hackage/network",
+          "name": "network",
+          "kind": "successor"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://hackage.haskell.org/packages/deprecated.json",
+        "checkedAt": "2026-12-22"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only the Hackage package database records package deprecation and its declared successors."
+      },
+      "sources": [
+        {
+          "title": "Hackage deprecated packages",
+          "url": "https://hackage.haskell.org/packages/deprecated.json",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261222214643id_/https://hackage.haskell.org/packages/deprecated.json",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@42",
+        "method": "imported",
+        "importer": "hackage-deprecations",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "haskell.hackage.system-fileio.deprecated",
+      "ecosystem": "haskell",
+      "purl": "pkg:hackage/system-fileio",
+      "vers": "vers:intdot/*",
+      "event": "deprecated",
+      "title": "system-fileio is deprecated on Hackage",
+      "summary": "Hackage marks system-fileio as deprecated in favour of directory.",
+      "severity": "medium",
+      "replacement": "pkg:hackage/directory",
+      "replacements": [
+        {
+          "purl": "pkg:hackage/directory",
+          "name": "directory",
+          "kind": "successor"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://hackage.haskell.org/packages/deprecated.json",
+        "checkedAt": "2026-12-22"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only the Hackage package database records package deprecation and its declared successors."
+      },
+      "sources": [
+        {
+          "title": "Hackage deprecated packages",
+          "url": "https://hackage.haskell.org/packages/deprecated.json",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261222214643id_/https://hackage.haskell.org/packages/deprecated.json",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@42",
+        "method": "imported",
+        "importer": "hackage-deprecations",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "haskell.hackage.system-filepath.deprecated",
+      "ecosystem": "haskell",
+      "purl": "pkg:hackage/system-filepath",
+      "vers": "vers:intdot/*",
+      "event": "deprecated",
+      "title": "system-filepath is deprecated on Hackage",
+      "summary": "Hackage marks system-filepath as deprecated in favour of filepath.",
+      "severity": "medium",
+      "replacement": "pkg:hackage/filepath",
+      "replacements": [
+        {
+          "purl": "pkg:hackage/filepath",
+          "name": "filepath",
+          "kind": "successor"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://hackage.haskell.org/packages/deprecated.json",
+        "checkedAt": "2026-12-22"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only the Hackage package database records package deprecation and its declared successors."
+      },
+      "sources": [
+        {
+          "title": "Hackage deprecated packages",
+          "url": "https://hackage.haskell.org/packages/deprecated.json",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261222214643id_/https://hackage.haskell.org/packages/deprecated.json",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@42",
+        "method": "imported",
+        "importer": "hackage-deprecations",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    },
+    {
+      "id": "haskell.hackage.transformers-free.deprecated",
+      "ecosystem": "haskell",
+      "purl": "pkg:hackage/transformers-free",
+      "vers": "vers:intdot/*",
+      "event": "deprecated",
+      "title": "transformers-free is deprecated on Hackage",
+      "summary": "Hackage marks transformers-free as deprecated in favour of free.",
+      "severity": "medium",
+      "replacement": "pkg:hackage/free",
+      "replacements": [
+        {
+          "purl": "pkg:hackage/free",
+          "name": "free",
+          "kind": "successor"
+        }
+      ],
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://hackage.haskell.org/packages/deprecated.json",
+        "checkedAt": "2026-12-22"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "Only the Hackage package database records package deprecation and its declared successors."
+      },
+      "sources": [
+        {
+          "title": "Hackage deprecated packages",
+          "url": "https://hackage.haskell.org/packages/deprecated.json",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://web.archive.org/web/20261222214643id_/https://hackage.haskell.org/packages/deprecated.json",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@42",
+        "method": "imported",
+        "importer": "hackage-deprecations",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@42" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed"
+    }
+  ]
+}

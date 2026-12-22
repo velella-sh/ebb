@@ -1,0 +1,117 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-22",
+  "commit": null,
+  "date": "2026-12-22",
+  "selection": {
+    "path": "tools/importers/selection/hackage-deprecations.json",
+    "digest": "a7da74530c721268861188420fcba913cc1c25dc621f0a4f845f7561563db22a"
+  },
+  "coverage": {
+    "numerator": 12,
+    "denominator": 12,
+    "growth": 12
+  },
+  "uniqueVerifiedFacts": [
+    {
+      "key": "pkg:hackage/AERN-Basics",
+      "successors": [
+        "pkg:hackage/aern2-mp",
+        "pkg:hackage/aern2-real"
+      ]
+    },
+    {
+      "key": "pkg:hackage/MonadCatchIO-transformers",
+      "successors": [
+        "pkg:hackage/exceptions"
+      ]
+    },
+    {
+      "key": "pkg:hackage/control-monad-failure",
+      "successors": []
+    },
+    {
+      "key": "pkg:hackage/cryptonite",
+      "successors": [
+        "pkg:hackage/crypton",
+        "pkg:hackage/cryptohash-md5",
+        "pkg:hackage/cryptohash-sha1",
+        "pkg:hackage/cryptohash-sha256",
+        "pkg:hackage/cryptohash-sha512"
+      ]
+    },
+    {
+      "key": "pkg:hackage/enumerator",
+      "successors": []
+    },
+    {
+      "key": "pkg:hackage/failure",
+      "successors": [
+        "pkg:hackage/exceptions"
+      ]
+    },
+    {
+      "key": "pkg:hackage/happstack",
+      "successors": [
+        "pkg:hackage/happstack-server"
+      ]
+    },
+    {
+      "key": "pkg:hackage/monads-fd",
+      "successors": [
+        "pkg:hackage/mtl"
+      ]
+    },
+    {
+      "key": "pkg:hackage/network-bytestring",
+      "successors": [
+        "pkg:hackage/network"
+      ]
+    },
+    {
+      "key": "pkg:hackage/system-fileio",
+      "successors": [
+        "pkg:hackage/directory"
+      ]
+    },
+    {
+      "key": "pkg:hackage/system-filepath",
+      "successors": [
+        "pkg:hackage/filepath"
+      ]
+    },
+    {
+      "key": "pkg:hackage/transformers-free",
+      "successors": [
+        "pkg:hackage/free"
+      ]
+    }
+  ],
+  "unresolved": [],
+  "observationsOnly": [
+    {
+      "key": "pkg:hackage/aeson",
+      "nonPreferred": 8
+    },
+    {
+      "key": "pkg:hackage/network",
+      "nonPreferred": 13
+    },
+    {
+      "key": "pkg:hackage/text",
+      "nonPreferred": 0
+    }
+  ],
+  "freshness": {
+    "accessedAt": "2026-12-22",
+    "maxAgeDays": 90
+  },
+  "precision": {
+    "basis": "recorded Hackage deprecation entries",
+    "ambiguousPromoted": 0
+  },
+  "replay": {
+    "identicalOnRepeat": true
+  },
+  "evidence": "https://web.archive.org/web/20261222214643id_/https://hackage.haskell.org/packages/deprecated.json"
+}
