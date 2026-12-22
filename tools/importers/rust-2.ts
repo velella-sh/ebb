@@ -8,7 +8,6 @@ import type { DraftRule, Importer } from "./types.js";
 
 export const CRATES_INDEX_URL = "https://index.crates.io";
 export const CARGO_YANKING_URL = "https://doc.rust-lang.org/cargo/commands/cargo-yank.html";
-export const CARGO_REGISTRY_INDEX_URL = "https://doc.rust-lang.org/cargo/reference/registry-index.html";
 
 /** The sparse-index path of a crate: `1/a`, `2/ab`, `3/a/abc`, or `ab/cd/abcd…`. */
 export function indexPath(name: string): string {

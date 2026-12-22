@@ -318,6 +318,7 @@ function publishedVersions(rule: RegistryV2Rule, captures: ReadonlyMap<string, C
       const capture = cited(url) && captures.get(url);
       if (!capture) return [];
       return cargoIndexDocument(capture.body).lines.flatMap((line) => {
+        if (!line || typeof line !== "object") return [];
         const entry = line as { name?: unknown; vers?: unknown };
         return typeof entry.name === "string" &&
           entry.name.toLowerCase() === component.name.toLowerCase() &&

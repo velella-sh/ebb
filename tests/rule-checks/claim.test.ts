@@ -255,7 +255,7 @@ test("a cargo sparse-index line proves only its own yanked version", () => {
   const url = "https://index.crates.io/by/te/bytes";
   const cargoLine = (name: string, version: string, yanked: boolean) =>
     JSON.stringify({ name, vers: version, cksum: "a".repeat(64), yanked });
-  const body = [cargoLine("bytes", "1.0.0", false), cargoLine("bytes", "2.0.0", true)].join("\n");
+  const body = [cargoLine("bytes", "1.0.0", false), cargoLine("bytes", "2.0.0", true), "null"].join("\n");
   const page = capture(url, body);
   const all = captures(page);
   const yanked = rule("pkg:cargo/bytes", "vers:cargo/2.0.0", [url], "removed");
