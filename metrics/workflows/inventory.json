@@ -6,8 +6,8 @@
   "observedAt": "2026-12-16T18:01:18.432Z",
   "since": "2026-09-17T18:01:18.432Z",
   "revision": "dd48360fadce90c9842e55b129cf9470065c72ce",
-  "workflowCount": 64,
-  "cronCount": 37,
+  "workflowCount": 65,
+  "cronCount": 38,
   "workflows": [
     {
       "file": "accuracy-bench.yml",
@@ -12279,6 +12279,29 @@
         {"conclusion":"success","created_at":"2026-12-07T22:00:14Z","event":"schedule","id":47929194063,"status":"completed"}
       ],
       "noRuns": false,
+      "everyRunFailed": false
+    },
+    {
+      "file": "hex-retirements.yml",
+      "triggers": {
+        "schedule": [
+          {
+            "cron": "17 8 * * 3"
+          }
+        ],
+        "workflow_dispatch": null
+      },
+      "permissions": {},
+      "jobs": {
+        "refresh": {
+          "permissions": {
+            "contents": "write",
+            "pull-requests": "write"
+          }
+        }
+      },
+      "runs": [],
+      "noRuns": true,
       "everyRunFailed": false
     },
     {

@@ -21,7 +21,7 @@ The result also records `snapshot` identity: `source`, `version` and `contentDig
 
 ## Layers and matching semantics
 
-A claim names one layer, canonical PURL, VERS range, status, optional scope, optional inclusive `effectiveFrom`/`effectiveTo` bounds, conditions and sources. Claims only apply when identity, version range, scope and effective date all match the query. Scope fields are constraints: a claim scoped to a repository, architecture, stream, provider, plan or exact build applies only when the normalized context supplies matching values. Upstream and distribution assertions remain visible together even when they disagree.
+A claim names one layer, canonical PURL, VERS range, status, optional scope, optional inclusive `effectiveFrom`/`effectiveTo` bounds, an optional `withdrawnOn` day, conditions and sources. A claim with `withdrawnOn` applies only when the query carries an `asOf` before that day. Claims only apply when identity, version range, scope and effective date all match the query. Scope fields are constraints: a claim scoped to a repository, architecture, stream, provider, plan or exact build applies only when the normalized context supplies matching values. Upstream and distribution assertions remain visible together even when they disagree.
 
 Managed-service and commercial claims require an active entitlement. When a scoped paid claim matches and `entitlement` is `active`, its status applies. When `entitlement` is `inactive`, the layer reports `not-covered`; when it is omitted or `unknown`, the layer reports `unknown` and never activates paid support. Availability of a paid plan alone does not establish entitlement. A paid plan does not establish that a fix is installed.
 

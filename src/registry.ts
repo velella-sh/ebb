@@ -841,7 +841,7 @@ function supportContextIssues(value: unknown, problem: Problem): void {
     if (identity) checkScope(claim.scope);
     if (claim.requiresEntitlement !== undefined && typeof claim.requiresEntitlement !== "boolean")
       fail("requiresEntitlement must be boolean");
-    for (const key of ["effectiveFrom", "effectiveTo"]) {
+    for (const key of ["effectiveFrom", "effectiveTo", "withdrawnOn"]) {
       if (claim[key] !== undefined && !isIsoDate(claim[key])) fail(`${key} must be a valid date`);
     }
     if (isIsoDate(claim.effectiveFrom) && isIsoDate(claim.effectiveTo) && claim.effectiveFrom > claim.effectiveTo)
@@ -858,6 +858,7 @@ function supportContextIssues(value: unknown, problem: Problem): void {
       "requiresEntitlement",
       "effectiveFrom",
       "effectiveTo",
+      "withdrawnOn",
       "conditions",
       "sources",
     ]);

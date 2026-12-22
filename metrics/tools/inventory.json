@@ -1377,6 +1377,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/hex-retirements.ts",
+      "callers": [
+        "tests/importers/hex-retirements.test.ts",
+        ".github/workflows/hex-retirements.yml"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/lambda-consequences.ts",
       "callers": [
         "tests/importers/lambda-consequences.test.ts",

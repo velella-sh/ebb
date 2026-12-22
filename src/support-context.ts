@@ -95,6 +95,8 @@ export interface SupportContextClaim {
   requiresEntitlement?: boolean;
   effectiveFrom?: string;
   effectiveTo?: string;
+  /** Day the publisher withdrew the claim. It then applies only to an earlier `asOf`. */
+  withdrawnOn?: string;
   conditions?: string[];
   sources: SupportContextSource[];
 }
@@ -300,7 +302,11 @@ function scopeMatches(scope: SupportContextScope | undefined, context: Normalize
   return true;
 }
 
-function dateMatches(claim: { effectiveFrom?: string; effectiveTo?: string }, asOf: string | undefined): boolean {
+function dateMatches(
+  claim: { effectiveFrom?: string; effectiveTo?: string; withdrawnOn?: string },
+  asOf: string | undefined,
+): boolean {
+  if (claim.withdrawnOn !== undefined && (asOf === undefined || asOf >= claim.withdrawnOn)) return false;
   if (asOf === undefined) return true;
   if (claim.effectiveFrom !== undefined && asOf < claim.effectiveFrom) return false;
   if (claim.effectiveTo !== undefined && asOf > claim.effectiveTo) return false;
