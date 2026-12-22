@@ -1004,6 +1004,10 @@ test("component strings must contain a non-whitespace character", () => {
     () => optimizeSupport({ ...base, components: [{ ...component, pin: "1.0.0", vers: "not-a-range" }] }),
     /VERS must start with/u,
   );
+  assert.throws(
+    () => optimizeSupport({ ...base, components: [{ ...component, vers: "vers:semver/>=garbage" }] }),
+    /Invalid semver version/u,
+  );
 });
 
 test("explicit windows reject ends that overflow four-digit UTC days", () => {

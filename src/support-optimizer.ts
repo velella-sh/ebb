@@ -8,7 +8,15 @@ import { EbbError } from "./errors.js";
 import { supportedVersions } from "./pick-version.js";
 import { normalizePurl, parsePurl, purlIdentity } from "./purl.js";
 import { SCHEMES_BY_PURL_TYPE, type RegistryV2Rule } from "./registry.js";
-import { type VersRange, formatVers, hasVersionScheme, parseVersLenient, versContains, versionScheme } from "./vers.js";
+import {
+  type VersRange,
+  formatVers,
+  hasVersionScheme,
+  parseVersLenient,
+  validateVersVersions,
+  versContains,
+  versionScheme,
+} from "./vers.js";
 
 /** One documented support window with inclusive UTC calendar-day endpoints. */
 export interface SupportOptimizerWindow {
@@ -605,6 +613,7 @@ export function optimizeSupport(options: SupportOptimizerOptions): SupportOptimi
         throw new TypeError(`Component ${purl} vers must be a non-empty string.`);
       }
       versRange = parseVersLenient(versText);
+      validateVersVersions(versRange);
     }
     let selected: string[];
     if (component.pin !== undefined) {
