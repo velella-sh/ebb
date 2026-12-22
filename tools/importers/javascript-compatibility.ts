@@ -25,11 +25,11 @@ function decode(text: string): string {
   return text
     .replace(/<[^>]+>/gu, " ")
     .replace(/&nbsp;/gu, " ")
-    .replace(/&amp;/gu, "&")
     .replace(/&gt;/gu, ">")
     .replace(/&lt;/gu, "<")
     .replace(/&#39;|&apos;/gu, "'")
     .replace(/&quot;/gu, '"')
+    .replace(/&amp;/gu, "&")
     .replace(/\s+/gu, " ")
     .trim();
 }
