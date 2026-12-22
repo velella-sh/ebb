@@ -78,6 +78,7 @@ templates intentionally repeat headings.
 - [/spec/support-optimizer/](/spec/support-optimizer/)
 - [/spec/npm-version-depth/](/spec/npm-version-depth/)
 - [/spec/pypi-yanked/](/spec/pypi-yanked/)
+- [/spec/nuget-version-history/](/spec/nuget-version-history/)
 | Original source | Disposition and destination |
 | --- | --- |
 | _templates/ai-model.md | Kept as a build template. |

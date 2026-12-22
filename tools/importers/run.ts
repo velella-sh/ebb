@@ -460,6 +460,31 @@ export async function main(argv: string[]): Promise<number> {
     });
   }
 
+  const versionHistoryPath = values.get("--nuget-version-history-state");
+  let nextNugetVersionHistoryState: import("./nuget-version-history.js").NugetVersionHistoryState | undefined;
+  if (versionHistoryPath) {
+    if (id !== "nuget-version-history")
+      throw new ImporterError("--nuget-version-history-state is only supported by nuget-version-history.");
+    const { NUGET_BOOTSTRAP_CURSOR } = await import("./nuget-catalog.js");
+    const { nugetVersionHistoryImporter, readNugetVersionHistoryStateText } = await import(
+      "./nuget-version-history.js"
+    );
+    const state: import("./nuget-version-history.js").NugetVersionHistoryState = await readFile(
+      versionHistoryPath,
+      "utf8",
+    ).then(readNugetVersionHistoryStateText, (error: NodeJS.ErrnoException) => {
+      if (error.code !== "ENOENT") throw error;
+      return { cursor: NUGET_BOOTSTRAP_CURSOR, packages: [], snapshots: [] };
+    });
+    selectionKey = createHash("sha256").update(JSON.stringify(state)).digest("hex");
+    importer = nugetVersionHistoryImporter({
+      state,
+      selected: (next) => {
+        nextNugetVersionHistoryState = next;
+      },
+    });
+  }
+
   const gateWebsite = values.get("--gate-website");
   if (gateWebsite) {
     if (id !== "kubernetes-gates") throw new ImporterError("--gate-website is only supported by kubernetes-gates.");
@@ -541,6 +566,11 @@ export async function main(argv: string[]): Promise<number> {
     const temporary = `${cursorPath}.${process.pid}.tmp`;
     await writeFile(temporary, JSON.stringify(nextNugetState) + "\n");
     await rename(temporary, cursorPath);
+  }
+  if (versionHistoryPath && nextNugetVersionHistoryState) {
+    const temporary = `${versionHistoryPath}.${process.pid}.tmp`;
+    await writeFile(temporary, JSON.stringify(nextNugetVersionHistoryState) + "\n");
+    await rename(temporary, versionHistoryPath);
   }
   return 0;
 }
