@@ -62,6 +62,7 @@ The Lifecycle Format has no version number. Producers and consumers MUST NOT ide
 | [Cargo yanked versions](https://velella.sh/ebb/spec/cargo-yanked/) | Sparse-index version withdrawal snapshots, preserved yank and unyank history and fixed-cohort coverage |
 | [NuGet version history](https://velella.sh/ebb/spec/nuget-version-history/) | Version-specific NuGet deprecations, preserved listed state and alternates, immutable revisions and fixed-cohort coverage |
 | [Ubuntu Pro and ESM tiers](https://velella.sh/ebb/spec/ubuntu-esm-depth/) | Support context by Ubuntu archive component and support plan for a fixed source package cohort |
+| [Alpine branches and repositories](https://velella.sh/ebb/spec/alpine-branches/) | Support context by Alpine branch, repository, architecture and package revision for a fixed cohort |
 
 See the [changelog](https://velella.sh/ebb/spec/changelog/) and [declaration publication issue](https://github.com/velella-sh/ebb/issues/959).
 

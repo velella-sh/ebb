@@ -1,0 +1,185 @@
+{
+  "schemaVersion": "ebb.alpine-branches.selection.v1",
+  "selectionQuery": "fixed wave-9 cohort: packages nginx, postgresql17 and redis in the main and community APK indexes of v3.21 to v3.25 and edge, for x86_64 and aarch64",
+  "cursor": {
+    "offset": 0,
+    "limit": 3,
+    "next": null
+  },
+  "capturedAt": "2026-12-22",
+  "packages": ["nginx", "postgresql17", "redis"],
+  "branches": ["3.21", "3.22", "3.23", "3.24", "3.25", "edge"],
+  "repositories": ["main", "community"],
+  "architectures": ["aarch64", "x86_64"],
+  "skippedScopes": [
+    {
+      "scope": "testing repository",
+      "reason": "Alpine publishes no support window for it."
+    },
+    {
+      "scope": "other architectures",
+      "reason": "Not part of the frozen wave-9 cohort."
+    },
+    {
+      "scope": "subpackages and packages outside this cohort",
+      "reason": "Not part of the frozen wave-9 cohort."
+    },
+    {
+      "scope": "branches before v3.21",
+      "reason": "Outside the branches that distro-packages covers."
+    }
+  ],
+  "inputs": [
+    {
+      "url": "https://alpinelinux.org/releases.json",
+      "accessedAt": "2026-12-22",
+      "sha256": "429a50a9f5ad87d505c98259eb80d843214481423024a5a526aaa8cc40d6e06e",
+      "pointer": "/release_branches"
+    },
+    {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/aarch64/APKINDEX.tar.gz",
+      "accessedAt": "2026-12-22",
+      "sha256": "bbf49b22b06c305cb9bb285306c4c7325d1cc5387a8e18def851a3a925d0a811",
+      "pointer": "P:"
+    },
+    {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/main/x86_64/APKINDEX.tar.gz",
+      "accessedAt": "2026-12-22",
+      "sha256": "239ecc395996288087bf0493beab1c2629f729a02cf3253f83d1e7dcc3873ab5",
+      "pointer": "P:"
+    },
+    {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/community/aarch64/APKINDEX.tar.gz",
+      "accessedAt": "2026-12-22",
+      "sha256": "5326abe47fbcd78c026287683e88e07f11f4bc5d3d01962a1320580649c349d4",
+      "pointer": "P:"
+    },
+    {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.21/community/x86_64/APKINDEX.tar.gz",
+      "accessedAt": "2026-12-22",
+      "sha256": "9fd6b37eeeafe01a3d1b3159f666ab0b4a7b66914537b79cb86d6c65dd8511c5",
+      "pointer": "P:"
+    },
+    {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/aarch64/APKINDEX.tar.gz",
+      "accessedAt": "2026-12-22",
+      "sha256": "07052f3563f8645da4d8d79695c74da12d180347454ca90cac50831e64d0714e",
+      "pointer": "P:"
+    },
+    {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/main/x86_64/APKINDEX.tar.gz",
+      "accessedAt": "2026-12-22",
+      "sha256": "0c3efdda05228ced95226a2901fb924c37d3699bef6e4c0b78a520f4360c9390",
+      "pointer": "P:"
+    },
+    {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/community/aarch64/APKINDEX.tar.gz",
+      "accessedAt": "2026-12-22",
+      "sha256": "d40c2ae5200a8b7bdb3aec13ba05d7d759d62f93581765b878ace5bd5b2dcc1e",
+      "pointer": "P:"
+    },
+    {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.22/community/x86_64/APKINDEX.tar.gz",
+      "accessedAt": "2026-12-22",
+      "sha256": "1da30e4cc01344d44264f52deffe38745cf54092f6de1b438eeb30025d36dd8b",
+      "pointer": "P:"
+    },
+    {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/aarch64/APKINDEX.tar.gz",
+      "accessedAt": "2026-12-22",
+      "sha256": "e5771b14530a170eb174b0d40f4687a7f04f23af77a3d0f796bc47561e072b5e",
+      "pointer": "P:"
+    },
+    {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/main/x86_64/APKINDEX.tar.gz",
+      "accessedAt": "2026-12-22",
+      "sha256": "f5d8b56c821f8284f51feaf321d4443d885619c701e03fd097b7bbea32cee9c5",
+      "pointer": "P:"
+    },
+    {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/community/aarch64/APKINDEX.tar.gz",
+      "accessedAt": "2026-12-22",
+      "sha256": "72ec763e72cfd25cca42c3fc4ae065f0407a2e7564b31464e97e70dd7696a421",
+      "pointer": "P:"
+    },
+    {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.23/community/x86_64/APKINDEX.tar.gz",
+      "accessedAt": "2026-12-22",
+      "sha256": "626f418cce52f964b841645b8fc6f399ae2d0c7de4e5468b9ebabd23ca0a2627",
+      "pointer": "P:"
+    },
+    {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/aarch64/APKINDEX.tar.gz",
+      "accessedAt": "2026-12-22",
+      "sha256": "22a928d070ebeac18dcc24b11733171d0bc86ee78708f7dc5b3544108101f823",
+      "pointer": "P:"
+    },
+    {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/main/x86_64/APKINDEX.tar.gz",
+      "accessedAt": "2026-12-22",
+      "sha256": "b9893dc07e21e3c8519e1576282453f31ed99ba00b5726a39888ac6ac57e2264",
+      "pointer": "P:"
+    },
+    {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/community/aarch64/APKINDEX.tar.gz",
+      "accessedAt": "2026-12-22",
+      "sha256": "1cf36a49c9a7513fa9c6bdb7f50f694ae2e773a82d03123eb8a0a55966b036db",
+      "pointer": "P:"
+    },
+    {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.24/community/x86_64/APKINDEX.tar.gz",
+      "accessedAt": "2026-12-22",
+      "sha256": "2297cf731cff43219a3fdeb7a133d7196c9a743254fdf95e34e259a32142e4e0",
+      "pointer": "P:"
+    },
+    {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/aarch64/APKINDEX.tar.gz",
+      "accessedAt": "2026-12-22",
+      "sha256": "eff20e566d5f3cd6bf14ffb55fd0a90f09a8fb31f15ead9181b66e3222500653",
+      "pointer": "P:"
+    },
+    {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/main/x86_64/APKINDEX.tar.gz",
+      "accessedAt": "2026-12-22",
+      "sha256": "5af97a8ef852ce073b45fa5e8d7b54502b2a691e0731523dcc3c6a0b3f7fa7f3",
+      "pointer": "P:"
+    },
+    {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/community/aarch64/APKINDEX.tar.gz",
+      "accessedAt": "2026-12-22",
+      "sha256": "30693a1844547aa72bd5731910362386b81cc74d6b3823b08475dacab9625f4a",
+      "pointer": "P:"
+    },
+    {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/community/x86_64/APKINDEX.tar.gz",
+      "accessedAt": "2026-12-22",
+      "sha256": "fe9867520bf0283dc8a6e2cd91e01c6753cf416cc8d41e455a6e7420da1b8706",
+      "pointer": "P:"
+    },
+    {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/edge/main/aarch64/APKINDEX.tar.gz",
+      "accessedAt": "2026-12-22",
+      "sha256": "82c71e66f51b3558e4dfe6c11db22c198eef0614f7e936dbdcb7b56a686415a1",
+      "pointer": "P:"
+    },
+    {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/edge/main/x86_64/APKINDEX.tar.gz",
+      "accessedAt": "2026-12-22",
+      "sha256": "8ee6c9590065bc80027e06257abaf9fab4705505d3bd79b15838489b4c78c92a",
+      "pointer": "P:"
+    },
+    {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/edge/community/aarch64/APKINDEX.tar.gz",
+      "accessedAt": "2026-12-22",
+      "sha256": "4fcc275b58ddbc4201e9fbd066b1e8d1f157cb899ff52241beaa641a3d18d3e8",
+      "pointer": "P:"
+    },
+    {
+      "url": "https://dl-cdn.alpinelinux.org/alpine/edge/community/x86_64/APKINDEX.tar.gz",
+      "accessedAt": "2026-12-22",
+      "sha256": "e70ea75759793a4cc57e4ab14cea2d41e7c35f73c08c862a3fa758428002d4d4",
+      "pointer": "P:"
+    }
+  ],
+  "digest": "d70d3bd6ea896a8ea325e0c30746941da8ac11c951fcf5766736b73236c846fa"
+}

@@ -1414,6 +1414,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/alpine-branches.ts",
+      "callers": [
+        "tests/importers/alpine-branches.test.ts",
+        ".github/workflows/alpine-branches.yml"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/android-1.ts",
       "callers": [
         "tests/importers/android-1.test.ts",
