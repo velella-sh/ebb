@@ -48,6 +48,7 @@ import {
   serializeDebianSupportDepthSelection,
   validateDebianSupportDepthSelection,
   type DebianSupportDepthInput,
+  type DebianSupportDepthSelection,
 } from "../../tools/importers/selection/debian-support-depth.js";
 import { ImporterError } from "../../tools/importers/types.js";
 
@@ -462,6 +463,71 @@ test("exception list parsing keeps line pointers, malformed rows and explicit st
         reason: "row has no support status",
       },
     ],
+  );
+});
+
+test("literal exception sources match exactly, including plus signs and dots", async () => {
+  const listUrl = debianSupportListUrl("bookworm");
+  const targets = [
+    { source: "libc++", binary: "libcxx-dev" },
+    { source: "libsoup2.4", binary: "libsoup2.4" },
+    { source: "libsoup2x4", binary: "libsoup2x4" },
+  ];
+  const madison = (binary: string, source: string) =>
+    JSON.stringify([
+      {
+        [binary]: {
+          oldstable: {
+            "1.0-1": { source, source_version: "1.0-1", architectures: ["amd64"], component: "main" },
+          },
+        },
+      },
+    ]);
+  const selection = {
+    schemaVersion: "ebb.debian-support-depth.selection.v1",
+    selectionQuery: "literal source names",
+    cursor: { offset: 0, limit: 4, next: null },
+    capturedAt: "2026-12-22",
+    inputs: [
+      {
+        kind: "exception-list",
+        suite: "bookworm",
+        url: listUrl,
+        accessedAt: "2026-12-22",
+        sha256: "a".repeat(64),
+        pointer: "/",
+      },
+      ...targets.map(({ source }) => ({
+        kind: "source-builds" as const,
+        suite: "bookworm" as const,
+        source,
+        url: debianMadisonUrl(source, "bookworm"),
+        accessedAt: "2026-12-22",
+        sha256: "b".repeat(64),
+        pointer: "/",
+      })),
+    ],
+    skippedScopes: [],
+    digest: "0".repeat(64),
+  } satisfies DebianSupportDepthSelection;
+  const responses = new Map<string, string>([[listUrl, "libc++ limited No TLS\nlibsoup2.4 limited Old client"]]);
+  for (const { source, binary } of targets)
+    responses.set(debianMadisonUrl(source, "bookworm"), madison(binary, source));
+  const analysis = await analyzeDebianSupportDepth(selection, {
+    now: new Date("2026-12-22T00:00:00Z"),
+    async fetchText(url) {
+      const body = responses.get(url);
+      if (body === undefined) throw new ImporterError(`unexpected URL ${url}`);
+      return body;
+    },
+  });
+  assert.deepEqual(
+    analysis.claims.map(({ id }) => id),
+    ["distro.debian.bookworm.libcxx-dev.limited", "distro.debian.bookworm.libsoup2.4.limited"],
+  );
+  assert.deepEqual(
+    analysis.unresolved.filter(({ kind }) => kind === "no-exception").map(({ source }) => source),
+    ["libsoup2x4"],
   );
 });
 

@@ -305,13 +305,11 @@ function exceptionRowForSource(
     ({ source: raw }) =>
       raw && (raw === source || (looksLikeDebianSupportPattern(raw) && matchesDebianSupportPattern(raw, source))),
   );
-  const supported = parsed.rows.find(
-    (row) => row.kind === "supported" && matchesDebianSupportPattern(row.source, source),
-  );
+  const matches = (row: DebianSupportRow) =>
+    row.pattern ? matchesDebianSupportPattern(row.source, source) : row.source === source;
+  const supported = parsed.rows.find((row) => row.kind === "supported" && matches(row));
   if (supported) return { row: supported, malformed };
-  const matching = parsed.rows.filter(
-    (row) => row.kind !== "supported" && matchesDebianSupportPattern(row.source, source),
-  );
+  const matching = parsed.rows.filter((row) => row.kind !== "supported" && matches(row));
   if (matching.length === 0) return { malformed };
   const first = matching[0]!;
   const conflicting = matching.some(
