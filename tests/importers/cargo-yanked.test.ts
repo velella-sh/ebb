@@ -166,6 +166,7 @@ test("index parsing keeps one record per version, normalizes case and path, and 
     line("1.0.0", true),
     JSON.stringify({ name: "other", vers: "3.0.0", cksum: "b".repeat(64), yanked: false }),
     JSON.stringify({ name: "bytes", vers: "3.0.0", yanked: false }),
+    "null",
   ].join("\n");
   const snapshot = snapshotCargoIndex("bytes", body, "2026-12-22");
   assert.deepEqual(
@@ -184,7 +185,8 @@ test("index parsing keeps one record per version, normalizes case and path, and 
   assert.match(snapshot.incomplete.join("\n"), /line 6 repeats 1\.0\.0/u);
   assert.match(snapshot.incomplete.join("\n"), /line 7 does not name bytes/u);
   assert.match(snapshot.incomplete.join("\n"), /line 8 has no SHA-256 checksum/u);
-  assert.deepEqual(cargoIndexDocument(body).lines.length, 8);
+  assert.match(snapshot.incomplete.join("\n"), /line 9 is not an object/u);
+  assert.deepEqual(cargoIndexDocument(body).lines.length, 9);
   const mixed = snapshotCargoIndex("Tokio", line("1.0.0", true).replace('"bytes"', '"tokio"'), "2026-12-22");
   assert.equal(mixed.purl, "pkg:cargo/Tokio");
   assert.equal(mixed.records[0]?.name, "tokio");
@@ -256,6 +258,22 @@ test("a missing line or a truncated response does not reverse a prior yank", () 
   assert.deepEqual(carried.snapshots[1]?.corrections.carried, ["1.0.0"]);
   assert.deepEqual(carried.snapshots[1]?.corrections.reinstated, []);
   assert.equal(carried.history.find(({ version }) => version === "1.0.0")?.yanked, true, "prior answer preserved");
+});
+
+test("a changed checksum with the same yank flag stays in the history", () => {
+  const first = snapshotCargoIndex("bytes", line("1.0.0", true, "a".repeat(64)), "2026-12-18");
+  const second = snapshotCargoIndex("bytes", line("1.0.0", true, "b".repeat(64)), "2026-12-19");
+  const { snapshots, history } = replayCargoIndexSnapshots([first, second]);
+  assert.equal(snapshots[1]?.corrections.changed.length, 1);
+  assert.deepEqual(
+    history[0]?.observations.map(({ cksum, yanked }) => [cksum, yanked]),
+    [
+      ["a".repeat(64), true],
+      ["b".repeat(64), true],
+    ],
+    "different checksums are not identical observations",
+  );
+  assert.equal(history[0]?.yanked, true);
 });
 
 test("coverage shows new unique facts, unresolved records, freshness and precision with idempotent replay", async () => {

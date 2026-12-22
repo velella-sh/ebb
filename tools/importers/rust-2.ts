@@ -97,13 +97,18 @@ export function snapshotCargoIndex(name: string, body: string, capturedAt: strin
     if (line.trim() === "") continue;
     const at = lineNumber++;
     const pointer = `/lines/${at}/yanked`;
-    let entry: { name?: unknown; vers?: unknown; cksum?: unknown; yanked?: unknown };
+    let parsed: unknown;
     try {
-      entry = JSON.parse(line) as typeof entry;
+      parsed = JSON.parse(line);
     } catch {
       incomplete.push(`line ${at + 1} is not JSON`);
       continue;
     }
+    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) {
+      incomplete.push(`line ${at + 1} is not an object`);
+      continue;
+    }
+    const entry = parsed as { name?: unknown; vers?: unknown; cksum?: unknown; yanked?: unknown };
     if (typeof entry.name !== "string" || entry.name.toLowerCase() !== normalized) {
       incomplete.push(`line ${at + 1} does not name ${name}`);
       continue;
@@ -275,7 +280,7 @@ export function replayCargoIndexSnapshots(snapshots: readonly CargoIndexSnapshot
       else if (prior.yanked !== yanked) state.set(record.version, { yanked, lastChangedAt: snapshot.capturedAt });
       const list = observations.get(record.version) ?? [];
       const last = list.at(-1);
-      if (!last || last.yanked !== yanked) {
+      if (!last || last.yanked !== yanked || last.cksum !== record.cksum) {
         list.push({ capturedAt: snapshot.capturedAt, digest: snapshot.digest, yanked, cksum: record.cksum });
         observations.set(record.version, list);
       }

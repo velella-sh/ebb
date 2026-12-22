@@ -251,6 +251,42 @@ test("Composer, Go, PyPI and RustSec flags support only the documented shapes", 
   );
 });
 
+test("a cargo sparse-index line proves only its own yanked version", () => {
+  const url = "https://index.crates.io/by/te/bytes";
+  const cargoLine = (name: string, version: string, yanked: boolean) =>
+    JSON.stringify({ name, vers: version, cksum: "a".repeat(64), yanked });
+  const body = [cargoLine("bytes", "1.0.0", false), cargoLine("bytes", "2.0.0", true)].join("\n");
+  const page = capture(url, body);
+  const all = captures(page);
+  const yanked = rule("pkg:cargo/bytes", "vers:cargo/2.0.0", [url], "removed");
+  const reference = refer(page, "/lines/1/yanked");
+  assert.deepEqual(recordedClaimPointers(url, body), ["/lines/1/yanked"]);
+  assert.equal(registryClaim(yanked, reference, all).reason, undefined);
+  assert.match(
+    registryClaim(yanked, refer(page, "/lines/0/yanked"), all).reason ?? "",
+    /does not support/,
+    "a live line proves nothing",
+  );
+  assert.match(
+    registryClaim(yanked, refer(page, "/lines/1"), all).reason ?? "",
+    /does not support/,
+    "only the yank pointer is evidence",
+  );
+  assert.match(
+    registryClaim(rule("pkg:cargo/other", "vers:cargo/2.0.0", [url], "removed"), reference, all).reason ?? "",
+    /does not support/,
+    "a line for another crate proves nothing",
+  );
+  assert.match(
+    registryClaim(rule("pkg:cargo/bytes", "vers:cargo/3.0.0", [url], "removed"), reference, all).reason ?? "",
+    /do not cover the claimed VERS range/,
+  );
+  assert.match(
+    registryClaim(rule("pkg:cargo/bytes", "vers:cargo/1.0.0|2.0.0", [url], "removed"), reference, all).reason ?? "",
+    /do not cover the claimed VERS range/,
+  );
+});
+
 test("claim pointers are discovered only in recognised registry responses", () => {
   assert.deepEqual(recordedClaimPointers("https://example.com/x", "{}"), []);
   assert.deepEqual(recordedClaimPointers(npmUrl, "{not json"), []);
