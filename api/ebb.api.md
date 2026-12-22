@@ -913,6 +913,122 @@ export interface UpcomingResult {
 }
 
 // @public
+export interface UpgradePath {
+    readonly changedComponents: readonly string[];
+    readonly objectives: readonly UpgradePathObjective[];
+    readonly stepCount: number;
+    readonly steps: readonly UpgradePathStep[];
+}
+
+// @public
+export interface UpgradePathBlocker {
+    readonly detail: string;
+    readonly pair: readonly UpgradePathSelection[];
+    readonly reason: UpgradePathBlockerReason;
+    readonly sources: readonly UpgradePathSource[];
+}
+
+// @public
+export type UpgradePathBlockerReason = "incompatible" | "missing-evidence" | "expired" | "unsupported" | "unknown-support" | "jump-restricted" | "unpublished-target" | "downgrade";
+
+// @public
+export interface UpgradePathChange {
+    readonly from: string;
+    readonly purl: string;
+    readonly to: string;
+}
+
+// @public
+export interface UpgradePathComponent {
+    readonly noSkip?: {
+        readonly segment: "major" | "minor";
+        readonly source: UpgradePathSource;
+    };
+    readonly purl: string;
+    readonly versions: readonly string[];
+    readonly windows?: Readonly<Record<string, readonly SupportOptimizerWindow[]>>;
+}
+
+// @public
+export interface UpgradePathEvidence {
+    readonly detail: string;
+    readonly source: UpgradePathSource;
+}
+
+// @public
+export type UpgradePathObjective = "shortest" | "fewest-changes";
+
+// @public
+export function upgradePaths(options: UpgradePathsOptions): UpgradePathsResult;
+
+// @public
+export interface UpgradePathSelection {
+    readonly purl: string;
+    readonly version: string;
+}
+
+// @public
+export interface UpgradePathSimultaneousChange {
+    readonly purls: readonly string[];
+    readonly source: UpgradePathSource;
+}
+
+// @public
+export interface UpgradePathsOptions {
+    readonly allowUnsupportedIntermediates?: boolean;
+    readonly asOf?: string;
+    readonly components: readonly UpgradePathComponent[];
+    readonly evidence?: EvidenceFilter;
+    readonly maxStates?: number;
+    readonly observedAt?: string;
+    readonly rules?: readonly RegistryV2Rule[];
+    readonly scope?: string;
+    readonly simultaneous?: readonly UpgradePathSimultaneousChange[];
+    readonly start: Readonly<Record<string, string>>;
+    readonly tables?: readonly CompatibilityTable[];
+    readonly target: Readonly<Record<string, string>>;
+}
+
+// @public
+export interface UpgradePathSource {
+    readonly accessedAt?: string;
+    readonly title: string;
+    readonly url: string;
+}
+
+// @public
+export interface UpgradePathsResult {
+    readonly blockers: readonly UpgradePathBlocker[];
+    readonly complete: boolean;
+    readonly paths: readonly UpgradePath[];
+    readonly query: {
+        readonly asOf: string;
+        readonly start: readonly UpgradePathSelection[];
+        readonly target: readonly UpgradePathSelection[];
+        readonly allowUnsupportedIntermediates: boolean;
+        readonly maxStates: number;
+        readonly evidence: EvidenceFilter;
+        readonly scope: string;
+        readonly observedAt: string | null;
+    };
+    readonly reason: string;
+    readonly schemaVersion: "ebb.upgrade-paths.v1";
+    readonly startSupport: readonly (UpgradePathSelection & {
+        readonly support: "supported" | "expired" | "unknown";
+    })[];
+    readonly status: "found" | "no-route" | "insufficient-evidence" | "budget-exhausted";
+    readonly visitedStates: number;
+}
+
+// @public
+export interface UpgradePathStep {
+    readonly changes: readonly UpgradePathChange[];
+    readonly evidence: readonly UpgradePathEvidence[];
+    readonly from: readonly UpgradePathSelection[];
+    readonly to: readonly UpgradePathSelection[];
+}
+
+// @public
 export interface VersionlessCheckResult {
     asOf?: string;
     candidateRuleIds?: string[];

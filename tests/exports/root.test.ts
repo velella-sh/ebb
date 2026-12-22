@@ -27,6 +27,7 @@ import {
   checkAll,
   createEbb,
   optimizeSupport,
+  upgradePaths,
   preload,
   recent,
   replacementFor,
@@ -52,6 +53,7 @@ test("root entry exports only the public functions at runtime", () => {
     "timeline",
     "toICal",
     "upcoming",
+    "upgradePaths",
   ]);
 });
 
@@ -122,6 +124,7 @@ test("root exports evaluate components and expose the public types", () => {
   assert.equal(optimized.schemaVersion, "ebb.support-optimizer.v1");
   assert.equal(optimized.best?.guaranteedDays, 812);
   assert.equal(typeof preload, "function");
+  assert.equal(typeof upgradePaths, "function");
   assert.equal(typeof recent, "function");
 
   // Compile-time assertions that result alias types stay identical to check aliases.

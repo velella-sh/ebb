@@ -15,6 +15,10 @@ The [Cargo yanked versions contract](https://velella.sh/ebb/spec/cargo-yanked/) 
 
 The [NuGet version history contract](https://velella.sh/ebb/spec/nuget-version-history/) records version-specific NuGet deprecation snapshots with listed state, reasons, messages and alternate ranges kept separate, immutable revision replay that preserves state on a missing page, and fixed-cohort coverage with unresolved records and evidence links.
 
+## 2026-12-22 · Upgrade paths
+
+The [upgrade-paths contract](https://velella.sh/ebb/spec/upgrade-paths/) adds the `ebb.upgrade-paths.v1` profile, its [JSON Schema](https://velella.sh/ebb/schemas/upgrade-paths.v1.schema.json) and `upgradePaths()` for deriving compatible forward steps between an explicit start and target, with blocking pairs and missing evidence reported separately. Existing payloads and readers are unchanged.
+
 ## 2026-12-22 · Support optimizer
 
 The [support-optimizer contract](https://velella.sh/ebb/spec/support-optimizer/) adds the `ebb.support-optimizer.v1` profile, its [JSON Schema](https://velella.sh/ebb/schemas/support-optimizer.v1.schema.json) and `optimizeSupport()` for ranking compatible version tuples by guaranteed continuous documented support, retaining unknown candidate reasons and compatibility conflicts while keeping existing `supportedVersions()`, compatibility tables and readers readable.

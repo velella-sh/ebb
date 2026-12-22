@@ -109,6 +109,23 @@ export {
   optimizeSupport,
 } from "./support-optimizer.js";
 
+export {
+  type UpgradePath,
+  type UpgradePathBlocker,
+  type UpgradePathBlockerReason,
+  type UpgradePathChange,
+  type UpgradePathComponent,
+  type UpgradePathEvidence,
+  type UpgradePathObjective,
+  type UpgradePathSelection,
+  type UpgradePathSimultaneousChange,
+  type UpgradePathSource,
+  type UpgradePathStep,
+  type UpgradePathsOptions,
+  type UpgradePathsResult,
+  upgradePaths,
+} from "./upgrade-paths.js";
+
 export type {
   ConsequenceEvent,
   ConsequenceMilestone,
