@@ -1,0 +1,75 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-22",
+  "commit": null,
+  "date": "2026-12-22",
+  "selection": {
+    "path": "tools/importers/selection/ubuntu-esm-depth.json",
+    "digest": "1f61d5f6e35d2784ed6da2b269ccb7c98291bc7102cc786b1e45e7d060e7dd90"
+  },
+  "coverage": {
+    "numerator": 8,
+    "denominator": 9,
+    "growth": 8
+  },
+  "uniqueVerifiedFacts": [
+    {
+      "key": "pkg:deb/ubuntu/nginx@jammy",
+      "component": "main",
+      "versions": 27
+    },
+    {
+      "key": "pkg:deb/ubuntu/nginx@noble",
+      "component": "main",
+      "versions": 28
+    },
+    {
+      "key": "pkg:deb/ubuntu/nginx@resolute",
+      "component": "main",
+      "versions": 20
+    },
+    {
+      "key": "pkg:deb/ubuntu/pcre3@jammy",
+      "component": "main",
+      "versions": 4
+    },
+    {
+      "key": "pkg:deb/ubuntu/pcre3@noble",
+      "component": "universe",
+      "versions": 2
+    },
+    {
+      "key": "pkg:deb/ubuntu/redis@jammy",
+      "component": "universe",
+      "versions": 6
+    },
+    {
+      "key": "pkg:deb/ubuntu/redis@noble",
+      "component": "universe",
+      "versions": 12
+    },
+    {
+      "key": "pkg:deb/ubuntu/redis@resolute",
+      "component": "universe",
+      "versions": 4
+    }
+  ],
+  "claims": 24,
+  "unresolved": [
+    {
+      "key": "pkg:deb/ubuntu/pcre3@resolute",
+      "reason": "No published build in this series."
+    }
+  ],
+  "freshness": {
+    "accessedAt": "2026-12-22",
+    "maxAgeDays": 90
+  },
+  "precision": {
+    "basis": "recorded Launchpad component_name",
+    "ambiguousPromoted": 0
+  },
+  "replay": {
+    "identicalOnRepeat": true
+  }
+}

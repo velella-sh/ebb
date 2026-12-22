@@ -26,7 +26,7 @@ function catalogTimestamp(value: string): string {
   return `${match[1]}.${(match[2] ?? "").padEnd(7, "0")}Z`;
 }
 
-async function nugetCatalogPackages(context: ImporterContext, after: string, limit = MAX_PAGES) {
+export async function nugetCatalogPackages(context: ImporterContext, after: string, limit = MAX_PAGES) {
   const cursor = catalogTimestamp(after);
   const index = await fetchJson<{ items?: CatalogEntry[] }>(context, NUGET_CATALOG_URL, { redirect: "error" });
   if (!Array.isArray(index.items)) throw new ImporterError("NuGet catalog has no page index.");

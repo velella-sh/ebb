@@ -56,8 +56,13 @@ The Lifecycle Format has no version number. Producers and consumers MUST NOT ide
 | [Database driver compatibility](https://velella.sh/ebb/spec/database-driver-compatibility/) | Additive offline joint database driver, server and runtime compatibility contract |
 | [Kubernetes compatibility](https://velella.sh/ebb/spec/kubernetes-compatibility/) | Additive offline directional Kubernetes version skew contract |
 | [Support optimizer](https://velella.sh/ebb/spec/support-optimizer/) | Additive offline ranking of compatible version tuples by guaranteed shared support |
+| [Upgrade paths](https://velella.sh/ebb/spec/upgrade-paths/) | Additive offline evidence-backed routes between two compatible version tuples |
 | [npm version depth](https://velella.sh/ebb/spec/npm-version-depth/) | Version-level npm deprecation ranges, immutable corrections and fixed-cohort coverage |
 | [PyPI yanked releases](https://velella.sh/ebb/spec/pypi-yanked/) | Complete PyPI file withdrawal snapshots, reinstatements, preserved reasons and fixed-cohort coverage |
+| [Cargo yanked versions](https://velella.sh/ebb/spec/cargo-yanked/) | Sparse-index version withdrawal snapshots, preserved yank and unyank history and fixed-cohort coverage |
+| [NuGet version history](https://velella.sh/ebb/spec/nuget-version-history/) | Version-specific NuGet deprecations, preserved listed state and alternates, immutable revisions and fixed-cohort coverage |
+| [Lambda operation blocks](https://velella.sh/ebb/spec/lambda-consequences/) | Separate Lambda deprecation, creation-block and update-block dates with revision history |
+| [Ubuntu Pro and ESM tiers](https://velella.sh/ebb/spec/ubuntu-esm-depth/) | Support context by Ubuntu archive component and support plan for a fixed source package cohort |
 
 See the [changelog](https://velella.sh/ebb/spec/changelog/) and [declaration publication issue](https://github.com/velella-sh/ebb/issues/959).
 

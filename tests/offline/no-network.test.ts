@@ -134,6 +134,16 @@ describe("offline-1: core API makes no network requests", () => {
     assert.equal(res.best?.guaranteedDays, 812);
   });
 
+  it("upgradePaths", () => {
+    const res = ebb.upgradePaths({
+      asOf: "2026-12-22",
+      components: [{ purl: "pkg:pypi/django", versions: ["5.2.7", "5.2.8"] }],
+      start: { "pkg:pypi/django": "5.2.7" },
+      target: { "pkg:pypi/django": "5.2.8" },
+    });
+    assert.equal(res.schemaVersion, "ebb.upgrade-paths.v1");
+  });
+
   it("checkAll", async () => {
     const res = await ebb.checkAll([{ purl: "pkg:npm/express", version: "4.18.2" }]);
     assert.ok(res);

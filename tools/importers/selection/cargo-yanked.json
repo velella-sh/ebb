@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "ebb.cargo-yanked.selection.v1",
+  "selectionQuery": "fixed wave-7 cohort of crates with yanked versions in the crates.io sparse index: bytes, memchr, once_cell, smallvec, tempfile, tower",
+  "cursor": {
+    "offset": 0,
+    "limit": 6,
+    "next": null
+  },
+  "capturedAt": "2026-12-22",
+  "crates": [
+    {
+      "name": "bytes",
+      "purl": "pkg:cargo/bytes"
+    },
+    {
+      "name": "memchr",
+      "purl": "pkg:cargo/memchr"
+    },
+    {
+      "name": "once_cell",
+      "purl": "pkg:cargo/once_cell"
+    },
+    {
+      "name": "smallvec",
+      "purl": "pkg:cargo/smallvec"
+    },
+    {
+      "name": "tempfile",
+      "purl": "pkg:cargo/tempfile"
+    },
+    {
+      "name": "tower",
+      "purl": "pkg:cargo/tower"
+    }
+  ],
+  "inputs": [
+    {
+      "url": "https://index.crates.io/by/te/bytes",
+      "accessedAt": "2026-12-22",
+      "sha256": "a677bda24f329319071fa6de2e6dd6f4f21e6e73f0e8d0309abfbbee9951b87d",
+      "pointer": "/lines"
+    },
+    {
+      "url": "https://index.crates.io/me/mc/memchr",
+      "accessedAt": "2026-12-22",
+      "sha256": "a6488477eb7506fcbed05b4684ef2ddf2f75d2ea8541ce3888351c5e867ec2d5",
+      "pointer": "/lines"
+    },
+    {
+      "url": "https://index.crates.io/on/ce/once_cell",
+      "accessedAt": "2026-12-22",
+      "sha256": "01e5bf656ebaac2c7502405054837f773f6ebaa24c3be59456bc5882940f0e90",
+      "pointer": "/lines"
+    },
+    {
+      "url": "https://index.crates.io/sm/al/smallvec",
+      "accessedAt": "2026-12-22",
+      "sha256": "84dfe16dab54d5b3a351b6b2c5afac7dd07d960069f80e60dd9eea4199a9dba2",
+      "pointer": "/lines"
+    },
+    {
+      "url": "https://index.crates.io/te/mp/tempfile",
+      "accessedAt": "2026-12-22",
+      "sha256": "a8524b74684766e9c100e3036719ffef0dd238302352496cc99a62eab3f6ad10",
+      "pointer": "/lines"
+    },
+    {
+      "url": "https://index.crates.io/to/we/tower",
+      "accessedAt": "2026-12-22",
+      "sha256": "3710c5a1fd167bdd696e545caa059dc69bebf57fa7b8d50738e34af479ba72cd",
+      "pointer": "/lines"
+    }
+  ],
+  "skippedScopes": [
+    {
+      "scope": "crates outside the pinned cohort",
+      "reason": "A fixed cohort keeps the denominator stable; ranking new crates is a separate selection job."
+    },
+    {
+      "scope": "yank history before the first recorded observation",
+      "reason": "The sparse index publishes only the current flag, so earlier revisions cannot be retrieved; history starts with the first recorded response."
+    },
+    {
+      "scope": "crates.io download statistics",
+      "reason": "Secondary discovery input only. Popularity is never evidence for a yank."
+    }
+  ],
+  "digest": "9d9a352b0f9a1edcce94aa3cf8ed269bbdba52f8dfd9bccc738bf87f5f352946"
+}

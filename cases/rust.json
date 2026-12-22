@@ -109,6 +109,56 @@
       "purl": "pkg:cargo/aes-ctr",
       "version": "0.99.99",
       "rules": ["rust.crate.aes-ctr.unmaintained"]
+    },
+    {
+      "purl": "pkg:cargo/bytes",
+      "version": "0.5.0",
+      "rules": ["rust.crate.bytes.yanked"]
+    },
+    {
+      "purl": "pkg:cargo/bytes",
+      "version": "0.0.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:cargo/memchr",
+      "version": "2.3.1",
+      "rules": ["rust.crate.memchr.yanked"]
+    },
+    {
+      "purl": "pkg:cargo/memchr",
+      "version": "0.1.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:cargo/once_cell",
+      "version": "0.0.1",
+      "rules": ["rust.crate.once-cell.yanked"]
+    },
+    {
+      "purl": "pkg:cargo/once_cell",
+      "version": "0.0.3",
+      "rules": []
+    },
+    {
+      "purl": "pkg:cargo/smallvec",
+      "version": "0.3.2",
+      "rules": ["rust.crate.smallvec.yanked"]
+    },
+    {
+      "purl": "pkg:cargo/smallvec",
+      "version": "0.1.0",
+      "rules": []
+    },
+    {
+      "purl": "pkg:cargo/tower",
+      "version": "0.4.9",
+      "rules": ["rust.crate.tower.yanked"]
+    },
+    {
+      "purl": "pkg:cargo/tower",
+      "version": "0.0.1",
+      "rules": []
     }
   ]
 }

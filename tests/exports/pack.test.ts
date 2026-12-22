@@ -135,6 +135,7 @@ assert.deepEqual(Object.keys(root).sort(), [
   "timeline",
   "toICal",
   "upcoming",
+  "upgradePaths",
 ]);
 assert.equal(root.check("node", "18.20.4").status, "end-of-life");
 assert.ok(root.rulesFor("pkg:npm/request").length > 0);

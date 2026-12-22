@@ -76,8 +76,13 @@ templates intentionally repeat headings.
 - [/spec/database-driver-compatibility/](/spec/database-driver-compatibility/)
 - [/spec/kubernetes-compatibility/](/spec/kubernetes-compatibility/)
 - [/spec/support-optimizer/](/spec/support-optimizer/)
+- [/spec/upgrade-paths/](/spec/upgrade-paths/)
 - [/spec/npm-version-depth/](/spec/npm-version-depth/)
 - [/spec/pypi-yanked/](/spec/pypi-yanked/)
+- [/spec/cargo-yanked/](/spec/cargo-yanked/)
+- [/spec/nuget-version-history/](/spec/nuget-version-history/)
+- [/spec/ubuntu-esm-depth/](/spec/ubuntu-esm-depth/)
+- [/spec/lambda-consequences/](/spec/lambda-consequences/)
 | Original source | Disposition and destination |
 | --- | --- |
 | _templates/ai-model.md | Kept as a build template. |

@@ -16,6 +16,8 @@ import { databaseVendorLifecycleImporter } from "./database-2.js";
 import { declaredImporter } from "./declared-drafts.js";
 import { dotnetReleasesImporter } from "./dotnet-1.js";
 import { nugetDeprecationImporter } from "./dotnet-2.js";
+import { nugetVersionHistoryImporter } from "./nuget-version-history.js";
+import { readNugetVersionHistorySelection } from "./selection/nuget-version-history.js";
 import { endoflifeDateImporter } from "./endoflife.js";
 import { githubActionsRuntimeImporter } from "./github-actions.js";
 import { goModuleDeprecationImporter } from "./go-2.js";
@@ -78,6 +80,7 @@ const npmSelection = JSON.parse(await readFile(NPM_SELECTION, "utf8")) as NpmSel
 validateSelection(npmSelection);
 const npmVersionDepthSelection = await readNpmVersionDepthSelection();
 const pypiYankedSelection = await readPypiYankedSelection();
+const nugetVersionHistorySelection = await readNugetVersionHistorySelection();
 const distroSelection = JSON.parse(
   await readFile("tools/importers/selection/distro-top.json", "utf8"),
 ) as DistroSelection;
@@ -107,6 +110,7 @@ const implementations: readonly RegisteredImporter[] = [
   databaseVendorLifecycleImporter,
   dotnetReleasesImporter,
   nugetDeprecationImporter,
+  nugetVersionHistoryImporter({ selection: nugetVersionHistorySelection }),
   endoflifeDateImporter,
   githubActionsRuntimeImporter,
   goModuleDeprecationImporter,
@@ -230,6 +234,13 @@ const policies: Record<string, Policy> = {
     freshnessDays: 30,
     requestCap: 250000,
     candidateSource: "NuGet catalog cursor and tracked registrations",
+    kind: "registry-flag",
+  },
+  "nuget-version-history": {
+    discovery: { type: "nuget", floor: NUGET_DOWNLOAD_FLOOR },
+    freshnessDays: 30,
+    requestCap: 250000,
+    candidateSource: "selection/nuget-version-history.json",
     kind: "registry-flag",
   },
   "endoflife-date": {
@@ -394,7 +405,7 @@ const policies: Record<string, Policy> = {
   "rust-2": {
     discovery: { type: "cargo" },
     freshnessDays: 90,
-    candidateSource: "pinned RustSec database and crates.io index",
+    candidateSource: "pinned RustSec database and the frozen cargo-yanked selection over the crates.io index",
     kind: "registry-flag",
   },
   rustsec: {

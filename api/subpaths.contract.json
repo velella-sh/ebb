@@ -143,7 +143,8 @@
       "supportedVersions": true,
       "timeline": true,
       "toICal": true,
-      "upcoming": true
+      "upcoming": true,
+      "upgradePaths": true
     },
     "./api": {
       "DEFAULT_STATIC_API_BASE_URL": true,
@@ -1018,7 +1019,8 @@
       "supportedVersions": true,
       "timeline": true,
       "toICal": true,
-      "upcoming": true
+      "upcoming": true,
+      "upgradePaths": true
     },
     "./index-build": {
       "buildProductPurlIndex": true,
@@ -1437,6 +1439,9 @@
       "addMonths": true,
       "parseWithinWindow": true,
       "upcoming": true
+    },
+    "./upgrade-paths": {
+      "upgradePaths": true
     },
     "./validate/cli": {
       "runValidate": true

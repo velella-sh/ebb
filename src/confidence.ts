@@ -48,6 +48,7 @@ export function gateConfidence(rule: ConfidenceInput): RuleConfidence | undefine
   if (!tool) return undefined;
   const authorityForRun =
     tool === gateVersion ||
+    tool === "ebb-gates@38" ||
     tool === "ebb-gates@37" ||
     tool === "ebb-gates@36" ||
     tool === "ebb-gates@35" ||

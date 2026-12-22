@@ -4,7 +4,7 @@ import type { DraftRule, Importer } from "./types.js";
 
 export const LAMBDA_RUNTIMES_URL = "https://docs.aws.amazon.com/lambda/latest/dg/lambda-runtimes.html";
 const SOURCE = { title: "AWS Lambda runtimes", url: LAMBDA_RUNTIMES_URL };
-const LAMBDA_SUPPORT_POLICY_URL = "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html";
+export const LAMBDA_SUPPORT_POLICY_URL = "https://docs.aws.amazon.com/lambda/latest/dg/runtime-support-policy.html";
 const POLICY = { title: "AWS Lambda runtime support policy", url: LAMBDA_SUPPORT_POLICY_URL };
 
 const MONTHS: Record<string, string> = {
@@ -44,6 +44,10 @@ export interface RuntimeRow {
   deprecation?: string;
   /** Raw deprecation cell text, for notes when it is not a date. */
   deprecationText: string;
+  creationBlock?: string;
+  creationBlockText: string;
+  updateBlock?: string;
+  updateBlockText: string;
 }
 
 function cellText(html: string): string {
@@ -80,7 +84,7 @@ export function sectionAfterHeading(html: string, headingId: string): string | u
   return next === -1 ? body : body.slice(0, next);
 }
 
-function firstTable(html: string): string | undefined {
+export function firstTable(html: string): string | undefined {
   const open = html.search(/<table\b/i);
   if (open === -1) return undefined;
   const close = html.indexOf("</table>", open);
@@ -101,21 +105,36 @@ function codeIn(cellHtml: string): string | undefined {
   return match ? match[1]!.trim() : undefined;
 }
 
-/**
- * Parse a Lambda runtimes table (supported or deprecated). Column 0 is the display name, column 1
- * the identifier (`<code>`), column 3 the deprecation date when present.
- */
+/** Parse a Lambda runtimes table (supported or deprecated), locating each column by its header. */
 export function parseRuntimeTable(tableHtml: string): RuntimeRow[] {
+  const [header = "", ...body] = rowsOf(tableHtml);
+  const titles = cellsOf(header).map((cell) => cellText(cell).toLowerCase());
+  const column = (title: string) => titles.indexOf(title);
+  const idAt = column("identifier");
+  if (idAt === -1) return [];
   const rows: RuntimeRow[] = [];
-  for (const row of rowsOf(tableHtml).slice(1)) {
+  for (const row of body) {
     const cells = cellsOf(row);
-    if (cells.length < 2) continue;
-    const identifier = codeIn(cells[1]!);
+    const identifier = codeIn(cells[idAt] ?? "");
     if (!identifier || !IDENTIFIER.test(identifier) || identifier === "$LATEST") continue;
-    const name = cellText(cells[0]!) || identifier;
-    const deprecationText = cells[3] !== undefined ? cellText(cells[3]) : "";
-    const deprecation = deprecationText ? parseAwsDate(deprecationText) : undefined;
-    rows.push({ name, identifier, deprecationText, ...(deprecation !== undefined ? { deprecation } : {}) });
+    const name = cellText(cells[column("name")] ?? "") || identifier;
+    const text = (title: string) => cellText(cells[column(title)] ?? "");
+    const deprecationText = text("deprecation date");
+    const creationBlockText = text("block function create");
+    const updateBlockText = text("block function update");
+    const deprecation = parseAwsDate(deprecationText);
+    const creationBlock = parseAwsDate(creationBlockText);
+    const updateBlock = parseAwsDate(updateBlockText);
+    rows.push({
+      name,
+      identifier,
+      deprecationText,
+      creationBlockText,
+      updateBlockText,
+      ...(deprecation !== undefined ? { deprecation } : {}),
+      ...(creationBlock !== undefined ? { creationBlock } : {}),
+      ...(updateBlock !== undefined ? { updateBlock } : {}),
+    });
   }
   return rows;
 }

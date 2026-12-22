@@ -10,6 +10,7 @@ import { packageMetadataUrl, registryUrl } from "../../importers/npm.js";
 import { abandonmentOf, PACKAGIST_LIST_URL } from "../../importers/packagist-list.js";
 import { isPypiYanked, pypiArtifactVersion, pypiSimpleVersions, pypiYankMarker } from "../../importers/pypi-http.js";
 import { simpleUrl } from "../../importers/pypi.js";
+import { cargoIndexDocument, cargoIndexUrl, isCanonicalCargoVersion } from "../../importers/rust-2.js";
 import { rustSecUnmaintained, rustSecUrl } from "../../importers/rustsec.js";
 import { milestones } from "../../rules/lifecycle-declaration.js";
 import type { RuleKind } from "../gates.js";
@@ -45,6 +46,7 @@ function provider(url: string) {
     )
       return "composer";
     if (source.hostname === "proxy.golang.org" && source.pathname.endsWith(".mod")) return "golang";
+    if (source.hostname === "index.crates.io") return "cargo";
     if (source.hostname === "api.osv.dev" && /^\/v1\/vulns\/RUSTSEC-/.test(source.pathname)) return "cargo";
     if (source.hostname === "repo1.maven.org" && source.pathname.endsWith(".pom")) return "maven";
   } catch {
@@ -62,6 +64,7 @@ export function claimDocument(url: string, body: string): unknown {
   if (provider(url) === "golang")
     return { module: moduleInfo(body), retractions: goRetractionsVers(parseGoRetractions(body)) };
   if (provider(url) === "maven") return { project: { distributionManagement: { relocation: relocationOf(body) } } };
+  if (provider(url) === "cargo" && new URL(url).hostname === "index.crates.io") return cargoIndexDocument(body);
   return JSON.parse(body);
 }
 
@@ -232,6 +235,16 @@ function readFlag(rule: RegistryV2Rule, url: string, pointer: string, document: 
         rustSecUnmaintained(document as Parameters<typeof rustSecUnmaintained>[0], value, name)
       )
         return "all";
+      if (source.hostname === "index.crates.io" && url === cargoIndexUrl(name)) {
+        const match = /^\/lines\/(\d+)\/yanked$/u.exec(pointer);
+        if (!match || rule.event !== "removed" || value !== true) return;
+        const line = json(document, `/lines/${match[1]}`) as
+          | { name?: unknown; vers?: unknown; yanked?: unknown }
+          | undefined;
+        if (!line || typeof line.name !== "string" || line.name.toLowerCase() !== name.toLowerCase()) return;
+        if (typeof line.vers !== "string" || line.yanked !== true || !isCanonicalCargoVersion(line.vers)) return;
+        return [line.vers];
+      }
       return;
     }
     case "maven": {
@@ -299,6 +312,21 @@ function publishedVersions(rule: RegistryV2Rule, captures: ReadonlyMap<string, C
       const url = simpleUrl(pkg);
       const capture = cited(url) && captures.get(url);
       return capture ? pypiSimpleVersions(capture.body, pkg) : [];
+    }
+    case "cargo": {
+      const url = cargoIndexUrl(component.name);
+      const capture = cited(url) && captures.get(url);
+      if (!capture) return [];
+      return cargoIndexDocument(capture.body).lines.flatMap((line) => {
+        if (!line || typeof line !== "object") return [];
+        const entry = line as { name?: unknown; vers?: unknown };
+        return typeof entry.name === "string" &&
+          entry.name.toLowerCase() === component.name.toLowerCase() &&
+          typeof entry.vers === "string" &&
+          isCanonicalCargoVersion(entry.vers)
+          ? [entry.vers]
+          : [];
+      });
     }
     default:
       return [];
@@ -387,6 +415,7 @@ export function recordedClaimPointers(url: string, body: string): string[] {
       ["deprecated", "deprecation", "abandoned", "relocation"].includes(key) ||
       (registry === "golang" && path === "/retractions") ||
       (registry === "cargo" && path === "/id") ||
+      (registry === "cargo" && /^\/lines\/\d+\/yanked$/u.test(path)) ||
       path === "/project-status/status" ||
       (registry === "pypi" && /^\/files\/\d+\/yanked$/u.test(path)) ||
       (path.startsWith("/info/classifiers/") && value === "Development Status :: 7 - Inactive")

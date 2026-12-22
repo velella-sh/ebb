@@ -7,6 +7,26 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-22 · Lambda operation blocks
+
+The [Lambda operation blocks contract](https://velella.sh/ebb/spec/lambda-consequences/) adds creation-block and update-block milestones to deprecated Lambda runtime rules. Existing fields and rule IDs are unchanged.
+
+## 2026-12-22 · Ubuntu Pro and ESM tiers
+
+The [Ubuntu Pro and ESM tiers contract](https://velella.sh/ebb/spec/ubuntu-esm-depth/) adds component-scoped support context claims for standard, ESM Infra, ESM Apps and Legacy terms over a fixed Ubuntu source package cohort. Existing payloads and readers are unchanged.
+
+## 2026-12-22 · Cargo yanked versions
+
+The [Cargo yanked versions contract](https://velella.sh/ebb/spec/cargo-yanked/) records sparse-index version withdrawal snapshots, preserved yank and unyank history with index revisions and fixed-cohort coverage with evidence links.
+
+## 2026-12-22 · NuGet version history
+
+The [NuGet version history contract](https://velella.sh/ebb/spec/nuget-version-history/) records version-specific NuGet deprecation snapshots with listed state, reasons, messages and alternate ranges kept separate, immutable revision replay that preserves state on a missing page, and fixed-cohort coverage with unresolved records and evidence links.
+
+## 2026-12-22 · Upgrade paths
+
+The [upgrade-paths contract](https://velella.sh/ebb/spec/upgrade-paths/) adds the `ebb.upgrade-paths.v1` profile, its [JSON Schema](https://velella.sh/ebb/schemas/upgrade-paths.v1.schema.json) and `upgradePaths()` for deriving compatible forward steps between an explicit start and target, with blocking pairs and missing evidence reported separately. Existing payloads and readers are unchanged.
+
 ## 2026-12-22 · Support optimizer
 
 The [support-optimizer contract](https://velella.sh/ebb/spec/support-optimizer/) adds the `ebb.support-optimizer.v1` profile, its [JSON Schema](https://velella.sh/ebb/schemas/support-optimizer.v1.schema.json) and `optimizeSupport()` for ranking compatible version tuples by guaranteed continuous documented support, retaining unknown candidate reasons and compatibility conflicts while keeping existing `supportedVersions()`, compatibility tables and readers readable.
