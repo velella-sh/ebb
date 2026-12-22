@@ -9099,6 +9099,1495 @@
         "effectiveTo": "2041-04-30"
       },
       {
+        "id": "distro.debian.bookworm.dnsdist.ended-2025-10-01",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/dnsdist",
+        "vers": "vers:deb/<=1.7.3-2",
+        "status": "end-of-life",
+        "scope": {
+          "distribution": "debian",
+          "release": "bookworm"
+        },
+        "effectiveFrom": "2025-10-01",
+        "conditions": [
+          "Debian bookworm security support for dnsdist ended on 2025-10-01 at version 1.7.3-2. Details: No security support upstream and backports not feasible, only for use on private and trusted network"
+        ],
+        "sources": [
+          {
+            "title": "Debian bookworm security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/18"
+          },
+          {
+            "title": "Debian madison metadata for dnsdist in bookworm",
+            "url": "https://api.ftp-master.debian.org/madison?package=dnsdist&s=bookworm&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/dnsdist/oldstable/1.7.3-2"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bookworm.dnsdist.supported-before-2025-10-01",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/dnsdist",
+        "vers": "vers:deb/<=1.7.3-2",
+        "status": "supported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bookworm"
+        },
+        "effectiveTo": "2025-09-30",
+        "conditions": [
+          "Debian bookworm security support for dnsdist covers versions up to 1.7.3-2 through 2025-09-30. Details: No security support upstream and backports not feasible, only for use on private and trusted network"
+        ],
+        "sources": [
+          {
+            "title": "Debian bookworm security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/18"
+          },
+          {
+            "title": "Debian madison metadata for dnsdist in bookworm",
+            "url": "https://api.ftp-master.debian.org/madison?package=dnsdist&s=bookworm&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/dnsdist/oldstable/1.7.3-2"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bookworm.dnsdist.unsupported-after-last-supported",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/dnsdist",
+        "vers": "vers:deb/>1.7.3-2",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bookworm"
+        },
+        "conditions": [
+          "Debian bookworm lists dnsdist as non-supported after last supported version 1.7.3-2 (support ended 2025-10-01). Details: No security support upstream and backports not feasible, only for use on private and trusted network"
+        ],
+        "sources": [
+          {
+            "title": "Debian bookworm security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/18"
+          },
+          {
+            "title": "Debian madison metadata for dnsdist in bookworm",
+            "url": "https://api.ftp-master.debian.org/madison?package=dnsdist&s=bookworm&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/dnsdist/oldstable/1.7.3-2"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bookworm.librust-openssl-dev.limited",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/librust-openssl-dev",
+        "vers": "vers:deb/*",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bookworm"
+        },
+        "conditions": [
+          "Debian bookworm security support for rust.* is limited: See https://www.debian.org/releases/bookworm/amd64/release-notes/ch-information.en.html#golang-static-linking"
+        ],
+        "sources": [
+          {
+            "title": "Debian bookworm security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/51"
+          },
+          {
+            "title": "Debian madison metadata for rust-openssl in bookworm",
+            "url": "https://api.ftp-master.debian.org/madison?package=rust-openssl&s=bookworm&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/librust-openssl-dev/oldstable/0.10.45-1"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bookworm.php-horde-core.ended-2025-03-22",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/php-horde-core",
+        "vers": "vers:deb/<=0",
+        "status": "end-of-life",
+        "scope": {
+          "distribution": "debian",
+          "release": "bookworm"
+        },
+        "effectiveFrom": "2025-03-22",
+        "conditions": [
+          "Debian bookworm security support for php-horde.* ended on 2025-03-22 at version 0. Details: https://lists.debian.org/debian-lts/2025/03/msg00012.html; incompatible with PHP8"
+        ],
+        "sources": [
+          {
+            "title": "Debian bookworm security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/45"
+          },
+          {
+            "title": "Debian madison metadata for php-horde-core in bookworm",
+            "url": "https://api.ftp-master.debian.org/madison?package=php-horde-core&s=bookworm&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/php-horde-core/oldstable/2.31.18+debian0-2"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bookworm.php-horde-core.supported-before-2025-03-22",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/php-horde-core",
+        "vers": "vers:deb/<=0",
+        "status": "supported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bookworm"
+        },
+        "effectiveTo": "2025-03-21",
+        "conditions": [
+          "Debian bookworm security support for php-horde.* covers versions up to 0 through 2025-03-21. Details: https://lists.debian.org/debian-lts/2025/03/msg00012.html; incompatible with PHP8"
+        ],
+        "sources": [
+          {
+            "title": "Debian bookworm security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/45"
+          },
+          {
+            "title": "Debian madison metadata for php-horde-core in bookworm",
+            "url": "https://api.ftp-master.debian.org/madison?package=php-horde-core&s=bookworm&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/php-horde-core/oldstable/2.31.18+debian0-2"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bookworm.php-horde-core.unsupported-after-last-supported",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/php-horde-core",
+        "vers": "vers:deb/>0",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bookworm"
+        },
+        "conditions": [
+          "Debian bookworm lists php-horde.* as non-supported after last supported version 0 (support ended 2025-03-22). Details: https://lists.debian.org/debian-lts/2025/03/msg00012.html; incompatible with PHP8"
+        ],
+        "sources": [
+          {
+            "title": "Debian bookworm security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/45"
+          },
+          {
+            "title": "Debian madison metadata for php-horde-core in bookworm",
+            "url": "https://api.ftp-master.debian.org/madison?package=php-horde-core&s=bookworm&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/php-horde-core/oldstable/2.31.18+debian0-2"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.chromium-common.ended-2024-01-23",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/chromium-common",
+        "vers": "vers:deb/<=120.0.6099.224-1~deb11u1",
+        "status": "end-of-life",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "effectiveFrom": "2024-01-23",
+        "conditions": [
+          "Debian bullseye security support for chromium ended on 2024-01-23 at version 120.0.6099.224-1~deb11u1. Details: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1061268"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-common/oldoldstable/120.0.6099.224-1~0deb11u1"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.chromium-common.supported-before-2024-01-23",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/chromium-common",
+        "vers": "vers:deb/<=120.0.6099.224-1~deb11u1",
+        "status": "supported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "effectiveTo": "2024-01-22",
+        "conditions": [
+          "Debian bullseye security support for chromium covers versions up to 120.0.6099.224-1~deb11u1 through 2024-01-22. Details: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1061268"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-common/oldoldstable/120.0.6099.224-1~0deb11u1"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.chromium-common.unsupported-after-last-supported",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/chromium-common",
+        "vers": "vers:deb/>120.0.6099.224-1~deb11u1",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye lists chromium as non-supported after last supported version 120.0.6099.224-1~deb11u1 (support ended 2024-01-23). Details: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1061268"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-common/oldoldstable/120.0.6099.224-1~0deb11u1"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.chromium-driver.ended-2024-01-23",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/chromium-driver",
+        "vers": "vers:deb/<=120.0.6099.224-1~deb11u1",
+        "status": "end-of-life",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "effectiveFrom": "2024-01-23",
+        "conditions": [
+          "Debian bullseye security support for chromium ended on 2024-01-23 at version 120.0.6099.224-1~deb11u1. Details: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1061268"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-driver/oldoldstable/120.0.6099.224-1~0deb11u1"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.chromium-driver.supported-before-2024-01-23",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/chromium-driver",
+        "vers": "vers:deb/<=120.0.6099.224-1~deb11u1",
+        "status": "supported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "effectiveTo": "2024-01-22",
+        "conditions": [
+          "Debian bullseye security support for chromium covers versions up to 120.0.6099.224-1~deb11u1 through 2024-01-22. Details: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1061268"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-driver/oldoldstable/120.0.6099.224-1~0deb11u1"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.chromium-driver.unsupported-after-last-supported",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/chromium-driver",
+        "vers": "vers:deb/>120.0.6099.224-1~deb11u1",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye lists chromium as non-supported after last supported version 120.0.6099.224-1~deb11u1 (support ended 2024-01-23). Details: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1061268"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-driver/oldoldstable/120.0.6099.224-1~0deb11u1"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.chromium-l10n.ended-2024-01-23",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/chromium-l10n",
+        "vers": "vers:deb/<=120.0.6099.224-1~deb11u1",
+        "status": "end-of-life",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "effectiveFrom": "2024-01-23",
+        "conditions": [
+          "Debian bullseye security support for chromium ended on 2024-01-23 at version 120.0.6099.224-1~deb11u1. Details: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1061268"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-l10n/oldoldstable/120.0.6099.224-1~0deb11u1"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.chromium-l10n.supported-before-2024-01-23",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/chromium-l10n",
+        "vers": "vers:deb/<=120.0.6099.224-1~deb11u1",
+        "status": "supported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "effectiveTo": "2024-01-22",
+        "conditions": [
+          "Debian bullseye security support for chromium covers versions up to 120.0.6099.224-1~deb11u1 through 2024-01-22. Details: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1061268"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-l10n/oldoldstable/120.0.6099.224-1~0deb11u1"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.chromium-l10n.unsupported-after-last-supported",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/chromium-l10n",
+        "vers": "vers:deb/>120.0.6099.224-1~deb11u1",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye lists chromium as non-supported after last supported version 120.0.6099.224-1~deb11u1 (support ended 2024-01-23). Details: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1061268"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-l10n/oldoldstable/120.0.6099.224-1~0deb11u1"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.chromium-sandbox.ended-2024-01-23",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/chromium-sandbox",
+        "vers": "vers:deb/<=120.0.6099.224-1~deb11u1",
+        "status": "end-of-life",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "effectiveFrom": "2024-01-23",
+        "conditions": [
+          "Debian bullseye security support for chromium ended on 2024-01-23 at version 120.0.6099.224-1~deb11u1. Details: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1061268"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-sandbox/oldoldstable/120.0.6099.224-1~0deb11u1"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.chromium-sandbox.supported-before-2024-01-23",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/chromium-sandbox",
+        "vers": "vers:deb/<=120.0.6099.224-1~deb11u1",
+        "status": "supported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "effectiveTo": "2024-01-22",
+        "conditions": [
+          "Debian bullseye security support for chromium covers versions up to 120.0.6099.224-1~deb11u1 through 2024-01-22. Details: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1061268"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-sandbox/oldoldstable/120.0.6099.224-1~0deb11u1"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.chromium-sandbox.unsupported-after-last-supported",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/chromium-sandbox",
+        "vers": "vers:deb/>120.0.6099.224-1~deb11u1",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye lists chromium as non-supported after last supported version 120.0.6099.224-1~deb11u1 (support ended 2024-01-23). Details: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1061268"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-sandbox/oldoldstable/120.0.6099.224-1~0deb11u1"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.chromium-shell.ended-2024-01-23",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/chromium-shell",
+        "vers": "vers:deb/<=120.0.6099.224-1~deb11u1",
+        "status": "end-of-life",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "effectiveFrom": "2024-01-23",
+        "conditions": [
+          "Debian bullseye security support for chromium ended on 2024-01-23 at version 120.0.6099.224-1~deb11u1. Details: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1061268"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-shell/oldoldstable/120.0.6099.224-1~0deb11u1"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.chromium-shell.supported-before-2024-01-23",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/chromium-shell",
+        "vers": "vers:deb/<=120.0.6099.224-1~deb11u1",
+        "status": "supported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "effectiveTo": "2024-01-22",
+        "conditions": [
+          "Debian bullseye security support for chromium covers versions up to 120.0.6099.224-1~deb11u1 through 2024-01-22. Details: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1061268"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-shell/oldoldstable/120.0.6099.224-1~0deb11u1"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.chromium-shell.unsupported-after-last-supported",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/chromium-shell",
+        "vers": "vers:deb/>120.0.6099.224-1~deb11u1",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye lists chromium as non-supported after last supported version 120.0.6099.224-1~deb11u1 (support ended 2024-01-23). Details: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1061268"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-shell/oldoldstable/120.0.6099.224-1~0deb11u1"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.chromium.ended-2024-01-23",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/chromium",
+        "vers": "vers:deb/<=120.0.6099.224-1~deb11u1",
+        "status": "end-of-life",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "effectiveFrom": "2024-01-23",
+        "conditions": [
+          "Debian bullseye security support for chromium ended on 2024-01-23 at version 120.0.6099.224-1~deb11u1. Details: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1061268"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium/oldoldstable/120.0.6099.224-1~0deb11u1"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.chromium.supported-before-2024-01-23",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/chromium",
+        "vers": "vers:deb/<=120.0.6099.224-1~deb11u1",
+        "status": "supported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "effectiveTo": "2024-01-22",
+        "conditions": [
+          "Debian bullseye security support for chromium covers versions up to 120.0.6099.224-1~deb11u1 through 2024-01-22. Details: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1061268"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium/oldoldstable/120.0.6099.224-1~0deb11u1"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.chromium.unsupported-after-last-supported",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/chromium",
+        "vers": "vers:deb/>120.0.6099.224-1~deb11u1",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye lists chromium as non-supported after last supported version 120.0.6099.224-1~deb11u1 (support ended 2024-01-23). Details: https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1061268"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium/oldoldstable/120.0.6099.224-1~0deb11u1"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.ctdb.limited",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/ctdb",
+        "vers": "vers:deb/*",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye security support for samba is limited: Only non-AD Domain Controller use cases are supported. See https://lists.debian.org/debian-security-announce/2023/msg00169.html"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/ctdb/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.dnsdist.ended-2025-10-01",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/dnsdist",
+        "vers": "vers:deb/<=1.5.1-3",
+        "status": "end-of-life",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "effectiveFrom": "2025-10-01",
+        "conditions": [
+          "Debian bullseye security support for dnsdist ended on 2025-10-01 at version 1.5.1-3. Details: No security support upstream and backports not feasible, only for use on private and trusted network"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/20"
+          },
+          {
+            "title": "Debian madison metadata for dnsdist in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=dnsdist&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/dnsdist/oldoldstable/1.5.1-3"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.dnsdist.supported-before-2025-10-01",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/dnsdist",
+        "vers": "vers:deb/<=1.5.1-3",
+        "status": "supported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "effectiveTo": "2025-09-30",
+        "conditions": [
+          "Debian bullseye security support for dnsdist covers versions up to 1.5.1-3 through 2025-09-30. Details: No security support upstream and backports not feasible, only for use on private and trusted network"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/20"
+          },
+          {
+            "title": "Debian madison metadata for dnsdist in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=dnsdist&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/dnsdist/oldoldstable/1.5.1-3"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.dnsdist.unsupported-after-last-supported",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/dnsdist",
+        "vers": "vers:deb/>1.5.1-3",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye lists dnsdist as non-supported after last supported version 1.5.1-3 (support ended 2025-10-01). Details: No security support upstream and backports not feasible, only for use on private and trusted network"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/20"
+          },
+          {
+            "title": "Debian madison metadata for dnsdist in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=dnsdist&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/dnsdist/oldoldstable/1.5.1-3"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.libnss-winbind.limited",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/libnss-winbind",
+        "vers": "vers:deb/*",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye security support for samba is limited: Only non-AD Domain Controller use cases are supported. See https://lists.debian.org/debian-security-announce/2023/msg00169.html"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/libnss-winbind/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.libpam-winbind.limited",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/libpam-winbind",
+        "vers": "vers:deb/*",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye security support for samba is limited: Only non-AD Domain Controller use cases are supported. See https://lists.debian.org/debian-security-announce/2023/msg00169.html"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/libpam-winbind/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.libsmbclient-dev.limited",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/libsmbclient-dev",
+        "vers": "vers:deb/*",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye security support for samba is limited: Only non-AD Domain Controller use cases are supported. See https://lists.debian.org/debian-security-announce/2023/msg00169.html"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/libsmbclient-dev/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.libsmbclient.limited",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/libsmbclient",
+        "vers": "vers:deb/*",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye security support for samba is limited: Only non-AD Domain Controller use cases are supported. See https://lists.debian.org/debian-security-announce/2023/msg00169.html"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/libsmbclient/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.libwbclient-dev.limited",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/libwbclient-dev",
+        "vers": "vers:deb/*",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye security support for samba is limited: Only non-AD Domain Controller use cases are supported. See https://lists.debian.org/debian-security-announce/2023/msg00169.html"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/libwbclient-dev/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.libwbclient0.limited",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/libwbclient0",
+        "vers": "vers:deb/*",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye security support for samba is limited: Only non-AD Domain Controller use cases are supported. See https://lists.debian.org/debian-security-announce/2023/msg00169.html"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/libwbclient0/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.python3-samba.limited",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/python3-samba",
+        "vers": "vers:deb/*",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye security support for samba is limited: Only non-AD Domain Controller use cases are supported. See https://lists.debian.org/debian-security-announce/2023/msg00169.html"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/python3-samba/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.registry-tools.limited",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/registry-tools",
+        "vers": "vers:deb/*",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye security support for samba is limited: Only non-AD Domain Controller use cases are supported. See https://lists.debian.org/debian-security-announce/2023/msg00169.html"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/registry-tools/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.samba-common-bin.limited",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/samba-common-bin",
+        "vers": "vers:deb/*",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye security support for samba is limited: Only non-AD Domain Controller use cases are supported. See https://lists.debian.org/debian-security-announce/2023/msg00169.html"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/samba-common-bin/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.samba-common.limited",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/samba-common",
+        "vers": "vers:deb/*",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye security support for samba is limited: Only non-AD Domain Controller use cases are supported. See https://lists.debian.org/debian-security-announce/2023/msg00169.html"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/samba-common/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.samba-dev.limited",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/samba-dev",
+        "vers": "vers:deb/*",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye security support for samba is limited: Only non-AD Domain Controller use cases are supported. See https://lists.debian.org/debian-security-announce/2023/msg00169.html"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/samba-dev/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.samba-dsdb-modules.limited",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/samba-dsdb-modules",
+        "vers": "vers:deb/*",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye security support for samba is limited: Only non-AD Domain Controller use cases are supported. See https://lists.debian.org/debian-security-announce/2023/msg00169.html"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/samba-dsdb-modules/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.samba-libs.limited",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/samba-libs",
+        "vers": "vers:deb/*",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye security support for samba is limited: Only non-AD Domain Controller use cases are supported. See https://lists.debian.org/debian-security-announce/2023/msg00169.html"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/samba-libs/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.samba-testsuite.limited",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/samba-testsuite",
+        "vers": "vers:deb/*",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye security support for samba is limited: Only non-AD Domain Controller use cases are supported. See https://lists.debian.org/debian-security-announce/2023/msg00169.html"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/samba-testsuite/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.samba-vfs-modules.limited",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/samba-vfs-modules",
+        "vers": "vers:deb/*",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye security support for samba is limited: Only non-AD Domain Controller use cases are supported. See https://lists.debian.org/debian-security-announce/2023/msg00169.html"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/samba-vfs-modules/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.samba.limited",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/samba",
+        "vers": "vers:deb/*",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye security support for samba is limited: Only non-AD Domain Controller use cases are supported. See https://lists.debian.org/debian-security-announce/2023/msg00169.html"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/samba/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.smbclient.limited",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/smbclient",
+        "vers": "vers:deb/*",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye security support for samba is limited: Only non-AD Domain Controller use cases are supported. See https://lists.debian.org/debian-security-announce/2023/msg00169.html"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/smbclient/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.bullseye.winbind.limited",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/winbind",
+        "vers": "vers:deb/*",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "bullseye"
+        },
+        "conditions": [
+          "Debian bullseye security support for samba is limited: Only non-AD Domain Controller use cases are supported. See https://lists.debian.org/debian-security-announce/2023/msg00169.html"
+        ],
+        "sources": [
+          {
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/winbind/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.trixie.librust-openssl-dev.limited",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/librust-openssl-dev",
+        "vers": "vers:deb/*",
+        "status": "unsupported",
+        "scope": {
+          "distribution": "debian",
+          "release": "trixie"
+        },
+        "conditions": [
+          "Debian trixie security support for rust.* is limited: See https://www.debian.org/releases/trixie/release-notes/issues.en.html#go-and-rust-based-packages"
+        ],
+        "sources": [
+          {
+            "title": "Debian trixie security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb13",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb13",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/33"
+          },
+          {
+            "title": "Debian madison metadata for rust-openssl in trixie",
+            "url": "https://api.ftp-master.debian.org/madison?package=rust-openssl&s=trixie&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/librust-openssl-dev/stable/0.10.72-1"
+          }
+        ]
+      },
+      {
+        "id": "distro.debian.trixie.sqv.supported",
+        "layer": "distribution",
+        "purl": "pkg:deb/debian/sqv",
+        "vers": "vers:deb/*",
+        "status": "supported",
+        "scope": {
+          "distribution": "debian",
+          "release": "trixie"
+        },
+        "conditions": [
+          "Debian trixie records rust-sequoia-sqv as supported: sequoia sqv is fully supported. See: https://bugs.debian.org/1106154"
+        ],
+        "sources": [
+          {
+            "title": "Debian trixie security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb13",
+            "accessedAt": "2026-12-22",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb13",
+            "archivedAt": "2026-12-22",
+            "pointer": "/lines/34"
+          },
+          {
+            "title": "Debian madison metadata for rust-sequoia-sqv in trixie",
+            "url": "https://api.ftp-master.debian.org/madison?package=rust-sequoia-sqv&s=trixie&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/sqv/stable/1.3.0-3+b2"
+          }
+        ]
+      }
+,
+      {
         "id": "distro.alpine.nginx.3.21-main-aarch64-ended",
         "layer": "distribution",
         "purl": "pkg:apk/alpine/nginx",

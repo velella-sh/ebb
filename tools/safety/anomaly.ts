@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import type { RegistryV2Rule } from "../../src/registry.js";
-import { fingerprint, type DraftDiff } from "../importers/diff.js";
+import { fingerprint, supportContextClaimSignature, type DraftDiff } from "../importers/diff.js";
 import type { DraftRegistry } from "../importers/types.js";
 import { policy } from "./budget.js";
 
@@ -8,17 +8,20 @@ type Pending = { hash: string; confirmed: boolean };
 export type QuarantineEvent = "held" | "confirmed" | "dropped";
 
 export function sourceHash(drafts: DraftRegistry, source?: string): string {
-  return createHash("sha256")
-    .update(
-      JSON.stringify([
-        source,
-        drafts.importer,
-        drafts.ecosystem,
-        [...(drafts.observedPurls ?? [])].sort(),
-        drafts.rules.map((rule) => [rule.id, fingerprint(rule)]).sort(([a], [b]) => a!.localeCompare(b!, "en")),
-      ]),
-    )
-    .digest("hex");
+  const parts: unknown[] = [
+    source,
+    drafts.importer,
+    drafts.ecosystem,
+    [...(drafts.observedPurls ?? [])].sort(),
+    drafts.rules.map((rule) => [rule.id, fingerprint(rule)]).sort(([a], [b]) => a!.localeCompare(b!, "en")),
+  ];
+  if (drafts.supportContext)
+    parts.push(
+      drafts.supportContext.claims
+        .map((claim) => [claim.id, supportContextClaimSignature(claim)])
+        .sort(([a], [b]) => a!.localeCompare(b!, "en")),
+    );
+  return createHash("sha256").update(JSON.stringify(parts)).digest("hex");
 }
 
 export function detectAnomalies(
@@ -26,7 +29,8 @@ export function detectAnomalies(
   diff: DraftDiff | undefined,
   rules: RegistryV2Rule[],
 ) {
-  if (!drafts || drafts.rules.length === 0 || !diff) return ["empty or failed source"];
+  if (!drafts || (drafts.rules.length === 0 && !drafts.supportContext?.claims.length) || !diff)
+    return ["empty or failed source"];
   const before = new Map(rules.map((rule) => [rule.id, rule]));
   const replacements = new Map(drafts.rules.map((rule) => [rule.id, rule]));
   const changed = [...diff.added, ...diff.changed.map(({ id }) => replacements.get(id)!), ...diff.removed];

@@ -2,6 +2,7 @@ import type { GateEvidence } from "../rule-checks/machine/recording.js";
 import { join } from "node:path";
 import { isMap, isSeq, parseDocument } from "yaml";
 import { isCalendarSequence, type RegistryV2, type RegistryV2Rule } from "../../src/registry.js";
+import type { SupportContextClaim, SupportContextData } from "../../src/support-context.js";
 import { loadRegistries } from "../sources/check-sources.js";
 import { previousGateVersions } from "../../src/evidence-gates.js";
 import { gateConfidence } from "../../src/confidence.js";
@@ -38,15 +39,20 @@ export function passingPromotionTrail(rule: RegistryV2Rule): boolean {
   );
 }
 
-/** Render promoted rules without reformatting their unchanged neighbors. */
+/** Render promoted rules and support claims without reformatting their unchanged neighbors. */
 export function renderPromotion(original: string, registry: RegistryV2, promoted: readonly string[]): string {
   if (!promoted.length) return original;
   const ids = new Set(promoted);
   const replacements = new Map(registry.rules.filter(({ id }) => ids.has(id)).map((rule) => [rule.id, rule]));
-  const rules = parseDocument(original).get("rules", true);
+  const claimReplacements = new Map(
+    (registry.supportContext?.claims ?? []).filter(({ id }) => ids.has(id)).map((claim) => [claim.id, claim]),
+  );
+  const document = parseDocument(original);
+  const rules = document.get("rules", true);
   if (!isSeq(rules) || !rules.range) throw new Error("Missing registry rules array.");
 
   const format = (rule: RegistryV2Rule) => JSON.stringify(rule, null, 2).replaceAll("\n", "\n    ");
+  const formatClaim = (claim: SupportContextClaim) => JSON.stringify(claim, null, 2).replaceAll("\n", "\n      ");
   const edits: { start: number; end: number; text: string }[] = [];
   let insertAt = rules.range[0] + 1;
   for (const item of rules.items) {
@@ -66,10 +72,48 @@ export function renderPromotion(original: string, registry: RegistryV2, promoted
     const text = rules.items.length ? `,\n${added}` : `\n${added}\n  `;
     edits.push({ start: insertAt, end: insertAt, text });
   }
+  if (claimReplacements.size) {
+    const supportContext = document.get("supportContext", true);
+    const claims = isMap(supportContext) ? supportContext.get("claims", true) : undefined;
+    if (!isSeq(claims) || !claims.range) throw new Error("Missing supportContext claims array.");
+    let claimInsertAt = claims.range[0] + 1;
+    for (const item of claims.items) {
+      if (!isMap(item) || !item.range) throw new Error("Expected an object in the supportContext claims array.");
+      const [start, end] = item.range;
+      claimInsertAt = end;
+      const id = item.get("id");
+      if (typeof id !== "string") throw new Error("Missing support context claim ID.");
+      const replacement = claimReplacements.get(id);
+      if (!replacement) continue;
+      edits.push({ start, end, text: formatClaim(replacement) });
+      claimReplacements.delete(id);
+    }
+    if (claimReplacements.size) {
+      const added = [...claimReplacements.values()].map((claim) => `      ${formatClaim(claim)}`).join(",\n");
+      const text = claims.items.length ? `,\n${added}` : `\n${added}\n    `;
+      edits.push({ start: claimInsertAt, end: claimInsertAt, text });
+    }
+  }
   for (const { start, end, text } of edits.reverse()) {
     original = original.slice(0, start) + text + original.slice(end);
   }
   return original;
+}
+
+function mergedSupportContext(
+  current: SupportContextData | undefined,
+  replacements: ReadonlyMap<string, SupportContextClaim>,
+): SupportContextData | undefined {
+  if (!replacements.size) return current;
+  const existing = current?.claims ?? [];
+  const known = new Set(existing.map(({ id }) => id));
+  const claims = existing.map((claim) => replacements.get(claim.id) ?? claim);
+  claims.push(
+    ...[...replacements.values()]
+      .filter(({ id }) => !known.has(id))
+      .sort((left, right) => left.id.localeCompare(right.id)),
+  );
+  return { ...current, claims };
 }
 
 export async function promoteDrafts(
@@ -91,9 +135,16 @@ export async function promoteDrafts(
       .flatMap(({ registry: entry }) => entry.rules);
   const existing = new Map(registry.rules.map((rule) => [rule.id, rule]));
   const proposed = new Map(drafts.rules.map((rule) => [rule.id, rule]));
+  const proposedClaims = new Map((drafts.supportContext?.claims ?? []).map((claim) => [claim.id, claim]));
   const candidates = new Map<string, RegistryV2Rule>();
+  const claimCandidates = new Map<string, SupportContextClaim>();
   const failed: Record<string, Record<string, string>> = {};
   for (const id of ids) {
+    const claim = proposedClaims.get(id);
+    if (claim) {
+      claimCandidates.set(id, claim);
+      continue;
+    }
     const draft = proposed.get(id);
     if (!draft) throw new Error(`Missing promotion candidate: ${id}`);
     const current = existing.get(id);
@@ -141,9 +192,14 @@ export async function promoteDrafts(
 
   const rules = registry.rules.map((rule) => candidates.get(rule.id) ?? rule);
   rules.push(...[...candidates.values()].filter(({ id }) => !existing.has(id)));
-  const promoted = [...candidates.keys()];
+  const promoted = ids.filter((id) => candidates.has(id) || claimCandidates.has(id));
+  const supportContext = mergedSupportContext(registry.supportContext, claimCandidates);
   return {
-    registry: { ...registry, rules: rules.map((rule) => (candidates.has(rule.id) ? canonicalRule(rule) : rule)) },
+    registry: {
+      ...registry,
+      rules: rules.map((rule) => (candidates.has(rule.id) ? canonicalRule(rule) : rule)),
+      ...(supportContext !== undefined && { supportContext }),
+    },
     promoted,
     failed,
   };

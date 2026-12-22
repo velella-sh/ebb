@@ -244,7 +244,7 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
     const required = previous
       ? Array.from({ length: 10 }, (_, i) => 2295 + i)
       : evidenceResolution
-        ? [2610, 2611, 2612, 2613, 2614, 2615, 2616, 2617, 2618, 2620, 2621, 2622, 2623, 2624, 2625, 2626, 2627]
+        ? [2610, 2611, 2612, 2613, 2614, 2615, 2616, 2617, 2618, 2619, 2620, 2621, 2622, 2623, 2624, 2625, 2626, 2627]
         : [
             ...outsideCases.keys(),
             ...(current ? roadmap : depth ? depthRoadmap : coverage ? coverageRoadmap : sunsets ? sunsetRoadmap : []),
@@ -262,7 +262,7 @@ export function evaluate(input: ReadinessInput): ReadinessReport {
       detail: pending.length
         ? "Pending epics " + pending.join(", ")
         : evidenceResolution
-          ? "Evidence resolution, support context, lifecycle consequences, support optimizer, upgrade paths, Python, JavaScript, database driver, Kubernetes, npm version depth, PyPI yanked, Cargo yanked, NuGet version history, Ubuntu ESM tier, RHEL Application Streams, Lambda consequence and Alpine branch compatibility acceptance and main CI required."
+          ? "Evidence resolution, support context, lifecycle consequences, support optimizer, upgrade paths, Python, JavaScript, database driver, Kubernetes, npm version depth, PyPI yanked, Cargo yanked, NuGet version history, Debian support depth, Ubuntu ESM tier, RHEL Application Streams, Lambda consequence and Alpine branch compatibility acceptance and main CI required."
           : sunsets
             ? "Ten cases and main CI required. Three approved deferrals to 0.2.11."
             : coverage
@@ -319,7 +319,7 @@ export function collect(now: number, milestoneTitle: string, repository: string)
     if (version === "0.2.10") return sunsetRoadmap.includes(k.epic) || outsideCases.has(k.epic) || k.epic === 2296;
     if (version === "0.3.0")
       return [
-        2610, 2611, 2612, 2613, 2614, 2615, 2616, 2617, 2618, 2620, 2621, 2622, 2623, 2624, 2625, 2626, 2627,
+        2610, 2611, 2612, 2613, 2614, 2615, 2616, 2617, 2618, 2619, 2620, 2621, 2622, 2623, 2624, 2625, 2626, 2627,
       ].includes(k.epic);
     if (outsideCases.has(k.epic)) return version === "0.2.11";
     return k.epic < 2295 || k.epic === 2298 || k.epic === 2299;
