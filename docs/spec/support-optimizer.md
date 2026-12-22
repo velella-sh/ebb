@@ -36,7 +36,7 @@ Allowed VERS ranges are expanded over the supplied evidenced `versions`. A `pin`
 
 Evaluation-day filters exclude versions whose documented support has ended (`support-ended`), begins after `asOf` (`not-yet-supported`), or does not cover `asOf` at all (`no-active-window`). Lifecycle release lines whose evidence was observed after `asOf` are invisible. Explicit `windows` bounds are inclusive UTC calendar days; `{from, to}` normalizes to the half-open interval `[from, to + 1 day)`. Omitting `to` or setting it to `null` is an unknown end: it never grants unlimited support, and the candidate is recorded as `unknown-end-date`.
 
-Without explicit `windows`, release lines come from `supportedVersions(purl, { rules, asOf })`. The line's `releaseDate` is its first supported day and its `endDate` is its exclusive boundary, matching `supportedVersions()` where the deadline day is already ended. An absent `releaseDate` clamps the start to `asOf` for future overlap counting. An absent `endDate` is `unknown-end-date`; a missing covering line is `unknown-release-line`; a missing window is `no-support-window`.
+Without explicit `windows`, release lines come from `supportedVersions(purl, { rules, asOf })`. The line's `releaseDate` is its first supported day and its `endDate` is its exclusive boundary, matching `supportedVersions()` where the deadline day is already ended. An absent `releaseDate` clamps the start to `asOf` for future overlap counting. An absent `endDate` is `unknown-end-date`; a missing covering line is `unknown-release-line`; a missing window is `no-support-window`. When both a wildcard `*` line and a numbered line cover a version, the numbered line takes precedence and `*` applies only when no numbered line matches.
 
 ## Support windows
 

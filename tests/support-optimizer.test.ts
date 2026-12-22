@@ -261,6 +261,35 @@ test("candidate normalization retains pins and filters by VERS, LTS and evaluati
   );
 });
 
+test("numbered release lines take precedence over a wildcard line covering the same version", () => {
+  const result = optimizeSupport({
+    asOf,
+    minDays: 800,
+    components: [{ purl: "pkg:npm/example", versions: ["1.5.0"] }],
+    rules: [
+      rule({
+        id: "example.star",
+        vers: "vers:semver/*",
+        event: "scheduled-end-of-life",
+        deadline: day(950),
+        releaseDate: day(-100),
+      }),
+      rule({
+        id: "example.line1",
+        vers: "vers:semver/>=1.0.0|<2.0.0",
+        event: "scheduled-end-of-life",
+        deadline: day(900),
+        releaseDate: day(-100),
+        lts: true,
+      }),
+    ],
+    tables: [],
+  });
+  assert.equal(result.complete, true);
+  assert.equal(result.best?.guaranteedDays, 900);
+  assert.equal(result.best?.ltsCount, 1);
+});
+
 test("release lines from pick-version supply support windows and reject unknown ends", () => {
   const rules = [
     rule({
@@ -517,6 +546,65 @@ test("fixed-point pruning separates missing rows, missing counterparts and contr
   assert.equal(
     mutual.conflicts.every(({ kind }) => kind === "contradictory-row"),
     true,
+  );
+});
+
+test("failed compatibility row alternatives stay visible when another alternative satisfies the candidate", () => {
+  const components = [
+    { purl: app, versions: ["1.0.0"], windows: { "1.0.0": [windowForDays(812)] } },
+    { purl: runtime, versions: ["1.0.0"], windows: { "1.0.0": [windowForDays(812)] } },
+  ];
+  const missing = optimizeSupport({
+    asOf,
+    minDays: 0,
+    components,
+    tables: [
+      table([
+        row({
+          id: "alt-missing",
+          subject: app,
+          subjectVers: "vers:semver/1.0.0",
+          requires: [{ purl: plugin, vers: "vers:semver/>=1.0.0" }],
+        }),
+        row({
+          id: "alt-ok",
+          subject: app,
+          subjectVers: "vers:semver/1.0.0",
+          requires: [{ purl: runtime, vers: "vers:semver/>=1.0.0|<2.0.0" }],
+        }),
+      ]),
+    ],
+  });
+  assert.equal(missing.ranked.length, 1);
+  assert.equal(missing.complete, false);
+  assert.ok(
+    missing.conflicts.some(({ kind, relatedPurl }) => kind === "missing-counterpart" && relatedPurl === plugin),
+  );
+
+  const contradictory = optimizeSupport({
+    asOf,
+    minDays: 0,
+    components,
+    tables: [
+      table([
+        row({
+          id: "alt-too-new",
+          subject: app,
+          subjectVers: "vers:semver/1.0.0",
+          requires: [{ purl: runtime, vers: "vers:semver/>=2.0.0" }],
+        }),
+        row({
+          id: "alt-ok",
+          subject: app,
+          subjectVers: "vers:semver/1.0.0",
+          requires: [{ purl: runtime, vers: "vers:semver/>=1.0.0|<2.0.0" }],
+        }),
+      ]),
+    ],
+  });
+  assert.equal(contradictory.ranked.length, 1);
+  assert.ok(
+    contradictory.conflicts.some(({ kind, relatedPurl }) => kind === "contradictory-row" && relatedPurl === runtime),
   );
 });
 
@@ -1008,6 +1096,7 @@ test("component strings must contain a non-whitespace character", () => {
     () => optimizeSupport({ ...base, components: [{ ...component, vers: "vers:semver/>=garbage" }] }),
     /Invalid semver version/u,
   );
+  assert.throws(() => optimizeSupport({ ...base, components: [{ ...component, windows: [] as never }] }), TypeError);
 });
 
 test("explicit windows reject ends that overflow four-digit UTC days", () => {

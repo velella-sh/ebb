@@ -662,7 +662,10 @@ export function optimizeSupport(options: SupportOptimizerOptions): SupportOptimi
 
     const ltsSet = component.lts === undefined ? undefined : new Set(component.lts);
     const explicitWindows = component.windows;
-    if (explicitWindows !== undefined && (typeof explicitWindows !== "object" || explicitWindows === null)) {
+    if (
+      explicitWindows !== undefined &&
+      (typeof explicitWindows !== "object" || explicitWindows === null || Array.isArray(explicitWindows))
+    ) {
       throw new TypeError(`Component ${purl} windows must be an object keyed by version.`);
     }
     const candidates: Candidate[] = [];
@@ -709,13 +712,14 @@ export function optimizeSupport(options: SupportOptimizerOptions): SupportOptimi
           asOf,
           ...(options.rules !== undefined ? { rules: options.rules } : {}),
         });
-        const line = supportedLines.lines.find((entry) => {
+        const matches = supportedLines.lines.filter((entry) => {
           try {
             return versContains(entry.vers, version);
           } catch {
             return false;
           }
         });
+        const line = matches.find((entry) => entry.id !== "*") ?? matches[0];
         if (!line) {
           unknown.push({
             purl,
@@ -855,15 +859,24 @@ export function optimizeSupport(options: SupportOptimizerOptions): SupportOptimi
           remaining.push(candidate);
           continue;
         }
-        const failed: { row: ActiveRow; issues: readonly RequirementIssue[] }[] = [];
+        const failed: RequirementIssue[] = [];
         let satisfiable = false;
         for (const row of rows) {
           const issues = rowIssues(row, (purl) => componentByPurl.get(purl)?.domain ?? []);
           if (issues.length === 0) {
             satisfiable = true;
-            break;
+            continue;
           }
-          failed.push({ row, issues });
+          failed.push(...issues);
+        }
+        for (const issue of failed) {
+          conflicts.push({
+            purl: entry.purl,
+            version: candidate.version,
+            kind: issue.kind,
+            relatedPurl: issue.relatedPurl,
+            detail: issue.detail,
+          });
         }
         if (satisfiable) {
           remaining.push(candidate);
@@ -876,17 +889,6 @@ export function optimizeSupport(options: SupportOptimizerOptions): SupportOptimi
           reason: "no-admissible-counterpart",
           detail: `No compatibility row alternative admits an admissible counterpart for ${entry.purl}@${candidate.version}.`,
         });
-        for (const { issues } of failed) {
-          for (const issue of issues) {
-            conflicts.push({
-              purl: entry.purl,
-              version: candidate.version,
-              kind: issue.kind,
-              relatedPurl: issue.relatedPurl,
-              detail: issue.detail,
-            });
-          }
-        }
       }
       entry.domain.splice(0, entry.domain.length, ...remaining);
     }
