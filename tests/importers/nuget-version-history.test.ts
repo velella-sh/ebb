@@ -8,6 +8,7 @@ import { test } from "node:test";
 
 import { normalizeNugetVersion, registrationUrl } from "../../tools/importers/nuget-deprecation.js";
 import { NUGET_CATALOG_URL } from "../../tools/importers/nuget-catalog.js";
+import { NUGET_VERSION_HISTORY_COVERAGE } from "../../tools/coverage/nuget-version-history.js";
 import {
   NUGET_VERSION_HISTORY_BASELINE_PATH,
   NUGET_VERSION_HISTORY_RECORDING_PATH,
@@ -333,7 +334,8 @@ test("the checked-in coverage report replays identically and separates cohort co
   t.after(() => rm(directory, { recursive: true, force: true }));
   const output = join(directory, "coverage.json");
   execFileSync(process.execPath, ["dist/tools/coverage/nuget-version-history.js", "--out", output]);
-  const checkedIn = JSON.parse(await readFile("metrics/coverage/nuget-version-history.json", "utf8"));
+  assert.equal(NUGET_VERSION_HISTORY_COVERAGE, "metrics/coverage/nuget-version-history.json");
+  const checkedIn = JSON.parse(await readFile(NUGET_VERSION_HISTORY_COVERAGE, "utf8"));
   const replayed = JSON.parse(await readFile(output, "utf8"));
   assert.deepEqual(replayed, checkedIn);
   assert.equal(replayed.coverage.numerator, 204);
