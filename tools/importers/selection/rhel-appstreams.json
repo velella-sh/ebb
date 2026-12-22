@@ -1,0 +1,211 @@
+{
+  "schemaVersion": "ebb.rhel-appstreams.selection.v1",
+  "selectionQuery": "fixed wave-8 cohort of RHEL 8, 9 and 10 Application Streams rows keyed by OS major, module and stream",
+  "cursor": {
+    "offset": 0,
+    "limit": 13,
+    "next": null
+  },
+  "capturedAt": "2026-12-22",
+  "entries": [
+    {
+      "key": "rhel9/php/8.1",
+      "osMajor": "9",
+      "module": "php",
+      "stream": "8.1",
+      "kind": "short-lived",
+      "version": "8.1.10",
+      "nonmatchingVersion": "8.2.5",
+      "purl": "pkg:rpm/redhat/php"
+    },
+    {
+      "key": "rhel9/php/8.2",
+      "osMajor": "9",
+      "module": "php",
+      "stream": "8.2",
+      "kind": "short-lived",
+      "version": "8.2.10",
+      "nonmatchingVersion": "8.1.10",
+      "purl": "pkg:rpm/redhat/php"
+    },
+    {
+      "key": "rhel9/php/8.3",
+      "osMajor": "9",
+      "module": "php",
+      "stream": "8.3",
+      "kind": "short-lived",
+      "version": "8.3.6",
+      "nonmatchingVersion": "8.2.10",
+      "purl": "pkg:rpm/redhat/php"
+    },
+    {
+      "key": "rhel9/php/8.4",
+      "osMajor": "9",
+      "module": "php",
+      "stream": "8.4",
+      "kind": "short-lived",
+      "version": "8.4.0",
+      "nonmatchingVersion": "8.3.6",
+      "purl": "pkg:rpm/redhat/php"
+    },
+    {
+      "key": "rhel10/php/8.3",
+      "osMajor": "10",
+      "module": "php",
+      "stream": "8.3",
+      "kind": "full-life",
+      "version": "8.3.10",
+      "nonmatchingVersion": "8.4.0",
+      "purl": "pkg:rpm/redhat/php"
+    },
+    {
+      "key": "rhel10/php/8.4",
+      "osMajor": "10",
+      "module": "php",
+      "stream": "8.4",
+      "kind": "short-lived",
+      "version": "8.4.0",
+      "nonmatchingVersion": "8.3.10",
+      "purl": "pkg:rpm/redhat/php8.4",
+      "aliasSource": {
+        "title": "Installing the PHP scripting language (Red Hat Enterprise Linux 10)",
+        "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/develop-installing_the_php_scripting_language",
+        "accessedAt": "2026-12-22"
+      }
+    },
+    {
+      "key": "rhel9/postgresql/13",
+      "osMajor": "9",
+      "module": "postgresql",
+      "stream": "13",
+      "kind": "full-life",
+      "version": "13.14",
+      "nonmatchingVersion": "15.8",
+      "purl": "pkg:rpm/redhat/postgresql-server",
+      "aliasSource": {
+        "title": "Configuring and using database servers: Using PostgreSQL (Red Hat Enterprise Linux 9)",
+        "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_using_database_servers/using-postgresql_configuring-and-using-database-servers",
+        "accessedAt": "2026-12-22"
+      }
+    },
+    {
+      "key": "rhel10/postgresql/16",
+      "osMajor": "10",
+      "module": "postgresql",
+      "stream": "16",
+      "kind": "full-life",
+      "version": "16.11",
+      "nonmatchingVersion": "15.8",
+      "purl": "pkg:rpm/redhat/postgresql-server",
+      "aliasSource": {
+        "title": "Configuring and using database servers: Using PostgreSQL (Red Hat Enterprise Linux 10)",
+        "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/configuring_and_using_database_servers/using-postgresql",
+        "accessedAt": "2026-12-22"
+      }
+    },
+    {
+      "key": "rhel9/go/1.26.7",
+      "osMajor": "9",
+      "module": "go",
+      "stream": "1.26.7",
+      "kind": "rolling",
+      "version": "1.26.7",
+      "nonmatchingVersion": "1.26.8",
+      "purl": "pkg:rpm/redhat/go-toolset",
+      "aliasSource": {
+        "title": "Using Go Toolset (Red Hat Developer Tools)",
+        "url": "https://docs.redhat.com/en/documentation/red_hat_developer_tools/1/html/using_go_1.24_toolset/assembly_go-toolset_using-go-toolset",
+        "accessedAt": "2026-12-22"
+      }
+    },
+    {
+      "key": "rhel10/go/1.26.7",
+      "osMajor": "10",
+      "module": "go",
+      "stream": "1.26.7",
+      "kind": "rolling",
+      "version": "1.26.7",
+      "nonmatchingVersion": "1.26.8",
+      "purl": "pkg:rpm/redhat/go-toolset",
+      "aliasSource": {
+        "title": "Using Go Toolset (Red Hat Developer Tools)",
+        "url": "https://docs.redhat.com/en/documentation/red_hat_developer_tools/1/html/using_go_1.24_toolset/assembly_go-toolset_using-go-toolset",
+        "accessedAt": "2026-12-22"
+      }
+    },
+    {
+      "key": "rhel9/go/1.17.12",
+      "osMajor": "9",
+      "module": "go",
+      "stream": "1.17.12",
+      "kind": "retired-rolling",
+      "version": "1.17.12",
+      "nonmatchingVersion": "1.17.13",
+      "purl": "pkg:rpm/redhat/go-toolset",
+      "aliasSource": {
+        "title": "Using Go Toolset (Red Hat Developer Tools)",
+        "url": "https://docs.redhat.com/en/documentation/red_hat_developer_tools/1/html/using_go_1.24_toolset/assembly_go-toolset_using-go-toolset",
+        "accessedAt": "2026-12-22"
+      }
+    },
+    {
+      "key": "rhel8/dotnet/8.0",
+      "osMajor": "8",
+      "module": ".net",
+      "stream": "8.0",
+      "kind": "short-lived",
+      "version": "8.0.0",
+      "nonmatchingVersion": "8.0.1",
+      "unresolvedReason": "The .NET Application Stream ships multiple SDK and runtime RPMs; the lifecycle table names no single canonical package, so no package alias is applied."
+    },
+    {
+      "key": "rhel8/389-ds/1.4",
+      "osMajor": "8",
+      "module": "389-ds",
+      "stream": "1.4",
+      "kind": "dependent",
+      "version": "1.4.3",
+      "nonmatchingVersion": "1.4.4",
+      "unresolvedReason": "Dependent Application Stream: Red Hat supports it only as used by depending Application Streams and not standalone."
+    }
+  ],
+  "inputs": [
+    {
+      "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+      "accessedAt": "2026-12-22",
+      "sha256": "7fc476feec4cf52fcae2bb3a2779a9cb08cc88632fd13113870a98dfd03681fc",
+      "pointer": "/tables"
+    },
+    {
+      "url": "https://access.redhat.com/support/policy/updates/rhel-app-retired-rolling-streams",
+      "accessedAt": "2026-12-22",
+      "sha256": "6802ba0f401b8feb5069cf5c03d684a23dc301b150cedf857f789ce9db0c72c6",
+      "pointer": "/tables"
+    },
+    {
+      "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+      "accessedAt": "2026-12-22",
+      "sha256": "a2f9488f87705231b9c64eaca04543dac60ac2b552c334299f43a68f32346edc",
+      "pointer": "/data"
+    }
+  ],
+  "skippedScopes": [
+    {
+      "scope": "Application Streams outside the pinned wave-8 cohort",
+      "reason": "A fixed cohort keeps the eligibility denominator stable; ranking additional streams is a separate selection job."
+    },
+    {
+      "scope": "RHEL 7 and earlier Application Streams",
+      "reason": "The lifecycle page covers RHEL 8, 9 and 10; older releases are outside the frozen cohort."
+    },
+    {
+      "scope": "endoflife.date and Trivy coverage tables",
+      "reason": "Secondary sources identify coverage gaps only and are never lifecycle evidence."
+    },
+    {
+      "scope": "Dependent Application Streams as standalone packages",
+      "reason": "Red Hat supports them only as used by depending Application Streams, so they stay unresolved."
+    }
+  ],
+  "digest": "c45e85e52d9b80980422096332567de521b064aa4852ef8f65130c8ae56e3095"
+}

@@ -28305,6 +28305,29 @@
       "runs": [],
       "noRuns": true,
       "everyRunFailed": false
+    },
+    {
+      "file": "rhel-appstreams.yml",
+      "triggers": {
+        "schedule": [
+          {
+            "cron": "23 7 * * 4"
+          }
+        ],
+        "workflow_dispatch": null
+      },
+      "permissions": {},
+      "jobs": {
+        "refresh": {
+          "permissions": {
+            "contents": "write",
+            "pull-requests": "write"
+          }
+        }
+      },
+      "runs": [],
+      "noRuns": true,
+      "everyRunFailed": false
     }
   ],
   "duplicates": [

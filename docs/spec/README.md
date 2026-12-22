@@ -60,6 +60,7 @@ The Lifecycle Format has no version number. Producers and consumers MUST NOT ide
 | [npm version depth](https://velella.sh/ebb/spec/npm-version-depth/) | Version-level npm deprecation ranges, immutable corrections and fixed-cohort coverage |
 | [PyPI yanked releases](https://velella.sh/ebb/spec/pypi-yanked/) | Complete PyPI file withdrawal snapshots, reinstatements, preserved reasons and fixed-cohort coverage |
 | [Cargo yanked versions](https://velella.sh/ebb/spec/cargo-yanked/) | Sparse-index version withdrawal snapshots, preserved yank and unyank history and fixed-cohort coverage |
+| [RHEL Application Streams](https://velella.sh/ebb/spec/rhel-appstreams/) | Scoped RHEL Application Stream support windows, constrained platform inheritance and fixed-cohort coverage |
 | [NuGet version history](https://velella.sh/ebb/spec/nuget-version-history/) | Version-specific NuGet deprecations, preserved listed state and alternates, immutable revisions and fixed-cohort coverage |
 | [Lambda operation blocks](https://velella.sh/ebb/spec/lambda-consequences/) | Separate Lambda deprecation, creation-block and update-block dates with revision history |
 | [Managed Kubernetes channels and plans](https://velella.sh/ebb/spec/managed-kubernetes-depth/) | Support context by GKE release channel, EKS support stage and AKS support plan |
