@@ -128,6 +128,21 @@ export function httpTransport({
   };
 }
 
+/** A binary download for the few sources that `ImporterContext.fetchText` cannot carry. */
+export async function liveBytes(url: string, timeoutMs: number, attempts = 3): Promise<Uint8Array> {
+  for (let attempt = 1; ; attempt++)
+    try {
+      const response = await globalThis.fetch(url, {
+        headers: { "user-agent": "ebb-importer (+https://github.com/velella-sh/ebb)" },
+        signal: AbortSignal.timeout(timeoutMs),
+      });
+      if (!response.ok) throw new ImporterError(`GET ${url} failed: HTTP ${response.status}`);
+      return new Uint8Array(await response.arrayBuffer());
+    } catch (error) {
+      if (attempt === attempts) throw new ImporterError(`GET ${url} failed: ${(error as Error).message}`);
+    }
+}
+
 /** A context that reads from the network, for maintainer runs and scheduled CI. */
 export function liveContext(
   now: Date = new Date(),

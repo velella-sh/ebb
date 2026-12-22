@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-16",
+  "checkedAt": "2026-12-22",
   "result": [
     {
       "name": "adonisjs",
@@ -58,6 +58,10 @@
         {
           "type": "purl",
           "id": "pkg:swid/alpine?tag_id=alpine"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/alpinelinux/aports"
         }
       ]
     },
@@ -240,6 +244,31 @@
       ]
     },
     {
+      "name": "ansible-core",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/ansible/ansible"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:redhat:ansible_engine"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:ansible:ansible"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:redhat:ansible"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:redhat:ansible"
+        }
+      ]
+    },
+    {
       "name": "ant",
       "identifiers": [
         {
@@ -286,6 +315,10 @@
         {
           "type": "purl",
           "id": "pkg:maven/org.apache.activemq/activemq-broker"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/activemq"
         }
       ]
     },
@@ -311,6 +344,19 @@
         {
           "type": "cpe",
           "id": "cpe:2.3:a:apache:airflow"
+        }
+      ]
+    },
+    {
+      "name": "apache-apisix",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/apisix"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:apisix"
         }
       ]
     },
@@ -462,6 +508,10 @@
         {
           "type": "purl",
           "id": "pkg:maven/org.codehaus.groovy/groovy-all"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/groovy"
         }
       ]
     },
@@ -541,6 +591,19 @@
       ]
     },
     {
+      "name": "apache-lucene",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/lucene"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:lucene"
+        }
+      ]
+    },
+    {
       "name": "apache-maven",
       "identifiers": [
         {
@@ -603,6 +666,19 @@
       ]
     },
     {
+      "name": "apache-pulsar",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/pulsar"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:pulsar"
+        }
+      ]
+    },
+    {
       "name": "apache-spark",
       "identifiers": [
         {
@@ -633,6 +709,10 @@
         {
           "type": "purl",
           "id": "pkg:maven/org.apache.struts/struts2-core"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/struts"
         }
       ]
     },
@@ -654,6 +734,23 @@
         {
           "type": "cpe",
           "id": "cpe:2.3:a:api-platform:core"
+        }
+      ]
+    },
+    {
+      "name": "arangodb",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/arangodb/arangodb"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:arangodb:arangodb"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:arangodb:arangodb"
         }
       ]
     },
@@ -717,6 +814,19 @@
       ]
     },
     {
+      "name": "backdrop",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/backdrop/backdrop"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:backdropcms:backdrop_cms"
+        }
+      ]
+    },
+    {
       "name": "bazel",
       "identifiers": [
         {
@@ -734,6 +844,23 @@
         {
           "type": "cpe",
           "id": "cpe:2.3:a:google:bazel"
+        }
+      ]
+    },
+    {
+      "name": "beats",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/elastic/beats"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:elastic:filebeat"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:elastic:filebeat"
         }
       ]
     },
@@ -1560,6 +1687,23 @@
         {
           "type": "purl",
           "id": "pkg:rpm/bellsoft-java8-runtime-full?repository_url=https://yum.bell-sw.com"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/bell-sw/liberica"
+        }
+      ]
+    },
+    {
+      "name": "bigbluebutton",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/bigbluebutton/bigbluebutton"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:bigbluebutton:bigbluebutton"
         }
       ]
     },
@@ -1569,6 +1713,32 @@
         {
           "type": "purl",
           "id": "pkg:docker/internetsystemsconsortium/bind9"
+        }
+      ]
+    },
+    {
+      "name": "bitcoin-core",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/bitcoin/bitcoin"
+        }
+      ]
+    },
+    {
+      "name": "blender",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/blender/blender"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:blender:blender"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:blender:blender"
         }
       ]
     },
@@ -1594,6 +1764,19 @@
         {
           "type": "purl",
           "id": "pkg:github/twbs/bootstrap"
+        }
+      ]
+    },
+    {
+      "name": "boundary",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/hashicorp/boundary"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:hashicorp:boundary"
         }
       ]
     },
@@ -1697,6 +1880,35 @@
       ]
     },
     {
+      "name": "cakephp",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:composer/cakephp/cakephp"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/cakephp/cakephp"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:cakephp:cakephp"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:cakephp:cakephp"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:cakefoundation:cakephp"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:cakefoundation:cakephp"
+        }
+      ]
+    },
+    {
       "name": "calico",
       "identifiers": [
         {
@@ -1718,6 +1930,23 @@
       ]
     },
     {
+      "name": "centreon",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/centreon/centreon"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/centreon/centreon-archived"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:centreon:centreon"
+        }
+      ]
+    },
+    {
       "name": "ceph",
       "identifiers": [
         {
@@ -1727,11 +1956,24 @@
       ]
     },
     {
+      "name": "cert-manager",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/cert-manager/cert-manager"
+        }
+      ]
+    },
+    {
       "name": "cfengine",
       "identifiers": [
         {
           "type": "purl",
           "id": "pkg:brew/cfengine"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/cfengine/core"
         },
         {
           "type": "cpe",
@@ -1770,6 +2012,47 @@
       ]
     },
     {
+      "name": "clamav",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/cisco-talos/clamav"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:clamav:clamav"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:clamav:clamav"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:cisco:clam_antivirus"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:cisco:clam_antivirus"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:cisco:clamav"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:cisco:clamav"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:clam_anti-virus:clamav"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:clam_anti-virus:clamav"
+        }
+      ]
+    },
+    {
       "name": "clear-linux",
       "identifiers": [
         {
@@ -1800,6 +2083,15 @@
       ]
     },
     {
+      "name": "cloud-sql-auth-proxy",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/googlecloudplatform/cloud-sql-proxy"
+        }
+      ]
+    },
+    {
       "name": "cnspec",
       "identifiers": [
         {
@@ -1813,6 +2105,15 @@
         {
           "type": "purl",
           "id": "pkg:docker/mondoo/cnspec"
+        }
+      ]
+    },
+    {
+      "name": "cockroachdb",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/cockroachdb/cockroach"
         }
       ]
     },
@@ -1917,6 +2218,40 @@
       ]
     },
     {
+      "name": "containerd",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/containerd/containerd"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:linuxfoundation:containerd"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:linuxfoundation:containerd"
+        }
+      ]
+    },
+    {
+      "name": "contao",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/contao/contao"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:contao:contao"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:contao:contao"
+        }
+      ]
+    },
+    {
       "name": "contour",
       "identifiers": [
         {
@@ -1967,6 +2302,41 @@
       ]
     },
     {
+      "name": "craft-cms",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/craftcms/cms"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:craftcms:craft_cms"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:craftcms:craft_cms"
+        }
+      ]
+    },
+    {
+      "name": "dapr",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/dapr/dapr"
+        }
+      ]
+    },
+    {
+      "name": "dbt-core",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/dbt-labs/dbt-core"
+        }
+      ]
+    },
+    {
       "name": "deno",
       "identifiers": [
         {
@@ -2004,6 +2374,23 @@
       ]
     },
     {
+      "name": "dependency-track",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/dependencytrack/dependency-track"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:owasp:dependency-track"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:owasp:dependency-track"
+        }
+      ]
+    },
+    {
       "name": "discourse",
       "identifiers": [
         {
@@ -2021,6 +2408,10 @@
         {
           "type": "purl",
           "id": "pkg:docker/discourse/base"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/discourse/discourse"
         }
       ]
     },
@@ -2042,6 +2433,23 @@
         {
           "type": "cpe",
           "id": "cpe:/a:djangoproject:django"
+        }
+      ]
+    },
+    {
+      "name": "docker-engine",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/moby/moby"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:docker:engine"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:docker:engine"
         }
       ]
     },
@@ -2137,12 +2545,29 @@
           "id": "pkg:rpm/redhat/dotnet-sdk-2.1"
         },
         {
+          "type": "purl",
+          "id": "pkg:github/dotnet/core"
+        },
+        {
           "type": "cpe",
           "id": "cpe:2.3:a:microsoft:.net"
         },
         {
           "type": "cpe",
           "id": "cpe:/a:microsoft:.net"
+        }
+      ]
+    },
+    {
+      "name": "dovecot",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/dovecot/core"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:dovecot:dovecot"
         }
       ]
     },
@@ -2202,11 +2627,28 @@
       ]
     },
     {
+      "name": "duckdb",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/duckdb/duckdb"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:duckdb:duckdb"
+        }
+      ]
+    },
+    {
       "name": "eclipse-jetty",
       "identifiers": [
         {
           "type": "purl",
           "id": "pkg:maven/org.eclipse.jetty/jetty-server"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/jetty/jetty.project"
         },
         {
           "type": "cpe",
@@ -2215,6 +2657,75 @@
         {
           "type": "cpe",
           "id": "cpe:/a:eclipse:jetty"
+        }
+      ]
+    },
+    {
+      "name": "eclipse-temurin",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/adoptium/temurin8-binaries"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/adoptium/temurin11-binaries"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/adoptium/temurin16-binaries"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/adoptium/temurin17-binaries"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/adoptium/temurin18-binaries"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/adoptium/temurin19-binaries"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/adoptium/temurin20-binaries"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/adoptium/temurin21-binaries"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/adoptium/temurin22-binaries"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/adoptium/temurin23-binaries"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/adoptium/temurin24-binaries"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/adoptium/temurin25-binaries"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/adoptium/temurin26-binaries"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/adoptium/temurin27-binaries"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:eclipse:temurin"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:eclipse:temurin"
         }
       ]
     },
@@ -2355,6 +2866,19 @@
         {
           "type": "cpe",
           "id": "cpe:/a:envoyproxy:envoy"
+        }
+      ]
+    },
+    {
+      "name": "erlang",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/erlang/otp"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:erlang:erlang\\/otp"
         }
       ]
     },
@@ -2502,6 +3026,23 @@
       ]
     },
     {
+      "name": "flux",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/fluxcd/flux2"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/fluxcd/flux"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:fluxcd:flux2"
+        }
+      ]
+    },
+    {
       "name": "font-awesome",
       "identifiers": [
         {
@@ -2515,6 +3056,19 @@
         {
           "type": "cpe",
           "id": "cpe:2.3:a:fontawesome:font_awesome"
+        }
+      ]
+    },
+    {
+      "name": "foreman",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/theforeman/foreman"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:theforeman:foreman"
         }
       ]
     },
@@ -2565,6 +3119,10 @@
           "id": "pkg:docker/gerritcodereview/gerrit"
         },
         {
+          "type": "purl",
+          "id": "pkg:github/gerritcodereview/gerrit"
+        },
+        {
           "type": "cpe",
           "id": "cpe:2.3:a:google:gerrit"
         }
@@ -2584,6 +3142,10 @@
         {
           "type": "purl",
           "id": "pkg:generic/git"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/git/git"
         }
       ]
     },
@@ -2641,6 +3203,10 @@
           "id": "pkg:brew/go"
         },
         {
+          "type": "purl",
+          "id": "pkg:github/golang/go"
+        },
+        {
           "type": "cpe",
           "id": "cpe:2.3:a:golang:go"
         }
@@ -2652,6 +3218,35 @@
         {
           "type": "purl",
           "id": "pkg:docker/allinurl/goaccess"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/allinurl/goaccess"
+        }
+      ]
+    },
+    {
+      "name": "godot",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/godotengine/godot"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:godotengine:godot"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:godotengine:godot"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:godotengine:godot_engine"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:godotengine:godot_engine"
         }
       ]
     },
@@ -2749,6 +3344,23 @@
       ]
     },
     {
+      "name": "gradle",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/gradle/gradle"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:gradle:gradle"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:gradle:gradle"
+        }
+      ]
+    },
+    {
       "name": "grafana",
       "identifiers": [
         {
@@ -2810,12 +3422,46 @@
           "id": "pkg:maven/org.apache.grails/grails"
         },
         {
+          "type": "purl",
+          "id": "pkg:github/apache/grails-core"
+        },
+        {
           "type": "cpe",
           "id": "cpe:/a:grails:grails"
         },
         {
           "type": "cpe",
           "id": "cpe:2.3:a:grails:grails"
+        }
+      ]
+    },
+    {
+      "name": "graylog",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/graylog2/graylog2-server"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:graylog:graylog"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:graylog:graylog"
+        }
+      ]
+    },
+    {
+      "name": "greenlight",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/bigbluebutton/greenlight"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:bigbluebutton:greenlight"
         }
       ]
     },
@@ -3034,6 +3680,53 @@
       ]
     },
     {
+      "name": "hashicorp-packer",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/hashicorp/packer"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:hashicorp:packer"
+        }
+      ]
+    },
+    {
+      "name": "hashicorp-vault",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/hashicorp/vault"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:hashicorp:vault"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:hashicorp:vault"
+        }
+      ]
+    },
+    {
+      "name": "hbase",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/hbase"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:apache:hbase"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:hbase"
+        }
+      ]
+    },
+    {
       "name": "hibernate-orm",
       "identifiers": [
         {
@@ -3051,6 +3744,55 @@
         {
           "type": "purl",
           "id": "pkg:maven/org.hibernate/hibernate-core"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/hibernate/hibernate-orm"
+        }
+      ]
+    },
+    {
+      "name": "ibm-semeru-runtime",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/ibmruntimes/semeru8-binaries"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/ibmruntimes/semeru11-binaries"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/ibmruntimes/semeru17-binaries"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/ibmruntimes/semeru21-binaries"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/ibmruntimes/semeru22-binaries"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/ibmruntimes/semeru23-binaries"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/ibmruntimes/semeru24-binaries"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/ibmruntimes/semeru25-binaries"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/ibmruntimes/semeru26-binaries"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/ibmruntimes/semeru27-binaries"
         }
       ]
     },
@@ -3097,6 +3839,19 @@
         {
           "type": "cpe",
           "id": "cpe:2.3:a:icinga:icinga_web_2"
+        }
+      ]
+    },
+    {
+      "name": "influxdb",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/influxdata/influxdb"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:influxdata:influxdb"
         }
       ]
     },
@@ -3164,6 +3919,66 @@
         {
           "type": "cpe",
           "id": "cpe:2.3:a:istio:istio"
+        }
+      ]
+    },
+    {
+      "name": "jaeger",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/jaegertracing/jaeger"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:linuxfoundation:jaeger"
+        }
+      ]
+    },
+    {
+      "name": "jekyll",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/jekyll/jekyll"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:jekyllrb:jekyll"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:jekyllrb:jekyll"
+        }
+      ]
+    },
+    {
+      "name": "jenkins",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/jenkinsci/jenkins"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:jenkins:jenkins"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:jenkins:jenkins"
+        }
+      ]
+    },
+    {
+      "name": "joomla",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/joomla/joomla-cms"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:joomla:joomla\\!"
         }
       ]
     },
@@ -3276,6 +4091,19 @@
       ]
     },
     {
+      "name": "julia",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/julialang/julia"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:julialang:julia"
+        }
+      ]
+    },
+    {
       "name": "karpenter",
       "identifiers": [
         {
@@ -3293,6 +4121,23 @@
         {
           "type": "purl",
           "id": "pkg:oci/karpenter?repository_url=cgr.dev/chainguard"
+        }
+      ]
+    },
+    {
+      "name": "kde-plasma",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/kde/plasma-desktop"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:kde:plasma"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:kde:plasma"
         }
       ]
     },
@@ -3344,6 +4189,40 @@
         {
           "type": "purl",
           "id": "pkg:github/kiali/kiali"
+        }
+      ]
+    },
+    {
+      "name": "kibana",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/elastic/kibana"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:elastic:kibana"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:elastic:kibana"
+        }
+      ]
+    },
+    {
+      "name": "kirby",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/getkirby/kirby"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:getkirby:kirby"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:getkirby:kirby"
         }
       ]
     },
@@ -3426,6 +4305,15 @@
       ]
     },
     {
+      "name": "kuma",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/kumahq/kuma"
+        }
+      ]
+    },
+    {
       "name": "kyverno",
       "identifiers": [
         {
@@ -3460,6 +4348,32 @@
         {
           "type": "cpe",
           "id": "cpe:2.3:a:laravel:laravel"
+        }
+      ]
+    },
+    {
+      "name": "ldap-account-manager",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/ldapaccountmanager/lam"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:ldap-account-manager:ldap_account_manager"
+        }
+      ]
+    },
+    {
+      "name": "liquibase",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/liquibase/liquibase"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:liquibase:liquibase"
         }
       ]
     },
@@ -3511,6 +4425,27 @@
         {
           "type": "purl",
           "id": "pkg:maven/log4j/log4j"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/logging-log4j2"
+        }
+      ]
+    },
+    {
+      "name": "logstash",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/elastic/logstash"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:elastic:logstash"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:elastic:logstash"
         }
       ]
     },
@@ -3528,6 +4463,32 @@
         {
           "type": "cpe",
           "id": "cpe:2.3:a:linuxfoundation:longhorn"
+        }
+      ]
+    },
+    {
+      "name": "magento",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/magento/magento2"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:magento:magento"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:magento:magento"
+        }
+      ]
+    },
+    {
+      "name": "mandrel",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/graalvm/mandrel"
         }
       ]
     },
@@ -3579,6 +4540,10 @@
           "id": "pkg:rpm/opensuse/mariadb"
         },
         {
+          "type": "purl",
+          "id": "pkg:github/mariadb/server"
+        },
+        {
           "type": "cpe",
           "id": "cpe:2.3:a:mariadb:mariadb"
         }
@@ -3606,6 +4571,10 @@
         {
           "type": "purl",
           "id": "pkg:docker/linuxserver/mastodon"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/mastodon/mastodon"
         }
       ]
     },
@@ -3631,11 +4600,50 @@
       ]
     },
     {
+      "name": "mattermost",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/mattermost/mattermost-server"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:mattermost:mattermost_server"
+        }
+      ]
+    },
+    {
       "name": "mautic",
       "identifiers": [
         {
           "type": "purl",
           "id": "pkg:github/mautic/mautic/"
+        }
+      ]
+    },
+    {
+      "name": "mediawiki",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/wikimedia/mediawiki"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:mediawiki:mediawiki"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:mediawiki:mediawiki"
+        }
+      ]
+    },
+    {
+      "name": "meilisearch",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/meilisearch/meilisearch"
         }
       ]
     },
@@ -3671,6 +4679,10 @@
           "id": "pkg:docker/library/memcached"
         },
         {
+          "type": "purl",
+          "id": "pkg:github/memcached/memcached"
+        },
+        {
           "type": "cpe",
           "id": "cpe:2.3:a:memcached:memcached"
         }
@@ -3694,6 +4706,15 @@
         {
           "type": "cpe",
           "id": "cpe:2.3:a:metabase:metabase"
+        }
+      ]
+    },
+    {
+      "name": "metallb",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/metallb/metallb"
         }
       ]
     },
@@ -3746,12 +4767,33 @@
           "id": "pkg:rpm/centos/mongodb-enterprise-server"
         },
         {
+          "type": "purl",
+          "id": "pkg:github/mongodb/mongo"
+        },
+        {
           "type": "cpe",
           "id": "cpe:2.3:a:mongodb:mongodb"
         },
         {
           "type": "cpe",
           "id": "cpe:2.3:a:mongodb-org-server:mongodb-org-server"
+        }
+      ]
+    },
+    {
+      "name": "moodle",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/moodle/moodle"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:moodle:moodle"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:moodle:moodle"
         }
       ]
     },
@@ -3783,6 +4825,10 @@
           "id": "pkg:chocolatey/mysql"
         },
         {
+          "type": "purl",
+          "id": "pkg:github/mysql/mysql-server"
+        },
+        {
           "type": "cpe",
           "id": "cpe:2.3:a:oracle:mysql"
         }
@@ -3809,6 +4855,10 @@
           "id": "pkg:composer/neos/neos"
         },
         {
+          "type": "purl",
+          "id": "pkg:github/neos/neos"
+        },
+        {
           "type": "cpe",
           "id": "cpe:2.3:a:neos:neos_cms"
         }
@@ -3824,6 +4874,19 @@
         {
           "type": "purl",
           "id": "pkg:github/nestjs/nest"
+        }
+      ]
+    },
+    {
+      "name": "nextcloud",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/nextcloud/server"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:nextcloud:nextcloud_server"
         }
       ]
     },
@@ -3947,8 +5010,38 @@
           "id": "pkg:rpm/redhat/nodejs24"
         },
         {
+          "type": "purl",
+          "id": "pkg:github/nodejs/node"
+        },
+        {
           "type": "cpe",
           "id": "cpe:2.3:a:nodejs:node.js"
+        }
+      ]
+    },
+    {
+      "name": "nomad",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/hashicorp/nomad"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:hashicorp:nomad"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:hashicorp:nomad"
+        }
+      ]
+    },
+    {
+      "name": "notepad-plus-plus",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/notepad-plus-plus/notepad-plus-plus"
         }
       ]
     },
@@ -4081,8 +5174,29 @@
           "id": "pkg:docker/opensearchproject/opensearch"
         },
         {
+          "type": "purl",
+          "id": "pkg:github/opensearch-project/opensearch"
+        },
+        {
           "type": "cpe",
           "id": "cpe:2.3:a:amazon:opensearch"
+        }
+      ]
+    },
+    {
+      "name": "openssl",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/openssl/openssl"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:openssl:openssl"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:openssl:openssl"
         }
       ]
     },
@@ -4122,6 +5236,40 @@
         {
           "type": "purl",
           "id": "pkg:github/openwrt/openwrt"
+        }
+      ]
+    },
+    {
+      "name": "openzfs",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/openzfs/zfs"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:openzfs:openzfs"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:openzfs:openzfs"
+        }
+      ]
+    },
+    {
+      "name": "opnsense",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/opnsense/core"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:opnsense:opnsense"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:opnsense:opnsense"
         }
       ]
     },
@@ -4192,6 +5340,10 @@
           "id": "pkg:generic/perl"
         },
         {
+          "type": "purl",
+          "id": "pkg:github/perl/perl5"
+        },
+        {
           "type": "cpe",
           "id": "cpe:2.3:a:perl:perl"
         },
@@ -4248,6 +5400,23 @@
       ]
     },
     {
+      "name": "phpbb",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/phpbb/phpbb"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:phpbb:phpbb"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:phpbb:phpbb"
+        }
+      ]
+    },
+    {
       "name": "phpmyadmin",
       "identifiers": [
         {
@@ -4289,6 +5458,19 @@
       ]
     },
     {
+      "name": "pigeonhole",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/dovecot/pigeonhole"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:dovecot:pigeonhole"
+        }
+      ]
+    },
+    {
       "name": "plesk",
       "identifiers": [
         {
@@ -4302,6 +5484,19 @@
         {
           "type": "cpe",
           "id": "cpe:2.3:a:plesk:plesk"
+        }
+      ]
+    },
+    {
+      "name": "plone",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/plone/products.cmfplone"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:plone:plone"
         }
       ]
     },
@@ -4335,6 +5530,36 @@
       ]
     },
     {
+      "name": "podman",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/podman-container-tools/podman"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:podman_project:podman"
+        }
+      ]
+    },
+    {
+      "name": "postfix",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/vdukhovni/postfix"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:postfix:postfix"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:postfix:postfix"
+        }
+      ]
+    },
+    {
       "name": "postgresql",
       "identifiers": [
         {
@@ -4348,6 +5573,10 @@
         {
           "type": "purl",
           "id": "pkg:deb/ubuntu/postgresql"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/postgres/postgres"
         },
         {
           "type": "cpe",
@@ -4369,6 +5598,32 @@
         {
           "type": "cpe",
           "id": "cpe:2.3:a:microsoft:powershell"
+        }
+      ]
+    },
+    {
+      "name": "privatebin",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/privatebin/privatebin"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:privatebin:privatebin"
+        }
+      ]
+    },
+    {
+      "name": "proftpd",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/proftpd/proftpd"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:proftpd:proftpd"
         }
       ]
     },
@@ -4442,6 +5697,23 @@
         {
           "type": "purl",
           "id": "pkg:github/proxmox/pmg-api"
+        }
+      ]
+    },
+    {
+      "name": "puppet",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/puppetlabs/puppet"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:puppet:puppet"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:puppet:puppet"
         }
       ]
     },
@@ -4747,6 +6019,23 @@
       ]
     },
     {
+      "name": "qt",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/qt/qt5"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:qt:qt"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:qt:qt"
+        }
+      ]
+    },
+    {
       "name": "quarkus-framework",
       "identifiers": [
         {
@@ -4760,6 +6049,10 @@
         {
           "type": "purl",
           "id": "pkg:maven/io.quarkus.platform/quarkus-bom"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/quarkusio/quarkus"
         }
       ]
     },
@@ -4769,6 +6062,31 @@
         {
           "type": "purl",
           "id": "pkg:npm/quasar"
+        }
+      ]
+    },
+    {
+      "name": "rabbitmq",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/rabbitmq/rabbitmq-server"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:pivotal_software:rabbitmq"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:pivotal_software:rabbitmq"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:vmware:rabbitmq"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:vmware:rabbitmq"
         }
       ]
     },
@@ -4795,6 +6113,10 @@
         {
           "type": "purl",
           "id": "pkg:docker/rancher/rancher"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/rancher/rancher"
         },
         {
           "type": "cpe",
@@ -5009,8 +6331,29 @@
           "id": "pkg:brew/redis/redis"
         },
         {
+          "type": "purl",
+          "id": "pkg:github/redis/redis"
+        },
+        {
           "type": "cpe",
           "id": "cpe:2.3:a:redis:redis"
+        }
+      ]
+    },
+    {
+      "name": "redmine",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/redmine/redmine"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:redmine:redmine"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:redmine:redmine"
         }
       ]
     },
@@ -5032,6 +6375,10 @@
         {
           "type": "purl",
           "id": "pkg:brew/renovate"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/renovatebot/renovate"
         }
       ]
     },
@@ -5079,6 +6426,28 @@
       ]
     },
     {
+      "name": "roundcube",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/roundcube/roundcubemail"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:roundcube:webmail"
+        }
+      ]
+    },
+    {
+      "name": "rtpengine",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/sipwise/rtpengine"
+        }
+      ]
+    },
+    {
       "name": "ruby",
       "identifiers": [
         {
@@ -5110,12 +6479,29 @@
           "id": "pkg:rpm/centos/ruby"
         },
         {
+          "type": "purl",
+          "id": "pkg:github/ruby/ruby"
+        },
+        {
           "type": "cpe",
           "id": "cpe:/a:ruby-lang:ruby"
         },
         {
           "type": "cpe",
           "id": "cpe:2.3:a:ruby-lang:ruby"
+        }
+      ]
+    },
+    {
+      "name": "rust",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/rust-lang/rust"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:rust-lang:rust"
         }
       ]
     },
@@ -5129,6 +6515,10 @@
         {
           "type": "purl",
           "id": "pkg:docker/saltstack/salt"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/saltstack/salt"
         },
         {
           "type": "cpe",
@@ -5146,6 +6536,57 @@
       ]
     },
     {
+      "name": "sapmachine",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/sap/sapmachine"
+        }
+      ]
+    },
+    {
+      "name": "scala",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/scala/scala"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/lampepfl/dotty"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:scala-lang:scala"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:scala-lang:scala"
+        }
+      ]
+    },
+    {
+      "name": "shopware",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/shopware/shopware"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/shopware5/shopware"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:shopware:shopware"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:shopware:shopware"
+        }
+      ]
+    },
+    {
       "name": "silverstripe",
       "identifiers": [
         {
@@ -5159,11 +6600,49 @@
       ]
     },
     {
+      "name": "solr",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/lucene-solr"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/apache/solr"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:apache:solr"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:apache:solr"
+        }
+      ]
+    },
+    {
+      "name": "sonarqube-community",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/sonarsource/sonarqube"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:sonarsource:sonarqube"
+        }
+      ]
+    },
+    {
       "name": "sourcegraph",
       "identifiers": [
         {
           "type": "purl",
           "id": "pkg:docker/sourcegraph/sg"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/sourcegraph/deploy-sourcegraph-docker"
         },
         {
           "type": "cpe",
@@ -5440,6 +6919,14 @@
           "id": "pkg:apk/alpine/squid"
         },
         {
+          "type": "purl",
+          "id": "pkg:github/squid-cache/squid"
+        },
+        {
+          "type": "purl",
+          "id": "pkg:github/squid-cache/squid2"
+        },
+        {
           "type": "cpe",
           "id": "cpe:2.3:a:squid-cache:squid"
         }
@@ -5514,6 +7001,23 @@
       ]
     },
     {
+      "name": "symfony",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/symfony/symfony"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:sensiolabs:symfony"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:sensiolabs:symfony"
+        }
+      ]
+    },
+    {
       "name": "tailwind-css",
       "identifiers": [
         {
@@ -5523,6 +7027,23 @@
         {
           "type": "purl",
           "id": "pkg:npm/tailwindcss"
+        }
+      ]
+    },
+    {
+      "name": "tarantool",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/tarantool/tarantool"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:tarantool:tarantool"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:tarantool:tarantool"
         }
       ]
     },
@@ -5544,6 +7065,15 @@
         {
           "type": "cpe",
           "id": "cpe:/a:amauri:tarteaucitronjs"
+        }
+      ]
+    },
+    {
+      "name": "telegraf",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/influxdata/telegraf"
         }
       ]
     },
@@ -5574,6 +7104,15 @@
         {
           "type": "cpe",
           "id": "cpe:2.3:a:hashicorp:terraform"
+        }
+      ]
+    },
+    {
+      "name": "thumbor",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/thumbor/thumbor"
         }
       ]
     },
@@ -5646,6 +7185,23 @@
         {
           "type": "cpe",
           "id": "cpe:2.3:a:typo3:typo3"
+        }
+      ]
+    },
+    {
+      "name": "umbraco",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/umbraco/umbraco-cms"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:umbraco:umbraco_cms"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:umbraco:umbraco_cms"
         }
       ]
     },
@@ -5799,6 +7355,32 @@
       ]
     },
     {
+      "name": "weakforced",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/powerdns/weakforced"
+        }
+      ]
+    },
+    {
+      "name": "weechat",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/weechat/weechat"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:weechat:weechat"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:weechat:weechat"
+        }
+      ]
+    },
+    {
       "name": "windows-nano-server",
       "identifiers": [
         {
@@ -5827,6 +7409,10 @@
           "id": "pkg:chocolatey/wireshark"
         },
         {
+          "type": "purl",
+          "id": "pkg:github/wireshark/wireshark"
+        },
+        {
           "type": "cpe",
           "id": "cpe:2.3:a:wireshark:wireshark"
         },
@@ -5852,12 +7438,25 @@
           "id": "pkg:docker/bitnami/wordpress-nginx"
         },
         {
+          "type": "purl",
+          "id": "pkg:github/wordpress/wordpress-develop"
+        },
+        {
           "type": "cpe",
           "id": "cpe:2.3:a:wordpress:wordpress"
         },
         {
           "type": "cpe",
           "id": "cpe:/a:wordpress:wordpress"
+        }
+      ]
+    },
+    {
+      "name": "xcp-ng",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/xcp-ng/xcp-ng-release"
         }
       ]
     },
@@ -5883,6 +7482,23 @@
         {
           "type": "cpe",
           "id": "cpe:/a:yarnpkg:yarn"
+        }
+      ]
+    },
+    {
+      "name": "yocto",
+      "identifiers": [
+        {
+          "type": "purl",
+          "id": "pkg:github/yoctoproject/meta-yocto"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:2.3:a:linuxfoundation:yocto"
+        },
+        {
+          "type": "cpe",
+          "id": "cpe:/a:linuxfoundation:yocto"
         }
       ]
     },

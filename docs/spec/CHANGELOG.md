@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-23 · Alpine branches and repositories
+
+The [Alpine branches and repositories contract](https://velella.sh/ebb/spec/alpine-branches/) adds support context claims by branch, repository, architecture and package revision over a fixed Alpine package cohort. Existing payloads and readers are unchanged.
+
 ## 2026-12-22 · Managed PostgreSQL depth
 
 The [managed PostgreSQL depth contract](https://velella.sh/ebb/spec/managed-database-depth/) adds standard-end, billing and forced-upgrade milestones for RDS, Cloud SQL and Azure, and new RDS minor rules. A `conditional` billing or forced-upgrade milestone now reports `uncertain` instead of asserting its effect. Existing rule IDs are unchanged.

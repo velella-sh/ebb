@@ -83,6 +83,7 @@ templates intentionally repeat headings.
 - [/spec/nuget-version-history/](/spec/nuget-version-history/)
 - [/spec/ubuntu-esm-depth/](/spec/ubuntu-esm-depth/)
 - [/spec/lambda-consequences/](/spec/lambda-consequences/)
+- [/spec/alpine-branches/](/spec/alpine-branches/)
 - [/spec/managed-database-depth/](/spec/managed-database-depth/)
 | Original source | Disposition and destination |
 | --- | --- |
