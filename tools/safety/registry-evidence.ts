@@ -8,7 +8,7 @@ import type { RegistryV2, RegistryV2Rule } from "../../src/registry.js";
 import { parseVers, validateVersVersions, versContains } from "../../src/vers.js";
 import { parseGoRetractions } from "../importers/go-retract.js";
 import { nugetVersions } from "../importers/nuget-deprecation.js";
-import { parsePypiSimpleDocument, pypiArtifactVersion } from "../importers/pypi-http.js";
+import { pypiSimpleVersions } from "../importers/pypi-http.js";
 import { readRecording } from "../importers/recording.js";
 import { liveContext } from "../importers/run.js";
 import type { DraftRegistry, FetchOptions } from "../importers/types.js";
@@ -48,19 +48,7 @@ function sampleVersions(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capt
     }
     case "pypi": {
       const body = captures.get(`https://pypi.org/simple/${pkg}/`)?.body;
-      if (!body) return [];
-      const document = parsePypiSimpleDocument(body);
-      if (!Array.isArray(document.files)) return [];
-      return [
-        ...new Set(
-          document.files.flatMap((file) => {
-            if (!file || typeof file !== "object" || typeof (file as { filename?: unknown }).filename !== "string")
-              return [];
-            const version = pypiArtifactVersion((file as { filename: string }).filename, pkg);
-            return version ? [version] : [];
-          }),
-        ),
-      ];
+      return body ? pypiSimpleVersions(body, pkg) : [];
     }
     default:
       return [];

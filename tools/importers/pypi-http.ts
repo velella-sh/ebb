@@ -196,6 +196,22 @@ function fileVersion(filename: string, project: string): string | undefined {
 
 export const pypiArtifactVersion = fileVersion;
 
+/** Unique PyPI artifact versions parsed from a Simple API response. */
+export function pypiSimpleVersions(body: string, project: string): string[] {
+  const files = parsePypiSimpleDocument(body).files;
+  if (!Array.isArray(files)) return [];
+  return [
+    ...new Set(
+      files.flatMap((file) => {
+        if (!file || typeof file !== "object" || typeof (file as { filename?: unknown }).filename !== "string")
+          return [];
+        const version = pypiArtifactVersion((file as { filename: string }).filename, project);
+        return version ? [version] : [];
+      }),
+    ),
+  ];
+}
+
 /** Caches only the fields read by the PyPI importers, even on large projects. */
 function releaseBody(value: unknown): string {
   if (value === null || typeof value !== "object" || Array.isArray(value)) {

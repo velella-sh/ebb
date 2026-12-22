@@ -5,10 +5,10 @@ import { isIsoDate } from "../../src/registry.js";
 import type { PypiObservation } from "../coverage/pypi-inactive.js";
 import type { TopList } from "../coverage/top-lists.js";
 import { discoverPypiCandidates, PYPI_CANDIDATES } from "./pypi-candidates.js";
-import { parsePypiSimpleDocument, pypiHttpContext } from "./pypi-http.js";
+import { pypiHttpContext } from "./pypi-http.js";
 import { scanCheckpoint } from "./kit/checkpoint.js";
 import { readPypiInactive } from "./pypi-inactive.js";
-import { normalizeProject, SIMPLE_JSON, simpleUrl } from "./pypi.js";
+import { readPypiStatus } from "./pypi.js";
 import { liveContext } from "./run.js";
 import { readPypiSelection } from "./selection/pypi-top.js";
 import type { ImporterContext } from "./types.js";
@@ -69,16 +69,7 @@ export async function capturePypiObservations(
         observation.errors = [message];
       }
       try {
-        const body = await context.fetchText(simpleUrl(name), { accept: SIMPLE_JSON });
-        const detail = parsePypiSimpleDocument(body);
-        if (typeof detail.name !== "string" || normalizeProject(detail.name) !== normalizeProject(name)) {
-          throw new Error(`Unexpected project name at ${simpleUrl(name)}.`);
-        }
-        const rawStatus = (detail["project-status"] as { status?: unknown } | undefined)?.status;
-        if (rawStatus !== undefined && typeof rawStatus !== "string") {
-          throw new Error(`Invalid project status at ${simpleUrl(name)}.`);
-        }
-        observation.status = rawStatus ?? "active";
+        observation.status = (await readPypiStatus(context, name)) ?? "active";
       } catch (error) {
         const { message } = error as Error;
         if (/^(?:PyPI|Registry) scan paused:/u.test(message)) throw error;
@@ -101,7 +92,7 @@ if (process.argv[1] && pathToFileURL(process.argv[1]).href === import.meta.url) 
   const [output, cache] = positionals;
   if (!output || positionals.length > 2)
     throw new Error("Usage: pypi-audit <observations.json> [status-cache-directory] [--closure checkpoint-directory]");
-  let context = pypiHttpContext(liveContext(), cache, undefined, undefined, true);
+  let context = pypiHttpContext(liveContext(), cache);
   const selection = await readPypiSelection();
   let dependencyParents: Record<string, string> | undefined;
   if (values.closure) {

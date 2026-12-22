@@ -393,7 +393,7 @@ test("coverage shows new unique facts, unresolved records, freshness and precisi
   assert.equal(versContains(requestsRule.vers, "2.32.2"), false);
   assert.equal(requestsRule.event, "removed");
   assert.equal(requestsRule.provenance?.importer, "pypi-yanked");
-  assert.equal(requestsRule.provenance?.reviewer, "ebb-gates@37");
+  assert.equal(requestsRule.provenance?.reviewer, "ebb-gates@38");
   assert.ok(requestsRule.provenance?.checks?.every(({ result }) => result === "pass"));
   assert.ok(
     rules.some(({ id, event }) => id === "python.package.urllib3.end-of-support-1.26" && event === "end-of-support"),
