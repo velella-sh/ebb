@@ -71,7 +71,7 @@ export function compactPage(calendar: Calendar, html: string): string {
   const tables = [...html.matchAll(/<table\b[^>]*>[^]*?<\/table\s*>/giu)]
     .map(([table]) => table)
     .filter((table) => headers.includes(tablesIn(table)[0]?.[0]?.join("\u0000") ?? ""));
-  const policy = html.replace(/<[^>]+>/gu, "").replace(/\s+/gu, " ");
+  const policy = stripHtml(html).replace(/\s+/gu, " ");
   return [...tables, ...(policy.includes(AKS_MONTH_POLICY) ? [`<p>${AKS_MONTH_POLICY}</p>`] : [])].join("\n");
 }
 
