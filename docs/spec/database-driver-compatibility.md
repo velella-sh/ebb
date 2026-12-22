@@ -45,13 +45,13 @@ The bundled pgJDBC and Connector/J rows are evaluated offline. The pgJDBC page s
   },
   "status": "supported",
   "reason": "one driver row satisfies every queried runtime and server constraint",
-  "acceptedRowIds": ["pgjdbc-42.7"],
+  "acceptedRowIds": ["database-driver-compatibility.pgjdbc.42.7.15"],
   "rejectedRowIds": [],
   "candidates": [
     {
-      "rowId": "pgjdbc-42.7",
+      "rowId": "database-driver-compatibility.pgjdbc.42.7.15",
       "subject": "pkg:maven/org.postgresql/postgresql",
-      "subjectVers": "vers:maven/>=42.7.0|<42.8.0",
+      "subjectVers": "vers:maven/42.7.15",
       "kind": "documented",
       "source": {
         "url": "https://jdbc.postgresql.org/download/",

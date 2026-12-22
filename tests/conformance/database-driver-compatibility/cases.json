@@ -99,6 +99,14 @@
       { "purl": "pkg:generic/openssl", "version": "3.0" }
     ]
   },
+  "prerelease": {
+    "subject": "pkg:maven/org.postgresql/postgresql",
+    "version": "42.7.15",
+    "runtimes": [
+      { "purl": "pkg:generic/java", "version": "17-ea" },
+      { "purl": "pkg:generic/postgresql", "version": "16.4" }
+    ]
+  },
   "mysqlOldMajor": {
     "subject": "pkg:maven/com.mysql/mysql-connector-j",
     "version": "26.10.0",

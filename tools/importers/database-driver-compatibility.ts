@@ -18,8 +18,9 @@ export interface ConnectorJSnapshot {
 export const CONNECTOR_J_SNAPSHOTS: readonly ConnectorJSnapshot[] = [
   {
     version: "8.1",
-    url: "https://web.archive.org/web/2026id_/https://dev.mysql.com/doc/connector-j/8.1/en/connector-j-versions.html",
+    url: "https://web.archive.org/web/20231005035936id_/https://dev.mysql.com/doc/connector-j/8.1/en/connector-j-versions.html",
     sourceUrl: CONNECTOR_J_8_1_URL,
+    archivedAt: "2023-10-05",
   },
   {
     version: "9.0",

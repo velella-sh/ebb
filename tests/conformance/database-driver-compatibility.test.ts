@@ -14,6 +14,7 @@ const cases = JSON.parse(await readFile(`${directory}/cases.json`, "utf8")) as {
   crossAxis: Record<string, unknown>;
   missingServer: Record<string, unknown>;
   missingThirdAxis: Record<string, unknown>;
+  prerelease: Record<string, unknown>;
   mysqlOldMajor: Record<string, unknown>;
   mysql81: Record<string, unknown>;
 };
@@ -59,6 +60,13 @@ test("joint driver tuples keep row identity and preserve unknown axes", () => {
   assert.deepEqual(
     missingThird.candidates[0]?.constraints.map((constraint) => constraint.status),
     ["matched", "matched", "missing"],
+  );
+
+  const prerelease = reader.supports(cases.prerelease as never);
+  assert.equal(prerelease.status, "unknown");
+  assert.deepEqual(
+    prerelease.candidates[0]?.constraints.map((constraint) => constraint.status),
+    ["missing", "matched"],
   );
 
   const oldMajor = reader.supports(cases.mysqlOldMajor as never);

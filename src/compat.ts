@@ -1297,14 +1297,15 @@ export function createCompatibilityReader(tables: readonly CompatibilityTable[])
         const constraints = runtimes.map((runtime): DatabaseDriverCompatibilityConstraint => {
           const ranges = entry.requirements.filter(({ purl }) => purl === runtime.purl);
           if (!ranges.length) return { ...runtime, vers: "vers:generic/*", status: "missing" };
-          const stable = entry.kind !== "documented" || isStableRuntime(runtime.purl, runtime.version);
+          const vers = ranges.map(({ text }) => text).join("|");
+          if (entry.kind === "documented" && !isStableRuntime(runtime.purl, runtime.version))
+            return { ...runtime, vers, status: "missing" };
           const status =
-            stable &&
             canUse(entry.row, runtime.purl, runtime.version) &&
             ranges.every(({ range }) => matches(range, runtime.version))
               ? "matched"
               : "mismatched";
-          return { ...runtime, vers: ranges.map(({ text }) => text).join("|"), status };
+          return { ...runtime, vers, status };
         });
         const status = constraints.every(({ status: value }) => value === "matched")
           ? "supported"
