@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
@@ -7,6 +8,7 @@ import { test } from "node:test";
 
 import { check } from "../../src/index.js";
 import { validateRegistryV2 } from "../../src/registry.js";
+import { DEBIAN_SUPPORT_DEPTH_COVERAGE } from "../../tools/coverage/debian-support-depth.js";
 import {
   analyzeDebianSupportDepth,
   DEBIAN_SUPPORT_DEPTH_BASELINE_PATH,
@@ -53,7 +55,7 @@ import {
 import { ImporterError } from "../../tools/importers/types.js";
 
 const DISTRO_REGISTRY = "registry/distro.json";
-const COVERAGE_METRIC = "metrics/coverage/debian-support-depth.json";
+const COVERAGE_METRIC = DEBIAN_SUPPORT_DEPTH_COVERAGE;
 const COMMIT = "4cab597e1ec950561905b97cf29b73e1ebb5e6f8";
 const SHA256 = /^[a-f0-9]{64}$/u;
 
@@ -849,6 +851,17 @@ test("coverage reports unique facts, unresolved records, freshness and precision
 
   const checkedIn = await json<unknown>(COVERAGE_METRIC);
   assert.deepEqual(report, checkedIn);
+  const directory = await mkdtemp(join(tmpdir(), "ebb-debian-support-depth-coverage-"));
+  try {
+    const out = join(directory, "report.json");
+    execFileSync(process.execPath, ["dist/tools/coverage/debian-support-depth.js", "--out", out], {
+      cwd: process.cwd(),
+      encoding: "utf8",
+    });
+    assert.equal(await readFile(out, "utf8"), await readFile(COVERAGE_METRIC, "utf8"));
+  } finally {
+    await rm(directory, { recursive: true, force: true });
+  }
   assert.throws(
     () =>
       debianSupportDepthCoverageReport({
