@@ -138,7 +138,9 @@ describe("packed npm version depth reports verified version-level deprecations",
         positive.sources.some((source) => {
           try {
             const parsed = new URL(source);
-            return parsed.protocol === "https:" && parsed.host === "registry.npmjs.org" && parsed.pathname === "/rimraf";
+            return (
+              parsed.protocol === "https:" && parsed.host === "registry.npmjs.org" && parsed.pathname === "/rimraf"
+            );
           } catch {
             return false;
           }
