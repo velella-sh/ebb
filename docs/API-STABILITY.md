@@ -48,7 +48,7 @@ CI locks the root entry point (`"."` → [`src/index.ts`](https://github.com/vel
 
 What that check **does** enforce:
 
-- All 15 public runtime exports and public type exported from `@velella/ebb`, plus their TypeScript signatures. Any unreviewed signature or export diff fails CI until `api/ebb.api.md` is updated in the same PR.
+- All 16 public runtime exports and public type exported from `@velella/ebb`, plus their TypeScript signatures. Any unreviewed signature or export diff fails CI until `api/ebb.api.md` is updated in the same PR.
 
 What that check **does not** promise:
 
@@ -61,7 +61,7 @@ What that check **does not** promise:
 
 | Entry point | Classification | Locked by `api/ebb.api.md` | Exports & notes |
 | --- | --- | --- | --- |
-| `@velella/ebb` | Root public API (ESM only; `require` throws ESM-only error) | Yes | Runtime: `asOf`, `check`, `checkAll`, `createEbb`, `preload`, `recent`, `replacementFor`, `replacementsFor`, `rulesFor`, `sourcesOf`, `stale`, `supportedVersions`, `timeline`, `toICal`, `upcoming`. Public types are listed in the [API report](https://github.com/velella-sh/ebb/blob/main/api/ebb.api.md). |
+| `@velella/ebb` | Root public API (ESM only; `require` throws ESM-only error) | Yes | Runtime: `asOf`, `check`, `checkAll`, `createEbb`, `optimizeSupport`, `preload`, `recent`, `replacementFor`, `replacementsFor`, `rulesFor`, `sourcesOf`, `stale`, `supportedVersions`, `timeline`, `toICal`, `upcoming`. Public types are listed in the [API report](https://github.com/velella-sh/ebb/blob/main/api/ebb.api.md). |
 | `@velella/ebb/package.json` | Package metadata | No | Static JSON [`package.json`](https://github.com/velella-sh/ebb/blob/main/package.json) via `"./package.json"`. |
 | `@velella/ebb/verify` | Zero-dependency verification entry point | No | Runtime: `loadBundle`, `verifyDataBundle`, `verifyArtifactSignature`, `verifyReleaseLog`. Native `node:crypto` implementation. |
 | `@velella/ebb/create` | Factory entry point | No | Runtime: `createEbb`. Scoped instance factory. |

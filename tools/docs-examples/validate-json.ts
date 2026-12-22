@@ -16,6 +16,7 @@ const knownVersions: Record<string, string> = {
   "ebb.javascript-compatibility.v1": "javascript-compatibility.v1.schema.json",
   "ebb.database-driver-compatibility.v1": "database-driver-compatibility.v1.schema.json",
   "ebb.kubernetes-compatibility.v1": "kubernetes-compatibility.v1.schema.json",
+  "ebb.support-optimizer.v1": "support-optimizer.v1.schema.json",
   "ebb.data-bundle.v2": "data-bundle.v2.schema.json",
   "ebb.image-variants.v1": "image-variants.v1.schema.json",
   "ebb.prediction.v1": "prediction.v1.schema.json",

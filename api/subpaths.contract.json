@@ -132,6 +132,7 @@
       "check": true,
       "checkAll": true,
       "createEbb": true,
+      "optimizeSupport": true,
       "preload": true,
       "recent": true,
       "replacementFor": true,
@@ -376,6 +377,7 @@
       "runReleaseLog": true
     },
     "./compat": {
+      "bundledCompatibilityTables": true,
       "createCompatibilityReader": true,
       "documentedSupport": true,
       "firstSupporting": true,
@@ -1005,6 +1007,7 @@
       "check": true,
       "checkAll": true,
       "createEbb": true,
+      "optimizeSupport": true,
       "preload": true,
       "recent": true,
       "replacementFor": true,
@@ -1421,6 +1424,9 @@
       "normalizeSupportContext": true,
       "resolveSupportContext": true,
       "supportContextCacheKey": true
+    },
+    "./support-optimizer": {
+      "optimizeSupport": true
     },
     "./timeline": {
       "timeline": true

@@ -1,0 +1,41 @@
+{
+  "schemaVersion": "ebb.support-optimizer.v1",
+  "asOf": "2026-12-22",
+  "minDays": 730,
+  "status": "feasible",
+  "complete": false,
+  "bestIdentity": "pkg:generic/python@3.12,pkg:pypi/django@5.2.8",
+  "bestDays": 812,
+  "limitingPurl": "pkg:pypi/django",
+  "limitingVersion": "5.2.8",
+  "limitingEnd": "2029-03-13",
+  "windowStart": "2025-04-02",
+  "windowEnd": "2029-03-13",
+  "rankedCount": 3,
+  "rankedDays": [812, 812, 729],
+  "unknownReasons": ["unknown-end-date"],
+  "unknownVersion": "6.0.0",
+  "conflictCount": 0,
+  "visitedStates": 7,
+  "bestFields": [
+    "changeCount",
+    "guaranteedDays",
+    "identity",
+    "limitingComponent",
+    "ltsCount",
+    "rank",
+    "versions",
+    "window"
+  ],
+  "queryFields": ["asOf", "components", "evidence", "ltsOnly", "maxStates", "minDays", "observedAt", "scope"],
+  "tupleFields": [
+    "changeCount",
+    "guaranteedDays",
+    "identity",
+    "limitingComponent",
+    "ltsCount",
+    "rank",
+    "versions",
+    "window"
+  ]
+}

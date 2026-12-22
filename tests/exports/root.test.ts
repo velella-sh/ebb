@@ -26,6 +26,7 @@ import {
   check,
   checkAll,
   createEbb,
+  optimizeSupport,
   preload,
   recent,
   replacementFor,
@@ -39,6 +40,7 @@ test("root entry exports only the public functions at runtime", () => {
     "check",
     "checkAll",
     "createEbb",
+    "optimizeSupport",
     "preload",
     "recent",
     "replacementFor",
@@ -105,6 +107,20 @@ test("root exports evaluate components and expose the public types", () => {
 
   const scoped = createEbb({ ecosystems: ["npm"] });
   assert.equal(scoped.check("pkg:npm/request", "2.88.2").status, "deprecated");
+  const optimized = optimizeSupport({
+    asOf: "2026-12-22",
+    minDays: 730,
+    components: [
+      {
+        purl: "pkg:generic/app",
+        versions: ["1.0.0"],
+        windows: { "1.0.0": [{ from: "2026-12-22", to: "2029-03-12" }] },
+      },
+    ],
+    tables: [],
+  });
+  assert.equal(optimized.schemaVersion, "ebb.support-optimizer.v1");
+  assert.equal(optimized.best?.guaranteedDays, 812);
   assert.equal(typeof preload, "function");
   assert.equal(typeof recent, "function");
 

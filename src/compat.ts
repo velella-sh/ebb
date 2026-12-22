@@ -1518,17 +1518,23 @@ export function createCompatibilityReader(tables: readonly CompatibilityTable[])
 }
 
 let bundledReader: CompatibilityReader | undefined;
+let bundledTableList: readonly CompatibilityTable[] | undefined;
 
-function bundled(): CompatibilityReader {
-  if (!bundledReader) {
+/** @internal Reads bundled compatibility tables once for offline tuple evaluation. */
+export function bundledCompatibilityTables(): readonly CompatibilityTable[] {
+  if (!bundledTableList) {
     const directory = new URL("../../registry/tables/", import.meta.url);
-    const tables = readdirSync(directory, { withFileTypes: true })
+    bundledTableList = readdirSync(directory, { withFileTypes: true })
       .filter((entry) => entry.isFile() && entry.name.endsWith(".compat.json"))
       .map((entry) => entry.name)
       .sort()
       .map((name) => JSON.parse(readFileSync(new URL(name, directory), "utf8")) as CompatibilityTable);
-    bundledReader = createCompatibilityReader(tables);
   }
+  return bundledTableList;
+}
+
+function bundled(): CompatibilityReader {
+  bundledReader ??= createCompatibilityReader(bundledCompatibilityTables());
   return bundledReader;
 }
 
