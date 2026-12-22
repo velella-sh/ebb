@@ -3,6 +3,7 @@ import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
+import { URL } from "node:url";
 import { createCompatibilityReader, documentedSupport, requirementsOf, supports } from "../../src/compat.js";
 import type { CompatibilityTable } from "../../src/compat.js";
 import { execute } from "../../tools/importers/run.js";
@@ -281,7 +282,7 @@ test("checkpointed replay resumes complete pages and failed runs preserve the pr
     failing.import({
       now: new Date("2026-12-22T12:00:00Z"),
       async fetchText(url, fetchOptions) {
-        if (url.includes("fastapi.tiangolo.com")) throw new Error("GET fastapi failed: HTTP 503");
+        if (new URL(url).hostname === "fastapi.tiangolo.com") throw new Error("GET fastapi failed: HTTP 503");
         return replay.fetchText(url, fetchOptions);
       },
     }),
@@ -293,7 +294,7 @@ test("checkpointed replay resumes complete pages and failed runs preserve the pr
   const partial = await missing.import({
     now: new Date("2026-12-22T12:00:00Z"),
     async fetchText(url, options) {
-      if (url.includes("fastapi.tiangolo.com")) throw new Error("GET fastapi failed: HTTP 404");
+      if (new URL(url).hostname === "fastapi.tiangolo.com") throw new Error("GET fastapi failed: HTTP 404");
       return replay.fetchText(url, options);
     },
   });
