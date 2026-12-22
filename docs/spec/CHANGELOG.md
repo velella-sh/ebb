@@ -15,6 +15,10 @@ The [Alpine branches and repositories contract](https://velella.sh/ebb/spec/alpi
 
 The [managed PostgreSQL depth contract](https://velella.sh/ebb/spec/managed-database-depth/) adds standard-end, billing and forced-upgrade milestones for RDS, Cloud SQL and Azure, and new RDS minor rules. A `conditional` billing or forced-upgrade milestone now reports `uncertain` instead of asserting its effect. Existing rule IDs are unchanged.
 
+## 2026-12-22 · Serverless lifecycle stages
+
+The [serverless lifecycle stages contract](https://velella.sh/ebb/spec/serverless-lifecycle/) adds managed-service support context claims for Google Cloud Run functions generations and Azure Functions worker models. Existing payloads, readers and rule IDs are unchanged.
+
 ## 2026-12-22 · Lambda operation blocks
 
 The [Lambda operation blocks contract](https://velella.sh/ebb/spec/lambda-consequences/) adds creation-block and update-block milestones to deprecated Lambda runtime rules. Existing fields and rule IDs are unchanged.
