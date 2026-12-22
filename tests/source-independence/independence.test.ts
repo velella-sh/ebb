@@ -106,6 +106,7 @@ test("officialDocument normalises registry pages and rejects unusable citations"
     "https://raw.githubusercontent.com/o/r/main/README.md",
   );
   assert.equal(officialDocument("https://go.dev/ref/mod"), undefined);
+  assert.equal(officialDocument("https://packaging.python.org/en/latest/specifications/file-yanking/"), undefined);
   assert.equal(officialDocument("https://endoflife.date/node"), undefined);
   assert.equal(officialDocument("http://example.com/insecure"), undefined);
   assert.equal(officialDocument("https://user:pw@example.com/x"), undefined);

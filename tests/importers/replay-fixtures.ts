@@ -10,6 +10,8 @@ import { npmDeprecatedImporter } from "../../tools/importers/npm.js";
 import { npmSelectionImporter } from "../../tools/importers/npm-versions.js";
 import { npmVersionDepthImporter } from "../../tools/importers/npm-version-depth.js";
 import { readNpmVersionDepthSelection } from "../../tools/importers/selection/npm-version-depth.js";
+import { pypiYankedImporter } from "../../tools/importers/pypi-yanked.js";
+import { readPypiYankedSelection } from "../../tools/importers/selection/pypi-yanked.js";
 import { pypiInactive } from "../../tools/importers/pypi-inactive.js";
 import { createRunnerImagesImporter } from "../../tools/importers/runner-images.js";
 import { runtimeSupportImporter } from "../../tools/importers/runtime-support.js";
@@ -112,6 +114,10 @@ export async function replayFixture(registered: RegisteredImporter) {
     case "npm-version-depth":
       importer = npmVersionDepthImporter(await readNpmVersionDepthSelection());
       path = `${recordings}/npm-version-depth/recording.json`;
+      break;
+    case "pypi-yanked":
+      importer = pypiYankedImporter(await readPypiYankedSelection());
+      path = `${recordings}/pypi-yanked/recording.json`;
       break;
     case "pypi-inactive":
       importer = pypiInactive(["bleach", "click-plugins", "requests"]);

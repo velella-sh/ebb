@@ -31,8 +31,8 @@ test("rulesFor returns [] for known packages with zero rules in the registry", (
     "pkg:npm/zod@3.24.0?arch=x64#lib",
     "pkg:npm/typescript",
     "pkg:npm/lodash",
-    "pkg:pypi/Requests",
-    "pkg:pypi/requests@2.32.3",
+    "pkg:pypi/IDNA",
+    "pkg:pypi/idna@3.7",
     "pkg:cargo/serde",
   ];
 

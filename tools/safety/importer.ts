@@ -108,7 +108,7 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
       },
     );
     const expanded =
-      (vendor || ["dotnet-2", "go-2", "php-2", "rust-2"].includes(importer)) &&
+      (vendor || ["dotnet-2", "go-2", "php-2", "rust-2", "pypi-yanked"].includes(importer)) &&
       (await access(join(dir, "registry-evidence.json")).then(
         () => true,
         (error: NodeJS.ErrnoException) => {
@@ -138,7 +138,12 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
     const npm =
       importer === "npm-deprecated" || importer === "npm-deprecated-versions" || importer === "npm-version-depth";
     const reportDispositions =
-      npm || expanded || importer === "pypi-status" || importer === "pypi-inactive" || importer === "java-2";
+      npm ||
+      expanded ||
+      importer === "pypi-status" ||
+      importer === "pypi-inactive" ||
+      importer === "pypi-yanked" ||
+      importer === "java-2";
     const dispositions = new Map(
       drafts.rules.map(({ id }) => [
         id,

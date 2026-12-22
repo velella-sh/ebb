@@ -46,6 +46,8 @@ import { phpSupportedVersionsImporter } from "./php-1.js";
 import { phpPackagistAbandonedImporter } from "./php-2.js";
 import { pypiInactiveImporter } from "./pypi-inactive.js";
 import { pypiStatusImporter } from "./pypi.js";
+import { pypiYankedImporter } from "./pypi-yanked.js";
+import { readPypiYankedSelection } from "./selection/pypi-yanked.js";
 import { pythonReleaseCycleImporter } from "./python.js";
 import { rubyMaintenanceImporter } from "./ruby-1.js";
 import { runnerImagesImporter } from "./runner-images.js";
@@ -75,6 +77,7 @@ const pythonCompatibilitySelection = await readPythonCompatibilitySelection();
 const npmSelection = JSON.parse(await readFile(NPM_SELECTION, "utf8")) as NpmSelection;
 validateSelection(npmSelection);
 const npmVersionDepthSelection = await readNpmVersionDepthSelection();
+const pypiYankedSelection = await readPypiYankedSelection();
 const distroSelection = JSON.parse(
   await readFile("tools/importers/selection/distro-top.json", "utf8"),
 ) as DistroSelection;
@@ -126,6 +129,7 @@ const implementations: readonly RegisteredImporter[] = [
   phpPackagistAbandonedImporter,
   pypiInactiveImporter,
   pypiStatusImporter,
+  pypiYankedImporter(pypiYankedSelection),
   pythonReleaseCycleImporter,
   archivedActionsImporter,
   runnerImagesImporter,
@@ -343,6 +347,11 @@ const policies: Record<string, Policy> = {
     freshnessDays: 90,
     candidateSource: "selection/pypi-top.json",
     kind: "registry-flag",
+  },
+  "pypi-yanked": {
+    freshnessDays: 30,
+    requestCap: 4,
+    candidateSource: "selection/pypi-yanked.json",
   },
   "python-release-cycle": {
     freshnessDays: 60,

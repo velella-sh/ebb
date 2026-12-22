@@ -1,0 +1,1044 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-22",
+  "commit": null,
+  "selection": {
+    "path": "tools/importers/selection/pypi-yanked.json",
+    "query": "fixed wave-6 cohort of PyPI projects with withdrawn releases: click, pip, requests, urllib3",
+    "cursor": {
+      "offset": 0,
+      "limit": 4,
+      "next": null
+    },
+    "capturedAt": "2026-12-22",
+    "digest": "c0bf7639281b438499ca713c53e24be327b4eb988ae58a0352fa5e674b7dfb51"
+  },
+  "baseline": {
+    "path": "tests/importers/recordings/pypi-yanked/baseline.json",
+    "inputDigest": "af6bf8c6f9f542c9b9e4e846154ceed21f5808c4fe8dd3f04fe15f74235ded53",
+    "selectionDigest": "c0bf7639281b438499ca713c53e24be327b4eb988ae58a0352fa5e674b7dfb51",
+    "denominator": 10,
+    "numerator": 0,
+    "unresolved": 10,
+    "rules": []
+  },
+  "coverage": {
+    "numerator": 9,
+    "denominator": 10,
+    "unknowns": 1,
+    "rate": 0.9,
+    "growth": 9,
+    "items": [
+      {
+        "key": "pkg:pypi/click@8.2.2",
+        "purl": "pkg:pypi/click",
+        "version": "8.2.2",
+        "state": "verified",
+        "observationState": "complete",
+        "artifacts": [
+          {
+            "filename": "click-8.2.2-py3-none-any.whl",
+            "sha256": "52e1e9f5d3db8c85aa76968c7c67ed41ddbacb167f43201511c8fd61eb5ba2ca",
+            "pointer": "/files/110/yanked",
+            "yank": {
+              "kind": "reason",
+              "reason": "Unintended change in behavior of boolean options and None"
+            }
+          },
+          {
+            "filename": "click-8.2.2.tar.gz",
+            "sha256": "068616e6ef9705a07b6db727cb9c248f4eb9dae437a30239f56fa94b18b852ef",
+            "pointer": "/files/111/yanked",
+            "yank": {
+              "kind": "reason",
+              "reason": "Unintended change in behavior of boolean options and None"
+            }
+          }
+        ],
+        "reasons": [
+          "Unintended change in behavior of boolean options and None"
+        ],
+        "rules": [
+          "python.package.click.yanked-8-2-2"
+        ],
+        "evidence": [
+          {
+            "ruleId": "python.package.click.yanked-8-2-2",
+            "title": "click PyPI Simple API file list",
+            "url": "https://pypi.org/simple/click/",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/0ba49b60ff771348a0bd95b1ec459df3e4ca2d9535063eb2281ec1eeb2f24ba4",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "ruleId": "python.package.click.yanked-8-2-2",
+            "title": "PyPI file yanking (PEP 592)",
+            "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "key": "pkg:pypi/pip@20.0",
+        "purl": "pkg:pypi/pip",
+        "version": "20.0",
+        "state": "verified",
+        "observationState": "complete",
+        "artifacts": [
+          {
+            "filename": "pip-20.0-py2.py3-none-any.whl",
+            "sha256": "eea07b449d969dbc8c062c157852cf8ed2ad1b8b5ac965a6b819e62929e41703",
+            "pointer": "/files/135/yanked",
+            "yank": {
+              "kind": "true"
+            }
+          },
+          {
+            "filename": "pip-20.0.tar.gz",
+            "sha256": "5128e9a9401f1d16c1d15b2ed766a79d7813db1538428d0b0ce74838249e3a41",
+            "pointer": "/files/136/yanked",
+            "yank": {
+              "kind": "true"
+            }
+          }
+        ],
+        "reasons": [],
+        "rules": [
+          "python.package.pip.yanked-20-0"
+        ],
+        "evidence": [
+          {
+            "ruleId": "python.package.pip.yanked-20-0",
+            "title": "pip PyPI Simple API file list",
+            "url": "https://pypi.org/simple/pip/",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/fdc85ce877f2b12a73f803c04120222dcbb1101089d9dd0cb0bd78d8dc47e86c",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "ruleId": "python.package.pip.yanked-20-0",
+            "title": "PyPI file yanking (PEP 592)",
+            "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "key": "pkg:pypi/pip@20.3.2",
+        "purl": "pkg:pypi/pip",
+        "version": "20.3.2",
+        "state": "verified",
+        "observationState": "complete",
+        "artifacts": [
+          {
+            "filename": "pip-20.3.2-py2.py3-none-any.whl",
+            "sha256": "8d779b6a85770bc5f624b5c8d4d922ea2e3cd9ce6ee92aa260f12a9f072477bc",
+            "pointer": "/files/165/yanked",
+            "yank": {
+              "kind": "true"
+            }
+          },
+          {
+            "filename": "pip-20.3.2.tar.gz",
+            "sha256": "aa1516c1c8f6f634919cbd8a58fc81432b0fa96f421a97d05a205ee86b07c43d",
+            "pointer": "/files/166/yanked",
+            "yank": {
+              "kind": "true"
+            }
+          }
+        ],
+        "reasons": [],
+        "rules": [
+          "python.package.pip.yanked-20-3-2"
+        ],
+        "evidence": [
+          {
+            "ruleId": "python.package.pip.yanked-20-3-2",
+            "title": "pip PyPI Simple API file list",
+            "url": "https://pypi.org/simple/pip/",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/fdc85ce877f2b12a73f803c04120222dcbb1101089d9dd0cb0bd78d8dc47e86c",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "ruleId": "python.package.pip.yanked-20-3-2",
+            "title": "PyPI file yanking (PEP 592)",
+            "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "key": "pkg:pypi/pip@21.2",
+        "purl": "pkg:pypi/pip",
+        "version": "21.2",
+        "state": "verified",
+        "observationState": "complete",
+        "artifacts": [
+          {
+            "filename": "pip-21.2-py3-none-any.whl",
+            "sha256": "71f447dff669d8e2f72b880e3d7ddea2c85cfeba0d14f3307f66fc40ff755176",
+            "pointer": "/files/183/yanked",
+            "yank": {
+              "kind": "reason",
+              "reason": "See https://github.com/pypa/pip/issues/8711"
+            }
+          },
+          {
+            "filename": "pip-21.2.tar.gz",
+            "sha256": "9254a86b6ff4409f9a6077a93f9b6d27f5d81192a94b8fc94d55ffb763a72c8b",
+            "pointer": "/files/184/yanked",
+            "yank": {
+              "kind": "reason",
+              "reason": "See https://github.com/pypa/pip/issues/8711"
+            }
+          }
+        ],
+        "reasons": [
+          "See https://github.com/pypa/pip/issues/8711"
+        ],
+        "rules": [
+          "python.package.pip.yanked-21-2"
+        ],
+        "evidence": [
+          {
+            "ruleId": "python.package.pip.yanked-21-2",
+            "title": "pip PyPI Simple API file list",
+            "url": "https://pypi.org/simple/pip/",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/fdc85ce877f2b12a73f803c04120222dcbb1101089d9dd0cb0bd78d8dc47e86c",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "ruleId": "python.package.pip.yanked-21-2",
+            "title": "PyPI file yanking (PEP 592)",
+            "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "key": "pkg:pypi/requests@2.32.0",
+        "purl": "pkg:pypi/requests",
+        "version": "2.32.0",
+        "state": "verified",
+        "observationState": "complete",
+        "artifacts": [
+          {
+            "filename": "requests-2.32.0-py3-none-any.whl",
+            "sha256": "f2c3881dddb70d056c5bd7600a4fae312b2a300e39be6a118d30b90bd27262b5",
+            "pointer": "/files/220/yanked",
+            "yank": {
+              "kind": "reason",
+              "reason": "Yanked due to conflicts with CVE-2024-35195 mitigation"
+            }
+          },
+          {
+            "filename": "requests-2.32.0.tar.gz",
+            "sha256": "fa5490319474c82ef1d2c9bc459d3652e3ae4ef4c4ebdd18a21145a47ca4b6b8",
+            "pointer": "/files/221/yanked",
+            "yank": {
+              "kind": "reason",
+              "reason": "Yanked due to conflicts with CVE-2024-35195 mitigation"
+            }
+          }
+        ],
+        "reasons": [
+          "Yanked due to conflicts with CVE-2024-35195 mitigation"
+        ],
+        "rules": [
+          "python.package.requests.yanked-2-32-0"
+        ],
+        "evidence": [
+          {
+            "ruleId": "python.package.requests.yanked-2-32-0",
+            "title": "requests PyPI Simple API file list",
+            "url": "https://pypi.org/simple/requests/",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/10134c88be5b9cf099b4b23c758c26a85f47097243c082f126019f1b3dbbf654",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "ruleId": "python.package.requests.yanked-2-32-0",
+            "title": "PyPI file yanking (PEP 592)",
+            "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "key": "pkg:pypi/requests@2.32.1",
+        "purl": "pkg:pypi/requests",
+        "version": "2.32.1",
+        "state": "verified",
+        "observationState": "complete",
+        "artifacts": [
+          {
+            "filename": "requests-2.32.1-py3-none-any.whl",
+            "sha256": "21ac9465cdf8c1650fe1ecde8a71669a93d4e6f147550483a2967d08396a56a5",
+            "pointer": "/files/222/yanked",
+            "yank": {
+              "kind": "reason",
+              "reason": "Yanked due to conflicts with CVE-2024-35195 mitigation "
+            }
+          },
+          {
+            "filename": "requests-2.32.1.tar.gz",
+            "sha256": "eb97e87e64c79e64e5b8ac75cee9dd1f97f49e289b083ee6be96268930725685",
+            "pointer": "/files/223/yanked",
+            "yank": {
+              "kind": "reason",
+              "reason": "Yanked due to conflicts with CVE-2024-35195 mitigation "
+            }
+          }
+        ],
+        "reasons": [
+          "Yanked due to conflicts with CVE-2024-35195 mitigation "
+        ],
+        "rules": [
+          "python.package.requests.yanked-2-32-1"
+        ],
+        "evidence": [
+          {
+            "ruleId": "python.package.requests.yanked-2-32-1",
+            "title": "requests PyPI Simple API file list",
+            "url": "https://pypi.org/simple/requests/",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/10134c88be5b9cf099b4b23c758c26a85f47097243c082f126019f1b3dbbf654",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "ruleId": "python.package.requests.yanked-2-32-1",
+            "title": "PyPI file yanking (PEP 592)",
+            "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "key": "pkg:pypi/urllib3@1.25",
+        "purl": "pkg:pypi/urllib3",
+        "version": "1.25",
+        "state": "verified",
+        "observationState": "complete",
+        "artifacts": [
+          {
+            "filename": "urllib3-1.25-py2.py3-none-any.whl",
+            "sha256": "a08afe8b057ba35963364711a1f36d346375da0c118f611f35c0252375338c7c",
+            "pointer": "/files/74/yanked",
+            "yank": {
+              "kind": "reason",
+              "reason": "Broken release"
+            }
+          },
+          {
+            "filename": "urllib3-1.25.tar.gz",
+            "sha256": "f03eeb431c77b88cf8747d47e94233a91d0e0fdae1cf09e0b21405a885700266",
+            "pointer": "/files/75/yanked",
+            "yank": {
+              "kind": "reason",
+              "reason": "Broken release"
+            }
+          }
+        ],
+        "reasons": [
+          "Broken release"
+        ],
+        "rules": [
+          "python.package.urllib3.yanked-1-25"
+        ],
+        "evidence": [
+          {
+            "ruleId": "python.package.urllib3.yanked-1-25",
+            "title": "urllib3 PyPI Simple API file list",
+            "url": "https://pypi.org/simple/urllib3/",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/71a02a2ae97a88c48c126f7a46391ce66cbfe53d01778ff2eeec7f0dfac6dffe",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "ruleId": "python.package.urllib3.yanked-1-25",
+            "title": "PyPI file yanking (PEP 592)",
+            "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "key": "pkg:pypi/urllib3@1.25.1",
+        "purl": "pkg:pypi/urllib3",
+        "version": "1.25.1",
+        "state": "verified",
+        "observationState": "complete",
+        "artifacts": [
+          {
+            "filename": "urllib3-1.25.1-py2.py3-none-any.whl",
+            "sha256": "a9645efd62b9fc1c7cad8ed93e162aad4c6bfd90e143966ddd4099b78cd244be",
+            "pointer": "/files/76/yanked",
+            "yank": {
+              "kind": "reason",
+              "reason": "Broken release"
+            }
+          },
+          {
+            "filename": "urllib3-1.25.1.tar.gz",
+            "sha256": "904bd981d6371bb95a200c0ec9dba5ba7cc980f2d6b125bd793fefe3293be388",
+            "pointer": "/files/77/yanked",
+            "yank": {
+              "kind": "reason",
+              "reason": "Broken release"
+            }
+          }
+        ],
+        "reasons": [
+          "Broken release"
+        ],
+        "rules": [
+          "python.package.urllib3.yanked-1-25-1"
+        ],
+        "evidence": [
+          {
+            "ruleId": "python.package.urllib3.yanked-1-25-1",
+            "title": "urllib3 PyPI Simple API file list",
+            "url": "https://pypi.org/simple/urllib3/",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/71a02a2ae97a88c48c126f7a46391ce66cbfe53d01778ff2eeec7f0dfac6dffe",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "ruleId": "python.package.urllib3.yanked-1-25-1",
+            "title": "PyPI file yanking (PEP 592)",
+            "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "key": "pkg:pypi/urllib3@2.0.0",
+        "purl": "pkg:pypi/urllib3",
+        "version": "2.0.0",
+        "state": "verified",
+        "observationState": "complete",
+        "artifacts": [
+          {
+            "filename": "urllib3-2.0.0-py3-none-any.whl",
+            "sha256": "8f7f917bc6ff1c021c4b7b677229c455a7612878748581f6de39fd45e4fa21ae",
+            "pointer": "/files/148/yanked",
+            "yank": {
+              "kind": "reason",
+              "reason": "Truncated response bodies when streaming a large compressed body. Upgrade to at least 2.0.2 (See: https://github.com/urllib3/urllib3/issues/3009)"
+            }
+          },
+          {
+            "filename": "urllib3-2.0.0.tar.gz",
+            "sha256": "da21131828d290d6331d0d93a18f062ead1ec4fe0cfebbcefc95ee5368f7188a",
+            "pointer": "/files/149/yanked",
+            "yank": {
+              "kind": "reason",
+              "reason": "Truncated response bodies when streaming a large compressed body. Upgrade to at least 2.0.2 (See: https://github.com/urllib3/urllib3/issues/3009)"
+            }
+          }
+        ],
+        "reasons": [
+          "Truncated response bodies when streaming a large compressed body. Upgrade to at least 2.0.2 (See: https://github.com/urllib3/urllib3/issues/3009)"
+        ],
+        "rules": [
+          "python.package.urllib3.yanked-2-0-0"
+        ],
+        "evidence": [
+          {
+            "ruleId": "python.package.urllib3.yanked-2-0-0",
+            "title": "urllib3 PyPI Simple API file list",
+            "url": "https://pypi.org/simple/urllib3/",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/71a02a2ae97a88c48c126f7a46391ce66cbfe53d01778ff2eeec7f0dfac6dffe",
+            "accessedAt": "2026-12-22"
+          },
+          {
+            "ruleId": "python.package.urllib3.yanked-2-0-0",
+            "title": "PyPI file yanking (PEP 592)",
+            "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+            "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+            "accessedAt": "2026-12-22"
+          }
+        ]
+      },
+      {
+        "key": "pkg:pypi/urllib3@2.0.1",
+        "purl": "pkg:pypi/urllib3",
+        "version": "2.0.1",
+        "state": "unresolved",
+        "observationState": "complete",
+        "artifacts": [
+          {
+            "filename": "urllib3-2.0.1-py3-none-any.whl",
+            "sha256": "d75e5ece05ff170e323303fd924edf29e705f5ae057c489f453a686b639bb68a",
+            "pointer": "/files/150/yanked",
+            "yank": {
+              "kind": "reason",
+              "reason": "Truncated response bodies when streaming a large compressed body. Upgrade to at least 2.0.2 (See: https://github.com/urllib3/urllib3/issues/3009)"
+            }
+          },
+          {
+            "filename": "urllib3-2.0.1.tar.gz",
+            "sha256": "2ce66a68134be469f5df5d46d724237489b3cd85b2bba2223dbbee1746548826",
+            "pointer": "/files/151/yanked",
+            "yank": {
+              "kind": "reason",
+              "reason": "Truncated response bodies when streaming a large compressed body. Upgrade to at least 2.0.2 (See: https://github.com/urllib3/urllib3/issues/3009)"
+            }
+          }
+        ],
+        "reasons": [
+          "Truncated response bodies when streaming a large compressed body. Upgrade to at least 2.0.2 (See: https://github.com/urllib3/urllib3/issues/3009)"
+        ],
+        "rules": [],
+        "evidence": []
+      }
+    ]
+  },
+  "uniqueVerifiedFacts": {
+    "count": 9,
+    "baseline": 0,
+    "growth": 9
+  },
+  "inventoryGrowth": {
+    "baselineRules": 0,
+    "rules": [
+      "python.package.click.yanked-8-2-2",
+      "python.package.pip.yanked-20-0",
+      "python.package.pip.yanked-20-3-2",
+      "python.package.pip.yanked-21-2",
+      "python.package.requests.yanked-2-32-0",
+      "python.package.requests.yanked-2-32-1",
+      "python.package.urllib3.yanked-1-25",
+      "python.package.urllib3.yanked-1-25-1",
+      "python.package.urllib3.yanked-2-0-0"
+    ],
+    "addedRules": [
+      "python.package.click.yanked-8-2-2",
+      "python.package.pip.yanked-20-0",
+      "python.package.pip.yanked-20-3-2",
+      "python.package.pip.yanked-21-2",
+      "python.package.requests.yanked-2-32-0",
+      "python.package.requests.yanked-2-32-1",
+      "python.package.urllib3.yanked-1-25",
+      "python.package.urllib3.yanked-1-25-1",
+      "python.package.urllib3.yanked-2-0-0"
+    ],
+    "verifiedFacts": 9
+  },
+  "unresolvedRecords": [
+    {
+      "key": "pkg:pypi/urllib3@2.0.1",
+      "state": "complete",
+      "reason": "no promoted rule matches the yanked release",
+      "reasons": [
+        "Truncated response bodies when streaming a large compressed body. Upgrade to at least 2.0.2 (See: https://github.com/urllib3/urllib3/issues/3009)"
+      ]
+    }
+  ],
+  "freshness": {
+    "measuredAt": "2026-12-22",
+    "maxAgeDays": 30,
+    "oldest": "2026-12-22",
+    "days": 0,
+    "stale": 0,
+    "sources": [
+      {
+        "url": "https://pypi.org/simple/click/",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0,
+        "sha256": "0ba49b60ff771348a0bd95b1ec459df3e4ca2d9535063eb2281ec1eeb2f24ba4",
+        "pointer": "/files"
+      },
+      {
+        "url": "https://pypi.org/simple/pip/",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0,
+        "sha256": "fdc85ce877f2b12a73f803c04120222dcbb1101089d9dd0cb0bd78d8dc47e86c",
+        "pointer": "/files"
+      },
+      {
+        "url": "https://pypi.org/simple/requests/",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0,
+        "sha256": "10134c88be5b9cf099b4b23c758c26a85f47097243c082f126019f1b3dbbf654",
+        "pointer": "/files"
+      },
+      {
+        "url": "https://pypi.org/simple/urllib3/",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0,
+        "sha256": "71a02a2ae97a88c48c126f7a46391ce66cbfe53d01778ff2eeec7f0dfac6dffe",
+        "pointer": "/files"
+      }
+    ]
+  },
+  "precision": {
+    "checkedCases": 16,
+    "verifiedCases": 16,
+    "ratio": 1
+  },
+  "replay": {
+    "identicalOnRepeat": true
+  },
+  "corrections": {
+    "snapshots": 4,
+    "withdrawn": 2,
+    "reinstated": 3,
+    "changed": 0,
+    "unchanged": 1
+  },
+  "evidence": [
+    {
+      "key": "pkg:pypi/click@8.2.2",
+      "purl": "pkg:pypi/click",
+      "version": "8.2.2",
+      "files": [
+        {
+          "filename": "click-8.2.2-py3-none-any.whl",
+          "sha256": "52e1e9f5d3db8c85aa76968c7c67ed41ddbacb167f43201511c8fd61eb5ba2ca",
+          "pointer": "/files/110/yanked"
+        },
+        {
+          "filename": "click-8.2.2.tar.gz",
+          "sha256": "068616e6ef9705a07b6db727cb9c248f4eb9dae437a30239f56fa94b18b852ef",
+          "pointer": "/files/111/yanked"
+        }
+      ],
+      "ruleId": "python.package.click.yanked-8-2-2",
+      "title": "click PyPI Simple API file list",
+      "url": "https://pypi.org/simple/click/",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/0ba49b60ff771348a0bd95b1ec459df3e4ca2d9535063eb2281ec1eeb2f24ba4",
+      "accessedAt": "2026-12-22",
+      "rules": [
+        "python.package.click.yanked-8-2-2"
+      ]
+    },
+    {
+      "key": "pkg:pypi/click@8.2.2",
+      "purl": "pkg:pypi/click",
+      "version": "8.2.2",
+      "files": [
+        {
+          "filename": "click-8.2.2-py3-none-any.whl",
+          "sha256": "52e1e9f5d3db8c85aa76968c7c67ed41ddbacb167f43201511c8fd61eb5ba2ca",
+          "pointer": "/files/110/yanked"
+        },
+        {
+          "filename": "click-8.2.2.tar.gz",
+          "sha256": "068616e6ef9705a07b6db727cb9c248f4eb9dae437a30239f56fa94b18b852ef",
+          "pointer": "/files/111/yanked"
+        }
+      ],
+      "ruleId": "python.package.click.yanked-8-2-2",
+      "title": "PyPI file yanking (PEP 592)",
+      "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+      "accessedAt": "2026-12-22",
+      "rules": [
+        "python.package.click.yanked-8-2-2"
+      ]
+    },
+    {
+      "key": "pkg:pypi/pip@20.0",
+      "purl": "pkg:pypi/pip",
+      "version": "20.0",
+      "files": [
+        {
+          "filename": "pip-20.0-py2.py3-none-any.whl",
+          "sha256": "eea07b449d969dbc8c062c157852cf8ed2ad1b8b5ac965a6b819e62929e41703",
+          "pointer": "/files/135/yanked"
+        },
+        {
+          "filename": "pip-20.0.tar.gz",
+          "sha256": "5128e9a9401f1d16c1d15b2ed766a79d7813db1538428d0b0ce74838249e3a41",
+          "pointer": "/files/136/yanked"
+        }
+      ],
+      "ruleId": "python.package.pip.yanked-20-0",
+      "title": "pip PyPI Simple API file list",
+      "url": "https://pypi.org/simple/pip/",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/fdc85ce877f2b12a73f803c04120222dcbb1101089d9dd0cb0bd78d8dc47e86c",
+      "accessedAt": "2026-12-22",
+      "rules": [
+        "python.package.pip.yanked-20-0"
+      ]
+    },
+    {
+      "key": "pkg:pypi/pip@20.0",
+      "purl": "pkg:pypi/pip",
+      "version": "20.0",
+      "files": [
+        {
+          "filename": "pip-20.0-py2.py3-none-any.whl",
+          "sha256": "eea07b449d969dbc8c062c157852cf8ed2ad1b8b5ac965a6b819e62929e41703",
+          "pointer": "/files/135/yanked"
+        },
+        {
+          "filename": "pip-20.0.tar.gz",
+          "sha256": "5128e9a9401f1d16c1d15b2ed766a79d7813db1538428d0b0ce74838249e3a41",
+          "pointer": "/files/136/yanked"
+        }
+      ],
+      "ruleId": "python.package.pip.yanked-20-0",
+      "title": "PyPI file yanking (PEP 592)",
+      "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+      "accessedAt": "2026-12-22",
+      "rules": [
+        "python.package.pip.yanked-20-0"
+      ]
+    },
+    {
+      "key": "pkg:pypi/pip@20.3.2",
+      "purl": "pkg:pypi/pip",
+      "version": "20.3.2",
+      "files": [
+        {
+          "filename": "pip-20.3.2-py2.py3-none-any.whl",
+          "sha256": "8d779b6a85770bc5f624b5c8d4d922ea2e3cd9ce6ee92aa260f12a9f072477bc",
+          "pointer": "/files/165/yanked"
+        },
+        {
+          "filename": "pip-20.3.2.tar.gz",
+          "sha256": "aa1516c1c8f6f634919cbd8a58fc81432b0fa96f421a97d05a205ee86b07c43d",
+          "pointer": "/files/166/yanked"
+        }
+      ],
+      "ruleId": "python.package.pip.yanked-20-3-2",
+      "title": "pip PyPI Simple API file list",
+      "url": "https://pypi.org/simple/pip/",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/fdc85ce877f2b12a73f803c04120222dcbb1101089d9dd0cb0bd78d8dc47e86c",
+      "accessedAt": "2026-12-22",
+      "rules": [
+        "python.package.pip.yanked-20-3-2"
+      ]
+    },
+    {
+      "key": "pkg:pypi/pip@20.3.2",
+      "purl": "pkg:pypi/pip",
+      "version": "20.3.2",
+      "files": [
+        {
+          "filename": "pip-20.3.2-py2.py3-none-any.whl",
+          "sha256": "8d779b6a85770bc5f624b5c8d4d922ea2e3cd9ce6ee92aa260f12a9f072477bc",
+          "pointer": "/files/165/yanked"
+        },
+        {
+          "filename": "pip-20.3.2.tar.gz",
+          "sha256": "aa1516c1c8f6f634919cbd8a58fc81432b0fa96f421a97d05a205ee86b07c43d",
+          "pointer": "/files/166/yanked"
+        }
+      ],
+      "ruleId": "python.package.pip.yanked-20-3-2",
+      "title": "PyPI file yanking (PEP 592)",
+      "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+      "accessedAt": "2026-12-22",
+      "rules": [
+        "python.package.pip.yanked-20-3-2"
+      ]
+    },
+    {
+      "key": "pkg:pypi/pip@21.2",
+      "purl": "pkg:pypi/pip",
+      "version": "21.2",
+      "files": [
+        {
+          "filename": "pip-21.2-py3-none-any.whl",
+          "sha256": "71f447dff669d8e2f72b880e3d7ddea2c85cfeba0d14f3307f66fc40ff755176",
+          "pointer": "/files/183/yanked"
+        },
+        {
+          "filename": "pip-21.2.tar.gz",
+          "sha256": "9254a86b6ff4409f9a6077a93f9b6d27f5d81192a94b8fc94d55ffb763a72c8b",
+          "pointer": "/files/184/yanked"
+        }
+      ],
+      "ruleId": "python.package.pip.yanked-21-2",
+      "title": "pip PyPI Simple API file list",
+      "url": "https://pypi.org/simple/pip/",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/fdc85ce877f2b12a73f803c04120222dcbb1101089d9dd0cb0bd78d8dc47e86c",
+      "accessedAt": "2026-12-22",
+      "rules": [
+        "python.package.pip.yanked-21-2"
+      ]
+    },
+    {
+      "key": "pkg:pypi/pip@21.2",
+      "purl": "pkg:pypi/pip",
+      "version": "21.2",
+      "files": [
+        {
+          "filename": "pip-21.2-py3-none-any.whl",
+          "sha256": "71f447dff669d8e2f72b880e3d7ddea2c85cfeba0d14f3307f66fc40ff755176",
+          "pointer": "/files/183/yanked"
+        },
+        {
+          "filename": "pip-21.2.tar.gz",
+          "sha256": "9254a86b6ff4409f9a6077a93f9b6d27f5d81192a94b8fc94d55ffb763a72c8b",
+          "pointer": "/files/184/yanked"
+        }
+      ],
+      "ruleId": "python.package.pip.yanked-21-2",
+      "title": "PyPI file yanking (PEP 592)",
+      "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+      "accessedAt": "2026-12-22",
+      "rules": [
+        "python.package.pip.yanked-21-2"
+      ]
+    },
+    {
+      "key": "pkg:pypi/requests@2.32.0",
+      "purl": "pkg:pypi/requests",
+      "version": "2.32.0",
+      "files": [
+        {
+          "filename": "requests-2.32.0-py3-none-any.whl",
+          "sha256": "f2c3881dddb70d056c5bd7600a4fae312b2a300e39be6a118d30b90bd27262b5",
+          "pointer": "/files/220/yanked"
+        },
+        {
+          "filename": "requests-2.32.0.tar.gz",
+          "sha256": "fa5490319474c82ef1d2c9bc459d3652e3ae4ef4c4ebdd18a21145a47ca4b6b8",
+          "pointer": "/files/221/yanked"
+        }
+      ],
+      "ruleId": "python.package.requests.yanked-2-32-0",
+      "title": "requests PyPI Simple API file list",
+      "url": "https://pypi.org/simple/requests/",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/10134c88be5b9cf099b4b23c758c26a85f47097243c082f126019f1b3dbbf654",
+      "accessedAt": "2026-12-22",
+      "rules": [
+        "python.package.requests.yanked-2-32-0"
+      ]
+    },
+    {
+      "key": "pkg:pypi/requests@2.32.0",
+      "purl": "pkg:pypi/requests",
+      "version": "2.32.0",
+      "files": [
+        {
+          "filename": "requests-2.32.0-py3-none-any.whl",
+          "sha256": "f2c3881dddb70d056c5bd7600a4fae312b2a300e39be6a118d30b90bd27262b5",
+          "pointer": "/files/220/yanked"
+        },
+        {
+          "filename": "requests-2.32.0.tar.gz",
+          "sha256": "fa5490319474c82ef1d2c9bc459d3652e3ae4ef4c4ebdd18a21145a47ca4b6b8",
+          "pointer": "/files/221/yanked"
+        }
+      ],
+      "ruleId": "python.package.requests.yanked-2-32-0",
+      "title": "PyPI file yanking (PEP 592)",
+      "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+      "accessedAt": "2026-12-22",
+      "rules": [
+        "python.package.requests.yanked-2-32-0"
+      ]
+    },
+    {
+      "key": "pkg:pypi/requests@2.32.1",
+      "purl": "pkg:pypi/requests",
+      "version": "2.32.1",
+      "files": [
+        {
+          "filename": "requests-2.32.1-py3-none-any.whl",
+          "sha256": "21ac9465cdf8c1650fe1ecde8a71669a93d4e6f147550483a2967d08396a56a5",
+          "pointer": "/files/222/yanked"
+        },
+        {
+          "filename": "requests-2.32.1.tar.gz",
+          "sha256": "eb97e87e64c79e64e5b8ac75cee9dd1f97f49e289b083ee6be96268930725685",
+          "pointer": "/files/223/yanked"
+        }
+      ],
+      "ruleId": "python.package.requests.yanked-2-32-1",
+      "title": "requests PyPI Simple API file list",
+      "url": "https://pypi.org/simple/requests/",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/10134c88be5b9cf099b4b23c758c26a85f47097243c082f126019f1b3dbbf654",
+      "accessedAt": "2026-12-22",
+      "rules": [
+        "python.package.requests.yanked-2-32-1"
+      ]
+    },
+    {
+      "key": "pkg:pypi/requests@2.32.1",
+      "purl": "pkg:pypi/requests",
+      "version": "2.32.1",
+      "files": [
+        {
+          "filename": "requests-2.32.1-py3-none-any.whl",
+          "sha256": "21ac9465cdf8c1650fe1ecde8a71669a93d4e6f147550483a2967d08396a56a5",
+          "pointer": "/files/222/yanked"
+        },
+        {
+          "filename": "requests-2.32.1.tar.gz",
+          "sha256": "eb97e87e64c79e64e5b8ac75cee9dd1f97f49e289b083ee6be96268930725685",
+          "pointer": "/files/223/yanked"
+        }
+      ],
+      "ruleId": "python.package.requests.yanked-2-32-1",
+      "title": "PyPI file yanking (PEP 592)",
+      "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+      "accessedAt": "2026-12-22",
+      "rules": [
+        "python.package.requests.yanked-2-32-1"
+      ]
+    },
+    {
+      "key": "pkg:pypi/urllib3@1.25",
+      "purl": "pkg:pypi/urllib3",
+      "version": "1.25",
+      "files": [
+        {
+          "filename": "urllib3-1.25-py2.py3-none-any.whl",
+          "sha256": "a08afe8b057ba35963364711a1f36d346375da0c118f611f35c0252375338c7c",
+          "pointer": "/files/74/yanked"
+        },
+        {
+          "filename": "urllib3-1.25.tar.gz",
+          "sha256": "f03eeb431c77b88cf8747d47e94233a91d0e0fdae1cf09e0b21405a885700266",
+          "pointer": "/files/75/yanked"
+        }
+      ],
+      "ruleId": "python.package.urllib3.yanked-1-25",
+      "title": "urllib3 PyPI Simple API file list",
+      "url": "https://pypi.org/simple/urllib3/",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/71a02a2ae97a88c48c126f7a46391ce66cbfe53d01778ff2eeec7f0dfac6dffe",
+      "accessedAt": "2026-12-22",
+      "rules": [
+        "python.package.urllib3.yanked-1-25"
+      ]
+    },
+    {
+      "key": "pkg:pypi/urllib3@1.25",
+      "purl": "pkg:pypi/urllib3",
+      "version": "1.25",
+      "files": [
+        {
+          "filename": "urllib3-1.25-py2.py3-none-any.whl",
+          "sha256": "a08afe8b057ba35963364711a1f36d346375da0c118f611f35c0252375338c7c",
+          "pointer": "/files/74/yanked"
+        },
+        {
+          "filename": "urllib3-1.25.tar.gz",
+          "sha256": "f03eeb431c77b88cf8747d47e94233a91d0e0fdae1cf09e0b21405a885700266",
+          "pointer": "/files/75/yanked"
+        }
+      ],
+      "ruleId": "python.package.urllib3.yanked-1-25",
+      "title": "PyPI file yanking (PEP 592)",
+      "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+      "accessedAt": "2026-12-22",
+      "rules": [
+        "python.package.urllib3.yanked-1-25"
+      ]
+    },
+    {
+      "key": "pkg:pypi/urllib3@1.25.1",
+      "purl": "pkg:pypi/urllib3",
+      "version": "1.25.1",
+      "files": [
+        {
+          "filename": "urllib3-1.25.1-py2.py3-none-any.whl",
+          "sha256": "a9645efd62b9fc1c7cad8ed93e162aad4c6bfd90e143966ddd4099b78cd244be",
+          "pointer": "/files/76/yanked"
+        },
+        {
+          "filename": "urllib3-1.25.1.tar.gz",
+          "sha256": "904bd981d6371bb95a200c0ec9dba5ba7cc980f2d6b125bd793fefe3293be388",
+          "pointer": "/files/77/yanked"
+        }
+      ],
+      "ruleId": "python.package.urllib3.yanked-1-25-1",
+      "title": "urllib3 PyPI Simple API file list",
+      "url": "https://pypi.org/simple/urllib3/",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/71a02a2ae97a88c48c126f7a46391ce66cbfe53d01778ff2eeec7f0dfac6dffe",
+      "accessedAt": "2026-12-22",
+      "rules": [
+        "python.package.urllib3.yanked-1-25-1"
+      ]
+    },
+    {
+      "key": "pkg:pypi/urllib3@1.25.1",
+      "purl": "pkg:pypi/urllib3",
+      "version": "1.25.1",
+      "files": [
+        {
+          "filename": "urllib3-1.25.1-py2.py3-none-any.whl",
+          "sha256": "a9645efd62b9fc1c7cad8ed93e162aad4c6bfd90e143966ddd4099b78cd244be",
+          "pointer": "/files/76/yanked"
+        },
+        {
+          "filename": "urllib3-1.25.1.tar.gz",
+          "sha256": "904bd981d6371bb95a200c0ec9dba5ba7cc980f2d6b125bd793fefe3293be388",
+          "pointer": "/files/77/yanked"
+        }
+      ],
+      "ruleId": "python.package.urllib3.yanked-1-25-1",
+      "title": "PyPI file yanking (PEP 592)",
+      "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+      "accessedAt": "2026-12-22",
+      "rules": [
+        "python.package.urllib3.yanked-1-25-1"
+      ]
+    },
+    {
+      "key": "pkg:pypi/urllib3@2.0.0",
+      "purl": "pkg:pypi/urllib3",
+      "version": "2.0.0",
+      "files": [
+        {
+          "filename": "urllib3-2.0.0-py3-none-any.whl",
+          "sha256": "8f7f917bc6ff1c021c4b7b677229c455a7612878748581f6de39fd45e4fa21ae",
+          "pointer": "/files/148/yanked"
+        },
+        {
+          "filename": "urllib3-2.0.0.tar.gz",
+          "sha256": "da21131828d290d6331d0d93a18f062ead1ec4fe0cfebbcefc95ee5368f7188a",
+          "pointer": "/files/149/yanked"
+        }
+      ],
+      "ruleId": "python.package.urllib3.yanked-2-0-0",
+      "title": "urllib3 PyPI Simple API file list",
+      "url": "https://pypi.org/simple/urllib3/",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/71a02a2ae97a88c48c126f7a46391ce66cbfe53d01778ff2eeec7f0dfac6dffe",
+      "accessedAt": "2026-12-22",
+      "rules": [
+        "python.package.urllib3.yanked-2-0-0"
+      ]
+    },
+    {
+      "key": "pkg:pypi/urllib3@2.0.0",
+      "purl": "pkg:pypi/urllib3",
+      "version": "2.0.0",
+      "files": [
+        {
+          "filename": "urllib3-2.0.0-py3-none-any.whl",
+          "sha256": "8f7f917bc6ff1c021c4b7b677229c455a7612878748581f6de39fd45e4fa21ae",
+          "pointer": "/files/148/yanked"
+        },
+        {
+          "filename": "urllib3-2.0.0.tar.gz",
+          "sha256": "da21131828d290d6331d0d93a18f062ead1ec4fe0cfebbcefc95ee5368f7188a",
+          "pointer": "/files/149/yanked"
+        }
+      ],
+      "ruleId": "python.package.urllib3.yanked-2-0-0",
+      "title": "PyPI file yanking (PEP 592)",
+      "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+      "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+      "accessedAt": "2026-12-22",
+      "rules": [
+        "python.package.urllib3.yanked-2-0-0"
+      ]
+    }
+  ]
+}
