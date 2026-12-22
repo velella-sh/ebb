@@ -336,6 +336,18 @@ export async function main(argv: string[]): Promise<number> {
     selectionKey = selection.digest;
     importer = pythonCompatibilityImporter(selection);
   }
+  const debianSupportDepthSelectionPath = values.get("--debian-support-depth-selection");
+  if (debianSupportDepthSelectionPath && id !== "debian-support-depth")
+    throw new ImporterError("--debian-support-depth-selection is only supported by debian-support-depth.");
+  if (id === "debian-support-depth") {
+    const [{ readDebianSupportDepthSelection, DEBIAN_SUPPORT_DEPTH_SELECTION_PATH }, { debianSupportDepthImporter }] =
+      await Promise.all([import("./selection/debian-support-depth.js"), import("./debian-support-depth.js")]);
+    const selection = await readDebianSupportDepthSelection(
+      debianSupportDepthSelectionPath ?? DEBIAN_SUPPORT_DEPTH_SELECTION_PATH,
+    );
+    selectionKey = selection.digest;
+    importer = debianSupportDepthImporter(selection);
+  }
   const npmVersionDepthSelectionPath = values.get("--npm-version-depth-selection");
   if (npmVersionDepthSelectionPath && id !== "npm-version-depth")
     throw new ImporterError("--npm-version-depth-selection is only supported by npm-version-depth.");

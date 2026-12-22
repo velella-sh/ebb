@@ -1,0 +1,3102 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-22",
+  "commit": null,
+  "selection": {
+    "path": "tools/importers/selection/debian-support-depth.json",
+    "query": "Debian security-support exception lists for bullseye, bookworm and trixie pinned at commit 4cab597e1ec950561905b97cf29b73e1ebb5e6f8, resolved to exact binary builds through ftp-master madison metadata for chromium, dnsdist, samba, php-horde-core, rust-openssl and rust-sequoia-sqv",
+    "cursor": {
+      "offset": 0,
+      "limit": 13,
+      "next": null
+    },
+    "capturedAt": "2026-12-22",
+    "digest": "5e50d3afd49e6347ddafe268c0335a67e54bd208f37d4ce2b881562940ec384e",
+    "skippedScopes": [
+      {
+        "scope": "bullseye:golang.*",
+        "reason": "pattern matches no selected Debian source package build"
+      },
+      {
+        "scope": "bookworm:golang.*",
+        "reason": "pattern matches no selected Debian source package build"
+      },
+      {
+        "scope": "trixie:golang.*",
+        "reason": "pattern matches no selected Debian source package build"
+      }
+    ]
+  },
+  "baseline": {
+    "path": "tests/importers/recordings/debian-support-depth/baseline.json",
+    "inputDigest": "e09dbc0a9bcd62aae34d90f7d0ecaf3e9ad113383fd356683ddf5a990a3c8b55",
+    "selectionDigest": "5e50d3afd49e6347ddafe268c0335a67e54bd208f37d4ce2b881562940ec384e",
+    "denominator": 39,
+    "numerator": 0,
+    "unresolved": 39,
+    "claims": []
+  },
+  "coverage": {
+    "numerator": 31,
+    "denominator": 39,
+    "unknowns": 8,
+    "rate": 0.7948717948717948,
+    "growth": 31,
+    "items": [
+      {
+        "key": "bookworm:chromium-common@150.0.7871.100-1~deb12u1",
+        "suite": "bookworm",
+        "binary": "chromium-common",
+        "purl": "pkg:deb/debian/chromium-common",
+        "version": "150.0.7871.100-1~deb12u1",
+        "source": "chromium",
+        "sourceVersion": "150.0.7871.100-1~deb12u1",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386",
+          "ppc64el"
+        ],
+        "state": "unresolved",
+        "claims": [],
+        "evidence": [],
+        "reason": "no Debian bookworm exception applies to chromium"
+      },
+      {
+        "key": "bookworm:chromium-driver@150.0.7871.100-1~deb12u1",
+        "suite": "bookworm",
+        "binary": "chromium-driver",
+        "purl": "pkg:deb/debian/chromium-driver",
+        "version": "150.0.7871.100-1~deb12u1",
+        "source": "chromium",
+        "sourceVersion": "150.0.7871.100-1~deb12u1",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386",
+          "ppc64el"
+        ],
+        "state": "unresolved",
+        "claims": [],
+        "evidence": [],
+        "reason": "no Debian bookworm exception applies to chromium"
+      },
+      {
+        "key": "bookworm:chromium-headless-shell@150.0.7871.100-1~deb12u1",
+        "suite": "bookworm",
+        "binary": "chromium-headless-shell",
+        "purl": "pkg:deb/debian/chromium-headless-shell",
+        "version": "150.0.7871.100-1~deb12u1",
+        "source": "chromium",
+        "sourceVersion": "150.0.7871.100-1~deb12u1",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386",
+          "ppc64el"
+        ],
+        "state": "unresolved",
+        "claims": [],
+        "evidence": [],
+        "reason": "no Debian bookworm exception applies to chromium"
+      },
+      {
+        "key": "bookworm:chromium-l10n@150.0.7871.100-1~deb12u1",
+        "suite": "bookworm",
+        "binary": "chromium-l10n",
+        "purl": "pkg:deb/debian/chromium-l10n",
+        "version": "150.0.7871.100-1~deb12u1",
+        "source": "chromium",
+        "sourceVersion": "150.0.7871.100-1~deb12u1",
+        "architectures": [
+          "all"
+        ],
+        "state": "unresolved",
+        "claims": [],
+        "evidence": [],
+        "reason": "no Debian bookworm exception applies to chromium"
+      },
+      {
+        "key": "bookworm:chromium-sandbox@150.0.7871.100-1~deb12u1",
+        "suite": "bookworm",
+        "binary": "chromium-sandbox",
+        "purl": "pkg:deb/debian/chromium-sandbox",
+        "version": "150.0.7871.100-1~deb12u1",
+        "source": "chromium",
+        "sourceVersion": "150.0.7871.100-1~deb12u1",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386",
+          "ppc64el"
+        ],
+        "state": "unresolved",
+        "claims": [],
+        "evidence": [],
+        "reason": "no Debian bookworm exception applies to chromium"
+      },
+      {
+        "key": "bookworm:chromium-shell@150.0.7871.100-1~deb12u1",
+        "suite": "bookworm",
+        "binary": "chromium-shell",
+        "purl": "pkg:deb/debian/chromium-shell",
+        "version": "150.0.7871.100-1~deb12u1",
+        "source": "chromium",
+        "sourceVersion": "150.0.7871.100-1~deb12u1",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386",
+          "ppc64el"
+        ],
+        "state": "unresolved",
+        "claims": [],
+        "evidence": [],
+        "reason": "no Debian bookworm exception applies to chromium"
+      },
+      {
+        "key": "bookworm:chromium@150.0.7871.100-1~deb12u1",
+        "suite": "bookworm",
+        "binary": "chromium",
+        "purl": "pkg:deb/debian/chromium",
+        "version": "150.0.7871.100-1~deb12u1",
+        "source": "chromium",
+        "sourceVersion": "150.0.7871.100-1~deb12u1",
+        "architectures": [
+          "source",
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386",
+          "ppc64el"
+        ],
+        "state": "unresolved",
+        "claims": [],
+        "evidence": [],
+        "reason": "no Debian bookworm exception applies to chromium"
+      },
+      {
+        "key": "bookworm:dnsdist@1.7.3-2",
+        "suite": "bookworm",
+        "binary": "dnsdist",
+        "purl": "pkg:deb/debian/dnsdist",
+        "version": "1.7.3-2",
+        "source": "dnsdist",
+        "sourceVersion": "1.7.3-2",
+        "architectures": [
+          "source",
+          "amd64",
+          "arm64",
+          "mips64el",
+          "ppc64el",
+          "s390x"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bookworm.dnsdist.ended-2025-10-01",
+          "distro.debian.bookworm.dnsdist.supported-before-2025-10-01"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bookworm.dnsdist.ended-2025-10-01",
+            "title": "Debian bookworm security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/18"
+          },
+          {
+            "claimId": "distro.debian.bookworm.dnsdist.ended-2025-10-01",
+            "title": "Debian madison metadata for dnsdist in bookworm",
+            "url": "https://api.ftp-master.debian.org/madison?package=dnsdist&s=bookworm&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/dnsdist/oldstable/1.7.3-2"
+          },
+          {
+            "claimId": "distro.debian.bookworm.dnsdist.supported-before-2025-10-01",
+            "title": "Debian bookworm security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/18"
+          },
+          {
+            "claimId": "distro.debian.bookworm.dnsdist.supported-before-2025-10-01",
+            "title": "Debian madison metadata for dnsdist in bookworm",
+            "url": "https://api.ftp-master.debian.org/madison?package=dnsdist&s=bookworm&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/dnsdist/oldstable/1.7.3-2"
+          }
+        ]
+      },
+      {
+        "key": "bookworm:librust-openssl-dev@0.10.45-1",
+        "suite": "bookworm",
+        "binary": "librust-openssl-dev",
+        "purl": "pkg:deb/debian/librust-openssl-dev",
+        "version": "0.10.45-1",
+        "source": "rust-openssl",
+        "sourceVersion": "0.10.45-1",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armel",
+          "armhf",
+          "i386",
+          "mips64el",
+          "mipsel",
+          "ppc64el",
+          "s390x"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bookworm.librust-openssl-dev.limited"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bookworm.librust-openssl-dev.limited",
+            "title": "Debian bookworm security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/51"
+          },
+          {
+            "claimId": "distro.debian.bookworm.librust-openssl-dev.limited",
+            "title": "Debian madison metadata for rust-openssl in bookworm",
+            "url": "https://api.ftp-master.debian.org/madison?package=rust-openssl&s=bookworm&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/librust-openssl-dev/oldstable/0.10.45-1"
+          }
+        ]
+      },
+      {
+        "key": "bookworm:php-horde-core@2.31.18+debian0-2",
+        "suite": "bookworm",
+        "binary": "php-horde-core",
+        "purl": "pkg:deb/debian/php-horde-core",
+        "version": "2.31.18+debian0-2",
+        "source": "php-horde-core",
+        "sourceVersion": "2.31.18+debian0-2",
+        "architectures": [
+          "source",
+          "all"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bookworm.php-horde-core.unsupported-after-last-supported"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bookworm.php-horde-core.unsupported-after-last-supported",
+            "title": "Debian bookworm security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/45"
+          },
+          {
+            "claimId": "distro.debian.bookworm.php-horde-core.unsupported-after-last-supported",
+            "title": "Debian madison metadata for php-horde-core in bookworm",
+            "url": "https://api.ftp-master.debian.org/madison?package=php-horde-core&s=bookworm&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/php-horde-core/oldstable/2.31.18+debian0-2"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:chromium-common@120.0.6099.224-1~deb11u1",
+        "suite": "bullseye",
+        "binary": "chromium-common",
+        "purl": "pkg:deb/debian/chromium-common",
+        "version": "120.0.6099.224-1~deb11u1",
+        "source": "chromium",
+        "sourceVersion": "120.0.6099.224-1~deb11u1",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.chromium-common.ended-2024-01-23",
+          "distro.debian.bullseye.chromium-common.supported-before-2024-01-23"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.chromium-common.ended-2024-01-23",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "claimId": "distro.debian.bullseye.chromium-common.ended-2024-01-23",
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-common/oldoldstable/120.0.6099.224-1~0deb11u1"
+          },
+          {
+            "claimId": "distro.debian.bullseye.chromium-common.supported-before-2024-01-23",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "claimId": "distro.debian.bullseye.chromium-common.supported-before-2024-01-23",
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-common/oldoldstable/120.0.6099.224-1~0deb11u1"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:chromium-driver@120.0.6099.224-1~deb11u1",
+        "suite": "bullseye",
+        "binary": "chromium-driver",
+        "purl": "pkg:deb/debian/chromium-driver",
+        "version": "120.0.6099.224-1~deb11u1",
+        "source": "chromium",
+        "sourceVersion": "120.0.6099.224-1~deb11u1",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.chromium-driver.ended-2024-01-23",
+          "distro.debian.bullseye.chromium-driver.supported-before-2024-01-23"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.chromium-driver.ended-2024-01-23",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "claimId": "distro.debian.bullseye.chromium-driver.ended-2024-01-23",
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-driver/oldoldstable/120.0.6099.224-1~0deb11u1"
+          },
+          {
+            "claimId": "distro.debian.bullseye.chromium-driver.supported-before-2024-01-23",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "claimId": "distro.debian.bullseye.chromium-driver.supported-before-2024-01-23",
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-driver/oldoldstable/120.0.6099.224-1~0deb11u1"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:chromium-l10n@120.0.6099.224-1~deb11u1",
+        "suite": "bullseye",
+        "binary": "chromium-l10n",
+        "purl": "pkg:deb/debian/chromium-l10n",
+        "version": "120.0.6099.224-1~deb11u1",
+        "source": "chromium",
+        "sourceVersion": "120.0.6099.224-1~deb11u1",
+        "architectures": [
+          "all"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.chromium-l10n.ended-2024-01-23",
+          "distro.debian.bullseye.chromium-l10n.supported-before-2024-01-23"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.chromium-l10n.ended-2024-01-23",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "claimId": "distro.debian.bullseye.chromium-l10n.ended-2024-01-23",
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-l10n/oldoldstable/120.0.6099.224-1~0deb11u1"
+          },
+          {
+            "claimId": "distro.debian.bullseye.chromium-l10n.supported-before-2024-01-23",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "claimId": "distro.debian.bullseye.chromium-l10n.supported-before-2024-01-23",
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-l10n/oldoldstable/120.0.6099.224-1~0deb11u1"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:chromium-sandbox@120.0.6099.224-1~deb11u1",
+        "suite": "bullseye",
+        "binary": "chromium-sandbox",
+        "purl": "pkg:deb/debian/chromium-sandbox",
+        "version": "120.0.6099.224-1~deb11u1",
+        "source": "chromium",
+        "sourceVersion": "120.0.6099.224-1~deb11u1",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.chromium-sandbox.ended-2024-01-23",
+          "distro.debian.bullseye.chromium-sandbox.supported-before-2024-01-23"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.chromium-sandbox.ended-2024-01-23",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "claimId": "distro.debian.bullseye.chromium-sandbox.ended-2024-01-23",
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-sandbox/oldoldstable/120.0.6099.224-1~0deb11u1"
+          },
+          {
+            "claimId": "distro.debian.bullseye.chromium-sandbox.supported-before-2024-01-23",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "claimId": "distro.debian.bullseye.chromium-sandbox.supported-before-2024-01-23",
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-sandbox/oldoldstable/120.0.6099.224-1~0deb11u1"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:chromium-shell@120.0.6099.224-1~deb11u1",
+        "suite": "bullseye",
+        "binary": "chromium-shell",
+        "purl": "pkg:deb/debian/chromium-shell",
+        "version": "120.0.6099.224-1~deb11u1",
+        "source": "chromium",
+        "sourceVersion": "120.0.6099.224-1~deb11u1",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.chromium-shell.ended-2024-01-23",
+          "distro.debian.bullseye.chromium-shell.supported-before-2024-01-23"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.chromium-shell.ended-2024-01-23",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "claimId": "distro.debian.bullseye.chromium-shell.ended-2024-01-23",
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-shell/oldoldstable/120.0.6099.224-1~0deb11u1"
+          },
+          {
+            "claimId": "distro.debian.bullseye.chromium-shell.supported-before-2024-01-23",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "claimId": "distro.debian.bullseye.chromium-shell.supported-before-2024-01-23",
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium-shell/oldoldstable/120.0.6099.224-1~0deb11u1"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:chromium@120.0.6099.224-1~deb11u1",
+        "suite": "bullseye",
+        "binary": "chromium",
+        "purl": "pkg:deb/debian/chromium",
+        "version": "120.0.6099.224-1~deb11u1",
+        "source": "chromium",
+        "sourceVersion": "120.0.6099.224-1~deb11u1",
+        "architectures": [
+          "source",
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.chromium.ended-2024-01-23",
+          "distro.debian.bullseye.chromium.supported-before-2024-01-23"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.chromium.ended-2024-01-23",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "claimId": "distro.debian.bullseye.chromium.ended-2024-01-23",
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium/oldoldstable/120.0.6099.224-1~0deb11u1"
+          },
+          {
+            "claimId": "distro.debian.bullseye.chromium.supported-before-2024-01-23",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/16"
+          },
+          {
+            "claimId": "distro.debian.bullseye.chromium.supported-before-2024-01-23",
+            "title": "Debian madison metadata for chromium in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/chromium/oldoldstable/120.0.6099.224-1~0deb11u1"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:ctdb@2:4.13.13+dfsg-1~deb11u6",
+        "suite": "bullseye",
+        "binary": "ctdb",
+        "purl": "pkg:deb/debian/ctdb",
+        "version": "2:4.13.13+dfsg-1~deb11u6",
+        "source": "samba",
+        "sourceVersion": "2:4.13.13+dfsg-1~deb11u6",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.ctdb.limited"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.ctdb.limited",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "claimId": "distro.debian.bullseye.ctdb.limited",
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/ctdb/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:dnsdist@1.5.1-3",
+        "suite": "bullseye",
+        "binary": "dnsdist",
+        "purl": "pkg:deb/debian/dnsdist",
+        "version": "1.5.1-3",
+        "source": "dnsdist",
+        "sourceVersion": "1.5.1-3",
+        "architectures": [
+          "source",
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.dnsdist.ended-2025-10-01",
+          "distro.debian.bullseye.dnsdist.supported-before-2025-10-01"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.dnsdist.ended-2025-10-01",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/20"
+          },
+          {
+            "claimId": "distro.debian.bullseye.dnsdist.ended-2025-10-01",
+            "title": "Debian madison metadata for dnsdist in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=dnsdist&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/dnsdist/oldoldstable/1.5.1-3"
+          },
+          {
+            "claimId": "distro.debian.bullseye.dnsdist.supported-before-2025-10-01",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/20"
+          },
+          {
+            "claimId": "distro.debian.bullseye.dnsdist.supported-before-2025-10-01",
+            "title": "Debian madison metadata for dnsdist in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=dnsdist&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/dnsdist/oldoldstable/1.5.1-3"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:libnss-winbind@2:4.13.13+dfsg-1~deb11u6",
+        "suite": "bullseye",
+        "binary": "libnss-winbind",
+        "purl": "pkg:deb/debian/libnss-winbind",
+        "version": "2:4.13.13+dfsg-1~deb11u6",
+        "source": "samba",
+        "sourceVersion": "2:4.13.13+dfsg-1~deb11u6",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.libnss-winbind.limited"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.libnss-winbind.limited",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "claimId": "distro.debian.bullseye.libnss-winbind.limited",
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/libnss-winbind/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:libpam-winbind@2:4.13.13+dfsg-1~deb11u6",
+        "suite": "bullseye",
+        "binary": "libpam-winbind",
+        "purl": "pkg:deb/debian/libpam-winbind",
+        "version": "2:4.13.13+dfsg-1~deb11u6",
+        "source": "samba",
+        "sourceVersion": "2:4.13.13+dfsg-1~deb11u6",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.libpam-winbind.limited"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.libpam-winbind.limited",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "claimId": "distro.debian.bullseye.libpam-winbind.limited",
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/libpam-winbind/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:libsmbclient-dev@2:4.13.13+dfsg-1~deb11u6",
+        "suite": "bullseye",
+        "binary": "libsmbclient-dev",
+        "purl": "pkg:deb/debian/libsmbclient-dev",
+        "version": "2:4.13.13+dfsg-1~deb11u6",
+        "source": "samba",
+        "sourceVersion": "2:4.13.13+dfsg-1~deb11u6",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.libsmbclient-dev.limited"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.libsmbclient-dev.limited",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "claimId": "distro.debian.bullseye.libsmbclient-dev.limited",
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/libsmbclient-dev/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:libsmbclient@2:4.13.13+dfsg-1~deb11u6",
+        "suite": "bullseye",
+        "binary": "libsmbclient",
+        "purl": "pkg:deb/debian/libsmbclient",
+        "version": "2:4.13.13+dfsg-1~deb11u6",
+        "source": "samba",
+        "sourceVersion": "2:4.13.13+dfsg-1~deb11u6",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.libsmbclient.limited"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.libsmbclient.limited",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "claimId": "distro.debian.bullseye.libsmbclient.limited",
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/libsmbclient/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:libwbclient-dev@2:4.13.13+dfsg-1~deb11u6",
+        "suite": "bullseye",
+        "binary": "libwbclient-dev",
+        "purl": "pkg:deb/debian/libwbclient-dev",
+        "version": "2:4.13.13+dfsg-1~deb11u6",
+        "source": "samba",
+        "sourceVersion": "2:4.13.13+dfsg-1~deb11u6",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.libwbclient-dev.limited"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.libwbclient-dev.limited",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "claimId": "distro.debian.bullseye.libwbclient-dev.limited",
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/libwbclient-dev/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:libwbclient0@2:4.13.13+dfsg-1~deb11u6",
+        "suite": "bullseye",
+        "binary": "libwbclient0",
+        "purl": "pkg:deb/debian/libwbclient0",
+        "version": "2:4.13.13+dfsg-1~deb11u6",
+        "source": "samba",
+        "sourceVersion": "2:4.13.13+dfsg-1~deb11u6",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.libwbclient0.limited"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.libwbclient0.limited",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "claimId": "distro.debian.bullseye.libwbclient0.limited",
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/libwbclient0/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:python3-samba@2:4.13.13+dfsg-1~deb11u6",
+        "suite": "bullseye",
+        "binary": "python3-samba",
+        "purl": "pkg:deb/debian/python3-samba",
+        "version": "2:4.13.13+dfsg-1~deb11u6",
+        "source": "samba",
+        "sourceVersion": "2:4.13.13+dfsg-1~deb11u6",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.python3-samba.limited"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.python3-samba.limited",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "claimId": "distro.debian.bullseye.python3-samba.limited",
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/python3-samba/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:registry-tools@2:4.13.13+dfsg-1~deb11u6",
+        "suite": "bullseye",
+        "binary": "registry-tools",
+        "purl": "pkg:deb/debian/registry-tools",
+        "version": "2:4.13.13+dfsg-1~deb11u6",
+        "source": "samba",
+        "sourceVersion": "2:4.13.13+dfsg-1~deb11u6",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.registry-tools.limited"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.registry-tools.limited",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "claimId": "distro.debian.bullseye.registry-tools.limited",
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/registry-tools/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:samba-common-bin@2:4.13.13+dfsg-1~deb11u6",
+        "suite": "bullseye",
+        "binary": "samba-common-bin",
+        "purl": "pkg:deb/debian/samba-common-bin",
+        "version": "2:4.13.13+dfsg-1~deb11u6",
+        "source": "samba",
+        "sourceVersion": "2:4.13.13+dfsg-1~deb11u6",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.samba-common-bin.limited"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.samba-common-bin.limited",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "claimId": "distro.debian.bullseye.samba-common-bin.limited",
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/samba-common-bin/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:samba-common@2:4.13.13+dfsg-1~deb11u6",
+        "suite": "bullseye",
+        "binary": "samba-common",
+        "purl": "pkg:deb/debian/samba-common",
+        "version": "2:4.13.13+dfsg-1~deb11u6",
+        "source": "samba",
+        "sourceVersion": "2:4.13.13+dfsg-1~deb11u6",
+        "architectures": [
+          "all"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.samba-common.limited"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.samba-common.limited",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "claimId": "distro.debian.bullseye.samba-common.limited",
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/samba-common/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:samba-dev@2:4.13.13+dfsg-1~deb11u6",
+        "suite": "bullseye",
+        "binary": "samba-dev",
+        "purl": "pkg:deb/debian/samba-dev",
+        "version": "2:4.13.13+dfsg-1~deb11u6",
+        "source": "samba",
+        "sourceVersion": "2:4.13.13+dfsg-1~deb11u6",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.samba-dev.limited"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.samba-dev.limited",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "claimId": "distro.debian.bullseye.samba-dev.limited",
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/samba-dev/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:samba-dsdb-modules@2:4.13.13+dfsg-1~deb11u6",
+        "suite": "bullseye",
+        "binary": "samba-dsdb-modules",
+        "purl": "pkg:deb/debian/samba-dsdb-modules",
+        "version": "2:4.13.13+dfsg-1~deb11u6",
+        "source": "samba",
+        "sourceVersion": "2:4.13.13+dfsg-1~deb11u6",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.samba-dsdb-modules.limited"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.samba-dsdb-modules.limited",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "claimId": "distro.debian.bullseye.samba-dsdb-modules.limited",
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/samba-dsdb-modules/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:samba-libs@2:4.13.13+dfsg-1~deb11u6",
+        "suite": "bullseye",
+        "binary": "samba-libs",
+        "purl": "pkg:deb/debian/samba-libs",
+        "version": "2:4.13.13+dfsg-1~deb11u6",
+        "source": "samba",
+        "sourceVersion": "2:4.13.13+dfsg-1~deb11u6",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.samba-libs.limited"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.samba-libs.limited",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "claimId": "distro.debian.bullseye.samba-libs.limited",
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/samba-libs/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:samba-testsuite@2:4.13.13+dfsg-1~deb11u6",
+        "suite": "bullseye",
+        "binary": "samba-testsuite",
+        "purl": "pkg:deb/debian/samba-testsuite",
+        "version": "2:4.13.13+dfsg-1~deb11u6",
+        "source": "samba",
+        "sourceVersion": "2:4.13.13+dfsg-1~deb11u6",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.samba-testsuite.limited"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.samba-testsuite.limited",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "claimId": "distro.debian.bullseye.samba-testsuite.limited",
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/samba-testsuite/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:samba-vfs-modules@2:4.13.13+dfsg-1~deb11u6",
+        "suite": "bullseye",
+        "binary": "samba-vfs-modules",
+        "purl": "pkg:deb/debian/samba-vfs-modules",
+        "version": "2:4.13.13+dfsg-1~deb11u6",
+        "source": "samba",
+        "sourceVersion": "2:4.13.13+dfsg-1~deb11u6",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.samba-vfs-modules.limited"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.samba-vfs-modules.limited",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "claimId": "distro.debian.bullseye.samba-vfs-modules.limited",
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/samba-vfs-modules/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:samba@2:4.13.13+dfsg-1~deb11u6",
+        "suite": "bullseye",
+        "binary": "samba",
+        "purl": "pkg:deb/debian/samba",
+        "version": "2:4.13.13+dfsg-1~deb11u6",
+        "source": "samba",
+        "sourceVersion": "2:4.13.13+dfsg-1~deb11u6",
+        "architectures": [
+          "source",
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.samba.limited"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.samba.limited",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "claimId": "distro.debian.bullseye.samba.limited",
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/samba/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:smbclient@2:4.13.13+dfsg-1~deb11u6",
+        "suite": "bullseye",
+        "binary": "smbclient",
+        "purl": "pkg:deb/debian/smbclient",
+        "version": "2:4.13.13+dfsg-1~deb11u6",
+        "source": "samba",
+        "sourceVersion": "2:4.13.13+dfsg-1~deb11u6",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.smbclient.limited"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.smbclient.limited",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "claimId": "distro.debian.bullseye.smbclient.limited",
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/smbclient/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "key": "bullseye:winbind@2:4.13.13+dfsg-1~deb11u6",
+        "suite": "bullseye",
+        "binary": "winbind",
+        "purl": "pkg:deb/debian/winbind",
+        "version": "2:4.13.13+dfsg-1~deb11u6",
+        "source": "samba",
+        "sourceVersion": "2:4.13.13+dfsg-1~deb11u6",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armhf",
+          "i386"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.bullseye.winbind.limited"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.bullseye.winbind.limited",
+            "title": "Debian bullseye security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/62"
+          },
+          {
+            "claimId": "distro.debian.bullseye.winbind.limited",
+            "title": "Debian madison metadata for samba in bullseye",
+            "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/winbind/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+          }
+        ]
+      },
+      {
+        "key": "trixie:dnsdist@1.9.16-0+deb13u1",
+        "suite": "trixie",
+        "binary": "dnsdist",
+        "purl": "pkg:deb/debian/dnsdist",
+        "version": "1.9.16-0+deb13u1",
+        "source": "dnsdist",
+        "sourceVersion": "1.9.16-0+deb13u1",
+        "architectures": [
+          "source",
+          "amd64",
+          "arm64",
+          "armel",
+          "armhf",
+          "i386",
+          "ppc64el",
+          "riscv64",
+          "s390x"
+        ],
+        "state": "unresolved",
+        "claims": [],
+        "evidence": [],
+        "reason": "no Debian trixie exception applies to dnsdist"
+      },
+      {
+        "key": "trixie:librust-openssl-dev@0.10.72-1",
+        "suite": "trixie",
+        "binary": "librust-openssl-dev",
+        "purl": "pkg:deb/debian/librust-openssl-dev",
+        "version": "0.10.72-1",
+        "source": "rust-openssl",
+        "sourceVersion": "0.10.72-1",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armel",
+          "armhf",
+          "i386",
+          "ppc64el",
+          "riscv64",
+          "s390x"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.trixie.librust-openssl-dev.limited"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.trixie.librust-openssl-dev.limited",
+            "title": "Debian trixie security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb13",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb13",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/33"
+          },
+          {
+            "claimId": "distro.debian.trixie.librust-openssl-dev.limited",
+            "title": "Debian madison metadata for rust-openssl in trixie",
+            "url": "https://api.ftp-master.debian.org/madison?package=rust-openssl&s=trixie&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/librust-openssl-dev/stable/0.10.72-1"
+          }
+        ]
+      },
+      {
+        "key": "trixie:sqv@1.3.0-3+b2",
+        "suite": "trixie",
+        "binary": "sqv",
+        "purl": "pkg:deb/debian/sqv",
+        "version": "1.3.0-3+b2",
+        "source": "rust-sequoia-sqv",
+        "sourceVersion": "1.3.0-3",
+        "architectures": [
+          "amd64",
+          "arm64",
+          "armel",
+          "armhf",
+          "i386",
+          "ppc64el",
+          "riscv64",
+          "s390x"
+        ],
+        "state": "verified",
+        "claims": [
+          "distro.debian.trixie.sqv.supported"
+        ],
+        "evidence": [
+          {
+            "claimId": "distro.debian.trixie.sqv.supported",
+            "title": "Debian trixie security support exceptions",
+            "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb13",
+            "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb13",
+            "archivedAt": "2026-12-22",
+            "accessedAt": "2026-12-22",
+            "pointer": "/lines/34"
+          },
+          {
+            "claimId": "distro.debian.trixie.sqv.supported",
+            "title": "Debian madison metadata for rust-sequoia-sqv in trixie",
+            "url": "https://api.ftp-master.debian.org/madison?package=rust-sequoia-sqv&s=trixie&S=1&f=json",
+            "accessedAt": "2026-12-22",
+            "pointer": "/0/sqv/stable/1.3.0-3+b2"
+          }
+        ]
+      }
+    ]
+  },
+  "uniqueVerifiedFacts": {
+    "count": 31,
+    "baseline": 0,
+    "growth": 31
+  },
+  "inventoryGrowth": {
+    "baselineClaims": 0,
+    "claims": [
+      "distro.debian.bookworm.dnsdist.ended-2025-10-01",
+      "distro.debian.bookworm.dnsdist.supported-before-2025-10-01",
+      "distro.debian.bookworm.dnsdist.unsupported-after-last-supported",
+      "distro.debian.bookworm.librust-openssl-dev.limited",
+      "distro.debian.bookworm.php-horde-core.ended-2025-03-22",
+      "distro.debian.bookworm.php-horde-core.supported-before-2025-03-22",
+      "distro.debian.bookworm.php-horde-core.unsupported-after-last-supported",
+      "distro.debian.bullseye.chromium-common.ended-2024-01-23",
+      "distro.debian.bullseye.chromium-common.supported-before-2024-01-23",
+      "distro.debian.bullseye.chromium-common.unsupported-after-last-supported",
+      "distro.debian.bullseye.chromium-driver.ended-2024-01-23",
+      "distro.debian.bullseye.chromium-driver.supported-before-2024-01-23",
+      "distro.debian.bullseye.chromium-driver.unsupported-after-last-supported",
+      "distro.debian.bullseye.chromium-l10n.ended-2024-01-23",
+      "distro.debian.bullseye.chromium-l10n.supported-before-2024-01-23",
+      "distro.debian.bullseye.chromium-l10n.unsupported-after-last-supported",
+      "distro.debian.bullseye.chromium-sandbox.ended-2024-01-23",
+      "distro.debian.bullseye.chromium-sandbox.supported-before-2024-01-23",
+      "distro.debian.bullseye.chromium-sandbox.unsupported-after-last-supported",
+      "distro.debian.bullseye.chromium-shell.ended-2024-01-23",
+      "distro.debian.bullseye.chromium-shell.supported-before-2024-01-23",
+      "distro.debian.bullseye.chromium-shell.unsupported-after-last-supported",
+      "distro.debian.bullseye.chromium.ended-2024-01-23",
+      "distro.debian.bullseye.chromium.supported-before-2024-01-23",
+      "distro.debian.bullseye.chromium.unsupported-after-last-supported",
+      "distro.debian.bullseye.ctdb.limited",
+      "distro.debian.bullseye.dnsdist.ended-2025-10-01",
+      "distro.debian.bullseye.dnsdist.supported-before-2025-10-01",
+      "distro.debian.bullseye.dnsdist.unsupported-after-last-supported",
+      "distro.debian.bullseye.libnss-winbind.limited",
+      "distro.debian.bullseye.libpam-winbind.limited",
+      "distro.debian.bullseye.libsmbclient-dev.limited",
+      "distro.debian.bullseye.libsmbclient.limited",
+      "distro.debian.bullseye.libwbclient-dev.limited",
+      "distro.debian.bullseye.libwbclient0.limited",
+      "distro.debian.bullseye.python3-samba.limited",
+      "distro.debian.bullseye.registry-tools.limited",
+      "distro.debian.bullseye.samba-common-bin.limited",
+      "distro.debian.bullseye.samba-common.limited",
+      "distro.debian.bullseye.samba-dev.limited",
+      "distro.debian.bullseye.samba-dsdb-modules.limited",
+      "distro.debian.bullseye.samba-libs.limited",
+      "distro.debian.bullseye.samba-testsuite.limited",
+      "distro.debian.bullseye.samba-vfs-modules.limited",
+      "distro.debian.bullseye.samba.limited",
+      "distro.debian.bullseye.smbclient.limited",
+      "distro.debian.bullseye.winbind.limited",
+      "distro.debian.trixie.librust-openssl-dev.limited",
+      "distro.debian.trixie.sqv.supported"
+    ],
+    "addedClaims": [
+      "distro.debian.bookworm.dnsdist.ended-2025-10-01",
+      "distro.debian.bookworm.dnsdist.supported-before-2025-10-01",
+      "distro.debian.bookworm.dnsdist.unsupported-after-last-supported",
+      "distro.debian.bookworm.librust-openssl-dev.limited",
+      "distro.debian.bookworm.php-horde-core.ended-2025-03-22",
+      "distro.debian.bookworm.php-horde-core.supported-before-2025-03-22",
+      "distro.debian.bookworm.php-horde-core.unsupported-after-last-supported",
+      "distro.debian.bullseye.chromium-common.ended-2024-01-23",
+      "distro.debian.bullseye.chromium-common.supported-before-2024-01-23",
+      "distro.debian.bullseye.chromium-common.unsupported-after-last-supported",
+      "distro.debian.bullseye.chromium-driver.ended-2024-01-23",
+      "distro.debian.bullseye.chromium-driver.supported-before-2024-01-23",
+      "distro.debian.bullseye.chromium-driver.unsupported-after-last-supported",
+      "distro.debian.bullseye.chromium-l10n.ended-2024-01-23",
+      "distro.debian.bullseye.chromium-l10n.supported-before-2024-01-23",
+      "distro.debian.bullseye.chromium-l10n.unsupported-after-last-supported",
+      "distro.debian.bullseye.chromium-sandbox.ended-2024-01-23",
+      "distro.debian.bullseye.chromium-sandbox.supported-before-2024-01-23",
+      "distro.debian.bullseye.chromium-sandbox.unsupported-after-last-supported",
+      "distro.debian.bullseye.chromium-shell.ended-2024-01-23",
+      "distro.debian.bullseye.chromium-shell.supported-before-2024-01-23",
+      "distro.debian.bullseye.chromium-shell.unsupported-after-last-supported",
+      "distro.debian.bullseye.chromium.ended-2024-01-23",
+      "distro.debian.bullseye.chromium.supported-before-2024-01-23",
+      "distro.debian.bullseye.chromium.unsupported-after-last-supported",
+      "distro.debian.bullseye.ctdb.limited",
+      "distro.debian.bullseye.dnsdist.ended-2025-10-01",
+      "distro.debian.bullseye.dnsdist.supported-before-2025-10-01",
+      "distro.debian.bullseye.dnsdist.unsupported-after-last-supported",
+      "distro.debian.bullseye.libnss-winbind.limited",
+      "distro.debian.bullseye.libpam-winbind.limited",
+      "distro.debian.bullseye.libsmbclient-dev.limited",
+      "distro.debian.bullseye.libsmbclient.limited",
+      "distro.debian.bullseye.libwbclient-dev.limited",
+      "distro.debian.bullseye.libwbclient0.limited",
+      "distro.debian.bullseye.python3-samba.limited",
+      "distro.debian.bullseye.registry-tools.limited",
+      "distro.debian.bullseye.samba-common-bin.limited",
+      "distro.debian.bullseye.samba-common.limited",
+      "distro.debian.bullseye.samba-dev.limited",
+      "distro.debian.bullseye.samba-dsdb-modules.limited",
+      "distro.debian.bullseye.samba-libs.limited",
+      "distro.debian.bullseye.samba-testsuite.limited",
+      "distro.debian.bullseye.samba-vfs-modules.limited",
+      "distro.debian.bullseye.samba.limited",
+      "distro.debian.bullseye.smbclient.limited",
+      "distro.debian.bullseye.winbind.limited",
+      "distro.debian.trixie.librust-openssl-dev.limited",
+      "distro.debian.trixie.sqv.supported"
+    ],
+    "verifiedFacts": 31
+  },
+  "unresolvedRecords": [
+    {
+      "kind": "build",
+      "key": "bookworm:chromium-common@150.0.7871.100-1~deb12u1",
+      "suite": "bookworm",
+      "source": "chromium",
+      "binary": "chromium-common",
+      "reason": "no Debian bookworm exception applies to chromium"
+    },
+    {
+      "kind": "build",
+      "key": "bookworm:chromium-driver@150.0.7871.100-1~deb12u1",
+      "suite": "bookworm",
+      "source": "chromium",
+      "binary": "chromium-driver",
+      "reason": "no Debian bookworm exception applies to chromium"
+    },
+    {
+      "kind": "build",
+      "key": "bookworm:chromium-headless-shell@150.0.7871.100-1~deb12u1",
+      "suite": "bookworm",
+      "source": "chromium",
+      "binary": "chromium-headless-shell",
+      "reason": "no Debian bookworm exception applies to chromium"
+    },
+    {
+      "kind": "build",
+      "key": "bookworm:chromium-l10n@150.0.7871.100-1~deb12u1",
+      "suite": "bookworm",
+      "source": "chromium",
+      "binary": "chromium-l10n",
+      "reason": "no Debian bookworm exception applies to chromium"
+    },
+    {
+      "kind": "build",
+      "key": "bookworm:chromium-sandbox@150.0.7871.100-1~deb12u1",
+      "suite": "bookworm",
+      "source": "chromium",
+      "binary": "chromium-sandbox",
+      "reason": "no Debian bookworm exception applies to chromium"
+    },
+    {
+      "kind": "build",
+      "key": "bookworm:chromium-shell@150.0.7871.100-1~deb12u1",
+      "suite": "bookworm",
+      "source": "chromium",
+      "binary": "chromium-shell",
+      "reason": "no Debian bookworm exception applies to chromium"
+    },
+    {
+      "kind": "build",
+      "key": "bookworm:chromium@150.0.7871.100-1~deb12u1",
+      "suite": "bookworm",
+      "source": "chromium",
+      "binary": "chromium",
+      "reason": "no Debian bookworm exception applies to chromium"
+    },
+    {
+      "kind": "build",
+      "key": "trixie:dnsdist@1.9.16-0+deb13u1",
+      "suite": "trixie",
+      "source": "dnsdist",
+      "binary": "dnsdist",
+      "reason": "no Debian trixie exception applies to dnsdist"
+    },
+    {
+      "kind": "malformed-exception",
+      "source": "lxd",
+      "suite": "bookworm",
+      "pointer": "/lines/34",
+      "reason": "non-supported row needs a Debian last supported version and an ISO end date"
+    },
+    {
+      "kind": "malformed-exception",
+      "source": "mbedtls",
+      "suite": "bookworm",
+      "pointer": "/lines/35",
+      "reason": "non-supported row needs a Debian last supported version and an ISO end date"
+    },
+    {
+      "kind": "malformed-exception",
+      "source": "mimetex",
+      "suite": "bookworm",
+      "pointer": "/lines/36",
+      "reason": "non-supported row needs a Debian last supported version and an ISO end date"
+    },
+    {
+      "kind": "malformed-exception",
+      "source": "opennds",
+      "suite": "bookworm",
+      "pointer": "/lines/42",
+      "reason": "non-supported row needs a Debian last supported version and an ISO end date"
+    },
+    {
+      "kind": "malformed-exception",
+      "source": "ruby-saml",
+      "suite": "bookworm",
+      "pointer": "/lines/50",
+      "reason": "non-supported row needs a Debian last supported version and an ISO end date"
+    },
+    {
+      "kind": "malformed-exception",
+      "source": "smb4k",
+      "suite": "bookworm",
+      "pointer": "/lines/52",
+      "reason": "non-supported row needs a Debian last supported version and an ISO end date"
+    },
+    {
+      "kind": "malformed-exception",
+      "source": "wolfssl",
+      "suite": "bookworm",
+      "pointer": "/lines/58",
+      "reason": "non-supported row needs a Debian last supported version and an ISO end date"
+    },
+    {
+      "kind": "skipped-scope",
+      "suite": "bookworm",
+      "pointer": "/skippedScopes",
+      "reason": "bookworm:golang.*: no selected source package matches the pattern"
+    },
+    {
+      "kind": "malformed-exception",
+      "source": "freeimage",
+      "suite": "bullseye",
+      "pointer": "/lines/74",
+      "reason": "non-supported row needs a Debian last supported version and an ISO end date"
+    },
+    {
+      "kind": "skipped-scope",
+      "suite": "bullseye",
+      "pointer": "/skippedScopes",
+      "reason": "bullseye:golang.*: no selected source package matches the pattern"
+    },
+    {
+      "kind": "skipped-scope",
+      "suite": "trixie",
+      "pointer": "/skippedScopes",
+      "reason": "trixie:golang.*: no selected source package matches the pattern"
+    }
+  ],
+  "freshness": {
+    "measuredAt": "2026-12-22",
+    "maxAgeDays": 30,
+    "oldest": "2026-12-22",
+    "days": 0,
+    "stale": 0,
+    "sources": [
+      {
+        "kind": "exception-list",
+        "suite": "bullseye",
+        "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0,
+        "sha256": "1c81a9c92adb53923ea7f1581cf1b633aa9b02593bca773285652eb402e9afad",
+        "pointer": "/"
+      },
+      {
+        "kind": "exception-list",
+        "suite": "bookworm",
+        "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0,
+        "sha256": "aca27559e633deecb69b5a769857b98bd78d3ce7bcaf2a97204b902279987296",
+        "pointer": "/"
+      },
+      {
+        "kind": "exception-list",
+        "suite": "trixie",
+        "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb13",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0,
+        "sha256": "d392b48a0d303551cddad04dbfa48d114738634d6107a1be5d25e563c13e5521",
+        "pointer": "/"
+      },
+      {
+        "kind": "source-builds",
+        "suite": "bullseye",
+        "source": "chromium",
+        "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0,
+        "sha256": "241dc9f3aeeaee2b96e1640c4042ee427c62b38cf0c55529eff8f641b33aea9b",
+        "pointer": "/"
+      },
+      {
+        "kind": "source-builds",
+        "suite": "bullseye",
+        "source": "dnsdist",
+        "url": "https://api.ftp-master.debian.org/madison?package=dnsdist&s=bullseye&S=1&f=json",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0,
+        "sha256": "4b61f703746df774e490311237dc5f9174e251d45ee1773171ef425c8c7e541f",
+        "pointer": "/"
+      },
+      {
+        "kind": "source-builds",
+        "suite": "bullseye",
+        "source": "samba",
+        "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0,
+        "sha256": "d97c557eafccb4af907c807653aa21fb62840add4f1a937e9994f1a6796ab455",
+        "pointer": "/"
+      },
+      {
+        "kind": "source-builds",
+        "suite": "bookworm",
+        "source": "chromium",
+        "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bookworm&S=1&f=json",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0,
+        "sha256": "7ae530e5e94acb7c6681d8b1fa84d46feb7e7907634b0353f34124048663b6b6",
+        "pointer": "/"
+      },
+      {
+        "kind": "source-builds",
+        "suite": "bookworm",
+        "source": "dnsdist",
+        "url": "https://api.ftp-master.debian.org/madison?package=dnsdist&s=bookworm&S=1&f=json",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0,
+        "sha256": "498ecec70d4a8d7c1a24f76ee670b7147e1f647528acb39f5d78bffe5ff7df0f",
+        "pointer": "/"
+      },
+      {
+        "kind": "source-builds",
+        "suite": "bookworm",
+        "source": "php-horde-core",
+        "url": "https://api.ftp-master.debian.org/madison?package=php-horde-core&s=bookworm&S=1&f=json",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0,
+        "sha256": "e955c8f3b427fb195be6e1e3a3508452dfb514e6b20ff789d067acdadb1bb35b",
+        "pointer": "/"
+      },
+      {
+        "kind": "source-builds",
+        "suite": "bookworm",
+        "source": "rust-openssl",
+        "url": "https://api.ftp-master.debian.org/madison?package=rust-openssl&s=bookworm&S=1&f=json",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0,
+        "sha256": "abc26c6052c3518e89cd787fe6ffe2bbd7a9d7f3065e529397bb93e9490e04cc",
+        "pointer": "/"
+      },
+      {
+        "kind": "source-builds",
+        "suite": "trixie",
+        "source": "dnsdist",
+        "url": "https://api.ftp-master.debian.org/madison?package=dnsdist&s=trixie&S=1&f=json",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0,
+        "sha256": "e46b21dfac6a6aaa222ffa3cb7e365d472d281e143285f6ef6d5cc740c5f078c",
+        "pointer": "/"
+      },
+      {
+        "kind": "source-builds",
+        "suite": "trixie",
+        "source": "rust-openssl",
+        "url": "https://api.ftp-master.debian.org/madison?package=rust-openssl&s=trixie&S=1&f=json",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0,
+        "sha256": "ffbe2b53850d5d278231ac73e946e547ab859cd9464aea05afc54e8417b299ff",
+        "pointer": "/"
+      },
+      {
+        "kind": "source-builds",
+        "suite": "trixie",
+        "source": "rust-sequoia-sqv",
+        "url": "https://api.ftp-master.debian.org/madison?package=rust-sequoia-sqv&s=trixie&S=1&f=json",
+        "accessedAt": "2026-12-22",
+        "ageDays": 0,
+        "sha256": "64441dac100215ab4ba3aed0716d9f8fb5cb5c4237f18d81ec56dbaa8a7af214",
+        "pointer": "/"
+      }
+    ]
+  },
+  "precision": {
+    "checkedCases": 25,
+    "verifiedCases": 25,
+    "ratio": 1,
+    "cases": [
+      {
+        "id": "bullseye-chromium-before-end",
+        "expectedStatus": "supported",
+        "actualStatus": "supported",
+        "expectedClaims": [
+          "distro.debian.bullseye.chromium.supported-before-2024-01-23"
+        ],
+        "actualClaims": [
+          "distro.debian.bullseye.chromium.supported-before-2024-01-23"
+        ],
+        "pass": true
+      },
+      {
+        "id": "bullseye-chromium-on-end-date",
+        "expectedStatus": "end-of-life",
+        "actualStatus": "end-of-life",
+        "expectedClaims": [
+          "distro.debian.bullseye.chromium.ended-2024-01-23"
+        ],
+        "actualClaims": [
+          "distro.debian.bullseye.chromium.ended-2024-01-23"
+        ],
+        "pass": true
+      },
+      {
+        "id": "bullseye-chromium-after-last-version",
+        "expectedStatus": "unsupported",
+        "actualStatus": "unsupported",
+        "expectedClaims": [
+          "distro.debian.bullseye.chromium.unsupported-after-last-supported"
+        ],
+        "actualClaims": [
+          "distro.debian.bullseye.chromium.unsupported-after-last-supported"
+        ],
+        "pass": true
+      },
+      {
+        "id": "bookworm-chromium-suite-not-exempt",
+        "expectedStatus": "unknown",
+        "actualStatus": "unknown",
+        "expectedClaims": [],
+        "actualClaims": [],
+        "pass": true
+      },
+      {
+        "id": "bullseye-chromium-common-sibling-binary",
+        "expectedStatus": "end-of-life",
+        "actualStatus": "end-of-life",
+        "expectedClaims": [
+          "distro.debian.bullseye.chromium-common.ended-2024-01-23"
+        ],
+        "actualClaims": [
+          "distro.debian.bullseye.chromium-common.ended-2024-01-23"
+        ],
+        "pass": true
+      },
+      {
+        "id": "bullseye-dnsdist-before-end",
+        "expectedStatus": "supported",
+        "actualStatus": "supported",
+        "expectedClaims": [
+          "distro.debian.bullseye.dnsdist.supported-before-2025-10-01"
+        ],
+        "actualClaims": [
+          "distro.debian.bullseye.dnsdist.supported-before-2025-10-01"
+        ],
+        "pass": true
+      },
+      {
+        "id": "bullseye-dnsdist-on-end-date",
+        "expectedStatus": "end-of-life",
+        "actualStatus": "end-of-life",
+        "expectedClaims": [
+          "distro.debian.bullseye.dnsdist.ended-2025-10-01"
+        ],
+        "actualClaims": [
+          "distro.debian.bullseye.dnsdist.ended-2025-10-01"
+        ],
+        "pass": true
+      },
+      {
+        "id": "bullseye-dnsdist-after-last-version",
+        "expectedStatus": "unsupported",
+        "actualStatus": "unsupported",
+        "expectedClaims": [
+          "distro.debian.bullseye.dnsdist.unsupported-after-last-supported"
+        ],
+        "actualClaims": [
+          "distro.debian.bullseye.dnsdist.unsupported-after-last-supported"
+        ],
+        "pass": true
+      },
+      {
+        "id": "bookworm-dnsdist-on-end-date",
+        "expectedStatus": "end-of-life",
+        "actualStatus": "end-of-life",
+        "expectedClaims": [
+          "distro.debian.bookworm.dnsdist.ended-2025-10-01"
+        ],
+        "actualClaims": [
+          "distro.debian.bookworm.dnsdist.ended-2025-10-01"
+        ],
+        "pass": true
+      },
+      {
+        "id": "trixie-dnsdist-other-suite-unchanged",
+        "expectedStatus": "unknown",
+        "actualStatus": "unknown",
+        "expectedClaims": [],
+        "actualClaims": [],
+        "pass": true
+      },
+      {
+        "id": "bullseye-samba-limited",
+        "expectedStatus": "unsupported",
+        "actualStatus": "unsupported",
+        "expectedClaims": [
+          "distro.debian.bullseye.samba.limited"
+        ],
+        "actualClaims": [
+          "distro.debian.bullseye.samba.limited"
+        ],
+        "pass": true
+      },
+      {
+        "id": "bullseye-samba-common-sibling-binary",
+        "expectedStatus": "unsupported",
+        "actualStatus": "unsupported",
+        "expectedClaims": [
+          "distro.debian.bullseye.samba-common.limited"
+        ],
+        "actualClaims": [
+          "distro.debian.bullseye.samba-common.limited"
+        ],
+        "pass": true
+      },
+      {
+        "id": "bookworm-samba-other-suite-unchanged",
+        "expectedStatus": "unknown",
+        "actualStatus": "unknown",
+        "expectedClaims": [],
+        "actualClaims": [],
+        "pass": true
+      },
+      {
+        "id": "bookworm-php-horde-core-before-end-zero",
+        "expectedStatus": "supported",
+        "actualStatus": "supported",
+        "expectedClaims": [
+          "distro.debian.bookworm.php-horde-core.supported-before-2025-03-22"
+        ],
+        "actualClaims": [
+          "distro.debian.bookworm.php-horde-core.supported-before-2025-03-22"
+        ],
+        "pass": true
+      },
+      {
+        "id": "bookworm-php-horde-core-on-end-date-zero",
+        "expectedStatus": "end-of-life",
+        "actualStatus": "end-of-life",
+        "expectedClaims": [
+          "distro.debian.bookworm.php-horde-core.ended-2025-03-22"
+        ],
+        "actualClaims": [
+          "distro.debian.bookworm.php-horde-core.ended-2025-03-22"
+        ],
+        "pass": true
+      },
+      {
+        "id": "bookworm-php-horde-core-after-last-version",
+        "expectedStatus": "unsupported",
+        "actualStatus": "unsupported",
+        "expectedClaims": [
+          "distro.debian.bookworm.php-horde-core.unsupported-after-last-supported"
+        ],
+        "actualClaims": [
+          "distro.debian.bookworm.php-horde-core.unsupported-after-last-supported"
+        ],
+        "pass": true
+      },
+      {
+        "id": "bookworm-librust-openssl-dev-limited",
+        "expectedStatus": "unsupported",
+        "actualStatus": "unsupported",
+        "expectedClaims": [
+          "distro.debian.bookworm.librust-openssl-dev.limited"
+        ],
+        "actualClaims": [
+          "distro.debian.bookworm.librust-openssl-dev.limited"
+        ],
+        "pass": true
+      },
+      {
+        "id": "trixie-librust-openssl-dev-limited",
+        "expectedStatus": "unsupported",
+        "actualStatus": "unsupported",
+        "expectedClaims": [
+          "distro.debian.trixie.librust-openssl-dev.limited"
+        ],
+        "actualClaims": [
+          "distro.debian.trixie.librust-openssl-dev.limited"
+        ],
+        "pass": true
+      },
+      {
+        "id": "bullseye-librust-openssl-dev-other-suite-unchanged",
+        "expectedStatus": "unknown",
+        "actualStatus": "unknown",
+        "expectedClaims": [],
+        "actualClaims": [],
+        "pass": true
+      },
+      {
+        "id": "trixie-sqv-explicitly-supported",
+        "expectedStatus": "supported",
+        "actualStatus": "supported",
+        "expectedClaims": [
+          "distro.debian.trixie.sqv.supported"
+        ],
+        "actualClaims": [
+          "distro.debian.trixie.sqv.supported"
+        ],
+        "pass": true
+      },
+      {
+        "id": "bookworm-sqv-other-suite-unchanged",
+        "expectedStatus": "unknown",
+        "actualStatus": "unknown",
+        "expectedClaims": [],
+        "actualClaims": [],
+        "pass": true
+      },
+      {
+        "id": "bookworm-lxd-malformed-row-not-promoted",
+        "expectedStatus": "unknown",
+        "actualStatus": "unknown",
+        "expectedClaims": [],
+        "actualClaims": [],
+        "pass": true
+      },
+      {
+        "id": "trixie-source-only-package-not-claimed",
+        "expectedStatus": "unknown",
+        "actualStatus": "unknown",
+        "expectedClaims": [],
+        "actualClaims": [],
+        "pass": true
+      },
+      {
+        "id": "bullseye-golang-skipped-pattern-not-promoted",
+        "expectedStatus": "unknown",
+        "actualStatus": "unknown",
+        "expectedClaims": [],
+        "actualClaims": [],
+        "pass": true
+      },
+      {
+        "id": "bullseye-unrelated-openssl-unchanged",
+        "expectedStatus": "unknown",
+        "actualStatus": "unknown",
+        "expectedClaims": [],
+        "actualClaims": [],
+        "pass": true
+      }
+    ]
+  },
+  "replay": {
+    "identicalOnRepeat": true,
+    "secondReplayNoChanges": true
+  },
+  "evidence": [
+    {
+      "key": "bookworm:dnsdist@1.7.3-2",
+      "suite": "bookworm",
+      "purl": "pkg:deb/debian/dnsdist",
+      "version": "1.7.3-2",
+      "claimId": "distro.debian.bookworm.dnsdist.ended-2025-10-01",
+      "title": "Debian bookworm security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/18"
+    },
+    {
+      "key": "bookworm:dnsdist@1.7.3-2",
+      "suite": "bookworm",
+      "purl": "pkg:deb/debian/dnsdist",
+      "version": "1.7.3-2",
+      "claimId": "distro.debian.bookworm.dnsdist.ended-2025-10-01",
+      "title": "Debian madison metadata for dnsdist in bookworm",
+      "url": "https://api.ftp-master.debian.org/madison?package=dnsdist&s=bookworm&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/dnsdist/oldstable/1.7.3-2"
+    },
+    {
+      "key": "bookworm:dnsdist@1.7.3-2",
+      "suite": "bookworm",
+      "purl": "pkg:deb/debian/dnsdist",
+      "version": "1.7.3-2",
+      "claimId": "distro.debian.bookworm.dnsdist.supported-before-2025-10-01",
+      "title": "Debian bookworm security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/18"
+    },
+    {
+      "key": "bookworm:dnsdist@1.7.3-2",
+      "suite": "bookworm",
+      "purl": "pkg:deb/debian/dnsdist",
+      "version": "1.7.3-2",
+      "claimId": "distro.debian.bookworm.dnsdist.supported-before-2025-10-01",
+      "title": "Debian madison metadata for dnsdist in bookworm",
+      "url": "https://api.ftp-master.debian.org/madison?package=dnsdist&s=bookworm&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/dnsdist/oldstable/1.7.3-2"
+    },
+    {
+      "key": "bookworm:librust-openssl-dev@0.10.45-1",
+      "suite": "bookworm",
+      "purl": "pkg:deb/debian/librust-openssl-dev",
+      "version": "0.10.45-1",
+      "claimId": "distro.debian.bookworm.librust-openssl-dev.limited",
+      "title": "Debian bookworm security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/51"
+    },
+    {
+      "key": "bookworm:librust-openssl-dev@0.10.45-1",
+      "suite": "bookworm",
+      "purl": "pkg:deb/debian/librust-openssl-dev",
+      "version": "0.10.45-1",
+      "claimId": "distro.debian.bookworm.librust-openssl-dev.limited",
+      "title": "Debian madison metadata for rust-openssl in bookworm",
+      "url": "https://api.ftp-master.debian.org/madison?package=rust-openssl&s=bookworm&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/librust-openssl-dev/oldstable/0.10.45-1"
+    },
+    {
+      "key": "bookworm:php-horde-core@2.31.18+debian0-2",
+      "suite": "bookworm",
+      "purl": "pkg:deb/debian/php-horde-core",
+      "version": "2.31.18+debian0-2",
+      "claimId": "distro.debian.bookworm.php-horde-core.unsupported-after-last-supported",
+      "title": "Debian bookworm security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb12",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/45"
+    },
+    {
+      "key": "bookworm:php-horde-core@2.31.18+debian0-2",
+      "suite": "bookworm",
+      "purl": "pkg:deb/debian/php-horde-core",
+      "version": "2.31.18+debian0-2",
+      "claimId": "distro.debian.bookworm.php-horde-core.unsupported-after-last-supported",
+      "title": "Debian madison metadata for php-horde-core in bookworm",
+      "url": "https://api.ftp-master.debian.org/madison?package=php-horde-core&s=bookworm&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/php-horde-core/oldstable/2.31.18+debian0-2"
+    },
+    {
+      "key": "bullseye:chromium-common@120.0.6099.224-1~deb11u1",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/chromium-common",
+      "version": "120.0.6099.224-1~deb11u1",
+      "claimId": "distro.debian.bullseye.chromium-common.ended-2024-01-23",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/16"
+    },
+    {
+      "key": "bullseye:chromium-common@120.0.6099.224-1~deb11u1",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/chromium-common",
+      "version": "120.0.6099.224-1~deb11u1",
+      "claimId": "distro.debian.bullseye.chromium-common.ended-2024-01-23",
+      "title": "Debian madison metadata for chromium in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/chromium-common/oldoldstable/120.0.6099.224-1~0deb11u1"
+    },
+    {
+      "key": "bullseye:chromium-common@120.0.6099.224-1~deb11u1",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/chromium-common",
+      "version": "120.0.6099.224-1~deb11u1",
+      "claimId": "distro.debian.bullseye.chromium-common.supported-before-2024-01-23",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/16"
+    },
+    {
+      "key": "bullseye:chromium-common@120.0.6099.224-1~deb11u1",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/chromium-common",
+      "version": "120.0.6099.224-1~deb11u1",
+      "claimId": "distro.debian.bullseye.chromium-common.supported-before-2024-01-23",
+      "title": "Debian madison metadata for chromium in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/chromium-common/oldoldstable/120.0.6099.224-1~0deb11u1"
+    },
+    {
+      "key": "bullseye:chromium-driver@120.0.6099.224-1~deb11u1",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/chromium-driver",
+      "version": "120.0.6099.224-1~deb11u1",
+      "claimId": "distro.debian.bullseye.chromium-driver.ended-2024-01-23",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/16"
+    },
+    {
+      "key": "bullseye:chromium-driver@120.0.6099.224-1~deb11u1",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/chromium-driver",
+      "version": "120.0.6099.224-1~deb11u1",
+      "claimId": "distro.debian.bullseye.chromium-driver.ended-2024-01-23",
+      "title": "Debian madison metadata for chromium in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/chromium-driver/oldoldstable/120.0.6099.224-1~0deb11u1"
+    },
+    {
+      "key": "bullseye:chromium-driver@120.0.6099.224-1~deb11u1",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/chromium-driver",
+      "version": "120.0.6099.224-1~deb11u1",
+      "claimId": "distro.debian.bullseye.chromium-driver.supported-before-2024-01-23",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/16"
+    },
+    {
+      "key": "bullseye:chromium-driver@120.0.6099.224-1~deb11u1",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/chromium-driver",
+      "version": "120.0.6099.224-1~deb11u1",
+      "claimId": "distro.debian.bullseye.chromium-driver.supported-before-2024-01-23",
+      "title": "Debian madison metadata for chromium in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/chromium-driver/oldoldstable/120.0.6099.224-1~0deb11u1"
+    },
+    {
+      "key": "bullseye:chromium-l10n@120.0.6099.224-1~deb11u1",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/chromium-l10n",
+      "version": "120.0.6099.224-1~deb11u1",
+      "claimId": "distro.debian.bullseye.chromium-l10n.ended-2024-01-23",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/16"
+    },
+    {
+      "key": "bullseye:chromium-l10n@120.0.6099.224-1~deb11u1",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/chromium-l10n",
+      "version": "120.0.6099.224-1~deb11u1",
+      "claimId": "distro.debian.bullseye.chromium-l10n.ended-2024-01-23",
+      "title": "Debian madison metadata for chromium in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/chromium-l10n/oldoldstable/120.0.6099.224-1~0deb11u1"
+    },
+    {
+      "key": "bullseye:chromium-l10n@120.0.6099.224-1~deb11u1",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/chromium-l10n",
+      "version": "120.0.6099.224-1~deb11u1",
+      "claimId": "distro.debian.bullseye.chromium-l10n.supported-before-2024-01-23",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/16"
+    },
+    {
+      "key": "bullseye:chromium-l10n@120.0.6099.224-1~deb11u1",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/chromium-l10n",
+      "version": "120.0.6099.224-1~deb11u1",
+      "claimId": "distro.debian.bullseye.chromium-l10n.supported-before-2024-01-23",
+      "title": "Debian madison metadata for chromium in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/chromium-l10n/oldoldstable/120.0.6099.224-1~0deb11u1"
+    },
+    {
+      "key": "bullseye:chromium-sandbox@120.0.6099.224-1~deb11u1",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/chromium-sandbox",
+      "version": "120.0.6099.224-1~deb11u1",
+      "claimId": "distro.debian.bullseye.chromium-sandbox.ended-2024-01-23",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/16"
+    },
+    {
+      "key": "bullseye:chromium-sandbox@120.0.6099.224-1~deb11u1",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/chromium-sandbox",
+      "version": "120.0.6099.224-1~deb11u1",
+      "claimId": "distro.debian.bullseye.chromium-sandbox.ended-2024-01-23",
+      "title": "Debian madison metadata for chromium in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/chromium-sandbox/oldoldstable/120.0.6099.224-1~0deb11u1"
+    },
+    {
+      "key": "bullseye:chromium-sandbox@120.0.6099.224-1~deb11u1",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/chromium-sandbox",
+      "version": "120.0.6099.224-1~deb11u1",
+      "claimId": "distro.debian.bullseye.chromium-sandbox.supported-before-2024-01-23",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/16"
+    },
+    {
+      "key": "bullseye:chromium-sandbox@120.0.6099.224-1~deb11u1",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/chromium-sandbox",
+      "version": "120.0.6099.224-1~deb11u1",
+      "claimId": "distro.debian.bullseye.chromium-sandbox.supported-before-2024-01-23",
+      "title": "Debian madison metadata for chromium in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/chromium-sandbox/oldoldstable/120.0.6099.224-1~0deb11u1"
+    },
+    {
+      "key": "bullseye:chromium-shell@120.0.6099.224-1~deb11u1",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/chromium-shell",
+      "version": "120.0.6099.224-1~deb11u1",
+      "claimId": "distro.debian.bullseye.chromium-shell.ended-2024-01-23",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/16"
+    },
+    {
+      "key": "bullseye:chromium-shell@120.0.6099.224-1~deb11u1",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/chromium-shell",
+      "version": "120.0.6099.224-1~deb11u1",
+      "claimId": "distro.debian.bullseye.chromium-shell.ended-2024-01-23",
+      "title": "Debian madison metadata for chromium in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/chromium-shell/oldoldstable/120.0.6099.224-1~0deb11u1"
+    },
+    {
+      "key": "bullseye:chromium-shell@120.0.6099.224-1~deb11u1",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/chromium-shell",
+      "version": "120.0.6099.224-1~deb11u1",
+      "claimId": "distro.debian.bullseye.chromium-shell.supported-before-2024-01-23",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/16"
+    },
+    {
+      "key": "bullseye:chromium-shell@120.0.6099.224-1~deb11u1",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/chromium-shell",
+      "version": "120.0.6099.224-1~deb11u1",
+      "claimId": "distro.debian.bullseye.chromium-shell.supported-before-2024-01-23",
+      "title": "Debian madison metadata for chromium in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/chromium-shell/oldoldstable/120.0.6099.224-1~0deb11u1"
+    },
+    {
+      "key": "bullseye:chromium@120.0.6099.224-1~deb11u1",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/chromium",
+      "version": "120.0.6099.224-1~deb11u1",
+      "claimId": "distro.debian.bullseye.chromium.ended-2024-01-23",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/16"
+    },
+    {
+      "key": "bullseye:chromium@120.0.6099.224-1~deb11u1",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/chromium",
+      "version": "120.0.6099.224-1~deb11u1",
+      "claimId": "distro.debian.bullseye.chromium.ended-2024-01-23",
+      "title": "Debian madison metadata for chromium in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/chromium/oldoldstable/120.0.6099.224-1~0deb11u1"
+    },
+    {
+      "key": "bullseye:chromium@120.0.6099.224-1~deb11u1",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/chromium",
+      "version": "120.0.6099.224-1~deb11u1",
+      "claimId": "distro.debian.bullseye.chromium.supported-before-2024-01-23",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/16"
+    },
+    {
+      "key": "bullseye:chromium@120.0.6099.224-1~deb11u1",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/chromium",
+      "version": "120.0.6099.224-1~deb11u1",
+      "claimId": "distro.debian.bullseye.chromium.supported-before-2024-01-23",
+      "title": "Debian madison metadata for chromium in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=chromium&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/chromium/oldoldstable/120.0.6099.224-1~0deb11u1"
+    },
+    {
+      "key": "bullseye:ctdb@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/ctdb",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.ctdb.limited",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/62"
+    },
+    {
+      "key": "bullseye:ctdb@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/ctdb",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.ctdb.limited",
+      "title": "Debian madison metadata for samba in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/ctdb/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+    },
+    {
+      "key": "bullseye:dnsdist@1.5.1-3",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/dnsdist",
+      "version": "1.5.1-3",
+      "claimId": "distro.debian.bullseye.dnsdist.ended-2025-10-01",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/20"
+    },
+    {
+      "key": "bullseye:dnsdist@1.5.1-3",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/dnsdist",
+      "version": "1.5.1-3",
+      "claimId": "distro.debian.bullseye.dnsdist.ended-2025-10-01",
+      "title": "Debian madison metadata for dnsdist in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=dnsdist&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/dnsdist/oldoldstable/1.5.1-3"
+    },
+    {
+      "key": "bullseye:dnsdist@1.5.1-3",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/dnsdist",
+      "version": "1.5.1-3",
+      "claimId": "distro.debian.bullseye.dnsdist.supported-before-2025-10-01",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/20"
+    },
+    {
+      "key": "bullseye:dnsdist@1.5.1-3",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/dnsdist",
+      "version": "1.5.1-3",
+      "claimId": "distro.debian.bullseye.dnsdist.supported-before-2025-10-01",
+      "title": "Debian madison metadata for dnsdist in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=dnsdist&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/dnsdist/oldoldstable/1.5.1-3"
+    },
+    {
+      "key": "bullseye:libnss-winbind@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/libnss-winbind",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.libnss-winbind.limited",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/62"
+    },
+    {
+      "key": "bullseye:libnss-winbind@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/libnss-winbind",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.libnss-winbind.limited",
+      "title": "Debian madison metadata for samba in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/libnss-winbind/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+    },
+    {
+      "key": "bullseye:libpam-winbind@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/libpam-winbind",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.libpam-winbind.limited",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/62"
+    },
+    {
+      "key": "bullseye:libpam-winbind@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/libpam-winbind",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.libpam-winbind.limited",
+      "title": "Debian madison metadata for samba in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/libpam-winbind/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+    },
+    {
+      "key": "bullseye:libsmbclient-dev@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/libsmbclient-dev",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.libsmbclient-dev.limited",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/62"
+    },
+    {
+      "key": "bullseye:libsmbclient-dev@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/libsmbclient-dev",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.libsmbclient-dev.limited",
+      "title": "Debian madison metadata for samba in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/libsmbclient-dev/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+    },
+    {
+      "key": "bullseye:libsmbclient@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/libsmbclient",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.libsmbclient.limited",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/62"
+    },
+    {
+      "key": "bullseye:libsmbclient@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/libsmbclient",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.libsmbclient.limited",
+      "title": "Debian madison metadata for samba in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/libsmbclient/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+    },
+    {
+      "key": "bullseye:libwbclient-dev@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/libwbclient-dev",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.libwbclient-dev.limited",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/62"
+    },
+    {
+      "key": "bullseye:libwbclient-dev@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/libwbclient-dev",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.libwbclient-dev.limited",
+      "title": "Debian madison metadata for samba in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/libwbclient-dev/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+    },
+    {
+      "key": "bullseye:libwbclient0@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/libwbclient0",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.libwbclient0.limited",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/62"
+    },
+    {
+      "key": "bullseye:libwbclient0@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/libwbclient0",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.libwbclient0.limited",
+      "title": "Debian madison metadata for samba in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/libwbclient0/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+    },
+    {
+      "key": "bullseye:python3-samba@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/python3-samba",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.python3-samba.limited",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/62"
+    },
+    {
+      "key": "bullseye:python3-samba@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/python3-samba",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.python3-samba.limited",
+      "title": "Debian madison metadata for samba in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/python3-samba/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+    },
+    {
+      "key": "bullseye:registry-tools@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/registry-tools",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.registry-tools.limited",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/62"
+    },
+    {
+      "key": "bullseye:registry-tools@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/registry-tools",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.registry-tools.limited",
+      "title": "Debian madison metadata for samba in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/registry-tools/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+    },
+    {
+      "key": "bullseye:samba-common-bin@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/samba-common-bin",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.samba-common-bin.limited",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/62"
+    },
+    {
+      "key": "bullseye:samba-common-bin@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/samba-common-bin",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.samba-common-bin.limited",
+      "title": "Debian madison metadata for samba in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/samba-common-bin/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+    },
+    {
+      "key": "bullseye:samba-common@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/samba-common",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.samba-common.limited",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/62"
+    },
+    {
+      "key": "bullseye:samba-common@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/samba-common",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.samba-common.limited",
+      "title": "Debian madison metadata for samba in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/samba-common/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+    },
+    {
+      "key": "bullseye:samba-dev@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/samba-dev",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.samba-dev.limited",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/62"
+    },
+    {
+      "key": "bullseye:samba-dev@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/samba-dev",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.samba-dev.limited",
+      "title": "Debian madison metadata for samba in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/samba-dev/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+    },
+    {
+      "key": "bullseye:samba-dsdb-modules@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/samba-dsdb-modules",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.samba-dsdb-modules.limited",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/62"
+    },
+    {
+      "key": "bullseye:samba-dsdb-modules@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/samba-dsdb-modules",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.samba-dsdb-modules.limited",
+      "title": "Debian madison metadata for samba in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/samba-dsdb-modules/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+    },
+    {
+      "key": "bullseye:samba-libs@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/samba-libs",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.samba-libs.limited",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/62"
+    },
+    {
+      "key": "bullseye:samba-libs@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/samba-libs",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.samba-libs.limited",
+      "title": "Debian madison metadata for samba in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/samba-libs/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+    },
+    {
+      "key": "bullseye:samba-testsuite@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/samba-testsuite",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.samba-testsuite.limited",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/62"
+    },
+    {
+      "key": "bullseye:samba-testsuite@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/samba-testsuite",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.samba-testsuite.limited",
+      "title": "Debian madison metadata for samba in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/samba-testsuite/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+    },
+    {
+      "key": "bullseye:samba-vfs-modules@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/samba-vfs-modules",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.samba-vfs-modules.limited",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/62"
+    },
+    {
+      "key": "bullseye:samba-vfs-modules@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/samba-vfs-modules",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.samba-vfs-modules.limited",
+      "title": "Debian madison metadata for samba in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/samba-vfs-modules/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+    },
+    {
+      "key": "bullseye:samba@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/samba",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.samba.limited",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/62"
+    },
+    {
+      "key": "bullseye:samba@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/samba",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.samba.limited",
+      "title": "Debian madison metadata for samba in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/samba/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+    },
+    {
+      "key": "bullseye:smbclient@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/smbclient",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.smbclient.limited",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/62"
+    },
+    {
+      "key": "bullseye:smbclient@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/smbclient",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.smbclient.limited",
+      "title": "Debian madison metadata for samba in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/smbclient/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+    },
+    {
+      "key": "bullseye:winbind@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/winbind",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.winbind.limited",
+      "title": "Debian bullseye security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb11",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/62"
+    },
+    {
+      "key": "bullseye:winbind@2:4.13.13+dfsg-1~deb11u6",
+      "suite": "bullseye",
+      "purl": "pkg:deb/debian/winbind",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "claimId": "distro.debian.bullseye.winbind.limited",
+      "title": "Debian madison metadata for samba in bullseye",
+      "url": "https://api.ftp-master.debian.org/madison?package=samba&s=bullseye&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/winbind/oldoldstable/2:4.13.13+dfsg-1~0deb11u6"
+    },
+    {
+      "key": "trixie:librust-openssl-dev@0.10.72-1",
+      "suite": "trixie",
+      "purl": "pkg:deb/debian/librust-openssl-dev",
+      "version": "0.10.72-1",
+      "claimId": "distro.debian.trixie.librust-openssl-dev.limited",
+      "title": "Debian trixie security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb13",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb13",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/33"
+    },
+    {
+      "key": "trixie:librust-openssl-dev@0.10.72-1",
+      "suite": "trixie",
+      "purl": "pkg:deb/debian/librust-openssl-dev",
+      "version": "0.10.72-1",
+      "claimId": "distro.debian.trixie.librust-openssl-dev.limited",
+      "title": "Debian madison metadata for rust-openssl in trixie",
+      "url": "https://api.ftp-master.debian.org/madison?package=rust-openssl&s=trixie&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/librust-openssl-dev/stable/0.10.72-1"
+    },
+    {
+      "key": "trixie:sqv@1.3.0-3+b2",
+      "suite": "trixie",
+      "purl": "pkg:deb/debian/sqv",
+      "version": "1.3.0-3+b2",
+      "claimId": "distro.debian.trixie.sqv.supported",
+      "title": "Debian trixie security support exceptions",
+      "url": "https://salsa.debian.org/debian/debian-security-support/-/raw/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb13",
+      "archiveUrl": "https://salsa.debian.org/debian/debian-security-support/-/blob/4cab597e1ec950561905b97cf29b73e1ebb5e6f8/security-support.deb13",
+      "archivedAt": "2026-12-22",
+      "accessedAt": "2026-12-22",
+      "pointer": "/lines/34"
+    },
+    {
+      "key": "trixie:sqv@1.3.0-3+b2",
+      "suite": "trixie",
+      "purl": "pkg:deb/debian/sqv",
+      "version": "1.3.0-3+b2",
+      "claimId": "distro.debian.trixie.sqv.supported",
+      "title": "Debian madison metadata for rust-sequoia-sqv in trixie",
+      "url": "https://api.ftp-master.debian.org/madison?package=rust-sequoia-sqv&s=trixie&S=1&f=json",
+      "accessedAt": "2026-12-22",
+      "pointer": "/0/sqv/stable/1.3.0-3+b2"
+    }
+  ]
+}

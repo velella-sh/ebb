@@ -10,6 +10,8 @@ import { containerOfficialImagesImporter } from "./container.js";
 import { containerTagsImporter } from "./container-tags.js";
 import { cmakePolicyImporter } from "./cpp-1.js";
 import { dartDiscontinuedImporter } from "./dart-1.js";
+import { debianSupportDepthImporter } from "./debian-support-depth.js";
+import { readDebianSupportDepthSelection } from "./selection/debian-support-depth.js";
 import { postgresqlVersioningImporter } from "./database-1.js";
 import { powershellLifecycleImporter } from "./shell-1.js";
 import { databaseVendorLifecycleImporter } from "./database-2.js";
@@ -81,6 +83,7 @@ const pythonCompatibilitySelection = await readPythonCompatibilitySelection();
 const npmSelection = JSON.parse(await readFile(NPM_SELECTION, "utf8")) as NpmSelection;
 validateSelection(npmSelection);
 const npmVersionDepthSelection = await readNpmVersionDepthSelection();
+const debianSupportDepthSelection = await readDebianSupportDepthSelection();
 const pypiYankedSelection = await readPypiYankedSelection();
 const nugetVersionHistorySelection = await readNugetVersionHistorySelection();
 const rhelAppstreamsSelection = await readRhelAppstreamsSelection();
@@ -107,6 +110,7 @@ const implementations: readonly RegisteredImporter[] = [
   containerTagsImporter,
   cmakePolicyImporter,
   dartDiscontinuedImporter,
+  debianSupportDepthImporter(debianSupportDepthSelection),
   declaredImporter(),
   securityMd,
   postgresqlVersioningImporter,
@@ -210,6 +214,11 @@ const policies: Record<string, Policy> = {
     requestCap: 12,
     candidateSource: "reviewed npm-top release pins",
     kind: "registry-flag",
+  },
+  "debian-support-depth": {
+    freshnessDays: 30,
+    requestCap: 20,
+    candidateSource: "selection/debian-support-depth.json",
   },
   declared: {
     freshnessDays: 7,

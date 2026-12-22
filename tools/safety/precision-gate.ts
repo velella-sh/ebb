@@ -18,7 +18,9 @@ export function precisionGate(history: Report[], owner: string) {
 
 export function holdAdditions(history: Report[], owner: string, limited: ReturnType<typeof budget>) {
   if (precisionGate(history, owner)?.paused) {
-    limited.carried.added = (limited.carried.added ?? 0) + limited.batch.added.length;
+    const claims = limited.supportContext?.added ?? [];
+    limited.carried.added = (limited.carried.added ?? 0) + limited.batch.added.length + claims.length;
     limited.batch.added = [];
+    if (limited.supportContext) limited.supportContext.added = [];
   }
 }
