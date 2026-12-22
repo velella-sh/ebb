@@ -359,6 +359,11 @@
       "run": ["node", "--test", "dist/tests/packed-javascript-compatibility.test.js"]
     },
     {
+      "key": "database-driver-compatibility-7",
+      "epic": 2625,
+      "run": ["node", "--test", "dist/tests/packed-database-driver-compatibility.test.js"]
+    },
+    {
       "key": "kubernetes-compatibility-6",
       "epic": 2626,
       "run": ["node", "--test", "dist/tests/packed-kubernetes-compatibility.test.js"]

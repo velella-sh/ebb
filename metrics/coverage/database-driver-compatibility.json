@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "ebb.metrics.v1",
+  "measuredAt": "2026-12-22",
+  "commit": "0e2d066bdc1b572757b796fbf6ffb2f7f21a0bed",
+  "selection": "tools/importers/selection/database-driver-compatibility.json",
+  "baseline": {
+    "eligibleKeys": 13,
+    "coverageDenominator": 13,
+    "uniqueVerifiedFacts": 0
+  },
+  "candidate": {
+    "uniqueVerifiedFacts": 13,
+    "coverageDenominator": 13,
+    "fixedCohortCovered": 13,
+    "addedUniqueVerifiedFacts": 13,
+    "inventoryRows": 13
+  },
+  "unresolvedRecords": [
+    {
+      "scope": "pgJDBC 42.2.30 PostgreSQL server range",
+      "reason": "The official download page states Java 7 and JDBC 4.1 for this build but does not state a PostgreSQL server range; the server axis remains unknown."
+    },
+    {
+      "scope": "pgJDBC 42.2.27 PostgreSQL server range",
+      "reason": "The official download page states Java 6 and JDBC 4.0 for this build but does not state a PostgreSQL server range; the server axis remains unknown."
+    }
+  ],
+  "sourceAge": {
+    "oldest": "2026-12-22",
+    "accessedAt": "2026-12-22",
+    "days": 0,
+    "maxAgeDays": 30
+  },
+  "precision": {
+    "checkedCases": 10,
+    "verifiedCases": 10,
+    "ratio": 1
+  },
+  "replay": {
+    "identicalOnRepeat": true
+  },
+  "inventoryGrowth": {
+    "pgjdbcBuilds": 3,
+    "connectorjLines": 10,
+    "documentedRows": 13
+  }
+}

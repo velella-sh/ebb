@@ -1,0 +1,53 @@
+{
+  "schemaVersion": "ebb.database-driver-compatibility.v1",
+  "query": {
+    "subject": "pkg:maven/org.postgresql/postgresql",
+    "version": "42.7.15",
+    "runtimes": [
+      {
+        "purl": "pkg:generic/java",
+        "version": "17"
+      },
+      {
+        "purl": "pkg:generic/postgresql",
+        "version": "16.4"
+      }
+    ],
+    "evidence": "all",
+    "scope": "runtime",
+    "asOf": null,
+    "observedAt": null
+  },
+  "status": "combined-pairs",
+  "reason": "invalid accepted status",
+  "acceptedRowIds": ["pgjdbc-42.7"],
+  "rejectedRowIds": [],
+  "candidates": [
+    {
+      "rowId": "pgjdbc-42.7",
+      "subject": "pkg:maven/org.postgresql/postgresql",
+      "subjectVers": "vers:maven/>=42.7.0|<42.8.0",
+      "kind": "documented",
+      "source": {
+        "url": "https://jdbc.postgresql.org/download/",
+        "title": "pgJDBC download and compatibility",
+        "accessedAt": "2026-12-22"
+      },
+      "status": "supported",
+      "constraints": [
+        {
+          "purl": "pkg:generic/java",
+          "version": "17",
+          "vers": "vers:intdot/>=8",
+          "status": "matched"
+        },
+        {
+          "purl": "pkg:generic/postgresql",
+          "version": "16.4",
+          "vers": "vers:semver/>=8.4.0",
+          "status": "matched"
+        }
+      ]
+    }
+  ]
+}

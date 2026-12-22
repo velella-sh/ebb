@@ -166,7 +166,7 @@ export interface JavascriptCompatibilityRuntime {
 }
 
 export interface JavascriptCompatibilityQuery extends EvidenceQueryOptions {
-  readonly subject: string;
+  readonly subject: `pkg:npm/${string}`;
   readonly version: string;
   readonly runtimes: readonly JavascriptCompatibilityRuntime[];
 }
@@ -205,6 +205,49 @@ export interface JavascriptCompatibilityResult {
   readonly rejectedRowIds: readonly string[];
   readonly candidates: readonly JavascriptCompatibilityCandidate[];
 }
+
+export interface DatabaseDriverCompatibilityQuery extends EvidenceQueryOptions {
+  readonly subject: `pkg:maven/${string}`;
+  readonly version: string;
+  /** Queried JVM, database server and any additional compatibility axes. */
+  readonly runtimes?: readonly JavascriptCompatibilityRuntime[];
+  /** Alias for the JVM axis when not using runtimes. */
+  readonly runtime?: JavascriptCompatibilityRuntime;
+  /** Alias for the database server axis when not using runtimes. */
+  readonly server?: JavascriptCompatibilityRuntime;
+  /** Additional axes that must be documented by the same row. */
+  readonly extraAxes?: readonly JavascriptCompatibilityRuntime[];
+}
+
+export type DatabaseDriverCompatibilityConstraint = JavascriptCompatibilityConstraint;
+export type DatabaseDriverCompatibilityCandidate = JavascriptCompatibilityCandidate;
+
+type WidenedCompatibilityQuery = Omit<DatabaseDriverCompatibilityQuery, "subject"> & {
+  readonly subject: string;
+};
+
+export interface DatabaseDriverCompatibilityResult {
+  readonly schemaVersion: "ebb.database-driver-compatibility.v1";
+  readonly query: {
+    readonly subject: string;
+    readonly version: string;
+    readonly runtimes: readonly JavascriptCompatibilityRuntime[];
+    readonly evidence: EvidenceFilter;
+    readonly scope: string;
+    readonly asOf: string | null;
+    readonly observedAt: string | null;
+  };
+  readonly status: "supported" | "not-supported" | "unknown" | "unresolved";
+  readonly reason: string;
+  readonly acceptedRowIds: readonly string[];
+  readonly rejectedRowIds: readonly string[];
+  readonly candidates: readonly DatabaseDriverCompatibilityCandidate[];
+}
+
+export type JointCompatibilityResult =
+  | JavascriptCompatibilityResult
+  | DatabaseDriverCompatibilityResult
+  | KubernetesCompatibilityResult;
 
 export interface KubernetesCompatibilityComponent {
   readonly purl: string;
@@ -288,7 +331,9 @@ interface CompiledRow {
 /** A reader backed by an explicit set of compatibility tables. */
 export interface CompatibilityReader {
   requirementsOf(purl: string, version: string): readonly CompatibilityRow[];
+  supports(query: DatabaseDriverCompatibilityQuery): DatabaseDriverCompatibilityResult;
   supports(query: JavascriptCompatibilityQuery): JavascriptCompatibilityResult;
+  supports(query: WidenedCompatibilityQuery): JavascriptCompatibilityResult | DatabaseDriverCompatibilityResult;
   supports(query: KubernetesCompatibilityQuery): KubernetesCompatibilityResult;
   supports(
     purl: string,
@@ -307,6 +352,12 @@ export interface CompatibilityReader {
 }
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
+
+function isCalendarDate(value: string): boolean {
+  if (!ISO_DATE.test(value)) return false;
+  const date = new Date(`${value}T00:00:00Z`);
+  return Number.isFinite(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
 
 function hash(value: string): string {
   let digest = 0x811c9dc5;
@@ -1228,7 +1279,154 @@ export function createCompatibilityReader(tables: readonly CompatibilityTable[])
     };
   }
 
+  function databaseDriverSupports(query: DatabaseDriverCompatibilityQuery): DatabaseDriverCompatibilityResult {
+    const subject = purlIdentity(query.subject);
+    const baseAxes = query.runtimes ?? [
+      ...(query.runtime ? [query.runtime] : []),
+      ...(query.server ? [query.server] : []),
+    ];
+    const axes = [...baseAxes, ...(query.extraAxes ?? [])];
+    if (axes.length === 0) throw new EbbError("invalid-version", "At least one runtime axis is required.");
+    const runtimes = axes.map(({ purl, version }) => ({ purl: purlIdentity(purl), version }));
+    const evidence = query.evidence ?? query.kind ?? "all";
+    const scope = query.scope ?? "runtime";
+    const asOf = query.asOf ?? null;
+    const observedAt = query.observedAt ?? null;
+    if (asOf !== null && !isCalendarDate(asOf)) throw new EbbError("invalid-date", `Invalid asOf date "${asOf}".`);
+    if (observedAt !== null && !isCalendarDate(observedAt))
+      throw new EbbError("invalid-date", `Invalid observedAt date "${observedAt}".`);
+    const normalizedQuery = { subject, version: query.version, runtimes, evidence, scope, asOf, observedAt };
+    const entries = (bySubject.get(subject) ?? []).filter(
+      ({ row, subject: subjectRange, scope: rowScope, observedAt: rowObserved }) =>
+        matches(subjectRange, query.version) &&
+        row.withdrawn !== true &&
+        (scope === "*" || rowScope === scope) &&
+        (evidence === "all" || row.kind === evidence) &&
+        (row.kind !== "documented" || isStableRuntime(subject, query.version)) &&
+        effectiveAt(row, asOf ?? undefined) &&
+        (observedAt === null || rowObserved <= observedAt),
+    );
+    const candidates: DatabaseDriverCompatibilityCandidate[] = entries
+      .map((entry) => {
+        const constraints = runtimes.map((runtime): DatabaseDriverCompatibilityConstraint => {
+          const ranges = entry.requirements.filter(({ purl }) => purl === runtime.purl);
+          if (!ranges.length) return { ...runtime, vers: "vers:generic/*", status: "missing" };
+          const vers = ranges.map(({ text }) => text).join("|");
+          if (entry.kind === "documented" && !isStableRuntime(runtime.purl, runtime.version))
+            return { ...runtime, vers, status: "missing" };
+          const status =
+            canUse(entry.row, runtime.purl, runtime.version) &&
+            ranges.every(({ range }) => matches(range, runtime.version))
+              ? "matched"
+              : "mismatched";
+          return { ...runtime, vers, status };
+        });
+        const status = constraints.every(({ status: value }) => value === "matched")
+          ? "supported"
+          : constraints.some(({ status: value }) => value === "mismatched")
+            ? "not-supported"
+            : "unknown";
+        return {
+          rowId: entry.id,
+          subject: entry.row.subject,
+          subjectVers: entry.row.subjectVers,
+          kind: entry.kind,
+          source: entry.row.source,
+          status,
+          constraints,
+        } as const;
+      })
+      .sort((left, right) => (left.rowId < right.rowId ? -1 : left.rowId > right.rowId ? 1 : 0));
+    const complete = candidates.filter(({ constraints }) => constraints.every(({ status }) => status !== "missing"));
+    const documented = complete.filter(({ kind }) => kind === "documented");
+    const authoritative = evidence === "all" && documented.length ? documented : complete;
+    const specificityOf = (rowId: string) => {
+      const entry = entries.find(({ id }) => id === rowId);
+      return entry ? specificity(entry) : 0;
+    };
+    const supported = authoritative.filter(({ status }) => status === "supported");
+    if (supported.length) {
+      const top = Math.max(...supported.map(({ rowId }) => specificityOf(rowId)));
+      const accepted = supported.filter(({ rowId }) => specificityOf(rowId) === top);
+      const sameTop = authoritative.filter(({ rowId }) => specificityOf(rowId) === top);
+      if (accepted.length !== sameTop.length) {
+        return {
+          schemaVersion: "ebb.database-driver-compatibility.v1",
+          query: normalizedQuery,
+          status: "unresolved",
+          reason: "equally specific driver compatibility rows disagree",
+          acceptedRowIds: accepted.map(({ rowId }) => rowId),
+          rejectedRowIds: authoritative
+            .filter(({ rowId }) => !accepted.some((row) => row.rowId === rowId))
+            .map(({ rowId }) => rowId),
+          candidates,
+        };
+      }
+      return {
+        schemaVersion: "ebb.database-driver-compatibility.v1",
+        query: normalizedQuery,
+        status: "supported",
+        reason: "one driver row satisfies every queried runtime and server constraint",
+        acceptedRowIds: accepted.map(({ rowId }) => rowId),
+        rejectedRowIds: authoritative
+          .filter(({ rowId }) => !accepted.some((row) => row.rowId === rowId))
+          .map(({ rowId }) => rowId),
+        candidates,
+      };
+    }
+    if (authoritative.length) {
+      return {
+        schemaVersion: "ebb.database-driver-compatibility.v1",
+        query: normalizedQuery,
+        status: "not-supported",
+        reason:
+          "no complete driver compatibility row satisfies all constraints; constraints from different rows cannot be combined",
+        acceptedRowIds: [],
+        rejectedRowIds: authoritative.map(({ rowId }) => rowId),
+        candidates,
+      };
+    }
+    const blocked = candidates.filter(({ status }) => status === "not-supported");
+    if (blocked.length) {
+      return {
+        schemaVersion: "ebb.database-driver-compatibility.v1",
+        query: normalizedQuery,
+        status: "not-supported",
+        reason: "a documented driver constraint mismatch blocks the queried tuple",
+        acceptedRowIds: [],
+        rejectedRowIds: blocked.map(({ rowId }) => rowId),
+        candidates,
+      };
+    }
+    return {
+      schemaVersion: "ebb.database-driver-compatibility.v1",
+      query: normalizedQuery,
+      status: "unknown",
+      reason: candidates.length
+        ? "applicable driver rows do not document every queried axis"
+        : evidence === "all"
+          ? "no driver compatibility row matches the queried subject version"
+          : `no applicable ${evidence} driver compatibility evidence`,
+      acceptedRowIds: [],
+      rejectedRowIds: [],
+      candidates,
+    };
+  }
+
+  function isDatabaseDriverQuery(
+    query: JavascriptCompatibilityQuery | DatabaseDriverCompatibilityQuery | WidenedCompatibilityQuery,
+  ): boolean {
+    if ("runtime" in query || "server" in query || "extraAxes" in query) return true;
+    const identity = purlIdentity(query.subject);
+    if (identity.startsWith("pkg:maven/")) return true;
+    return (bySubject.get(identity) ?? []).some(({ id }) => id.startsWith("database-driver-compatibility."));
+  }
+
+  function supports(query: DatabaseDriverCompatibilityQuery): DatabaseDriverCompatibilityResult;
   function supports(query: JavascriptCompatibilityQuery): JavascriptCompatibilityResult;
+  function supports(
+    query: WidenedCompatibilityQuery,
+  ): JavascriptCompatibilityResult | DatabaseDriverCompatibilityResult;
   function supports(query: KubernetesCompatibilityQuery): KubernetesCompatibilityResult;
   function supports(
     purl: string,
@@ -1238,14 +1436,23 @@ export function createCompatibilityReader(tables: readonly CompatibilityTable[])
     options?: EvidenceQueryOptions,
   ): SupportResult;
   function supports(
-    purlOrQuery: string | JavascriptCompatibilityQuery | KubernetesCompatibilityQuery,
+    purlOrQuery:
+      | string
+      | JavascriptCompatibilityQuery
+      | DatabaseDriverCompatibilityQuery
+      | WidenedCompatibilityQuery
+      | KubernetesCompatibilityQuery,
     version?: string,
     runtimePurl?: string,
     runtimeVersion?: string,
     options?: EvidenceQueryOptions,
-  ): SupportResult | JavascriptCompatibilityResult | KubernetesCompatibilityResult {
-    if (typeof purlOrQuery !== "string")
-      return "apiServers" in purlOrQuery ? kubernetesSupports(purlOrQuery) : javascriptSupports(purlOrQuery);
+  ): SupportResult | JointCompatibilityResult {
+    if (typeof purlOrQuery !== "string") {
+      if ("apiServers" in purlOrQuery) return kubernetesSupports(purlOrQuery as KubernetesCompatibilityQuery);
+      return isDatabaseDriverQuery(purlOrQuery)
+        ? databaseDriverSupports(purlOrQuery as DatabaseDriverCompatibilityQuery)
+        : javascriptSupports(purlOrQuery as JavascriptCompatibilityQuery);
+    }
     const purl = purlOrQuery;
     if (options === undefined) return legacySupports(purl, version!, runtimePurl!, runtimeVersion!);
     const internal = resolveCompiled(compiled, {
@@ -1330,8 +1537,14 @@ export function requirementsOf(purl: string, version: string): readonly Compatib
   return bundled().requirementsOf(purl, version);
 }
 
+/** Evaluates joint database driver, server and runtime constraints as complete driver rows. */
+export function supports(query: DatabaseDriverCompatibilityQuery): DatabaseDriverCompatibilityResult;
 /** Evaluates one runtime or a joint set of runtimes against complete compatibility rows. */
 export function supports(query: JavascriptCompatibilityQuery): JavascriptCompatibilityResult;
+/** Evaluates a widened subject whose profile is resolved at runtime. */
+export function supports(
+  query: WidenedCompatibilityQuery,
+): JavascriptCompatibilityResult | DatabaseDriverCompatibilityResult;
 /** Evaluates explicit Kubernetes component versions against directional skew policies. */
 export function supports(query: KubernetesCompatibilityQuery): KubernetesCompatibilityResult;
 export function supports(
@@ -1342,14 +1555,18 @@ export function supports(
   options?: EvidenceQueryOptions,
 ): SupportResult;
 export function supports(
-  purlOrQuery: string | JavascriptCompatibilityQuery | KubernetesCompatibilityQuery,
+  purlOrQuery:
+    | string
+    | JavascriptCompatibilityQuery
+    | DatabaseDriverCompatibilityQuery
+    | WidenedCompatibilityQuery
+    | KubernetesCompatibilityQuery,
   version?: string,
   runtimePurl?: string,
   runtimeVersion?: string,
   options?: EvidenceQueryOptions,
-): SupportResult | JavascriptCompatibilityResult | KubernetesCompatibilityResult {
-  if (typeof purlOrQuery !== "string")
-    return "apiServers" in purlOrQuery ? bundled().supports(purlOrQuery) : bundled().supports(purlOrQuery);
+): SupportResult | JointCompatibilityResult {
+  if (typeof purlOrQuery !== "string") return bundled().supports(purlOrQuery as never);
   return bundled().supports(purlOrQuery, version!, runtimePurl!, runtimeVersion!, options);
 }
 
