@@ -287,114 +287,96 @@
       "title": "Azure PostgreSQL 14 standard support end",
       "summary": "Microsoft lists January 31, 2027 as the end of standard support for Azure Database for PostgreSQL Flexible Server 14.",
       "severity": "low",
-      "confidence": "likely",
+      "confidence": "confirmed",
       "sources": [
         {
           "title": "Azure Database for PostgreSQL version policy",
-          "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-version-policy",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20261205032239/https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/concepts-version-policy",
-          "archivedAt": "2026-12-05"
+          "url": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
+          "accessedAt": "2026-12-22",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/8fbcbac0e11d77d9b30a71a1d2bc9ade452e827bc049206290c4eb015f00df7c.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "claude-agent"
         ],
         "method": "manual",
         "checks": [
           {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-05",
-            "tool": "curl@8.7.1"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "claude-code-webfetch@2026.12.06"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "claude-code-webfetch@2026.12.06"
-          },
-          {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "ebb-lint-rules@0.2.1"
-          },
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -423,114 +405,103 @@
       "title": "Azure PostgreSQL 14 Extended Support end",
       "summary": "The live and archived Microsoft Extended Support tables list November 11, 2029 as the end of the Extended Support phase for Flexible Server 14.",
       "severity": "low",
-      "confidence": "likely",
+      "confidence": "confirmed",
       "sources": [
         {
           "title": "Azure Database for PostgreSQL Flexible Server Extended Support",
           "url": "https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
-          "accessedAt": "2026-12-06",
+          "accessedAt": "2026-12-22",
           "archiveUrl": "https://web.archive.org/web/20260731141722/https://learn.microsoft.com/en-us/azure/postgresql/configure-maintain/extended-support",
           "archivedAt": "2026-07-31"
+        },
+        {
+          "title": "Azure Database for PostgreSQL version policy",
+          "url": "https://learn.microsoft.com/en-us/azure/postgresql/flexible-server/concepts-version-policy",
+          "accessedAt": "2026-12-22",
+          "archivedAt": "2026-12-09",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/e6a4560bfb1cff76fc3d657e763880963b16c956/importer-evidence/reverify/2026-12-09/8fbcbac0e11d77d9b30a71a1d2bc9ade452e827bc049206290c4eb015f00df7c.snapshot"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "claude-agent"
         ],
         "method": "manual",
         "checks": [
           {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-05",
-            "tool": "curl@8.7.1"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "claude-code-webfetch@2026.12.06"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "claude-code-webfetch@2026.12.06"
-          },
-          {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "ebb-lint-rules@0.2.1"
-          },
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -695,114 +666,96 @@
       "title": "Cloud SQL PostgreSQL 14 deprecation",
       "summary": "Google lists February 1, 2030 in the deprecation column for Cloud SQL PostgreSQL 14.",
       "severity": "high",
-      "confidence": "likely",
+      "confidence": "confirmed",
       "sources": [
         {
           "title": "Cloud SQL database version policies",
-          "url": "https://docs.cloud.google.com/sql/docs/postgres/db-versions",
-          "accessedAt": "2026-12-06",
-          "archiveUrl": "https://web.archive.org/web/20251203083258/https://docs.cloud.google.com/sql/docs/postgres/db-versions",
-          "archivedAt": "2025-12-03"
+          "url": "https://docs.cloud.google.com/sql/docs/db-versions",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/523859c2e93020cca54659dc887841d3da844c1b/importer-evidence/reverify/2026-12-20/9b41fef6476d174f80ff45ffe06f459532b69e0f081ca281e9f3a96017d0525e.snapshot",
+          "archivedAt": "2026-12-20"
         }
       ],
       "provenance": {
         "observedAt": "2026-12-06",
-        "reviewedAt": "2026-12-06",
-        "reviewer": "claude-agent",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
         "reviewers": [
           "claude-agent"
         ],
         "method": "manual",
         "checks": [
           {
-            "check": "archive-verified",
-            "result": "pass",
-            "at": "2026-12-05",
-            "tool": "curl@8.7.1"
-          },
-          {
-            "check": "source-reachable",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "claude-code-webfetch@2026.12.06"
-          },
-          {
-            "check": "date-on-source",
-            "result": "pass",
-            "at": "2026-12-06",
-            "tool": "claude-code-webfetch@2026.12.06"
-          },
-          {
             "check": "schema",
             "result": "pass",
-            "at": "2026-12-06",
-            "tool": "ebb-lint-rules@0.2.1"
-          },
-          {
-            "check": "schema",
-            "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "rule-cases",
             "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "source-reachable",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "archive-verified",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "claim-on-source",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "purl-canonical",
             "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "range-sane",
             "result": "pass",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-conflict",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "no-duplicate",
-            "result": "fail",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "successor-valid",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
           },
           {
             "check": "date-on-source",
-            "result": "skipped",
-            "at": "2026-12-08",
-            "tool": "ebb-gates@3"
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
           }
         ]
       },
@@ -810,10 +763,10 @@
       "replacements": [
         {
           "purl": "pkg:generic/google-cloud-sql-postgresql",
-          "name": "Cloud SQL PostgreSQL 15",
+          "vers": "vers:semver/>=18.0.0|<19.0.0",
+          "name": "Cloud SQL for PostgreSQL 18",
           "kind": "upgrade",
-          "vers": "vers:semver/>=15.0.0|<16.0.0",
-          "note": "Check the vendor's supported upgrade path and back up data before a major upgrade."
+          "note": "Check the provider's required intermediate upgrades before migrating."
         }
       ],
       "singleSource": {
