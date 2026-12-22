@@ -1,0 +1,86 @@
+{
+  "schemaVersion": "ebb.javascript-compatibility-selection.v1",
+  "selectedAt": "2026-12-22",
+  "selectionQuery": {
+    "subjects": ["pkg:npm/%40angular/core", "pkg:npm/next"],
+    "versions": ["Angular >=12 <23", "Next.js >=13 <17 stable"],
+    "evidence": ["documented", "declared"]
+  },
+  "cursor": {
+    "angular": "complete: active + unsupported tables",
+    "next": "complete: majors 13-16",
+    "resumeAfterPage": null
+  },
+  "inputs": [
+    {
+      "url": "https://angular.dev/reference/versions",
+      "sha256": "e58857b1c61e42326c228d1ac0f3909492eac58f19b36d6c309c7d818c9c45c8",
+      "pointer": "/table[0..1]/row"
+    },
+    {
+      "url": "https://nextjs.org/docs/pages/guides/upgrading/version-13",
+      "sha256": "30e68fbda4af6b4ad3bcb0f0c37a47dcb5d598a58282f7d3a3f445e3edff9a2e",
+      "pointer": "https://nextjs.org/docs/pages/guides/upgrading/version-13"
+    },
+    {
+      "url": "https://nextjs.org/docs/pages/guides/upgrading/version-14",
+      "sha256": "4ae6709ce5ba1d6fd36487f4d271d62c2b88b25636ef529415e495450cd88199",
+      "pointer": "https://nextjs.org/docs/pages/guides/upgrading/version-14"
+    },
+    {
+      "url": "https://nextjs.org/docs/15/pages/getting-started/installation",
+      "sha256": "98ddbfb9407dfcc87d992a8b5b274bc1a2beca256e243a0ad128abadbd5115ab",
+      "pointer": "https://nextjs.org/docs/15/pages/getting-started/installation"
+    },
+    {
+      "url": "https://nextjs.org/docs/app/guides/upgrading/version-16",
+      "sha256": "debde3fe2d1bec2664a29d8702954ce9339ad07258203eb20741cd45fbe6412a",
+      "pointer": "https://nextjs.org/docs/app/guides/upgrading/version-16"
+    },
+    {
+      "url": "https://registry.npmjs.org/next",
+      "sha256": "e201317857f273e13d7e4958d00f491c22d36670b9efd1d365951501ba13736a",
+      "pointer": "/versions"
+    }
+  ],
+  "skippedScopes": [
+    {
+      "scope": "Angular <15",
+      "reason": "Outside the frozen compatibility cohort; existing documented Angular coverage begins at 15."
+    },
+    {
+      "scope": "Angular CLI column on pre-v9 rows",
+      "reason": "Rows outside the cohort and CLI versions were not synchronized with Angular."
+    },
+    {
+      "scope": "Next.js prereleases and canary builds",
+      "reason": "Prerelease manifests are excluded from stable documented and declared minima."
+    },
+    {
+      "scope": "Next.js optional peer dependencies",
+      "reason": "Optional peers such as sass and typescript do not constrain installation."
+    },
+    {
+      "scope": "Next.js >16 and <13",
+      "reason": "Outside the fixed-cohort coverage denominator."
+    }
+  ],
+  "baseline": {
+    "eligibleKeys": [
+      "documented|pkg:npm/%40angular/core|vers:npm/>=15.0.0|<16.0.0|pkg:generic/nodejs=vers:semver/>=14.20.0|<15.0.0|>=16.13.0|<17.0.0|>=18.10.0|<19.0.0",
+      "documented|pkg:npm/%40angular/core|vers:npm/>=16.0.0|<17.0.0|pkg:generic/nodejs=vers:semver/>=16.14.0|<17.0.0|>=18.10.0|<19.0.0",
+      "documented|pkg:npm/%40angular/core|vers:npm/>=17.0.0|<18.0.0|pkg:generic/nodejs=vers:semver/>=18.13.0|<19.0.0|>=20.9.0|<21.0.0",
+      "documented|pkg:npm/%40angular/core|vers:npm/>=18.0.0|<19.0.0|pkg:generic/nodejs=vers:semver/>=18.19.1|<19.0.0|>=20.11.1|<21.0.0|>=22.0.0|<23.0.0",
+      "documented|pkg:npm/%40angular/core|vers:npm/>=19.0.0|<20.0.0|pkg:generic/nodejs=vers:semver/>=18.19.1|<19.0.0|>=20.11.1|<21.0.0|>=22.0.0|<23.0.0",
+      "documented|pkg:npm/%40angular/core|vers:npm/>=20.0.0|<21.0.0|pkg:generic/nodejs=vers:semver/>=20.19.0|<21.0.0|>=22.12.0|<23.0.0|>=24.0.0|<25.0.0",
+      "documented|pkg:npm/%40angular/core|vers:npm/>=21.0.0|<22.0.0|pkg:generic/nodejs=vers:semver/>=20.19.0|<21.0.0|>=22.12.0|<23.0.0|>=24.0.0|<25.0.0",
+      "documented|pkg:npm/%40angular/core|vers:npm/>=22.0.0|<23.0.0|pkg:generic/nodejs=vers:semver/>=22.22.3|<23.0.0|>=24.15.0|<25.0.0|>=26.0.0|<27.0.0",
+      "documented|pkg:npm/next|vers:npm/>=13.0.0|<14.0.0|pkg:generic/nodejs=vers:semver/>=16.14.0",
+      "documented|pkg:npm/next|vers:npm/>=14.0.0|<15.0.0|pkg:generic/nodejs=vers:semver/>=18.17.0",
+      "documented|pkg:npm/next|vers:npm/>=15.0.0|<16.0.0|pkg:generic/nodejs=vers:semver/>=18.18.0",
+      "documented|pkg:npm/next|vers:npm/>=16.0.0|<17.0.0|pkg:generic/nodejs=vers:semver/>=20.9.0"
+    ],
+    "coverageDenominator": 12,
+    "digest": "b93062ef96a30b4e7d73c5219c483038185da231de535d8019fc39ccccba4954"
+  }
+}

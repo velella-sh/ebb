@@ -433,6 +433,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/conformance/incremental-data-updates.py",
+      "callers": [
+        "conformance/vectors/incremental-data-updates.json",
+        "tests/conformance/incremental-data-updates.test.ts"
+      ],
+      "folder": "tools/conformance",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/conformance/pep440-vectors.py",
       "callers": [
         "docs/pep440.md"
@@ -1378,6 +1388,17 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/browser-extensions.ts",
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tools/rule-checks/machine/vendor.ts",
+        "tests/rule-checks/machine-gates.test.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/candidate-issues.ts",
       "callers": [
         ".github/workflows/importers.yml",
@@ -1698,15 +1719,11 @@
       "oneOff": false
     },
     {
-      "path": "tools/importers/browser-extensions.ts",
-      "callers": ["docs/IMPORTERS.md", "tools/rule-checks/machine/vendor.ts", "tests/rule-checks/machine-gates.test.ts"],
-      "folder": "tools/importers",
-      "unused": false,
-      "oneOff": false
-    },
-    {
       "path": "tools/importers/dev-tools.ts",
-      "callers": ["docs/IMPORTERS.md", "tools/rule-checks/machine/vendor-feed.ts"],
+      "callers": [
+        "docs/IMPORTERS.md",
+        "tools/rule-checks/machine/vendor-feed.ts"
+      ],
       "folder": "tools/importers",
       "unused": false,
       "oneOff": false
@@ -1875,7 +1892,10 @@
     },
     {
       "path": "tools/importers/frameworks.ts",
-      "callers": ["tools/importers/manifest.ts", "tools/rule-checks/machine/vendor-feed.ts"],
+      "callers": [
+        "tools/importers/manifest.ts",
+        "tools/rule-checks/machine/vendor-feed.ts"
+      ],
       "folder": "tools/importers",
       "unused": false,
       "oneOff": false
@@ -2078,6 +2098,16 @@
         "tools/importers/maven-ranked.ts",
         "tools/rule-checks/machine/claim.ts",
         "tools/rule-checks/machine/successor.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/javascript-compatibility.ts",
+      "callers": [
+        "tests/importers/javascript-compatibility.test.ts",
+        "tools/importers/manifest.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -2557,6 +2587,17 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/platform-sunsets.ts",
+      "callers": [
+        "tests/importers/platform-sunsets.test.ts",
+        "tools/importers/manifest.ts",
+        "tools/rule-checks/machine/vendor-feed.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/pr-body.ts",
       "callers": [
         ".github/workflows/terraform-schema.yml",
@@ -2582,17 +2623,6 @@
         "tools/safety/route-precision.ts",
         "tools/sources/refresh-evidence.ts",
         "tools/vendor-drift/propose.ts"
-      ],
-      "folder": "tools/importers",
-      "unused": false,
-      "oneOff": false
-    },
-    {
-      "path": "tools/importers/platform-sunsets.ts",
-      "callers": [
-        "tests/importers/platform-sunsets.test.ts",
-        "tools/importers/manifest.ts",
-        "tools/rule-checks/machine/vendor-feed.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -2685,6 +2715,18 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/python-compatibility.ts",
+      "callers": [
+        "tests/importers/python-compatibility.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/python.ts",
       "callers": [
         "tests/importers/canonical.test.ts",
@@ -2750,7 +2792,10 @@
     },
     {
       "path": "tools/importers/release-history.ts",
-      "callers": ["docs/formats/release-history.v1.md", "tests/release-lines/history.test.ts"],
+      "callers": [
+        "docs/formats/release-history.v1.md",
+        "tests/release-lines/history.test.ts"
+      ],
       "folder": "tools/importers",
       "unused": false,
       "oneOff": false
@@ -3006,6 +3051,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/selection/javascript-compatibility.ts",
+      "callers": [
+        "tests/importers/javascript-compatibility.test.ts",
+        "tools/importers/javascript-compatibility.ts"
+      ],
+      "folder": "tools/importers/selection",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/selection/npm-top.ts",
       "callers": [
         ".github/workflows/npm-ranked.yml",
@@ -3065,8 +3120,24 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/selection/python-compatibility.ts",
+      "callers": [
+        "tests/importers/python-compatibility.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/python-compatibility.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers/selection",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/server-software.ts",
-      "callers": ["tools/importers/manifest.ts", "tools/rule-checks/machine/vendor-feed.ts"],
+      "callers": [
+        "tools/importers/manifest.ts",
+        "tools/rule-checks/machine/vendor-feed.ts"
+      ],
       "folder": "tools/importers",
       "unused": false,
       "oneOff": false
@@ -3822,6 +3893,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/release/build-data-delta.ts",
+      "callers": [
+        ".github/workflows/data-release.yml",
+        "tests/packed-incremental-data-updates.test.ts"
+      ],
+      "folder": "tools/release",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/release/data-changelog.ts",
       "callers": [
         ".github/workflows/data-release.yml",
@@ -3911,6 +3992,16 @@
         "docs/scorecard.md",
         "tests/growth-snapshot.test.ts",
         "tools/release/record.ts"
+      ],
+      "folder": "tools/release",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/release/measure-incremental-updates.ts",
+      "callers": [
+        "metrics/incremental-data-updates/delivery.json",
+        "tests/incremental-data-updates.test.ts"
       ],
       "folder": "tools/release",
       "unused": false,
@@ -4909,7 +5000,11 @@
     },
     {
       "path": "tools/site-data/images.ts",
-      "callers": ["tests/site-data-signed.test.ts", "tests/site-images.test.ts", "tools/site-data/index.ts"],
+      "callers": [
+        "tests/site-data-signed.test.ts",
+        "tests/site-images.test.ts",
+        "tools/site-data/index.ts"
+      ],
       "folder": "tools/site-data",
       "unused": false,
       "oneOff": false
@@ -4996,7 +5091,11 @@
     },
     {
       "path": "tools/site-data/readiness.ts",
-      "callers": ["tests/readiness.test.ts", "tests/site-data-signed.test.ts", "tools/site-data/pages.ts"],
+      "callers": [
+        "tests/readiness.test.ts",
+        "tests/site-data-signed.test.ts",
+        "tools/site-data/pages.ts"
+      ],
       "folder": "tools/site-data",
       "unused": false,
       "oneOff": false
@@ -5114,7 +5213,10 @@
     },
     {
       "path": "tools/site-data/version-picker.ts",
-      "callers": ["tests/version-picker.test.ts", "tools/site-data/pages.ts"],
+      "callers": [
+        "tests/version-picker.test.ts",
+        "tools/site-data/pages.ts"
+      ],
       "folder": "tools/site-data",
       "unused": false,
       "oneOff": false
@@ -5656,61 +5758,6 @@
         "tests/data-release-workflow.test.ts"
       ],
       "folder": "tools/workflows",
-      "unused": false,
-      "oneOff": false
-    },
-    {
-      "path": "tools/conformance/incremental-data-updates.py",
-      "callers": [
-        "conformance/vectors/incremental-data-updates.json",
-        "tests/conformance/incremental-data-updates.test.ts"
-      ],
-      "folder": "tools/conformance",
-      "unused": false,
-      "oneOff": false
-    },
-    {
-      "path": "tools/release/build-data-delta.ts",
-      "callers": [
-        ".github/workflows/data-release.yml",
-        "tests/packed-incremental-data-updates.test.ts"
-      ],
-      "folder": "tools/release",
-      "unused": false,
-      "oneOff": false
-    },
-    {
-      "path": "tools/release/measure-incremental-updates.ts",
-      "callers": [
-        "metrics/incremental-data-updates/delivery.json",
-        "tests/incremental-data-updates.test.ts"
-      ],
-      "folder": "tools/release",
-      "unused": false,
-      "oneOff": false
-    },
-    {
-      "path": "tools/importers/python-compatibility.ts",
-      "callers": [
-        "tests/importers/python-compatibility.test.ts",
-        "tests/importers/replay-fixtures.ts",
-        "tools/importers/manifest.ts",
-        "tools/importers/run.ts"
-      ],
-      "folder": "tools/importers",
-      "unused": false,
-      "oneOff": false
-    },
-    {
-      "path": "tools/importers/selection/python-compatibility.ts",
-      "callers": [
-        "tests/importers/python-compatibility.test.ts",
-        "tests/importers/replay-fixtures.ts",
-        "tools/importers/manifest.ts",
-        "tools/importers/python-compatibility.ts",
-        "tools/importers/run.ts"
-      ],
-      "folder": "tools/importers/selection",
       "unused": false,
       "oneOff": false
     }

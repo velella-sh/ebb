@@ -1,0 +1,49 @@
+{
+  "schemaVersion": "ebb.javascript-compatibility.v1",
+  "query": {
+    "subject": "pkg:npm/%40angular/core",
+    "version": "20.2.5",
+    "runtimes": [
+      { "purl": "pkg:generic/nodejs", "version": "20.19.0" },
+      { "purl": "pkg:npm/typescript", "version": "5.8.1" },
+      { "purl": "pkg:npm/rxjs", "version": "7.8.1" }
+    ],
+    "evidence": "all",
+    "scope": "runtime",
+    "asOf": null,
+    "observedAt": null
+  },
+  "status": "supported",
+  "reason": "one row satisfies every requested constraint",
+  "acceptedRowIds": ["angular-20.2"],
+  "rejectedRowIds": ["angular-19.2"],
+  "candidates": [
+    {
+      "rowId": "angular-20.2",
+      "subject": "pkg:npm/%40angular/core",
+      "subjectVers": "vers:npm/>=20.2.0|<20.4.0",
+      "kind": "documented",
+      "source": {
+        "url": "https://angular.dev/reference/versions",
+        "title": "Angular version compatibility",
+        "accessedAt": "2026-12-22"
+      },
+      "status": "supported",
+      "constraints": [
+        {
+          "purl": "pkg:generic/nodejs",
+          "version": "20.19.0",
+          "vers": "vers:semver/>=20.19.0|<21.0.0|>=22.12.0|<23.0.0|>=24.0.0|<25.0.0",
+          "status": "matched"
+        },
+        { "purl": "pkg:npm/typescript", "version": "5.8.1", "vers": "vers:npm/>=5.8.0|<6.0.0", "status": "matched" },
+        {
+          "purl": "pkg:npm/rxjs",
+          "version": "7.8.1",
+          "vers": "vers:npm/>=6.5.3|<7.0.0|>=7.4.0|<8.0.0",
+          "status": "matched"
+        }
+      ]
+    }
+  ]
+}

@@ -72,6 +72,7 @@ templates intentionally repeat headings.
 - [/spec/support-context/](/spec/support-context/)
 - [/spec/lifecycle-consequences/](/spec/lifecycle-consequences/)
 - [/spec/python-compatibility/](/spec/python-compatibility/)
+- [/spec/javascript-compatibility/](/spec/javascript-compatibility/)
 | Original source | Disposition and destination |
 | --- | --- |
 | _templates/ai-model.md | Kept as a build template. |

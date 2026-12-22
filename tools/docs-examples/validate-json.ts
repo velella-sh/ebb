@@ -13,6 +13,7 @@ const knownVersions: Record<string, string> = {
   "ebb.python-compatibility.v1": "python-compatibility.v1.schema.json",
   "ebb.release-metadata.v1": "release-metadata.v1.schema.json",
   "ebb.compat.v1": "compat.v1.schema.json",
+  "ebb.javascript-compatibility.v1": "javascript-compatibility.v1.schema.json",
   "ebb.data-bundle.v2": "data-bundle.v2.schema.json",
   "ebb.image-variants.v1": "image-variants.v1.schema.json",
   "ebb.prediction.v1": "prediction.v1.schema.json",

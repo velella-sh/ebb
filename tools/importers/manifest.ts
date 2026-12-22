@@ -55,6 +55,7 @@ import { terraformSchemaImporter } from "./terraform-3.js";
 import { runtimeSupportImporter } from "./runtime-support.js";
 import { pythonCompatibilityImporter } from "./python-compatibility.js";
 import { readPythonCompatibilitySelection } from "./selection/python-compatibility.js";
+import { javascriptCompatibilityImporter } from "./javascript-compatibility.js";
 import { imageVariantsImporter } from "./image-variants.js";
 import { distroImporters } from "./distros.js";
 import { distroPackagesImporter, type DistroSelection } from "./distro-packages.js";
@@ -124,6 +125,7 @@ const implementations: readonly RegisteredImporter[] = [
   rubyMaintenanceImporter,
   pythonCompatibilityImporter(pythonCompatibilitySelection),
   runtimeSupportImporter(),
+  javascriptCompatibilityImporter(),
   rustToolchainImporter,
   rustYankedImporter,
   rustSecImporter,
@@ -343,6 +345,11 @@ const policies: Record<string, Policy> = {
     requestCap: 16,
     candidateSource: "fixed Django, Flask, FastAPI, NumPy and pandas release sources",
   },
+  "javascript-compatibility": {
+    freshnessDays: 30,
+    schedule: "monthly",
+    candidateSource: "selection/javascript-compatibility.json",
+  },
   "runtime-support": {
     freshnessDays: 30,
     schedule: "manual",
@@ -404,7 +411,9 @@ export const importerManifest = implementations.map((importer) => {
     format === "rules"
       ? `registry/${importer.ecosystem}.json`
       : format === "compatibility"
-        ? "registry/tables/runtime-support.compat.json"
+        ? importer.id === "javascript-compatibility"
+          ? "registry/tables/javascript-compatibility.compat.json"
+          : "registry/tables/runtime-support.compat.json"
         : "registry/tables/image-variants.json";
   return {
     id: importer.id,

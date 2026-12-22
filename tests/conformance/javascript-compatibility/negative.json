@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "ebb.javascript-compatibility.v1",
+  "query": {
+    "subject": "pkg:npm/%40angular/core",
+    "version": "20.2.5",
+    "runtimes": [
+      { "purl": "pkg:generic/nodejs", "version": "20.19.0" },
+      { "purl": "pkg:npm/typescript", "version": "5.5.0" }
+    ],
+    "evidence": "all",
+    "scope": "runtime",
+    "asOf": null,
+    "observedAt": null
+  },
+  "status": "combined-pairs",
+  "reason": "invalid accepted status",
+  "acceptedRowIds": ["angular-20.2", "angular-19.2"],
+  "rejectedRowIds": [],
+  "candidates": []
+}

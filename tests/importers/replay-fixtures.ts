@@ -117,6 +117,9 @@ export async function replayFixture(registered: RegisteredImporter) {
       importer = pythonCompatibilityImporter(await readPythonCompatibilitySelection());
       path = `${recordings}/python-compatibility/recording.json`;
       break;
+    case "javascript-compatibility":
+      path = `${recordings}/javascript-compatibility/fixture.json`;
+      break;
     case "runtime-support":
       importer = runtimeSupportImporter(["pkg:npm/%40npmcli/move-file", "pkg:pypi/goobook"]);
       path = "tests/fixtures/compat/registry-recording.json";
