@@ -94,7 +94,15 @@ export async function prepareNpmEvidence(
       continue;
     }
     const doc = JSON.parse(reply.body);
-    if (doc.url !== url || !/^[a-f0-9]{64}$/u.test(doc.upstreamSha256 ?? "") || doc.name !== name || !doc.versions) {
+    const docUrl = doc.url ?? url;
+    const upstreamSha256 = doc.upstreamSha256 ?? digest(reply.body);
+    if (
+      docUrl !== url ||
+      typeof upstreamSha256 !== "string" ||
+      !/^[a-f0-9]{64}$/u.test(upstreamSha256) ||
+      doc.name !== name ||
+      !doc.versions
+    ) {
       failed[original.id] = { "claim-on-source": "Invalid compact npm registry evidence." };
       continue;
     }
@@ -116,8 +124,8 @@ export async function prepareNpmEvidence(
     }
     const body =
       JSON.stringify({
-        url,
-        upstreamSha256: doc.upstreamSha256,
+        url: docUrl,
+        upstreamSha256,
         name,
         modified: doc.modified,
         "dist-tags": doc["dist-tags"],

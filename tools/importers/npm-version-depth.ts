@@ -5,16 +5,16 @@ import { isIsoDate, type RegistryV2, type RegistryV2Rule } from "../../src/regis
 import { versContains } from "../../src/vers.js";
 import { compareStrictSemver, isValidStrictSemver } from "../../src/vers/semver.js";
 import { metric } from "../metrics/header.js";
-import { packageMetadataUrl, purlFor, ruleSlug } from "./npm.js";
-import { npmReplacement, replacementMention } from "./npm-replacement.js";
+import { packageMetadataUrl, purlFor } from "./npm.js";
 import {
   deprecatedMajorRanges,
+  draft,
   npmMessage,
   npmPackumentRevision,
   readPackument,
   type NpmPackument,
 } from "./npm-versions.js";
-import { deprecatedTitle, noSuccessor, publisher } from "./registry-text.js";
+import { deprecatedTitle } from "./registry-text.js";
 import { readNpmVersionDepthSelection, type NpmVersionDepthSelection } from "./selection/npm-version-depth.js";
 import type { DraftRule, Importer, ImporterContext } from "./types.js";
 
@@ -311,31 +311,14 @@ export function npmVersionDepthImporter(selection?: NpmVersionDepthSelection): I
           const suffix = `.major-${range.firstMajor}${count ? `-${count + 1}` : ""}`;
           const majors =
             range.firstMajor === range.lastMajor ? `${range.firstMajor}` : `${range.firstMajor}–${range.lastMajor}`;
-          const replacement = await npmReplacement(context, range.message, entry.name);
-          rules.push({
-            id: `npm.package.${ruleSlug(entry.name)}${suffix}.deprecated`,
-            ecosystem: "npm",
-            purl: purlFor(entry.name),
-            vers: range.vers,
-            event: "deprecated",
-            title: deprecatedTitle(entry.name, majors),
-            summary: range.message,
-            severity: "medium",
-            confidence: "likely",
-            ...(replacement
-              ? { replacements: [replacement], replacement: replacement.name }
-              : replacementMention(range.message, entry.name)
-                ? {}
-                : { noSuccessor: noSuccessor(packageMetadataUrl(entry.name)) }),
-            singleSource: publisher("npm"),
-            sources: [{ title: `${entry.name} registry metadata`, url: packageMetadataUrl(entry.name) }],
-            "x-npm": {
+          rules.push(
+            await draft(context, entry.name, range, suffix, deprecatedTitle(entry.name, majors), {
               versions: range.versions,
               message: range.message,
               revision: snapshot.revision,
               sourceDigest: snapshot.digest,
-            },
-          });
+            }),
+          );
         }
       }
       if (rules.length > 0)

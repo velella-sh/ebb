@@ -178,7 +178,7 @@ export async function readPackument(context: ImporterContext, name: string): Pro
   }
 }
 
-async function draft(
+export async function draft(
   context: ImporterContext,
   name: string,
   span: { vers: string; message: string },
