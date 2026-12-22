@@ -8,7 +8,7 @@ import { EbbError } from "./errors.js";
 import { supportedVersions } from "./pick-version.js";
 import { normalizePurl, parsePurl, purlIdentity } from "./purl.js";
 import { SCHEMES_BY_PURL_TYPE, type RegistryV2Rule } from "./registry.js";
-import { type VersRange, hasVersionScheme, parseVersLenient, versContains, versionScheme } from "./vers.js";
+import { type VersRange, formatVers, hasVersionScheme, parseVersLenient, versContains, versionScheme } from "./vers.js";
 
 /** One documented support window with inclusive UTC calendar-day endpoints. */
 export interface SupportOptimizerWindow {
@@ -220,6 +220,8 @@ interface CompiledRequirement {
 interface ActiveRow {
   readonly row: CompatibilityRow;
   readonly id: string;
+  readonly sourceId: string;
+  readonly lineage: string;
   readonly subject: string;
   readonly subjectRange: VersRange;
   readonly kind: "documented" | "declared";
@@ -300,6 +302,15 @@ function activeInterval(windows: readonly Interval[], asOf: string): Interval | 
   return windows.find((window) => window.start <= asOf && asOf < window.end);
 }
 
+function hashText(value: string): string {
+  let digest = 0x811c9dc5;
+  for (let index = 0; index < value.length; index++) {
+    digest ^= value.charCodeAt(index);
+    digest = Math.imul(digest, 0x01000193) >>> 0;
+  }
+  return digest.toString(16).padStart(8, "0");
+}
+
 function compileRows(
   tables: readonly CompatibilityTable[],
   asOf: string,
@@ -309,46 +320,93 @@ function compileRows(
 ): { bySubject: Map<string, ActiveRow[]>; tableSubjects: Set<string> } {
   const bySubject = new Map<string, ActiveRow[]>();
   const tableSubjects = new Set<string>();
+  const compiledBySubject = new Map<string, ActiveRow[]>();
   for (const table of tables) {
     for (const row of table.rows) {
       const subject = purlIdentity(parsePurl(normalizePurl(row.subject)));
       tableSubjects.add(subject);
-    }
-  }
-  for (const table of tables) {
-    for (const row of table.rows) {
-      if (row.withdrawn === true) continue;
-      if (row.effectiveAt !== undefined && row.effectiveAt !== asOf) continue;
-      if (row.effectiveFrom !== undefined && asOf < row.effectiveFrom) continue;
-      if (row.effectiveTo !== undefined && asOf > row.effectiveTo) continue;
-      if (scope !== "*" && (row.scope ?? "runtime") !== scope) continue;
-      if (evidence !== "all" && row.kind !== evidence) continue;
-      const observed = row.observedAt ?? row.source.accessedAt;
-      if (observedAt !== null && observed > observedAt) continue;
-      const subject = purlIdentity(parsePurl(normalizePurl(row.subject)));
+      const rowScope = row.scope ?? "runtime";
+      if (scope !== "*" && rowScope !== scope) continue;
       const subjectRange = parseVersLenient(row.subjectVers);
       const requirements = row.requires.map((requirement) => ({
         purl: purlIdentity(parsePurl(normalizePurl(requirement.purl))),
         range: parseVersLenient(requirement.vers),
         vers: requirement.vers,
       }));
-      const sourceId = row.source.id ?? row.source.url;
-      const id = row.id ?? `${subject}@${subjectRange.scheme}:${sourceId}`;
+      const sourceText = row.source.id ?? row.source.lineage ?? row.source.url;
+      const sourceId = row.source.id ?? `source-${hashText(row.source.url)}`;
+      const lineage = row.source.lineage ?? row.source.id ?? row.source.url;
+      const content = JSON.stringify({
+        subject,
+        subjectVers: formatVers(subjectRange),
+        kind: row.kind,
+        scope: rowScope,
+        requires: requirements.map(({ purl, range }) => [purl, formatVers(range)]).sort(),
+        source: [sourceText, row.source.url, row.source.title, row.source.accessedAt],
+        note: row.note ?? null,
+        effectiveFrom: row.effectiveFrom ?? null,
+        effectiveTo: row.effectiveTo ?? null,
+        effectiveAt: row.effectiveAt ?? null,
+        observedAt: row.observedAt ?? null,
+        revision: row.revision ?? null,
+        supersedes: row.supersedes ?? null,
+        withdrawn: row.withdrawn ?? false,
+      });
+      const id = row.id ?? `${sourceId}:${row.revision ?? hashText(content)}`;
       const compiled: ActiveRow = {
         row,
         id,
+        sourceId,
+        lineage,
         subject,
         subjectRange,
         kind: row.kind,
         requirements,
       };
-      const bucket = bySubject.get(subject) ?? [];
+      const bucket = compiledBySubject.get(subject) ?? [];
       bucket.push(compiled);
-      bySubject.set(subject, bucket);
+      compiledBySubject.set(subject, bucket);
     }
   }
-  for (const rows of bySubject.values()) {
-    rows.sort((left, right) => compareText(left.id, right.id));
+  for (const [subject, rows] of compiledBySubject) {
+    const superseded = new Set<ActiveRow>();
+    const rejected = new Set<ActiveRow>();
+    for (const entry of rows) {
+      const reference = entry.row.supersedes;
+      if (reference === undefined) continue;
+      const sameLineage = rows.filter(
+        (target) =>
+          target !== entry &&
+          target.lineage === entry.lineage &&
+          (target.id === reference || target.row.revision === reference || target.sourceId === reference),
+      );
+      if (sameLineage.length) {
+        for (const target of sameLineage) superseded.add(target);
+        continue;
+      }
+      const otherLineage = rows.some(
+        (target) =>
+          target !== entry &&
+          target.lineage !== entry.lineage &&
+          (target.id === reference || target.row.revision === reference || target.sourceId === reference),
+      );
+      if (otherLineage) rejected.add(entry);
+    }
+    const active: ActiveRow[] = [];
+    for (const entry of rows) {
+      if (rejected.has(entry)) continue;
+      if (entry.row.withdrawn === true) continue;
+      if (entry.row.effectiveAt !== undefined && entry.row.effectiveAt !== asOf) continue;
+      if (entry.row.effectiveFrom !== undefined && asOf < entry.row.effectiveFrom) continue;
+      if (entry.row.effectiveTo !== undefined && asOf > entry.row.effectiveTo) continue;
+      if (evidence !== "all" && entry.kind !== evidence) continue;
+      const observed = entry.row.observedAt ?? entry.row.source.accessedAt;
+      if (observedAt !== null && observed > observedAt) continue;
+      if (superseded.has(entry)) continue;
+      active.push(entry);
+    }
+    active.sort((left, right) => compareText(left.id, right.id));
+    bySubject.set(subject, active);
   }
   return { bySubject, tableSubjects };
 }
@@ -382,7 +440,7 @@ function componentScheme(
 }
 
 function stringArray(value: unknown): value is readonly string[] {
-  return Array.isArray(value) && value.every((item) => typeof item === "string");
+  return Array.isArray(value) && value.every((item) => typeof item === "string" && item.trim() !== "");
 }
 
 function validateVersion(version: string, scheme: string): string | undefined {
@@ -427,15 +485,6 @@ function normalizeExplicitWindows(
       version,
       reason: "unknown-end-date",
       detail: `A documented support window for ${purl}@${version} has no known end day.`,
-    });
-    return undefined;
-  }
-  if (intervals.length === 0) {
-    unknown.push({
-      purl,
-      version,
-      reason: "no-support-window",
-      detail: `No documented support window was supplied for ${purl}@${version}.`,
     });
     return undefined;
   }
@@ -528,15 +577,17 @@ export function optimizeSupport(options: SupportOptimizerOptions): SupportOptimi
 
   for (const component of options.components) {
     if (!component || typeof component !== "object") throw new TypeError("Each component must be an object.");
-    if (typeof component.purl !== "string") throw new TypeError("Each component purl must be a string.");
+    if (typeof component.purl !== "string" || component.purl.trim() === "") {
+      throw new TypeError("Each component purl must be a non-empty string.");
+    }
     if (!stringArray(component.versions) || component.versions.length === 0) {
       throw new TypeError(`Component ${component.purl} versions must be a non-empty array of strings.`);
     }
     if (component.lts !== undefined && !stringArray(component.lts)) {
-      throw new TypeError(`Component ${component.purl} lts must be an array of strings.`);
+      throw new TypeError(`Component ${component.purl} lts must be an array of non-empty strings.`);
     }
-    if (component.current !== undefined && typeof component.current !== "string") {
-      throw new TypeError(`Component ${component.purl} current must be a string.`);
+    if (component.current !== undefined && (typeof component.current !== "string" || component.current.trim() === "")) {
+      throw new TypeError(`Component ${component.purl} current must be a non-empty string.`);
     }
     const parsedPurl = parsePurl(normalizePurl(component.purl));
     const purl = purlIdentity(parsedPurl);
@@ -545,7 +596,7 @@ export function optimizeSupport(options: SupportOptimizerOptions): SupportOptimi
     const scheme = componentScheme(component, parsedPurl.type, bySubject.get(purl));
     let selected: string[];
     if (component.pin !== undefined) {
-      if (typeof component.pin !== "string" || component.pin === "") {
+      if (typeof component.pin !== "string" || component.pin.trim() === "") {
         throw new TypeError(`Component ${purl} pin must be a non-empty string.`);
       }
       if (!versions.includes(component.pin)) {
@@ -558,7 +609,7 @@ export function optimizeSupport(options: SupportOptimizerOptions): SupportOptimi
         selected = [];
       } else selected = [component.pin];
     } else if (component.vers !== undefined) {
-      if (typeof component.vers !== "string" || component.vers === "") {
+      if (typeof component.vers !== "string" || component.vers.trim() === "") {
         throw new TypeError(`Component ${purl} vers must be a non-empty string.`);
       }
       const range = parseVersLenient(component.vers);
@@ -612,6 +663,15 @@ export function optimizeSupport(options: SupportOptimizerOptions): SupportOptimi
       }
       let windows: readonly Interval[] | undefined;
       let lts = ltsSet?.has(version) ?? false;
+      if (ltsOnly && (ltsSet !== undefined || explicitWindows !== undefined) && !lts) {
+        unknown.push({
+          purl,
+          version,
+          reason: "lts-filtered",
+          detail: `Version ${purl}@${version} is not designated long-term support by a cited vendor source.`,
+        });
+        continue;
+      }
       if (explicitWindows !== undefined) {
         const raw = explicitWindows[version];
         if (raw !== undefined && !Array.isArray(raw)) {
@@ -649,6 +709,15 @@ export function optimizeSupport(options: SupportOptimizerOptions): SupportOptimi
           continue;
         }
         if (ltsSet === undefined) lts = line.lts === true;
+        if (ltsOnly && !lts) {
+          unknown.push({
+            purl,
+            version,
+            reason: "lts-filtered",
+            detail: `Version ${purl}@${version} is not designated long-term support by a cited vendor source.`,
+          });
+          continue;
+        }
         if (line.endDate === null) {
           unknown.push({
             purl,
@@ -681,15 +750,6 @@ export function optimizeSupport(options: SupportOptimizerOptions): SupportOptimi
       if (windows === undefined) continue;
       const activeWindows = normalizeWindowSelection(windows, asOf, purl, version, unknown);
       if (activeWindows === undefined) continue;
-      if (ltsOnly && !lts) {
-        unknown.push({
-          purl,
-          version,
-          reason: "lts-filtered",
-          detail: `Version ${purl}@${version} is not designated long-term support by a cited vendor source.`,
-        });
-        continue;
-      }
       candidates.push({ purl, version, windows: activeWindows, lts });
     }
 

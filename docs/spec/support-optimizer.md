@@ -44,7 +44,7 @@ Union windows for each candidate are merged when overlapping or adjacent. Joint 
 
 ## Compatibility and pruning
 
-Active compatibility rows are filtered by scope, evidence kind, effective dates (`effectiveFrom`, `effectiveTo`, `effectiveAt` on `asOf`), observation cutoff and withdrawal. Documented rows take precedence over declared rows for a subject version when no explicit evidence filter requests otherwise.
+Active compatibility rows are filtered by scope, evidence kind, effective dates (`effectiveFrom`, `effectiveTo`, `effectiveAt` on `asOf`), observation cutoff, withdrawal and same-lineage supersession (cross-lineage supersession is rejected). Documented rows take precedence over declared rows for a subject version when no explicit evidence filter requests otherwise.
 
 Inside one row, every requirement entry is jointly required (AND), and multiple entries for the same PURL are all required. Between covering rows for a subject version, any satisfied row alternative suffices (OR). Requirements name canonical versionless PURLs and match selected counterpart versions with VERS containment.
 

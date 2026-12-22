@@ -3,7 +3,12 @@ import { execFileSync } from "node:child_process";
 import { test } from "node:test";
 import { measureSupportOptimizer } from "../bench/support-optimizer.bench.js";
 import type { CompatibilityRow, CompatibilityTable } from "../src/compat.js";
-import { optimizeSupport, type SupportOptimizerOptions, type SupportOptimizerTuple } from "../src/index.js";
+import {
+  optimizeSupport,
+  type SupportOptimizerComponent,
+  type SupportOptimizerOptions,
+  type SupportOptimizerTuple,
+} from "../src/index.js";
 import type { RegistryV2Rule } from "../src/registry.js";
 import { versContains } from "../src/vers.js";
 
@@ -837,6 +842,163 @@ test("smallest-domain search order and state budget bound work explicitly", () =
   assert.equal(budgeted.complete, false);
   assert.equal(budgeted.visitedStates, 2);
   assert.ok(budgeted.ranked.length < full.ranked.length);
+});
+
+test("ltsOnly excludes non-LTS candidates before resolving windows and release lines", () => {
+  const explicit = optimizeSupport({
+    asOf,
+    minDays: 100,
+    ltsOnly: true,
+    components: [
+      {
+        purl: app,
+        versions: ["1.0.0", "2.0.0"],
+        lts: ["1.0.0"],
+        windows: { "1.0.0": [windowForDays(812)] },
+      },
+    ],
+    tables: [],
+  });
+  assert.equal(explicit.complete, true);
+  assert.equal(explicit.best?.versions[0]?.version, "1.0.0");
+  assert.deepEqual(
+    explicit.unknown.map(({ version, reason }) => [version, reason]),
+    [["2.0.0", "lts-filtered"]],
+  );
+
+  const release = optimizeSupport({
+    asOf,
+    minDays: 100,
+    ltsOnly: true,
+    components: [{ purl: "pkg:npm/example", versions: ["1.5.0", "2.5.0"] }],
+    rules: [
+      rule({
+        id: "example.line1",
+        vers: "vers:semver/>=1.0.0|<2.0.0",
+        event: "scheduled-end-of-life",
+        deadline: day(800),
+        releaseDate: day(-100),
+        lts: true,
+      }),
+      rule({
+        id: "example.line2",
+        vers: "vers:semver/>=2.0.0|<3.0.0",
+        event: "end-of-life",
+      }),
+    ],
+    tables: [],
+  });
+  assert.equal(release.complete, true);
+  assert.equal(release.best?.versions[0]?.version, "1.5.0");
+  assert.equal(release.best?.ltsCount, 1);
+  assert.deepEqual(
+    release.unknown.map(({ version, reason }) => [version, reason]),
+    [["2.5.0", "lts-filtered"]],
+  );
+});
+
+test("same-lineage supersession removes old rows and cross-lineage supersession is rejected", () => {
+  const components = [
+    { purl: app, versions: ["1.0.0"], windows: { "1.0.0": [windowForDays(900)] } },
+    {
+      purl: runtime,
+      versions: ["1.0.0", "2.0.0"],
+      windows: { "1.0.0": [windowForDays(900)], "2.0.0": [windowForDays(900)] },
+    },
+  ];
+  const sharedSource = {
+    url: "https://example.com/compatibility",
+    title: "Example compatibility",
+    accessedAt: asOf,
+    id: "vendor-docs",
+    lineage: "vendor-docs",
+  };
+  const superseded = optimizeSupport({
+    asOf,
+    minDays: 0,
+    components,
+    tables: [
+      table([
+        row({
+          id: "claim-old",
+          subject: app,
+          subjectVers: "vers:semver/>=1.0.0|<2.0.0",
+          requires: [{ purl: runtime, vers: "vers:semver/>=1.0.0|<2.0.0" }],
+          source: sharedSource,
+        }),
+        row({
+          id: "claim-new",
+          supersedes: "claim-old",
+          subject: app,
+          subjectVers: "vers:semver/>=1.0.0|<2.0.0",
+          requires: [{ purl: runtime, vers: "vers:semver/>=2.0.0|<3.0.0" }],
+          source: sharedSource,
+        }),
+      ]),
+    ],
+  });
+  assert.equal(superseded.complete, true);
+  assert.equal(superseded.ranked.length, 1);
+  assert.equal(superseded.best?.identity, `${app}@1.0.0,${runtime}@2.0.0`);
+
+  const crossed = optimizeSupport({
+    asOf,
+    minDays: 0,
+    components,
+    tables: [
+      table([
+        row({
+          id: "claim-old",
+          subject: app,
+          subjectVers: "vers:semver/>=1.0.0|<2.0.0",
+          requires: [{ purl: runtime, vers: "vers:semver/>=1.0.0|<2.0.0" }],
+          source: {
+            url: "https://example.com/compatibility",
+            title: "Example compatibility",
+            accessedAt: asOf,
+            id: "vendor-a",
+            lineage: "lineage-a",
+          },
+        }),
+        row({
+          id: "claim-new",
+          supersedes: "claim-old",
+          subject: app,
+          subjectVers: "vers:semver/>=1.0.0|<2.0.0",
+          requires: [{ purl: runtime, vers: "vers:semver/>=2.0.0|<3.0.0" }],
+          source: {
+            url: "https://example.com/compatibility",
+            title: "Example compatibility",
+            accessedAt: asOf,
+            id: "vendor-b",
+            lineage: "lineage-b",
+          },
+        }),
+      ]),
+    ],
+  });
+  assert.equal(crossed.ranked.length, 1);
+  assert.equal(crossed.best?.identity, `${app}@1.0.0,${runtime}@1.0.0`);
+});
+
+test("component strings must contain a non-whitespace character", () => {
+  const component: SupportOptimizerComponent = {
+    purl: app,
+    versions: ["1.0.0"],
+    windows: { "1.0.0": [windowForDays(10)] },
+  };
+  const base = {
+    asOf,
+    minDays: 0,
+    tables: [],
+    components: [component],
+  };
+  assert.throws(() => optimizeSupport({ ...base, components: [{ ...component, purl: " " }] }), TypeError);
+  assert.throws(() => optimizeSupport({ ...base, components: [{ ...component, versions: [" "] }] }), TypeError);
+  assert.throws(() => optimizeSupport({ ...base, components: [{ ...component, current: " " }] }), TypeError);
+  assert.throws(() => optimizeSupport({ ...base, components: [{ ...component, pin: " " }] }), TypeError);
+  assert.throws(() => optimizeSupport({ ...base, components: [{ ...component, vers: " " }] }), TypeError);
+  assert.throws(() => optimizeSupport({ ...base, components: [{ ...component, lts: [" "] }] }), TypeError);
 });
 
 test("the frozen exhaustive oracle matches the bounded search and reports memory", () => {
