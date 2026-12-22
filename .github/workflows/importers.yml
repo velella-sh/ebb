@@ -120,6 +120,7 @@ jobs:
           {"importer":"php-2","ecosystem":"php"},
           {"importer":"pypi-inactive","ecosystem":"python"},
           {"importer":"pypi-status","ecosystem":"python"},
+          {"importer":"pypi-yanked","ecosystem":"python"},
           {"importer":"python-release-cycle","ecosystem":"python"},
           {"importer":"ruby-1","ecosystem":"ruby"},
           {"importer":"rust-1","ecosystem":"rust"},
@@ -140,7 +141,7 @@ jobs:
           cache: npm
       - run: npm run build --silent
       - name: Restore ranked scan checkpoint
-        if: contains(fromJSON('["dotnet-2","go-2","php-2","rust-2"]'), matrix.importer) || matrix.importer == 'java-2' || matrix.importer == 'npm-version-depth' || (startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false')
+        if: contains(fromJSON('["dotnet-2","go-2","php-2","rust-2"]'), matrix.importer) || matrix.importer == 'java-2' || matrix.importer == 'npm-version-depth' || matrix.importer == 'pypi-yanked' || (startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false')
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/ranked-scan
@@ -163,7 +164,7 @@ jobs:
           persist-credentials: false
           sparse-checkout: crates
       - name: Reuse the compact PyPI status cache
-        if: startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false'
+        if: (startsWith(matrix.importer, 'pypi-') && matrix.importer != 'pypi-yanked' && vars.EBB_PYPI_RANKED != 'false') || matrix.importer == 'pypi-yanked'
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/pypi-status
@@ -196,7 +197,7 @@ jobs:
           args=("$IMPORTER" --gap-candidates --out drafts.json --summary importer-summary.json --http-metrics importer-http.json)
           case "$IMPORTER" in
             distro-*|vendor-*) args+=(--source-hash source-hash --evidence-out registry-evidence.json) ;;
-            dotnet-2|go-2|php-2|rust-2|npm-version-depth)
+            dotnet-2|go-2|php-2|rust-2|npm-version-depth|pypi-yanked)
               args+=(--scan-checkpoint .cache/ranked-scan --evidence-out registry-evidence.json)
               ;;
             *) args+=(--source-hash source-hash) ;;
@@ -216,8 +217,11 @@ jobs:
           if [[ -f .cache/ranked-scan/complete ]]; then
             rm -r -- .cache/ranked-scan
           fi
-          if [[ "$IMPORTER" == pypi-* && "$PYPI_RANKED" != false ]]; then
+          if [[ "$IMPORTER" == pypi-* && "$IMPORTER" != pypi-yanked && "$PYPI_RANKED" != false ]]; then
             args+=(--pypi-selection tools/importers/selection/pypi-top.json --pypi-cache .cache/pypi-status --scan-checkpoint .cache/ranked-scan --evidence-out registry-evidence.json)
+          fi
+          if [[ "$IMPORTER" == pypi-yanked ]]; then
+            args+=(--pypi-yanked-selection tools/importers/selection/pypi-yanked.json --pypi-cache .cache/pypi-status)
           fi
           if [[ "$IMPORTER" == java-2 ]]; then
             args+=(--maven-selection tools/importers/selection/maven-top.json --scan-checkpoint .cache/ranked-scan --evidence-out registry-evidence.json)
@@ -249,7 +253,7 @@ jobs:
           name: gap-outcomes-${{ matrix.importer }}
           path: gap-outcomes.json
       - name: Save ranked scan progress
-        if: ${{ !cancelled() && steps.generate.outcome != 'skipped' && (contains(fromJSON('["dotnet-2","go-2","php-2","rust-2"]'), matrix.importer) || matrix.importer == 'java-2' || matrix.importer == 'npm-version-depth' || (startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false')) && hashFiles('.cache/ranked-scan/**') != '' }}
+        if: ${{ !cancelled() && steps.generate.outcome != 'skipped' && (contains(fromJSON('["dotnet-2","go-2","php-2","rust-2"]'), matrix.importer) || matrix.importer == 'java-2' || matrix.importer == 'npm-version-depth' || matrix.importer == 'pypi-yanked' || (startsWith(matrix.importer, 'pypi-') && vars.EBB_PYPI_RANKED != 'false')) && hashFiles('.cache/ranked-scan/**') != '' }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .cache/ranked-scan
@@ -415,7 +419,7 @@ jobs:
           "go-2", "java-1", "java-2", "kubernetes-1", "kubernetes-gates",
           "helm-deprecated", "managed-aws-database", "managed-aws-kubernetes", "managed-azure-database", "managed-azure-kubernetes",
           "managed-google-database", "managed-google-kubernetes", "managed-heroku-database", "nodejs-schedule", "npm-deprecated", "npm-deprecated-versions", "npm-version-depth", "osv",
-          "php-1", "php-2", "pypi-inactive", "pypi-status", "python-release-cycle",
+          "php-1", "php-2", "pypi-inactive", "pypi-status", "pypi-yanked", "python-release-cycle",
           "ruby-1", "rust-1", "rust-2", "rustsec", "serverless-1", "serverless-2", "shell-1",
           "swift-1", "terraform-1",
           "distro-alpine", "distro-debian", "distro-ubuntu", "vendor-rhel", "vendor-sles", "vendor-rds-postgres"

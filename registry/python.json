@@ -20607,6 +20607,573 @@
         "reason": "sole-publisher",
         "note": "The package maintainer declares this classifier in the release metadata published on PyPI."
       }
+    },
+    {
+      "id": "python.package.click.yanked-8-2-2",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/click",
+      "vers": "vers:pypi/8.2.2",
+      "event": "removed",
+      "title": "click 8.2.2 is yanked on PyPI",
+      "summary": "PyPI marks all files for click 8.2.2 as yanked. Reasons given: \"Unintended change in behavior of boolean options and None\".",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "click PyPI Simple API file list",
+          "url": "https://pypi.org/simple/click/",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/0ba49b60ff771348a0bd95b1ec459df3e4ca2d9535063eb2281ec1eeb2f24ba4",
+          "archivedAt": "2026-12-22"
+        },
+        {
+          "title": "PyPI file yanking (PEP 592)",
+          "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@38",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "pypi-yanked",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/click/",
+        "checkedAt": "2026-12-22"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/simple/click/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the yanked file flags for this release."
+      }
+    },
+    {
+      "id": "python.package.pip.yanked-20-0",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/pip",
+      "vers": "vers:pypi/20.0",
+      "event": "removed",
+      "title": "pip 20.0 is yanked on PyPI",
+      "summary": "PyPI marks all files for pip 20.0 as yanked without giving a reason.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "pip PyPI Simple API file list",
+          "url": "https://pypi.org/simple/pip/",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/fdc85ce877f2b12a73f803c04120222dcbb1101089d9dd0cb0bd78d8dc47e86c",
+          "archivedAt": "2026-12-22"
+        },
+        {
+          "title": "PyPI file yanking (PEP 592)",
+          "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@38",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "pypi-yanked",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/pip/",
+        "checkedAt": "2026-12-22"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/simple/pip/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the yanked file flags for this release."
+      }
+    },
+    {
+      "id": "python.package.pip.yanked-20-3-2",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/pip",
+      "vers": "vers:pypi/20.3.2",
+      "event": "removed",
+      "title": "pip 20.3.2 is yanked on PyPI",
+      "summary": "PyPI marks all files for pip 20.3.2 as yanked without giving a reason.",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "pip PyPI Simple API file list",
+          "url": "https://pypi.org/simple/pip/",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/fdc85ce877f2b12a73f803c04120222dcbb1101089d9dd0cb0bd78d8dc47e86c",
+          "archivedAt": "2026-12-22"
+        },
+        {
+          "title": "PyPI file yanking (PEP 592)",
+          "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@38",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "pypi-yanked",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/pip/",
+        "checkedAt": "2026-12-22"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/simple/pip/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the yanked file flags for this release."
+      }
+    },
+    {
+      "id": "python.package.pip.yanked-21-2",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/pip",
+      "vers": "vers:pypi/21.2",
+      "event": "removed",
+      "title": "pip 21.2 is yanked on PyPI",
+      "summary": "PyPI marks all files for pip 21.2 as yanked. Reasons given: \"See https://github.com/pypa/pip/issues/8711\".",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "pip PyPI Simple API file list",
+          "url": "https://pypi.org/simple/pip/",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/fdc85ce877f2b12a73f803c04120222dcbb1101089d9dd0cb0bd78d8dc47e86c",
+          "archivedAt": "2026-12-22"
+        },
+        {
+          "title": "PyPI file yanking (PEP 592)",
+          "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@38",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "pypi-yanked",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/pip/",
+        "checkedAt": "2026-12-22"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/simple/pip/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the yanked file flags for this release."
+      }
+    },
+    {
+      "id": "python.package.requests.yanked-2-32-0",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/requests",
+      "vers": "vers:pypi/2.32.0",
+      "event": "removed",
+      "title": "requests 2.32.0 is yanked on PyPI",
+      "summary": "PyPI marks all files for requests 2.32.0 as yanked. Reasons given: \"Yanked due to conflicts with CVE-2024-35195 mitigation\".",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "requests PyPI Simple API file list",
+          "url": "https://pypi.org/simple/requests/",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/10134c88be5b9cf099b4b23c758c26a85f47097243c082f126019f1b3dbbf654",
+          "archivedAt": "2026-12-22"
+        },
+        {
+          "title": "PyPI file yanking (PEP 592)",
+          "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@38",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "pypi-yanked",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/requests/",
+        "checkedAt": "2026-12-22"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/simple/requests/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the yanked file flags for this release."
+      }
+    },
+    {
+      "id": "python.package.requests.yanked-2-32-1",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/requests",
+      "vers": "vers:pypi/2.32.1",
+      "event": "removed",
+      "title": "requests 2.32.1 is yanked on PyPI",
+      "summary": "PyPI marks all files for requests 2.32.1 as yanked. Reasons given: \"Yanked due to conflicts with CVE-2024-35195 mitigation \".",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "requests PyPI Simple API file list",
+          "url": "https://pypi.org/simple/requests/",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/10134c88be5b9cf099b4b23c758c26a85f47097243c082f126019f1b3dbbf654",
+          "archivedAt": "2026-12-22"
+        },
+        {
+          "title": "PyPI file yanking (PEP 592)",
+          "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@38",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "pypi-yanked",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/requests/",
+        "checkedAt": "2026-12-22"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/simple/requests/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the yanked file flags for this release."
+      }
+    },
+    {
+      "id": "python.package.urllib3.yanked-1-25",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/urllib3",
+      "vers": "vers:pypi/1.25",
+      "event": "removed",
+      "title": "urllib3 1.25 is yanked on PyPI",
+      "summary": "PyPI marks all files for urllib3 1.25 as yanked. Reasons given: \"Broken release\".",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "urllib3 PyPI Simple API file list",
+          "url": "https://pypi.org/simple/urllib3/",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/71a02a2ae97a88c48c126f7a46391ce66cbfe53d01778ff2eeec7f0dfac6dffe",
+          "archivedAt": "2026-12-22"
+        },
+        {
+          "title": "PyPI file yanking (PEP 592)",
+          "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@38",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "pypi-yanked",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/urllib3/",
+        "checkedAt": "2026-12-22"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/simple/urllib3/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the yanked file flags for this release."
+      }
+    },
+    {
+      "id": "python.package.urllib3.yanked-1-25-1",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/urllib3",
+      "vers": "vers:pypi/1.25.1",
+      "event": "removed",
+      "title": "urllib3 1.25.1 is yanked on PyPI",
+      "summary": "PyPI marks all files for urllib3 1.25.1 as yanked. Reasons given: \"Broken release\".",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "urllib3 PyPI Simple API file list",
+          "url": "https://pypi.org/simple/urllib3/",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/71a02a2ae97a88c48c126f7a46391ce66cbfe53d01778ff2eeec7f0dfac6dffe",
+          "archivedAt": "2026-12-22"
+        },
+        {
+          "title": "PyPI file yanking (PEP 592)",
+          "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@38",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "pypi-yanked",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/urllib3/",
+        "checkedAt": "2026-12-22"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/simple/urllib3/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the yanked file flags for this release."
+      }
+    },
+    {
+      "id": "python.package.urllib3.yanked-2-0-0",
+      "ecosystem": "python",
+      "purl": "pkg:pypi/urllib3",
+      "vers": "vers:pypi/2.0.0",
+      "event": "removed",
+      "title": "urllib3 2.0.0 is yanked on PyPI",
+      "summary": "PyPI marks all files for urllib3 2.0.0 as yanked. Reasons given: \"Truncated response bodies when streaming a large compressed body. Upgrade to at least 2.0.2 (See: https://github.com/urllib3/urllib3/issues/3009)\".",
+      "severity": "high",
+      "sources": [
+        {
+          "title": "urllib3 PyPI Simple API file list",
+          "url": "https://pypi.org/simple/urllib3/",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/71a02a2ae97a88c48c126f7a46391ce66cbfe53d01778ff2eeec7f0dfac6dffe",
+          "archivedAt": "2026-12-22"
+        },
+        {
+          "title": "PyPI file yanking (PEP 592)",
+          "url": "https://packaging.python.org/en/latest/specifications/file-yanking/",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/2e3597a1bb397b728c5776c0860387976153a5f9/importer-evidence/registries-rest/2026-12-22/43faa211550050cc8ce90dca443b58f70fe48517d02214fd6d91562dbc0bb449",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@38",
+        "reviewers": [
+          "ebb-importer"
+        ],
+        "method": "imported",
+        "importer": "pypi-yanked",
+        "checks": [
+          { "check": "schema", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "rule-cases", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "source-reachable", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "archive-verified", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "purl-canonical", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "range-sane", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "no-conflict", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "no-duplicate", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "successor-valid", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates@38" },
+          { "check": "claim-on-source", "result": "pass", "at": "2026-12-22", "tool": "ebb-gates-authority@15" }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://pypi.org/simple/urllib3/",
+        "checkedAt": "2026-12-22"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://pypi.org/simple/urllib3/"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "PyPI publishes the yanked file flags for this release."
+      }
     }
   ],
   "unmaintained": [

@@ -2,7 +2,7 @@ import { fetchJson } from "./types.js";
 import type { DraftRule, Importer, ImporterContext } from "./types.js";
 import { PYPI_CANDIDATES } from "./pypi-candidates.js";
 
-const SIMPLE_JSON = "application/vnd.pypi.simple.v1+json";
+export const SIMPLE_JSON = "application/vnd.pypi.simple.v1+json";
 const SPEC_URL = "https://packaging.python.org/specifications/project-status-markers/";
 
 /** A project name as PyPI allows it: letters and digits, with `. _ -` between them. */

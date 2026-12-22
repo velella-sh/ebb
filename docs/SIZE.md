@@ -105,3 +105,5 @@ The model lifecycle registry adds 745 lifecycle entries, including 493 regional 
 With the server, database, managed-cloud, API model, and developer-tool coverage, generated site data measures 31,534,619 bytes against a 31,700,000-byte budget. The freshly generated gzipped all-rules response measures 651,177 bytes against a 655,000-byte budget. The combined Worker measures 630,252 gzip bytes against a 620 KiB budget.
 
 The cloud SDK and platform sunset cohort adds 13 lifecycle entries for the AWS SDK majors, Azure Service Bus, Google Gemini libraries, GitHub REST and Ad Manager SOAP versions. The freshly generated gzipped all-rules response measures 655,776 bytes, so `ebb.staticApiBudgets.allGzip` rises from 655,000 to 663,000 bytes (about 1% headroom). The combined Worker measures 636,177 gzip bytes, so its budget rises from 620 KiB to 630 KiB.
+
+The PyPI yanked-release cohort adds 9 lifecycle entries for files withdrawn from the Simple API, with archived raw responses and review trails. Generated site data measures 31,728,374 bytes, so `ebb.siteDataBudget` rises from 31,700,000 to 31,900,000 bytes.
