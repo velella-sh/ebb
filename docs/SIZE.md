@@ -120,4 +120,8 @@ The RHEL Application Streams cohort adds 13 scoped distribution claims for RHEL 
 
 With the Alpine, Debian support depth and RHEL Application Streams cohorts, the combined Worker measures 653,304 gzip bytes, so its budget rises from 634 KiB to 640 KiB.
 
+The Hackage cohort adds 12 package deprecation rules in a new `haskell` registry. The gzipped all-rules response measures 663,928 bytes, so `ebb.staticApiBudgets.allGzip` rises from 663,000 to 671,000 bytes (about 1% headroom). The combined Worker measures 659,768 gzip bytes, so its budget rises from 644 KiB to 649 KiB.
+
 The managed PostgreSQL depth cohort adds 24 Amazon RDS minor rules and conditional milestones on the managed PostgreSQL rules. The freshly generated gzipped all-rules response measures 666,613 bytes, so `ebb.staticApiBudgets.allGzip` rises from 663,000 to 673,000 bytes (about 1% headroom). With the Debian support depth, RHEL Application Streams and serverless lifecycle cohorts, the combined Worker measures 662,925 gzip bytes, so its budget rises from 640 KiB to 649 KiB.
+
+With both the Hackage and managed PostgreSQL depth cohorts, generated site data measures 31,946,852 bytes, so `ebb.siteDataBudget` rises from 31,900,000 to 32,200,000 bytes, and the gzipped all-rules response measures 667,334 bytes against the 673,000-byte budget.
