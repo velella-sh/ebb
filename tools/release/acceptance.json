@@ -397,6 +397,11 @@
       "key": "nuget-version-history-6",
       "epic": 2618,
       "run": ["node", "--test", "dist/tests/packed-nuget-version-history.test.js"]
+    },
+    {
+      "key": "ubuntu-esm-depth-5",
+      "epic": 2620,
+      "run": ["node", "--test", "dist/tests/packed-ubuntu-esm-depth.test.js"]
     }
   ]
 }

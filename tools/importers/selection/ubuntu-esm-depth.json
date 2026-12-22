@@ -1,0 +1,93 @@
+{
+  "schemaVersion": "ebb.ubuntu-esm-depth.selection.v1",
+  "selectionQuery": "fixed wave-9 cohort: source packages nginx, pcre3 and redis in the jammy, noble and resolute primary archive (Release, Security and Updates pockets)",
+  "cursor": {
+    "offset": 0,
+    "limit": 3,
+    "next": null
+  },
+  "capturedAt": "2026-12-22",
+  "packages": ["nginx", "pcre3", "redis"],
+  "series": ["jammy", "noble", "resolute"],
+  "skippedScopes": [
+    {
+      "scope": "restricted and multiverse",
+      "reason": "The cited ESM terms name Main and Universe only."
+    },
+    {
+      "scope": "source packages outside this cohort",
+      "reason": "Not part of the frozen wave-9 cohort."
+    },
+    {
+      "scope": "interim releases and releases before 22.04",
+      "reason": "Outside the LTS series that distro-packages covers."
+    },
+    {
+      "scope": "per-architecture coverage",
+      "reason": "Source publications carry no architecture, so no architecture is claimed."
+    }
+  ],
+  "inputs": [
+    {
+      "url": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
+      "accessedAt": "2026-12-22",
+      "sha256": "4d885d8ebe21b26874eb20b54e484f4a0842f5537233952a151ba5300b560358",
+      "pointer": "/"
+    },
+    {
+      "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=nginx&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+      "accessedAt": "2026-12-22",
+      "sha256": "2d215e12367337f25363349131a35626cf2aca231fcd173882137d7dab4d84af",
+      "pointer": "/entries"
+    },
+    {
+      "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=nginx&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+      "accessedAt": "2026-12-22",
+      "sha256": "e77528fd55472e96855940de7411b6e549d3a6147a5b2f2272e5bc2c88c20fe6",
+      "pointer": "/entries"
+    },
+    {
+      "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=nginx&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute",
+      "accessedAt": "2026-12-22",
+      "sha256": "e40b366c1a91f977e3f59371d93b591a706101cb3c784af9e9ec57a0d62206d1",
+      "pointer": "/entries"
+    },
+    {
+      "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=pcre3&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+      "accessedAt": "2026-12-22",
+      "sha256": "6e544f65f73e519c834950edab1f4fcb9e0bf6b37fe10229f324480b81f93fee",
+      "pointer": "/entries"
+    },
+    {
+      "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=pcre3&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+      "accessedAt": "2026-12-22",
+      "sha256": "b88c078ae191e875da23841b339d590aa63ba8b0a38eddff1fbff3b27852a8a4",
+      "pointer": "/entries"
+    },
+    {
+      "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=pcre3&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute",
+      "accessedAt": "2026-12-22",
+      "sha256": "347afa6c6ba2acc9af050125e76a27a20a123715a8e0d6c234c651004c2ea6ff",
+      "pointer": "/entries"
+    },
+    {
+      "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=redis&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fjammy",
+      "accessedAt": "2026-12-22",
+      "sha256": "b74566737dee7aee221748ad1b4a934bddacc0c743c8bb13c9c03bb05181536e",
+      "pointer": "/entries"
+    },
+    {
+      "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=redis&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fnoble",
+      "accessedAt": "2026-12-22",
+      "sha256": "63be22b78197d3cb5235fbeec690411adf99390f1af299e608974bca1129e9ea",
+      "pointer": "/entries"
+    },
+    {
+      "url": "https://api.launchpad.net/1.0/ubuntu/+archive/primary?ws.op=getPublishedSources&source_name=redis&exact_match=true&ws.size=300&distro_series=https%3A%2F%2Fapi.launchpad.net%2F1.0%2Fubuntu%2Fresolute",
+      "accessedAt": "2026-12-22",
+      "sha256": "6e7b45d03806c52992d266db5fd208a6191295e1ebd027100228e0456e612cb0",
+      "pointer": "/entries"
+    }
+  ],
+  "digest": "1f61d5f6e35d2784ed6da2b269ccb7c98291bc7102cc786b1e45e7d060e7dd90"
+}
