@@ -3342,6 +3342,31 @@
       "purl": "pkg:npm/%40google/genai",
       "version": "1.0.0",
       "rules": []
+    },
+    {
+      "purl": "pkg:npm/rimraf",
+      "version": "4.0.0",
+      "rules": ["npm.package.rimraf.major-4.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/rimraf",
+      "version": "1.0.0",
+      "rules": ["npm.package.rimraf.major-1.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/rimraf",
+      "version": "4.3.0",
+      "rules": ["npm.package.rimraf.major-4.deprecated"]
+    },
+    {
+      "purl": "pkg:npm/rimraf",
+      "version": "4.3.1",
+      "rules": []
+    },
+    {
+      "purl": "pkg:npm/rimraf",
+      "version": "4.4.0",
+      "rules": []
     }
   ]
 }

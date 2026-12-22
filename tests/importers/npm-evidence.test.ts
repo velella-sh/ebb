@@ -145,6 +145,35 @@ async function seed() {
   return { drafts, base, variant, recording: recorder.recording(drafts.importer) };
 }
 
+test("prepareNpmEvidence accepts a raw recorded npm packument", async () => {
+  const { temp } = await workspace();
+  try {
+    const raw = JSON.stringify({
+      name: "raw",
+      modified: "2026-12-01T00:00:00.000Z",
+      "dist-tags": { latest: "2.0.0" },
+      versions: { "1.0.0": {}, "2.0.0": { deprecated: "Unsupported" } },
+    });
+    const recorder = recordingContext({
+      now: new Date(day),
+      async fetchText(url) {
+        if (!url.endsWith("/raw")) throw new ImporterError("HTTP 404");
+        return raw;
+      },
+    });
+    const drafts = await runImporter(npmSelectionImporter("latest", ["raw"]), recorder.context);
+    await writeRecording(join(temp, "registry-evidence.json"), recorder.recording(drafts.importer));
+    const id = "npm.package.raw.deprecated";
+    const prepared = await prepareNpmEvidence(temp, temp, drafts, [id], day, emptyRegistry);
+    assert.deepEqual(prepared.failed, {});
+    const rule = prepared.drafts.rules.find(({ id: ruleId }) => ruleId === id);
+    assert.ok(rule?.sources[0]?.archiveUrl);
+    assert.ok(prepared.validation.evidence.claims[id]?.length);
+  } finally {
+    await rm(temp, { recursive: true, force: true });
+  }
+});
+
 test("prepareNpmEvidence rejects a synthetic or mismatched recording", async () => {
   const { temp } = await workspace();
   try {

@@ -8,6 +8,8 @@ import { collectHelmEvidence, helmDeprecatedImporter } from "../../tools/importe
 import { kubernetesGateImporter, type GateSnapshot } from "../../tools/importers/kubernetes-gates.js";
 import { npmDeprecatedImporter } from "../../tools/importers/npm.js";
 import { npmSelectionImporter } from "../../tools/importers/npm-versions.js";
+import { npmVersionDepthImporter } from "../../tools/importers/npm-version-depth.js";
+import { readNpmVersionDepthSelection } from "../../tools/importers/selection/npm-version-depth.js";
 import { pypiInactive } from "../../tools/importers/pypi-inactive.js";
 import { createRunnerImagesImporter } from "../../tools/importers/runner-images.js";
 import { runtimeSupportImporter } from "../../tools/importers/runtime-support.js";
@@ -106,6 +108,10 @@ export async function replayFixture(registered: RegisteredImporter) {
       break;
     case "npm-deprecated-versions":
       importer = npmSelectionImporter("versions", ["glob", "rimraf", "uuid"]);
+      break;
+    case "npm-version-depth":
+      importer = npmVersionDepthImporter(await readNpmVersionDepthSelection());
+      path = `${recordings}/npm-version-depth/recording.json`;
       break;
     case "pypi-inactive":
       importer = pypiInactive(["bleach", "click-plugins", "requests"]);

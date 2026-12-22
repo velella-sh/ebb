@@ -38,6 +38,8 @@ import { NPM_WEEKLY_CAP } from "./npm-cache.js";
 import { NUGET_DOWNLOAD_FLOOR } from "./nuget-catalog.js";
 import { PACKAGIST_DOWNLOAD_FLOOR } from "./packagist-list.js";
 import { npmSelectionImporter, NPM_DOWNLOAD_FLOOR } from "./npm-versions.js";
+import { npmVersionDepthImporter } from "./npm-version-depth.js";
+import { readNpmVersionDepthSelection } from "./selection/npm-version-depth.js";
 import { NPM_SELECTION, validateSelection, type NpmSelection } from "./selection/npm-top.js";
 import { osvImporter } from "./osv.js";
 import { phpSupportedVersionsImporter } from "./php-1.js";
@@ -72,6 +74,7 @@ const managedCalendars = await readCalendars();
 const pythonCompatibilitySelection = await readPythonCompatibilitySelection();
 const npmSelection = JSON.parse(await readFile(NPM_SELECTION, "utf8")) as NpmSelection;
 validateSelection(npmSelection);
+const npmVersionDepthSelection = await readNpmVersionDepthSelection();
 const distroSelection = JSON.parse(
   await readFile("tools/importers/selection/distro-top.json", "utf8"),
 ) as DistroSelection;
@@ -117,6 +120,7 @@ const implementations: readonly RegisteredImporter[] = [
   nodejsScheduleImporter,
   npmSelectionImporter("latest", npmCandidates, npmSelection),
   npmSelectionImporter("versions", npmCandidates, npmSelection),
+  npmVersionDepthImporter(npmVersionDepthSelection),
   osvImporter,
   phpSupportedVersionsImporter,
   phpPackagistAbandonedImporter,
@@ -310,6 +314,11 @@ const policies: Record<string, Policy> = {
     requestCap: NPM_WEEKLY_CAP,
     candidateSource: "selection/npm-top.json",
     kind: "registry-flag",
+  },
+  "npm-version-depth": {
+    freshnessDays: 30,
+    requestCap: 3,
+    candidateSource: "selection/npm-version-depth.json",
   },
   osv: {
     freshnessDays: 90,

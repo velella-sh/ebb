@@ -229,6 +229,136 @@
         "note": "The provider publishes the lifecycle and migration notice for this product."
       },
       "confidence": "confirmed"
+    },
+    {
+      "id": "npm.package.rimraf.major-4.deprecated",
+      "ecosystem": "npm",
+      "purl": "pkg:npm/rimraf",
+      "vers": "vers:npm/>=4.0.0|<=4.3.0",
+      "event": "deprecated",
+      "title": "rimraf major 4 is deprecated",
+      "summary": "Please upgrade to 4.3.1 or higher to fix a potentially damaging issue regarding symbolic link following. See https://github.com/isaacs/rimraf/issues/259 for details.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "rimraf registry metadata",
+          "url": "https://registry.npmjs.org/rimraf",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/9fbd24c503ea3846e9bd9ceb88089bc98e4df31a/importer-evidence/npm-full/2026-12-22/db715a9fe0390998d235ef04e1998675572b311a7165643340cfb45931688a8d.json",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@35",
+        "method": "imported",
+        "importer": "npm-version-depth",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@35"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://registry.npmjs.org/rimraf",
+        "checkedAt": "2026-12-22"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://registry.npmjs.org/rimraf"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "npm publishes the maintainer\u2019s deprecation flag for these versions."
+      },
+      "x-npm": {
+        "versions": [
+          "4.0.0",
+          "4.0.1",
+          "4.0.2",
+          "4.0.3",
+          "4.0.4",
+          "4.0.5",
+          "4.0.6",
+          "4.0.7",
+          "4.1.0",
+          "4.1.1",
+          "4.1.2",
+          "4.1.3",
+          "4.1.4",
+          "4.2.0",
+          "4.3.0"
+        ],
+        "message": "Please upgrade to 4.3.1 or higher to fix a potentially damaging issue regarding symbolic link following. See https://github.com/isaacs/rimraf/issues/259 for details.",
+        "revision": "4a9089b10e9a368aa47566a87b0fa0bde1dbc11d6363637fbc0f39dac6ca1389",
+        "sourceDigest": "4a9089b10e9a368aa47566a87b0fa0bde1dbc11d6363637fbc0f39dac6ca1389"
+      }
     }
   ]
 }

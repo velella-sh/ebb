@@ -367,6 +367,11 @@
       "key": "kubernetes-compatibility-6",
       "epic": 2626,
       "run": ["node", "--test", "dist/tests/packed-kubernetes-compatibility.test.js"]
+    },
+    {
+      "key": "npm-version-depth-6",
+      "epic": 2615,
+      "run": ["node", "--test", "dist/tests/packed-npm-version-depth.test.js"]
     }
   ]
 }

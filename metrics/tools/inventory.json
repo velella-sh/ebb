@@ -809,6 +809,15 @@
       "oneOff": false
     },
     {
+      "path": "tools/coverage/npm-version-depth.ts",
+      "callers": [
+        "tests/importers/npm-version-depth.test.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/coverage/nuget-deprecated.ts",
       "callers": [
         ".github/workflows/nuget-selection.yml",
@@ -2312,6 +2321,7 @@
       "callers": [
         "docs/IMPORTERS.md",
         "tests/importers/kit/manifest.test.ts",
+        "tests/importers/npm-version-depth.test.ts",
         "tests/importers/replay.test.ts",
         "tools/gap-discovery/route.ts",
         "tools/importers/index.ts",
@@ -2403,6 +2413,19 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/npm-version-depth.ts",
+      "callers": [
+        "tests/importers/npm-version-depth.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/coverage/npm-version-depth.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/npm-versions.ts",
       "callers": [
         ".github/workflows/npm-ranked.yml",
@@ -2411,12 +2434,14 @@
         "tests/importers/npm-cache.test.ts",
         "tests/importers/npm-candidates.test.ts",
         "tests/importers/npm-evidence.test.ts",
+        "tests/importers/npm-version-depth.test.ts",
         "tests/importers/npm-versions.test.ts",
         "tests/importers/npm.test.ts",
         "tests/importers/replay-fixtures.ts",
         "tools/coverage/npm-full.ts",
         "tools/importers/manifest.ts",
-        "tools/importers/npm-cache.ts"
+        "tools/importers/npm-cache.ts",
+        "tools/importers/npm-version-depth.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -2872,6 +2897,7 @@
         "tests/importers/managed-versions.test.ts",
         "tests/importers/nodejs.test.ts",
         "tests/importers/npm-evidence.test.ts",
+        "tests/importers/npm-version-depth.test.ts",
         "tests/importers/npm-versions.test.ts",
         "tests/importers/npm.test.ts",
         "tests/importers/nuget-top.test.ts",
@@ -3095,6 +3121,20 @@
         "tools/importers/manifest.ts",
         "tools/importers/npm-versions.ts",
         "tools/safety/npm-evidence.ts"
+      ],
+      "folder": "tools/importers/selection",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/selection/npm-version-depth.ts",
+      "callers": [
+        "tests/importers/npm-version-depth.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/coverage/npm-version-depth.ts",
+        "tools/importers/manifest.ts",
+        "tools/importers/npm-version-depth.ts",
+        "tools/importers/run.ts"
       ],
       "folder": "tools/importers/selection",
       "unused": false,
@@ -4727,6 +4767,7 @@
       "path": "tools/safety/importer.ts",
       "callers": [
         ".github/actions/importer-safety/action.yml",
+        ".github/workflows/importers.yml",
         "tests/importers/promote.test.ts",
         "tests/safety/importer.test.ts",
         "tools/safety/summary.ts"

@@ -26,7 +26,14 @@ test("actual registry observations keep complete majors, gaps and partially depr
   );
   assert.deepEqual(
     deprecatedMajorRanges(packages.rimraf!).map(({ firstMajor, lastMajor }) => [firstMajor, lastMajor]),
-    [[1, 3]],
+    [
+      [1, 3],
+      [4, 4],
+    ],
+  );
+  assert.deepEqual(
+    deprecatedMajorRanges(packages.rimraf!).map(({ vers }) => vers),
+    ["vers:npm/>=1.0.0|<=3.0.2", "vers:npm/>=4.0.0|<=4.3.0"],
   );
   assert.deepEqual(
     deprecatedMajorRanges(packages.uuid!).map(({ firstMajor, lastMajor }) => [firstMajor, lastMajor]),
@@ -35,7 +42,12 @@ test("actual registry observations keep complete majors, gaps and partially depr
       [7, 10],
     ],
   );
-  assert.deepEqual(deprecatedMajorRanges({ versions: { "1.0.0-rc.1": { deprecated: "preview" }, "1.0.0": {} } }), []);
+  assert.deepEqual(
+    deprecatedMajorRanges({ versions: { "1.0.0-rc.1": { deprecated: "preview" }, "1.0.0": {} } }).map(
+      ({ vers, version, message }) => ({ vers, version, message }),
+    ),
+    [{ vers: "vers:npm/1.0.0-rc.1", version: "1.0.0-rc.1", message: "preview" }],
+  );
 });
 
 test("an unflagged prerelease within a deprecated stable major is excluded from the draft range", () => {
@@ -91,6 +103,7 @@ test("selected version importer emits stable draft ids and omits the latest-flag
     [
       "npm.package.glob.major-1.deprecated",
       "npm.package.rimraf.major-1.deprecated",
+      "npm.package.rimraf.major-4.deprecated",
       "npm.package.uuid.major-0.deprecated",
       "npm.package.uuid.major-7.deprecated",
     ],
@@ -98,7 +111,7 @@ test("selected version importer emits stable draft ids and omits the latest-flag
   assert.ok(result.rules.every((rule) => rule.deadline === undefined));
 });
 
-test("collapses adjacent majors only when notices agree and skips a lone stable patch", () => {
+test("collapses adjacent majors only when notices agree and keeps a lone stable patch as an exact version", () => {
   const ranges = deprecatedMajorRanges({
     versions: {
       "1.0.0": { deprecated: "First notice" },
@@ -115,8 +128,11 @@ test("collapses adjacent majors only when notices agree and skips a lone stable 
     [
       [1, 2],
       [3, 3],
+      [4, 4],
     ],
   );
+  assert.equal(ranges[2]?.vers, "vers:npm/4.0.1");
+  assert.deepEqual(ranges[2]?.versions, ["4.0.1"]);
 });
 
 test("one npm scan writes separate evidence and status files for latest and versioned flags", async (t) => {

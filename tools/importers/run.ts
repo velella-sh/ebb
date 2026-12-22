@@ -330,6 +330,18 @@ export async function main(argv: string[]): Promise<number> {
     selectionKey = selection.digest;
     importer = pythonCompatibilityImporter(selection);
   }
+  const npmVersionDepthSelectionPath = values.get("--npm-version-depth-selection");
+  if (npmVersionDepthSelectionPath && id !== "npm-version-depth")
+    throw new ImporterError("--npm-version-depth-selection is only supported by npm-version-depth.");
+  if (id === "npm-version-depth") {
+    const [{ readNpmVersionDepthSelection, NPM_VERSION_DEPTH_SELECTION_PATH }, { npmVersionDepthImporter }] =
+      await Promise.all([import("./selection/npm-version-depth.js"), import("./npm-version-depth.js")]);
+    const selection = await readNpmVersionDepthSelection(
+      npmVersionDepthSelectionPath ?? NPM_VERSION_DEPTH_SELECTION_PATH,
+    );
+    selectionKey = selection.digest;
+    importer = npmVersionDepthImporter(selection);
+  }
   const mavenSelection = values.get("--maven-selection");
   if (mavenSelection) {
     if (id !== "java-2") throw new ImporterError("--maven-selection is only supported by java-2.");

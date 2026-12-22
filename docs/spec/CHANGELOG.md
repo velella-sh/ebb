@@ -7,6 +7,10 @@ permalink: /spec/changelog/
 
 The Lifecycle Format has no version numbers. Each entry records a change by its UTC date.
 
+## 2026-12-22 · npm version depth
+
+The [npm version depth contract](https://velella.sh/ebb/spec/npm-version-depth/) records version-level npm deprecation ranges, exact messages and source revisions, immutable correction snapshots and fixed-cohort coverage with unresolved records and evidence links.
+
 ## 2026-12-22 · Python compatibility
 
 The [python-compatibility contract](https://velella.sh/ebb/spec/python-compatibility/) adds the `ebb.python-compatibility.v1` profile, its [JSON Schema](https://velella.sh/ebb/api/v1/schemas/python-compatibility.v1.schema.json) and an offline report that separates documented Python support from PyPI Requires-Python installability. Existing compatibility tables and readers remain unchanged.

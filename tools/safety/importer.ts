@@ -135,7 +135,8 @@ async function makePlan(importer: string, dir: string, run: string, attempt: str
     const counts = plan.limited?.carried ?? {};
     details = `Carried ${JSON.stringify(counts)}; ${plan.reasons.join(", ") || "no spike"}`;
     const batch = plan.limited?.batch;
-    const npm = importer === "npm-deprecated" || importer === "npm-deprecated-versions";
+    const npm =
+      importer === "npm-deprecated" || importer === "npm-deprecated-versions" || importer === "npm-version-depth";
     const reportDispositions =
       npm || expanded || importer === "pypi-status" || importer === "pypi-inactive" || importer === "java-2";
     const dispositions = new Map(

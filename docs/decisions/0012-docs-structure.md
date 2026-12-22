@@ -75,6 +75,7 @@ templates intentionally repeat headings.
 - [/spec/javascript-compatibility/](/spec/javascript-compatibility/)
 - [/spec/database-driver-compatibility/](/spec/database-driver-compatibility/)
 - [/spec/kubernetes-compatibility/](/spec/kubernetes-compatibility/)
+- [/spec/npm-version-depth/](/spec/npm-version-depth/)
 | Original source | Disposition and destination |
 | --- | --- |
 | _templates/ai-model.md | Kept as a build template. |
