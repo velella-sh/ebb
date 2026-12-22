@@ -1154,18 +1154,23 @@ test("explicit inputs evaluate offline without reading bundled compatibility tab
     import assert from "node:assert/strict";
     import fs from "node:fs";
     import { syncBuiltinESMExports } from "node:module";
+    const { optimizeSupport } = await import(${JSON.stringify(entry)});
     fs.readdirSync = () => { throw new Error("bundled table was read"); };
     fs.readFileSync = () => { throw new Error("bundled table was read"); };
     syncBuiltinESMExports();
-    const { optimizeSupport } = await import(${JSON.stringify(entry)});
+    const components = [{
+      purl: "pkg:generic/app",
+      versions: ["1.0.0"],
+      windows: { "1.0.0": [{ from: "2026-12-22", to: "2029-03-12" }] },
+    }];
+    assert.throws(
+      () => optimizeSupport({ asOf: "2026-12-22", minDays: 730, components }),
+      /bundled table was read/,
+    );
     const result = optimizeSupport({
       asOf: "2026-12-22",
       minDays: 730,
-      components: [{
-        purl: "pkg:generic/app",
-        versions: ["1.0.0"],
-        windows: { "1.0.0": [{ from: "2026-12-22", to: "2029-03-12" }] },
-      }],
+      components,
       tables: [],
     });
     assert.equal(result.best.guaranteedDays, 812);
