@@ -402,6 +402,11 @@
       "key": "ubuntu-esm-depth-5",
       "epic": 2620,
       "run": ["node", "--test", "dist/tests/packed-ubuntu-esm-depth.test.js"]
+    },
+    {
+      "key": "lambda-consequences-5",
+      "epic": 2627,
+      "run": ["node", "--test", "dist/tests/packed-lambda-consequences.test.js"]
     }
   ]
 }

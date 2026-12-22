@@ -1377,6 +1377,16 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/lambda-consequences.ts",
+      "callers": [
+        "tests/importers/lambda-consequences.test.ts",
+        ".github/workflows/lambda-consequences.yml"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/actions-archived.ts",
       "callers": [
         "tests/importers/actions-archived.test.ts",

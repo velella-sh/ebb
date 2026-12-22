@@ -12472,6 +12472,29 @@
       "everyRunFailed": false
     },
     {
+      "file": "lambda-consequences.yml",
+      "triggers": {
+        "schedule": [
+          {
+            "cron": "37 7 * * 4"
+          }
+        ],
+        "workflow_dispatch": null
+      },
+      "permissions": {},
+      "jobs": {
+        "refresh": {
+          "permissions": {
+            "contents": "write",
+            "pull-requests": "write"
+          }
+        }
+      },
+      "runs": [],
+      "noRuns": true,
+      "everyRunFailed": false
+    },
+    {
       "file": "monitoring-e2e.yml",
       "triggers": {
         "push": {
