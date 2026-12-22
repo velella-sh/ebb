@@ -1,0 +1,229 @@
+{
+  "cases": [
+    {
+      "id": "bullseye-chromium-before-end",
+      "purl": "pkg:deb/debian/chromium",
+      "version": "120.0.6099.224-1~deb11u1",
+      "asOf": "2024-01-22",
+      "context": { "distribution": "debian", "release": "bullseye" },
+      "status": "supported",
+      "claims": ["distro.debian.bullseye.chromium.supported-before-2024-01-23"]
+    },
+    {
+      "id": "bullseye-chromium-on-end-date",
+      "purl": "pkg:deb/debian/chromium",
+      "version": "120.0.6099.224-1~deb11u1",
+      "asOf": "2024-01-23",
+      "context": { "distribution": "debian", "release": "bullseye" },
+      "status": "end-of-life",
+      "claims": ["distro.debian.bullseye.chromium.ended-2024-01-23"]
+    },
+    {
+      "id": "bullseye-chromium-after-last-version",
+      "purl": "pkg:deb/debian/chromium",
+      "version": "120.0.6099.225-1~deb11u1",
+      "asOf": "2024-01-22",
+      "context": { "distribution": "debian", "release": "bullseye" },
+      "status": "unsupported",
+      "claims": ["distro.debian.bullseye.chromium.unsupported-after-last-supported"]
+    },
+    {
+      "id": "bookworm-chromium-suite-not-exempt",
+      "purl": "pkg:deb/debian/chromium",
+      "version": "120.0.6099.224-1~deb11u1",
+      "asOf": "2024-01-22",
+      "context": { "distribution": "debian", "release": "bookworm" },
+      "status": "unknown",
+      "claims": []
+    },
+    {
+      "id": "bullseye-chromium-common-sibling-binary",
+      "purl": "pkg:deb/debian/chromium-common",
+      "version": "120.0.6099.224-1~deb11u1",
+      "asOf": "2024-01-23",
+      "context": { "distribution": "debian", "release": "bullseye" },
+      "status": "end-of-life",
+      "claims": ["distro.debian.bullseye.chromium-common.ended-2024-01-23"]
+    },
+    {
+      "id": "bullseye-dnsdist-before-end",
+      "purl": "pkg:deb/debian/dnsdist",
+      "version": "1.5.1-3",
+      "asOf": "2025-09-30",
+      "context": { "distribution": "debian", "release": "bullseye" },
+      "status": "supported",
+      "claims": ["distro.debian.bullseye.dnsdist.supported-before-2025-10-01"]
+    },
+    {
+      "id": "bullseye-dnsdist-on-end-date",
+      "purl": "pkg:deb/debian/dnsdist",
+      "version": "1.5.1-3",
+      "asOf": "2025-10-01",
+      "context": { "distribution": "debian", "release": "bullseye" },
+      "status": "end-of-life",
+      "claims": ["distro.debian.bullseye.dnsdist.ended-2025-10-01"]
+    },
+    {
+      "id": "bullseye-dnsdist-after-last-version",
+      "purl": "pkg:deb/debian/dnsdist",
+      "version": "1.5.2-1",
+      "asOf": "2025-09-30",
+      "context": { "distribution": "debian", "release": "bullseye" },
+      "status": "unsupported",
+      "claims": ["distro.debian.bullseye.dnsdist.unsupported-after-last-supported"]
+    },
+    {
+      "id": "bookworm-dnsdist-on-end-date",
+      "purl": "pkg:deb/debian/dnsdist",
+      "version": "1.7.3-2",
+      "asOf": "2025-10-01",
+      "context": { "distribution": "debian", "release": "bookworm" },
+      "status": "end-of-life",
+      "claims": ["distro.debian.bookworm.dnsdist.ended-2025-10-01"]
+    },
+    {
+      "id": "trixie-dnsdist-other-suite-unchanged",
+      "purl": "pkg:deb/debian/dnsdist",
+      "version": "1.5.1-3",
+      "asOf": "2025-09-30",
+      "context": { "distribution": "debian", "release": "trixie" },
+      "status": "unknown",
+      "claims": []
+    },
+    {
+      "id": "bullseye-samba-limited",
+      "purl": "pkg:deb/debian/samba",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "asOf": "2025-01-01",
+      "context": { "distribution": "debian", "release": "bullseye" },
+      "status": "unsupported",
+      "claims": ["distro.debian.bullseye.samba.limited"]
+    },
+    {
+      "id": "bullseye-samba-common-sibling-binary",
+      "purl": "pkg:deb/debian/samba-common",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "asOf": "2025-01-01",
+      "context": { "distribution": "debian", "release": "bullseye" },
+      "status": "unsupported",
+      "claims": ["distro.debian.bullseye.samba-common.limited"]
+    },
+    {
+      "id": "bookworm-samba-other-suite-unchanged",
+      "purl": "pkg:deb/debian/samba",
+      "version": "2:4.13.13+dfsg-1~deb11u6",
+      "asOf": "2025-01-01",
+      "context": { "distribution": "debian", "release": "bookworm" },
+      "status": "unknown",
+      "claims": []
+    },
+    {
+      "id": "bookworm-php-horde-core-before-end-zero",
+      "purl": "pkg:deb/debian/php-horde-core",
+      "version": "0",
+      "asOf": "2025-03-21",
+      "context": { "distribution": "debian", "release": "bookworm" },
+      "status": "supported",
+      "claims": ["distro.debian.bookworm.php-horde-core.supported-before-2025-03-22"]
+    },
+    {
+      "id": "bookworm-php-horde-core-on-end-date-zero",
+      "purl": "pkg:deb/debian/php-horde-core",
+      "version": "0",
+      "asOf": "2025-03-22",
+      "context": { "distribution": "debian", "release": "bookworm" },
+      "status": "end-of-life",
+      "claims": ["distro.debian.bookworm.php-horde-core.ended-2025-03-22"]
+    },
+    {
+      "id": "bookworm-php-horde-core-after-last-version",
+      "purl": "pkg:deb/debian/php-horde-core",
+      "version": "2.31.18+debian0-2",
+      "asOf": "2025-03-21",
+      "context": { "distribution": "debian", "release": "bookworm" },
+      "status": "unsupported",
+      "claims": ["distro.debian.bookworm.php-horde-core.unsupported-after-last-supported"]
+    },
+    {
+      "id": "bookworm-librust-openssl-dev-limited",
+      "purl": "pkg:deb/debian/librust-openssl-dev",
+      "version": "0.10.45-1",
+      "asOf": "2025-01-01",
+      "context": { "distribution": "debian", "release": "bookworm" },
+      "status": "unsupported",
+      "claims": ["distro.debian.bookworm.librust-openssl-dev.limited"]
+    },
+    {
+      "id": "trixie-librust-openssl-dev-limited",
+      "purl": "pkg:deb/debian/librust-openssl-dev",
+      "version": "0.10.72-1",
+      "asOf": "2025-01-01",
+      "context": { "distribution": "debian", "release": "trixie" },
+      "status": "unsupported",
+      "claims": ["distro.debian.trixie.librust-openssl-dev.limited"]
+    },
+    {
+      "id": "bullseye-librust-openssl-dev-other-suite-unchanged",
+      "purl": "pkg:deb/debian/librust-openssl-dev",
+      "version": "0.10.45-1",
+      "asOf": "2025-01-01",
+      "context": { "distribution": "debian", "release": "bullseye" },
+      "status": "unknown",
+      "claims": []
+    },
+    {
+      "id": "trixie-sqv-explicitly-supported",
+      "purl": "pkg:deb/debian/sqv",
+      "version": "1.3.0-3+b2",
+      "asOf": "2025-01-01",
+      "context": { "distribution": "debian", "release": "trixie" },
+      "status": "supported",
+      "claims": ["distro.debian.trixie.sqv.supported"]
+    },
+    {
+      "id": "bookworm-sqv-other-suite-unchanged",
+      "purl": "pkg:deb/debian/sqv",
+      "version": "1.3.0-3+b2",
+      "asOf": "2025-01-01",
+      "context": { "distribution": "debian", "release": "bookworm" },
+      "status": "unknown",
+      "claims": []
+    },
+    {
+      "id": "bookworm-lxd-malformed-row-not-promoted",
+      "purl": "pkg:deb/debian/lxd",
+      "version": "5.0.2-5+deb12u6",
+      "asOf": "2025-01-01",
+      "context": { "distribution": "debian", "release": "bookworm" },
+      "status": "unknown",
+      "claims": []
+    },
+    {
+      "id": "trixie-source-only-package-not-claimed",
+      "purl": "pkg:deb/debian/rust-sequoia-sqv",
+      "version": "1.3.0-3",
+      "asOf": "2025-01-01",
+      "context": { "distribution": "debian", "release": "trixie" },
+      "status": "unknown",
+      "claims": []
+    },
+    {
+      "id": "bullseye-golang-skipped-pattern-not-promoted",
+      "purl": "pkg:deb/debian/golang-1.15",
+      "version": "1.15.15-1~deb11u1",
+      "asOf": "2025-01-01",
+      "context": { "distribution": "debian", "release": "bullseye" },
+      "status": "unknown",
+      "claims": []
+    },
+    {
+      "id": "bullseye-unrelated-openssl-unchanged",
+      "purl": "pkg:deb/debian/openssl",
+      "version": "1.1.1w-0+deb11u1",
+      "asOf": "2025-01-01",
+      "context": { "distribution": "debian", "release": "bullseye" },
+      "status": "unknown",
+      "claims": []
+    }
+  ]
+}

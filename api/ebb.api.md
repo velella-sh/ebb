@@ -691,6 +691,9 @@ export interface SupportContextSnapshot {
 // @public
 export interface SupportContextSource {
     accessedAt: string;
+    archivedAt?: string;
+    archiveUrl?: string;
+    pointer?: string;
     title: string;
     url: string;
 }
