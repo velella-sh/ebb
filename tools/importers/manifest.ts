@@ -72,6 +72,8 @@ import { platformImporters } from "./platform-sunsets.js";
 import { modelImporters } from "./ai-models.js";
 import { frameworkImporters } from "./frameworks.js";
 import { vendorPageImporters } from "./vendor-page.js";
+import { rhelAppstreamsImporter } from "./rhel-appstreams.js";
+import { readRhelAppstreamsSelection } from "./selection/rhel-appstreams.js";
 import type { RegisteredImporter } from "./types.js";
 
 const managedCalendars = await readCalendars();
@@ -81,6 +83,7 @@ validateSelection(npmSelection);
 const npmVersionDepthSelection = await readNpmVersionDepthSelection();
 const pypiYankedSelection = await readPypiYankedSelection();
 const nugetVersionHistorySelection = await readNugetVersionHistorySelection();
+const rhelAppstreamsSelection = await readRhelAppstreamsSelection();
 const distroSelection = JSON.parse(
   await readFile("tools/importers/selection/distro-top.json", "utf8"),
 ) as DistroSelection;
@@ -134,6 +137,7 @@ const implementations: readonly RegisteredImporter[] = [
   pypiInactiveImporter,
   pypiStatusImporter,
   pypiYankedImporter(pypiYankedSelection),
+  rhelAppstreamsImporter(rhelAppstreamsSelection),
   pythonReleaseCycleImporter,
   archivedActionsImporter,
   runnerImagesImporter,
@@ -393,6 +397,11 @@ const policies: Record<string, Policy> = {
     freshnessDays: 30,
     schedule: "monthly",
     candidateSource: "selection/kubernetes-compatibility.json",
+  },
+  "rhel-appstreams": {
+    freshnessDays: 90,
+    schedule: "manual",
+    candidateSource: "selection/rhel-appstreams.json",
   },
   "runtime-support": {
     freshnessDays: 30,

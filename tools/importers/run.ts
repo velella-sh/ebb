@@ -76,7 +76,12 @@ export async function runImporter(importer: Importer, context: ImporterContext):
   });
   rules.sort((left, right) => left.id.localeCompare(right.id));
 
-  const issues = registryV2Issues({ schemaVersion: REGISTRY_V2_SCHEMA_VERSION, ecosystem: importer.ecosystem, rules });
+  const issues = registryV2Issues({
+    schemaVersion: REGISTRY_V2_SCHEMA_VERSION,
+    ecosystem: importer.ecosystem,
+    rules,
+    ...(output.supportContext !== undefined && { supportContext: output.supportContext }),
+  });
   if (issues.length > 0) {
     throw new ImporterError(
       `${name} produced invalid draft rules:\n${issues
@@ -91,6 +96,7 @@ export async function runImporter(importer: Importer, context: ImporterContext):
     observedAt,
     rules,
     notes: output.notes,
+    ...(output.supportContext !== undefined && { supportContext: output.supportContext }),
     ...(output.observedPurls !== undefined && { observedPurls: output.observedPurls }),
     ...(output.dependencyParents !== undefined && { dependencyParents: output.dependencyParents }),
     ...(output.declarationEntries !== undefined && { declarationEntries: output.declarationEntries }),

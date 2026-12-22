@@ -962,6 +962,15 @@
       "oneOff": false
     },
     {
+      "path": "tools/coverage/rhel-appstreams.ts",
+      "callers": [
+        "tests/importers/rhel-appstreams.test.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/coverage/runtimes.ts",
       "callers": [
         ".github/workflows/deploy-site.yml",
@@ -2939,6 +2948,17 @@
       "oneOff": false
     },
     {
+      "path": "tools/importers/rhel-appstreams.ts",
+      "callers": [
+        "tests/importers/rhel-appstreams.test.ts",
+        "tools/coverage/rhel-appstreams.ts",
+        "tools/importers/manifest.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/importers/ruby-1.ts",
       "callers": [
         "tests/importers/ruby-1.test.ts",
@@ -3322,6 +3342,18 @@
         "tools/importers/manifest.ts",
         "tools/importers/python-compatibility.ts",
         "tools/importers/run.ts"
+      ],
+      "folder": "tools/importers/selection",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/selection/rhel-appstreams.ts",
+      "callers": [
+        "tests/importers/rhel-appstreams.test.ts",
+        "tests/importers/replay-fixtures.ts",
+        "tools/coverage/rhel-appstreams.ts",
+        "tools/importers/manifest.ts"
       ],
       "folder": "tools/importers/selection",
       "unused": false,

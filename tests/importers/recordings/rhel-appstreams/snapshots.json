@@ -1,0 +1,3073 @@
+{
+  "schemaVersion": "ebb.rhel-appstreams.snapshots.v1",
+  "observedAt": "2026-12-22",
+  "lifecycle": {
+    "source": "appstreams",
+    "url": "https://access.redhat.com/support/policy/updates/rhel-app-streams-life-cycle",
+    "accessedAt": "2026-12-22",
+    "sha256": "7fc476feec4cf52fcae2bb3a2779a9cb08cc88632fd13113870a98dfd03681fc",
+    "pointer": "/tables",
+    "complete": true,
+    "rows": [
+      {
+        "osMajor": "10",
+        "kind": "short-lived",
+        "module": ".net",
+        "label": ".NET 10",
+        "stream": "10",
+        "releaseMonth": "2025-11",
+        "deadlineMonth": "2028-11",
+        "notes": [],
+        "pointer": "/tables/0/rows/1"
+      },
+      {
+        "osMajor": "10",
+        "kind": "short-lived",
+        "module": ".net",
+        "label": ".NET 11",
+        "stream": "11",
+        "releaseMonth": "2026-11",
+        "deadlineMonth": "2028-11",
+        "notes": [],
+        "pointer": "/tables/0/rows/2"
+      },
+      {
+        "osMajor": "10",
+        "kind": "short-lived",
+        "module": ".net",
+        "label": ".NET 8",
+        "stream": "8",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": "2026-11",
+        "notes": [],
+        "pointer": "/tables/0/rows/3"
+      },
+      {
+        "osMajor": "10",
+        "kind": "short-lived",
+        "module": ".net",
+        "label": ".NET 9",
+        "stream": "9",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": "2026-11",
+        "notes": [],
+        "pointer": "/tables/0/rows/4"
+      },
+      {
+        "osMajor": "10",
+        "kind": "short-lived",
+        "module": "gcc-toolset",
+        "label": "gcc-toolset 15",
+        "stream": "15",
+        "releaseMonth": "2025-11",
+        "deadlineMonth": "2029-11",
+        "notes": [],
+        "pointer": "/tables/0/rows/5"
+      },
+      {
+        "osMajor": "10",
+        "kind": "short-lived",
+        "module": "gcc-toolset",
+        "label": "gcc-toolset 16",
+        "stream": "16",
+        "releaseMonth": "2026-11",
+        "deadlineMonth": "2030-11",
+        "notes": [],
+        "pointer": "/tables/0/rows/6"
+      },
+      {
+        "osMajor": "10",
+        "kind": "short-lived",
+        "module": "openjdk",
+        "label": "OpenJDK 21",
+        "stream": "21",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": "2029-12",
+        "notes": [],
+        "pointer": "/tables/0/rows/7"
+      },
+      {
+        "osMajor": "10",
+        "kind": "short-lived",
+        "module": "openjdk",
+        "label": "OpenJDK 25",
+        "stream": "25",
+        "releaseMonth": "2025-11",
+        "deadlineMonth": "2030-12",
+        "notes": [],
+        "pointer": "/tables/0/rows/8"
+      },
+      {
+        "osMajor": "10",
+        "kind": "short-lived",
+        "module": "mariadb",
+        "label": "MariaDB 11.8",
+        "stream": "11.8",
+        "releaseMonth": "2026-05",
+        "deadlineMonth": "2028-09",
+        "notes": [],
+        "pointer": "/tables/0/rows/9"
+      },
+      {
+        "osMajor": "10",
+        "kind": "short-lived",
+        "module": "jboss mod_cluster for apache",
+        "label": "JBoss mod_cluster for Apache",
+        "stream": null,
+        "releaseMonth": "2025-05",
+        "deadlineMonth": "2027-05",
+        "notes": [],
+        "pointer": "/tables/0/rows/10"
+      },
+      {
+        "osMajor": "10",
+        "kind": "short-lived",
+        "module": "mysql",
+        "label": "MySQL 8.4",
+        "stream": "8.4",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": "2029-05",
+        "notes": [],
+        "pointer": "/tables/0/rows/11"
+      },
+      {
+        "osMajor": "10",
+        "kind": "short-lived",
+        "module": "node.js",
+        "label": "Node.js 22",
+        "stream": "22",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": "2027-04",
+        "notes": [],
+        "pointer": "/tables/0/rows/12"
+      },
+      {
+        "osMajor": "10",
+        "kind": "short-lived",
+        "module": "node.js",
+        "label": "Node.js 24",
+        "stream": "24",
+        "releaseMonth": "2025-11",
+        "deadlineMonth": "2028-04",
+        "notes": [],
+        "pointer": "/tables/0/rows/13"
+      },
+      {
+        "osMajor": "10",
+        "kind": "short-lived",
+        "module": "node.js",
+        "label": "Node.js 26",
+        "stream": "26",
+        "releaseMonth": "2026-11",
+        "deadlineMonth": "2029-04",
+        "notes": [],
+        "pointer": "/tables/0/rows/14"
+      },
+      {
+        "osMajor": "10",
+        "kind": "short-lived",
+        "module": "php",
+        "label": "PHP 8.4",
+        "stream": "8.4",
+        "releaseMonth": "2026-05",
+        "deadlineMonth": "2029-05",
+        "notes": [],
+        "pointer": "/tables/0/rows/15"
+      },
+      {
+        "osMajor": "10",
+        "kind": "short-lived",
+        "module": "postgresql",
+        "label": "PostgreSQL 18",
+        "stream": "18",
+        "releaseMonth": "2026-05",
+        "deadlineMonth": "2030-11",
+        "notes": [],
+        "pointer": "/tables/0/rows/16"
+      },
+      {
+        "osMajor": "10",
+        "kind": "short-lived",
+        "module": "python",
+        "label": "Python 3.14",
+        "stream": "3.14",
+        "releaseMonth": "2026-05",
+        "deadlineMonth": "2029-05",
+        "notes": [],
+        "pointer": "/tables/0/rows/17"
+      },
+      {
+        "osMajor": "10",
+        "kind": "short-lived",
+        "module": "ruby",
+        "label": "Ruby 4.0",
+        "stream": "4.0",
+        "releaseMonth": "2026-05",
+        "deadlineMonth": "2029-03",
+        "notes": [],
+        "pointer": "/tables/0/rows/18"
+      },
+      {
+        "osMajor": "10",
+        "kind": "short-lived",
+        "module": "apache tomcat",
+        "label": "Apache Tomcat 9",
+        "stream": "9",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": "2026-11",
+        "notes": [],
+        "pointer": "/tables/0/rows/19"
+      },
+      {
+        "osMajor": "10",
+        "kind": "full-life",
+        "module": "ansible core",
+        "label": "Ansible Core 2.16",
+        "stream": "2.16",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/1/rows/1"
+      },
+      {
+        "osMajor": "10",
+        "kind": "full-life",
+        "module": "apache httpd",
+        "label": "Apache httpd 2.4",
+        "stream": "2.4",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/1/rows/2"
+      },
+      {
+        "osMajor": "10",
+        "kind": "full-life",
+        "module": "mariadb",
+        "label": "MariaDB 10.11",
+        "stream": "10.11",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/1/rows/3"
+      },
+      {
+        "osMajor": "10",
+        "kind": "full-life",
+        "module": "nginx",
+        "label": "NGINX 1.26",
+        "stream": "1.26",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/1/rows/4"
+      },
+      {
+        "osMajor": "10",
+        "kind": "full-life",
+        "module": "perl",
+        "label": "Perl 5.40",
+        "stream": "5.40",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/1/rows/5"
+      },
+      {
+        "osMajor": "10",
+        "kind": "full-life",
+        "module": "php",
+        "label": "PHP 8.3",
+        "stream": "8.3",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/1/rows/6"
+      },
+      {
+        "osMajor": "10",
+        "kind": "full-life",
+        "module": "postgresql",
+        "label": "PostgreSQL 16",
+        "stream": "16",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/1/rows/7"
+      },
+      {
+        "osMajor": "10",
+        "kind": "full-life",
+        "module": "python",
+        "label": "Python 3.12",
+        "stream": "3.12",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/1/rows/8"
+      },
+      {
+        "osMajor": "10",
+        "kind": "full-life",
+        "module": "ruby",
+        "label": "Ruby 3.3",
+        "stream": "3.3",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/1/rows/9"
+      },
+      {
+        "osMajor": "10",
+        "kind": "full-life",
+        "module": "valkey",
+        "label": "Valkey 8",
+        "stream": "8",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/1/rows/10"
+      },
+      {
+        "osMajor": "10",
+        "kind": "rolling",
+        "module": "container-tools",
+        "label": "container-tools",
+        "stream": "1.14.0",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/2/rows/1"
+      },
+      {
+        "osMajor": "10",
+        "kind": "rolling",
+        "module": "firefox",
+        "label": "Firefox",
+        "stream": "128.7.0",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/2/rows/2"
+      },
+      {
+        "osMajor": "10",
+        "kind": "rolling",
+        "module": "git",
+        "label": "Git",
+        "stream": "2.47.1",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/2/rows/3"
+      },
+      {
+        "osMajor": "10",
+        "kind": "rolling",
+        "module": "go",
+        "label": "Go",
+        "stream": "1.26.7",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": null,
+        "notes": [
+          "Cell text \"Sep 2026\" differs from data-order 2025-05."
+        ],
+        "pointer": "/tables/2/rows/4"
+      },
+      {
+        "osMajor": "10",
+        "kind": "rolling",
+        "module": "llvm",
+        "label": "LLVM",
+        "stream": "22.1.8",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": null,
+        "notes": [
+          "Cell text \"Apr 2026\" differs from data-order 2025-05."
+        ],
+        "pointer": "/tables/2/rows/5"
+      },
+      {
+        "osMajor": "10",
+        "kind": "rolling",
+        "module": "rust",
+        "label": "Rust",
+        "stream": "1.97.1",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": null,
+        "notes": [
+          "Cell text \"Mar 2026\" differs from data-order 2025-05."
+        ],
+        "pointer": "/tables/2/rows/6"
+      },
+      {
+        "osMajor": "10",
+        "kind": "rolling",
+        "module": "thunderbird",
+        "label": "Thunderbird",
+        "stream": "128.7.0",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/2/rows/7"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": ".net",
+        "label": ".NET 10",
+        "stream": "10",
+        "releaseMonth": "2025-11",
+        "deadlineMonth": "2028-11",
+        "notes": [],
+        "pointer": "/tables/3/rows/1"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": ".net",
+        "label": ".NET 11",
+        "stream": "11",
+        "releaseMonth": "2026-11",
+        "deadlineMonth": "2028-11",
+        "notes": [],
+        "pointer": "/tables/3/rows/2"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": ".net",
+        "label": ".NET 6",
+        "stream": "6",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": "2024-11",
+        "notes": [],
+        "pointer": "/tables/3/rows/3"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": ".net",
+        "label": ".NET 7",
+        "stream": "7",
+        "releaseMonth": "2022-11",
+        "deadlineMonth": "2024-05",
+        "notes": [],
+        "pointer": "/tables/3/rows/4"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": ".net",
+        "label": ".NET 8",
+        "stream": "8",
+        "releaseMonth": "2023-11",
+        "deadlineMonth": "2026-11",
+        "notes": [],
+        "pointer": "/tables/3/rows/5"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": ".net",
+        "label": ".NET 9",
+        "stream": "9",
+        "releaseMonth": "2024-11",
+        "deadlineMonth": "2026-11",
+        "notes": [],
+        "pointer": "/tables/3/rows/6"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "bind",
+        "label": "BIND 9.18",
+        "stream": "9.18",
+        "releaseMonth": "2024-11",
+        "deadlineMonth": "2027-05",
+        "notes": [],
+        "pointer": "/tables/3/rows/7"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "frr",
+        "label": "FRR 10",
+        "stream": "10",
+        "releaseMonth": "2026-05",
+        "deadlineMonth": "2030-11",
+        "notes": [],
+        "pointer": "/tables/3/rows/8"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "gcc-toolset",
+        "label": "gcc-toolset 12",
+        "stream": "12",
+        "releaseMonth": "2022-11",
+        "deadlineMonth": "2024-11",
+        "notes": [],
+        "pointer": "/tables/3/rows/9"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "gcc-toolset",
+        "label": "gcc-toolset 13",
+        "stream": "13",
+        "releaseMonth": "2023-11",
+        "deadlineMonth": "2025-11",
+        "notes": [],
+        "pointer": "/tables/3/rows/10"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "gcc-toolset",
+        "label": "gcc-toolset 14",
+        "stream": "14",
+        "releaseMonth": "2024-11",
+        "deadlineMonth": "2026-11",
+        "notes": [],
+        "pointer": "/tables/3/rows/11"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "gcc-toolset",
+        "label": "gcc-toolset 15",
+        "stream": "15",
+        "releaseMonth": "2025-11",
+        "deadlineMonth": "2029-11",
+        "notes": [],
+        "pointer": "/tables/3/rows/12"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "gcc-toolset",
+        "label": "gcc-toolset 16",
+        "stream": "16",
+        "releaseMonth": "2026-11",
+        "deadlineMonth": "2030-11",
+        "notes": [],
+        "pointer": "/tables/3/rows/13"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "openjdk",
+        "label": "OpenJDK 1.8.0",
+        "stream": "1.8.0",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": "2026-11",
+        "notes": [],
+        "pointer": "/tables/3/rows/14"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "openjdk",
+        "label": "OpenJDK 11",
+        "stream": "11",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": "2024-10",
+        "notes": [],
+        "pointer": "/tables/3/rows/15"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "openjdk",
+        "label": "OpenJDK 17",
+        "stream": "17",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": "2027-12",
+        "notes": [],
+        "pointer": "/tables/3/rows/16"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "openjdk",
+        "label": "OpenJDK 21",
+        "stream": "21",
+        "releaseMonth": "2023-11",
+        "deadlineMonth": "2029-12",
+        "notes": [],
+        "pointer": "/tables/3/rows/17"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "openjdk",
+        "label": "OpenJDK 25",
+        "stream": "25",
+        "releaseMonth": "2025-11",
+        "deadlineMonth": "2030-12",
+        "notes": [],
+        "pointer": "/tables/3/rows/18"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "mariadb",
+        "label": "MariaDB 10.11",
+        "stream": "10.11",
+        "releaseMonth": "2024-05",
+        "deadlineMonth": "2028-05",
+        "notes": [],
+        "pointer": "/tables/3/rows/19"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "mariadb",
+        "label": "MariaDB 11.8",
+        "stream": "11.8",
+        "releaseMonth": "2026-05",
+        "deadlineMonth": "2028-09",
+        "notes": [],
+        "pointer": "/tables/3/rows/20"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "maven",
+        "label": "Maven 3.8",
+        "stream": "3.8",
+        "releaseMonth": "2022-11",
+        "deadlineMonth": "2025-11",
+        "notes": [],
+        "pointer": "/tables/3/rows/21"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "maven",
+        "label": "Maven 3.9",
+        "stream": "3.9",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": "2028-05",
+        "notes": [],
+        "pointer": "/tables/3/rows/22"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "tomcat mod_jk connector for apache",
+        "label": "Tomcat mod_jk connector for Apache",
+        "stream": null,
+        "releaseMonth": "2022-05",
+        "deadlineMonth": "2027-05",
+        "notes": [],
+        "pointer": "/tables/3/rows/23"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "jboss mod_cluster for apache",
+        "label": "JBoss mod_cluster for Apache",
+        "stream": null,
+        "releaseMonth": "2022-05",
+        "deadlineMonth": "2027-05",
+        "notes": [],
+        "pointer": "/tables/3/rows/24"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "mysql",
+        "label": "MySQL 8.0",
+        "stream": "8.0",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": "2026-04",
+        "notes": [],
+        "pointer": "/tables/3/rows/25"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "mysql",
+        "label": "MySQL 8.4",
+        "stream": "8.4",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": "2029-04",
+        "notes": [],
+        "pointer": "/tables/3/rows/26"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "nginx",
+        "label": "NGINX 1.22",
+        "stream": "1.22",
+        "releaseMonth": "2023-05",
+        "deadlineMonth": "2025-11",
+        "notes": [],
+        "pointer": "/tables/3/rows/27"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "nginx",
+        "label": "NGINX 1.24",
+        "stream": "1.24",
+        "releaseMonth": "2024-05",
+        "deadlineMonth": "2027-05",
+        "notes": [],
+        "pointer": "/tables/3/rows/28"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "nginx",
+        "label": "NGINX 1.26",
+        "stream": "1.26",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": "2028-05",
+        "notes": [],
+        "pointer": "/tables/3/rows/29"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "node.js",
+        "label": "Node.js 16",
+        "stream": "16",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": "2024-04",
+        "notes": [],
+        "pointer": "/tables/3/rows/30"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "node.js",
+        "label": "Node.js 18",
+        "stream": "18",
+        "releaseMonth": "2022-11",
+        "deadlineMonth": "2025-04",
+        "notes": [],
+        "pointer": "/tables/3/rows/31"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "node.js",
+        "label": "Node.js 20",
+        "stream": "20",
+        "releaseMonth": "2023-11",
+        "deadlineMonth": "2026-04",
+        "notes": [],
+        "pointer": "/tables/3/rows/32"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "node.js",
+        "label": "Node.js 22",
+        "stream": "22",
+        "releaseMonth": "2024-11",
+        "deadlineMonth": "2027-04",
+        "notes": [],
+        "pointer": "/tables/3/rows/33"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "node.js",
+        "label": "Node.js 24",
+        "stream": "24",
+        "releaseMonth": "2025-11",
+        "deadlineMonth": "2028-04",
+        "notes": [],
+        "pointer": "/tables/3/rows/34"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "node.js",
+        "label": "Node.js 26",
+        "stream": "26",
+        "releaseMonth": "2026-11",
+        "deadlineMonth": "2029-04",
+        "notes": [],
+        "pointer": "/tables/3/rows/35"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "php",
+        "label": "PHP 8.1",
+        "stream": "8.1",
+        "releaseMonth": "2022-11",
+        "deadlineMonth": "2025-05",
+        "notes": [],
+        "pointer": "/tables/3/rows/36"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "php",
+        "label": "PHP 8.2",
+        "stream": "8.2",
+        "releaseMonth": "2024-05",
+        "deadlineMonth": "2029-05",
+        "notes": [],
+        "pointer": "/tables/3/rows/37"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "php",
+        "label": "PHP 8.3",
+        "stream": "8.3",
+        "releaseMonth": "2025-05",
+        "deadlineMonth": "2029-05",
+        "notes": [],
+        "pointer": "/tables/3/rows/38"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "php",
+        "label": "PHP 8.4",
+        "stream": "8.4",
+        "releaseMonth": "2026-11",
+        "deadlineMonth": "2029-05",
+        "notes": [],
+        "pointer": "/tables/3/rows/39"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "postgresql",
+        "label": "PostgreSQL 15",
+        "stream": "15",
+        "releaseMonth": "2023-05",
+        "deadlineMonth": "2028-11",
+        "notes": [],
+        "pointer": "/tables/3/rows/40"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "postgresql",
+        "label": "PostgreSQL 16",
+        "stream": "16",
+        "releaseMonth": "2024-05",
+        "deadlineMonth": "2029-05",
+        "notes": [],
+        "pointer": "/tables/3/rows/41"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "postgresql",
+        "label": "PostgreSQL 18",
+        "stream": "18",
+        "releaseMonth": "2026-05",
+        "deadlineMonth": "2030-11",
+        "notes": [],
+        "pointer": "/tables/3/rows/42"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "python",
+        "label": "Python 3.11",
+        "stream": "3.11",
+        "releaseMonth": "2023-05",
+        "deadlineMonth": "2026-05",
+        "notes": [],
+        "pointer": "/tables/3/rows/43"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "python",
+        "label": "Python 3.12",
+        "stream": "3.12",
+        "releaseMonth": "2024-05",
+        "deadlineMonth": "2027-04",
+        "notes": [],
+        "pointer": "/tables/3/rows/44"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "python",
+        "label": "Python 3.14",
+        "stream": "3.14",
+        "releaseMonth": "2026-05",
+        "deadlineMonth": "2029-05",
+        "notes": [],
+        "pointer": "/tables/3/rows/45"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "ruby",
+        "label": "Ruby 3.1",
+        "stream": "3.1",
+        "releaseMonth": "2022-11",
+        "deadlineMonth": "2025-03",
+        "notes": [],
+        "pointer": "/tables/3/rows/46"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "ruby",
+        "label": "Ruby 3.3",
+        "stream": "3.3",
+        "releaseMonth": "2024-05",
+        "deadlineMonth": "2027-03",
+        "notes": [],
+        "pointer": "/tables/3/rows/47"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "ruby",
+        "label": "Ruby 4.0",
+        "stream": "4.0",
+        "releaseMonth": "2026-05",
+        "deadlineMonth": "2029-03",
+        "notes": [],
+        "pointer": "/tables/3/rows/48"
+      },
+      {
+        "osMajor": "9",
+        "kind": "short-lived",
+        "module": "valkey",
+        "label": "Valkey 8",
+        "stream": "8",
+        "releaseMonth": "2025-11",
+        "deadlineMonth": "2029-05",
+        "notes": [],
+        "pointer": "/tables/3/rows/49"
+      },
+      {
+        "osMajor": "9",
+        "kind": "full-life",
+        "module": "ansible core",
+        "label": "Ansible Core 2.14",
+        "stream": "2.14",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/4/rows/1"
+      },
+      {
+        "osMajor": "9",
+        "kind": "full-life",
+        "module": "bind",
+        "label": "BIND 9.16",
+        "stream": "9.16",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/4/rows/2"
+      },
+      {
+        "osMajor": "9",
+        "kind": "full-life",
+        "module": "frr",
+        "label": "FRR 8",
+        "stream": "8",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/4/rows/3"
+      },
+      {
+        "osMajor": "9",
+        "kind": "full-life",
+        "module": "apache httpd",
+        "label": "Apache httpd 2.4",
+        "stream": "2.4",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/4/rows/4"
+      },
+      {
+        "osMajor": "9",
+        "kind": "full-life",
+        "module": "mariadb",
+        "label": "MariaDB 10.5",
+        "stream": "10.5",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/4/rows/5"
+      },
+      {
+        "osMajor": "9",
+        "kind": "full-life",
+        "module": "nginx",
+        "label": "NGINX 1.20",
+        "stream": "1.20",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/4/rows/6"
+      },
+      {
+        "osMajor": "9",
+        "kind": "full-life",
+        "module": "perl",
+        "label": "Perl 5.32",
+        "stream": "5.32",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/4/rows/7"
+      },
+      {
+        "osMajor": "9",
+        "kind": "full-life",
+        "module": "php",
+        "label": "PHP 8.0",
+        "stream": "8.0",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/4/rows/8"
+      },
+      {
+        "osMajor": "9",
+        "kind": "full-life",
+        "module": "postgresql",
+        "label": "PostgreSQL 13",
+        "stream": "13",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/4/rows/9"
+      },
+      {
+        "osMajor": "9",
+        "kind": "full-life",
+        "module": "python",
+        "label": "Python 3.9",
+        "stream": "3.9",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/4/rows/10"
+      },
+      {
+        "osMajor": "9",
+        "kind": "full-life",
+        "module": "redis",
+        "label": "Redis 6",
+        "stream": "6",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/4/rows/11"
+      },
+      {
+        "osMajor": "9",
+        "kind": "full-life",
+        "module": "redis",
+        "label": "Redis 7",
+        "stream": "7",
+        "releaseMonth": "2023-11",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/4/rows/12"
+      },
+      {
+        "osMajor": "9",
+        "kind": "full-life",
+        "module": "ruby",
+        "label": "Ruby 3.0",
+        "stream": "3.0",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/4/rows/13"
+      },
+      {
+        "osMajor": "9",
+        "kind": "rolling",
+        "module": "container-tools",
+        "label": "container-tools",
+        "stream": "rhel9",
+        "releaseMonth": "2023-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/5/rows/1"
+      },
+      {
+        "osMajor": "9",
+        "kind": "rolling",
+        "module": "gnu autoconf (latest version)",
+        "label": "GNU Autoconf (Latest Version)",
+        "stream": "2.71",
+        "releaseMonth": "2024-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/5/rows/2"
+      },
+      {
+        "osMajor": "9",
+        "kind": "rolling",
+        "module": "firefox",
+        "label": "Firefox",
+        "stream": "102.9.0",
+        "releaseMonth": "2023-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/5/rows/3"
+      },
+      {
+        "osMajor": "9",
+        "kind": "rolling",
+        "module": "git",
+        "label": "Git",
+        "stream": "2.39.1",
+        "releaseMonth": "2023-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/5/rows/4"
+      },
+      {
+        "osMajor": "9",
+        "kind": "rolling",
+        "module": "go",
+        "label": "Go",
+        "stream": "1.26.7",
+        "releaseMonth": "2023-05",
+        "deadlineMonth": null,
+        "notes": [
+          "Cell text \"Sep 2026\" differs from data-order 2023-05."
+        ],
+        "pointer": "/tables/5/rows/5"
+      },
+      {
+        "osMajor": "9",
+        "kind": "rolling",
+        "module": "llvm",
+        "label": "LLVM",
+        "stream": "21.1.8",
+        "releaseMonth": "2023-05",
+        "deadlineMonth": null,
+        "notes": [
+          "Cell text \"May 2026\" differs from data-order 2023-05."
+        ],
+        "pointer": "/tables/5/rows/6"
+      },
+      {
+        "osMajor": "9",
+        "kind": "rolling",
+        "module": "gnu make (latest version)",
+        "label": "GNU Make (Latest Version)",
+        "stream": "4.4.1",
+        "releaseMonth": "2024-11",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/5/rows/7"
+      },
+      {
+        "osMajor": "9",
+        "kind": "rolling",
+        "module": "rust",
+        "label": "Rust",
+        "stream": "1.92.0",
+        "releaseMonth": "2023-05",
+        "deadlineMonth": null,
+        "notes": [
+          "Cell text \"Sep 2026\" differs from data-order 2023-05."
+        ],
+        "pointer": "/tables/5/rows/8"
+      },
+      {
+        "osMajor": "9",
+        "kind": "rolling",
+        "module": "thunderbird",
+        "label": "Thunderbird",
+        "stream": "102.9.0",
+        "releaseMonth": "2023-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/5/rows/9"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "authd",
+        "label": "authd 1.4.4",
+        "stream": "1.4.4",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": "2021-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/1"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "container-tools",
+        "label": "container-tools 1.0",
+        "stream": "1.0",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": "2021-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/2"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "container-tools",
+        "label": "container-tools 2.0",
+        "stream": "2.0",
+        "releaseMonth": "2020-05",
+        "deadlineMonth": "2022-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/3"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "container-tools",
+        "label": "container-tools 3.0",
+        "stream": "3.0",
+        "releaseMonth": "2021-05",
+        "deadlineMonth": "2023-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/4"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "container-tools",
+        "label": "container-tools 4.0",
+        "stream": "4.0",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": "2024-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/5"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": ".net",
+        "label": ".NET 2.1",
+        "stream": "2.1",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": "2021-08",
+        "notes": [],
+        "pointer": "/tables/6/rows/6"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": ".net",
+        "label": ".NET 10.0",
+        "stream": "10.0",
+        "releaseMonth": "2024-05",
+        "deadlineMonth": "2028-11",
+        "notes": [],
+        "pointer": "/tables/6/rows/7"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": ".net",
+        "label": ".NET 11.0",
+        "stream": "11.0",
+        "releaseMonth": "2024-05",
+        "deadlineMonth": "2028-11",
+        "notes": [],
+        "pointer": "/tables/6/rows/8"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": ".net",
+        "label": ".NET 3.0",
+        "stream": "3.0",
+        "releaseMonth": "2019-11",
+        "deadlineMonth": "2020-03",
+        "notes": [],
+        "pointer": "/tables/6/rows/9"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": ".net",
+        "label": ".NET 3.1",
+        "stream": "3.1",
+        "releaseMonth": "2020-02",
+        "deadlineMonth": "2022-12",
+        "notes": [],
+        "pointer": "/tables/6/rows/10"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": ".net",
+        "label": ".NET 5.0",
+        "stream": "5.0",
+        "releaseMonth": "2020-11",
+        "deadlineMonth": "2022-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/11"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": ".net",
+        "label": ".NET 6.0",
+        "stream": "6.0",
+        "releaseMonth": "2021-11",
+        "deadlineMonth": "2024-11",
+        "notes": [],
+        "pointer": "/tables/6/rows/12"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": ".net",
+        "label": ".NET 7.0",
+        "stream": "7.0",
+        "releaseMonth": "2022-11",
+        "deadlineMonth": "2024-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/13"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": ".net",
+        "label": ".NET 8.0",
+        "stream": "8.0",
+        "releaseMonth": "2023-11",
+        "deadlineMonth": "2026-11",
+        "notes": [],
+        "pointer": "/tables/6/rows/14"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": ".net",
+        "label": ".NET 9.0",
+        "stream": "9.0",
+        "releaseMonth": "2024-05",
+        "deadlineMonth": "2026-11",
+        "notes": [],
+        "pointer": "/tables/6/rows/15"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "gcc-toolset",
+        "label": "gcc-toolset 10",
+        "stream": "10",
+        "releaseMonth": "2020-11",
+        "deadlineMonth": "2022-11",
+        "notes": [],
+        "pointer": "/tables/6/rows/16"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "gcc-toolset",
+        "label": "gcc-toolset 11",
+        "stream": "11",
+        "releaseMonth": "2021-11",
+        "deadlineMonth": "2023-11",
+        "notes": [],
+        "pointer": "/tables/6/rows/17"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "gcc-toolset",
+        "label": "gcc-toolset 12",
+        "stream": "12",
+        "releaseMonth": "2022-11",
+        "deadlineMonth": "2024-11",
+        "notes": [],
+        "pointer": "/tables/6/rows/18"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "gcc-toolset",
+        "label": "gcc-toolset 13",
+        "stream": "13",
+        "releaseMonth": "2023-11",
+        "deadlineMonth": "2025-11",
+        "notes": [],
+        "pointer": "/tables/6/rows/19"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "gcc-toolset",
+        "label": "gcc-toolset 14",
+        "stream": "14",
+        "releaseMonth": "2024-05",
+        "deadlineMonth": "2026-11",
+        "notes": [],
+        "pointer": "/tables/6/rows/20"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "gcc-toolset",
+        "label": "gcc-toolset 15",
+        "stream": "15",
+        "releaseMonth": "2025-11",
+        "deadlineMonth": "2029-11",
+        "notes": [],
+        "pointer": "/tables/6/rows/21"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "gcc-toolset",
+        "label": "gcc-toolset 16",
+        "stream": "16",
+        "releaseMonth": "2026-11",
+        "deadlineMonth": "2028-11",
+        "notes": [],
+        "pointer": "/tables/6/rows/22"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "gcc-toolset",
+        "label": "gcc-toolset 9",
+        "stream": "9",
+        "releaseMonth": "2019-11",
+        "deadlineMonth": "2021-11",
+        "notes": [],
+        "pointer": "/tables/6/rows/23"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "openjdk",
+        "label": "OpenJDK 8",
+        "stream": "8",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": "2026-11",
+        "notes": [],
+        "pointer": "/tables/6/rows/24"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "openjdk",
+        "label": "OpenJDK 11",
+        "stream": "11",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": "2024-10",
+        "notes": [],
+        "pointer": "/tables/6/rows/25"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "openjdk",
+        "label": "OpenJDK 17",
+        "stream": "17",
+        "releaseMonth": "2021-11",
+        "deadlineMonth": "2027-12",
+        "notes": [],
+        "pointer": "/tables/6/rows/26"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "openjdk",
+        "label": "OpenJDK 21",
+        "stream": "21",
+        "releaseMonth": "2023-11",
+        "deadlineMonth": "2029-12",
+        "notes": [],
+        "pointer": "/tables/6/rows/27"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "mailman",
+        "label": "Mailman 2.1",
+        "stream": "2.1",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": "2024-06",
+        "notes": [],
+        "pointer": "/tables/6/rows/28"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "mariadb",
+        "label": "MariaDB 10.11",
+        "stream": "10.11",
+        "releaseMonth": "2024-05",
+        "deadlineMonth": "2028-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/29"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "mariadb",
+        "label": "MariaDB 10.5",
+        "stream": "10.5",
+        "releaseMonth": "2021-05",
+        "deadlineMonth": "2026-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/30"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "maven",
+        "label": "Maven 3.5",
+        "stream": "3.5",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": "2022-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/31"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "maven",
+        "label": "Maven 3.6",
+        "stream": "3.6",
+        "releaseMonth": "2020-05",
+        "deadlineMonth": "2023-04",
+        "notes": [],
+        "pointer": "/tables/6/rows/32"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "mercurial",
+        "label": "Mercurial 4.8",
+        "stream": "4.8",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": "2022-11",
+        "notes": [],
+        "pointer": "/tables/6/rows/33"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "mercurial",
+        "label": "Mercurial 6.2",
+        "stream": "6.2",
+        "releaseMonth": "2022-11",
+        "deadlineMonth": "2025-11",
+        "notes": [],
+        "pointer": "/tables/6/rows/34"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "mysql",
+        "label": "MySQL 8.0",
+        "stream": "8.0",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": "2026-04",
+        "notes": [],
+        "pointer": "/tables/6/rows/35"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "nginx",
+        "label": "NGINX 1.14",
+        "stream": "1.14",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": "2021-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/36"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "nginx",
+        "label": "NGINX 1.16",
+        "stream": "1.16",
+        "releaseMonth": "2019-11",
+        "deadlineMonth": "2021-10",
+        "notes": [],
+        "pointer": "/tables/6/rows/37"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "nginx",
+        "label": "NGINX 1.18",
+        "stream": "1.18",
+        "releaseMonth": "2020-11",
+        "deadlineMonth": "2022-11",
+        "notes": [],
+        "pointer": "/tables/6/rows/38"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "nginx",
+        "label": "NGINX 1.20",
+        "stream": "1.20",
+        "releaseMonth": "2021-11",
+        "deadlineMonth": "2023-11",
+        "notes": [],
+        "pointer": "/tables/6/rows/39"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "nginx",
+        "label": "NGINX 1.22",
+        "stream": "1.22",
+        "releaseMonth": "2023-05",
+        "deadlineMonth": "2025-11",
+        "notes": [],
+        "pointer": "/tables/6/rows/40"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "nginx",
+        "label": "NGINX 1.24",
+        "stream": "1.24",
+        "releaseMonth": "2024-05",
+        "deadlineMonth": "2029-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/41"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "node.js",
+        "label": "Node.js 10",
+        "stream": "10",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": "2021-04",
+        "notes": [],
+        "pointer": "/tables/6/rows/42"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "node.js",
+        "label": "Node.js 12",
+        "stream": "12",
+        "releaseMonth": "2019-11",
+        "deadlineMonth": "2022-04",
+        "notes": [],
+        "pointer": "/tables/6/rows/43"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "node.js",
+        "label": "Node.js 14",
+        "stream": "14",
+        "releaseMonth": "2020-11",
+        "deadlineMonth": "2023-04",
+        "notes": [],
+        "pointer": "/tables/6/rows/44"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "node.js",
+        "label": "Node.js 16",
+        "stream": "16",
+        "releaseMonth": "2021-11",
+        "deadlineMonth": "2024-04",
+        "notes": [],
+        "pointer": "/tables/6/rows/45"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "node.js",
+        "label": "Node.js 18",
+        "stream": "18",
+        "releaseMonth": "2022-11",
+        "deadlineMonth": "2025-04",
+        "notes": [],
+        "pointer": "/tables/6/rows/46"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "node.js",
+        "label": "Node.js 20",
+        "stream": "20",
+        "releaseMonth": "2023-11",
+        "deadlineMonth": "2026-04",
+        "notes": [],
+        "pointer": "/tables/6/rows/47"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "node.js",
+        "label": "Node.js 22",
+        "stream": "22",
+        "releaseMonth": "2025-01",
+        "deadlineMonth": "2027-04",
+        "notes": [],
+        "pointer": "/tables/6/rows/48"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "node.js",
+        "label": "Node.js 24",
+        "stream": "24",
+        "releaseMonth": "2025-11",
+        "deadlineMonth": "2028-04",
+        "notes": [],
+        "pointer": "/tables/6/rows/49"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "node.js",
+        "label": "Node.js 26",
+        "stream": "26",
+        "releaseMonth": "2026-11",
+        "deadlineMonth": "2029-04",
+        "notes": [],
+        "pointer": "/tables/6/rows/50"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "perl",
+        "label": "Perl 5.24",
+        "stream": "5.24",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": "2021-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/51"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "perl",
+        "label": "Perl 5.30",
+        "stream": "5.30",
+        "releaseMonth": "2020-11",
+        "deadlineMonth": "2023-11",
+        "notes": [],
+        "pointer": "/tables/6/rows/52"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "php",
+        "label": "PHP 7.2",
+        "stream": "7.2",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": "2021-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/53"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "php",
+        "label": "PHP 7.3",
+        "stream": "7.3",
+        "releaseMonth": "2019-11",
+        "deadlineMonth": "2021-11",
+        "notes": [],
+        "pointer": "/tables/6/rows/54"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "php",
+        "label": "PHP 8.0",
+        "stream": "8.0",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": "2024-11",
+        "notes": [],
+        "pointer": "/tables/6/rows/55"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "php",
+        "label": "PHP 8.2",
+        "stream": "8.2",
+        "releaseMonth": "2024-05",
+        "deadlineMonth": "2029-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/56"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "postgresql",
+        "label": "PostgreSQL 10",
+        "stream": "10",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": "2024-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/57"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "postgresql",
+        "label": "PostgreSQL 13",
+        "stream": "13",
+        "releaseMonth": "2021-05",
+        "deadlineMonth": "2026-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/58"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "postgresql",
+        "label": "PostgreSQL 15",
+        "stream": "15",
+        "releaseMonth": "2023-05",
+        "deadlineMonth": "2028-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/59"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "postgresql",
+        "label": "PostgreSQL 16",
+        "stream": "16",
+        "releaseMonth": "2024-05",
+        "deadlineMonth": "2029-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/60"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "postgresql",
+        "label": "PostgreSQL 9.6",
+        "stream": "9.6",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": "2021-11",
+        "notes": [],
+        "pointer": "/tables/6/rows/61"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "python",
+        "label": "Python 2.7",
+        "stream": "2.7",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": "2024-06",
+        "notes": [],
+        "pointer": "/tables/6/rows/62"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "python",
+        "label": "Python 3.11",
+        "stream": "3.11",
+        "releaseMonth": "2023-05",
+        "deadlineMonth": "2026-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/63"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "python",
+        "label": "Python 3.8",
+        "stream": "3.8",
+        "releaseMonth": "2020-05",
+        "deadlineMonth": "2023-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/64"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "python",
+        "label": "Python 3.9",
+        "stream": "3.9",
+        "releaseMonth": "2021-05",
+        "deadlineMonth": "2025-11",
+        "notes": [],
+        "pointer": "/tables/6/rows/65"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "redis",
+        "label": "Redis 5",
+        "stream": "5",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": "2022-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/66"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "ruby",
+        "label": "Ruby 2.6",
+        "stream": "2.6",
+        "releaseMonth": "2019-11",
+        "deadlineMonth": "2022-03",
+        "notes": [],
+        "pointer": "/tables/6/rows/67"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "ruby",
+        "label": "Ruby 2.7",
+        "stream": "2.7",
+        "releaseMonth": "2020-11",
+        "deadlineMonth": "2023-03",
+        "notes": [],
+        "pointer": "/tables/6/rows/68"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "ruby",
+        "label": "Ruby 3.0",
+        "stream": "3.0",
+        "releaseMonth": "2021-11",
+        "deadlineMonth": "2024-03",
+        "notes": [],
+        "pointer": "/tables/6/rows/69"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "ruby",
+        "label": "Ruby 3.1",
+        "stream": "3.1",
+        "releaseMonth": "2022-11",
+        "deadlineMonth": "2025-03",
+        "notes": [],
+        "pointer": "/tables/6/rows/70"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "ruby",
+        "label": "Ruby 3.3",
+        "stream": "3.3",
+        "releaseMonth": "2024-05",
+        "deadlineMonth": "2027-03",
+        "notes": [],
+        "pointer": "/tables/6/rows/71"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "scala",
+        "label": "Scala 2.10",
+        "stream": "2.10",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": "2023-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/72"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "apache subversion",
+        "label": "Apache Subversion 1.14",
+        "stream": "1.14",
+        "releaseMonth": "2021-05",
+        "deadlineMonth": "2024-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/73"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "swig",
+        "label": "SWIG 3",
+        "stream": "3",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": "2022-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/74"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "swig",
+        "label": "SWIG 4",
+        "stream": "4",
+        "releaseMonth": "2021-05",
+        "deadlineMonth": "2024-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/75"
+      },
+      {
+        "osMajor": "8",
+        "kind": "short-lived",
+        "module": "swig",
+        "label": "SWIG 4.1",
+        "stream": "4.1",
+        "releaseMonth": "2023-05",
+        "deadlineMonth": "2027-05",
+        "notes": [],
+        "pointer": "/tables/6/rows/76"
+      },
+      {
+        "osMajor": "8",
+        "kind": "full-life",
+        "module": "ansible core",
+        "label": "Ansible Core 2.16",
+        "stream": "2.16",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/7/rows/1"
+      },
+      {
+        "osMajor": "8",
+        "kind": "full-life",
+        "module": "apache ant",
+        "label": "Apache Ant 1.1",
+        "stream": "1.1",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/7/rows/2"
+      },
+      {
+        "osMajor": "8",
+        "kind": "full-life",
+        "module": "freeradius",
+        "label": "FreeRADIUS 3.0",
+        "stream": "3.0",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/7/rows/3"
+      },
+      {
+        "osMajor": "8",
+        "kind": "full-life",
+        "module": "git",
+        "label": "Git 2",
+        "stream": "2",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/7/rows/4"
+      },
+      {
+        "osMajor": "8",
+        "kind": "full-life",
+        "module": "apache httpd",
+        "label": "Apache httpd 2.4",
+        "stream": "2.4",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/7/rows/5"
+      },
+      {
+        "osMajor": "8",
+        "kind": "full-life",
+        "module": "identity management dl1",
+        "label": "Identity Management DL1",
+        "stream": null,
+        "releaseMonth": "2019-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/7/rows/6"
+      },
+      {
+        "osMajor": "8",
+        "kind": "full-life",
+        "module": "identity management client",
+        "label": "Identity Management Client",
+        "stream": null,
+        "releaseMonth": "2019-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/7/rows/7"
+      },
+      {
+        "osMajor": "8",
+        "kind": "full-life",
+        "module": "mariadb",
+        "label": "MariaDB 10.3",
+        "stream": "10.3",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/7/rows/8"
+      },
+      {
+        "osMajor": "8",
+        "kind": "full-life",
+        "module": "maven",
+        "label": "Maven 3.8",
+        "stream": "3.8",
+        "releaseMonth": "2022-11",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/7/rows/9"
+      },
+      {
+        "osMajor": "8",
+        "kind": "full-life",
+        "module": "mod_auth_openidc for apache",
+        "label": "mod_auth_openidc for Apache",
+        "stream": null,
+        "releaseMonth": "2019-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/7/rows/10"
+      },
+      {
+        "osMajor": "8",
+        "kind": "full-life",
+        "module": "mysql",
+        "label": "MySQL 8.4",
+        "stream": "8.4",
+        "releaseMonth": "2024-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/7/rows/11"
+      },
+      {
+        "osMajor": "8",
+        "kind": "full-life",
+        "module": "osinfo-db",
+        "label": "osinfo-db",
+        "stream": null,
+        "releaseMonth": "2019-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/7/rows/12"
+      },
+      {
+        "osMajor": "8",
+        "kind": "full-life",
+        "module": "perl",
+        "label": "Perl 5.26",
+        "stream": "5.26",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/7/rows/13"
+      },
+      {
+        "osMajor": "8",
+        "kind": "full-life",
+        "module": "perl",
+        "label": "Perl 5.32",
+        "stream": "5.32",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/7/rows/14"
+      },
+      {
+        "osMajor": "8",
+        "kind": "full-life",
+        "module": "php",
+        "label": "PHP 7.4",
+        "stream": "7.4",
+        "releaseMonth": "2020-11",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/7/rows/15"
+      },
+      {
+        "osMajor": "8",
+        "kind": "full-life",
+        "module": "postgresql",
+        "label": "PostgreSQL 12",
+        "stream": "12",
+        "releaseMonth": "2020-02",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/7/rows/16"
+      },
+      {
+        "osMajor": "8",
+        "kind": "full-life",
+        "module": "python",
+        "label": "Python 3.12",
+        "stream": "3.12",
+        "releaseMonth": "2024-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/7/rows/17"
+      },
+      {
+        "osMajor": "8",
+        "kind": "full-life",
+        "module": "python",
+        "label": "Python 3.6",
+        "stream": "3.6",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/7/rows/18"
+      },
+      {
+        "osMajor": "8",
+        "kind": "full-life",
+        "module": "redis",
+        "label": "Redis 6",
+        "stream": "6",
+        "releaseMonth": "2021-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/7/rows/19"
+      },
+      {
+        "osMajor": "8",
+        "kind": "full-life",
+        "module": "ruby",
+        "label": "Ruby 2.5",
+        "stream": "2.5",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/7/rows/20"
+      },
+      {
+        "osMajor": "8",
+        "kind": "full-life",
+        "module": "squid",
+        "label": "Squid 4",
+        "stream": "4",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/7/rows/21"
+      },
+      {
+        "osMajor": "8",
+        "kind": "full-life",
+        "module": "apache subversion",
+        "label": "Apache Subversion 1.10",
+        "stream": "1.10",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/7/rows/22"
+      },
+      {
+        "osMajor": "8",
+        "kind": "full-life",
+        "module": "varnish",
+        "label": "Varnish 6",
+        "stream": "6",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/7/rows/23"
+      },
+      {
+        "osMajor": "8",
+        "kind": "full-life",
+        "module": "virt rhel",
+        "label": "virt rhel",
+        "stream": null,
+        "releaseMonth": "2019-05",
+        "deadlineMonth": null,
+        "notes": [],
+        "pointer": "/tables/7/rows/24"
+      },
+      {
+        "osMajor": "8",
+        "kind": "rolling",
+        "module": "container-tools",
+        "label": "container-tools",
+        "stream": "rhel8",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": null,
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/8/rows/1"
+      },
+      {
+        "osMajor": "8",
+        "kind": "rolling",
+        "module": "go",
+        "label": "Go",
+        "stream": "1.26.7",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": null,
+        "notes": [
+          "Cell text \"Aug 2026\" differs from data-order 2019-05.",
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/8/rows/2"
+      },
+      {
+        "osMajor": "8",
+        "kind": "rolling",
+        "module": "java mission control",
+        "label": "Java Mission Control",
+        "stream": "8.0.1",
+        "releaseMonth": "2020-02",
+        "deadlineMonth": null,
+        "notes": [
+          "Cell text \"Nov 2021\" differs from data-order 2020-02.",
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/8/rows/3"
+      },
+      {
+        "osMajor": "8",
+        "kind": "rolling",
+        "module": "llvm",
+        "label": "LLVM",
+        "stream": "21.1.8",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": null,
+        "notes": [
+          "Cell text \"May 2026\" differs from data-order 2019-05.",
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/8/rows/4"
+      },
+      {
+        "osMajor": "8",
+        "kind": "rolling",
+        "module": "gnu make (latest version)",
+        "label": "GNU Make (Latest Version)",
+        "stream": "rhel8",
+        "releaseMonth": "2022-11",
+        "deadlineMonth": null,
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/8/rows/5"
+      },
+      {
+        "osMajor": "8",
+        "kind": "rolling",
+        "module": "rust",
+        "label": "Rust",
+        "stream": "1.92.0",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": null,
+        "notes": [
+          "Cell text \"May 2026\" differs from data-order 2019-05.",
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/8/rows/6"
+      },
+      {
+        "osMajor": "8",
+        "kind": "dependent",
+        "module": "389-ds",
+        "label": "389-ds 1.4",
+        "stream": "1.4",
+        "releaseMonth": null,
+        "deadlineMonth": null,
+        "notes": [
+          "Dependent Application Streams are only supported as used by the depending Application Streams and not standalone."
+        ],
+        "pointer": "/tables/9/rows/1"
+      },
+      {
+        "osMajor": "8",
+        "kind": "dependent",
+        "module": "pki-core",
+        "label": "pki-core",
+        "stream": null,
+        "releaseMonth": null,
+        "deadlineMonth": null,
+        "notes": [
+          "Dependent Application Streams are only supported as used by the depending Application Streams and not standalone."
+        ],
+        "pointer": "/tables/9/rows/2"
+      },
+      {
+        "osMajor": "8",
+        "kind": "dependent",
+        "module": "pki-deps",
+        "label": "pki-deps",
+        "stream": null,
+        "releaseMonth": null,
+        "deadlineMonth": null,
+        "notes": [
+          "Dependent Application Streams are only supported as used by the depending Application Streams and not standalone."
+        ],
+        "pointer": "/tables/9/rows/3"
+      }
+    ],
+    "notes": []
+  },
+  "historical": {
+    "source": "retired-rolling",
+    "url": "https://access.redhat.com/support/policy/updates/rhel-app-retired-rolling-streams",
+    "accessedAt": "2026-12-22",
+    "sha256": "6802ba0f401b8feb5069cf5c03d684a23dc301b150cedf857f789ce9db0c72c6",
+    "pointer": "/tables",
+    "complete": true,
+    "rows": [
+      {
+        "osMajor": "9",
+        "kind": "retired-rolling",
+        "module": "llvm",
+        "label": "LLVM",
+        "stream": "13.0.1",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": "2022-11",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/0/rows/1"
+      },
+      {
+        "osMajor": "9",
+        "kind": "retired-rolling",
+        "module": "go",
+        "label": "Go",
+        "stream": "1.17.7",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": "2022-06",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/0/rows/2"
+      },
+      {
+        "osMajor": "9",
+        "kind": "retired-rolling",
+        "module": "go",
+        "label": "Go",
+        "stream": "1.17.12",
+        "releaseMonth": "2022-06",
+        "deadlineMonth": "2022-11",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/0/rows/3"
+      },
+      {
+        "osMajor": "9",
+        "kind": "retired-rolling",
+        "module": "go",
+        "label": "Go",
+        "stream": "1.18.4",
+        "releaseMonth": "2022-11",
+        "deadlineMonth": "2023-01",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/0/rows/4"
+      },
+      {
+        "osMajor": "9",
+        "kind": "retired-rolling",
+        "module": "rust",
+        "label": "Rust",
+        "stream": "1.58.1",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": "2022-11",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/0/rows/5"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "llvm",
+        "label": "LLVM",
+        "stream": "7.0.1",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": "2019-11",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/1"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "llvm",
+        "label": "LLVM",
+        "stream": "8.0.1",
+        "releaseMonth": "2019-11",
+        "deadlineMonth": "2020-05",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/2"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "llvm",
+        "label": "LLVM",
+        "stream": "9.0.1",
+        "releaseMonth": "2020-05",
+        "deadlineMonth": "2020-11",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/3"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "llvm",
+        "label": "LLVM",
+        "stream": "10.0.1",
+        "releaseMonth": "2020-11",
+        "deadlineMonth": "2021-05",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/4"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "llvm",
+        "label": "LLVM",
+        "stream": "11.0.0",
+        "releaseMonth": "2021-05",
+        "deadlineMonth": "2021-11",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/5"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "llvm",
+        "label": "LLVM",
+        "stream": "12.0.1",
+        "releaseMonth": "2021-11",
+        "deadlineMonth": "2022-05",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/6"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "llvm",
+        "label": "LLVM",
+        "stream": "13.0.1",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": "2022-11",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/7"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "go",
+        "label": "Go",
+        "stream": "1.11.5",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": "2019-07",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/8"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "go",
+        "label": "Go",
+        "stream": "1.11.6",
+        "releaseMonth": "2019-07",
+        "deadlineMonth": "2020-09",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/9"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "go",
+        "label": "Go",
+        "stream": "1.11.13",
+        "releaseMonth": "2019-09",
+        "deadlineMonth": "2020-11",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/10"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "go",
+        "label": "Go",
+        "stream": "1.12.8",
+        "releaseMonth": "2019-11",
+        "deadlineMonth": "2020-02",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/11"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "go",
+        "label": "Go",
+        "stream": "1.12.12",
+        "releaseMonth": "2019-02",
+        "deadlineMonth": "2020-05",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/12"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "go",
+        "label": "Go",
+        "stream": "1.13.4",
+        "releaseMonth": "2020-05",
+        "deadlineMonth": "2020-09",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/13"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "go",
+        "label": "Go",
+        "stream": "1.13.15",
+        "releaseMonth": "2020-09",
+        "deadlineMonth": "2020-11",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/14"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "go",
+        "label": "Go",
+        "stream": "1.14.7",
+        "releaseMonth": "2020-11",
+        "deadlineMonth": "2020-12",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/15"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "go",
+        "label": "Go",
+        "stream": "1.14.12",
+        "releaseMonth": "2020-12",
+        "deadlineMonth": "2021-05",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/16"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "go",
+        "label": "Go",
+        "stream": "1.15.7",
+        "releaseMonth": "2021-05",
+        "deadlineMonth": "2021-06",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/17"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "go",
+        "label": "Go",
+        "stream": "1.15.13",
+        "releaseMonth": "2021-06",
+        "deadlineMonth": "2021-08",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/18"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "go",
+        "label": "Go",
+        "stream": "1.15.14",
+        "releaseMonth": "2021-08",
+        "deadlineMonth": "2021-11",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/19"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "go",
+        "label": "Go",
+        "stream": "1.16.7",
+        "releaseMonth": "2021-11",
+        "deadlineMonth": "2021-12",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/20"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "go",
+        "label": "Go",
+        "stream": "1.16.12",
+        "releaseMonth": "2021-12",
+        "deadlineMonth": "2022-05",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/21"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "go",
+        "label": "Go",
+        "stream": "1.17.7",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": "2022-06",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/22"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "go",
+        "label": "Go",
+        "stream": "1.17.10",
+        "releaseMonth": "2022-06",
+        "deadlineMonth": "2022-08",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/23"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "go",
+        "label": "Go",
+        "stream": "1.17.12",
+        "releaseMonth": "2022-08",
+        "deadlineMonth": "2022-11",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/24"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "go",
+        "label": "Go",
+        "stream": "1.18.4",
+        "releaseMonth": "2022-11",
+        "deadlineMonth": "2023-01",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/25"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "rust",
+        "label": "Rust",
+        "stream": "1.31.0",
+        "releaseMonth": "2019-05",
+        "deadlineMonth": "2019-07",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/26"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "rust",
+        "label": "Rust",
+        "stream": "1.35.0",
+        "releaseMonth": "2019-07",
+        "deadlineMonth": "2019-11",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/27"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "rust",
+        "label": "Rust",
+        "stream": "1.37.0",
+        "releaseMonth": "2019-11",
+        "deadlineMonth": "2020-02",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/28"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "rust",
+        "label": "Rust",
+        "stream": "1.39.0",
+        "releaseMonth": "2019-02",
+        "deadlineMonth": "2020-05",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/29"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "rust",
+        "label": "Rust",
+        "stream": "1.41.1",
+        "releaseMonth": "2020-05",
+        "deadlineMonth": "2020-07",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/30"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "rust",
+        "label": "Rust",
+        "stream": "1.43.1",
+        "releaseMonth": "2020-07",
+        "deadlineMonth": "2020-11",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/31"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "rust",
+        "label": "Rust",
+        "stream": "1.45.2",
+        "releaseMonth": "2020-11",
+        "deadlineMonth": "2021-02",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/32"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "rust",
+        "label": "Rust",
+        "stream": "1.47.0",
+        "releaseMonth": "2021-02",
+        "deadlineMonth": "2021-05",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/33"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "rust",
+        "label": "Rust",
+        "stream": "1.49.0",
+        "releaseMonth": "2021-05",
+        "deadlineMonth": "2021-08",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/34"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "rust",
+        "label": "Rust",
+        "stream": "1.52.1",
+        "releaseMonth": "2021-08",
+        "deadlineMonth": "2021-11",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/35"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "rust",
+        "label": "Rust",
+        "stream": "1.54.0",
+        "releaseMonth": "2021-11",
+        "deadlineMonth": "2022-05",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/36"
+      },
+      {
+        "osMajor": "8",
+        "kind": "retired-rolling",
+        "module": "rust",
+        "label": "Rust",
+        "stream": "1.58.1",
+        "releaseMonth": "2022-05",
+        "deadlineMonth": "2022-11",
+        "notes": [
+          "The above-mentioned tools are available for the following architectures: AMD and Intel 64-bit architectures, the 64-bit ARM architecture, IBM Power Systems, Little Endian, and 64-bit IBM Z."
+        ],
+        "pointer": "/tables/1/rows/37"
+      }
+    ],
+    "notes": []
+  },
+  "constraints": {
+    "source": "lifecycle",
+    "url": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
+    "accessedAt": "2026-12-22",
+    "sha256": "a2f9488f87705231b9c64eaca04543dac60ac2b552c334299f43a68f32346edc",
+    "pointer": "/data",
+    "complete": true,
+    "platforms": [
+      {
+        "osMajor": "8",
+        "ga": "2019-05-07",
+        "maintenanceEnd": "2029-05-31"
+      },
+      {
+        "osMajor": "9",
+        "ga": "2022-05-18",
+        "maintenanceEnd": "2032-05-31"
+      },
+      {
+        "osMajor": "10",
+        "ga": "2025-05-20",
+        "maintenanceEnd": "2035-05-31"
+      }
+    ],
+    "aliases": [
+      {
+        "key": "rhel10/php/8.4",
+        "purl": "pkg:rpm/redhat/php8.4",
+        "aliasSource": {
+          "title": "Installing the PHP scripting language (Red Hat Enterprise Linux 10)",
+          "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/develop-installing_the_php_scripting_language",
+          "accessedAt": "2026-12-22"
+        }
+      },
+      {
+        "key": "rhel9/postgresql/13",
+        "purl": "pkg:rpm/redhat/postgresql-server",
+        "aliasSource": {
+          "title": "Configuring and using database servers: Using PostgreSQL (Red Hat Enterprise Linux 9)",
+          "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/9/html/configuring_and_using_database_servers/using-postgresql_configuring-and-using-database-servers",
+          "accessedAt": "2026-12-22"
+        }
+      },
+      {
+        "key": "rhel10/postgresql/16",
+        "purl": "pkg:rpm/redhat/postgresql-server",
+        "aliasSource": {
+          "title": "Configuring and using database servers: Using PostgreSQL (Red Hat Enterprise Linux 10)",
+          "url": "https://docs.redhat.com/en/documentation/red_hat_enterprise_linux/10/html/configuring_and_using_database_servers/using-postgresql",
+          "accessedAt": "2026-12-22"
+        }
+      },
+      {
+        "key": "rhel9/go/1.26.7",
+        "purl": "pkg:rpm/redhat/go-toolset",
+        "aliasSource": {
+          "title": "Using Go Toolset (Red Hat Developer Tools)",
+          "url": "https://docs.redhat.com/en/documentation/red_hat_developer_tools/1/html/using_go_1.24_toolset/assembly_go-toolset_using-go-toolset",
+          "accessedAt": "2026-12-22"
+        }
+      },
+      {
+        "key": "rhel10/go/1.26.7",
+        "purl": "pkg:rpm/redhat/go-toolset",
+        "aliasSource": {
+          "title": "Using Go Toolset (Red Hat Developer Tools)",
+          "url": "https://docs.redhat.com/en/documentation/red_hat_developer_tools/1/html/using_go_1.24_toolset/assembly_go-toolset_using-go-toolset",
+          "accessedAt": "2026-12-22"
+        }
+      },
+      {
+        "key": "rhel9/go/1.17.12",
+        "purl": "pkg:rpm/redhat/go-toolset",
+        "aliasSource": {
+          "title": "Using Go Toolset (Red Hat Developer Tools)",
+          "url": "https://docs.redhat.com/en/documentation/red_hat_developer_tools/1/html/using_go_1.24_toolset/assembly_go-toolset_using-go-toolset",
+          "accessedAt": "2026-12-22"
+        }
+      }
+    ],
+    "unresolved": [
+      {
+        "key": "rhel8/dotnet/8.0",
+        "reason": "The .NET Application Stream ships multiple SDK and runtime RPMs; the lifecycle table names no single canonical package, so no package alias is applied."
+      },
+      {
+        "key": "rhel8/389-ds/1.4",
+        "reason": "Dependent Application Stream: Red Hat supports it only as used by depending Application Streams and not standalone."
+      }
+    ]
+  }
+}

@@ -4,6 +4,7 @@ import { extract, tableLabels } from "../vendor-drift/extract.js";
 import { pageText } from "../vendor-drift/content.js";
 import type { Selector } from "../vendor-drift/locator.js";
 import { isoDate } from "./canonical.js";
+import { decodeEntities } from "./html.js";
 import type { DraftRule, Importer } from "./types.js";
 import { vendorLineRule } from "./vendor-lines.js";
 
@@ -20,6 +21,45 @@ type Page = {
 export const vendorPages: Page[] = JSON.parse(
   await readFile(new URL("../../../tools/importers/vendor-pages.json", import.meta.url), "utf8"),
 );
+
+export interface VendorTableCell {
+  text: string;
+  dataOrder?: string;
+}
+
+export interface VendorTable {
+  headings: string[];
+  rows: VendorTableCell[][];
+}
+
+function cellText(html: string): string {
+  return decodeEntities(html.replace(/<br\s*\/?>/giu, " ").replace(/<[^>]+>/gu, " "))
+    .replace(/\s+/gu, " ")
+    .trim();
+}
+
+/** Read HTML tables with their cell text, sortable `data-order` values and enclosing headings. */
+export function vendorTables(html: string): VendorTable[] {
+  const tables: VendorTable[] = [];
+  const headings: { level: number; text: string }[] = [];
+  const pattern = /<h([1-6])\b[^>]*>([\s\S]*?)<\/h\1\s*>|<table\b[^>]*>([\s\S]*?)<\/table\s*>/giu;
+  for (const match of html.matchAll(pattern)) {
+    if (match[1] !== undefined) {
+      const level = Number(match[1]);
+      while (headings.length && headings[headings.length - 1]!.level >= level) headings.pop();
+      headings.push({ level, text: cellText(match[2] ?? "") });
+      continue;
+    }
+    const rows = [...(match[3] ?? "").matchAll(/<tr\b[^>]*>([\s\S]*?)(?:<\/tr\s*>|(?=<tr\b))/giu)].map((row) =>
+      [...row[1]!.matchAll(/<t([dh])\b([^>]*)>([\s\S]*?)<\/t\1\s*>/giu)].map((cell) => {
+        const order = /\bdata-order\s*=\s*["']([^"']*)["']/iu.exec(cell[2] ?? "")?.[1];
+        return { text: cellText(cell[3] ?? ""), ...(order !== undefined ? { dataOrder: order } : {}) };
+      }),
+    );
+    if (rows.length) tables.push({ headings: headings.map(({ text }) => text), rows });
+  }
+  return tables;
+}
 
 export function vendorPageDrafts(page: Page, body: string, today: string) {
   const notes: string[] = [];

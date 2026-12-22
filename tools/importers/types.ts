@@ -1,6 +1,7 @@
 import type { ImageVariantTable } from "../../src/image-variants.js";
 import type { CompatibilityTable } from "../../src/compat.js";
 import type { RegistryV2Rule } from "../../src/registry.js";
+import type { SupportContextData } from "../../src/support-context.js";
 import type { DeclaredIndexEntry } from "./declared-index.js";
 
 /** Origin marker required by the shared rule schema until the gates assign a reviewer. */
@@ -44,6 +45,8 @@ export type DraftRule = Omit<RegistryV2Rule, "provenance">;
 export interface ImporterOutput {
   /** Complete v2 rules, not yet reviewed. */
   rules: DraftRule[];
+  /** Context-specific claims that supplement or replace ordinary rules. */
+  supportContext?: SupportContextData;
   /** What the importer skipped or could not decide, in a stable order, for the reviewer. */
   notes: string[];
   /** Validated declaration index entries awaiting promotion. */
@@ -105,6 +108,7 @@ export interface DraftRegistry {
   ecosystem: string;
   observedAt: string;
   rules: RegistryV2Rule[];
+  supportContext?: SupportContextData;
   notes: string[];
   declarationEntries?: DeclaredIndexEntry[];
   /** Projects read at a release commit that no longer publish a declaration. */

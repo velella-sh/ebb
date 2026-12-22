@@ -13,6 +13,8 @@ import { readNpmVersionDepthSelection } from "../../tools/importers/selection/np
 import { nugetVersionHistoryImporter } from "../../tools/importers/nuget-version-history.js";
 import { readNugetVersionHistorySelection } from "../../tools/importers/selection/nuget-version-history.js";
 import { pypiYankedImporter } from "../../tools/importers/pypi-yanked.js";
+import { rhelAppstreamsImporter } from "../../tools/importers/rhel-appstreams.js";
+import { readRhelAppstreamsSelection } from "../../tools/importers/selection/rhel-appstreams.js";
 import { readPypiYankedSelection } from "../../tools/importers/selection/pypi-yanked.js";
 import { pypiInactive } from "../../tools/importers/pypi-inactive.js";
 import { createRunnerImagesImporter } from "../../tools/importers/runner-images.js";
@@ -124,6 +126,10 @@ export async function replayFixture(registered: RegisteredImporter) {
     case "pypi-yanked":
       importer = pypiYankedImporter(await readPypiYankedSelection());
       path = `${recordings}/pypi-yanked/recording.json`;
+      break;
+    case "rhel-appstreams":
+      importer = rhelAppstreamsImporter(await readRhelAppstreamsSelection());
+      path = `${recordings}/rhel-appstreams/recording.json`;
       break;
     case "pypi-inactive":
       importer = pypiInactive(["bleach", "click-plugins", "requests"]);
