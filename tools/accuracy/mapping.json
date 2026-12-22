@@ -2,7 +2,9 @@
   "alpine-linux": {
     "purl": "pkg:apk/alpine/coreutils",
     "policy": "https://alpinelinux.org/releases.json",
-    "fields": { "eol": ["end-of-life", "scheduled-end-of-life"] },
+    "fields": {
+      "eol": ["end-of-life", "scheduled-end-of-life"]
+    },
     "packageVersions": {
       "3.21": "9.5-r2",
       "3.22": "9.7-r1",
@@ -254,7 +256,9 @@
   "debian": {
     "purl": "pkg:deb/debian/tar",
     "policy": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/debian.csv",
-    "fields": { "eol": ["end-of-life", "scheduled-end-of-life"] },
+    "fields": {
+      "eol": ["end-of-life", "scheduled-end-of-life"]
+    },
     "packageVersions": {
       "11": "1.34+dfsg-1+deb11u1",
       "12": "1.34+dfsg-1.2+deb12u1",
@@ -265,7 +269,9 @@
   "rhel": {
     "purl": "pkg:rpm/redhat/tar",
     "policy": "https://access.redhat.com/product-life-cycles/api/v1/products?name=Red%20Hat%20Enterprise%20Linux",
-    "fields": { "eol": ["end-of-support", "scheduled-end-of-life"] },
+    "fields": {
+      "eol": ["end-of-support", "scheduled-end-of-life"]
+    },
     "packageVersions": {
       "8": "1.30-5.el8_6.1",
       "9": "1.34-6.el9_1",
@@ -305,7 +311,9 @@
   "ubuntu": {
     "purl": "pkg:deb/ubuntu/tar",
     "policy": "https://salsa.debian.org/debian/distro-info-data/-/raw/main/ubuntu.csv",
-    "fields": { "eol": ["end-of-life", "scheduled-end-of-life"] },
+    "fields": {
+      "eol": ["end-of-life", "scheduled-end-of-life"]
+    },
     "packageVersions": {
       "22.04": "1.34+dfsg-1ubuntu0.1.22.04.7",
       "24.04": "1.35+dfsg-3ubuntu0.5",
@@ -324,5 +332,101 @@
     "policy": "https://zookeeper.apache.org/releases/",
     "fields": {},
     "reason": "Ebb tracks the official image; the upstream lifecycle labels are for project releases."
+  },
+  "unity": {
+    "purl": "pkg:chocolatey/unity",
+    "policy": null,
+    "fields": {},
+    "reason": "Equivalent upstream release-line deadlines have not been established."
+  },
+  "amazon-corretto": {
+    "purl": "pkg:docker/library/amazoncorretto",
+    "policy": null,
+    "fields": {},
+    "reason": "Equivalent upstream release-line deadlines have not been established."
+  },
+  "erlang": {
+    "purl": "pkg:github/erlang/otp",
+    "policy": null,
+    "fields": {},
+    "reason": "Equivalent upstream release-line deadlines have not been established."
+  },
+  "perl": {
+    "purl": "pkg:generic/perl",
+    "policy": null,
+    "fields": {},
+    "reason": "Equivalent upstream release-line deadlines have not been established."
+  },
+  "rust": {
+    "purl": "pkg:github/rust-lang/rust",
+    "policy": null,
+    "fields": {},
+    "reason": "Equivalent upstream release-line deadlines have not been established."
+  },
+  "bazel": {
+    "purl": "pkg:github/bazelbuild/bazel",
+    "policy": null,
+    "fields": {},
+    "reason": "Equivalent upstream release-line deadlines have not been established."
+  },
+  "godot": {
+    "purl": "pkg:github/godotengine/godot",
+    "policy": null,
+    "fields": {},
+    "reason": "Equivalent upstream release-line deadlines have not been established."
+  },
+  "gradle": {
+    "purl": "pkg:github/gradle/gradle",
+    "policy": null,
+    "fields": {},
+    "reason": "Equivalent upstream release-line deadlines have not been established."
+  },
+  "julia": {
+    "purl": "pkg:github/julialang/julia",
+    "policy": null,
+    "fields": {},
+    "reason": "Equivalent upstream release-line deadlines have not been established."
+  },
+  "magento": {
+    "purl": "pkg:github/magento/magento2",
+    "policy": null,
+    "fields": {},
+    "reason": "Equivalent upstream release-line deadlines have not been established."
+  },
+  "wordpress": {
+    "purl": "pkg:github/wordpress/wordpress-develop",
+    "policy": null,
+    "fields": {},
+    "reason": "Equivalent upstream release-line deadlines have not been established."
+  },
+  "apache-maven": {
+    "purl": "pkg:maven/org.apache.maven/maven",
+    "policy": null,
+    "fields": {},
+    "reason": "Equivalent upstream release-line deadlines have not been established."
+  },
+  "tomcat": {
+    "purl": "pkg:maven/org.apache.tomcat/tomcat",
+    "policy": null,
+    "fields": {},
+    "reason": "Equivalent upstream release-line deadlines have not been established."
+  },
+  "kotlin": {
+    "purl": "pkg:maven/org.jetbrains.kotlin/kotlin-stdlib",
+    "policy": null,
+    "fields": {},
+    "reason": "Equivalent upstream release-line deadlines have not been established."
+  },
+  "spring-framework": {
+    "purl": "pkg:maven/org.springframework/spring-core",
+    "policy": null,
+    "fields": {},
+    "reason": "Equivalent upstream release-line deadlines have not been established."
+  },
+  "angularjs": {
+    "purl": "pkg:npm/angular",
+    "policy": null,
+    "fields": {},
+    "reason": "Equivalent upstream release-line deadlines have not been established."
   }
 }
