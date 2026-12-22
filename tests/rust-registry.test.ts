@@ -4,7 +4,7 @@ import { join } from "node:path";
 import { test } from "node:test";
 
 import { validateRegistryV2 } from "../src/registry.js";
-import { versContains } from "../src/vers/index.js";
+import { parseVers, versContains } from "../src/vers/index.js";
 
 // Compiled to dist/tests/, two levels below the package root.
 const packageRoot = join(import.meta.dirname, "..", "..");
@@ -22,7 +22,7 @@ test("every Rust rule cites an authoritative source", async () => {
     );
     assert.ok(
       rule.sources.some((source) =>
-        /^https:\/\/(?:rustsec\.org\/advisories\/RUSTSEC-\d{4}-\d{4,}\.html|api\.osv\.dev\/v1\/vulns\/RUSTSEC-\d{4}-\d{4,}|www\.rust-lang\.org\/policies\/security)$/.test(
+        /^https:\/\/(?:rustsec\.org\/advisories\/RUSTSEC-\d{4}-\d{4,}\.html|api\.osv\.dev\/v1\/vulns\/RUSTSEC-\d{4}-\d{4,}|www\.rust-lang\.org\/policies\/security|index\.crates\.io\/)/.test(
           source.url,
         ),
       ),
@@ -64,6 +64,15 @@ test("the crate rules match any version of the crate and no other crate", async 
       purl,
     );
   for (const rule of crates) {
+    if (rule.event === "removed") {
+      assert.match(rule.id, /\.yanked$/u);
+      const range = parseVers(rule.vers);
+      assert.ok(
+        range.constraints.length > 0 && range.constraints.every(({ comparator }) => comparator === "="),
+        `${rule.id} names exact yanked versions`,
+      );
+      continue;
+    }
     assert.equal(rule.event, "deprecated");
     assert.ok(versContains(rule.vers, "0.0.1") && versContains(rule.vers, "99.0.0"), rule.id);
   }

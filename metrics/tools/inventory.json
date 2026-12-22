@@ -705,6 +705,15 @@
       "oneOff": false
     },
     {
+      "path": "tools/coverage/cargo-yanked.ts",
+      "callers": [
+        "tests/importers/cargo-yanked.test.ts"
+      ],
+      "folder": "tools/coverage",
+      "unused": false,
+      "oneOff": false
+    },
+    {
       "path": "tools/coverage/container-tags.ts",
       "callers": [
         "docs/IMPORTERS.md",
@@ -1487,6 +1496,16 @@
         "tools/rule-checks/identity.ts",
         "tools/rule-checks/trail.ts",
         "tools/static-api/legacy-paths.ts"
+      ],
+      "folder": "tools/importers",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/cargo-yanked.ts",
+      "callers": [
+        "tests/importers/cargo-yanked.test.ts",
+        "tools/coverage/cargo-yanked.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -3014,9 +3033,13 @@
       "path": "tools/importers/rust-2.ts",
       "callers": [
         "tests/gap-discovery/apply.test.ts",
+        "tests/importers/cargo-yanked.test.ts",
         "tests/importers/rust.test.ts",
+        "tools/coverage/cargo-yanked.ts",
         "tools/importers/manifest.ts",
-        "tools/importers/run.ts"
+        "tools/importers/run.ts",
+        "tools/rule-checks/machine/claim.ts",
+        "tools/safety/registry-evidence.ts"
       ],
       "folder": "tools/importers",
       "unused": false,
@@ -3077,6 +3100,16 @@
         "tests/importers/actions-top.test.ts",
         "tools/coverage/actions-archived.ts",
         "tools/importers/actions-archived.ts"
+      ],
+      "folder": "tools/importers/selection",
+      "unused": false,
+      "oneOff": false
+    },
+    {
+      "path": "tools/importers/selection/cargo-yanked.ts",
+      "callers": [
+        "tests/importers/cargo-yanked.test.ts",
+        "tools/coverage/cargo-yanked.ts"
       ],
       "folder": "tools/importers/selection",
       "unused": false,

@@ -1110,6 +1110,581 @@
         "reason": "vendor-names-none",
         "source": "https://api.osv.dev/v1/vulns/RUSTSEC-2021-0061"
       }
+    },
+    {
+      "id": "rust.crate.bytes.yanked",
+      "ecosystem": "rust",
+      "purl": "pkg:cargo/bytes",
+      "vers": "vers:cargo/0.5.0|0.5.1|0.5.2|1.6.0",
+      "event": "removed",
+      "title": "4 versions of bytes are yanked",
+      "summary": "crates.io lists these versions of bytes as yanked: 0.5.0, 0.5.1, 0.5.2, 1.6.0. A yanked version has been withdrawn by its maintainers: new projects cannot depend on it, and a lockfile that pins one should move to a version that is not yanked.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "bytes versions in the crates.io sparse index",
+          "url": "https://index.crates.io/by/te/bytes",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/cbcecc3ef99d680d5ddb69fac73b8046df3354b9/importer-evidence/registries-rest/2026-12-22/a677bda24f329319071fa6de2e6dd6f4f21e6e73f0e8d0309abfbbee9951b87d",
+          "archivedAt": "2026-12-22"
+        },
+        {
+          "title": "Cargo: yanking a version",
+          "url": "https://doc.rust-lang.org/cargo/commands/cargo-yank.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/cbcecc3ef99d680d5ddb69fac73b8046df3354b9/importer-evidence/registries-rest/2026-12-22/2ee3cc354d0bc1af0ccef46d32f9deb072884f66b0fe9fa14bb8a55f40300b19",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
+        "method": "imported",
+        "importer": "rust-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://index.crates.io/by/te/bytes",
+        "checkedAt": "2026-12-22"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://index.crates.io/by/te/bytes"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "crates.io publishes the yank flag for these versions."
+      }
+    },
+    {
+      "id": "rust.crate.memchr.yanked",
+      "ecosystem": "rust",
+      "purl": "pkg:cargo/memchr",
+      "vers": "vers:cargo/2.3.1",
+      "event": "removed",
+      "title": "1 version of memchr is yanked",
+      "summary": "crates.io lists this version of memchr as yanked: 2.3.1. A yanked version has been withdrawn by its maintainers: new projects cannot depend on it, and a lockfile that pins one should move to a version that is not yanked.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "memchr versions in the crates.io sparse index",
+          "url": "https://index.crates.io/me/mc/memchr",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/cbcecc3ef99d680d5ddb69fac73b8046df3354b9/importer-evidence/registries-rest/2026-12-22/a6488477eb7506fcbed05b4684ef2ddf2f75d2ea8541ce3888351c5e867ec2d5",
+          "archivedAt": "2026-12-22"
+        },
+        {
+          "title": "Cargo: yanking a version",
+          "url": "https://doc.rust-lang.org/cargo/commands/cargo-yank.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/cbcecc3ef99d680d5ddb69fac73b8046df3354b9/importer-evidence/registries-rest/2026-12-22/2ee3cc354d0bc1af0ccef46d32f9deb072884f66b0fe9fa14bb8a55f40300b19",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
+        "method": "imported",
+        "importer": "rust-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://index.crates.io/me/mc/memchr",
+        "checkedAt": "2026-12-22"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://index.crates.io/me/mc/memchr"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "crates.io publishes the yank flag for these versions."
+      }
+    },
+    {
+      "id": "rust.crate.once-cell.yanked",
+      "ecosystem": "rust",
+      "purl": "pkg:cargo/once_cell",
+      "vers": "vers:cargo/0.0.1|0.0.2|0.2.5|0.2.6|0.2.7|1.0.0|1.5.0|1.20.0",
+      "event": "removed",
+      "title": "8 versions of once_cell are yanked",
+      "summary": "crates.io lists these versions of once_cell as yanked: 0.0.1, 0.0.2, 0.2.5, 0.2.6, 0.2.7, 1.0.0, 1.5.0, 1.20.0. A yanked version has been withdrawn by its maintainers: new projects cannot depend on it, and a lockfile that pins one should move to a version that is not yanked.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "once_cell versions in the crates.io sparse index",
+          "url": "https://index.crates.io/on/ce/once_cell",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/cbcecc3ef99d680d5ddb69fac73b8046df3354b9/importer-evidence/registries-rest/2026-12-22/01e5bf656ebaac2c7502405054837f773f6ebaa24c3be59456bc5882940f0e90",
+          "archivedAt": "2026-12-22"
+        },
+        {
+          "title": "Cargo: yanking a version",
+          "url": "https://doc.rust-lang.org/cargo/commands/cargo-yank.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/cbcecc3ef99d680d5ddb69fac73b8046df3354b9/importer-evidence/registries-rest/2026-12-22/2ee3cc354d0bc1af0ccef46d32f9deb072884f66b0fe9fa14bb8a55f40300b19",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
+        "method": "imported",
+        "importer": "rust-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://index.crates.io/on/ce/once_cell",
+        "checkedAt": "2026-12-22"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://index.crates.io/on/ce/once_cell"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "crates.io publishes the yank flag for these versions."
+      }
+    },
+    {
+      "id": "rust.crate.smallvec.yanked",
+      "ecosystem": "rust",
+      "purl": "pkg:cargo/smallvec",
+      "vers": "vers:cargo/0.3.2|0.3.3|0.4.0|0.4.1|0.4.2|0.4.3|0.4.4|0.5.0|0.6.0|0.6.1|0.6.2|0.6.3|0.6.4|0.6.5|0.6.6|0.6.7|0.6.8|0.6.9|1.4.0|1.13.0",
+      "event": "removed",
+      "title": "20 versions of smallvec are yanked",
+      "summary": "crates.io lists these versions of smallvec as yanked: 0.3.2, 0.3.3, 0.4.0, 0.4.1, 0.4.2, 0.4.3, 0.4.4, 0.5.0, 0.6.0, 0.6.1, 0.6.2, 0.6.3, 0.6.4, 0.6.5, 0.6.6, 0.6.7, 0.6.8, 0.6.9, 1.4.0, 1.13.0. A yanked version has been withdrawn by its maintainers: new projects cannot depend on it, and a lockfile that pins one should move to a version that is not yanked.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "smallvec versions in the crates.io sparse index",
+          "url": "https://index.crates.io/sm/al/smallvec",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/cbcecc3ef99d680d5ddb69fac73b8046df3354b9/importer-evidence/registries-rest/2026-12-22/84dfe16dab54d5b3a351b6b2c5afac7dd07d960069f80e60dd9eea4199a9dba2",
+          "archivedAt": "2026-12-22"
+        },
+        {
+          "title": "Cargo: yanking a version",
+          "url": "https://doc.rust-lang.org/cargo/commands/cargo-yank.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/cbcecc3ef99d680d5ddb69fac73b8046df3354b9/importer-evidence/registries-rest/2026-12-22/2ee3cc354d0bc1af0ccef46d32f9deb072884f66b0fe9fa14bb8a55f40300b19",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
+        "method": "imported",
+        "importer": "rust-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://index.crates.io/sm/al/smallvec",
+        "checkedAt": "2026-12-22"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://index.crates.io/sm/al/smallvec"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "crates.io publishes the yank flag for these versions."
+      }
+    },
+    {
+      "id": "rust.crate.tower.yanked",
+      "ecosystem": "rust",
+      "purl": "pkg:cargo/tower",
+      "vers": "vers:cargo/0.4.9",
+      "event": "removed",
+      "title": "1 version of tower is yanked",
+      "summary": "crates.io lists this version of tower as yanked: 0.4.9. A yanked version has been withdrawn by its maintainers: new projects cannot depend on it, and a lockfile that pins one should move to a version that is not yanked.",
+      "severity": "medium",
+      "sources": [
+        {
+          "title": "tower versions in the crates.io sparse index",
+          "url": "https://index.crates.io/to/we/tower",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/cbcecc3ef99d680d5ddb69fac73b8046df3354b9/importer-evidence/registries-rest/2026-12-22/3710c5a1fd167bdd696e545caa059dc69bebf57fa7b8d50738e34af479ba72cd",
+          "archivedAt": "2026-12-22"
+        },
+        {
+          "title": "Cargo: yanking a version",
+          "url": "https://doc.rust-lang.org/cargo/commands/cargo-yank.html",
+          "accessedAt": "2026-12-22",
+          "archiveUrl": "https://raw.githubusercontent.com/velella-sh/ebb/cbcecc3ef99d680d5ddb69fac73b8046df3354b9/importer-evidence/registries-rest/2026-12-22/2ee3cc354d0bc1af0ccef46d32f9deb072884f66b0fe9fa14bb8a55f40300b19",
+          "archivedAt": "2026-12-22"
+        }
+      ],
+      "provenance": {
+        "observedAt": "2026-12-22",
+        "reviewedAt": "2026-12-22",
+        "reviewer": "ebb-gates@39",
+        "method": "imported",
+        "importer": "rust-2",
+        "checks": [
+          {
+            "check": "schema",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "rule-cases",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "source-reachable",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "archive-verified",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "purl-canonical",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "range-sane",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "no-conflict",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "no-duplicate",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "successor-valid",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates@39"
+          },
+          {
+            "check": "claim-on-source",
+            "result": "pass",
+            "at": "2026-12-22",
+            "tool": "ebb-gates-authority@15"
+          }
+        ]
+      },
+      "confidence": "confirmed",
+      "noDeadline": {
+        "reason": "vendor-gives-no-date",
+        "source": "https://index.crates.io/to/we/tower",
+        "checkedAt": "2026-12-22"
+      },
+      "noSuccessor": {
+        "reason": "vendor-names-none",
+        "source": "https://index.crates.io/to/we/tower"
+      },
+      "singleSource": {
+        "reason": "sole-publisher",
+        "note": "crates.io publishes the yank flag for these versions."
+      }
     }
   ]
 }

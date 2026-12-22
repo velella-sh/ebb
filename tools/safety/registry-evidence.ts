@@ -9,6 +9,7 @@ import { parseVers, validateVersVersions, versContains } from "../../src/vers.js
 import { parseGoRetractions } from "../importers/go-retract.js";
 import { nugetVersions } from "../importers/nuget-deprecation.js";
 import { pypiSimpleVersions } from "../importers/pypi-http.js";
+import { cargoIndexDocument, cargoIndexUrl } from "../importers/rust-2.js";
 import { readRecording } from "../importers/recording.js";
 import { liveContext } from "../importers/run.js";
 import type { DraftRegistry, FetchOptions } from "../importers/types.js";
@@ -43,6 +44,11 @@ function sampleVersions(rule: RegistryV2Rule, captures: ReadonlyMap<string, Capt
         return [version, ...retractions.flatMap(({ low, high }) => [low, high])];
       });
     case "cargo": {
+      const index = captures.get(cargoIndexUrl(pkg))?.body;
+      if (index)
+        return cargoIndexDocument(index).lines.flatMap((line) =>
+          typeof (line as { vers?: unknown }).vers === "string" ? [(line as { vers: string }).vers] : [],
+        );
       const body = captures.get(`https://crates.io/api/v1/crates/${pkg}`)?.body;
       return body ? (JSON.parse(body).versions as { num: string }[]).map(({ num }) => num) : [];
     }

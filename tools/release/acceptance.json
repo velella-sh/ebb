@@ -382,6 +382,11 @@
       "key": "pypi-yanked-5",
       "epic": 2616,
       "run": ["node", "--test", "dist/tests/packed-pypi-yanked.test.js"]
+    },
+    {
+      "key": "cargo-yanked-5",
+      "epic": 2617,
+      "run": ["node", "--test", "dist/tests/packed-cargo-yanked.test.js"]
     }
   ]
 }

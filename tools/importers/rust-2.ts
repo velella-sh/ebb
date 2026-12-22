@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { noDeadline, noSuccessor } from "./registry-text.js";
 import { RUSTSEC_COMMIT, RUST_CRATE_CANDIDATES, type RustSecCandidate } from "./rust-candidates.js";
 import { rustSecUnmaintained, rustSecUrl } from "./rustsec.js";
@@ -5,6 +6,8 @@ import { fetchJson, ImporterError } from "./types.js";
 import type { DraftRule, Importer } from "./types.js";
 
 export const CRATES_INDEX_URL = "https://index.crates.io";
+export const CARGO_YANKING_URL = "https://doc.rust-lang.org/cargo/commands/cargo-yank.html";
+export const CARGO_REGISTRY_INDEX_URL = "https://doc.rust-lang.org/cargo/reference/registry-index.html";
 
 /** The sparse-index path of a crate: `1/a`, `2/ab`, `3/a/abc`, or `ab/cd/abcd…`. */
 export function indexPath(name: string): string {
@@ -33,6 +36,285 @@ function compareVersions(left: string, right: string): number {
   return a.pre < b.pre ? -1 : 1;
 }
 
+/** The sparse index body as a line document, so JSON pointers can address one version's flag. */
+export function cargoIndexDocument(body: string): { lines: unknown[] } {
+  return {
+    lines: body
+      .split("\n")
+      .filter((line) => line.trim() !== "")
+      .map((line) => {
+        try {
+          return JSON.parse(line) as unknown;
+        } catch {
+          return { raw: line };
+        }
+      }),
+  };
+}
+
+export interface CargoIndexRecord {
+  /** The crate name as the index publishes it. */
+  readonly name: string;
+  readonly version: string;
+  /** SHA-256 of the crate archive, the immutable content reference of this version. */
+  readonly cksum: string;
+  readonly yanked: boolean;
+  /** JSON pointer to the yank flag in the projected index document. */
+  readonly pointer: string;
+}
+
+export interface CargoIndexSnapshot {
+  readonly name: string;
+  readonly purl: string;
+  readonly url: string;
+  readonly capturedAt: string;
+  /** SHA-256 of the response body: the immutable index revision this observation pins. */
+  readonly digest: string;
+  readonly inventoryComplete: boolean;
+  readonly incomplete: readonly string[];
+  readonly records: readonly CargoIndexRecord[];
+}
+
+export function cargoIndexKey(purl: string, version: string): string {
+  return `${purl}@${version}`;
+}
+
+const CARGO_CKSUM = /^[a-f0-9]{64}$/u;
+
+/**
+ * Read one crate's sparse index response. The index is append-only: one JSON line per published
+ * version, with the yank flag Cargo itself reads. A line that cannot be read makes the response
+ * incomplete, and incomplete responses never establish a reversal.
+ */
+export function snapshotCargoIndex(name: string, body: string, capturedAt: string): CargoIndexSnapshot {
+  const normalized = name.toLowerCase();
+  const incomplete: string[] = [];
+  const records: CargoIndexRecord[] = [];
+  const seen = new Set<string>();
+  let canonical = name;
+  let lineNumber = 0;
+  for (const line of body.split("\n")) {
+    if (line.trim() === "") continue;
+    const at = lineNumber++;
+    const pointer = `/lines/${at}/yanked`;
+    let entry: { name?: unknown; vers?: unknown; cksum?: unknown; yanked?: unknown };
+    try {
+      entry = JSON.parse(line) as typeof entry;
+    } catch {
+      incomplete.push(`line ${at + 1} is not JSON`);
+      continue;
+    }
+    if (typeof entry.name !== "string" || entry.name.toLowerCase() !== normalized) {
+      incomplete.push(`line ${at + 1} does not name ${name}`);
+      continue;
+    }
+    if (typeof entry.vers !== "string" || !entry.vers.trim()) {
+      incomplete.push(`line ${at + 1} has no version`);
+      continue;
+    }
+    if (typeof entry.cksum !== "string" || !CARGO_CKSUM.test(entry.cksum)) {
+      incomplete.push(`line ${at + 1} has no SHA-256 checksum`);
+      continue;
+    }
+    if (typeof entry.yanked !== "boolean") {
+      incomplete.push(`line ${at + 1} has no boolean yank flag`);
+      continue;
+    }
+    if (seen.has(entry.vers)) {
+      incomplete.push(`line ${at + 1} repeats ${entry.vers}`);
+      continue;
+    }
+    seen.add(entry.vers);
+    canonical = entry.name;
+    records.push({
+      name: entry.name,
+      version: entry.vers,
+      cksum: entry.cksum,
+      yanked: entry.yanked,
+      pointer,
+    });
+  }
+  if (records.length === 0 && body.trim() === "") incomplete.push("no versions");
+  return {
+    name: canonical,
+    purl: `pkg:cargo/${name}`,
+    url: `${CRATES_INDEX_URL}/${indexPath(name)}`,
+    capturedAt,
+    digest: createHash("sha256").update(body).digest("hex"),
+    inventoryComplete: incomplete.length === 0,
+    incomplete,
+    records: records.sort((left, right) => compareVersions(left.version, right.version)),
+  };
+}
+
+/** Versions the index currently marks as yanked in one complete observation. */
+export function cargoYankedVersions(snapshot: CargoIndexSnapshot): string[] {
+  return snapshot.records.filter(({ yanked }) => yanked).map(({ version }) => version);
+}
+
+export function cargoIndexEligibleKeys(snapshots: readonly CargoIndexSnapshot[]): string[] {
+  return [
+    ...new Set(
+      snapshots.flatMap((snapshot) =>
+        cargoYankedVersions(snapshot).map((version) => cargoIndexKey(snapshot.purl, version)),
+      ),
+    ),
+  ].sort();
+}
+
+export interface CargoYankCorrections {
+  /** A version that was live and is now yanked. */
+  readonly withdrawn: readonly { version: string; cksum: string }[];
+  /** A version that was yanked and is live again. */
+  readonly reinstated: readonly { version: string; cksum: string }[];
+  /** A version whose yank flag did not change but whose index record did. */
+  readonly changed: readonly { version: string; previous: string; current: string }[];
+  /** Versions seen for the first time; the first observation is not the publisher's action date. */
+  readonly added: readonly string[];
+  /** Versions missing from a complete response; their earlier state is kept, not reversed. */
+  readonly missing: readonly string[];
+  /** Versions missing from an incomplete response; their earlier state is kept. */
+  readonly carried: readonly string[];
+  readonly unchanged: readonly string[];
+}
+
+const emptyCorrections = (): CargoYankCorrections => ({
+  withdrawn: [],
+  reinstated: [],
+  changed: [],
+  added: [],
+  missing: [],
+  carried: [],
+  unchanged: [],
+});
+
+/**
+ * Compare two observations without rewriting either. Only versions present in both responses can
+ * change state: a missing line or a truncated response keeps the earlier answer.
+ */
+export function compareCargoIndexSnapshots(
+  previous: CargoIndexSnapshot,
+  current: CargoIndexSnapshot,
+): CargoYankCorrections {
+  const before = new Map(previous.records.map((record) => [record.version, record]));
+  const after = new Map(current.records.map((record) => [record.version, record]));
+  const corrections = { ...emptyCorrections() } as {
+    withdrawn: { version: string; cksum: string }[];
+    reinstated: { version: string; cksum: string }[];
+    changed: { version: string; previous: string; current: string }[];
+    added: string[];
+    missing: string[];
+    carried: string[];
+    unchanged: string[];
+  };
+  for (const version of [...new Set([...before.keys(), ...after.keys()])].sort(compareVersions)) {
+    const old = before.get(version);
+    const now = after.get(version);
+    if (old === undefined) {
+      corrections.added.push(version);
+      continue;
+    }
+    if (now === undefined) {
+      (current.inventoryComplete ? corrections.missing : corrections.carried).push(version);
+      continue;
+    }
+    if (old.yanked === now.yanked && old.cksum === now.cksum) {
+      corrections.unchanged.push(version);
+    } else if (old.yanked === now.yanked) {
+      corrections.changed.push({ version, previous: old.cksum, current: now.cksum });
+    } else if (now.yanked && !current.inventoryComplete) {
+      // A complete line still proves a withdrawal in a truncated response.
+      corrections.withdrawn.push({ version, cksum: now.cksum });
+    } else if (!now.yanked && !current.inventoryComplete) {
+      // A truncated response must not reverse a prior yank.
+      corrections.carried.push(version);
+    } else if (now.yanked) {
+      corrections.withdrawn.push({ version, cksum: now.cksum });
+    } else {
+      corrections.reinstated.push({ version, cksum: now.cksum });
+    }
+  }
+  return corrections;
+}
+
+export interface CargoVersionHistory {
+  readonly version: string;
+  /** Consecutive identical observations are collapsed; each entry keeps its revision. */
+  readonly observations: readonly { capturedAt: string; digest: string; yanked: boolean; cksum: string }[];
+  /** The latest answer. Missing or truncated responses never reverse it. */
+  readonly yanked: boolean;
+  readonly lastChangedAt?: string;
+}
+
+export interface ReplayedCargoIndexSnapshot {
+  readonly snapshot: CargoIndexSnapshot;
+  readonly corrections: CargoYankCorrections;
+}
+
+/** Replay a fixed snapshot sequence, preserving each earlier answer and recording later corrections. */
+export function replayCargoIndexSnapshots(snapshots: readonly CargoIndexSnapshot[]): {
+  snapshots: ReplayedCargoIndexSnapshot[];
+  history: CargoVersionHistory[];
+} {
+  const replayed = snapshots.map((snapshot, index) => ({
+    snapshot: structuredClone(snapshot),
+    corrections: snapshots[index - 1]
+      ? compareCargoIndexSnapshots(snapshots[index - 1]!, snapshot)
+      : emptyCorrections(),
+  }));
+  const state = new Map<string, { yanked: boolean; lastChangedAt?: string }>();
+  const observations = new Map<string, { capturedAt: string; digest: string; yanked: boolean; cksum: string }[]>();
+  for (const [index, snapshot] of snapshots.entries()) {
+    const previous = snapshots[index - 1];
+    const corrections = index === 0 ? emptyCorrections() : compareCargoIndexSnapshots(previous!, snapshot);
+    const carried = new Set([...corrections.missing, ...corrections.carried]);
+    for (const record of snapshot.records) {
+      const prior = state.get(record.version);
+      const yanked = carried.has(record.version) && prior ? prior.yanked : record.yanked;
+      if (!prior) state.set(record.version, { yanked });
+      else if (prior.yanked !== yanked) state.set(record.version, { yanked, lastChangedAt: snapshot.capturedAt });
+      const list = observations.get(record.version) ?? [];
+      const last = list.at(-1);
+      if (!last || last.yanked !== yanked) {
+        list.push({ capturedAt: snapshot.capturedAt, digest: snapshot.digest, yanked, cksum: record.cksum });
+        observations.set(record.version, list);
+      }
+    }
+  }
+  return {
+    snapshots: replayed,
+    history: [...state.entries()]
+      .map(([version, { yanked, lastChangedAt }]) => ({
+        version,
+        observations: observations.get(version) ?? [],
+        yanked,
+        ...(lastChangedAt ? { lastChangedAt } : {}),
+      }))
+      .sort((left, right) => compareVersions(left.version, right.version)),
+  };
+}
+
+export function cargoYankCorrectionsSummary(snapshots: readonly CargoIndexSnapshot[]) {
+  const replayed = replayCargoIndexSnapshots(snapshots);
+  const total = (pick: (corrections: CargoYankCorrections) => readonly unknown[]) =>
+    replayed.snapshots.reduce((count, entry) => count + pick(entry.corrections).length, 0);
+  return {
+    snapshots: snapshots.length,
+    withdrawn: total((corrections) => corrections.withdrawn),
+    reinstated: total((corrections) => corrections.reinstated),
+    changed: total((corrections) => corrections.changed),
+    added: total((corrections) => corrections.added),
+    missing: total((corrections) => corrections.missing),
+    carried: total((corrections) => corrections.carried),
+    unchanged: total((corrections) => corrections.unchanged),
+  };
+}
+
+/** The sparse index URL of a crate, for a source citation or the selection inputs. */
+export function cargoIndexUrl(name: string): string {
+  return `${CRATES_INDEX_URL}/${indexPath(name)}`;
+}
+
 const cratesImporter = {
   id: "rust-2",
   ecosystem: "rust",
@@ -43,39 +325,33 @@ const cratesImporter = {
     const rules: DraftRule[] = [];
     const notes: string[] = [];
     const observedPurls: string[] = [];
+    const capturedAt = context.now.toISOString().slice(0, 10);
     for (const name of [...new Set(discovered ?? RUST_CRATE_CANDIDATES)].sort()) {
       let text: string;
       try {
-        text = await context.fetchText(`${CRATES_INDEX_URL}/${indexPath(name)}`);
+        text = await context.fetchText(cargoIndexUrl(name));
       } catch (error) {
         if (!discovered || !(error instanceof Error) || !/HTTP 404/.test(error.message)) throw error;
         notes.push(`Skipped ${name}: not found on crates.io.`);
         continue;
       }
-      const yanked: string[] = [];
-      let total = 0;
-      for (const line of text.split("\n")) {
-        if (line.trim() === "") continue;
-        let entry: { name?: unknown; vers?: unknown; yanked?: unknown };
-        try {
-          entry = JSON.parse(line) as typeof entry;
-        } catch {
-          continue;
-        }
-        if (entry.name !== name || typeof entry.vers !== "string") continue;
-        total += 1;
-        if (entry.yanked === true) yanked.push(entry.vers);
-      }
-      if (total === 0) {
+      const snapshot = snapshotCargoIndex(name, text, capturedAt);
+      if (text.trim() === "") {
         notes.push(`Skipped ${name}: the index has no versions for it.`);
         continue;
       }
       observedPurls.push("pkg:cargo/" + name);
-      if (yanked.length === 0) {
-        notes.push(`${name}: none of its ${total} versions is yanked, so there is nothing to draft.`);
+      if (!snapshot.inventoryComplete) {
+        notes.push(
+          `${name}: incomplete index response (${snapshot.incomplete.join("; ")}); the prior answer is preserved and no rule is drafted.`,
+        );
         continue;
       }
-      const versions = [...new Set(yanked)].sort(compareVersions);
+      const versions = cargoYankedVersions(snapshot).sort(compareVersions);
+      if (versions.length === 0) {
+        notes.push(`${name}: none of its ${snapshot.records.length} versions is yanked, so there is nothing to draft.`);
+        continue;
+      }
       rules.push({
         id: `rust.crate.${name.replace(/_/g, "-")}.yanked`,
         ecosystem: "rust",
@@ -85,10 +361,15 @@ const cratesImporter = {
         title: `${versions.length} version${versions.length === 1 ? "" : "s"} of ${name} ${versions.length === 1 ? "is" : "are"} yanked`,
         summary: `crates.io lists ${versions.length === 1 ? "this version" : "these versions"} of ${name} as yanked: ${versions.join(", ")}. A yanked version has been withdrawn by its maintainers: new projects cannot depend on it, and a lockfile that pins one should move to a version that is not yanked.`,
         severity: "medium",
-        replacement: `A version of ${name} that is not yanked`,
+        noDeadline: noDeadline(cargoIndexUrl(name), context.now),
+        noSuccessor: noSuccessor(cargoIndexUrl(name)),
+        singleSource: {
+          reason: "sole-publisher",
+          note: "crates.io publishes the yank flag for these versions.",
+        },
         sources: [
-          { title: `${name} versions on crates.io`, url: `https://crates.io/crates/${name}/versions` },
-          { title: "Cargo: yanking a version", url: "https://doc.rust-lang.org/cargo/commands/cargo-yank.html" },
+          { title: `${name} versions in the crates.io sparse index`, url: cargoIndexUrl(name) },
+          { title: "Cargo: yanking a version", url: CARGO_YANKING_URL },
         ],
       });
     }
