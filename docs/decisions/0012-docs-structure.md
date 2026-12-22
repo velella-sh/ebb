@@ -82,6 +82,7 @@ templates intentionally repeat headings.
 - [/spec/cargo-yanked/](/spec/cargo-yanked/)
 - [/spec/nuget-version-history/](/spec/nuget-version-history/)
 - [/spec/ubuntu-esm-depth/](/spec/ubuntu-esm-depth/)
+- [/spec/lambda-consequences/](/spec/lambda-consequences/)
 - [/spec/alpine-branches/](/spec/alpine-branches/)
 | Original source | Disposition and destination |
 | --- | --- |
